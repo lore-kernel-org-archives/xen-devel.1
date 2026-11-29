@@ -2,41 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C627E606A327
-	for <xen-devel@archiver.kernel.org>; Sun, 29 Nov 2026 21:28:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F76606A31C
+	for <xen-devel@archiver.kernel.org>; Sun, 29 Nov 2026 22:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2oOfTVU
-Received: from list by lists.xenproject.org with outflank-mailman.1507205.1700261 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m7/833tV
+Received: from list by lists.xenproject.org with outflank-mailman.1507217.1700270 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xXmQf-0002Ye-6T; Sun, 29 Nov 2026 21:27:25 +0000
+	id 1xXmzq-00086Y-PD; Sun, 29 Nov 2026 22:03:46 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507205.1700261; Sun, 29 Nov 2026 21:27:25 +0000
+Received: by outflank-mailman (output) from mailman id 1507217.1700270; Sun, 29 Nov 2026 22:03:46 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xXmQf-0002YV-1O; Sun, 29 Nov 2026 21:27:25 +0000
-Received: by outflank-mailman (input) for mailman id 1507205;
- Sun, 29 Nov 2026 21:27:23 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xXmzq-00086Q-Lf; Sun, 29 Nov 2026 22:03:46 +0000
+Received: by outflank-mailman (input) for mailman id 1507217;
+ Sun, 29 Nov 2026 22:03:44 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xXmQd-0002YP-PD
- for xen-devel@lists.xenproject.org; Sun, 29 Nov 2026 21:27:23 +0000
+ (envelope-from <xakep.amatop@gmail.com>) id 1xXmzo-00085E-Nq
+ for xen-devel@lists.xenproject.org; Sun, 29 Nov 2026 22:03:44 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xXmQd-007nCs-0i
- for xen-devel@lists.xenproject.org; Sun, 29 Nov 2026 22:27:23 +0100
+ id 1xXmzn-003ODA-K8
+ for xen-devel@lists.xenproject.org; Sun, 29 Nov 2026 23:03:43 +0100
 Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <xakep.amatop@gmail.com>)
- id 6b0c986f-8faa-0a2a0a5109dd-0a2a450be5c0-20
- for <xen-devel@lists.xenproject.org>; Sun, 29 Nov 2026 22:27:22 +0100
-Received: from [209.85.167.50] (helo=mail-lf1-f50.google.com)
+ id 6b0ca136-e002-0a2a0a5209dd-0a2a450bddd0-10
+ for <xen-devel@lists.xenproject.org>; Sun, 29 Nov 2026 23:03:43 +0100
+Received: from [209.85.167.43] (helo=mail-lf1-f43.google.com)
  by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <xakep.amatop@gmail.com>)
- id 6b0c98ba-b7e8-0a2a450b0019-d155a732dd7a-3
- for <xen-devel@lists.xenproject.org>; Sun, 29 Nov 2026 22:27:22 +0100
-Received: by mail-lf1-f50.google.com with SMTP id
- 2adb3069b0e04-5c14f3dab0cso5610231e87.1
- for <xen-devel@lists.xenproject.org>; Sun, 29 Nov 2026 13:27:22 -0800 (PST)
+ id 6b0ca13f-b7e8-0a2a450b0019-d155a72bbc67-3
+ for <xen-devel@lists.xenproject.org>; Sun, 29 Nov 2026 23:03:43 +0100
+Received: by mail-lf1-f43.google.com with SMTP id
+ 2adb3069b0e04-5c335ff461aso1486760e87.0
+ for <xen-devel@lists.xenproject.org>; Sun, 29 Nov 2026 14:03:43 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -46,74 +46,73 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1795987642; cv=none;
+ARC-Seal: i=1; a=rsa-sha256; t=1795989823; cv=none;
         d=google.com; s=arc-20260327;
-        b=XesS/g9an8HpRmXHlqijsrt591bTDHeawD7lHGzMzw6DhQgmazkQMWWQZ+OhIyPk/x
-         yKF8u5Oc4i2iUBVV0OfWv4RfBQyJy3S8FW4n/f9ZQl3IxN7eDzF5d0zIc9NtaA+ReKBJ
-         DppA7Fsgw7dRFBn9AYb0Hw/r+qVJXUNwjgnBcG+ob/qh0hl6PnDw/EmUTsIkvdAKirL3
-         MYvCvfsBZwlqbNxxUMYMbO2EjwZLHzTd7+A0En+DQVxNLwZoQGE5C6/rz/MSN9tLCXXy
-         PnVyt0Wz4jyTZ1uMjy9mL81QsTILM9A8783bOHTMLCGSwJEh+xMwmBaJGtTa2iDpCcev
-         nUsg==
+        b=JqPHDB3iGeCSnIHkfZdpDLijhKzgqhaJOS1PRJY0cHPQ9bzAcBD0xwMDG1Ljh1y9Um
+         XR8EqXGmZLeYv9yqFY1zAjqF72FCaa8qlskSo7kwnyA8AmCn6x6+NuweulLWXMDKuoEC
+         IyFV7f+VRTnQVjpFaRGYBjXj1fZxUTulKAa7a7icqmtyzPKZ5Mf728DRsic4/f/4xEfR
+         d0YEyrHARNhIu3OSWyPRd6ENAgoni23XGLHM+w90Buv3uVkDoMP1j/hu+Q9TiYWODioL
+         rmu311imW3GCaGj7WPNayAJg55sNvK7y88D0RKUPZ3+RF66JAqfms0421LY7dY5mrIIj
+         Pb6A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=bMisKQ1t/+P4UdjIgqf5oNmvyyD8DGLWftJ7+Cg5+6o=;
+        bh=W/2NEBAANBnOCmb1dwHFkJoeqdN2y8kkmTdXZI0yMms=;
         fh=F3RNbjY7HGhv1K80flmiFZpRiz/hLFdWKtGPVcWuod8=;
-        b=jW5l71dE2dZEjplEhsWMSTaQrNjWUl36WMS9vT7KaE/PYnjO/2WMCzevqFRK0hvSFS
-         6gKCu6ERazvUj7qfV9EAS4b82YED0ri29/YI+xmL5bA0a2WlBKJyODhy3OXPBYIFZuaJ
-         pwsq/YhcSUgdsvEVPmluFgsmUaaTbmj6t2Whd7prUbyIoSp+7aTE3SZb3IHZXQQ0PV2G
-         j4SSNaT7GqRy1Xlnk6+XQSy4ciuNqwecFSBPmes3EPhYDIIdb7IKVZ0uc7r3YNcuVKCe
-         iHt5v4Ud55rQZfp9Ff3ul69Wnf3Rbd9aKQkGZGVeaQ+TcroyBI3a5929T6yGkqUcSIjb
-         RgWQ==;
+        b=KcttJBhG1oOQE6RtMrQdNeashhJJ4Ijfsvvs0B5ATLjKaZDFEVAfNUvMsBoNleecYB
+         p/rIgLecstk51pfwxOkNPT93VIFoxFgyud/13OfCXxxvkFSKjndf1BRgCY43Jsw8KXBl
+         hADU1m/YDrDuwtdMuyfWVQp5dmFUQrUVDy8CA/1QoPEmnEYIW4Vnwn62nTuMnVcQwPLX
+         Hgr7/0FD8E6cRoMrLHUmcdOpuz8xgZjtSukfsP44m+YE1ZUTrWAX09qTEtpmwjT3SXRR
+         gJ+dEAjpeVP8Ofj5l2bk7OXsaYWr/RZw/SmVJz/pDXCw7FBie/8TnUOnxG89a8ajGVCB
+         EBnw==;
         darn=lists.xenproject.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795987642; x=1796592442; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1795989823; x=1796594623; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bMisKQ1t/+P4UdjIgqf5oNmvyyD8DGLWftJ7+Cg5+6o=;
-        b=l2oOfTVUJYwWWPwQ6Zp+YInGhxLuKMsjezlQkIA6hnBw+0ErrbGrSQkU872n9Ipo47
-         6Yw247JYITZ98bpsU9g1JhSGETme0qp2GaWMORgC3GtuF7o/ht1kHbkw333w3KKs1Z0d
-         xBNlFvxhDbachEzkSrcHIjQbswBPrHs4bcT6mg2cdsL5GxZT30SPq/6teyoIGfYSNdNY
-         qszWt2noN4FuBJZ5dOqsA24+l28iTED8drAohQu06rw26+JRuTVLQOmmw9qMZPiSRBRg
-         iC6D9lnxOdyOXn/XEgQx6lHN3Kddud4xFVq6NJaKH4Gc30vjMadf8GSH1zV550lOcqXw
-         iZwQ==
+        bh=W/2NEBAANBnOCmb1dwHFkJoeqdN2y8kkmTdXZI0yMms=;
+        b=m7/833tVure8tzYlbdPcbylyUKo5Tbv+WY9qBwiZktP0bzCdCGlha5XJ+OSKzKS+WB
+         M9G/0O0Vdiael44P4UWZukoV0FBQnrxoru0sSq2H9Lg+jXa7FWs0DFXb8EtQy8Cd9TDK
+         ytBnGqfmvkdYTh+ztUKFfRUz6i/8CPQMfaMEnDHvXlylBBDwTW7isfjGDG5GwPUHpP5D
+         1wPIKYtqL75mnBHbGi9Iw17skR1n4c8VY9sQjy3897gtrPjtlro20JbCXKQP79+IfQ0p
+         w7GMxl4e7pWVRcMMZvJbdOvOeUxqGGMqKiCAfI/vyTdVfcQ15nygE5ugifKUk65SmWyd
+         s1tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795987642; x=1796592442;
+        d=1e100.net; s=20260707; t=1795989823; x=1796594623;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bMisKQ1t/+P4UdjIgqf5oNmvyyD8DGLWftJ7+Cg5+6o=;
-        b=U4/u8yl0nT9JsVdS2fM1VjbWTpEdpauEK3NRsFlJYuHpesGDkNtbsFVkoc8WqQ0++a
-         +5QVvgk7klQU8BTzwW+G93TkMK7xeLTWLSPO50UW4RuKjy2DSO6DTq7R8MSzVCgXYLPz
-         7V1jMylIT/ay1u15pAw5DGyi/LeMNh9vOrBH+b08XLupjw8SKWi4cDSsjHC0T0PaxsbC
-         aKWuqAcPE72BECn1pb9CJm9ebbRUNkrPX+KLSXhEAEM/dvSSkE7sL6Ta1mCWDksnDJyh
-         7qRS3Q/8djz1rNibvpMcpGiQDHRVwnxdujeopue5N+fY3CDgOv/V0RJe+vyJKyxcDa2B
-         53hw==
-X-Gm-Message-State: APuU4Z8NYnnm3o0b11Pku4Y9lqajRLoamG5yROefxTfs1+DVXOpM72Xe
-	6WqivTG0pGDavVBe8+q30mqmV7CcwpmjO4UXCqtrxRBzM1y8g8dK/36iA1sSKB+W0ID1QXIF5vA
-	XwI93bp+EsvDJuMQXNK0XY+D//eXRPBo=
-X-Gm-Gg: AZFdTZcTHIRTh0a+ggcozKVd5hfFecw5wH9gJOjXY/bNBC/hkdbYnrAtN6XBdS0h9CU
-	5JTbOxUWiKJeCbn0CfZSPuWqpEoz6gpIY6wpoIjYQbIWk9AOS/n6Zyl3uXeNNHdW0Idrz/lLE84
-	mgUiSDewFCzliLo33HUiErgPo8oQI91tjN2YTf412/n9Fkkh4EfA0pOaFOXGkS4gWRicoroPTkk
-	QsLIYroTrvXxCeh1AVoZPVm2TI1gQ1Kvh+061/gxr7HF0fM8Csvzjn7EmJe1iVLd4ftEIWpkA3m
-	wbSkJKhB84GbfTygs5SjknBXrFHJPln9s4j5KRNpza9byArpDtgPZDCOO3QeP3Zjt5Jn5T4pls3
-	dXqMZ1EpFJRV4Y87EoccUga1oJIGqSLkzQ5qmD+USa8253cel3paVbg0=
-X-Received: by 2002:a05:6512:3e02:b0:5b6:1a7c:59dc with SMTP id
- 2adb3069b0e04-5c1bc8c9cc9mr9402719e87.54.1795987642019; Sun, 29 Nov 2026
- 13:27:22 -0800 (PST)
+        bh=W/2NEBAANBnOCmb1dwHFkJoeqdN2y8kkmTdXZI0yMms=;
+        b=lLRLnVdplKXkrNmBONUVJP4JWD8tE03z/XuTJJSOg6NjEsQf4vPJAMkhT0A7z3VCu3
+         7IMA3ExmHWIxICjsd4ZseYnvNhJrazXSBjhyIHji6Fxci/7colwYf56OczhIWMiQaV7p
+         dDc+5aZgTmEp6oaTrrXrWYQxOZPPShdXBfv9/rDLGccNJquec+Z11bIP3ASX/cVVm1c7
+         sUWXkqVDWbZTx0G/3PFujNWwoII6K3jKkKiOP53ZV9UFxWxmqHq/LXhwBUTH5ou6IK3g
+         H5UXs+Do2+xumRN4Z19VhKc6X1k7EFUJvDaFP7NrT8RExtDdIUOBezpkaL7O7EsYvhrP
+         /gwQ==
+X-Gm-Message-State: APuU4Z+teK9E3F7j7Xu/gcUD36mL9jHfwxdC5h16ORHmUEhsJFnidBfA
+	ndK7wqtX3Ht8jBn6NmgB2O3HEcBbGgMtHoMFOmgFZtkSFIAg677sIzqixy7XaftwZ1K/bMEQ1EA
+	EOSHXU4ArCJeTAAtUiTFK8nsOrQWZdnU=
+X-Gm-Gg: AZFdTZd5aYXzhJg1V28Ma4kNFzVinGGr2Yuv3W9ivjqLLjdvhWAUsG36XdB5K9CCZnJ
+	oFF65pDQGiSOM/HHOHaYaKMSNrMboxS88GIPlQl0z7kZYnRoO4qHw4dDosfyAO68y6dC5aLvjTb
+	g8Kmbo8BS8D36qz+L5D4t78pEvn/hF4bbF2kDYaidwcYzOH8bbBGq+5aTChiCmN3DsVK9TQpzyh
+	yJBFBQLCYlDC/AFtmCHLOUKGjf3oS8zDARm6WC5Sq5ePAOTuiYzmO+xcY6hXxxoWuQUO9lDj6hk
+	eAv0AvDMUE22HArhz1UcQqC3Jur60LotVSS4w/6tqIKdi7I/LgL9wAGretpI8ds55l8tZKp/3M9
+	CjfMz+irvXMuXTfgpyUuGKmwxGwWZe1EOQgLVRgpqq/E+5f7BehXlfo4=
+X-Received: by 2002:ac2:4f0e:0:b0:5c3:282d:4ee5 with SMTP id
+ 2adb3069b0e04-5c3282d4f2amr4979219e87.40.1795989822606; Sun, 29 Nov 2026
+ 14:03:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1788268510.git.bertrand.marquis@arm.com> <55fcc151f60b749e167e7cf4488bd315a22e5944.1788268510.git.bertrand.marquis@arm.com>
-In-Reply-To: <55fcc151f60b749e167e7cf4488bd315a22e5944.1788268510.git.bertrand.marquis@arm.com>
+References: <cover.1788268510.git.bertrand.marquis@arm.com> <3b679d45c4a3fda4763112bc8570fa53129f3883.1788268510.git.bertrand.marquis@arm.com>
+In-Reply-To: <3b679d45c4a3fda4763112bc8570fa53129f3883.1788268510.git.bertrand.marquis@arm.com>
 From: Mykola Kvach <xakep.amatop@gmail.com>
-Date: Sun, 29 Nov 2026 23:27:09 +0200
-X-Gm-Features: Aa3M54pM_rw8eyGPeq6ALNppxwx5xlIWvhiF2E3D0Tx0vxueNFNzh4HGBYZj4_Y
-Message-ID: <CAGeoDV80TYNyby-80DmNXGOmti0F_juS9pODtuEkYEcpSdg0nw@mail.gmail.com>
-Subject: Re: [PATCH v3 4/6] xen/arm: ffa: Preserve secure notification state
- when polling SPMC
+Date: Mon, 30 Nov 2026 00:03:31 +0200
+X-Gm-Features: Aa3M54qS8j8gVsPwVKE744nIm_RczBB-Yr95MUx6Ex8WLqgPSmJCg3C3AH4Cs-Y
+Message-ID: <CAGeoDV9dmz4+nBc_Vp+RQUHjD=J4p2Ey=6Bp96QeVzCzsRA7jQ@mail.gmail.com>
+Subject: Re: [PATCH v3 5/6] xen/arm: ffa: Track VM notification bindings locally
 To: Bertrand Marquis <bertrand.marquis@arm.com>
 Cc: xen-devel@lists.xenproject.org, 
 	Volodymyr Babchuk <volodymyr_babchuk@epam.com>, Jens Wiklander <jenswi@kernel.org>, 
@@ -121,14 +120,14 @@ Cc: xen-devel@lists.xenproject.org,
 	Michal Orzel <michal.orzel@amd.com>, Jens Wiklander <jens.wiklander@linaro.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-42698a/1795987642-1B0DD9EA-445B09FA/0/0
+X-purgate-ID: tlsNG-42698a/1795989823-19AC09EA-39F9108E/0/0
 X-purgate-type: clean
-X-purgate-size: 8370
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 8696
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -139,26 +138,25 @@ Thank you for the patch.
 On Thu, Sep 3, 2026 at 5:44=E2=80=AFPM Bertrand Marquis
 <bertrand.marquis@arm.com> wrote:
 >
-> Secure pending state is latched when the SPMC raises the schedule
-> receiver interrupt, but Xen currently clears that latch too aggressively.
-> Guest FFA_NOTIFICATION_INFO_GET consumes secure_pending even though it
-> only reports pending state, and secure FFA_NOTIFICATION_GET only clears
-> the latch when both SP and SPM bitmaps are requested together. This can
-> drop a pending indication before the receiver retrieves secure
-> notifications, or keep INFO_GET reporting stale secure pending state
-> after a successful GET.
+> VM-to-VM notifications need receiver-side bind state so Xen can validate
+> which sender owns each notification bit. Non-secure BIND and UNBIND
+> requests currently have no local state and cannot enforce that contract.
 >
-> Keep secure_pending as a latched indication until secure notifications
-> are actually retrieved. Guest FFA_NOTIFICATION_INFO_GET now reports the
-> latched state without clearing it, while a successful secure
-> FFA_NOTIFICATION_GET clears the latch regardless of which secure bitmap
-> flags were requested. Also protect secure_pending with notif_lock,
-> serialize SPMC INFO_GET polling behind notif_info_lock, and preserve the
-> caller-visible INFO_GET success width.
+> Add per-bit VM notification binding state to struct ffa_ctx_notif and
+> use it to handle non-secure BIND and UNBIND requests when
+> CONFIG_FFA_VM_TO_VM is enabled. The update helper validates the whole
+> request under notif_lock before mutating anything, denies bind or
+> unbind when a bit is pending, rejects rebinding to a different sender,
+> and keeps rebinding to the same sender idempotent.
 >
-> Functional impact: guest INFO_GET preserves the secure pending
-> indication until secure notifications are retrieved, and successful
-> secure GET clears the guest-visible pending latch.
+> Promote vm_pending to a bitmap so the bind logic can reason per
+> notification ID, use that bitmap directly when reporting pending state,
+> and initialize and clear the new VM notification state during domain
+> init and teardown.
+>
+> Functional impact: when CONFIG_FFA_VM_TO_VM is enabled, Xen tracks VM
+> notification bindings locally and validates non-secure bind and unbind
+> requests against that state.
 >
 > Signed-off-by: Bertrand Marquis <bertrand.marquis@arm.com>
 > Reviewed-by: Jens Wiklander <jens.wiklander@linaro.org>
@@ -166,196 +164,223 @@ On Thu, Sep 3, 2026 at 5:44=E2=80=AFPM Bertrand Marquis
 > Changes since v2:
 > - add Jens R-b
 > Changes since v1:
-> - drop the defensive fw_notif_enabled guard in notif_sri_action()
+> - use memset() to clear vm_bind[] in init/destroy
+> - replace the file-scope #error check with BUILD_BUG_ON()
 > ---
->  xen/arch/arm/tee/ffa_notif.c | 51 ++++++++++++++++++++++--------------
->  1 file changed, 32 insertions(+), 19 deletions(-)
+>  xen/arch/arm/tee/ffa_notif.c   | 96 ++++++++++++++++++++++++++++++----
+>  xen/arch/arm/tee/ffa_private.h | 11 ++--
+>  2 files changed, 94 insertions(+), 13 deletions(-)
 >
 > diff --git a/xen/arch/arm/tee/ffa_notif.c b/xen/arch/arm/tee/ffa_notif.c
-> index 1260f98a77e9..e1cd852d1c53 100644
+> index e1cd852d1c53..a841c8f8d747 100644
 > --- a/xen/arch/arm/tee/ffa_notif.c
 > +++ b/xen/arch/arm/tee/ffa_notif.c
-> @@ -18,6 +18,7 @@
+> @@ -8,6 +8,7 @@
+>  #include <xen/list.h>
+>  #include <xen/notifier.h>
+>  #include <xen/spinlock.h>
+> +#include <xen/string.h>
+>  #include <xen/tasklet.h>
+>  #include <xen/types.h>
 >
->  static bool __ro_after_init fw_notif_enabled;
->  static unsigned int __ro_after_init notif_sri_irq;
-> +static DEFINE_SPINLOCK(notif_info_lock);
+> @@ -58,6 +59,54 @@ static int32_t ffa_notif_validate_params(uint16_t dom_=
+id, uint16_t caller_id,
+>      return FFA_RET_OK;
+>  }
 >
->  static bool inject_notif_pending(struct domain *d)
->  {
-> @@ -111,6 +112,7 @@ void ffa_handle_notification_info_get(struct cpu_user=
-_regs *regs)
->  {
->      struct domain *d =3D current->domain;
->      struct ffa_ctx *ctx =3D d->arch.tee;
-> +    uint32_t fid =3D get_user_reg(regs, 0);
->      bool notif_pending;
->
->      if ( !IS_ENABLED(CONFIG_FFA_VM_TO_VM) && !fw_notif_enabled )
-> @@ -119,7 +121,10 @@ void ffa_handle_notification_info_get(struct cpu_use=
-r_regs *regs)
->          return;
->      }
->
-> -    notif_pending =3D test_and_clear_bool(ctx->notif.secure_pending);
+> +static int32_t ffa_notif_update_vm_binding(struct ffa_ctx *ctx,
+> +                                           uint16_t dest_id, uint64_t bi=
+tmap,
+> +                                           bool bind)
+> +{
+> +    unsigned int id;
+> +    int32_t ret =3D FFA_RET_OK;
+> +
 > +    spin_lock(&ctx->notif.notif_lock);
-> +    notif_pending =3D ctx->notif.secure_pending;
-> +    spin_unlock(&ctx->notif.notif_lock);
 > +
->      if ( IS_ENABLED(CONFIG_FFA_VM_TO_VM) )
->      {
->          notif_pending |=3D test_and_clear_bool(ctx->notif.vm_pending);
-> @@ -133,7 +138,9 @@ void ffa_handle_notification_info_get(struct cpu_user=
-_regs *regs)
->      if ( notif_pending )
->      {
->          /* A pending global notification for the guest */
-> -        ffa_set_regs(regs, FFA_SUCCESS_64, 0,
-> +        ffa_set_regs(regs,
-> +                     smccc_is_conv_64(fid) ? FFA_SUCCESS_64 : FFA_SUCCES=
-S_32,
-> +                     0,
->                       1U << FFA_NOTIF_INFO_GET_ID_COUNT_SHIFT, ffa_get_vm=
-_id(d),
->                       0, 0, 0, 0);
->      }
-> @@ -156,6 +163,8 @@ void ffa_handle_notification_get(struct cpu_user_regs=
- *regs)
->      uint32_t w5 =3D 0;
->      uint32_t w6 =3D 0;
->      uint32_t w7 =3D 0;
-> +    uint32_t secure_flags =3D flags & ( FFA_NOTIF_FLAG_BITMAP_SP |
-> +                                      FFA_NOTIF_FLAG_BITMAP_SPM );
->
->      if ( !IS_ENABLED(CONFIG_FFA_VM_TO_VM) && !fw_notif_enabled )
->      {
-> @@ -175,27 +184,16 @@ void ffa_handle_notification_get(struct cpu_user_re=
-gs *regs)
->          return;
->      }
->
-> -    if ( fw_notif_enabled && (flags & ( FFA_NOTIF_FLAG_BITMAP_SP |
-> -                                        FFA_NOTIF_FLAG_BITMAP_SPM )) )
-> +    if ( fw_notif_enabled && secure_flags )
->      {
->          struct arm_smccc_1_2_regs arg =3D {
->              .a0 =3D FFA_NOTIFICATION_GET,
->              .a1 =3D recv,
-> -            .a2 =3D flags & ( FFA_NOTIF_FLAG_BITMAP_SP |
-> -                            FFA_NOTIF_FLAG_BITMAP_SPM ),
-> +            .a2 =3D secure_flags,
->          };
->          struct arm_smccc_1_2_regs resp;
->          int32_t e;
->
-> -        /*
-> -         * Clear secure pending if both FFA_NOTIF_FLAG_BITMAP_SP and
-> -         * FFA_NOTIF_FLAG_BITMAP_SPM are set since secure world can't ha=
-ve
-> -         * any more pending notifications.
-> -         */
-> -        if ( ( flags  & FFA_NOTIF_FLAG_BITMAP_SP ) &&
-> -             ( flags & FFA_NOTIF_FLAG_BITMAP_SPM ) )
-> -            ACCESS_ONCE(ctx->notif.secure_pending) =3D false;
-> -
->          arm_smccc_1_2_smc(&arg, &resp);
->          e =3D ffa_get_ret_code(&resp);
->          if ( e )
-> @@ -212,6 +210,10 @@ void ffa_handle_notification_get(struct cpu_user_reg=
-s *regs)
->
->          if ( flags & FFA_NOTIF_FLAG_BITMAP_SPM )
->              w6 =3D resp.a6;
+> +    for ( id =3D 0; id < FFA_NUM_VM_NOTIF; id++ )
+> +    {
+> +        if ( !(bitmap & BIT(id, ULL)) )
+> +            continue;
 > +
-> +        spin_lock(&ctx->notif.notif_lock);
-> +        ctx->notif.secure_pending =3D false;
+> +        if ( ctx->notif.vm_pending & BIT(id, ULL) )
+> +        {
+> +            ret =3D FFA_RET_DENIED;
+> +            goto out_unlock;
+> +        }
+> +
+> +        if ( bind )
+> +        {
+> +            if ( ctx->notif.vm_bind[id] !=3D 0 &&
+> +                 ctx->notif.vm_bind[id] !=3D dest_id )
+> +            {
+> +                ret =3D FFA_RET_DENIED;
+> +                goto out_unlock;
+> +            }
+> +        }
+> +        else if ( ctx->notif.vm_bind[id] !=3D dest_id )
+> +        {
+> +            ret =3D FFA_RET_DENIED;
+> +            goto out_unlock;
+> +        }
+> +    }
+> +
+> +    for ( id =3D 0; id < FFA_NUM_VM_NOTIF; id++ )
+> +    {
+> +        if ( bitmap & BIT(id, ULL) )
+> +            ctx->notif.vm_bind[id] =3D bind ? dest_id : 0;
 
-If the guest asks for only the SPM bitmap, could an SP bit still
-be pending when we clear secure_pending here? Could the guest's
-first INFO_GET for this notification then return NO_DATA even
-though the SP bit is still pending?
+If VM B binds a bit to VM A while A is alive, what happens to
+that binding in B when Xen destroys A? If Xen later gives the
+same FF-A ID to a new VM, could that VM signal the bit without
+B calling BIND again?
 
-Could the SRI tasklet on another CPU set secure_pending for a new
-notification after the SMC returns but before this GET takes
-notif_lock? Would this GET then clear the flag for the new
-notification?
-
-What do you think?
+Could BIND look up the sender and save its Xen unique_id along
+with its FF-A ID? Could SET in patch 6 then check that the caller
+is the same VM that B gave permission to?
 
 Best regards,
 Mykola
 
-> +        spin_unlock(&ctx->notif.notif_lock);
->      }
->
->      if ( IS_ENABLED(CONFIG_FFA_VM_TO_VM) )
-> @@ -356,7 +358,10 @@ static void notif_vm_pend_intr(uint16_t vm_id)
->       * guarantees that the data structure isn't freed while we're access=
-ing
->       * it.
->       */
-> -    ACCESS_ONCE(ctx->notif.secure_pending) =3D true;
-> +    spin_lock(&ctx->notif.notif_lock);
-> +    ctx->notif.secure_pending =3D true;
+> +    }
+> +
+> +out_unlock:
 > +    spin_unlock(&ctx->notif.notif_lock);
 > +
->      inject_notif_pending(d);
->
->  out_unlock:
-> @@ -375,11 +380,15 @@ static void notif_sri_action(void *unused)
->      unsigned int n;
->      int32_t res;
->
-> -    do {
-> +    spin_lock(&notif_info_lock);
+> +    return ret;
+> +}
 > +
-> +    do
+>  int32_t ffa_handle_notification_bind(struct cpu_user_regs *regs)
+>  {
+>      struct domain *d =3D current->domain;
+> @@ -78,11 +127,21 @@ int32_t ffa_handle_notification_bind(struct cpu_user=
+_regs *regs)
+>      if ( ret )
+>          return ret;
+>
+> -    if ( FFA_ID_IS_SECURE(dest_id) && fw_notif_enabled )
+> -        return ffa_simple_call(FFA_NOTIFICATION_BIND, src_dst, flags,
+> -                               bitmap_lo, bitmap_hi);
+> +    if ( FFA_ID_IS_SECURE(dest_id) )
 > +    {
->          arm_smccc_1_2_smc(&arg, &resp);
->          res =3D ffa_get_ret_code(&resp);
->          if ( res )
->          {
-> +            spin_unlock(&notif_info_lock);
->              if ( res !=3D FFA_RET_NO_DATA && printk_ratelimit() )
->                  printk(XENLOG_WARNING
->                         "ffa: notification info get failed: error %d\n", =
-res);
-> @@ -393,7 +402,7 @@ static void notif_sri_action(void *unused)
->          id_pos =3D 0;
->          for ( n =3D 0; n < list_count; n++ )
->          {
-> -            unsigned int count =3D ((ids_count >> 2 * n) & 0x3) + 1;
-> +            unsigned int count =3D ((ids_count >> (2 * n)) & 0x3) + 1;
->              uint16_t vm_id =3D get_id_from_resp(&resp, id_pos);
+> +        if ( fw_notif_enabled )
+> +            return ffa_simple_call(FFA_NOTIFICATION_BIND, src_dst, flags=
+,
+> +                                   bitmap_lo, bitmap_hi);
 >
->              notif_vm_pend_intr(vm_id);
-> @@ -401,7 +410,9 @@ static void notif_sri_action(void *unused)
->              id_pos +=3D count;
->          }
->
-> -    } while (resp.a2 & FFA_NOTIF_INFO_GET_MORE_FLAG);
-> +    } while ( resp.a2 & FFA_NOTIF_INFO_GET_MORE_FLAG );
+> -    return FFA_RET_NOT_SUPPORTED;
+> +        return FFA_RET_NOT_SUPPORTED;
+> +    }
 > +
-> +    spin_unlock(&notif_info_lock);
+> +    if ( !IS_ENABLED(CONFIG_FFA_VM_TO_VM) )
+> +        return FFA_RET_NOT_SUPPORTED;
+> +
+> +    return ffa_notif_update_vm_binding(ctx, dest_id,
+> +                                       ((uint64_t)bitmap_hi << 32) | bit=
+map_lo,
+> +                                       true);
 >  }
 >
->  static DECLARE_TASKLET(notif_sri_tasklet, notif_sri_action, NULL);
-> @@ -489,6 +500,7 @@ int ffa_notif_domain_init(struct domain *d)
+>  int32_t ffa_handle_notification_unbind(struct cpu_user_regs *regs)
+> @@ -101,11 +160,21 @@ int32_t ffa_handle_notification_unbind(struct cpu_u=
+ser_regs *regs)
+>      if ( ret )
+>          return ret;
 >
+> -    if ( FFA_ID_IS_SECURE(dest_id) && fw_notif_enabled )
+> -        return ffa_simple_call(FFA_NOTIFICATION_UNBIND, src_dst, 0, bitm=
+ap_lo,
+> -                               bitmap_hi);
+> +    if ( FFA_ID_IS_SECURE(dest_id) )
+> +    {
+> +        if ( fw_notif_enabled )
+> +            return ffa_simple_call(FFA_NOTIFICATION_UNBIND, src_dst, 0,
+> +                                   bitmap_lo, bitmap_hi);
+>
+> -    return FFA_RET_NOT_SUPPORTED;
+> +        return FFA_RET_NOT_SUPPORTED;
+> +    }
+> +
+> +    if ( !IS_ENABLED(CONFIG_FFA_VM_TO_VM) )
+> +        return FFA_RET_NOT_SUPPORTED;
+> +
+> +    return ffa_notif_update_vm_binding(ctx, dest_id,
+> +                                       ((uint64_t)bitmap_hi << 32) | bit=
+map_lo,
+> +                                       false);
+>  }
+>
+>  void ffa_handle_notification_info_get(struct cpu_user_regs *regs)
+> @@ -127,9 +196,10 @@ void ffa_handle_notification_info_get(struct cpu_use=
+r_regs *regs)
+>
+>      if ( IS_ENABLED(CONFIG_FFA_VM_TO_VM) )
+>      {
+> -        notif_pending |=3D test_and_clear_bool(ctx->notif.vm_pending);
+> -
+>          spin_lock(&ctx->notif.notif_lock);
+> +        if ( ctx->notif.vm_pending )
+> +            notif_pending =3D true;
+> +
+>          if ( ctx->notif.hyp_pending )
+>              notif_pending =3D true;
+>          spin_unlock(&ctx->notif.notif_lock);
+> @@ -498,9 +568,13 @@ int ffa_notif_domain_init(struct domain *d)
+>      struct ffa_ctx *ctx =3D d->arch.tee;
+>      int32_t res;
+>
+> +    BUILD_BUG_ON(FFA_NUM_VM_NOTIF > 64);
+> +
 >      spin_lock_init(&ctx->notif.notif_lock);
 >      ctx->notif.notif_irq_raised =3D false;
-> +    ctx->notif.secure_pending =3D false;
+>      ctx->notif.secure_pending =3D false;
+> +    ctx->notif.vm_pending =3D 0;
+> +    memset(ctx->notif.vm_bind, 0, sizeof(ctx->notif.vm_bind));
 >      ctx->notif.hyp_pending =3D 0;
 >
 >      if ( fw_notif_enabled )
-> @@ -507,6 +519,7 @@ void ffa_notif_domain_destroy(struct domain *d)
->
+> @@ -520,6 +594,8 @@ void ffa_notif_domain_destroy(struct domain *d)
 >      spin_lock(&ctx->notif.notif_lock);
 >      ctx->notif.notif_irq_raised =3D false;
-> +    ctx->notif.secure_pending =3D false;
+>      ctx->notif.secure_pending =3D false;
+> +    ctx->notif.vm_pending =3D 0;
+> +    memset(ctx->notif.vm_bind, 0, sizeof(ctx->notif.vm_bind));
 >      ctx->notif.hyp_pending =3D 0;
 >      spin_unlock(&ctx->notif.notif_lock);
 >
+> diff --git a/xen/arch/arm/tee/ffa_private.h b/xen/arch/arm/tee/ffa_privat=
+e.h
+> index 025dfe6fed7b..30c064e2dc30 100644
+> --- a/xen/arch/arm/tee/ffa_private.h
+> +++ b/xen/arch/arm/tee/ffa_private.h
+> @@ -236,6 +236,7 @@
+>  #define FFA_NOTIF_INFO_GET_ID_COUNT_MASK    0x1F
+>
+>  #define FFA_NOTIF_RX_BUFFER_FULL        BIT(0, U)
+> +#define FFA_NUM_VM_NOTIF                64U
+>
+>  /* Feature IDs used with FFA_FEATURES */
+>  #define FFA_FEATURE_NOTIF_PEND_INTR     0x1U
+> @@ -334,10 +335,14 @@ struct ffa_ctx_notif {
+>      bool secure_pending;
+>
+>      /*
+> -     * True if domain is reported by FFA_NOTIFICATION_INFO_GET to have
+> -     * pending notifications from VMs (including framework ones).
+> +     * Bitmap of pending notifications from VMs (including framework one=
+s).
+> +     */
+> +    uint64_t vm_pending;
+> +
+> +    /*
+> +     * Source endpoint bound to each VM notification ID (0 means unbound=
+).
+>       */
+> -    bool vm_pending;
+> +    uint16_t vm_bind[FFA_NUM_VM_NOTIF];
+>
+>      /*
+>       * Lock protecting the hypervisor-managed notification state.
 > --
 > 2.53.0
 >
