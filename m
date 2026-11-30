@@ -2,44 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264C4606A696
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5494606A68F
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=IYcKzwEf
-Received: from list by lists.xenproject.org with outflank-mailman.1507744.1700807 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=OWxkhSOT
+Received: from list by lists.xenproject.org with outflank-mailman.1507749.1700830 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2UW-0000VX-NP; Mon, 30 Nov 2026 14:36:28 +0000
+	id 1xY2UY-0001HY-Tt; Mon, 30 Nov 2026 14:36:30 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507744.1700807; Mon, 30 Nov 2026 14:36:28 +0000
+Received: by outflank-mailman (output) from mailman id 1507749.1700830; Mon, 30 Nov 2026 14:36:30 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2UW-0000S4-5V; Mon, 30 Nov 2026 14:36:28 +0000
-Received: by outflank-mailman (input) for mailman id 1507744;
- Mon, 30 Nov 2026 14:36:24 +0000
+	id 1xY2UY-0001C0-IJ; Mon, 30 Nov 2026 14:36:30 +0000
+Received: by outflank-mailman (input) for mailman id 1507749;
+ Mon, 30 Nov 2026 14:36:27 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY2UR-00088q-8o
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:23 +0000
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 1xY2UU-0000AN-RQ
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:26 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY2UQ-001HTk-Ke; Mon, 30 Nov 2026 15:36:22 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xY2UU-001HWq-7E; Mon, 30 Nov 2026 15:36:26 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b0d89e5-2eae-0a2a0a5409dd-0a2a4508d986-4
- for <multiple-recipients>; Mon, 30 Nov 2026 15:36:21 +0100
-Received: from [90.155.50.34] (helo=casper.infradead.org)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 6b0d89df-2eae-0a2a0a5409dd-0a2a4501901c-34
+ for <multiple-recipients>; Mon, 30 Nov 2026 15:36:26 +0100
+Received: from [90.155.92.199] (helo=desiato.infradead.org)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b0d89e5-f659-0a2a45080019-5a9b3222800c-3
- for <multiple-recipients>; Mon, 30 Nov 2026 15:36:21 +0100
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 6b0d89e8-5bcc-0a2a45010019-5a9b5cc7a636-3
+ for <multiple-recipients>; Mon, 30 Nov 2026 15:36:25 +0100
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
- by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UO-0000000EoLi-3ITK; Mon, 30 Nov 2026 14:36:20 +0000
+ by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xY2UQ-0000000A0xO-3QBD; Mon, 30 Nov 2026 14:36:23 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v6a-2bpr;
+ Hat Linux)) id 1xY2UO-00000000v6F-1sPE;
  Mon, 30 Nov 2026 14:36:20 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
@@ -48,17 +48,17 @@ List-Help: <mailto:xen-devel-request@lists.xenproject.org?subject=help>
 List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=casper.20170209 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=desiato.20200630 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
+	d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=CvI0aZWxxEUfQ8L2bQgKSYtvmoyB9CJOvNKVoAiSvzo=; b=IYcKzwEf3MPKWkqlM18YPgB5KX
-	I3VNYIPeucpRFTJEZ/XD6l0na8vYV2Brh8yRPKtuvBSsDOTP3d4TdG8RgV9fKEgfMB9p69IU6axrD
-	Ws37kEiP2LXXxkCTk2XZfDdxLa6NaoQkprLNXTAq2mU1pIYasO2PPHiFfc6RZcuSwvG+O0XVA/Oj9
-	pvzzrIdBYmils4oqwjX8t90IB5AzeFRoxLBCDn9FyjPVUQbUg0m6JIqlvlExYvsDh+rFJ2bb0yUPX
-	yAuYCFY4sSMZt3IcaBsW+9aWsvoIp6/2tL0fvboC3uIUoFpe/jYNb9wDq5wSHnxZ4THklHjMtgiOj
-	YDnXrmlg==;
+	bh=hQI10NumjYbeTPtxSgLOxPyKBSio/QYll94YYf3ew9E=; b=OWxkhSOTZpewhhkAom5Mye4y5n
+	dfyHfrXMXkHSG+xopMwofHl2NxhAk9A+FKZc/O0TwLHDBxMh3gOtz5OvTD4bCZaGmY/tsXtbYr7+l
+	GuTVcIt/o2q7v3d8qu7vp0HhrDYd6LQ8LY+SEmJqPqOKJFJwjw7JLtIGY48JMWYDlAIL7RHAwJ4iB
+	BSsxz5adY0GVxRZz3vQAmwtV6lasVDfLQ6G4AauTlEIQ/u5pE5p4BdWfxitASgrtr2H8rUXXGbqzT
+	+Iuwa6fA5SscSW1f1/wcArtWG1a+P0jzT5NfkLQSNOGl6ZlyB7f9htRsa5DfwMtOAowNMNIbHGrwx
+	4VYOjwNQ==;
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
 Cc: xen-devel@lists.xenproject.org,
@@ -80,9 +80,9 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 21/21] hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
-Date: Mon, 30 Nov 2026 14:36:19 +0000
-Message-ID: <20261130143619.219423-22-dwmw2@infradead.org>
+Subject: [PULL 16/21] hw/9pfs/xen-9p-backend: Validate frontend-supplied connect parameters
+Date: Mon, 30 Nov 2026 14:36:14 +0000
+Message-ID: <20261130143619.219423-17-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -90,60 +90,68 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Sender: David Woodhouse <dwmw2@infradead.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-c1860d/1796049381-CF15E87B-B5D952A6/0/0
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by desiato.infradead.org. See http://www.infradead.org/rpr.html
+X-purgate-ID: tlsNG-d62444/1796049385-4D75C5FD-B6931945/0/0
 X-purgate-type: clean
-X-purgate-size: 1646
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 2343
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-The "unmap GSI PIRQs only" check rejected every negative gsi, which
-includes IRQ_MSI_EMU, so the later IRQ_MSI_EMU branch that flushes the
-KVM MSI routes was unreachable and guests could never unmap an MSI
-PIRQ. Xen permits it: physdev_unmap_pirq() on a domain with HVM pirqs
-routes emulated-IRQ pirqs through unmap_domain_pirq_emuirq(), which
-succeeds for MSI emuirqs. Let IRQ_MSI_EMU through; the existing
-unreachable branch then does the route flush as originally intended.
+The ring order is read from the guest-shared interface page into a
+signed int, so a large value became negative and bypassed the
+MAX_RING_ORDER check, leading to an undefined shift. Keep it unsigned.
+Treat any negative return from the event channel bind as failure, not
+just -1, and fail the connect if the frontend provides no 'tag' key
+rather than passing NULL into the fsdev layer.
 
-Resolves: Coverity CID 1507603
-Fixes: 6096cf7877bc ("hw/xen: Support MSI mapping to PIRQ")
-Reported-by: Peter Maydell <peter.maydell@linaro.org>
+Fixes: b37eeb020123 ("xen/9pfs: introduce Xen 9pfs backend")
+Reported-by: Hui Peng <benquike@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/i386/kvm/xen_evtchn.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ hw/9pfs/xen-9p-backend.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
-index cfe735219b..5a986c1e2a 100644
---- a/hw/i386/kvm/xen_evtchn.c
-+++ b/hw/i386/kvm/xen_evtchn.c
-@@ -1925,13 +1925,15 @@ int xen_physdev_unmap_pirq(struct physdev_unmap_pirq *unmap)
+diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
+index 430de23fad..6e26a445a0 100644
+--- a/hw/9pfs/xen-9p-backend.c
++++ b/hw/9pfs/xen-9p-backend.c
+@@ -453,7 +453,7 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
+     xen_9pdev->rings = g_new0(Xen9pfsRing, xen_9pdev->num_rings);
+     for (i = 0; i < xen_9pdev->num_rings; i++) {
+         char *str;
+-        int ring_order;
++        uint32_t ring_order;
  
-     gsi = s->pirq[pirq].gsi;
- 
--    /* We can only unmap GSI PIRQs */
--    if (gsi < 0) {
-+    /* We can only unmap GSI PIRQs and emulated MSIs */
-+    if (gsi < 0 && gsi != IRQ_MSI_EMU) {
-         qemu_mutex_unlock(&s->port_lock);
-         return -EINVAL;
-     }
- 
--    s->gsi_pirq[gsi] = 0;
-+    if (gsi >= 0) {
-+        s->gsi_pirq[gsi] = 0;
+         xen_9pdev->rings[i].priv = xen_9pdev;
+         xen_9pdev->rings[i].evtchn = -1;
+@@ -515,7 +515,7 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
+                                             (xen_9pdev->rings[i].evtchndev,
+                                              xendev->dom,
+                                              xen_9pdev->rings[i].evtchn);
+-        if (xen_9pdev->rings[i].local_port == -1) {
++        if (xen_9pdev->rings[i].local_port < 0) {
+             xen_pv_printf(xendev, 0,
+                           "xenevtchn_bind_interdomain failed port=%d\n",
+                           xen_9pdev->rings[i].evtchn);
+@@ -531,6 +531,9 @@ static int xen_9pfs_connect(struct XenLegacyDevice *xendev)
+     xen_9pdev->id = s->fsconf.fsdev_id =
+         g_strdup_printf("xen9p%d", xendev->dev);
+     xen_9pdev->tag = s->fsconf.tag = xenstore_read_fe_str(xendev, "tag");
++    if (!xen_9pdev->tag) {
++        goto out;
 +    }
-     s->pirq[pirq].gsi = IRQ_UNBOUND; /* Doesn't actually matter because: */
-     pirq_inuse_word(s, pirq) &= ~pirq_inuse_bit(pirq);
- 
+     fsdev = qemu_opts_create(qemu_find_opts("fsdev"),
+             s->fsconf.tag,
+             1, NULL);
 -- 
 2.55.0
 
