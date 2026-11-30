@@ -2,46 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C708E606A325
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 09:42:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF29606A31C
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 10:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EEN0sDoU
-Received: from list by lists.xenproject.org with outflank-mailman.1507506.1700509 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jii1aT+J
+Received: from list by lists.xenproject.org with outflank-mailman.1507523.1700542 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xXxta-0005YO-JK; Mon, 30 Nov 2026 09:42:02 +0000
+	id 1xXytt-0000mw-8O; Mon, 30 Nov 2026 10:46:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507506.1700509; Mon, 30 Nov 2026 09:42:02 +0000
+Received: by outflank-mailman (output) from mailman id 1507523.1700542; Mon, 30 Nov 2026 10:46:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xXxta-0005YH-Gb; Mon, 30 Nov 2026 09:42:02 +0000
-Received: by outflank-mailman (input) for mailman id 1507506;
- Mon, 30 Nov 2026 09:42:00 +0000
+	id 1xXytt-0000mp-5Z; Mon, 30 Nov 2026 10:46:25 +0000
+Received: by outflank-mailman (input) for mailman id 1507523;
+ Mon, 30 Nov 2026 10:46:23 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xXxtY-0005YB-P3
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 09:42:00 +0000
+ (envelope-from <xakep.amatop@gmail.com>) id 1xXytr-0000mj-Lf
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 10:46:23 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xXxtX-001odQ-3V
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 10:41:59 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xXytq-009o6N-CS
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 11:46:22 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b0d44db-e002-0a2a0a5209dd-0a2a450293d4-32
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 10:41:59 +0100
-Received: from [209.85.221.44] (helo=mail-wr1-f44.google.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b0d44e6-4900-0a2a45020019-d155dd2cb468-3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 10:41:58 +0100
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-492f0a1b685so7368294f8f.0
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 01:41:58 -0800 (PST)
-Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
- [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6baa3882sm62194486f8f.49.2026.11.30.01.41.57
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 01:41:57 -0800 (PST)
+ (envelope-from <xakep.amatop@gmail.com>)
+ id 6b0d53ec-2eae-0a2a0a5409dd-0a2a450c98ba-38
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 11:46:22 +0100
+Received: from [209.85.208.177] (helo=mail-lj1-f177.google.com)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <xakep.amatop@gmail.com>)
+ id 6b0d53fd-f479-0a2a450c0019-d155d0b1dd3b-3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 11:46:22 +0100
+Received: by mail-lj1-f177.google.com with SMTP id
+ 38308e7fff4ca-3ae0d0b9db2so95688311fa.1
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 02:46:22 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,147 +45,256 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
+ARC-Seal: i=1; a=rsa-sha256; t=1796035581; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HmbBTdN8QFtfB5ufrvwyVlj1epsfkyMv1RiByPdXRAVLC9qKnESC3kDqKeNyokdRzH
+         lAS8Ln40Xr4Q9FWKNQG+n0c4+gq6xL0U65e+CEFwosBdW7PUsHwHASbMiTBxECT4k/q0
+         MSigGbRcLR6pwcCAth+EFMNrxAbFA7jgevfX1Dt/n7IuGmUTxv3T1FmG5LYBI8hBCIqa
+         gqJGV8XlhNdDCWqSp71VwSKkhnBbc7YuSZLcVf6CPbrclUlv8EMjY2fUN6lN+Dee7FO/
+         sq5TfZ+ppx62+OpL6GuEGc+VhtBGfUrKHDukIRAnu8Z2jKO+r4489DDBi6wFVp5M3kyr
+         ngCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gXwZSpgMz+JaDzcyZIg7h+NFTWxkRme7N04jWnFKZFs=;
+        fh=sRTfS8wgTG6/yBcFpKQWIirUK58cKMrsnt8hyPuC6zw=;
+        b=R6E9ilJds3wDKFWhFxv9sO8YuTmHV+C0BBBdLwmg/M/2VUIHA0FsI96ERs4CFHyHT0
+         F0PSGakDiygw1Mu5KvBeW+HqeNoOKU3n1MmelIv052gKKxn8pu5fnz7DRUCqf7En/a5X
+         3e2Bqjrf+YTS5Y4tnI3QOU3HXDzWs2zSWXx+0jDILBFp1oFw+uVmn26pVvaZN1ZTxFM7
+         FGDzDOyu7QtD+z+IC9KitHXu7Q2CQYbTAmtFGAda0ZC3Z05Y9YJEO2rBrTvL/E8IVuwn
+         IoGlbDraJ+W3YfNmIrxtuzipD8x5k93z4sg5lxmaOhS1yWqkyWGs7Tv8E1DYq1/gAJ2/
+         nRow==;
+        darn=lists.xenproject.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796031718; x=1796636518; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nrtHlmBAs6gVFtgzr/NW7iyzuzzLFrh5f2A1h0p2mys=;
-        b=EEN0sDoUMrBqMBfS1pHDW0xkEjsNDP0bHRToq7hC8qe7/N0zYJfMlP06upp++66rxo
-         J2Shld8h1hCDfXWMLA5d3gecZauny4064qt+Fx4RkxzCUIbqpMPicbkqQBxWbRb+nnbq
-         W6nKLLB5v7xI0MVwU7PO0uQYaaTUDTjSeqvahd+SS2duykonfxq5UnRyPD2jglV6pYEA
-         SCJIwE5h1CqcO9dh1yl6NgAQSk6XWIa6XQ7kAlXCz/ZmWnBcR/51tkwDZiw+3xMrkE/6
-         Ik25XblTw47ET4Vk+CgMq6bkylktpm08b73e28qOmwMRICLLY2YhIUzvhDuoPKIsDTrs
-         BI4A==
+        d=gmail.com; s=20260707; t=1796035581; x=1796640381; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gXwZSpgMz+JaDzcyZIg7h+NFTWxkRme7N04jWnFKZFs=;
+        b=jii1aT+JJaOQVp2CbNNYI13o1hi7NsVNpliEAYo48BIzH7nZFEQhrePUlxRlyWCDoK
+         lPmU/CWuTQdY2r5ILaHpknfFkV4XbY81k8dRVx4INoMyh1BkvjwP4exZX/I0Mqfln2Rm
+         w+EOlYX+R0+ec+q+SXdB5tQu9j7dEAXp3BlIkjusFzWGFYjrsv9IjDQSlAS9AAO6+aVG
+         8AjMFCjdC5t0t1ZlFPeRlHraxnK73XDLRBcy3vGQ8QLB3aYJuHG84toScKVCg2cLp1gL
+         NDqf4+bAGG0ssDyDEbsvp0D3BpqgUnwRm5Q05AP/WcDccfmLSTSh7kDW0T0vlvAwj+H4
+         F+Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796031718; x=1796636518;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nrtHlmBAs6gVFtgzr/NW7iyzuzzLFrh5f2A1h0p2mys=;
-        b=oG2ZSfs6ngZ7Pc9JMGaBLs+dZyWBPeQKpf34SHRtxE66/e2JfbOyS2E+hyK1hSmFGy
-         ZYotjEcpzW2MswHZZQ2mgrVX71Pi5s6J2nd6S5EDrJWXz+z2bcFpjYGxycgh+V5m3E7D
-         BVROUlU0PaLeqbb/Vw+kO0i4M6xN9h5h6ZFh4ldyquGrGXChE5yATZM/mKWw681JUkup
-         0rw3xzzbND4UcEmVUnlxAiuAhEnIv5BOId7+jiTRZDe1ki88QPPSaDLUD8ZgR6Y+PWKW
-         UZQ6kWoYW3wh4xsbW4JNpXm5094SDG0wVnwAQG2KJN34rw0u3HaPHBBarEemwXIPrj+a
-         8+ag==
-X-Forwarded-Encrypted: i=1; AL+hErEfkZ1sEQGHiX1OqPDLJ6EpAf3jiqW5IOskBLeUuumEf6MEyebTXHiKOha7tM/nrYF0LBmdtRJrmzs=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z8yi13udliHhRl0nl1d565221Of2lcuUX0eUxRTzcuhNP8I8D2Q
-	V1bHeeDAtdLRVaqGXE8ajcJjyLLb9zfalSM33bN8Pe2xjfhiFh+T8F6vXQqUp6GztA==
-X-Gm-Gg: AZFdTZfYiKP+qRTUFPIF+oXwnoT5YJkr4wblJSvmw4cPN5nAYXpJ+BrlXs42265fbqI
-	5OPFDhbtN3djqf08cBZCcbFo1Ff5K1zFBFjp5q/vSL1LmDvJyl/U5PLGjo68u2XXMqqZlvkf5Ff
-	85ZVfJb1QWjz+PXToR4qpR7NbvsFZBPf4NRdEoW9EwPmVwDUWZRM3HcJoQ0NmhTHE6QEjQwxzvC
-	7h+x8D4qpDQcDCFkp0wJk0KXbbeTOUqAC+vFjQsynYWCfZU7nJ2bc0B+sl1SDe3gXmacXxDBUt4
-	ynWkGNlkP1GPHJsWwYIPY7AWLNNK430nsOKTyPXfRdGto3AMWyISATh3rrh5shcGpbyayIBC6wN
-	WvkC7OEg66zbMyhfrXtJxKaA/pt1fewJI0uLndnuXt9EO/SBa4ClHTLtaEfVVueEF48JB489X5u
-	owwyxANOowOp78dxq+3Z8VBY9ISTVdYy1krcuQ5emVgSRwqIT9kXTbn05qPv0CtIT0u9/OxutY1
-	ZQ4s0wgSYKQ8EHX8DHkJa8q3LiEH0r/cacTonhGWif7SsQM45md5ukyww8ta5if2xUf/nKYIUJ1
-	eR40U5xujB5j/+7JRpSa5MjHEDnTuTGyfyK9E4MaTF7BU4BkKRy1Ja3ytiL9H5ZK4PqwQ85yKR0
-	iyBnuK0ATNXdJXgzUjQ==
-X-Received: by 2002:a5d:64e5:0:b0:4a4:f208:6a37 with SMTP id ffacd0b85a97d-4abb4e642fdmr64592885f8f.42.1796031718415;
-        Mon, 30 Nov 2026 01:41:58 -0800 (PST)
-Message-ID: <7609ec83-f8d6-46f1-ad96-82a4121c774f@suse.com>
-Date: Mon, 30 Nov 2026 10:41:57 +0100
+        d=1e100.net; s=20260707; t=1796035581; x=1796640381;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gXwZSpgMz+JaDzcyZIg7h+NFTWxkRme7N04jWnFKZFs=;
+        b=EOHAY7AH8gieTds8dBb+yN2fF2/li3SFDMp09gCLcbK3Pysw61EQ4XTqULbnkGiDzX
+         FEv5ePSJcI7kkkPCkve2OJOqpKVPGKnGd6hChRy0lSQTEqUmXxzTPpkA9WnQm7z48yIf
+         9s4h42LRerKfsX18vkZy4jr7l+HRgiZohdraJiWXU9SI7jf/hG3lKFK/X2UUbTdnMYlU
+         uJedsIL26uJzhGmu+8+00W/ajIGC0/poXG8I2hs8VbtWiaJQ/o7r1IDZhgkDjiTPWIAy
+         0b4KNC8vVZiahOYQp7BK+5HBEmT6M1UY7+mZpsnaOwZr1a/DB+US7s2toGVLoc0dCpC3
+         gdrg==
+X-Forwarded-Encrypted: i=1; AL+hErEUfxrvYE/pcYVND2sHRPPZqJry1qcquTmSHmInBTpzwXOP0HdmxVkimqCuznMuWkWZ1q4WDMmRFjU=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z8J1yyuULKUcX4lmV6yCxPd/hd/l8XeWDVfwqpc6axz0dKZ7zTg
+	R1iRE/mDfnIteR1DhthwboDrb10tUgxr7cYw/YHF+7ecMOWOS/J/jZmwt42dqqlMfqQxKcrBXuh
+	AVCK/EuLahqkOkaKvQeti4jw3deS6Jt0=
+X-Gm-Gg: AZFdTZcK4WC0Rd+yielM+OGIpfrOq1kH/oA2VuzcrkpGDzEbRvCkMB7nR+8WMKJsOSm
+	OuRZfcvsHBojABxl7e1WKJP7xncvO/Kr5sLJNeLkx2clfRmLhNP6MjOZyjbJRBgu5W5h1u0jWnB
+	mYI0iO2TEyRpXp+UT3aQnlpgBqVVfXZOF5fNaJg+yJJMnScy30nzjOALE2eMC8/2zIKlmoYzu+v
+	szJKypPTDKFDV/mjspB8QLHi7A4jNXEleEqKzY3SyDenoiZ9FiSDy1nmcRO4lZllZp49eNZPXC/
+	J891v5SAGEnICeEvdaEFR3jZgrGlJejykMsJFxtz6y0c5qs4jGeqEkUgKcUQz5hrmmLVYev0HGO
+	xknusowwGbJggCSu9Y8/EZnKzGGCsXwE26g==
+X-Received: by 2002:a05:651c:a149:b0:3ac:e4fe:49c with SMTP id
+ 38308e7fff4ca-3ae7fa65ademr99892751fa.21.1796035581188; Mon, 30 Nov 2026
+ 02:46:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] x86/efi: Split .init section to satisfy Microsoft
- UEFI signing requirements
-To: Andrew Cooper <andrew.cooper3@citrix.com>
-Cc: Anthony PERARD <anthony.perard@vates.tech>,
- Stefano Stabellini <sstabellini@kernel.org>,
- Michal Orzel <michal.orzel@amd.com>, Doug Goldstein <cardoe@cardoe.com>,
- =?UTF-8?Q?Marek_Marczykowski-G=C3=B3recki?=
- <marmarek@invisiblethingslab.com>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Teddy Astie <teddy.astie@vates.tech>,
- "Daniel P . Smith" <dpsmith@apertussolutions.com>,
- Frediano Ziglio <freddy77@gmail.com>,
- Xen-devel <xen-devel@lists.xenproject.org>
-References: <20261126210337.746228-1-andrew.cooper3@citrix.com>
- <20261126210337.746228-4-andrew.cooper3@citrix.com>
-Content-Language: en-US
-From: Jan Beulich <jbeulich@suse.com>
-Autocrypt: addr=jbeulich@suse.com; keydata=
- xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
- hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
- 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
- /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
- O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
- MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
- nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
- 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
- Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
- AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
- e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
- hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
- IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
- FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
- t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
- AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
- HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
- mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
- m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
- EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
- wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
- nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <20261126210337.746228-4-andrew.cooper3@citrix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-720697/1796031718-F91236C6-44A5E9FE/0/0
+References: <29e61dc16bff44403131d87a85c0050248d87309.1794829488.git.mykola_kvach@epam.com>
+ <69C4106C-8D52-4AB1-9046-EFFAF0D6A120@arm.com>
+In-Reply-To: <69C4106C-8D52-4AB1-9046-EFFAF0D6A120@arm.com>
+From: Mykola Kvach <xakep.amatop@gmail.com>
+Date: Mon, 30 Nov 2026 12:46:10 +0200
+X-Gm-Features: Aa3M54ogU9MHeo-UTUdZhxz_IC_AUbjqvDjFRlTmtqGz3vHH_GHqIYDoIhV4hVs
+Message-ID: <CAGeoDV-2S4fCF7rjcANC5XekXU=-=rzxrQoppQv4F-HvJRa1Eg@mail.gmail.com>
+Subject: Re: [PATCH v2] arm/smmuv3: clean stream tables for non-coherent hardware
+To: Bertrand Marquis <Bertrand.Marquis@arm.com>
+Cc: Mykola Kvach <mykola_kvach@epam.com>, 
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, Rahul Singh <Rahul.Singh@arm.com>, 
+	Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>, 
+	Michal Orzel <michal.orzel@amd.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-purgate-ID: tlsNG-d25034/1796035582-50321A5B-6ED93858/0/0
 X-purgate-type: clean
-X-purgate-size: 1958
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 6037
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26.11.2026 22:03, Andrew Cooper wrote:
-> From: Frediano Ziglio <frediano.ziglio@citrix.com>
-> 
-> Since 2022, Microsoft require that sections are not both writable and
-> executable, in order to be able to apply W^X restrictions.
-> 
-> Xen specifies SectionAlignment=2M, which technically requires that all
-> sections have such alignment.  For now, only separate code and data sections
-> in this way.  This is good enough to get an OVMF based StrictNX test working
-> in CI.
-> 
-> In the longterm Xen needs to be reworked to use SectionAlignment=4k, which
-> will allow us to become fully compliant without more than doubling the size of
-> Xen in memory.
-> 
-> Link: https://techcommunity.microsoft.com/blog/hardware-dev-center/updated-microsoft-uefi-signing-requirements/1062916
-> Signed-off-by: Frediano Ziglio <frediano.ziglio@citrix.com>
-> Acked-by: Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>
-> Acked-by: Jan Beulich <jbeulich@suse.com>
+Hi Bertrand,
 
-Doesn't this require your own S-o-b now as well?
-
+On Tue, Nov 24, 2026 at 7:43=E2=80=AFPM Bertrand Marquis
+<Bertrand.Marquis@arm.com> wrote:
+>
+> Hi Mykola,
+>
+> On 16 Nov 2026, at 11:47, Mykola Kvach <mykola_kvach@epam.com> wrote:
+>
+> Xen's dmam_alloc_coherent() returns cacheable memory. A non-coherent
+> SMMU cannot see writes that remain in the CPU cache.
+>
+> On Orange Pi 5 (RK3588S), NVMe initialization failed with C_BAD_STREAMID
+> for SID 0x4100 while the CPU saw a populated L1 descriptor.
+>
+> Clean new stream tables before use. Clean updated STE data in
+> arm_smmu_sync_ste_for_sid() before issuing CFGI_STE and CMD_SYNC.
+> Keep both sync points around the dst[0] update.
+>
+> Clean the L2 table before writing its L1 pointer, then clean the pointer.
+> Skip these cache operations on coherent SMMUs.
+>
+> See Arm IHI 0070G.b, sections 3.15 and 3.21.3.1.
+>
+> Fixes: 452ddbe3592b ("xen/arm: smmuv3: Add support for SMMUv3 driver")
+> Assisted-by: Codex:GPT-6.1
+> Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
 > ---
-> CC: Anthony PERARD <anthony.perard@vates.tech>
-> CC: Stefano Stabellini <sstabellini@kernel.org>
-> CC: Michal Orzel <michal.orzel@amd.com>
-> CC: Doug Goldstein <cardoe@cardoe.com>
-> CC: Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>
-> CC: Jan Beulich <jbeulich@suse.com>
-> CC: Roger Pau Monné <roger@xenproject.org>
-> CC: Teddy Astie <teddy.astie@vates.tech>
-> CC: Daniel P. Smith <dpsmith@apertussolutions.com>
-> CC: Frediano Ziglio <freddy77@gmail.com>
-> 
-> This reverts part of commit 1308f0170c1f ("x86/EFI: warn about r/o sections
-> requiring relocations"), following the work to ensure that Xen does not write
-> into read-only sections.
+> Changes in v2:
+> - Rename arm_smmu_clean_strtab() to arm_smmu_clean_dcache().
+> - Pass the STE pointer and clean size to arm_smmu_sync_ste_for_sid().
+>  Clean the given range there before CFGI_STE and CMD_SYNC. Keep the
+>  original clean ranges, both sync points around dst[0], and the
+>  explicit cleaning during table initialisation.
+> ---
+> xen/drivers/passthrough/arm/smmu-v3.c | 27 +++++++++++++++++++++++----
+> 1 file changed, 23 insertions(+), 4 deletions(-)
+>
+> diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthro=
+ugh/arm/smmu-v3.c
+> index 232df2421c..945a18a7a1 100644
+> --- a/xen/drivers/passthrough/arm/smmu-v3.c
+> +++ b/xen/drivers/passthrough/arm/smmu-v3.c
+> @@ -637,6 +637,14 @@ static int arm_smmu_cmdq_issue_sync(struct arm_smmu_=
+device *smmu)
+> }
+>
+> /* Stream table manipulation functions */
+> +static void arm_smmu_clean_dcache(struct arm_smmu_device *smmu,
+> + const void *ptr, size_t size)
+> +{
+> + /* Xen's dmam_alloc_coherent() returns cacheable memory. */
+> + if (!(smmu->features & ARM_SMMU_FEAT_COHERENCY))
+> + (void)clean_dcache_va_range(ptr, size);
+> +}
+> +
+> static void
+> arm_smmu_write_strtab_l1_desc(__le64 *dst, struct arm_smmu_strtab_l1_desc=
+ *desc)
+> {
+> @@ -649,7 +657,8 @@ arm_smmu_write_strtab_l1_desc(__le64 *dst, struct arm=
+_smmu_strtab_l1_desc *desc)
+> write_atomic(dst, cpu_to_le64(val));
+> }
+>
+> -static void arm_smmu_sync_ste_for_sid(struct arm_smmu_device *smmu, u32 =
+sid)
+> +static void arm_smmu_sync_ste_for_sid(struct arm_smmu_device *smmu, u32 =
+sid,
+> +      const __le64 *dst, size_t size)
+> {
+> struct arm_smmu_cmdq_ent cmd =3D {
+> .opcode =3D CMDQ_OP_CFGI_STE,
+> @@ -659,6 +668,7 @@ static void arm_smmu_sync_ste_for_sid(struct arm_smmu=
+_device *smmu, u32 sid)
+> },
+> };
+>
+> + arm_smmu_clean_dcache(smmu, dst, size);
+> arm_smmu_cmdq_issue_cmd(smmu, &cmd);
+> arm_smmu_cmdq_issue_sync(smmu);
+> }
+> @@ -736,7 +746,8 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu=
+_master *master, u32 sid,
+> * the STE regardless of whether the old value was live.
+> */
+> if (smmu)
+> - arm_smmu_sync_ste_for_sid(smmu, sid);
+> + arm_smmu_sync_ste_for_sid(smmu, sid, dst,
+> +  STRTAB_STE_DWORDS << 3);
+> return;
+> }
+>
+> @@ -762,9 +773,9 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu=
+_master *master, u32 sid,
+> dst[1] |=3D cpu_to_le64(FIELD_PREP(STRTAB_STE_1_EATS,
+> STRTAB_STE_1_EATS_TRANS));
+>
+> - arm_smmu_sync_ste_for_sid(smmu, sid);
+> + arm_smmu_sync_ste_for_sid(smmu, sid, dst, STRTAB_STE_DWORDS << 3);
+> write_atomic(&dst[0], cpu_to_le64(val));
+> - arm_smmu_sync_ste_for_sid(smmu, sid);
+> + arm_smmu_sync_ste_for_sid(smmu, sid, dst, sizeof(*dst));
+>
+> /* It's likely that we'll want to use the new STE soon */
+> if (!(smmu->options & ARM_SMMU_OPT_SKIP_PREFETCH))
+> @@ -805,7 +816,10 @@ static int arm_smmu_init_l2_strtab(struct arm_smmu_d=
+evice *smmu, u32 sid)
+> }
+>
+> arm_smmu_init_bypass_stes(desc->l2ptr, 1 << STRTAB_SPLIT);
+> + /* Clean the L2 table before writing the L1 pointer. */
+> + arm_smmu_clean_dcache(smmu, desc->l2ptr, size);
+> arm_smmu_write_strtab_l1_desc(strtab, desc);
+> + arm_smmu_clean_dcache(smmu, strtab, STRTAB_L1_DESC_DWORDS << 3);
+>
+>
+> I think there is a case we need to handle here. arm_smmu_add_device()
+> reaches this path after the SMMU is enabled.
+>
+> - The SMMU may already have cached the inactive L1 descriptor.
+> - The CPU cache clean makes the updated descriptor visible in memory.
+> - The later leaf CFGI_STE can leave the inactive L1 descriptor cached,
+>   so DMA can still fail with C_BAD_STREAMID.
+>
+> IHI 0070 section 5.1 requires a non-leaf invalidation when an inactive
+> L1 descriptor becomes active. We should issue a non-leaf CFGI_STE
+> followed by CMD_SYNC after publishing the updated descriptor.
+>
+> There is a corresponding fix proposed for Linux [1].
+>
+> I realise this issue predates the patch. Would you mind handling it
+> in the next version, or would you prefer to do it in a follow-up?
 
-Imo this also wants to be part of the description. Talking of r/o sections, you
-may further want to explicitly mention that .init.rodata* (need to) remain part
-of .init.data, for the reason that caused 1308f0170c1f to be put together.
+Thanks for the review and the link. I had seen the 2019 Linux kdump
+patch [1], which also used Leaf=3D0. Linux later took a different
+approach for kdump. I missed the November patch when I sent v2.
 
-Jan
+While I was working on the Xen patch in October, Codex pointed out
+the same issue and suggested using Leaf=3D0. I already had a local fix
+before I pushed the Xen patch and before the November Linux patch
+was posted.
+
+I tested both fixes together on the Orange Pi 5. I also tested with
+the cache-clean patch alone and did not see C_BAD_STREAMID in that
+test. I agree that the SMMU can still cache an inactive L1
+descriptor, so I'll send the L1 invalidation as a separate patch.
+
+Thanks,
+Mykola
+
+[1] https://lkml.iu.edu/1903.2/01201.html
+
+>
+> The rest of the patch looks good to me with the changes you agreed
+> with Oleksandr.
+>
+> Cheers,
+> Bertrand
+>
+> [1] https://lore.kernel.org/all/20261110-smmu-l1std-cfgi-v2-1-dabcae9a593=
+c@cs.columbia.edu/
+>
+>
 
