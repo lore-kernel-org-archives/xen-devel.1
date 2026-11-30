@@ -2,46 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2918B606A33B
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 08:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DD9606A31C
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 08:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bBFCnBLp
-Received: from list by lists.xenproject.org with outflank-mailman.1507438.1700434 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Sxgx5AhP
+Received: from list by lists.xenproject.org with outflank-mailman.1507447.1700444 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xXwwL-0006Z5-G1; Mon, 30 Nov 2026 08:40:49 +0000
+	id 1xXwxE-00079t-T4; Mon, 30 Nov 2026 08:41:44 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507438.1700434; Mon, 30 Nov 2026 08:40:49 +0000
+Received: by outflank-mailman (output) from mailman id 1507447.1700444; Mon, 30 Nov 2026 08:41:44 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xXwwL-0006Yy-D3; Mon, 30 Nov 2026 08:40:49 +0000
-Received: by outflank-mailman (input) for mailman id 1507438;
- Mon, 30 Nov 2026 08:40:47 +0000
+	id 1xXwxE-00079m-Pv; Mon, 30 Nov 2026 08:41:44 +0000
+Received: by outflank-mailman (input) for mailman id 1507447;
+ Mon, 30 Nov 2026 08:41:44 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xXwwJ-0006Ys-RD
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 08:40:47 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92) id 1xXwxD-00079c-Vm
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 08:41:44 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xXwwI-003PfU-VZ
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 09:40:46 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xXwxD-0089ls-Bm
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 09:41:43 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b0d3680-bab6-0a2a0a5309dd-0a2a450a968e-48
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 09:40:46 +0100
-Received: from [209.85.221.43] (helo=mail-wr1-f43.google.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b0d36bc-8faa-0a2a0a5109dd-0a2a4504c994-16
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 09:41:43 +0100
+Received: from [209.85.128.46] (helo=mail-wm1-f46.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b0d368e-f2d2-0a2a450a0019-d155dd2bd959-3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 09:40:46 +0100
-Received: by mail-wr1-f43.google.com with SMTP id
- ffacd0b85a97d-4a32576da88so5858477f8f.3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 00:40:46 -0800 (PST)
+ id 6b0d36c7-b57f-0a2a45040019-d155802ecda2-3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 09:41:43 +0100
+Received: by mail-wm1-f46.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a14so97107575e9.1
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 00:41:43 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c61e53asm69195659f8f.59.2026.11.30.00.40.41
+ 5b1f17b1804b1-4bb853b2437sm1259932875e9.13.2026.11.30.00.41.42
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 00:40:41 -0800 (PST)
+ Mon, 30 Nov 2026 00:41:42 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,54 +51,52 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796028046; x=1796632846; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796028103; x=1796632903; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VtFyPryp1qYq8DhGwyzsmTf1XddRlu6e54Ss9WJo0kU=;
-        b=bBFCnBLpieCrUndxjf26kerJyWQMlPtLG/CjdQ0ldh0/ABBpmlkhVeWvuhDy73FFOk
-         Mzw56klw7MQOY5LhusDCI+n+r7Ge+Oe4Z63VpPWSDUVRQkaLjAGDmScsUa47yfC45xUa
-         6gWHRj5T5082YnpSrRntUB6jkdXk0fFHcHgG0NMCVR5eI7gInuZ4h+gzkJGeJYOUWi/v
-         hAcCBVsIhTvSpdy0cFymOTC9YRYKHyAtnUccsxy51LhgB8L3rvhuoSqM5BGmF3IXQHK6
-         N4rP0zkqwF2gOy/KE1iPv1RaTuaThL+1aHrVxz3YHpvR6KP44RE49MFuOzwElSrTUcLc
-         hA7Q==
+        bh=y0ahDRFC/3Q7qR/4pncWBYL6n2VeNOiZy0IEFIGcsCs=;
+        b=Sxgx5AhPH/yjsjEtwpk+MVXHbC9odivNc66nZtcwyssOh+TosOm+Q2q60U9oQbmlW6
+         ItbY8A1ckyePxi0mADPPdrVc4VfZccPJUKC6dQeSStoZ89XYj9x3ekAU9ijp7KcVjQBC
+         PT7aW35oFcAcBs+yF/P0umEjJc0miesGcB3i98gkYkdERsPTnKgv4ZflDPjMpIETjUrR
+         0Lwm6y23YhIYnWk5EDWb6OIQ9fNBrO2VBKU5jNatLvfP0C3EpTwoLRVdaHIxFnByLwxo
+         Izj8NfTiUbkC83R6l1YDB0SgMZkG2TDAJmQY1Tjf7joh4lR3OUnnDsgmYQGuWKpIP4k2
+         WP7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028046; x=1796632846;
+        d=1e100.net; s=20260707; t=1796028103; x=1796632903;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VtFyPryp1qYq8DhGwyzsmTf1XddRlu6e54Ss9WJo0kU=;
-        b=cTW+xn215KPnk75z/vN0xmtrK4BWamNk03S6fJMHWAuXeHU0wz2sO5zaQQIpdbgGnN
-         dMZHCJxssReNQMpQET3ehu483NclJafOY5fxxml4SAKLxHtQboXF/D3Cxjzm+W9sy1FL
-         1FathU4OTUpF8Ly9ONTds79Fh34vEt5E5e03/SV2oOI86KeWjrtK+tQcXEPijihpD2sG
-         qGssRDKPsa05UIjsdA5sqrCgREe4r6bUwSATSJ+/O/n3pY5f9BgKdMzXkf4mnyjrSXv4
-         PmtyOVQvHjneSa1+QDq3hYycO3hl83QcZZMhYNJ8yX86GHXF/FekM9WV5cd12Txr193Z
-         zw3Q==
-X-Gm-Message-State: APuU4Z93h7hTG4fYLou7E5rZ4DR7yzFhgp+3+tZ7vVZmzStICrdQ3HPV
-	ideKuSmJVNzY0XzKjpSN+aXAmGN6R3sGaagiLOF5U9fqjlB4zI5h45ZOj/0BdrzRkQ==
-X-Gm-Gg: AZFdTZcMyIXHrLswnt6sR+dv6hRpJrtRRXX+k+h9LfT51DRPZ/+ZecnYWSIfEeiMPOn
-	MCYg/HG8E+MsWGUTUr640XLID9o2Ow+m6NmkKa8XHGVrEsK6jwUjVpulUjWwQJROtO81rRru5+I
-	JoecDOXuyfML66nRfZ7qAX/mAOnKw1/UQLkRM2C/vNiu0OXxyjRyw3vKg4r2ERod8ruSwZH2REw
-	ZbUF1bx21wbuX9zUd1erDAY4yMJCz11dDV7Qy12W+T+ca7f4eS0uQyEICNn/GMyCgw05Cmqmd9o
-	ms0PZflk/EP8V+RieOpQRz6aFuq5CE74D6KepRoI1UjYWCpISJHa4kneWm1mkGh1S9P88APNGBC
-	MSIXslJj6m5VBR/bZeNY+j8QEwsLgfbxKaQxZNbNie/xo8fVPELkYHVxXd9eFlZC4KofgjUsKo0
-	eYfQb48TMDwc0bV7hf6wAar7fGnpXvPVZuCkd0RsaYYGDTSBHJLeIiGb67cbwrZSneuTrU59G91
-	0TBsyPculp6xAkIJmyuxVnaz0d7QqFmzDr4giNaQJWsoY2GdJVsLZVjmYUy9pB4p+bF1A07Rs9o
-	TieTIqnbyEZV7+3czavLrQauFUy8t2zFyeFLCwSXNhJsOLcxWPiJc8mAeXCnGdQ6XHObhKNQZ9K
-	eNFjVszdilmxYSTVtAB8+JsSssQRGOiVbkAgWRho+
-X-Received: by 2002:a5d:5c89:0:b0:4b8:6c3e:95e9 with SMTP id ffacd0b85a97d-4b86c3e97a1mr35849901f8f.28.1796028042153;
-        Mon, 30 Nov 2026 00:40:42 -0800 (PST)
-Message-ID: <25ebb992-8372-4ddb-85f5-4fc66125302b@suse.com>
-Date: Mon, 30 Nov 2026 09:40:41 +0100
+        bh=y0ahDRFC/3Q7qR/4pncWBYL6n2VeNOiZy0IEFIGcsCs=;
+        b=B7uNz0otReLbyrf4xCXU6Viid+giMERG/kL9sgdISLT+uYMLmZUpofryeioYLPQRpg
+         9OGl47/oS03TRAP4JlKV4DeLL2oXqksQCmBMPKSSbfjeeSX/mCM5D35mZOetfUxbcdJF
+         6qRp3KuBxO5UszHE/EF06F+5lAHVHlJtjQ0oWhAvXhUXb1f+Ytj0pihTYt1frmjcxEyo
+         9OBCNWqFreqXsaBnjP33GddJ1ohWeScqrxfNenL/T7qGG4lUcNFuSca19wKWmNW2PG/p
+         5PQTU53CMyFJiu1CXxl6Le490xpPQELAKAHwVx5J9zdG6wXx0I0ONLPCWGvDvPtole7Y
+         4Z7Q==
+X-Gm-Message-State: APuU4Z9uTlgSGbK/tL+tOTr6ST/JpHA/EXjwqUsMYPHolaxIUcZm82Y6
+	pUCT+ZqypDj3jcPkCDSAOMND/JS9W1u5YfFsyDoaE6WXhsiG2arGrOAYg0UEQrc8Bg==
+X-Gm-Gg: AZFdTZcoSLw/JIUtuRIx+cJll78ngqLWovcplateoC6sIr7g8vfv1tyS23QlUAQg2hj
+	nVFfYSDU4XepENYyKH3jFdi2x+0maHWbIpYAND2O/0s995EibQvQCZCgiHwNHKJ+UFWkZYBlLZo
+	8JlXGChdmO62o/zHSxiEnhvNoMmyDvOXEevXkq8mWG2NUhNwsyit86b/uIjlYE+g/OgXt41h+7O
+	NAcPS4lSrhkbvUM0/ZX0tPcyuuUT5IzNfn4fH/qcMBlPTX4bHS33J8122saneVqQA72Vmv78Smk
+	aXDnbZNMS6uKKmGyh9fyogexCIRncjkp3m+Jl3BqV+VSFbeGQ9TLPKcMyFELvs+mEN6fsw7j5TW
+	zvMfWOvh3AKRNQY3GYUMTVR6TCjl9KTE6g+fnD2Kae1FvrozW5n+YiLMlDKEWz2yHmowNGpJr6U
+	iwSNSGi6lbuul9eHbqViZywxi2xOecx6oYm1Yh4dm332XvG/eMb14/Q5n+nmHn87EfRNdU02mHy
+	xQ72TK7WGAvG7MOgDf+PYLPbc7nUmYmoVRVVLcsqS70yEf+4pOhFSzgKh/oDhyClDJaNdGRxPyF
+	E5s9gyxwp6wiJvAUTolY3kTLo2C28quL3hXk6YRR+FIAsYXx3How9tUI30aV5gUrGl8ZEEWVH4e
+	jbthAv7Q7ma0taTrmoA==
+X-Received: by 2002:a05:600c:8b2b:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbc0b76e34mr93406185e9.2.1796028102686;
+        Mon, 30 Nov 2026 00:41:42 -0800 (PST)
+Message-ID: <5401be30-44b0-4832-90e7-630466a06b08@suse.com>
+Date: Mon, 30 Nov 2026 09:41:41 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 05/42] xen/riscv: build the target hart index via
- aplic_hart_index()
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>,
- Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Subject: Re: [PATCH v4 06/42] xen/riscv: introduce CPU_NONE
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 Cc: xen-devel@lists.xenproject.org,
  Romain Caritey <Romain.Caritey@microchip.com>,
  Alistair Francis <alistair.francis@wdc.com>,
@@ -108,10 +105,11 @@ Cc: xen-devel@lists.xenproject.org,
  Anthony PERARD <anthony.perard@vates.tech>,
  Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>
+ Stefano Stabellini <sstabellini@kernel.org>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>
 References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <c190e50262ea2b4987bc66c1ed324ac6bb9c03ef.1794562488.git.oleksii.kurochko@gmail.com>
- <1795795227.8631fc262581453bbf619ec5b2062170.1a21dbc95100004767@vates.tech>
+ <a51aa4f8b8dc9b4b3d70440b546ee802510dda00.1794562488.git.oleksii.kurochko@gmail.com>
+ <1795795698.8631fc262581453bbf619ec5b2062170.1a21dc3c11d0004767@vates.tech>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -137,12 +135,12 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <1795795227.8631fc262581453bbf619ec5b2062170.1a21dbc95100004767@vates.tech>
+In-Reply-To: <1795795698.8631fc262581453bbf619ec5b2062170.1a21dc3c11d0004767@vates.tech>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-4011c0/1796028046-51AC4CFC-8425151D/0/0
-X-purgate-type: clean
-X-purgate-size: 1469
+X-purgate-ID: tlsNG-ebf023/1796028103-530CDB50-9FFC18FA/10/73395122804
+X-purgate-type: spam
+X-purgate-size: 1052
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
@@ -151,38 +149,26 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 27.11.2026 17:00, Baptiste Le Duc wrote:
->> [ ... 129 lines skipped ... ]
->> +static unsigned long aplic_hart_index(unsigned int cpu)
->> +{
->> +    const struct imsic_config *imsic = imsic_get_config();
->> +    const struct imsic_msi *msi = &imsic->msi[cpu];
->> +    /* Low Hart Index Shift */
->> +    unsigned int lhxs = imsic->guest_index_bits;
->> +    /* Low Hart Index Width */
->> +    unsigned int lhxw = imsic->hart_index_bits;
->> +    /* High Hart Index Width */
->> +    unsigned int hhxw = imsic->group_index_bits;
->> +    /* High Hart Index Shift */
->> +    unsigned int hhxs =
->> +        imsic->group_index_shift - APLIC_xMSICFGADDR_PPN_SHIFT * 2;
->> +    /*
->> +     * msi->base_addr is the base of the MMIO regset this CPU's interrupt
->> +     * files live in, and one regset can cover several harts; msi->offset
->> +     * selects this CPU's block inside it. The hart index bits are part of
-> Very small nit: too keep being consistant with above wording and with
-> the spec, it should be better to use "The Hart Index bits are...." to
-> not confuse with "h" again...
+On 27.11.2026 17:08, Baptiste Le Duc wrote:
+> On Fri, 13 Nov 2026 16:48:27 +0100, Oleksii Kurochko <oleksii.kurochko@gmail.com> wrote:
+>> Introduce CPU_NONE, a CPU number which doesn't identify any physical
+>> CPU, to be used wherever a pCPU has to be recorded but there may be
+>> none.
+>>
+>> NR_CPUS has been used for that so far: hartid_to_cpuid() returns it for
+>> a hart Xen doesn't know, pcpu_info[] uses it for an entry whose
+>> processor_id isn't valid yet, and vsfile_cpu in struct vimsic_state,
+>> which records the pCPU whose h/w guest interrupt file backs the vCPU's
+>> IMSIC VS-file, uses it to mean that no h/w guest interrupt file is
+>> attached. NR_CPUS is however the number of possible CPUs, i.e. an upper
+>> bound, and a comparison against it reads like a range check rather than
+>> like a test for "no pCPU". Use CPU_NONE in all these places instead,
+>> which states that meaning explicitly.
+>>
+>> [...]
 > 
-> I think it doesn't need an extra version. Jan, if you acked this patch,
-> could you please do it while commiting?
-
-Sure, I can make that adjustment; it's not quite clear to me though where
-the possible confusion lies. Oleksii, thoughts?
-
 > Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
 Acked-by: Jan Beulich <jbeulich@suse.com>
 
-Jan
 
