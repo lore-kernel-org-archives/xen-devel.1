@@ -2,46 +2,56 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D681606A69F
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EE7606A31C
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:36:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=eSomh2GB
-Received: from list by lists.xenproject.org with outflank-mailman.1507966.1701021 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qs8xtZgv;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QVhfigOW
+Received: from list by lists.xenproject.org with outflank-mailman.1507975.1701031 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY3MX-0004JO-Gc; Mon, 30 Nov 2026 15:32:17 +0000
+	id 1xY3QE-00051u-Vs; Mon, 30 Nov 2026 15:36:06 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507966.1701021; Mon, 30 Nov 2026 15:32:17 +0000
+Received: by outflank-mailman (output) from mailman id 1507975.1701031; Mon, 30 Nov 2026 15:36:06 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY3MX-0004JG-DS; Mon, 30 Nov 2026 15:32:17 +0000
-Received: by outflank-mailman (input) for mailman id 1507966;
- Mon, 30 Nov 2026 15:32:15 +0000
+	id 1xY3QE-00051n-Sc; Mon, 30 Nov 2026 15:36:06 +0000
+Received: by outflank-mailman (input) for mailman id 1507975;
+ Mon, 30 Nov 2026 15:36:06 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xY3MV-0004Hz-57
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 15:32:15 +0000
+ (envelope-from <philmd@oss.qualcomm.com>) id 1xY3QE-00051h-6R
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 15:36:06 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY3MU-001TLh-99
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 16:32:14 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xY3QD-001U68-Ik
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 16:36:05 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b0d96fb-e002-0a2a0a5209dd-0a2a45028938-8
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:32:14 +0100
-Received: from [209.85.128.42] (helo=mail-wm1-f42.google.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b0d96fe-4900-0a2a45020019-d155802ad545-3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:32:14 +0100
-Received: by mail-wm1-f42.google.com with SMTP id
- 5b1f17b1804b1-4a2000d5fb1so62522045e9.1
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 07:32:14 -0800 (PST)
-Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
- [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb884911e3sm1156151455e9.6.2026.11.30.07.32.12
+ (envelope-from <philmd@oss.qualcomm.com>)
+ id 6b0d97dc-bab6-0a2a0a5309dd-0a2a450c95f0-26
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:36:05 +0100
+Received: from [205.220.168.131] (helo=mx0a-0031df01.pphosted.com)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <philmd@oss.qualcomm.com>)
+ id 6b0d97e2-f479-0a2a450c0019-cddca8834f3a-3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:36:04 +0100
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUD8Oi03703857
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 15:36:02 GMT
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j97xyh1wr-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 15:36:02 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id
+ 00721157ae682-8b4d1e90b9eso85836117b3.3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 07:36:01 -0800 (PST)
+Received: from [192.168.1.14] (alyon-655-1-564-32.w80-9.abo.wanadoo.fr.
+ [80.9.105.32]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4b33a596f9csm35955926f8f.12.2026.11.30.07.35.58
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 07:32:13 -0800 (PST)
+ Mon, 30 Nov 2026 07:35:59 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,230 +60,194 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:Autocrypt:Subject:From:Cc:To:Content-Language:User-Agent:MIME-Version:Date:Message-ID"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=qcppdkim1 header.d=qualcomm.com header.i="@qualcomm.com" header.h="Cc:Content-Transfer-Encoding:Content-Type:Date:From:In-Reply-To:Message-ID:MIME-Version:References:Subject:To"; dkim=pass header.s=google header.d=oss.qualcomm.com header.i="@oss.qualcomm.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Content-Language:From:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	aHzH9kB5DMEQVLKJAMWsFbhdd1dYL0H04lY4SAL9z0E=; b=Qs8xtZgv3oucQ3y2
+	pYoOlzSs/t9yEa1o8HPOu3sA0GIDuQYuKueW+pRb2FohliMr4sLhuTXo/G/O9otv
+	UDkqCuArqoFSu9iTLcw5hTqmRpP0/dwFY1Km3AVnhozN3Mnx/Hy2RteJwJxzXCyj
+	y6PC/ydLsMJpO/sbUeW3Lh+FHXy2q/9oqkm228jcz0UDERtec7t8F1xkD8Mxvo+r
+	iDRfRqhZGztCy0IyhwxIwU1rK7SK1hKeBbKTmhZK3hS/14xXb4YyXeAWSuPhHq7i
+	NtvkYUL4M1V26OeJc9kwvdqfB4z1Kdt5YGvmWE2MRIulmhzLb+5G3HI5KBeJvOnK
+	DdHVKQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796052733; x=1796657533; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
-         :content-language:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/zbsjOzKOL9wjkfC+abwHhViLwXumYbSAyfa2S3sLzg=;
-        b=eSomh2GBG//9710+gO+gTlai95c6hNk9OsS4Z83J+8y/vJyWyj66YqLfl2bOAXvaPm
-         bCMV/unY3oUYihB/hN9RJ925MF4rxcJ37Omz6gkhudOMTNv9IED9CSPtgIRnuxDPWq19
-         OquzizT/ByaKC/C04IcmJSREr0hjuxEld9WSR5GY11kYUW7hqEdM6G0EbKAg0NoX5PCP
-         5N0KXSh7c88Ybo/+k9aGQdJHku/9RuX6aQeoaUS6hQXH4boxmNUlF6VIfvyLagZSqS2O
-         jwpygZUj+JNPT6WTEtFJoKN3K+k3tU2AGCQGfczFfgfAbd4AVfKiaLsXlS2wtwL0NzMv
-         1rkQ==
+        d=oss.qualcomm.com; s=google; t=1796052961; x=1796657761; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aHzH9kB5DMEQVLKJAMWsFbhdd1dYL0H04lY4SAL9z0E=;
+        b=QVhfigOWX+pMObgzGNkX5m5uURlu9SDg+9qMDPpS9KaMUh51G3nLcwiAsljXdncQDb
+         tRThuNXu/Gfoag28o/bL5Z2a1Tzisniroa1Py0J3gPi4bUD2Ssm8kzjgTfQ0vdtQQLD0
+         29twi8iEhmb8/MohtQsroMpjMS+ljQ47FNtGv0slPS2y5JQ2yauHklMhaXISbSqvA+ye
+         tguinZgIVRpiZKCRYJVROuxV+X73OM8TWXWAc0GpcRV/hz7EOTol+atYJLZQ9Ek1ZkYi
+         qb1qcLZvkWeWd3Ib4/5g3IQUgcDNbLMUluaRJlYM6HYIFYvCKvE46vxMmuboyvncWQGo
+         CRcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052733; x=1796657533;
-        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
-         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/zbsjOzKOL9wjkfC+abwHhViLwXumYbSAyfa2S3sLzg=;
-        b=YMZRKdMN+zQR3wCZK25oTujqxnbz+n7790ohjEo3fyPUD8nXUJkfXOOLRcSvtw6x4x
-         SipCfc4jSpgEQLw2MLy0r4MFhPzinePBRrcrKdEUKFt080cig4lTjIw14I88MWey+VS/
-         0APQuczeWQcuHl0HlWqskFbptosUzOcuu2oAcdIzMbuMDULtkBrpSK4Rs+w5LpwbJgaH
-         yfNN4k5nT9JpEj1M+OB9QqigWXKO/q+Cy2lyRABhy53zUne1nXaqT4yYhuHc6tgDf6cS
-         ZumgKVV7M5HtGFROQrrpMyd6p8MKhdVFx8llKZaInbcqmCybbid9tZhj/T29kec+QODB
-         XSCA==
-X-Gm-Message-State: APuU4Z8LPyahLR31VUhfgItJjJQqwhuFkSFmT8osl1tciefin/XF5Id9
-	me6QEfPhkKewDSMzybP9mAhGUID4BiXjtamOr9z/q1VDLCIhCnk4AA1HhfY3TMAvw1iTWLq4k3x
-	t1buimA==
-X-Gm-Gg: AZFdTZdT/qAjcwRgKXE+S1XIcbA02wT2Szf2lraCWmEuF0m4yiFpaG1XOKSSJ1wF9L6
-	k2bDMdDT7F6ulNY1OuM7a4Dm3jJqPpUE9Z2wlBuzJwNnml8ly0gG5EceYXbEC26pFrUCegfsyn4
-	PJdQTX8Gx64lxtQbqmgIAVTcXxHX1kqbD8MoFeSJdBikx+OaooNP81e0xpQonnFEzRUsvCWi+Kd
-	2mKz8WFBIrSR10TeFIgH/IvP71u4eMeyA+AUqy7vmb6TUHdKupO/D+n0BS+7f77+nJWJdzLpQti
-	hrc727YizDEp7gqk27dHJ6eH1cjKGTTYdYMMy252xG4otBBYEOqFSi3k2UR7pJFnZY9puDaG01S
-	x0vi8lvABFNRmBcUqg8bcDa9tJwms4fASJ9Xin6HuDMyNJh/pjtcDEyX9NXrDraB/cp34pUxucR
-	BQAUsRwgonxZK04gpvnX7Ls8zr5v3rerVPLorYpk7C/DF9MiuBfuqQSYnMQS4OXngqqhWKbHzl8
-	ol18DL45pqUEFjknRdZWvpR3eEyTU1mA3jYcZNEp+SUp+gTQfQxNllBttLRyE0IG6LqTsFixSFB
-	zZ7AloaYDzFIHr8ZAocWreXwX2NPofBaLKnfwSD4Veursn1tRTbyYGAnDk/a7dQRcF+sbcqPkXM
-	x8WK1GAgMym2f23Jz
-X-Received: by 2002:a05:600c:1389:b0:4bb:7347:d5c0 with SMTP id 5b1f17b1804b1-4bb88826937mr630045995e9.9.1796052733506;
-        Mon, 30 Nov 2026 07:32:13 -0800 (PST)
-Message-ID: <618c6628-af3f-4362-ad2d-88680140dca4@suse.com>
-Date: Mon, 30 Nov 2026 16:32:12 +0100
+        d=1e100.net; s=20260707; t=1796052961; x=1796657761;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aHzH9kB5DMEQVLKJAMWsFbhdd1dYL0H04lY4SAL9z0E=;
+        b=gpeCsHYtjBSrDCBI6HRFcfo/rCKewJP9HC6Yxvz1pFPtePrdVTmNGE+apoN0Rv9mG7
+         pOPHaU9/7An7KAaP5rcJFmb9+g44eP7RAV69yW4UCYMACMnxKxePj30vFWNHo2gB7zsM
+         WflZNFV8WK11CiyKOrafizZclFlfGOTBzEkMsH+OaiBFdE0w5/3EBpryzwBkzidH7zn6
+         ceigLNYLR2szMX7W5VPxBvFmtkucA9oorrzWW6k3I/APfVxT12N/sHPEEXly1OsM2uHE
+         8rtgXE/WGOw0TI0gx9um2k3s73MdG355ZhsdbnKHsiJ5BzlRob3WXhpj7YCmzYOoLvoB
+         F3og==
+X-Gm-Message-State: APuU4Z9dhJ4pA6/4Tc1Vmz9qQcJQ8kk0xwB+0niECnJnfSb1Rdc00cF2
+	/uQ6T/mDkGfiASNgr4PlmW1sTZTpTcMfOCO2TJo3RXICHh7nd8me7+VqPIQRM94wWkXqelX8RFR
+	dnY/qj9ILUv9R/w8J+1EVqoowTGnsv+a+IfdFpacgE5NSy+2moa3DQZBfqawWSlCl/DNNkQ==
+X-Gm-Gg: AZFdTZeTkXu6skMGsdgxXlnbJFSjmQ6sxhH0vyK6eNdHV6RCSX5aos+yYAagmuOhqqh
+	2K6U5TEFnAlgcv9pYv8/7z25aa56gCtV0XiVQIQ9bYsrjs0yj3w7h5ykFAo/+esCz+CB50HxpT+
+	yXQiRWMTStxYoq2f/7MzGv6FRi7U1KooLUSSzowhyN0IgdyOghAoUGm/dJ+9DQRbqJKUjFb9IIt
+	+dFl5zUt7jGEEYtUw6hrONTboHi+Lg+XPDLYxPZVPzyhfoBIBhCw4HUr89SnvM5inTuq96nla6E
+	7mZCWYgcW2vigvILt0B40s7Q0Us0lpNacQ5ADLhDOTRXMMy8s1LJ3EYxfxvsWI9JMlyIaQYviR0
+	//oeNU5BUobcU5kpTiP4F2o+erD8q2gbAgykSbkAgaQU40sgb8+fMXgjVM4Ts1T/v3ttECeuNt0
+	z9RTwhQILSxZ/+gCfDKMaXWj8ksbIt2Qs=
+X-Received: by 2002:a05:690c:dc6:b0:8b4:dc5f:a85a with SMTP id 00721157ae682-8b52051ccebmr148871457b3.63.1796052960965;
+        Mon, 30 Nov 2026 07:36:00 -0800 (PST)
+X-Received: by 2002:a05:690c:dc6:b0:8b4:dc5f:a85a with SMTP id 00721157ae682-8b52051ccebmr148871137b3.63.1796052960326;
+        Mon, 30 Nov 2026 07:36:00 -0800 (PST)
+Message-ID: <49dc9367-034d-4370-bd02-7d3a92c17795@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 16:35:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 00/21] xen queue
+To: David Woodhouse <dwmw2@infradead.org>, qemu-devel@nongnu.org
+Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
+        Paolo Bonzini <pbonzini@redhat.com>,
+        Peter Maydell
+ <peter.maydell@linaro.org>, Paul Durrant <paul@xen.org>,
+        Stefano Stabellini <sstabellini@kernel.org>,
+        Anthony PERARD <anthony@xenproject.org>,
+        "Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
+        "Michael S . Tsirkin" <mst@redhat.com>,
+        Richard Henderson <richard.henderson@linaro.org>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
+        Jason Wang <jasowangio@gmail.com>,
+        =?UTF-8?Q?Alex_Benn=C3=A9e?=
+ <alex.bennee@linaro.org>,
+        Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
+        Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>
+References: <20261130143619.219423-1-dwmw2@infradead.org>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
 Content-Language: en-US
-To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>
-From: Jan Beulich <jbeulich@suse.com>
-Subject: [PATCH v6] x86: prefer shadow stack for producing call traces
-Autocrypt: addr=jbeulich@suse.com; keydata=
- xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
- hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
- 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
- /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
- O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
- MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
- nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
- 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
- Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
- AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
- e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
- hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
- IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
- FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
- t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
- AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
- HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
- mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
- m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
- EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
- wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
- nAuWpQkjM1ASeQwSHEeAWPgskBQL
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-720697/1796052734-F07856C6-6704A285/0/0
+In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX0S8L9vVxsl5I
+ SGvfzDUWJ74iWHvOLWbVfDPQdFXXtRoHIZmtePXuy2ep6gcJMwssiUpffkDwMhze38sDgLcdNoR
+ AUVh3TcuIOsfgRimStBzf+U0nTHzDGjizwp+qG3yImyQwXoP6HRkEljENG0qxqcxFnRqjD9yMdP
+ lI/sWUkPQyjOOOQ2qwyLYPoycpeT+RqWdwR7MM8jK8BihqMvuctMMbrjv2SWNi1XS9AQlOiNiBY
+ 3BbK2dVttkZOsURf2DIWCfVXEurFukTDt9xV7fvZ7Nq+11oqKpp+06BNLqhetcR5IMoXrQT0+Qe
+ A3mfdaK7ILEade4utjYH//AqAf2nydogPMrHnuRlWVFPhGeYrER+sBaNDOK2EgectPT3jPUDVYj
+ L2Iv8g62eMjl7msZH9Zu9D2vohLpw71RN+GgnMFirOuKI1aUU681RorOM+t+HgJjaMSrkMss2Nv
+ VW41nWyg7S16mHGIYKA==
+X-Proofpoint-ORIG-GUID: IDa_satHO7Wtch263gtQTOr2LbZrKlM0
+X-Authority-Analysis: v=2.4 cv=PscG/AM3 c=1 sm=1 tr=0 ts=6b0d97e2 cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=lZDquRDjqjh+6htrSBzAZQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=p0WdMEafAAAA:8 a=VwQbUJbxAAAA:8 a=JfrnYn6hAAAA:8 a=pBOR-ozoAAAA:8
+ a=ybZ21GXEuUM7c93FlmIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=kA6IBgd4cpdPkAWqgNAz:22 a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX06fMU8el5RFq
+ cqyYVwOHsBA0Z6MNpEBbmbgcAu206cRcNar74JhNJyNUZ4hqq1jmHkqX85LqYp2XDUKjZhTdeF5
+ b+H9erzXYNZ6nGaQeSZL60Rna4SZnUk=
+X-Proofpoint-GUID: IDa_satHO7Wtch263gtQTOr2LbZrKlM0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 lowpriorityscore=0 impostorscore=0 adultscore=0
+ clxscore=1015 spamscore=0 suspectscore=0 phishscore=0 bulkscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300062
+X-purgate-ID: tlsNG-d25034/1796052965-014C7A5B-B65D9AEF/0/0
 X-purgate-type: clean
-X-purgate-size: 5024
+X-purgate-size: 3998
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Shadow stacks contain little more than return addresses, and they in
-particular allow precise call traces also with FRAME_POINTER=n:
+On 30/11/26 15:35, David Woodhouse wrote:
+> From: David Woodhouse <dwmw@amazon.co.uk>
+> 
+> The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da88ab:
+> 
+>    Merge tag 'pbouvier/pr/fixes_11.2-20261127' of https://gitlab.com/p-b-o/qemu into staging (2026-11-29 13:42:36 -0800)
+> 
+> are available in the Git repository at:
+> 
+>    git://git.infradead.org/users/dwmw2/qemu.git tags/pull-xen-20261130-1
+> 
+> for you to fetch changes up to 48dd923e01abb4afd56dda31596455df5c5888a6:
+> 
+>    hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ (2026-11-30 13:50:20 +0000)
+> 
+> ----------------------------------------------------------------
+> KVM/Xen fixes for 11.2
+> 
+> Round up a bunch of open tickets in time for the 11.2 release. As noted in
+> https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/ I
+> used AI for almost all of this. I was hoping the policy change would go in
 
-(XEN) Xen call trace:
-(XEN)    [<ffff82d04032d730>] R extable.c#search_one_extable+0x70/0x73
-(XEN)    [<ffff82d04032d802>] C search_exception_table+0xc2/0x177
-(XEN)    [<ffff82d040358378>] C traps.c#extable_fixup.isra.0+0x18/0x6c
-(XEN)    [<ffff82d040358e3b>] C do_invalid_op+0xab/0x106
-(XEN)    [<ffff82d040201d98>] C x86_64/entry.S#handle_exception_saved+0x88/0xf4
-(XEN)    [<ffff82d07fffe044>] E <stub>
-(XEN)    [<ffff82d040412db0>] C stub_selftest+0xd0/0x168
-(XEN)    [<ffff82d0403508d6>] C setup.c#init_done+0x116/0x15a
+Should these use the AI-used-for: tag?
 
-as opposed to this counterpart (earlier during the same boot, before CET
-is enabled):
+> first, but I'm offering these for inclusion in time for 11.2 anyway.
+> 
+> Most notably, this fixes:
+> 
+>   • CVE-2026-61403: xen_xenstore get_req() copies a full header length
+>     regardless of how much was already consumed, so a guest feeding the
+>     header in two parts overshoots req_offset and the next length
+>     calculation underflows: a guest-controlled linear heap overwrite.
+>   • CVE-2026-123069: the per-vCPU Xen timers survive ACPI ejection of
+>     their vCPU, with the freed CPUState as the callback opaque.
+>   • CVE-2026-123070: PHYSDEVOP_eoi and irq_status_query index the PIRQ
+>     tables with no bounds check (OOB read).
+>   • CVE-2026-123071: the xen-console output trim underflows when the
+>     frontend sets a small enough 'limit' — up to ~2 KiB of
+>     guest-controlled bytes written *before* the buffer.
+>   • CVE-2026-123072: xen-9p-backend re-reads the guest's ring indices
+>     after validating the request, so the iovecs can reach up to 1 MiB
+>     past the end of the ring mapping (OOB read, disclosable via Twrite).
+>   • CVE-2026-123074: grant copy segments weren't validated against the
+>     page size. I don't believe this one is guest-reachable in-tree
+>     (xen-block already bounds its segments), so this is hardening to
+>     match Xen's GNTST_bad_copy_arg.
+> 
+> ----------------------------------------------------------------
+> David Woodhouse (21):
+>        hw/xen: Fix partial request header handling in emulated XenStore
+>        i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+>        i386/xen: Free Xen vCPU timers when a vCPU is destroyed
+>        hw/xen: Publish backend features before setting state to InitWait
+>        hw/i386/kvm/xen_gnttab: Fix error handling in xen_be_gnttab_map_refs()
+>        hw/xen: Validate grant copy segments against the page size
+>        hw/i386/kvm/xen_evtchn: Validate PIRQ numbers in physdev operations
+>        hw/i386/kvm/xen_evtchn: Fix off-by-one in do_remove_pci_vector()
+>        i386/xen: Don't inject event on invalid port in qmp_xen_event_inject()
+>        hw/i386/kvm/xen_evtchn: Reuse existing backend port in find_be_port()
+>        hw/i386/kvm/xen: Don't leak gnttab handle on reset
+>        hw/i386/kvm/xen_xenstore: Apply offset before truncation in xs_append_strings()
+>        hw/char/xen_console: Fix buffer trim when size exceeds twice the limit
+>        hw/9pfs/xen-9p-backend: Use validated snapshot for request iovecs
+>        hw/9pfs/xen-9p-backend: Validate the request header size field
+>        hw/9pfs/xen-9p-backend: Validate frontend-supplied connect parameters
+>        hw/9pfs/xen-9p-backend: Close event channel handle on disconnect
+>        hw/net/xen_nic: Bound the TX and RX rings' producer index
+>        hw/xen: Bound the rep count of PIO and MMIO ioreqs
+>        hw/i386/kvm/xen_evtchn: Hold port_lock for whole of bind_pirq_op
+>        hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
 
-(XEN) Xen call trace:
-(XEN)    [<ffff82d04032d730>] R extable.c#search_one_extable+0x70/0x73
-(XEN)    [<ffff82d04032d802>] S search_exception_table+0xc2/0x177
-(XEN)    [<ffff82d040358378>] S traps.c#extable_fixup.isra.0+0x18/0x6c
-(XEN)    [<ffff82d040358e3b>] S do_invalid_op+0xab/0x106
-(XEN)    [<ffff82d040201d98>] S x86_64/entry.S#handle_exception_saved+0x88/0xf4
-(XEN)    [<ffff82d040412db0>] S stub_selftest+0xd0/0x168
-(XEN)    [<ffff82d0403d0cc9>] S do_initcalls+0x29/0x38
-(XEN)    [<ffff82d04041adf2>] S __start_xen+0x1c72/0x2235
-(XEN)    [<ffff82d040288a57>] S __high_start+0xb7/0xc0
-
-(note the entirely missing entry for the stub itself [1]; sadly there are
-no stray entries there).
-
-[1] Arguably we could teach FRAME_POINTER=n traces to recognize stubs as
-    well. But not FRAME_POINTER=y ones. In fact, what's missing there
-    isn't the stub itself, but (of course) its immediate caller.
-
-Signed-off-by: Jan Beulich <jbeulich@suse.com>
----
-While the 'E' for exception frames is probably okay, I'm not overly
-happy with the 'C' (for CET). I would have preferred 'S' (for shadow),
-but we use that character already.
-
-As an alternative to suppressing output for the top level exception
-frame, adding the new code ahead of the 'R' output line (and then also
-ahead of the stack top read) could be considered.
-
-Quite likely a number of other uses of is_active_kernel_text() also want
-amending with in_stub().
----
-v6: Print stub frame entries differently.
-v3: Correct "link to other shadow stack" check. Don't log a line for the
-    (impossible) PV case. Add example stack trace to description.
-v2: IS_ENABLED() -> #ifdef. Re-base.
-
---- a/xen/arch/x86/traps.c
-+++ b/xen/arch/x86/traps.c
-@@ -48,6 +48,7 @@
- #include <asm/shared.h>
- #include <asm/shstk.h>
- #include <asm/smp.h>
-+#include <asm/stubs.h>
- #include <asm/system.h>
- #include <asm/traps.h>
- #include <asm/uaccess.h>
-@@ -705,6 +706,13 @@ static unsigned long get_stack_dump_bott
-     }
- }
- 
-+#ifdef CONFIG_XEN_SHSTK
-+static bool in_stub(unsigned long addr)
-+{
-+    return !((this_cpu(stubs.addr) ^ addr) >> STUB_BUF_SHIFT);
-+}
-+#endif
-+
- #if !defined(CONFIG_FRAME_POINTER)
- 
- /*
-@@ -797,6 +805,60 @@ static void show_trace(const struct cpu_
-          !is_active_kernel_text(tos) )
-         printk("   [<%p>] R %pS\n", _p(regs->rip), _p(regs->rip));
- 
-+#ifdef CONFIG_XEN_SHSTK
-+    if ( rdssp() != SSP_NO_SHSTK )
-+    {
-+        const unsigned long *ptr = _p(regs->entry_ssp);
-+        unsigned int n;
-+
-+        for ( n = 0; (unsigned long)ptr & (PAGE_SIZE - sizeof(*ptr)); ++n )
-+        {
-+            unsigned long val = *ptr;
-+
-+            if ( is_active_kernel_text(val) )
-+            {
-+                /* Normal return address entry.  */
-+                printk("   [<%p>] C %pS\n", _p(val), _p(val));
-+                ++ptr;
-+            }
-+            else if ( in_stub(val) )
-+            {
-+                /* Emulation stub return address entry.  */
-+                printk("   [<%p>] C <stub>\n", _p(val));
-+                ++ptr;
-+            }
-+            else if ( !((val ^ (unsigned long)ptr) >>
-+                        (PAGE_SHIFT + STACK_ORDER)) )
-+            {
-+                if ( val & (sizeof(val) - 1) )
-+                {
-+                    /* Most likely a supervisor token. */
-+                    break;
-+                }
-+
-+                /*
-+                 * Ought to be a hypervisor interruption frame.  But don't
-+                 * (re)log the current frame's %rip.
-+                 */
-+                if ( n || ptr[1] != regs->rip )
-+                {
-+                    if ( !in_stub(ptr[1]) )
-+                        printk("   [<%p>] E %pS\n", _p(ptr[1]), _p(ptr[1]));
-+                    else
-+                        printk("   [<%p>] E <stub>\n", _p(ptr[1]));
-+                }
-+                ptr = _p(val);
-+            }
-+            else /* Bogus. */
-+                break;
-+        }
-+
-+        /* Fall back to legacy stack trace if nothing was logged at all. */
-+        if ( n )
-+            return;
-+    }
-+#endif /* CONFIG_XEN_SHSTK */
-+
-     if ( fault )
-     {
-         printk("   [Fault on access]\n");
 
