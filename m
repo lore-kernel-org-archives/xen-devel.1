@@ -2,44 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBEB606A68B
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F59606A690
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:36:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=qEECvWB8
-Received: from list by lists.xenproject.org with outflank-mailman.1507748.1700840 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dMI/z9ay
+Received: from list by lists.xenproject.org with outflank-mailman.1507756.1700890 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2UZ-0001Vc-Sv; Mon, 30 Nov 2026 14:36:31 +0000
+	id 1xY2Ug-0002px-0d; Mon, 30 Nov 2026 14:36:38 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507748.1700840; Mon, 30 Nov 2026 14:36:31 +0000
+Received: by outflank-mailman (output) from mailman id 1507756.1700890; Mon, 30 Nov 2026 14:36:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2UZ-0001UD-E8; Mon, 30 Nov 2026 14:36:31 +0000
-Received: by outflank-mailman (input) for mailman id 1507748;
+	id 1xY2Uf-0002kR-8I; Mon, 30 Nov 2026 14:36:37 +0000
+Received: by outflank-mailman (input) for mailman id 1507756;
  Mon, 30 Nov 2026 14:36:27 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
  <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2UU-00007E-MA
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:26 +0000
+ id 1xY2UU-00007H-MS
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:27 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY2UT-001HWq-Vy; Mon, 30 Nov 2026 15:36:26 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xY2UT-00Aw0H-Vz; Mon, 30 Nov 2026 15:36:26 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
  <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 6b0d89e5-2eae-0a2a0a5409dd-0a2a4508d986-28
+ id 6b0d89dd-bab6-0a2a0a5309dd-0a2a450caa18-32
  for <multiple-recipients>; Mon, 30 Nov 2026 15:36:25 +0100
 Received: from [90.155.92.199] (helo=desiato.infradead.org)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
  <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 6b0d89e8-f659-0a2a45080019-5a9b5cc7c972-3
+ id 6b0d89e8-f479-0a2a450c0019-5a9b5cc7c978-3
  for <multiple-recipients>; Mon, 30 Nov 2026 15:36:25 +0100
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
  by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UQ-0000000A0xL-3R0N; Mon, 30 Nov 2026 14:36:23 +0000
+ id 1xY2UQ-0000000A0xP-3QZf; Mon, 30 Nov 2026 14:36:23 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v5o-1D4M;
+ Hat Linux)) id 1xY2UO-00000000v6J-1yIg;
  Mon, 30 Nov 2026 14:36:20 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
@@ -48,17 +48,17 @@ List-Help: <mailto:xen-devel-request@lists.xenproject.org?subject=help>
 List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=desiato.20200630 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=desiato.20200630 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description;
-	bh=Xd0/mZ3wwfyWZ5GKaJRl35wSO9Bnq7Q/swCYHsUrWHg=; b=qEECvWB8Il08zPVbrHZvFzc+Pa
-	2EztYJtW2i9aWx2ATBqPuWyuTH5Ps9mmnYrjpkxfa7XB12c/qep4tAWrLIBc3kFzKRfXB9+Z9fOjO
-	uqxWpCTqN6jg240es2KTRne3Z8pO0dfFJLe9FLKVTgQ0MGE9a256OB9uRSfb1NrFhI/qd8ABFJDYF
-	KqKLQmJRQXh/hzywiuROlpzO/G3gKjunoRtHbK+anwz6j1tXTeaM6DJUx9PzreZz0wd527DpAlyet
-	bIzrLvcOPpZ2EPLnFB5mA01UKYb7V1i2BW/+/k1pw8jYeCrhDwlBPYCe3u1YGBUeIsn4xgJU/OF8b
-	KMJ4YBKg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=3fdjt108bKWnyNfLjI4zCCQIkzjMoyKbH99X/F44oWg=; b=dMI/z9ayD7nxbG5g9yjX8p78Wu
+	M4gGyGpDupxCmnSkYYN/Rcmjq1ZTHCPpW8aCJsRzFjZATFbBRKxbcqtzcq8JZmXKGrZEVs037HRVH
+	+kX8SDLuHuctO3vwCNdrXeX14XxNtNChL04ZbM5oNwrcIEKUvVTOBjkiuelxyaI5eXqW8I8EMyM0G
+	hZLGelqPZpPgSH9awVTqheRtzM9DYD2jcs9VvCdSPnoH+pdqwEUF6b+qmIV0/78/dNn5h1NatYIPN
+	5zd2FcPkMnOsDpSw6VDrSfd0rvK2vTyTHNqY6+Qdy5o1Rkn4jTAo1h7yI7vW+EDfAMiASZbjRtMaE
+	zvibADjw==;
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
 Cc: xen-devel@lists.xenproject.org,
@@ -80,21 +80,20 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 10/21] hw/i386/kvm/xen_evtchn: Reuse existing backend port in find_be_port()
-Date: Mon, 30 Nov 2026 14:36:08 +0000
-Message-ID: <20261130143619.219423-11-dwmw2@infradead.org>
+Subject: [PULL 17/21] hw/9pfs/xen-9p-backend: Close event channel handle on disconnect
+Date: Mon, 30 Nov 2026 14:36:15 +0000
+Message-ID: <20261130143619.219423-18-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Sender: David Woodhouse <dwmw2@infradead.org>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by desiato.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-c1860d/1796049385-D795A87B-000B55E7/0/0
+X-purgate-ID: tlsNG-d25034/1796049385-010C9A5B-466B5528/0/0
 X-purgate-type: clean
-X-purgate-size: 1559
+X-purgate-size: 1367
 X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -105,42 +104,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-After a guest soft reset, close_port() clears only the guest side of an
-interdomain port; the backend handle still owns its be_handles[] slot.
-Binding again then allocated a fresh slot each time, leaking the old
-one — and leaving a dangling entry if the handle is later closed. Reuse
-the slot the handle already owns.
+Disconnect only unbound the port, then dropped the pointer, leaking the
+handle and its file descriptor on every disconnect/reconnect cycle.
+Close the handle; closing also unbinds.
 
-Fixes: 794fba23a53a ("hw/xen: Add backend implementation of interdomain event channel support")
+Fixes: b37eeb020123 ("xen/9pfs: introduce Xen 9pfs backend")
 Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/i386/kvm/xen_evtchn.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ hw/9pfs/xen-9p-backend.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
-index 7fd8c3f318..e2803cad0a 100644
---- a/hw/i386/kvm/xen_evtchn.c
-+++ b/hw/i386/kvm/xen_evtchn.c
-@@ -2052,6 +2052,16 @@ static int find_be_port(XenEvtchnState *s, struct xenevtchn_handle *xc)
- {
-     int i;
- 
-+    /*
-+     * A handle may still own a backend port from before a guest soft reset;
-+     * close_port() clears only the guest side. Reuse it rather than leaking
-+     * the old slot and allocating a second one.
-+     */
-+    if (xc->be_port && xc->be_port < EVTCHN_2L_NR_CHANNELS &&
-+        s->be_handles[xc->be_port] == xc) {
-+        return xc->be_port;
-+    }
-+
-     for (i = 1; i < EVTCHN_2L_NR_CHANNELS; i++) {
-         if (!s->be_handles[i]) {
-             s->be_handles[i] = xc;
+diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
+index 6e26a445a0..612f19c45c 100644
+--- a/hw/9pfs/xen-9p-backend.c
++++ b/hw/9pfs/xen-9p-backend.c
+@@ -392,8 +392,7 @@ static void xen_9pfs_disconnect(struct XenLegacyDevice *xendev)
+         if (xen_9pdev->rings[i].evtchndev != NULL) {
+             qemu_set_fd_handler(qemu_xen_evtchn_fd(xen_9pdev->rings[i].evtchndev),
+                                 NULL, NULL, NULL);
+-            qemu_xen_evtchn_unbind(xen_9pdev->rings[i].evtchndev,
+-                                   xen_9pdev->rings[i].local_port);
++            qemu_xen_evtchn_close(xen_9pdev->rings[i].evtchndev);
+             xen_9pdev->rings[i].evtchndev = NULL;
+         }
+         if (xen_9pdev->rings[i].data != NULL) {
 -- 
 2.55.0
 
