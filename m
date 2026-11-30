@@ -2,45 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0A1606A68D
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:37:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39381606A32D
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PlKYEyTF
-Received: from list by lists.xenproject.org with outflank-mailman.1507793.1700939 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=ha09dheV
+Received: from list by lists.xenproject.org with outflank-mailman.1507895.1700955 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2Ut-0005S5-HT; Mon, 30 Nov 2026 14:36:51 +0000
+	id 1xY2VW-00013M-0B; Mon, 30 Nov 2026 14:37:30 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507793.1700939; Mon, 30 Nov 2026 14:36:51 +0000
+Received: by outflank-mailman (output) from mailman id 1507895.1700955; Mon, 30 Nov 2026 14:37:29 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2Us-0005Pl-QS; Mon, 30 Nov 2026 14:36:50 +0000
-Received: by outflank-mailman (input) for mailman id 1507793;
- Mon, 30 Nov 2026 14:36:48 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xY2VV-00013F-Ss; Mon, 30 Nov 2026 14:37:29 +0000
+Received: by outflank-mailman (input) for mailman id 1507895;
+ Mon, 30 Nov 2026 14:37:29 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2Uq-00053v-2w
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:48 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a22ce39f250009157@swg.vates.tech>)
+ id 1xY2VV-00012c-8J
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:37:29 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY2Up-001Han-FB; Mon, 30 Nov 2026 15:36:47 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xY2VU-004UHH-Kq
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 15:37:28 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 6b0d89e8-bab6-0a2a0a5309dd-0a2a450b94d0-34
- for <multiple-recipients>; Mon, 30 Nov 2026 15:36:47 +0100
-Received: from [90.155.92.199] (helo=desiato.infradead.org)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a22ce39f250009157@swg.vates.tech>)
+ id 6b0d8a28-2eae-0a2a0a5409dd-0a2a450ad1ee-0
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 15:37:28 +0100
+Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 6b0d89fe-b7e8-0a2a450b0019-5a9b5cc7e0b8-3
- for <multiple-recipients>; Mon, 30 Nov 2026 15:36:47 +0100
-Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
- by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UQ-0000000A0xR-3RHY; Mon, 30 Nov 2026 14:36:41 +0000
-Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v6R-2AGE;
- Mon, 30 Nov 2026 14:36:20 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a22ce39f250009157@swg.vates.tech>)
+ id 6b0d8a28-f2d2-0a2a450a0019-b9ff1c228c31-3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 15:37:28 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a22ce39f250009157.005 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 30 Nov 2026 14:37:24 +0000
+Received: from localhost.localdomain (88-188-240-210.subs.proxad.net
+ [88.188.240.210]) (Authenticated sender: teddy.astie)
+ by mail2.vates.fr (Postfix) with ESMTPSA id D105981EAA;
+ Mon, 30 Nov 2026 15:37:23 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -48,123 +52,119 @@ List-Help: <mailto:xen-devel-request@lists.xenproject.org?subject=help>
 List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=desiato.20200630 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=m0pG+zdvTMSDubomWdmvDkWfmOKXILHvEY7ZVCBOEg0=; b=PlKYEyTFKPwRFKMTglOegL087T
-	xZD1Z+9sVNncYLuqW9CDjhoave6KwvAGT3ET1FpsP88C60Efs932J+9aeXM4sldti/Wr3d/P7fEUU
-	wL4gZpEGiCTYr7JefkCC07rnxag7lLt39Yg/BH9p+u1n81ESBHC+IX2wcxA4b/UoYg0IoSlFZLY0C
-	3yIX7U5VGX5DJvD62+Z7U+fsNl9+qoVajgiUSr9OmXO07M5IzHiNtxhHD1URiSLzO+vasUU3HGs7/
-	srJOL4d39XLwcayXn9/U/CH8VY5jLEGRy8y3XiM5uPvklqhPQX9lnkPXaHOS0Tvba6ePs2dlfc1wU
-	2Ldu2uJA==;
-From: David Woodhouse <dwmw2@infradead.org>
-To: qemu-devel@nongnu.org
-Cc: xen-devel@lists.xenproject.org,
-	kvm@vger.kernel.org,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Peter Maydell <peter.maydell@linaro.org>,
-	Paul Durrant <paul@xen.org>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Anthony PERARD <anthony@xenproject.org>,
-	"Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Marcelo Tosatti <mtosatti@redhat.com>,
-	=?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
-	=?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
-	Hui Peng <benquike@gmail.com>,
-	Mark Syms <mark.syms@citrix.com>,
-	Feifan Qian <bea1e@proton.me>,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 19/21] hw/xen: Bound the rep count of PIO and MMIO ioreqs
-Date: Mon, 30 Nov 2026 14:36:17 +0000
-Message-ID: <20261130143619.219423-20-dwmw2@infradead.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
-References: <20261130143619.219423-1-dwmw2@infradead.org>
+Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=S++MiBsOV5C73GqXNWYNAD5AAS17rclPh4Ck531TUe4=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
+ b=ha09dheVAeC3LD9rKNajGiyDsq0rmtMe8KbG51vAGec/3/Si3k1B0AJiEX0vBdWGMjGD4TXHC
+ HQaICNeOpt7yUol7S0Ui8mc1/uuZsokfWxaxbWlcwvuiMsDPU5Ds/QxUdkT65zTAEbqPHSSix8R
+ ipK2SX+nju1W8NAYIgRqRE4cZi1/ftF7s0Y2YbAroDoEEkqyWx5PDiKdonOUfe5VGYSPeeE2Myi
+ 2KMRqK7swWpqucaWQ6ajum0nBCZq7BcMmgo1+4WUiaCgsdlQJFQBHook/uo5cBlXgwdK0GZDCay
+ 0h4NOdM1q3HLOsYTlF+oAoxdfkMYAFdLWiZj9Btn46jQ==
+X-Zone-Loop: 645658de37514d44b54c32e74671deee795d1897c4e7
+x-campaign-type: default
+x-transaction-id: cb77761a-ae23-4ee6-ac98-2138be59ef74
+x-swg-uid: 01-4fac8d51-13d4-447a-948a-cc06f4704cd7
+X-Mailer: Sweego
+Message-ID:
+ <1796049444.8631fc262581453bbf619ec5b2062170.1a22ce39f250009157@vates.tech>
+x-swg-bid: 1796049444.8631fc262581453bbf619ec5b2062170.1a22ce39f250009157
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+From: Teddy Astie <teddy.astie@vates.tech>
+To: xen-devel@lists.xenproject.org,
+	x86@kernel.org
+Cc: Teddy Astie <teddy.astie@vates.tech>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Juergen Gross <jgross@suse.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Subject: [RFC PATCH 1/5] x86/xen: Fill basic CPUID information early on PV boot
+Date: Mon, 30 Nov 2026 15:36:46 +0100
+In-Reply-To: <1796049266.8631fc262581453bbf619ec5b2062170.1a22ce0e79a0009157@vates.tech>
+References: <1796049266.8631fc262581453bbf619ec5b2062170.1a22ce0e79a0009157@vates.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Sender: David Woodhouse <dwmw2@infradead.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by desiato.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-42698a/1796049407-AACDF9EA-20DEBFB1/0/0
+X-BM-Disclaimer: Yes
+Content-Type: multipart/alternative; boundary="-=Part.271.96427684530085f2.1a22ce39ce9.153f9439d1e18f48=-"
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1796049444074
+X-purgate-ID: tlsNG-4011c0/1796049448-5ABD8CFC-D9283B72/0/0
 X-purgate-type: clean
-X-purgate-size: 2645
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 2167
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+---=Part.271.96427684530085f2.1a22ce39ce9.153f9439d1e18f48=-
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-cpu_ioreq_pio() and cpu_ioreq_move() iterated req->count times with no
-upper bound, so a count of UINT32_MAX kept the vCPU handler thread
-spinning through four billion iterations. Xen's instruction emulator
-clips a rep batch to at most 4096 repetitions (hvmemul_virtual_to_linear()
-and hvmemul_linear_to_phys() both apply that bound before an ioreq is
-sent), so reject larger counts as malformed, and reject a zero size, as
-the other framing checks here already do.
+xen_start_kernel() scans the CPUID leaves and calls get_cpu_cap() to
+know whether NX is supported, but cpu_detect() is never called before,
+so boot_cpu_data=2Ecpuid_level is still 0 at that point=2E As a result,
+get_cpu_cap() skips all the standard leaves (0x1, 0x7, =2E=2E=2E) and only
+the extended ones are filled (which happens to be enough for NX)=2E
 
-Fixes: 9ce94e7c8a99 ("xen: Initialize event channels and io rings")
-Reported-by: Feifan Qian <bea1e@proton.me>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3756
-Reviewed-by: Paul Durrant <paul@xen.org>
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+Anything checking a standard leaf feature before early_cpu_init() thus
+sees it as missing=2E E=2Eg=2E kaslr_get_random_long() concludes that neit=
+her
+RDRAND nor the TSC is available and falls back to reading the i8254 by
+port I/O, which faults in a PV guest that early (no I/O privilege yet)=2E
+
+Call cpu_detect() before get_cpu_cap(), like early_identify_cpu() does,
+so that boot_cpu_data reflects the actual CPU features=2E
+
+Signed-off-by: Teddy Astie <teddy=2Eastie@vates=2Etech>
+Assisted-by: LLM
 ---
- hw/xen/xen-hvm-common.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+CC: Thomas Gleixner <tglx@kernel=2Eorg>
+CC: Ingo Molnar <mingo@redhat=2Ecom>
+CC: Borislav Petkov <bp@alien8=2Ede>
+CC: Dave Hansen <dave=2Ehansen@linux=2Eintel=2Ecom>
+CC: "H=2E Peter Anvin" <hpa@zytor=2Ecom>
+CC: Juergen Gross <jgross@suse=2Ecom>
+CC: Boris Ostrovsky <boris=2Eostrovsky@oracle=2Ecom>
 
-diff --git a/hw/xen/xen-hvm-common.c b/hw/xen/xen-hvm-common.c
-index 62d88804c4..48ce655448 100644
---- a/hw/xen/xen-hvm-common.c
-+++ b/hw/xen/xen-hvm-common.c
-@@ -321,10 +321,20 @@ void cpu_ioreq_pio(ioreq_t *req)
-     trace_cpu_ioreq_pio(req, req->dir, req->df, req->data_is_ptr, req->addr,
-                          req->data, req->count, req->size);
- 
--    if (req->size > sizeof(uint32_t)) {
-+    if (req->size == 0 || req->size > sizeof(uint32_t)) {
-         hw_error("PIO: bad size (%u)", req->size);
-     }
- 
-+    /*
-+     * Xen's instruction emulator clips a rep batch to at most 4096
-+     * repetitions (hvmemul_virtual_to_linear(), hvmemul_linear_to_phys()),
-+     * so the count of a well-formed ioreq is bounded. Don't spin for
-+     * 2^32 iterations on a corrupted one.
-+     */
-+    if (req->data_is_ptr && req->count > 4096) {
-+        hw_error("PIO: bad count (%u)", req->count);
-+    }
-+
-     if (req->dir == IOREQ_READ) {
-         if (!req->data_is_ptr) {
-             req->data = do_inp(req->addr, req->size);
-@@ -361,10 +371,15 @@ static void cpu_ioreq_move(ioreq_t *req)
-     trace_cpu_ioreq_move(req, req->dir, req->df, req->data_is_ptr, req->addr,
-                          req->data, req->count, req->size);
- 
--    if (req->size > sizeof(req->data)) {
-+    if (req->size == 0 || req->size > sizeof(req->data)) {
-         hw_error("MMIO: bad size (%u)", req->size);
-     }
- 
-+    /* As for PIO: Xen clips a rep batch to at most 4096 repetitions. */
-+    if (req->count > 4096) {
-+        hw_error("MMIO: bad count (%u)", req->count);
-+    }
-+
-     if (!req->data_is_ptr) {
-         if (req->dir == IOREQ_READ) {
-             for (i = 0; i < req->count; i++) {
+I'm a bit surprised that we still check for TSC in KASLR despite 111cbb459=
+6e3=2E
+---
+ arch/x86/xen/enlighten_pv=2Ec | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/x86/xen/enlighten_pv=2Ec b/arch/x86/xen/enlighten_pv=2Ec
+index c5117a7730d6=2E=2E4a37d493f57c 100644
+--- a/arch/x86/xen/enlighten_pv=2Ec
++++ b/arch/x86/xen/enlighten_pv=2Ec
+@@ -1424,6 +1424,7 @@ asmlinkage __visible void __init xen_start_kernel(st=
+ruct start_info *si)
+=20
+ 	/* Work out if we support NX */
+ 	cpuid_scan_cpu(&boot_cpu_data);
++	cpu_detect(&boot_cpu_data);
+ 	get_cpu_cap(&boot_cpu_data);
+ 	x86_configure_nx();
+=20
+--=20
+2=2E56=2E1
+
+
+
 -- 
-2.55.0
+Teddy Astie | Vates XCP-ng Developer
 
+XCP-ng & Xen Orchestra - Vates s=
+olutions
+
+web: https://vates=2Etech
+---=Part.271.96427684530085f2.1a22ce39ce9.153f9439d1e18f48=---
 
