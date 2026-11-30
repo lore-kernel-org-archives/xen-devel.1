@@ -2,56 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EE7606A31C
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0365E606A31C
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:04:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qs8xtZgv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QVhfigOW
-Received: from list by lists.xenproject.org with outflank-mailman.1507975.1701031 (Exim 4.92)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=NLsRiH6Z
+Received: from list by lists.xenproject.org with outflank-mailman.1507993.1701038 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY3QE-00051u-Vs; Mon, 30 Nov 2026 15:36:06 +0000
+	id 1xY3rR-0002Uz-90; Mon, 30 Nov 2026 16:04:13 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507975.1701031; Mon, 30 Nov 2026 15:36:06 +0000
+Received: by outflank-mailman (output) from mailman id 1507993.1701038; Mon, 30 Nov 2026 16:04:13 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY3QE-00051n-Sc; Mon, 30 Nov 2026 15:36:06 +0000
-Received: by outflank-mailman (input) for mailman id 1507975;
- Mon, 30 Nov 2026 15:36:06 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <philmd@oss.qualcomm.com>) id 1xY3QE-00051h-6R
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 15:36:06 +0000
+	id 1xY3rR-0002Us-63; Mon, 30 Nov 2026 16:04:13 +0000
+Received: by outflank-mailman (input) for mailman id 1507993;
+ Mon, 30 Nov 2026 16:04:12 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 1xY3rQ-0002Um-6Z
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 16:04:12 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY3QD-001U68-Ik
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 16:36:05 +0100
-Received: from [10.42.69.12] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <philmd@oss.qualcomm.com>)
- id 6b0d97dc-bab6-0a2a0a5309dd-0a2a450c95f0-26
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:36:05 +0100
-Received: from [205.220.168.131] (helo=mx0a-0031df01.pphosted.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <philmd@oss.qualcomm.com>)
- id 6b0d97e2-f479-0a2a450c0019-cddca8834f3a-3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:36:04 +0100
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUD8Oi03703857
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 15:36:02 GMT
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
- [209.85.128.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j97xyh1wr-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 15:36:02 +0000 (GMT)
-Received: by mail-yw1-f199.google.com with SMTP id
- 00721157ae682-8b4d1e90b9eso85836117b3.3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 07:36:01 -0800 (PST)
-Received: from [192.168.1.14] (alyon-655-1-564-32.w80-9.abo.wanadoo.fr.
- [80.9.105.32]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4b33a596f9csm35955926f8f.12.2026.11.30.07.35.58
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 30 Nov 2026 07:35:59 -0800 (PST)
+ id 1xY3rP-00BCqE-73; Mon, 30 Nov 2026 17:04:11 +0100
+Received: from [10.42.69.7] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 6b0d9e75-2eae-0a2a0a5409dd-0a2a45078ef4-36
+ for <multiple-recipients>; Mon, 30 Nov 2026 17:04:10 +0100
+Received: from [90.155.50.34] (helo=casper.infradead.org)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 6b0d9e79-b4ea-0a2a45070019-5a9b3222d1bc-3
+ for <multiple-recipients>; Mon, 30 Nov 2026 17:04:10 +0100
+Received: from 54-240-197-227.amazon.com ([54.240.197.227]
+ helo=freeip.amazon.com)
+ by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xY3rM-0000000FQNh-0gMA; Mon, 30 Nov 2026 16:04:08 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -60,194 +47,215 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=qcppdkim1 header.d=qualcomm.com header.i="@qualcomm.com" header.h="Cc:Content-Transfer-Encoding:Content-Type:Date:From:In-Reply-To:Message-ID:MIME-Version:References:Subject:To"; dkim=pass header.s=google header.d=oss.qualcomm.com header.i="@oss.qualcomm.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Content-Language:From:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aHzH9kB5DMEQVLKJAMWsFbhdd1dYL0H04lY4SAL9z0E=; b=Qs8xtZgv3oucQ3y2
-	pYoOlzSs/t9yEa1o8HPOu3sA0GIDuQYuKueW+pRb2FohliMr4sLhuTXo/G/O9otv
-	UDkqCuArqoFSu9iTLcw5hTqmRpP0/dwFY1Km3AVnhozN3Mnx/Hy2RteJwJxzXCyj
-	y6PC/ydLsMJpO/sbUeW3Lh+FHXy2q/9oqkm228jcz0UDERtec7t8F1xkD8Mxvo+r
-	iDRfRqhZGztCy0IyhwxIwU1rK7SK1hKeBbKTmhZK3hS/14xXb4YyXeAWSuPhHq7i
-	NtvkYUL4M1V26OeJc9kwvdqfB4z1Kdt5YGvmWE2MRIulmhzLb+5G3HI5KBeJvOnK
-	DdHVKQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796052961; x=1796657761; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aHzH9kB5DMEQVLKJAMWsFbhdd1dYL0H04lY4SAL9z0E=;
-        b=QVhfigOWX+pMObgzGNkX5m5uURlu9SDg+9qMDPpS9KaMUh51G3nLcwiAsljXdncQDb
-         tRThuNXu/Gfoag28o/bL5Z2a1Tzisniroa1Py0J3gPi4bUD2Ssm8kzjgTfQ0vdtQQLD0
-         29twi8iEhmb8/MohtQsroMpjMS+ljQ47FNtGv0slPS2y5JQ2yauHklMhaXISbSqvA+ye
-         tguinZgIVRpiZKCRYJVROuxV+X73OM8TWXWAc0GpcRV/hz7EOTol+atYJLZQ9Ek1ZkYi
-         qb1qcLZvkWeWd3Ib4/5g3IQUgcDNbLMUluaRJlYM6HYIFYvCKvE46vxMmuboyvncWQGo
-         CRcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052961; x=1796657761;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aHzH9kB5DMEQVLKJAMWsFbhdd1dYL0H04lY4SAL9z0E=;
-        b=gpeCsHYtjBSrDCBI6HRFcfo/rCKewJP9HC6Yxvz1pFPtePrdVTmNGE+apoN0Rv9mG7
-         pOPHaU9/7An7KAaP5rcJFmb9+g44eP7RAV69yW4UCYMACMnxKxePj30vFWNHo2gB7zsM
-         WflZNFV8WK11CiyKOrafizZclFlfGOTBzEkMsH+OaiBFdE0w5/3EBpryzwBkzidH7zn6
-         ceigLNYLR2szMX7W5VPxBvFmtkucA9oorrzWW6k3I/APfVxT12N/sHPEEXly1OsM2uHE
-         8rtgXE/WGOw0TI0gx9um2k3s73MdG355ZhsdbnKHsiJ5BzlRob3WXhpj7YCmzYOoLvoB
-         F3og==
-X-Gm-Message-State: APuU4Z9dhJ4pA6/4Tc1Vmz9qQcJQ8kk0xwB+0niECnJnfSb1Rdc00cF2
-	/uQ6T/mDkGfiASNgr4PlmW1sTZTpTcMfOCO2TJo3RXICHh7nd8me7+VqPIQRM94wWkXqelX8RFR
-	dnY/qj9ILUv9R/w8J+1EVqoowTGnsv+a+IfdFpacgE5NSy+2moa3DQZBfqawWSlCl/DNNkQ==
-X-Gm-Gg: AZFdTZeTkXu6skMGsdgxXlnbJFSjmQ6sxhH0vyK6eNdHV6RCSX5aos+yYAagmuOhqqh
-	2K6U5TEFnAlgcv9pYv8/7z25aa56gCtV0XiVQIQ9bYsrjs0yj3w7h5ykFAo/+esCz+CB50HxpT+
-	yXQiRWMTStxYoq2f/7MzGv6FRi7U1KooLUSSzowhyN0IgdyOghAoUGm/dJ+9DQRbqJKUjFb9IIt
-	+dFl5zUt7jGEEYtUw6hrONTboHi+Lg+XPDLYxPZVPzyhfoBIBhCw4HUr89SnvM5inTuq96nla6E
-	7mZCWYgcW2vigvILt0B40s7Q0Us0lpNacQ5ADLhDOTRXMMy8s1LJ3EYxfxvsWI9JMlyIaQYviR0
-	//oeNU5BUobcU5kpTiP4F2o+erD8q2gbAgykSbkAgaQU40sgb8+fMXgjVM4Ts1T/v3ttECeuNt0
-	z9RTwhQILSxZ/+gCfDKMaXWj8ksbIt2Qs=
-X-Received: by 2002:a05:690c:dc6:b0:8b4:dc5f:a85a with SMTP id 00721157ae682-8b52051ccebmr148871457b3.63.1796052960965;
-        Mon, 30 Nov 2026 07:36:00 -0800 (PST)
-X-Received: by 2002:a05:690c:dc6:b0:8b4:dc5f:a85a with SMTP id 00721157ae682-8b52051ccebmr148871137b3.63.1796052960326;
-        Mon, 30 Nov 2026 07:36:00 -0800 (PST)
-Message-ID: <49dc9367-034d-4370-bd02-7d3a92c17795@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 16:35:58 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=casper.20170209 header.d=infradead.org header.i="@infradead.org" header.h="MIME-Version:Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=MR0mVUdKvzpJt5RNaaSBq5TBny+W7JleIXACPm+OHtA=; b=NLsRiH6ZazgeWq7RpBj/YJ14Ry
+	pHWM1R9bT+4GrNu7tRDeiP2KYYPNYSsoa3F16tyCvQfErTwxcoZXOQcXjXLf6kQNFlizEyx0gf3V5
+	wZEIG4G0eTiPTzzkgv0vdA1v+8oAOtrMpMbLhMf4OfUOC0CGIgkNGvpM2S0nUpqpGKxE69n4pUuvO
+	m3xBHjtjrPTnqJcwx55N8+AT0QIxLeEipgBUK3qviidk3SlJIammMDUJEOktg5qgdr4AgcfXre/ZH
+	uNb4f6ngP2I4taqxBCurx0pY+AjeXl1trzK9VBtccSAdtMQ0lClrR4JPtO2lLl/HpoYHlBrh6BPAH
+	G8hgAhqQ==;
+Message-ID: <0b54f12ebd6f87ab71b0b63b33a16776989ae951.camel@infradead.org>
+Subject: Re: [PULL 00/21] xen queue
+From: David Woodhouse <dwmw2@infradead.org>
+To: Philippe =?ISO-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>, 
+	qemu-devel@nongnu.org
+Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org, Paolo Bonzini	
+ <pbonzini@redhat.com>, Peter Maydell <peter.maydell@linaro.org>, Paul
+ Durrant	 <paul@xen.org>, Stefano Stabellini <sstabellini@kernel.org>,
+ Anthony PERARD	 <anthony@xenproject.org>, "Edgar E . Iglesias"
+ <edgar.iglesias@gmail.com>,  "Michael S . Tsirkin"	 <mst@redhat.com>,
+ Richard Henderson <richard.henderson@linaro.org>, Marcelo Tosatti
+ <mtosatti@redhat.com>, =?ISO-8859-1?Q?Marc-Andr=E9?= Lureau
+ <marcandre.lureau@redhat.com>,  Jason Wang <jasowangio@gmail.com>, Alex
+ =?ISO-8859-1?Q?Benn=E9e?= <alex.bennee@linaro.org>, Hui Peng	
+ <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>, Feifan Qian	
+ <bea1e@proton.me>
+Date: Mon, 30 Nov 2026 16:04:07 +0000
+In-Reply-To: <49dc9367-034d-4370-bd02-7d3a92c17795@oss.qualcomm.com>
+References: <20261130143619.219423-1-dwmw2@infradead.org>
+	 <49dc9367-034d-4370-bd02-7d3a92c17795@oss.qualcomm.com>
+Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
+	boundary="=-Li3+JfctaOVateMdMfYq"
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PULL 00/21] xen queue
-To: David Woodhouse <dwmw2@infradead.org>, qemu-devel@nongnu.org
-Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
-        Paolo Bonzini <pbonzini@redhat.com>,
-        Peter Maydell
- <peter.maydell@linaro.org>, Paul Durrant <paul@xen.org>,
-        Stefano Stabellini <sstabellini@kernel.org>,
-        Anthony PERARD <anthony@xenproject.org>,
-        "Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
-        "Michael S . Tsirkin" <mst@redhat.com>,
-        Richard Henderson <richard.henderson@linaro.org>,
-        Marcelo Tosatti <mtosatti@redhat.com>,
-        =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
-        Jason Wang <jasowangio@gmail.com>,
-        =?UTF-8?Q?Alex_Benn=C3=A9e?=
- <alex.bennee@linaro.org>,
-        Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
-        Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>
-References: <20261130143619.219423-1-dwmw2@infradead.org>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX0S8L9vVxsl5I
- SGvfzDUWJ74iWHvOLWbVfDPQdFXXtRoHIZmtePXuy2ep6gcJMwssiUpffkDwMhze38sDgLcdNoR
- AUVh3TcuIOsfgRimStBzf+U0nTHzDGjizwp+qG3yImyQwXoP6HRkEljENG0qxqcxFnRqjD9yMdP
- lI/sWUkPQyjOOOQ2qwyLYPoycpeT+RqWdwR7MM8jK8BihqMvuctMMbrjv2SWNi1XS9AQlOiNiBY
- 3BbK2dVttkZOsURf2DIWCfVXEurFukTDt9xV7fvZ7Nq+11oqKpp+06BNLqhetcR5IMoXrQT0+Qe
- A3mfdaK7ILEade4utjYH//AqAf2nydogPMrHnuRlWVFPhGeYrER+sBaNDOK2EgectPT3jPUDVYj
- L2Iv8g62eMjl7msZH9Zu9D2vohLpw71RN+GgnMFirOuKI1aUU681RorOM+t+HgJjaMSrkMss2Nv
- VW41nWyg7S16mHGIYKA==
-X-Proofpoint-ORIG-GUID: IDa_satHO7Wtch263gtQTOr2LbZrKlM0
-X-Authority-Analysis: v=2.4 cv=PscG/AM3 c=1 sm=1 tr=0 ts=6b0d97e2 cx=c_pps
- a=72HoHk1woDtn7btP4rdmlg==:117 a=lZDquRDjqjh+6htrSBzAZQ==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=p0WdMEafAAAA:8 a=VwQbUJbxAAAA:8 a=JfrnYn6hAAAA:8 a=pBOR-ozoAAAA:8
- a=ybZ21GXEuUM7c93FlmIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=kA6IBgd4cpdPkAWqgNAz:22 a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX06fMU8el5RFq
- cqyYVwOHsBA0Z6MNpEBbmbgcAu206cRcNar74JhNJyNUZ4hqq1jmHkqX85LqYp2XDUKjZhTdeF5
- b+H9erzXYNZ6nGaQeSZL60Rna4SZnUk=
-X-Proofpoint-GUID: IDa_satHO7Wtch263gtQTOr2LbZrKlM0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 impostorscore=0 adultscore=0
- clxscore=1015 spamscore=0 suspectscore=0 phishscore=0 bulkscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300062
-X-purgate-ID: tlsNG-d25034/1796052965-014C7A5B-B65D9AEF/0/0
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+X-purgate-ID: tlsNG-ef75cf/1796054650-368D9AE4-2EDD1932/0/0
 X-purgate-type: clean
-X-purgate-size: 3998
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 10407
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 30/11/26 15:35, David Woodhouse wrote:
-> From: David Woodhouse <dwmw@amazon.co.uk>
-> 
-> The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da88ab:
-> 
->    Merge tag 'pbouvier/pr/fixes_11.2-20261127' of https://gitlab.com/p-b-o/qemu into staging (2026-11-29 13:42:36 -0800)
-> 
-> are available in the Git repository at:
-> 
->    git://git.infradead.org/users/dwmw2/qemu.git tags/pull-xen-20261130-1
-> 
-> for you to fetch changes up to 48dd923e01abb4afd56dda31596455df5c5888a6:
-> 
->    hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ (2026-11-30 13:50:20 +0000)
-> 
-> ----------------------------------------------------------------
-> KVM/Xen fixes for 11.2
-> 
-> Round up a bunch of open tickets in time for the 11.2 release. As noted in
-> https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/ I
-> used AI for almost all of this. I was hoping the policy change would go in
 
-Should these use the AI-used-for: tag?
+--=-Li3+JfctaOVateMdMfYq
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> first, but I'm offering these for inclusion in time for 11.2 anyway.
-> 
-> Most notably, this fixes:
-> 
->   • CVE-2026-61403: xen_xenstore get_req() copies a full header length
->     regardless of how much was already consumed, so a guest feeding the
->     header in two parts overshoots req_offset and the next length
->     calculation underflows: a guest-controlled linear heap overwrite.
->   • CVE-2026-123069: the per-vCPU Xen timers survive ACPI ejection of
->     their vCPU, with the freed CPUState as the callback opaque.
->   • CVE-2026-123070: PHYSDEVOP_eoi and irq_status_query index the PIRQ
->     tables with no bounds check (OOB read).
->   • CVE-2026-123071: the xen-console output trim underflows when the
->     frontend sets a small enough 'limit' — up to ~2 KiB of
->     guest-controlled bytes written *before* the buffer.
->   • CVE-2026-123072: xen-9p-backend re-reads the guest's ring indices
->     after validating the request, so the iovecs can reach up to 1 MiB
->     past the end of the ring mapping (OOB read, disclosable via Twrite).
->   • CVE-2026-123074: grant copy segments weren't validated against the
->     page size. I don't believe this one is guest-reachable in-tree
->     (xen-block already bounds its segments), so this is hardening to
->     match Xen's GNTST_bad_copy_arg.
-> 
-> ----------------------------------------------------------------
-> David Woodhouse (21):
->        hw/xen: Fix partial request header handling in emulated XenStore
->        i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
->        i386/xen: Free Xen vCPU timers when a vCPU is destroyed
->        hw/xen: Publish backend features before setting state to InitWait
->        hw/i386/kvm/xen_gnttab: Fix error handling in xen_be_gnttab_map_refs()
->        hw/xen: Validate grant copy segments against the page size
->        hw/i386/kvm/xen_evtchn: Validate PIRQ numbers in physdev operations
->        hw/i386/kvm/xen_evtchn: Fix off-by-one in do_remove_pci_vector()
->        i386/xen: Don't inject event on invalid port in qmp_xen_event_inject()
->        hw/i386/kvm/xen_evtchn: Reuse existing backend port in find_be_port()
->        hw/i386/kvm/xen: Don't leak gnttab handle on reset
->        hw/i386/kvm/xen_xenstore: Apply offset before truncation in xs_append_strings()
->        hw/char/xen_console: Fix buffer trim when size exceeds twice the limit
->        hw/9pfs/xen-9p-backend: Use validated snapshot for request iovecs
->        hw/9pfs/xen-9p-backend: Validate the request header size field
->        hw/9pfs/xen-9p-backend: Validate frontend-supplied connect parameters
->        hw/9pfs/xen-9p-backend: Close event channel handle on disconnect
->        hw/net/xen_nic: Bound the TX and RX rings' producer index
->        hw/xen: Bound the rep count of PIO and MMIO ioreqs
->        hw/i386/kvm/xen_evtchn: Hold port_lock for whole of bind_pirq_op
->        hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
+On Mon, 2026-11-30 at 16:35 +0100, Philippe Mathieu-Daud=C3=A9 wrote:
+> On 30/11/26 15:35, David Woodhouse wrote:
+> > From: David Woodhouse <dwmw@amazon.co.uk>
+> >=20
+> > The following changes since commit 9cda597a1a3903d090e8e55e23f5b8a859da=
+88ab:
+> >=20
+> > =C2=A0=C2=A0=C2=A0 Merge tag 'pbouvier/pr/fixes_11.2-20261127' of https=
+://gitlab.com/p-b-o/qemu=C2=A0into staging (2026-11-29 13:42:36 -0800)
+> >=20
+> > are available in the Git repository at:
+> >=20
+> > =C2=A0=C2=A0=C2=A0 git://git.infradead.org/users/dwmw2/qemu.git tags/pu=
+ll-xen-20261130-1
+> >=20
+> > for you to fetch changes up to 48dd923e01abb4afd56dda31596455df5c5888a6=
+:
+> >=20
+> > =C2=A0=C2=A0=C2=A0 hw/i386/kvm/xen_evtchn: Allow unmapping an emulated =
+MSI PIRQ (2026-11-30 13:50:20 +0000)
+> >=20
+> > ----------------------------------------------------------------
+> > KVM/Xen fixes for 11.2
+> >=20
+> > Round up a bunch of open tickets in time for the 11.2 release. As noted=
+ in
+> > https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/=
+=C2=A0I
+> > used AI for almost all of this. I was hoping the policy change would go=
+ in
+>=20
+> Should these use the AI-used-for: tag?
 
+I guess so, if that's what we're going to require when the new policy
+lands. Let me know if I should repost with that.
+
+Although I note that Linux has already moved *away* from doing so, on
+the basis that it doesn't really add much value. Patches should be
+reviewed on their own merit, and the contributor who signs them off
+should understand them, regardless of which tools we've used when
+working on them.
+
+--=-Li3+JfctaOVateMdMfYq
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
+ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
+AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
+BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
+MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
+AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
+DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
+q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
+S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
+Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
+72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
+CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
+mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
+h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
+CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
+GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
+v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
+MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
+CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
+b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
+Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
+A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
+vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
+0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
+jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
+FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
+HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
+IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
+MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
+MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
+sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
+tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
+EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
+6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
+ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
+bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
+Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
+02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
+sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
+ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
+JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
+LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
+LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
+hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
+SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
+c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
+RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
+AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
+EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
+ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
++3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
++icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
+McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
+LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
+nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
+gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
+Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
+CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
+QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
+Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
+SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
+YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
+kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
+pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
+v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
+vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
+PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
+REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
+lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
+aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
+D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
+bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
+MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
+oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
+TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
+bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
+BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
+MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
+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
+3GWgJplaTd0MFfcg7Vz7HMcAAAAAAAA=
+
+
+--=-Li3+JfctaOVateMdMfYq--
 
