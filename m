@@ -2,45 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0931606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69CD606A32E
 	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=NoE4/V8U
-Received: from list by lists.xenproject.org with outflank-mailman.1507738.1700764 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iFvGdvhR
+Received: from list by lists.xenproject.org with outflank-mailman.1507752.1700865 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2UT-0008CC-BL; Mon, 30 Nov 2026 14:36:25 +0000
+	id 1xY2Uc-00020I-65; Mon, 30 Nov 2026 14:36:34 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507738.1700764; Mon, 30 Nov 2026 14:36:25 +0000
+Received: by outflank-mailman (output) from mailman id 1507752.1700865; Mon, 30 Nov 2026 14:36:33 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2UT-0008C4-6x; Mon, 30 Nov 2026 14:36:25 +0000
-Received: by outflank-mailman (input) for mailman id 1507738;
- Mon, 30 Nov 2026 14:36:23 +0000
+	id 1xY2Ub-0001vG-AG; Mon, 30 Nov 2026 14:36:33 +0000
+Received: by outflank-mailman (input) for mailman id 1507752;
+ Mon, 30 Nov 2026 14:36:27 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xY2UR-00088k-60
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:23 +0000
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 1xY2UU-0008Sz-9A
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:26 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY2UQ-00Aw0H-IH; Mon, 30 Nov 2026 15:36:22 +0100
+ id 1xY2UT-00Aw0H-LL; Mon, 30 Nov 2026 15:36:25 +0100
 Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b0d89d7-bab6-0a2a0a5309dd-0a2a450b85c6-44
- for <multiple-recipients>; Mon, 30 Nov 2026 15:36:22 +0100
-Received: from [90.155.50.34] (helo=casper.infradead.org)
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 6b0d89e8-bab6-0a2a0a5309dd-0a2a450b94d0-2
+ for <multiple-recipients>; Mon, 30 Nov 2026 15:36:25 +0100
+Received: from [90.155.92.199] (helo=desiato.infradead.org)
  by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b0d89e5-b7e8-0a2a450b0019-5a9b32228004-3
- for <multiple-recipients>; Mon, 30 Nov 2026 15:36:21 +0100
+ <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
+ id 6b0d89e8-b7e8-0a2a450b0019-5a9b5cc781a0-3
+ for <multiple-recipients>; Mon, 30 Nov 2026 15:36:25 +0100
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
- by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UO-0000000EoJX-0ceJ; Mon, 30 Nov 2026 14:36:20 +0000
+ by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xY2UQ-0000000A0xM-3QrB; Mon, 30 Nov 2026 14:36:23 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UN-00000000v5I-3vzH;
- Mon, 30 Nov 2026 14:36:19 +0000
+ Hat Linux)) id 1xY2UO-00000000v5t-1JBS;
+ Mon, 30 Nov 2026 14:36:20 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -48,17 +48,17 @@ List-Help: <mailto:xen-devel-request@lists.xenproject.org?subject=help>
 List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=casper.20170209 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=desiato.20200630 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
+	d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=DMgWi5nhxpWJkX79kt5o/JDMtDdSOmr8q3sqflyys5E=; b=NoE4/V8U0+GWNr71PFmAmXk+wb
-	AGaklYCvy10lCDvLNn7z4EzsGGHZsdAD4yAl1F1Qg8j3HseoG4V6hRGqACo82Kcnw3ezfbdDusXG/
-	urljV2Vpg9UP73pcK0sQZJrRfgwvx346ZNUzvVU9u5wRL0ziEdD2UDn2ss4KFK+6ZoqvsnpqGUNBV
-	6ScdD6UPh61+Y17dRPgKUBqWJi+LLpcvqrNz3WoRxjXSIBZn26U223yMfHSu0VewiLdk2kVqSVZrE
-	gk+vHnWJiDdBzVDQ+3zua1E5d1AWSwTPTG11fVCbzyt5fevnP2S9iQoT4apwahVLNoKp4Sp8QzMWx
-	0NH6IrIw==;
+	bh=4XLc0XqtUkUPukNFX3T/CQrZQ99smaNBoYxivJIYJJQ=; b=iFvGdvhRK9CC+gkyHtCuSC0NpY
+	hq3mk/a8k9SN+eSZGJJZCZ/YwoSvbQwGDoNSUzz66xb1Jr1idM655jVN4vRM/KtLpfCuUFyP/cCN0
+	63tj91yAMopgmxner+heXbAv+vKuT7rWiprqdZmWrp+iNDPgxVuzyKfmXFKpJMdNF6MO1u0LpQ6TE
+	g+ins9GZ+JOv9GvMgETlFIR3YGFCbsY0qI+2cyCZNQ3KJrNC9IBz2jfn/HGK6wJYF/MT7vFZZxDhW
+	xFxx1riJB4f8Vo1rq/tAOpeVcenAgkteqi+1cQwgfUZcVE4IyNIb3Np8+9q8Hn4Haf6SHmD509CQD
+	BTafyq5A==;
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
 Cc: xen-devel@lists.xenproject.org,
@@ -80,9 +80,9 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 02/21] i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
-Date: Mon, 30 Nov 2026 14:36:00 +0000
-Message-ID: <20261130143619.219423-3-dwmw2@infradead.org>
+Subject: [PULL 11/21] hw/i386/kvm/xen: Don't leak gnttab handle on reset
+Date: Mon, 30 Nov 2026 14:36:09 +0000
+Message-ID: <20261130143619.219423-12-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -90,61 +90,64 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Sender: David Woodhouse <dwmw2@infradead.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-42698a/1796049382-2C59A9EA-5234D610/0/0
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by desiato.infradead.org. See http://www.infradead.org/rpr.html
+X-purgate-ID: tlsNG-42698a/1796049385-AA2C49EA-770E16A8/0/0
 X-purgate-type: clean
-X-purgate-size: 1714
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1977
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-The callback_via GSI (or PCI INTx) and the per-vCPU upcall vector are
-mutually exclusive delivery mechanisms for Xen event channel upcalls.
-Xen itself will never assert the callback GSI for a vCPU which has a
-per-vCPU upcall vector configured.
+xen_xenstore_reset() and xen_primary_console_reset() open a new gnttab
+handle without closing the previous one, leaking it and its mappings on
+each guest soft reset. Close the old handle first; closing unmaps any
+remaining refs.
 
-When the interrupt is acked, QEMU's resampling logic reasserts the
-GSI if evtchn_upcall_pending is still set. If the guest has configured
-a per-vCPU upcall vector, events are delivered through that vector and
-the GSI is unexpected; a guest which receives both the vector upcall
-and a spurious GSI interrupt for the same event can crash. This was
-observed in production with Windows guests on a different VMM which
-implements the same resampling logic.
-
-If a per-vCPU upcall vector is configured, don't resample the GSI;
-just deassert it.
-
-Fixes: ddf0fd9ae1fd ("hw/xen: Support HVM_PARAM_CALLBACK_TYPE_GSI callback")
+Fixes: d05864d23b1a ("hw/xen: Map guest XENSTORE_PFN grant in emulated Xenstore")
+Fixes: a72ccc7fc449 ("hw/xen: add support for Xen primary console in emulated mode")
+Reported-by: Hui Peng <benquike@gmail.com>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- target/i386/kvm/xen-emu.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ hw/i386/kvm/xen_primary_console.c | 3 +++
+ hw/i386/kvm/xen_xenstore.c        | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/target/i386/kvm/xen-emu.c b/target/i386/kvm/xen-emu.c
-index 29364a9279..7337561b15 100644
---- a/target/i386/kvm/xen-emu.c
-+++ b/target/i386/kvm/xen-emu.c
-@@ -435,6 +435,13 @@ void kvm_xen_maybe_deassert_callback(CPUState *cs)
-         return;
-     }
+diff --git a/hw/i386/kvm/xen_primary_console.c b/hw/i386/kvm/xen_primary_console.c
+index bf61f6235b..0a2a6de3ec 100644
+--- a/hw/i386/kvm/xen_primary_console.c
++++ b/hw/i386/kvm/xen_primary_console.c
+@@ -184,6 +184,9 @@ int xen_primary_console_reset(void)
  
-+    if (env->xen_vcpu_callback_vector) {
-+        BQL_LOCK_GUARD();
-+        env->xen_callback_asserted = false;
-+        xen_evtchn_set_callback_level(0);
-+        return;
+     trace_xen_primary_console_reset(s->guest_port);
+ 
++    if (s->gt) {
++        qemu_xen_gnttab_close(s->gt);
 +    }
-+
-     /* If the evtchn_upcall_pending flag is cleared, turn the GSI off. */
-     if (!vi->evtchn_upcall_pending) {
-         bql_lock();
+     s->gt = qemu_xen_gnttab_open();
+     uint32_t xs_gntref = GNTTAB_RESERVED_CONSOLE;
+     s->granted_xs = qemu_xen_gnttab_map_refs(s->gt, 1, xen_domid, &xs_gntref,
+diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
+index 7d6d6d5cbb..ff0dfb1bff 100644
+--- a/hw/i386/kvm/xen_xenstore.c
++++ b/hw/i386/kvm/xen_xenstore.c
+@@ -1490,6 +1490,9 @@ int xen_xenstore_reset(void)
+      * first place. Map the grant anyway, mostly for cosmetic purposes so
+      * it *looks* like it's in use in the guest-visible grant table.
+      */
++    if (s->gt) {
++        qemu_xen_gnttab_close(s->gt);
++    }
+     s->gt = qemu_xen_gnttab_open();
+     uint32_t xs_gntref = GNTTAB_RESERVED_XENSTORE;
+     s->granted_xs = qemu_xen_gnttab_map_refs(s->gt, 1, xen_domid, &xs_gntref,
 -- 
 2.55.0
 
