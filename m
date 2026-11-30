@@ -2,45 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4330606A338
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0931606A337
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 14:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iyU19C+D
-Received: from list by lists.xenproject.org with outflank-mailman.1507750.1700845 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=NoE4/V8U
+Received: from list by lists.xenproject.org with outflank-mailman.1507738.1700764 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2Ua-0001dz-At; Mon, 30 Nov 2026 14:36:32 +0000
+	id 1xY2UT-0008CC-BL; Mon, 30 Nov 2026 14:36:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507750.1700845; Mon, 30 Nov 2026 14:36:32 +0000
+Received: by outflank-mailman (output) from mailman id 1507738.1700764; Mon, 30 Nov 2026 14:36:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2Ua-0001bE-0e; Mon, 30 Nov 2026 14:36:32 +0000
-Received: by outflank-mailman (input) for mailman id 1507750;
- Mon, 30 Nov 2026 14:36:27 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xY2UT-0008C4-6x; Mon, 30 Nov 2026 14:36:25 +0000
+Received: by outflank-mailman (input) for mailman id 1507738;
+ Mon, 30 Nov 2026 14:36:23 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 1xY2UU-00005d-I1
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:26 +0000
+ <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 1xY2UR-00088k-60
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:36:23 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY2UT-00AdyV-Tv; Mon, 30 Nov 2026 15:36:25 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xY2UQ-00Aw0H-IH; Mon, 30 Nov 2026 15:36:22 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 6b0d89e2-e002-0a2a0a5209dd-0a2a45079f7a-26
- for <multiple-recipients>; Mon, 30 Nov 2026 15:36:25 +0100
-Received: from [90.155.92.199] (helo=desiato.infradead.org)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 6b0d89d7-bab6-0a2a0a5309dd-0a2a450b85c6-44
+ for <multiple-recipients>; Mon, 30 Nov 2026 15:36:22 +0100
+Received: from [90.155.50.34] (helo=casper.infradead.org)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <BATV+edd8258456c3bd37dafc+8499+infradead.org+dwmw2@desiato.srs.infradead.org>)
- id 6b0d89e8-b4ea-0a2a45070019-5a9b5cc7b090-3
- for <multiple-recipients>; Mon, 30 Nov 2026 15:36:25 +0100
+ <BATV+51eb82882c79c9fb32be+8499+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 6b0d89e5-b7e8-0a2a450b0019-5a9b32228004-3
+ for <multiple-recipients>; Mon, 30 Nov 2026 15:36:21 +0100
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
- by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xY2UQ-0000000A0xN-3QXA; Mon, 30 Nov 2026 14:36:23 +0000
+ by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xY2UO-0000000EoJX-0ceJ; Mon, 30 Nov 2026 14:36:20 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red
- Hat Linux)) id 1xY2UO-00000000v6B-1mKn;
- Mon, 30 Nov 2026 14:36:20 +0000
+ Hat Linux)) id 1xY2UN-00000000v5I-3vzH;
+ Mon, 30 Nov 2026 14:36:19 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -48,17 +48,17 @@ List-Help: <mailto:xen-devel-request@lists.xenproject.org?subject=help>
 List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=desiato.20200630 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=casper.20170209 header.d=infradead.org header.i="@infradead.org" header.h="Sender:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
+	d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=0RrKk3cMRkLM4a7lICfKpOEFlxAH0pdJ9npgkKxGnR0=; b=iyU19C+D6QeZ0kGMCUWrw1+j64
-	p1XPEmBKH2vzOeBtCVUMIsAJCOr+t4BnU8/lnAfJ1UXbNgfTUBBihfrR3FmOGFZ1yyT/6klGim/0p
-	Is9RciHCuhyJMcC7oAIwV702XhXEgpS9fBVi0/eM1/uGEsEqJCxkZSccFemo9DY0Uu6sdJLuejfuz
-	ZNTy2pTUVHZVTV7XH/yKgYjHG4lZJKBRFTWnhSFCMcJUMnE8s7LdJAZsQNenG34daNtH7SkyB4oJp
-	ct3LbWFsvFFR0wFtS907u24cpZeXdcoZ9jO+VdVRJL78n5/5wXhoC0zEHVByj/2mksJ59O4p+wgvt
-	8y4BnVUg==;
+	bh=DMgWi5nhxpWJkX79kt5o/JDMtDdSOmr8q3sqflyys5E=; b=NoE4/V8U0+GWNr71PFmAmXk+wb
+	AGaklYCvy10lCDvLNn7z4EzsGGHZsdAD4yAl1F1Qg8j3HseoG4V6hRGqACo82Kcnw3ezfbdDusXG/
+	urljV2Vpg9UP73pcK0sQZJrRfgwvx346ZNUzvVU9u5wRL0ziEdD2UDn2ss4KFK+6ZoqvsnpqGUNBV
+	6ScdD6UPh61+Y17dRPgKUBqWJi+LLpcvqrNz3WoRxjXSIBZn26U223yMfHSu0VewiLdk2kVqSVZrE
+	gk+vHnWJiDdBzVDQ+3zua1E5d1AWSwTPTG11fVCbzyt5fevnP2S9iQoT4apwahVLNoKp4Sp8QzMWx
+	0NH6IrIw==;
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
 Cc: xen-devel@lists.xenproject.org,
@@ -80,9 +80,9 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 15/21] hw/9pfs/xen-9p-backend: Validate the request header size field
-Date: Mon, 30 Nov 2026 14:36:13 +0000
-Message-ID: <20261130143619.219423-16-dwmw2@infradead.org>
+Subject: [PULL 02/21] i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+Date: Mon, 30 Nov 2026 14:36:00 +0000
+Message-ID: <20261130143619.219423-3-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -90,67 +90,61 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Sender: David Woodhouse <dwmw2@infradead.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by desiato.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-ef75cf/1796049385-364DBAE4-BAF61A2C/0/0
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+X-purgate-ID: tlsNG-42698a/1796049382-2C59A9EA-5234D610/0/0
 X-purgate-type: clean
-X-purgate-size: 2210
-X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1714
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-A request whose header declares a size smaller than the header itself
-was accepted, submitting a zero-length PDU and advancing nothing, to be
-re-processed on every ring kick. Reject it instead. Set inprogress only
-once a request is accepted, so returning early on a half-arrived or
-malformed request no longer wedges the ring until disconnect.
+The callback_via GSI (or PCI INTx) and the per-vCPU upcall vector are
+mutually exclusive delivery mechanisms for Xen event channel upcalls.
+Xen itself will never assert the callback GSI for a vCPU which has a
+per-vCPU upcall vector configured.
 
-Fixes: 40a2389207fb ("xen/9pfs: implement in/out_iov_from_pdu and vmarshal/vunmarshal")
-Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
+When the interrupt is acked, QEMU's resampling logic reasserts the
+GSI if evtchn_upcall_pending is still set. If the guest has configured
+a per-vCPU upcall vector, events are delivered through that vector and
+the GSI is unexpected; a guest which receives both the vector upcall
+and a spurious GSI interrupt for the same event can crash. This was
+observed in production with Windows guests on a different VMM which
+implements the same resampling logic.
+
+If a per-vCPU upcall vector is configured, don't resample the GSI;
+just deassert it.
+
+Fixes: ddf0fd9ae1fd ("hw/xen: Support HVM_PARAM_CALLBACK_TYPE_GSI callback")
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/9pfs/xen-9p-backend.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ target/i386/kvm/xen-emu.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
-index 22b2190b1b..430de23fad 100644
---- a/hw/9pfs/xen-9p-backend.c
-+++ b/hw/9pfs/xen-9p-backend.c
-@@ -314,7 +314,6 @@ static int xen_9pfs_receive(Xen9pfsRing *ring)
-     if (queued < sizeof(h)) {
-         return 0;
+diff --git a/target/i386/kvm/xen-emu.c b/target/i386/kvm/xen-emu.c
+index 29364a9279..7337561b15 100644
+--- a/target/i386/kvm/xen-emu.c
++++ b/target/i386/kvm/xen-emu.c
+@@ -435,6 +435,13 @@ void kvm_xen_maybe_deassert_callback(CPUState *cs)
+         return;
      }
--    ring->inprogress = true;
  
-     masked_prod = xen_9pfs_mask(prod, XEN_FLEX_RING_SIZE(ring->ring_order));
-     masked_cons = xen_9pfs_mask(cons, XEN_FLEX_RING_SIZE(ring->ring_order));
-@@ -322,9 +321,18 @@ static int xen_9pfs_receive(Xen9pfsRing *ring)
-     xen_9pfs_read_packet((uint8_t *) &h, ring->ring.out, sizeof(h),
-                          masked_prod, &masked_cons,
-                          XEN_FLEX_RING_SIZE(ring->ring_order));
--    if (queued < le32_to_cpu(h.size_le)) {
-+    /*
-+     * A size smaller than the header itself is malformed; returning
-+     * with inprogress still clear means it is simply ignored until the
-+     * guest fixes up the ring contents. Do not set inprogress before
-+     * the request is accepted, or a half-arrived request would wedge
-+     * the ring forever.
-+     */
-+    if (le32_to_cpu(h.size_le) < sizeof(h) ||
-+        queued < le32_to_cpu(h.size_le)) {
-         return 0;
-     }
-+    ring->inprogress = true;
- 
-     /* cannot fail, because we only handle one request per ring at a time */
-     pdu = pdu_alloc(&ring->priv->state);
++    if (env->xen_vcpu_callback_vector) {
++        BQL_LOCK_GUARD();
++        env->xen_callback_asserted = false;
++        xen_evtchn_set_callback_level(0);
++        return;
++    }
++
+     /* If the evtchn_upcall_pending flag is cleared, turn the GSI off. */
+     if (!vi->evtchn_upcall_pending) {
+         bql_lock();
 -- 
 2.55.0
 
