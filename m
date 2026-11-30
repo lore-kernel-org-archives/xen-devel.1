@@ -2,40 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 655EB606A31C
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:01:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B702606A31C
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 12:04:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cortex-media.de header.i=@cortex-media.de header.a=rsa-sha256 header.s=20250930 header.b=ZQ+Bkn7L
-Received: from list by lists.xenproject.org with outflank-mailman.1507581.1700621 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1UXSZCq
+Received: from list by lists.xenproject.org with outflank-mailman.1507589.1700629 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY03s-0001EB-7R; Mon, 30 Nov 2026 12:00:48 +0000
+	id 1xY07U-0001yH-MB; Mon, 30 Nov 2026 12:04:32 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507581.1700621; Mon, 30 Nov 2026 12:00:48 +0000
+Received: by outflank-mailman (output) from mailman id 1507589.1700629; Mon, 30 Nov 2026 12:04:32 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY03s-0001E4-3i; Mon, 30 Nov 2026 12:00:48 +0000
-Received: by outflank-mailman (input) for mailman id 1507581;
- Mon, 30 Nov 2026 12:00:46 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xY07U-0001yA-JI; Mon, 30 Nov 2026 12:04:32 +0000
+Received: by outflank-mailman (input) for mailman id 1507589;
+ Mon, 30 Nov 2026 12:04:31 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <pd@cortex-media.de>) id 1xY03p-0001Ct-Sh
- for xen-devel@lists.xen.org; Mon, 30 Nov 2026 12:00:46 +0000
+ (envelope-from <xadimgnik@gmail.com>) id 1xY07S-0001y4-Ud
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 12:04:31 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY03p-00A4oz-1G
- for xen-devel@lists.xen.org; Mon, 30 Nov 2026 13:00:45 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xY07S-003y8q-Ax
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 13:04:30 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <pd@cortex-media.de>)
- id 6b0d656b-e002-0a2a0a5209dd-0a2a4507cef0-10
- for <xen-devel@lists.xen.org>; Mon, 30 Nov 2026 13:00:44 +0100
-Received: from [136.243.217.222] (helo=mail.cortex-media.de)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <pd@cortex-media.de>)
- id 6b0d656c-b4ea-0a2a45070019-88f3d9decece-3
- for <xen-devel@lists.xen.org>; Mon, 30 Nov 2026 13:00:44 +0100
-Received: by mail.cortex-media.de (Postfix) id 00B1938C040;
- Mon, 30 Nov 2026 13:00:43 +0100 (CET)
+ (envelope-from <xadimgnik@gmail.com>)
+ id 6b0d664d-8faa-0a2a0a5109dd-0a2a4508bd1a-4
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 13:04:30 +0100
+Received: from [209.85.128.48] (helo=mail-wm1-f48.google.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <xadimgnik@gmail.com>)
+ id 6b0d664e-f659-0a2a45080019-d1558030d9f2-3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 13:04:30 +0100
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a00so84876025e9.3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 04:04:30 -0800 (PST)
+Received: from ?IPV6:2a00:23c7:df82:3001:8e3:52db:f145:4055?
+ ([2a00:23c7:df82:3001:8e3:52db:f145:4055])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb8538b3a7sm1032693985e9.3.2026.11.30.04.04.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 04:04:28 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -44,292 +51,117 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20250930 header.d=cortex-media.de header.i="@cortex-media.de" header.h="Date:Subject:To:Cc:References:From:In-Reply-To"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=cortex-media.de;
-	s=20250930; t=1796040044;
-	bh=CYU2pMVNF9mIwJhc6kGh67THOHgm6UA019DTMBOGrKg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ZQ+Bkn7LDU8q/JNcOTxDZfqBc25KYzbi9lZBMrFWA2InQdNeCRNnRCmW9Irwt1WII
-	 71/OoNy7oIibeTdhDa3H5PLye5Of+pLleEzYKpR1HTp23uzEZpIx/PT3YgGd2+cfOf
-	 N7ANxSvpTl6Rn/jsxIMzHYSPiRy6AbBNCnOBir6yGXSLjkE01oYUq2bljotYsxMM04
-	 LLPBIxFd1TPYKSeLaClBbQxU6bdW8wUMfaXpnhzSvEOpi3jJlQyDG3VYWDEujYHqcK
-	 FldlyVVs/b33UKtg/zNuCWoIgDiIeHOoAijpIr6ShkfO0yiSc5UMAeD94gSB5NI1CS
-	 vGR2v8vyJKJ9A==
-Message-ID: <cf2cb273-0dbc-4a21-8d86-73c6c4261e2c@cortex-media.de>
-Date: Mon, 30 Nov 2026 13:00:43 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796040270; x=1796645070; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HHX7I+Jdx/AiXZ/XkzyNPqHcyD47PmjXcu6xv5y1/Z4=;
+        b=H1UXSZCqegBjNvobpc9RRGabt96G/kurPvIthyz5hHRpGicNXEORA/8coDWtSFcqbp
+         GUkxeIM/iEKw7RMVH1X8zeAlUhbzrz1u1L8B6o+yvGKpAToM6iNK8dipN1wq0ISt0RiB
+         POxTno8JYWYqKz1ET3DzrEutH6bGKeW5Q5WhCOMQ/VSHkMYgg2UY6NONdg7b3sJrdDov
+         TufydBt5dNYDw49bq3Qq/2cJWNx8u/mRrcQNkbRWzQuhN0ZyMVkyYqj8evZjJRSZA9/T
+         dh623HiKysVD4VfCwBFFXO8gpunL2J31u4F0qXEBF+c14CVo0t8d+V5JibVJuAibj9AF
+         P26w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796040270; x=1796645070;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=HHX7I+Jdx/AiXZ/XkzyNPqHcyD47PmjXcu6xv5y1/Z4=;
+        b=X3H8QAFsoxAQNLZubwcAPRYqlkdRYU1t3VtHpRzv+MIH5gGAowHNwed87wg7r6RFep
+         HDqrSe0AB/dUVRxRb01j9zpTZFQf902TK1hITu//GZOGn0lNRd3Gz7EaG/72dEfdTUHz
+         uqrmw0VO2rRgd+TXDBOf6sVLnwqF/YAeWyGrDGtPM3qabDSwh+ljagXwMNqsswS5FuwK
+         jAQTWb1Ku611nW04tBq3335iye+IeszdKGj3G52pYtkdSCsEPiCgi/e0pNTOCYbncitf
+         n9Vchh9qX3qaaJ7Zix1NEMQznKDzl3/yU92wbIcfbGqbvrbkORqJbSf85QkB+5m0Gjo5
+         0NxA==
+X-Gm-Message-State: APuU4Z8sVmU5tgv7F2g3YrX+xiU7haTN5Na5bLEfltrMKMBoxMA/EZ0T
+	IyXKTH7tEKAg5bxEc9CXo1feITAF4ula+6ty/6rrq8HPVRCbGjsPw6Wn
+X-Gm-Gg: AZFdTZe/erGpKZOB9Nnj9ayQFjnnD31VnxVLUo23K4ic3o/lY3axXOV9ujrPdL3SKDM
+	2843ja5Iej5g5owgRZtk6Ee/5VNQPKuaLl2Dwt9OYh/OBzB9qiKDoSPLo7l5nbzhMnuMfJB+L/U
+	nKwWYR5tl4LHu5osrsU66fltIXI5bn4CGYUSgmiMk9R72H6tWctY37WPjH99Bbxlg5wJKK41dB0
+	QWkenALq2uSwmE6ldQtjlMV17D1DHVcXdcI596PfUECt4oEH70ls8wcw8V5N53PDz+q7kxaeJQx
+	cBprJZotGxoFlMuRO2yPz81d/iEI9yP13/IjGlsP24ygaOuFi9Z+boaKAeZ4aN59sbWjycw2YHX
+	dFqCHgsIexi87J8Dzgs27da7Mj2e4yKX1kwY8jcWZEPajDR7sqMJm9ELZdPKCSQudc8mjbLcAsf
+	UyZnp0cQcEwz2gUPr2gayp7z1UOZZ4uu7KI/w7+ypeBcu0s5Sjj2d7vY4ApBdt5uwmqmm7Y73dw
+	5z09t+/ueZknmt4bdsGCQAGv9nJ6iuOJyRlF22nMa7vGLadDONBZwC6wwCy3EPqEwqnaxYgkUny
+	Ee/e/y7bfhjwr4n3ZHgPhsriW0tai1RCLA0YawfPvCCQSuWG+2JvTgM4ZwPgJ6sQc2OatSsELij
+	tFzgyF65L4thY
+X-Received: by 2002:a05:600c:828e:b0:4a1:cd83:b23e with SMTP id 5b1f17b1804b1-4bb88786ddemr612526455e9.0.1796040269444;
+        Mon, 30 Nov 2026 04:04:29 -0800 (PST)
+From: Paul Durrant <xadimgnik@gmail.com>
+X-Google-Original-From: Paul Durrant <paul@xen.org>
+Message-ID: <2cb0d0c8-602e-4c4a-bf12-ca61797b34e4@xen.org>
+Date: Mon, 30 Nov 2026 12:04:27 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] Xen BUG at mce_amd.c:100 (mc_ec2type) on Zen 3; host left
- wedged, no reboot
-To: Jan Beulich <jbeulich@suse.com>
-Cc: =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Teddy Astie <teddy.astie@vates.tech>, Jason Andryuk <jason.andryuk@amd.com>,
- Soham Dandapat <soham.dandapat@amd.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>, xen-devel@lists.xen.org
-References: <b9a98b3b-d11e-4463-ac80-4145ca991925@cortex-media.de>
- <e32a3056-c025-4d89-a494-ad7e8b6e2580@citrix.com>
- <b35c6a2f-753c-4691-aa9f-f67f2f7f37ef@cortex-media.de>
- <eff24ce3-bb48-4d2b-993c-65974d3af00e@cortex-media.de>
- <ad48ac1c-176d-407f-87e1-ae303e8eb195@suse.com>
- <8138ed44-727f-45bc-9673-9684e922595b@cortex-media.de>
- <ecfac9d0-eb72-4bb4-8aab-879cfa5dffd9@suse.com>
- <2a44faa9-9a9f-4681-84d6-8267acbec9b0@cortex-media.de>
- <a1785adc-93e9-42dc-a3cb-9e8edf00289c@suse.com>
- <d39dd9e5-b58c-4504-b559-cc449a8f7f87@cortex-media.de>
- <0d3f95a2-6eb7-47d1-9910-bee2a048af22@suse.com>
- <044602ca-3665-47c9-b250-b1f19cb0b2bc@cortex-media.de>
- <a519d8af-262e-4630-afc0-e04bfbc8e5e6@suse.com>
-From: Peter Deggendorfer <pd@cortex-media.de>
-In-Reply-To: <a519d8af-262e-4630-afc0-e04bfbc8e5e6@suse.com>
+Subject: Re: [PATCH v1 08/21] hw/i386/kvm/xen_evtchn: Fix off-by-one in
+ do_remove_pci_vector()
+To: David Woodhouse <dwmw2@infradead.org>, Paul Durrant
+ <xadimgnik@gmail.com>, qemu-devel@nongnu.org
+Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
+ <peter.maydell@linaro.org>, Stefano Stabellini <sstabellini@kernel.org>,
+ Anthony PERARD <anthony@xenproject.org>,
+ "Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Marcelo Tosatti <mtosatti@redhat.com>,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>, Hui Peng <benquike@gmail.com>,
+ Mark Syms <mark.syms@citrix.com>, Feifan Qian <bea1e@proton.me>
+References: <20261124232247.23169-1-dwmw2@infradead.org>
+ <20261124232247.23169-9-dwmw2@infradead.org>
+ <8e8fa5ae-f30a-4e38-8aa8-cd46e3b4ca31@xen.org>
+ <51d6301de00d83468af889fd4eda0e9cadf23ec4.camel@infradead.org>
+ <7bdf9aad-dea6-4073-97eb-1c5d2535c9ae@xen.org>
+Content-Language: en-US
+In-Reply-To: <7bdf9aad-dea6-4073-97eb-1c5d2535c9ae@xen.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-ef75cf/1796040044-A6EDEAE4-A634F497/0/0
+X-purgate-ID: tlsNG-c1860d/1796040270-CCF4F87B-998D35D1/0/0
 X-purgate-type: clean
-X-purgate-size: 11851
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 1276
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 16.11.2026 um 16:41 schrieb Jan Beulich:
-> On 13.11.2026 08:08, Peter Deggendorfer wrote:
->> Am 11.11.2026 um 08:41 schrieb Jan Beulich:
->>> On 10.11.2026 10:59, Peter Deggendorfer wrote:
->>>> Am 02.11.2026 um 13:54 schrieb Jan Beulich:
->>>>> On 31.10.2026 14:44, Peter Deggendorfer wrote:
->>>>>> As requested, I added a printk to mcheck_mca_logout(), and the BUG() in
->>>>>> mc_ec2type() is still replaced. These are the only changes against the
->>>>>> Debian package:
->>>>>>
->>>>>> --- a/xen/arch/x86/cpu/mcheck/mce_amd.c
->>>>>> +++ b/xen/arch/x86/cpu/mcheck/mce_amd.c
->>>>>> @@ -97,7 +97,7 @@
->>>>>>          if ( errorcode & MC_EC_TLB_TYPE )
->>>>>>              return MC_EC_TLB_TYPE;
->>>>>>          /* Unreached */
->>>>>> -    BUG();
->>>>>> +    printk(XENLOG_WARNING "MCE: unknown AMD error code %#x\n", errorcode);
->>>>>>          return 0;
->>>>>>      }
->>>>>>
->>>>>> --- a/xen/arch/x86/cpu/mcheck/mce.c
->>>>>> +++ b/xen/arch/x86/cpu/mcheck/mce.c
->>>>>> @@ -304,3 +304,6 @@
->>>>>>              if ( !(status & MCi_STATUS_VAL) )
->>>>>>                  continue; /* this bank has no valid telemetry */
->>>>>>
->>>>>> +        if ( who == MCA_POLLER )
->>>>>> +            printk(XENLOG_WARNING "MCE: CPU%u bank %d status %#"PRIx64"\n",
->>>>>> +                   smp_processor_id(), i, status);
->>>>>>
->>>>>>
->>>>>> We now have some data points:
->>>>>>
->>>>>> (XEN) [2026-10-27 13:42:10.588] MCE: CPU2 bank 23 status 0x830824448b48ffff
->>>>>> (XEN) [2026-10-27 18:19:55.593] MCE: CPU2 bank 23 status 0xffffffffffffffff
->>>>>> (XEN) [2026-10-27 22:11:10.596] MCE: CPU2 bank 17 status 0xffff832036a40048
->>>>>> (XEN) [2026-10-27 22:11:10.596] MCE: unknown AMD error code 0x48
->>>>>> (XEN) [2026-10-28 00:33:55.597] MCE: CPU2 bank 10 status 0xffff82d04022a8af
->>>>>> (XEN) [2026-10-28 05:26:40.599] MCE: CPU2 bank 17 status 0xffff82d0402408e3
->>>>>> (XEN) [2026-10-29 23:17:25.618] MCE: CPU2 bank 17 status 0xffff82d04022a8af
->>>>>> (XEN) [2026-10-30 03:25:10.622] MCE: CPU2 bank 23 status 0xffffffffffffffff
->>>>>> (XEN) [2026-10-30 10:05:55.625] MCE: CPU2 bank 10 status 0xffffffffffffffff
->>>>>> (XEN) [2026-10-31 00:58:10.625] MCE: CPU2 bank 17 status 0xffff888100b872e8
->>>>>> (XEN) [2026-10-31 00:58:10.625] MCE: unknown AMD error code 0x72e8
->>>>>> (XEN) [2026-10-31 04:17:55.632] MCE: CPU2 bank 23 status 0xffff831f00006000
->>>>>> (XEN) [2026-10-31 04:17:55.632] MCE: unknown AMD error code 0x6000
->>>>>>
->>>>>> Only 3 of these would have hit the BUG(); the others have UC clear or
->>>>>> an error code that happens to contain a type bit.
->>>>>>
->>>>>> The values look like pointers rather than status registers:
->>>>>>
->>>>>>       ffff82d040......  Xen text/data -- the prefix of every RIP in my
->>>>>>                         earlier panic dumps
->>>>>>       ffff831f........ / ffff8320........  same range as rsp in those
->>>>>>                         dumps (e.g. ffff831fe6b3fc38, ffff832036a87c38)
->>>>>>       ffff888100b872e8  dom0 Linux range?
->>>>> Plus the very first of the entries above is a pointer value rotated by 16 bits.
->>>>>
->>>>>> Two things that make me doubt these are real status values at all:
->>>>>> 0xffff82d04022a8af appears twice, 47 hours apart, for two different
->>>>>> banks (10 and 17). And all timestamps are congruent mod 15 seconds,
->>>>>> i.e. this is the poller hitting it on a small fraction of passes.
->>>>> There's no question that the values are garbage. We just need to find out why
->>>>> that is. As we have to explore all (remote) possibilities, first of all - you
->>>>> don't play any games involving the XEN_MC_msrinject hypercall, do you? For
->>>>> the immediate purpose here, and since ...
->>>> No, I never used XEN_MC_msrinject hypercall on this host; it's a
->>>> plain Debian trixie installation.
->>>>
->>>>
->>>>>> I don't know where the read goes wrong.
->>>>> ... I can't make sense of the behavior either, I'm inclined to suggest that
->>>>> you add this hunk to your debugging patch:
->>>>>
->>>>> --- a/xen/arch/x86/cpu/mcheck/mce.h
->>>>> +++ b/xen/arch/x86/cpu/mcheck/mce.h
->>>>> @@ -79,7 +79,6 @@
->>>>>     static inline uint64_t mca_rdmsr(unsigned int msr)
->>>>>     {
->>>>>         uint64_t val;
->>>>> -    if (intpose_lookup(smp_processor_id(), msr, &val) == NULL)
->>>>>             rdmsrl(msr, val);
->>>>>         return val;
->>>>>     }
->>> Can you please replace this by
+On 25/11/2026 13:31, Paul Durrant wrote:
+> On 25/11/2026 05:03, David Woodhouse wrote:
+>> On Wed, 2026-11-25 at 11:16 +0000, Paul Durrant wrote:
 >>>
->>> --- a/xen/arch/x86/cpu/mcheck/mce.h
->>> +++ b/xen/arch/x86/cpu/mcheck/mce.h
->>> @@ -79,8 +79,18 @@ extern bool intpose_inval(unsigned int c
->>>    static inline uint64_t mca_rdmsr(unsigned int msr)
->>>    {
->>>        uint64_t val;
->>> -    if (intpose_lookup(smp_processor_id(), msr, &val) == NULL)
->>> -        rdmsrl(msr, val);
->>> +
->>> +    if ( !intpose_lookup(smp_processor_id(), msr, &val) )
->>> +    {
->>> +        unsigned long lo = 0x555555555555UL, hi = 0xaaaaaaaaU;
->>> +
->>> +        asm volatile ( "rdmsr"
->>> +                       : "+a" (lo), "+d" (hi)
->>> +                       : "c" (msr) );
->>> +
->>> +        val = (hi << 32) | lo;
->>> +    }
->>> +
->>>        return val;
->>>    }
->>>    
->> (XEN) [2026-11-12 17:31:32.982] MCE: CPU2 bank 10 status 0xffff82d0402409a3
->> (XEN) [2026-11-12 17:31:32.982] MCE: CPU2 bank 10 -> 0
->> (XEN) [2026-11-12 20:37:02.988] MCE: CPU2 bank 23 status 0xffff82d0402409a3
->> (XEN) [2026-11-12 20:37:02.988] MCE: CPU2 bank 23 -> 0
->> (XEN) [2026-11-13 05:18:02.990] MCE: CPU2 bank 10 status 0xffff8315c0010000
->> (XEN) [2026-11-13 05:18:02.990] MCE: CPU2 bank 10 -> 0
+>>> I guess I'm missing a subtlety here, but the test only fires if pirq is
+>>> a multiple of 64... so why is advancing to the next word by adding 64
+>>> not correct?
 >>
->> The sentinel values never show up; RAX/RDX do get overwritten, just not
->> with the MSR contents. Against this build's xen-syms.map,
->> 0xffff82d0402409a3 is softirq.c#__do_softirq+0x73.
-> We've discussed this again among maintainers, and despite ...
->
->>>>>> /dev/mcelog records match the log lines one-to-one (same banks,
->>>>>> same order, all CPU 2), but carry status zero in every case. The record's
->>>>>> status comes from the second read in mca_init_bank(), before
->>>>>> mcabank_clear(), so that second read returned 0.
->>>>> Based on this observation, another thing you may want to try is extend the
->>>>> existing hunk you have to
->>>>>
->>>>> --- a/xen/arch/x86/cpu/mcheck/mce.c
->>>>> +++ b/xen/arch/x86/cpu/mcheck/mce.c
->>>>> @@ -304,6 +304,17 @@
->>>>>              if ( !(status & MCi_STATUS_VAL) )
->>>>>                  continue; /* this bank has no valid telemetry */
->>>>>
->>>>> +        if ( who == MCA_POLLER )
->>>>> +        {
->>>>> +            printk("MCE: CPU%u bank %d status %#"PRIx64"\n",
->>>>> +                   smp_processor_id(), i, status);
->>>>> +            status = mca_rdmsr(MSR_IA32_MCx_STATUS(i));
->>>>> +            printk("MCE: CPU%u bank %d -> %#"PRIx64"\n",
->>>>> +                   smp_processor_id(), i, status);
->>>>> +            if ( !(status & MCi_STATUS_VAL) )
->>>>> +                continue;
->>>>> +        }
->>>>> +
->>>>>             /*
->>>>>              * For Intel Latest CPU CMCI/MCE Handler caller, we need to
->>>>>              * decide whether to clear bank by MCi_STATUS bit value such as
->>>>>
->>>> Since 2026-11-03 the host runs Xen 4.20.5-pre (Debian
->>>> 4.20.4+39-gf1e1321c87-0+deb13u1) with your two debugging hunks
->>>> (intpose_lookup() removed from mca_rdmsr(), re-read in the poller) and
->>>> your "x86/MCE: reduce redundant code" series (both patches). In 7 days:
->>>>
->>>>
->>>> (XEN) [2026-11-03 13:54:50.378] MCE: CPU2 bank 25 status 0x8000001fe67e1163
->>>> (XEN) [2026-11-03 13:54:50.378] MCE: CPU2 bank 25 -> 0
->>>> (XEN) [2026-11-03 14:52:20.360] MCE: CPU2 bank 7 status 0x8000000080000000
->>>> (XEN) [2026-11-03 14:52:20.360] MCE: CPU2 bank 7 -> 0
->>>> (XEN) [2026-11-03 20:01:20.264] MCE: CPU2 bank 25 status 0xffff82d04022a8ef
->>>> (XEN) [2026-11-03 20:01:20.264] MCE: CPU2 bank 25 -> 0
->>>> (XEN) [2026-11-05 14:31:19.276] MCE: CPU2 bank 25 status 0x8000001fe67e1163
->>>> (XEN) [2026-11-05 14:31:19.276] MCE: CPU2 bank 25 -> 0
->>>> (XEN) [2026-11-06 11:27:18.812] MCE: CPU2 bank 24 status 0xffff832036a754c0
->>>> (XEN) [2026-11-06 11:27:18.812] MCE: CPU2 bank 24 -> 0
->>>> (XEN) [2026-11-06 18:26:48.671] MCE: CPU2 bank 7 status 0xffff831fe6b154c0
->>>> (XEN) [2026-11-06 18:26:48.671] MCE: CPU2 bank 7 -> 0
->>>> (XEN) [2026-11-07 06:31:48.345] MCE: CPU2 bank 16 status 0xffff8313f11d2010
->>>> (XEN) [2026-11-07 06:31:48.345] MCE: CPU2 bank 16 -> 0
->>>> (XEN) [2026-11-07 09:41:48.243] MCE: CPU2 bank 16 status 0xffffffffffffffff
->>>> (XEN) [2026-11-07 09:41:48.243] MCE: CPU2 bank 16 -> 0
->>>> (XEN) [2026-11-07 21:32:17.875] MCE: CPU2 bank 7 status 0xffff83203a5ea2d0
->>>> (XEN) [2026-11-07 21:32:17.875] MCE: CPU2 bank 7 -> 0
->>>> (XEN) [2026-11-08 06:25:47.633] MCE: CPU2 bank 16 status 0xffffffffffffffff
->>>> (XEN) [2026-11-08 06:25:47.633] MCE: CPU2 bank 16 -> 0
->>>> (XEN) [2026-11-08 15:11:17.390] MCE: CPU2 bank 16 status 0xffff82d040588f80
->>>> (XEN) [2026-11-08 15:11:17.390] MCE: CPU2 bank 16 -> 0
->>>> (XEN) [2026-11-09 07:29:46.980] MCE: CPU2 bank 16 status 0xffffffffffffffff
->>>> (XEN) [2026-11-09 07:29:46.980] MCE: CPU2 bank 16 -> 0
->>>> (XEN) [2026-11-09 10:49:46.880] MCE: CPU2 bank 7 status 0xffffffffffffffff
->>>> (XEN) [2026-11-09 10:49:46.880] MCE: CPU2 bank 7 -> 0
->>>> (XEN) [2026-11-09 13:09:16.822] MCE: CPU2 bank 7 status 0xffffffffffffffff
->>>> (XEN) [2026-11-09 13:09:16.822] MCE: CPU2 bank 7 -> 0
->>> ... this it almost looks as if the first RDMSR is "skipped" altogether. The
->>> changed debugging hunk might further confirm that, at which point I think
->>> we need to assume that there is some issue with the hardware here (which is
->>> already suggested by all instances being confined to CPU2).
->> So the first RDMSR isn't being skipped after all.
+>> You're missing the same subtlety that I missed when I wrote it in the
+>> first place: the loop *itself* does pirq++ every time, so when we do
+>> 'pirq += 64; continue;' we end up adding *65*.
 >>
->> Still puzzles me that the full hardware replacement in October changed
->> nothing, if this is CPU-specific.
-> ... this being pretty much inexplicable (albeit aiui it's still only a single
-> system where you observe this), we don't really see what else we can do on
-> the software side. You may now want to talk to AMD.
->
-> One further thought was raised for the software side, though: Did you ever
-> run plain Linux (under comparable load) on this hardware? If not, could you
-> maybe try to, to see whether similar artifacts appear there?
+>>      for (pirq = 0; pirq < s->nr_pirqs; pirq++) {
+>>          /*
+>>           * We could be cleverer here, but it isn't really a fast 
+>> path, and
+>>           * this trivial optimisation is enough to let us skip the big 
+>> gap
+>>           * in the middle a bit quicker (in terms of both loop 
+>> iterations,
+>>           * and cache lines).
+>>           */
+>>          if (!(pirq & 63) && !(pirq_inuse_word(s, pirq))) {
+>>              pirq += 63;
+>>              continue;
+>>          }
+> 
+Given that (in off-thread discussion) this seems to be the least-worst 
+way to fix this...
 
-
-Thank you, Jan -- and thanks to the other maintainers for discussing
-this. I really appreciate the time you've put into looking at it.
-
-Two updates:
-
-We have now upgraded a second host to 4.20 and see exactly the same
-behaviour there: garbage values on the first read, 0 on the re-read,
-CPU 2. So it is no longer a single system.
-
-While searching around, I found several reports that look closely
-related, all on Zen 3:
-
-https://forum.proxmox.com/threads/184025/
-   Ryzen 9 5950X, same cpuid (0x00a20f12), same mcgcap (0x11c),
-   status values such as 0xffffffffffffffff and 0xffffffff980d9d10,
-   with the kernel reporting "Bank 27 is reserved" / "Bank 18 is
-   reserved".
-
-https://github.com/8do-abehn/lab/issues/435
-   Three Ryzen 9 5900X hosts. Five events on five different banks, all
-   reported as reserved, four of them carrying the identical status
-   value 0xffffffff89c0b000, with Error Addr, IPID and Syndrome all
-   zero.
-
-That last one matches what I saw with 0xffff82d04022a8af appearing for
-two different banks. In all those cases Linux recognises the bank as
-reserved and logs it; it doesn't act on it.
-
-On your question: we have run plain Debian on this hardware and never
-saw any problems there.
-
-One practical question. Would you consider the re-read hunk acceptable
-to keep running in production for now?
-
-Peter
+Reviewed-by: Paul Durrant <paul@xen.org>
 
