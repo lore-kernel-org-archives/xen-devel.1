@@ -2,60 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928DE606A31C
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:02:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34757606A31C
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 15:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VsqnMyY1
-Received: from list by lists.xenproject.org with outflank-mailman.1507948.1701004 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ygIBpxED
+Received: from list by lists.xenproject.org with outflank-mailman.1507955.1701012 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2tP-0003BH-0r; Mon, 30 Nov 2026 15:02:11 +0000
+	id 1xY36L-0007g7-2d; Mon, 30 Nov 2026 15:15:33 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507948.1701004; Mon, 30 Nov 2026 15:02:10 +0000
+Received: by outflank-mailman (output) from mailman id 1507955.1701012; Mon, 30 Nov 2026 15:15:33 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY2tO-0003BA-Sr; Mon, 30 Nov 2026 15:02:10 +0000
-Received: by outflank-mailman (input) for mailman id 1507948;
- Mon, 30 Nov 2026 15:02:09 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xY36K-0007g0-W6; Mon, 30 Nov 2026 15:15:32 +0000
+Received: by outflank-mailman (input) for mailman id 1507955;
+ Mon, 30 Nov 2026 15:15:31 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Michal.Orzel@amd.com>) id 1xY2tN-0003B2-Mb
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 15:02:09 +0000
+ (envelope-from <olekstysh@gmail.com>) id 1xY36J-0007fs-P5
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 15:15:31 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY2tN-001NNu-2n
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 16:02:09 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xY36J-0062Uh-5H
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 16:15:31 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Michal.Orzel@amd.com>)
- id 6b0d8fef-bab6-0a2a0a5309dd-0a2a450385a0-6
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:02:08 +0100
-Received: from [40.93.196.35]
- (helo=SA9PR02CU001.outbound.protection.outlook.com)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Michal.Orzel@amd.com>)
- id 6b0d8fec-fae8-0a2a45030019-285dc4230a9b-3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:02:07 +0100
-Received: from BLAPR05CA0010.namprd05.prod.outlook.com (2603:10b6:208:36e::19)
- by PH7PR12MB5829.namprd12.prod.outlook.com (2603:10b6:510:1d4::6)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 15:01:45 +0000
-Received: from BN2PEPF0000A895.namprd04.prod.outlook.com
- (2603:10b6:208:36e:cafe::88) by BLAPR05CA0010.outlook.office365.com
- (2603:10b6:208:36e::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Mon,
- 30 Nov 2026 15:01:45 +0000
-Received: from satlexmb08.amd.com (165.204.84.17) by
- BN2PEPF0000A895.mail.protection.outlook.com (10.167.248.187) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 15:01:44 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 09:01:44 -0600
-Received: from [192.168.31.141] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 09:01:43 -0600
+ (envelope-from <olekstysh@gmail.com>)
+ id 6b0d930b-bab6-0a2a0a5309dd-0a2a450acffc-20
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:15:31 +0100
+Received: from [209.85.208.173] (helo=mail-lj1-f173.google.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <olekstysh@gmail.com>)
+ id 6b0d9312-f2d2-0a2a450a0019-d155d0adf043-3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 16:15:31 +0100
+Received: by mail-lj1-f173.google.com with SMTP id
+ 38308e7fff4ca-3ae85e3685cso74899241fa.2
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 07:15:31 -0800 (PST)
+Received: from [192.168.0.114] ([91.123.151.27])
+ by smtp.gmail.com with ESMTPSA id
+ 2adb3069b0e04-5c1bcf33c75sm8536555e87.12.2026.11.30.07.15.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 07:15:29 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -64,141 +50,144 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kD49s7Ltf/yjzvJBuWVSOUQNzj2LpnBDSEf1P4vXRNOSVEQY+qXMKeGfKosUmct14HsiDH1lAhxV2IZns7FV0wgzYMaxC4BmOC5hv17duLmgU957ZzXQzGRjw0/WROvl3IN9NV78gqpKxe8atr7U9jmoVdsZ40t7+VggKP0gdf+r9GuweZQDI1zVMsEzZoeHDDmjSQtimAZnwbCbz5AyLzu0uHsv8HINknwbAoXcB+Sapf1q4iJYhUD4dW3mn50YJiuF2qHwIGkZq0w1lQ9QCD29F3azvQsp7OcmpWITQnyZpwDxUWYljqDhT8+r4aBk3NJtM82G1SilysS1Ip7crg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+qguNZAL8VbUb3jDa+0LAF9mInaNmN2Hc3cWa6oTsgE=;
- b=GBOyX+TmfXsV3dMOxGJHbhNBEB2nH1mpDT8BlWsbhoq31msrMbgiunB/wu6K66xrVUvi4LNj44aDxR3L6YoA52ttO2Fu8P4XJM4fsBVFCwZ47CGcpFbvtvNCDa5Phof5Au6XUaV25qWRT37SmMGtkEX5fA6179hdV1TI9zlqE0zot754XUJ2UkTEHbnyG7UnpRZmwcYE2UjtN2Vs7ej9+ZVekHn5lpE5SOk2brcXu5LCn5JYgYLPinWZotVOKQ+ftJbkgJFZ+0qPvDZDfdkIxuvzU/NilRiXKW5z8JD547B0a2ofrhMgg9qLw8mtXoFwQs9vhi1opY1tvzZDkF/mMw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.xenproject.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+qguNZAL8VbUb3jDa+0LAF9mInaNmN2Hc3cWa6oTsgE=;
- b=VsqnMyY1S4AwvLujN12Xx+kL+8CDZRE5QiPVz0rGap7SnQPQ1DZPHM47EvPKV4wzXviC4uFoj7do0zt9o2/O71ZnUJ6eMXU6tOnrFolnZJlpLM67yAZ/+0GuvnJKh/c97W3d6YgwFPNDMhgKGpoCwhrmjzHW6dHFU9xPH4ba8eU=
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Message-ID: <93b2d668-2e57-46ca-87de-8ab9908cac8b@amd.com>
-Date: Mon, 30 Nov 2026 16:01:43 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796051730; x=1796656530; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tkdlq9L291y1ISFL34bYJoDDG+/FS8CQVfl/wtZehzE=;
+        b=ygIBpxEDyjxcD6HfrOpSmHr7zAMNoEqeB9PWaCMFDml4GX6eI5b8SaRq/zgc/s6s1N
+         CIM3tXSi6XVCTKjKt1aenG75run+a3C+IdZYrAlUSrjaA4uiJ8GoJItSpkTj8m9A6JFR
+         uZqImKWGPqJ7+YZdouVmmchmJEi4GTPGOCvZVmPiAJO/ALVXR19aK5+AJcwgpnQ3LVTZ
+         E7UT7DV5IpVZU7NB/LsrjITkRecC62X+PNrYFTcPr5HhO8WpCYs8wYA7GWHP7V81jRRA
+         8xiz/X7CYPUQ69jNpFWLlWs1hrfjdaPuh6IuwgyWsGZ4Nn71uttKWixo6ZkmNPcoRytO
+         yUwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796051730; x=1796656530;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Tkdlq9L291y1ISFL34bYJoDDG+/FS8CQVfl/wtZehzE=;
+        b=e9mXV1DOKWViSxLHGByntIc+K/uUcI2C4aFGmYzATaBeM00HvHvIgP5lyfliTJd1zb
+         0VRQIzHOAeaW5SiowjlPJSJ7JgJ4gZQbjgPuct4hJfqCLND4Q+dW1jfMQmhDKVD3lVCm
+         99Wux9YzBcbuCCyNIY758KfMQmRFBMS0UdJYddOYbjJQEhB2kydhBL+9+X6t7R0xVBzW
+         /iQcFNoBHByX0jg6SYexnuTz7HkGtIS6P5xJuiul4xkS4NyDQv6GFBxI3u81MEHPf4uL
+         +o+Xes2/FsqmudQiQSmr+XSOfevyGNTga/b14ZmP8wHC0AHfZEgY572/Ege7r8TsLYVO
+         XqNg==
+X-Forwarded-Encrypted: i=1; AL+hErEjoZNfwMz60Xc6foffy/AYbfX7GCqkfINKypFqJJst6GFCD4BKm9X4FrwiPzP9myCmYdqYTcsiPs4=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z9S6THFJ1+Ks6FfKxZQOmTF0j2Cv9h6XJnumD/9BLxDJ6mgR8b6
+	anB6PES5rRBFjh101L8WoA75oWqczn/p9JFkbr59nBZQJFVE4iIimjpq
+X-Gm-Gg: AZFdTZcC5mVih6PlB+kNeYj4zI+aWsryEj+BS0FslL+jKBBqO8GMtgvQhVSO9Wyl4xI
+	xfUdL8mcMdyeuanhrLqgWsn4UF4fDW8h3eARtxEoRWdRuecrRTh6G1gP6hG4xe+n9AgGIi41dMF
+	wKpcTkW5foPK/WowA1Jd5wQklXtv7qPchGo2WfPwdFK8QM2Y1/Oi1we2JMkVO9k0K98NWjhzqVb
+	OHksxj4ghW3QRsnTybYJAibDULwEYBfaRfsZg3EmXQv9W/LpqCZakJD8crYWxFIJeCxyIBQAODe
+	Bfxdf8Fv355fTmAOZhrQFnySGtB4FtknJ2KrM1n+CSoKJ8fULcywjvBXASX+wnLGbttr+oyurUA
+	qCJPrzd8+9ip7prWrq45dCCWpftRMzo8hLDs066AMHXVm4Pjc5/S8js21uVuv7G8Ls5ZIj6vQAa
+	iL2YNBHufXStznw1+t7ktmH9QVgq34mc3aBoOQ8K9kvobwBW8TktWIAYuSkWD8rEDKqVnJqE3La
+	5resmDlMcETJiyBtzjzgUx3eoxc7iIJ4fXtubeksamqJ0WRayjlMijxSrbH6J516lcht6jl7vnW
+	Z0fbvONmbh66Egs62nZ/27+/Um4C6z93pGxiyJQ6kG12meMRr+MN
+X-Received: by 2002:a05:6512:1256:b0:5c1:4ef7:d9d with SMTP id 2adb3069b0e04-5c1bc87311bmr11427136e87.53.1796051730155;
+        Mon, 30 Nov 2026 07:15:30 -0800 (PST)
+Message-ID: <33e27785-3e6e-44ca-b212-b71be1d22981@gmail.com>
+Date: Mon, 30 Nov 2026 17:15:28 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm/gicv3: Fix deadlock in gicv3_set_affinity()
-To: Alejandro Vallejo <alejandro.garciavallejo@amd.com>,
-	<xen-devel@lists.xenproject.org>
-CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
-	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, "Volodymyr
- Babchuk" <Volodymyr_Babchuk@epam.com>
-References: <20261126163828.4051516-1-alejandro.garciavallejo@amd.com>
-From: "Orzel, Michal" <michal.orzel@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261126163828.4051516-1-alejandro.garciavallejo@amd.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A895:EE_|PH7PR12MB5829:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3e0104e5-8664-4b74-4ff2-08df4ef2d997
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|376014|23010399003|18002099003|22082099003|10067099003|11063799006|56012099006|261028144727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	ozOvJrUM1IRDsIS8NBXB1tgRvsa6gc970TDAKEEOoSXFITcaz0eQtvNWHLHj/+lgeZ6ETvsKVHWu3lUrr/4vElsfkEBpWt2IAKQ93c56dfvFnf/tLbaStASTVw5eys1Su8FNZhy/N5i9GmLL7gdzaLGE17lvhU/1BNtF1Zf93Pw0WzmaUIfvSQLT15mPvs59VVNZu567X2Eq+Mf4AIIQz5g01JCKDJFOdD2oqn5SvbJPJuHG94z1wtMji6gZu/oa2A2lrofy4xTVN9NJvOa1W6adL243hpHNYTxpbZa/rhWaN4P3XaV04GEp7oXS4nbROLX0QhdIQIkW4T4ePcuyIF+WDVQyPCBZdO7T4P4GYed5YbHg3TWpuwVbEWMRKMHD/md78cz18HohT1H4oZJNT4kWRL/vWsei6vf+CKzjdkxu9GZ0YICWA2TZ/kT8SHT0jZfPmtraWHyVFqmWrNdWRG1k0xrqlEKOmayPdlvFvhSbzox6qULvQT2JF5sIx5LZkGRVQkVXZsjyqECHlbvzh93TE2ksCQLLhBuHYA0GBc8e9eVMXy+AuaaT9Ppqa0t5/NytXgmITjqd5XI90Mvq+s0oD/OQc9BVhDSt5k+BfPs3WB4MsUcdRORe+Qr8cZSvf9jqAJvfYRjEdRYK26EfV54GUscDNLGDX256Qs2wZjtPAUqM82Phu0HQ7nnevDr+bECjLghTkbyYNiBC+Z+7rA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	5svy2HvvZGkE0u8TD7CqpLsYRJG3DgS8k/ci0JcxFXBHjDog0KsSBIYhsZQSnvV+mZeQZwDHa5diBrubJBPdcFi/c03Va8vBtWTjKOQjgH4fx8pWVrrc9PlAfXa4BrtmHXTCXKYSlzj0Y8v11AzkM8Gjszo3KrhPQ3Y2W/nsUC07eZw97fnvfopaOkGMaAlgL2aGvw6c+1MCKVY1w3qv+dQPwq2wrG39yqPO2P3dcVR0Ked1ZUe9zyXyBVj1gK7FCoHyeGDFSJ7qQRB9vKsPnWnAUTvPul+WyUjE+ceEb2YdmaaPn1mZllsH1Qpu5OVCHRuOPqcxPBg0gDOiwQE1Z7oD8v+VdoHwuOz4+11C62xhATlpZPJ15Ga9t/JBKPHkaHF6V+Ji0omiN0DNsxNk399IbWMBtIsKjLOioA4uIdXmdRX7a8CFq9gvnaQhciyJ
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:01:44.9087
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3e0104e5-8664-4b74-4ff2-08df4ef2d997
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN2PEPF0000A895.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5829
-X-purgate-ID: tlsNG-33051d/1796050928-6C2E04E9-9A6A9AC8/0/0
+Subject: Re: [PATCH v2 1/3] pci/rcar: Check dw_pcie_host_probe() return value
+To: Mykyta Poturai <Mykyta_Poturai@epam.com>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Oleksandr Tyshchenko <Oleksandr_Tyshchenko@epam.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
+ Bertrand Marquis <bertrand.marquis@arm.com>,
+ Michal Orzel <michal.orzel@amd.com>,
+ Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>, Jan Beulich <jbeulich@suse.com>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+ Oleksii Kurochko <oleksii.kurochko@gmail.com>,
+ Community Manager <community.manager@xenproject.org>
+References: <20261130-rcar-gen5-pci-host-v2-0-f012dfbee7ec@epam.com>
+ <20261130-rcar-gen5-pci-host-v2-1-f012dfbee7ec@epam.com>
+Content-Language: ru
+From: Oleksandr Tyshchenko <olekstysh@gmail.com>
+In-Reply-To: <20261130-rcar-gen5-pci-host-v2-1-f012dfbee7ec@epam.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-4011c0/1796051731-51CC3CFC-21FCB870/0/0
 X-purgate-type: clean
-X-purgate-size: 2306
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-purgate-size: 1906
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 26-Nov-26 17:38, Alejandro Vallejo wrote:
-> gicv3_irq_set_affinity() acquires the gicv3 lock with a bare spin_lock()
-> with IRQs on from arch_move_irqs(). This happens when a vCPU with
-> physical IRQs routed to it changes pCPU. The same function is called
-> with IRQs off from vgic_migrate_irq().
+30.11.2026 13:50, Mykyta Poturai пишет:
+
+Hello Mykyta
+
+
+> dw_pcie_host_probe() returns an ERR_PTR on failure, which was then
+> passed on to dw_pcie_set_priv().
 > 
-> If the wrong interrupt arrives while moving IRQs, Xen would re-lock
-> the mutex, but it'll never succeed because it's already locked in the
-> interrupted thread of that very pCPU.
-> 
-> Have gicv3_irq_set_affinity() use spin_lock_irqsave() instead to avoid
-> the deadly embrace.
-> 
-> Fixes: bc183a0235e0 ("xen/arm: Add support for GIC v3")
-> Signed-off-by: Alejandro Vallejo <alejandro.garciavallejo@amd.com>
+> Signed-off-by: Mykyta Poturai <mykyta_poturai@epam.com>
+
+
+Reviewed-by: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
+
+I assume we need a "Fixes:" tag.
+
+
+
+Also ...
+
 > ---
->  xen/arch/arm/gic-v3.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+> v1->v2:
+> * new patch
+> ---
+>   xen/arch/arm/pci/pci-host-rcar4.c | 5 +++++
+>   1 file changed, 5 insertions(+)
 > 
-> diff --git a/xen/arch/arm/gic-v3.c b/xen/arch/arm/gic-v3.c
-> index cca49d2a2a..ec1e341f2e 100644
-> --- a/xen/arch/arm/gic-v3.c
-> +++ b/xen/arch/arm/gic-v3.c
-> @@ -1463,6 +1463,7 @@ static void gicv3_irq_set_affinity(struct irq_desc *desc, const cpumask_t *mask)
->      unsigned int cpu;
->      uint64_t affinity;
->      void __iomem *addr;
-> +    unsigned long flags;
->  
->      if ( desc->irq < NR_GIC_LOCAL_IRQS )
->          return;
-> @@ -1473,7 +1474,7 @@ static void gicv3_irq_set_affinity(struct irq_desc *desc, const cpumask_t *mask)
->  
->      ASSERT(!cpumask_empty(mask));
->  
-> -    spin_lock(&gicv3.lock);
-> +    spin_lock_irqsave(&gicv3.lock, flags);
->  
->      cpu = gicv3_get_cpu_from_mask(mask);
->      affinity = gicv3_mpidr_to_affinity(cpu);
-> @@ -1481,7 +1482,7 @@ static void gicv3_irq_set_affinity(struct irq_desc *desc, const cpumask_t *mask)
->      affinity &= ~GICD_IROUTER_SPI_MODE_ANY;
->      writeq_relaxed_non_atomic(affinity, addr);
->  
-> -    spin_unlock(&gicv3.lock);
-> +    spin_unlock_irqrestore(&gicv3.lock, flags);
->  }
->  
->  static int gicv3_make_hwdom_dt_node(const struct domain *d,
+> diff --git a/xen/arch/arm/pci/pci-host-rcar4.c b/xen/arch/arm/pci/pci-host-rcar4.c
+> index e1e8eb0ee1..611342f98e 100644
+> --- a/xen/arch/arm/pci/pci-host-rcar4.c
+> +++ b/xen/arch/arm/pci/pci-host-rcar4.c
+> @@ -193,6 +193,11 @@ static int __init pci_host_rcar4_probe(struct dt_device_node *dev,
+>   
+>       bridge = dw_pcie_host_probe(dev, data, &rcar4_pcie_ops,
+>                                   &rcar4_pcie_child_ops);
+> +    if ( IS_ERR(bridge) )
+
+  ... when looking more closely into what the underlying code can 
+return, I noticed a couple of issues:
+
+1. In dw_pcie_host_probe(), pci_host_common_probe() can return NULL. 
+Since IS_ERR(NULL) is false, dw_pcie_host_probe() misses the failure and 
+dereferences bridge->priv = priv.
+
+2. When ioremap_nocache() fails, dw_pcie_host_probe() returns 
+ERR_PTR(ENXIO) instead of ERR_PTR(-ENXIO). Since IS_ERR(ERR_PTR(ENXIO)) 
+is false, pci_host_rcar4_probe() misses the failure and passes the 
+invalid pointer to dw_pcie_set_priv().
+
+Would you be able to fix those as well, please (ideally in a separate 
+commit on pci-designware.c)? If you would prefer to keep this series 
+focused on R-Car, the pci-designware.c fix could be handled separately.
+
+> +    {
+> +        ret = PTR_ERR(bridge);
+> +        goto err;
+> +    }
+>   
+>       app_idx = dt_property_match_string(dev, "reg-names", "app");
+>       if ( app_idx < 0 )
 > 
-> base-commit: 1208df803530bb885419627ab36a43313b98ce5c
 
-gicv2_irq_set_affinity() has the same problem.
-
-Shouldn't arch_move_irqs() be fixed instead? It is the only
-irq_set_affinity() caller running with IRQs on. All the others hold a lock
-taken with irqsave. Fixing the caller would cover both GICs.
-
-~Michal
 
