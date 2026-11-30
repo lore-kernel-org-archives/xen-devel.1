@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62838606A320
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:17:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F732606A325
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 13:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=k0VLHl+z
-Received: from list by lists.xenproject.org with outflank-mailman.1507643.1700683 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ufzJWt9l
+Received: from list by lists.xenproject.org with outflank-mailman.1507647.1700692 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY1Fj-00016x-Qt; Mon, 30 Nov 2026 13:17:07 +0000
+	id 1xY1GB-0001Vl-53; Mon, 30 Nov 2026 13:17:35 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1507643.1700683; Mon, 30 Nov 2026 13:17:07 +0000
+Received: by outflank-mailman (output) from mailman id 1507647.1700692; Mon, 30 Nov 2026 13:17:35 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY1Fj-00016q-Nz; Mon, 30 Nov 2026 13:17:07 +0000
-Received: by outflank-mailman (input) for mailman id 1507643;
- Mon, 30 Nov 2026 13:17:06 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xY1GB-0001Ve-26; Mon, 30 Nov 2026 13:17:35 +0000
+Received: by outflank-mailman (input) for mailman id 1507647;
+ Mon, 30 Nov 2026 13:17:33 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <alex.bennee@linaro.org>) id 1xY1Fh-00016i-Vn
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 13:17:06 +0000
+ (envelope-from <alex.bennee@linaro.org>) id 1xY1G9-0001VF-JA
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 13:17:33 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY1Fh-004Op2-CE
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:17:05 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xY1G8-00AeSo-VE
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 14:17:32 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <alex.bennee@linaro.org>)
- id 6b0d774a-bab6-0a2a0a5309dd-0a2a45028932-30
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 14:17:05 +0100
-Received: from [209.85.128.50] (helo=mail-wm1-f50.google.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b0d7764-2eae-0a2a0a5409dd-0a2a450bddcc-22
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 14:17:32 +0100
+Received: from [209.85.221.41] (helo=mail-wr1-f41.google.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <alex.bennee@linaro.org>)
- id 6b0d7751-4900-0a2a45020019-d1558032cd26-3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 14:17:05 +0100
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4bb64ef5a14so99731365e9.1
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 05:17:05 -0800 (PST)
+ id 6b0d776c-b7e8-0a2a450b0019-d155dd29d58e-3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 14:17:32 +0100
+Received: by mail-wr1-f41.google.com with SMTP id
+ ffacd0b85a97d-48e47347279so6372991f8f.1
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 05:17:32 -0800 (PST)
 Received: from draig.lan ([185.124.0.158]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bba3d3679bsm209449825e9.2.2026.11.30.05.17.03
+ ffacd0b85a97d-4b1ed8b6a05sm41031678f8f.43.2026.11.30.05.17.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 05:17:03 -0800 (PST)
+ Mon, 30 Nov 2026 05:17:31 -0800 (PST)
 Received: from draig (localhost [IPv6:::1])
- by draig.lan (Postfix) with ESMTP id 80CB15F88E;
- Mon, 30 Nov 2026 13:17:02 +0000 (GMT)
+ by draig.lan (Postfix) with ESMTP id 865E45F88E;
+ Mon, 30 Nov 2026 13:17:30 +0000 (GMT)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,44 +54,44 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=linaro.org header.i="@linaro.org" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:User-Agent:References:In-Reply-To:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796044625; x=1796649425; darn=lists.xenproject.org;
+        d=linaro.org; s=google; t=1796044652; x=1796649452; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=m2ymVcNa+NJdeZijCBjVDeukeet/UiYN1QAW8+/UiOY=;
-        b=k0VLHl+z91tTbWWv+sfwHo1aTWOCM/vx9z2GeMfEez/yPbToOyh8ms0zFXI9MWG4qT
-         iPLvhJ2m8WjUHrJQZfFYjtHnX4u+wX3itmkhsU4pm73klu4xLksXEgzrQ+DcLmi8fCjh
-         FnX7bXFB1Qw3OiNIhR0LTB8H48vt+Qrur1LHffgugllLxXoqskTYB/NG3ZbjYDsKrXlk
-         MrA3po5g8f/cktcE2GVz71wJJL3rbyFeQMJRYwaMXwhZm58ZtlHPi9omSpz8ieu4nwuQ
-         KfuXRwQJ2zpzg1G3yMsCeJvrsIBJHRZfOSfSsNBOQHDIMIRO/vFfUN7oNGSMYXaycri6
-         tfsg==
+        bh=2+fttonPBQr6IirPDLGjAGTFMFZrI1L3EIYCnGBQngk=;
+        b=ufzJWt9lEFcUsInmdQ20+6e+k6IoK4X4Qwtl6BOKZzQ0asUutyNreR6IC3aV4YXDP0
+         NaPrEUwzyC10pIyHFkl07LFPJxTv3GvcssiSpKQygNJnQAv7yiuOHOgzreE+Ar9FOzH6
+         kxqlXVdf10NV+EJT/JGgLeII9KjF5vEp1ym2jYTcoMtvLcDB8r0MCbHb8pXEvenPJ5rW
+         RdnOSiYWtx10WcsP+bTsT19btpPeNK+BWZ+Gm1uCGrSPfiEhW3ZZAQtjhOUL3/tvIKMc
+         tjHJb1lrbM2i1sh52J8mz2IxHHv/YHGpZizGKANGEMBSd45ABcQYV4A1L1rcyC3LbEEv
+         Tfjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044625; x=1796649425;
+        d=1e100.net; s=20260707; t=1796044652; x=1796649452;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=m2ymVcNa+NJdeZijCBjVDeukeet/UiYN1QAW8+/UiOY=;
-        b=GdsbAjs8KJA/qhhjpXAks2z+u0bFcG3Agslnq120mLtfE1AkEpJhGbv8i7lGofoT+a
-         1MHzHM6Rqn2fQq4QKCCcHRoMevpTryj7srKrdzF1FAVZeM1DpsLpQNlagL8qZ/wh7RL6
-         ZF/Kby7WCwBSy3RCmPNsXIL8qdFo+WAZR3+hiUQg6PJAkEhchFKgLhnYtHs44VpUUOlf
-         0hT1C8a9dLsY3dSP9VjxtAuBVh7U09NV7Mly9rjk8dZQUxEYNDTO2kKat97TCLiiNuwh
-         eLSjErEaQyCcrVWW0lVg/YmJdm/L9KW8OyJuE2byhszIK8EJ06a9UaToYSE545HHnYs3
-         cYtQ==
-X-Forwarded-Encrypted: i=1; AL+hErFUp5yfFwhRngkpUQH5dLLZS4kV/J9411DfaoBVLaLsoM1zf2g0Rjs108rxbmeSk63C6VzT2x+GXA8=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z9qkgOFko0hHa1u2A2hiDTQHgBF0MF4n5obZlpPqGmcqrWQ1cv4
-	MTmZFD2wciS4d9ip9TLCqmZJDPPZecpGWCqh6miXH5Fwt/cTprnK1/unUc1t92sRl1w=
-X-Gm-Gg: AZFdTZcQfQrYlfbUpeyLXoPtYBnOlvQbkyDjrAfYiwUqYKb7jpoQijxlpLoNL/mQOcX
-	Ojo/015XkYVe3t2DbY3RjYFkQVvAIMo/M/45x0TK/9zoVUncE+84XFzFlgWzh5EE5eKjifyDtW5
-	q36Gm9lpd7BfWBbTgXWMYt6FB1JjUzxxSd2emjDGj/mRwF2IkbA/mQUKdAQFYZbf0ozEqZVJ8sw
-	xEZxD6Er25hDcf9cWbNwRgwwtQrRad81dN3a9Im8Ju40WBMZ2KxSyE8WvjCXeb1Ss34AyJ8IyL5
-	4d9J77tCgDVp0Y1xrjOCQ8qSlC4Qx5k0gb4u2svr3Y8Mr0phNXe0xTiTEw9CIHZaxiQVqa6UMTy
-	mHhIg0hI7HLn/b3s8/0tSicv/QP/Mr7oRAEqPtAgzr3Za9QxSSAe2zrIVMjK8j9nqQ0rpONsDkd
-	0ZsBhb9+XTByGw7RUnyTxTrn3WhRSbOGVAFoVS90AENMTqtgiJA2EsV7+zVypgUBYLNicNF/hnx
-	jfWPLj5OHziY5jKfGKRrFFQLiUovnnivKHm/+1kEzj6eSVF3ze2mxvb6+tvyCr4+OdIXtkfnj6Q
-	M+6yTj85ac0DvJPcdGryWf6+7m5g
-X-Received: by 2002:a05:600c:46cc:b0:4bb:69b3:2b42 with SMTP id 5b1f17b1804b1-4bb888277b3mr713735365e9.16.1796044624662;
-        Mon, 30 Nov 2026 05:17:04 -0800 (PST)
+        bh=2+fttonPBQr6IirPDLGjAGTFMFZrI1L3EIYCnGBQngk=;
+        b=1nFF0qTuVRvbhfXnkv+lyxiV04zANHSc0He/QxcUjAbTUObxq3vGaguexDwPjNs91T
+         Lix6YONNZi30Sp0ZW7HhqRkLDPPInBSshRusZ/EQ7uX1orxNhvPk+ClAqunFn5idgoxp
+         HhcrUCQyJeRMxexX9Dq5tPUhGWjVhjkZQOVf7QLEnXj+kwFVpfEuscBfW170PUByO3J3
+         6QPUCFBekzvsc+hMBhPoApFVTmCPQ5VQ1+036ww8XGJEp78IPcveDoqCB17pyuA53sBP
+         54wM/vHho8SuIXVyt1Ar7/OAdY+GCAows5jPVgWejtDeqAs26S3SNYfRszzZWG8G86+T
+         SmTg==
+X-Forwarded-Encrypted: i=1; AL+hErEQWC3wO1cLiVs5Vn+qMUWIXeO6F6LfsA6C2b78MSi/339ieTnJ4531BbNK59DYY9xDTPQMr/JZ07w=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z+unIaeGI0y5sfR73rkLVd5wcPYO6ZqV77Nycg0fZjQJ4ioX35J
+	c0/7PhijoMcEBxwo+4Xc6e7TafpAyt2XMY0BmVnqvEvyBUllbVHtFGqYMexxzjkEy0M=
+X-Gm-Gg: AZFdTZdMnsdwFl/bFrZUduw33fv7UMSTQmlmTmXczHWT2wqwpxVRMZL3ikZK0N1Zmgi
+	+TZ/oHAFsUUCDE82BaL0Tq6cBnnLgujtG7VdM3oy/RqaSdyO9lbnDw3UxhQYDu8/njawY8l7qSQ
+	pa+Cr6PWTfblEhFx2tP64DDCp8GqJtjEb3rSIAbkZ34veV2/gAehqoxF2m9yVzr7bYzfVp+yktN
+	9h+VxWkFRf6JyDudSpj6BIWDs8R9cPnWXpWav9A7cdmtjKxIy6m+2G9/0mno2w8wnVTtPEpyMxF
+	kcvLDn87qneri1nC6OX9OnX38DVFAJD9qR5UumJuEKvbT+9I2DyhZZ9g1Y/CK071Jc7T/bjV1/c
+	p2HNvBmVRtvQKOqC3+yDLI/nwhV/3FhhAt1pObEBRImwY1INvTJp7j0WcEW3CrzkQtXx4/oQGQS
+	YXM/S+jLdH+ciQfk6Z3kzY+IODZa7BJPh6qwTQbMl+KY2kAYJLbWcXieE+D5hc56M2Zfz7P09zK
+	7/O0bODhbWcwgTYfLtruq7TdE92swvLr2AphfDsLJtA56kKUvozJHC4ybBVFGi7IqqkIsogGsYC
+	GnBWeF0cBLNjT6C4Zb19BlrLDK5f6Q==
+X-Received: by 2002:a05:6000:2dc6:b0:4b4:55f3:a7d2 with SMTP id ffacd0b85a97d-4b455f3ae70mr58829135f8f.54.1796044652331;
+        Mon, 30 Nov 2026 05:17:32 -0800 (PST)
 From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
 To: David Woodhouse <dwmw2@infradead.org>
 Cc: qemu-devel@nongnu.org,  xen-devel@lists.xenproject.org,
@@ -106,22 +106,22 @@ Cc: qemu-devel@nongnu.org,  xen-devel@lists.xenproject.org,
   Jason Wang <jasowangio@gmail.com>,  Hui Peng <benquike@gmail.com>,  Mark
  Syms <mark.syms@citrix.com>,  Feifan Qian <bea1e@proton.me>,  David
  Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v1 01/21] hw/xen: Fix partial request header handling in
- emulated XenStore
-In-Reply-To: <20261124232247.23169-2-dwmw2@infradead.org> (David Woodhouse's
-	message of "Tue, 24 Nov 2026 23:22:27 +0000")
+Subject: Re: [PATCH v1 05/21] hw/i386/kvm/xen_gnttab: Fix error handling in
+ xen_be_gnttab_map_refs()
+In-Reply-To: <20261124232247.23169-6-dwmw2@infradead.org> (David Woodhouse's
+	message of "Tue, 24 Nov 2026 23:22:31 +0000")
 References: <20261124232247.23169-1-dwmw2@infradead.org>
-	<20261124232247.23169-2-dwmw2@infradead.org>
+	<20261124232247.23169-6-dwmw2@infradead.org>
 User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Mon, 30 Nov 2026 13:17:02 +0000
-Message-ID: <87h5gy5ui9.fsf@draig.linaro.org>
+Date: Mon, 30 Nov 2026 13:17:30 +0000
+Message-ID: <87bj765uhh.fsf@draig.linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-720697/1796044625-F03BB6C6-FE66859F/0/0
+X-purgate-ID: tlsNG-42698a/1796044652-AACDF9EA-25DB4757/0/0
 X-purgate-type: clean
-X-purgate-size: 1335
+X-purgate-size: 2984
 X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -134,35 +134,79 @@ David Woodhouse <dwmw2@infradead.org> writes:
 
 > From: David Woodhouse <dwmw@amazon.co.uk>
 >
-> When a XenStore request header is only partially received, QEMU copies
-> XENSTORE_HEADER_SIZE bytes instead of only the remaining header bytes.
+> When the grant's target page cannot be mapped, the failure path calls
+> gnt_unref(), which asserts that the map_track[] refcount is non-zero =E2=
+=80=94
+> but the refcount was only incremented after a successful mapping. Take
+> the reference as soon as gnt_ref() succeeds, so the failure path stays
+> balanced.
 >
-> Fix the length calculation to copy only the missing part of the header.
+> Refuse writable mappings, including a write upgrade of an existing
+> mapping, when the underlying memory region is read-only, and set errno
+> when the upgrade fails.
 >
-> Closes: https://gitlab.com/qemu-project/qemu/-/work_items/3644
+> Fixes: b08d88e30f06 ("hw/xen: Add emulated implementation of grant table =
+operations")
+> Reported-by: Hui Peng <benquike@gmail.com>
+> Closes: https://gitlab.com/qemu-project/qemu/-/work_items/4525
 
-Should be Resolves:
+Again Resolves:
 
-> Fixes: f3341e7b915 ("hw/xen: Add basic ring handling to xenstore")
-> Fixes: CVE-2026-61403
 > Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 > ---
->  hw/i386/kvm/xen_xenstore.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  hw/i386/kvm/xen_gnttab.c | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
 >
-> diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
-> index 0dc0edf3bfd..7d6d6d5cbb7 100644
-> --- a/hw/i386/kvm/xen_xenstore.c
-> +++ b/hw/i386/kvm/xen_xenstore.c
-> @@ -1218,7 +1218,7 @@ static unsigned int get_req(XenXenstoreState *s)
+> diff --git a/hw/i386/kvm/xen_gnttab.c b/hw/i386/kvm/xen_gnttab.c
+> index 85b324e62d0..26d1febac4d 100644
+> --- a/hw/i386/kvm/xen_gnttab.c
+> +++ b/hw/i386/kvm/xen_gnttab.c
+> @@ -363,7 +363,9 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_=
+handle *xgt,
+>      act =3D g_hash_table_lookup(xgt->active_maps, GINT_TO_POINTER(refs[0=
+]));
+>      if (act) {
+>          if ((prot & PROT_WRITE) && !(act->prot & PROT_WRITE)) {
+> -            if (gnt_ref(s, refs[0], prot) =3D=3D INVALID_GPA) {
+> +            if (act->mrs.readonly ||
+> +                gnt_ref(s, refs[0], prot) =3D=3D INVALID_GPA) {
+> +                errno =3D EINVAL;
+>                  return NULL;
+>              }
+>              act->prot |=3D PROT_WRITE;
+> @@ -376,12 +378,19 @@ static void *xen_be_gnttab_map_refs(struct xengntde=
+v_handle *xgt,
+>              return NULL;
+>          }
 >=20=20
->      if (s->req_offset < XENSTORE_HEADER_SIZE) {
->          void *ptr =3D s->req_data + s->req_offset;
-> -        unsigned int len =3D XENSTORE_HEADER_SIZE;
-> +        unsigned int len =3D XENSTORE_HEADER_SIZE - s->req_offset;
->          unsigned int copylen =3D copy_from_ring(s, ptr, len);
+> +        /*
+> +         * Keep the map_track[] count balanced with the gnt_unref() in t=
+he
+> +         * failure path below, which asserts that it never underflows.
+> +         */
+> +        s->map_track[refs[0]]++;
+> +
+>          act =3D g_new0(struct active_ref, 1);
+>          act->prot =3D prot;
+>          act->refcnt =3D 1;
+>          act->mrs =3D memory_region_find(get_system_memory(), gpa, XEN_PA=
+GE_SIZE);
 >=20=20
->          copied +=3D copylen;
+>          if (act->mrs.mr &&
+> +            !(act->mrs.readonly && (prot & PROT_WRITE)) &&
+>              !int128_lt(act->mrs.size, int128_make64(XEN_PAGE_SIZE)) &&
+>              memory_region_get_ram_addr(act->mrs.mr) !=3D RAM_ADDR_INVALI=
+D) {
+>              act->virtaddr =3D qemu_map_ram_ptr(act->mrs.mr->ram_block,
+> @@ -394,7 +403,6 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_=
+handle *xgt,
+>              return NULL;
+>          }
+>=20=20
+> -        s->map_track[refs[0]]++;
+>          g_hash_table_insert(xgt->active_maps, GINT_TO_POINTER(refs[0]), =
+act);
+>      }
 
 --=20
 Alex Benn=C3=A9e
