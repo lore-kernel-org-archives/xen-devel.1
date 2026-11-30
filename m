@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFCA606A327
-	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 16:46:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D56606A33C
+	for <xen-devel@archiver.kernel.org>; Mon, 30 Nov 2026 17:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmIh777w
-Received: from list by lists.xenproject.org with outflank-mailman.1508042.1701066 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=google header.b=gDH/t3Dp
+Received: from list by lists.xenproject.org with outflank-mailman.1508067.1701083 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY4Vn-0000ZP-Q3; Mon, 30 Nov 2026 16:45:55 +0000
+	id 1xY4oJ-0004UM-Jg; Mon, 30 Nov 2026 17:05:03 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1508042.1701066; Mon, 30 Nov 2026 16:45:55 +0000
+Received: by outflank-mailman (output) from mailman id 1508067.1701083; Mon, 30 Nov 2026 17:05:03 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xY4Vn-0000ZH-Me; Mon, 30 Nov 2026 16:45:55 +0000
-Received: by outflank-mailman (input) for mailman id 1508042;
- Mon, 30 Nov 2026 16:45:55 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xY4oJ-0004UF-H9; Mon, 30 Nov 2026 17:05:03 +0000
+Received: by outflank-mailman (input) for mailman id 1508067;
+ Mon, 30 Nov 2026 17:05:01 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gabi.qs.mail@gmail.com>) id 1xY4Vn-0000S7-4I
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 16:45:55 +0000
+ (envelope-from <andrew.cooper3@citrix.com>) id 1xY4oH-0004U9-OK
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 17:05:01 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xY4Vm-009kJh-Gz
- for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 17:45:54 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xY4oH-00B9S2-1G
+ for xen-devel@lists.xenproject.org; Mon, 30 Nov 2026 18:05:01 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b0da838-2eae-0a2a0a5409dd-0a2a4501a1b6-20
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 17:45:54 +0100
-Received: from [209.85.221.47] (helo=mail-wr1-f47.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b0da842-5bcc-0a2a45010019-d155dd2fa8aa-3
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 17:45:54 +0100
-Received: by mail-wr1-f47.google.com with SMTP id
- ffacd0b85a97d-4a5024b3c28so6624735f8f.0
- for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 08:45:54 -0800 (PST)
-Received: from ws-fedora.tail006fee.ts.net (cm-93-156-219-234.telecable.es.
- [93.156.219.234]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6a67fe75sm75312283f8f.24.2026.11.30.08.45.52
+ (envelope-from <andrew.cooper3@citrix.com>)
+ id 6b0dacac-8faa-0a2a0a5109dd-0a2a4502c6ac-10
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 18:05:00 +0100
+Received: from [209.85.128.48] (helo=mail-wm1-f48.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <andrew.cooper3@citrix.com>)
+ id 6b0dacbc-4900-0a2a45020019-d1558030e890-3
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 18:05:00 +0100
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-49d05d51553so74131935e9.2
+ for <xen-devel@lists.xenproject.org>; Mon, 30 Nov 2026 09:05:00 -0800 (PST)
+Received: from localhost.localdomain (host-78-146-248-75.as13285.net.
+ [78.146.248.75]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bba6a0d65fsm462282455e9.3.2026.11.30.09.04.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 08:45:53 -0800 (PST)
+ Mon, 30 Nov 2026 09:04:57 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,139 +50,165 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=citrix.com header.i="@citrix.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796057154; x=1796661954; darn=lists.xenproject.org;
+        d=citrix.com; s=google; t=1796058300; x=1796663100; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aOeq6BK9hkk+O5vadqhGysxA+pfeZgwnF6lf5WGcGSs=;
-        b=ZmIh777wt8hx2z45TQ3+4O6thvE1EiMJzIQj/DEuyCYW9E3X2cOxSCe737UPzfjPov
-         1B+mgh34iPLVV7ivEmZ+uvjbXRlo7j/Z2TnJmr0qtxbvbpDVO89EXRITCCw8uzj4tGOy
-         q6H+BGKP/WSNReVxoRVJcxvNvVPYpRP6IwSbZOo3UZWdsoCzTWW35TyCBIeDLsW/JIt1
-         SNy8fYmmSwkKGOXNRsoRKvgvUDL4z/wKwBivkLSiPSe6nbrZiAHC7/QrW678iz6n9PrU
-         2Pi9VhBT7ooepGFxjlgsGNQi+w6BvB242GM760TwZvioNIhPYl/XFX3ms/vv4iERC7gL
-         7M2Q==
+        bh=YC25SnDH6yt+agUAk63hU8TPX3GRE/4ry9IIoCTukKo=;
+        b=gDH/t3Dp2It24w9Z3sCxfqIQrnGFiKBzifMds/yEGL0X0y8tLQunBwzVDcdbh8E9vJ
+         n/FYCsrxXx8bIV4gXXKCdGWbixmLGLlVR+D+Q6UOzold6n/07/W1AmklXz3zLcCg0HDZ
+         QgCgAawJyO43MwCHRNfUoiQVUdL87ivZnRk3E=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057154; x=1796661954;
+        d=1e100.net; s=20260707; t=1796058300; x=1796663100;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aOeq6BK9hkk+O5vadqhGysxA+pfeZgwnF6lf5WGcGSs=;
-        b=otnDLUQnV1+Y0k0vUX+TcXEhnRDcjG1Gpa0dibu9mC01g1rDjTcAsgQDSXjXmlScad
-         Xr9KhO+sqynG4rkoP8kWaZJ2aFvKi8mF/FEr+e1/dwtqT+Flsqo54u5wRUf8TRNQDpyi
-         Lbd0kMrJw7XQPZLJa0o5hD0bp9/RFH41n6LYpXfJNlMDMjhFkjEXQidvcaItstIx+7BX
-         PDeN4IOzTFKznDgC7pnZtMF47Rc/WVcmAHxdlsFGAw4Bdw9US86K36c/iTQyONXamjcn
-         psA1T8NZdOB3t1zxArgnjLO4m5xQFmY7DOQhTNDFFr4LgTh9oqqRIGz8kx/kyUsO67H8
-         0T8w==
-X-Gm-Message-State: APuU4Z8tIAdJyc3HIMSsWvGbo+8UtxcMT/ZD1IlgFBKQcwAunxqD6aK7
-	t6w2hOy7eGZ2DmecvCiDoj5tJhguuOUz870G4tU80q7jzn4SoAGko5LbefyQphFl
-X-Gm-Gg: AZFdTZc24o9Lm21NpA8AyCbNyr0uuvbpMvawW5jJ95G34gE27Pqis+Bhuf46cCcCvO0
-	pXJ9tCsR7V/NYmuUNx61iVP2R6zZyvauOe/8/NKHDvHlci/O7GGTRONeP8+HFj5m8ypv/0Wdkkz
-	+WUFb+pRKIGgZz+nDymOlARrN68E46EkNwb17eB73tL4y9kDNQ5mCznx0xNrUhwR/lvcbEb6y3+
-	sVzz3+iAchYZmS3qllM1nrbt5DiuuOtL3WipXT9pjGNjg7K8M7Zuf6kK7lh9qw2ZLoBOOK3T68u
-	gGOHRP4TybzJjZ8+X8Y28GWYtTzfpmI0bS6xz8H+w113x/d/CiYGClo+sfYf6nvLuAUlM9QefZG
-	g/UmrNs+R6FPV+7MPpU0Aob/49HNx+gQdhilriqdPRMRd3lEnnjOAKq9Pn1BEknSdqfWdjtfuFZ
-	OpfdovB+wziCK4pa6jvoy/gTVyxU0/nHBjRUXZx6JjqzEBp0kLEOTFAKZm5sAY7/5XCebP0X6ID
-	ZDmqfAac52bvnbdH02KziDfAmufrzABP6DSunm4cfEbyumy95Wh64VtrqEW0AM5m3FNOxYKdhSc
-	w0EZNGTFC8ZXAVCQw/i/GCBZJha/FAFPI+AWvuyUwfLPEn5gQEVNog9LF0y9jyPHE9fPX/SEt+9
-	xJhNmyakxMg==
-X-Received: by 2002:a05:6000:1acc:b0:4c8:135e:b43c with SMTP id ffacd0b85a97d-4c8135eb4bdmr4325430f8f.6.1796057153883;
-        Mon, 30 Nov 2026 08:45:53 -0800 (PST)
-From: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>
-To: xen-devel@lists.xenproject.org
-Cc: Luca Fancellu <luca.fancellu@arm.com>,
-	=?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
+        bh=YC25SnDH6yt+agUAk63hU8TPX3GRE/4ry9IIoCTukKo=;
+        b=HfsMgfICfTyqcGH6te0FV4BICXp/lDrEutYFjEbxJfRG8asExIkesqdd7A41A+ker2
+         t1rI5ccprANOkzsfyapmqDbGb0bUybcGBRixUPzdBuIkYOa3jjonR4832wTRl3AGCt5P
+         EoIaMqTkEpOjQe+rELZbsRtgkppDOBjb/Q7A7upUuGQoTB5UMfTLMkKOkoNEuPfTQzoj
+         sZ05Orsx/fjjXiTMCQhbJv3JtZuWe5yZm5HO8uwarZ2COiRon7i3kbHhnuaiKUoazDEs
+         QCIROWQFSrjVbSWw1SOwVQQBNS4dXveKNeWnx4q4Sg+P1KxgY72K/68KlWXLxbUwB1qg
+         DSGQ==
+X-Gm-Message-State: APuU4Z+FCIe5YvmTq2k8h6GvT5VKvy2tGEA+rSIiMNtoOI5ZOV+Mmj9H
+	aCsZjrIzWD/3iKEIIqy1KxujINAW2pllIPHA05zslxjkgWeEP9ZbXfswxrqeCOFduUIYetady//
+	h8SbdA5s=
+X-Gm-Gg: AZFdTZdskVczTQ5gK0oCaDdFPX0Hsw+lqzB81xrB2tusm1kvAGVRkl304ITmts+dc1Y
+	KJhFNgyHU3jR3iHIqdyWmhWihV9Atrp45iWH+8sfh9TI5jGINEe1ialAOGjdUsqQvBSMaNX419t
+	0mWndj8TuycfzcCqb+z00pIXhU6zg1/LnGsQmiUBoH1RuFwRBstb1oYucV0LIBNSgGi53xgHgRk
+	MyOAF45mpPCY9p02MbbYaserjMmEK56Be5QFZBsdNFYZH583FxjuOde0ii9/aMLIs5TQa6SrCJ6
+	r5H87KQqGiVE8h6Eki0RDQIhY4340FntwLzOL8dQmMmtaaYJekEuegkh5LIKQuKh8H6tm+mi00+
+	WZ1aSfDpEyWa2jKwAY+Kp7L3S0sWyZvXY4OfCST/dEy6DIac59N4CXg7VX4oHpJB/3nGEBVPoUi
+	R0HUMiQkzRThoSvEsAhRgW2aQFTiBl7TsFhOGxy4H/uwh90bGa4x4T7h94L/lAYitO/gAM7Reml
+	581ck1kKQ6Lf/t59Ehr4nRMvoUW615r3awmxA6x2y/fmYY+g1H3v0Ic7ZsgD7ik4bZvlnEQBMqd
+	iNtuXQhsPc8C0OZ4k+KB3Db8oDl9WiN0D/j9n6Ss+mxb3i9eqk4k8sDW8B9d7mF34PTAbsOp5IS
+	cIRKQ
+X-Received: by 2002:a05:600c:6748:b0:4bb:6a2d:b42d with SMTP id 5b1f17b1804b1-4bb88824e64mr667562205e9.31.1796058298562;
+        Mon, 30 Nov 2026 09:04:58 -0800 (PST)
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+To: Xen-devel <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+	Anthony PERARD <anthony.perard@vates.tech>,
 	Stefano Stabellini <sstabellini@kernel.org>,
-	Julien Grall <julien@xen.org>,
-	Bertrand Marquis <bertrand.marquis@arm.com>,
 	Michal Orzel <michal.orzel@amd.com>,
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: [PATCH 2/3] xen/arm: p2m: split level 1 foreign superpages for preemption
-Date: Mon, 30 Nov 2026 17:43:23 +0100
-Message-ID: <20261130164324.47726-3-gabi.qs.mail@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261130164324.47726-1-gabi.qs.mail@gmail.com>
-References: <20261130164324.47726-1-gabi.qs.mail@gmail.com>
+	Doug Goldstein <cardoe@cardoe.com>,
+	=?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>,
+	Jan Beulich <jbeulich@suse.com>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
+	Teddy Astie <teddy.astie@vates.tech>,
+	"Daniel P . Smith" <dpsmith@apertussolutions.com>,
+	Frediano Ziglio <freddy77@gmail.com>
+Subject: [PATCH v2 2/4] x86/efi: Move the trampoline into .init.data for EFI builds
+Date: Mon, 30 Nov 2026 17:04:56 +0000
+Message-Id: <20261130170456.879579-1-andrew.cooper3@citrix.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261126210337.746228-3-andrew.cooper3@citrix.com>
+References: <20261126210337.746228-3-andrew.cooper3@citrix.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-d62444/1796057154-4C9575FD-93110103/0/0
+X-purgate-ID: tlsNG-720697/1796058300-F9D296C6-F699D0E4/0/0
 X-purgate-type: clean
-X-purgate-size: 2765
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 3301
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Static shared memory can create 1GB foreign mappings, as
-p2m_set_entry() picks the mapping size based only on alignment.
-p2m_put_page() doesn't have a put for level 1, so the references of
-such a mapping are never dropped, the pages are never freed and
-destroying the owner never completes.
+... but keep it in .init.text for xen.gz
 
-Putting the references of a 1GB block at once would take too long
-without being able to preempt, since relinquish_p2m_mapping() can only
-be preempted between entries. By changing the order to 2MB,
-__p2m_set_entry() can split the superpage and therefore put 2MB
-blocks, allowing the preemption check in relinquish_p2m_mapping() to
-work properly. For that, the check also needs ">=" instead of ">".
+In an ideal world, we'd remove all xen.efi writes into the trampoline while
+it's part of the Xen image.  Two (trampoline_efer, trampoline_xen_phys_start)
+are easy to fix.  Applying relocations later is doable (requires coordinated
+effort with the MB2 path), but EDID/EDD are problematic.  Both needs to be
+written before EBS, but the trampoline cannot be placed prior to EBS in all
+cases.
 
-Signed-off-by: Gabriel Quintáns Souto <gabi.qs.mail@gmail.com>
+Several of these have plans to be addressed, but require other cleanup first.
+Leave a TODO to indicate our intent to move this all back into .init.text
+eventually.
+
+Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
 ---
- xen/arch/arm/mmu/p2m.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+CC: Anthony PERARD <anthony.perard@vates.tech>
+CC: Stefano Stabellini <sstabellini@kernel.org>
+CC: Michal Orzel <michal.orzel@amd.com>
+CC: Doug Goldstein <cardoe@cardoe.com>
+CC: Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>
+CC: Jan Beulich <jbeulich@suse.com>
+CC: Roger Pau Monné <roger@xenproject.org>
+CC: Teddy Astie <teddy.astie@vates.tech>
+CC: Daniel P. Smith <dpsmith@apertussolutions.com>
+CC: Frediano Ziglio <freddy77@gmail.com>
 
-diff --git a/xen/arch/arm/mmu/p2m.c b/xen/arch/arm/mmu/p2m.c
-index bc6d196..e7a27db 100644
---- a/xen/arch/arm/mmu/p2m.c
-+++ b/xen/arch/arm/mmu/p2m.c
-@@ -1595,6 +1595,13 @@ int relinquish_p2m_mapping(struct domain *d)
-           start = gfn_next_boundary(start, order) )
-     {
-         mfn_t mfn = p2m_get_entry(p2m, start, &t, NULL, &order, NULL);
-+        bool split = false;
-+
-+        if ( p2m_is_foreign(t) && order == XEN_PT_LEVEL_ORDER(1) )
-+        {
-+            order = XEN_PT_LEVEL_ORDER(2);
-+            split = true;
-+        }
+v2:
+ * Adjust commit message and comment per discussion on the x86 maintainers
+   call.
+---
+ xen/arch/x86/boot/head.S | 17 ++++++++++++++++-
+ xen/arch/x86/xen.lds.S   |  6 ++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
+index 981f262b5ec4..655ab6932def 100644
+--- a/xen/arch/x86/boot/head.S
++++ b/xen/arch/x86/boot/head.S
+@@ -711,7 +711,22 @@ trampoline_setup:
+         /* Jump into the relocated trampoline. */
+         lret
  
-         count++;
-         /*
-@@ -1602,7 +1609,7 @@ int relinquish_p2m_mapping(struct domain *d)
-          * foreign mapping.
-          */
-         if ( (!(count % 512) ||
--              (p2m_is_foreign(t) && (order > XEN_PT_LEVEL_ORDER(2)))) &&
-+              (p2m_is_foreign(t) && (order >= XEN_PT_LEVEL_ORDER(2)))) &&
-              hypercall_preempt_check() )
-         {
-             rc = -ERESTART;
-@@ -1621,6 +1628,16 @@ int relinquish_p2m_mapping(struct domain *d)
-              */
-             rc = __p2m_set_entry(p2m, start, order, INVALID_MFN,
-                                  p2m_invalid, p2m_access_rwx);
-+            if ( unlikely(rc == -ENOMEM && split) )
-+            {
-+                /*
-+                 * Shattering the foreign superpage needs a page from the P2M
-+                 * pool. If none is left, remove the whole superpage at once.
-+                 */
-+                order = XEN_PT_LEVEL_ORDER(1);
-+                rc = __p2m_set_entry(p2m, start, order, INVALID_MFN,
-+                                     p2m_invalid, p2m_access_rwx);
-+            }
-             if ( unlikely(rc) )
-             {
-                 printk(XENLOG_G_ERR "Unable to remove mapping gfn=%#"PRI_gfn" order=%u from the p2m of domain %d\n", gfn_x(start), order, d->domain_id);
+-        .section .init.text, "ax", @progbits
++        /*
++         * In an ideal world, the trampoline would live in .init.text, as it
++         * is necessary to disassemble during development.
++         *
++         * However, xen.efi writes into the trampoline while it's part of the
++         * main Xen image.  Xen.efi needs to be StrictNX compatible
++         * (i.e. writable sections must not be executable), so must have the
++         * trampoline in a data section.
++         *
++         * Put the trampoline in a dedicated section so the final link can
++         * place it appropriately.
++         *
++         * TODO: Rework xen.efi to not write into the trampoline while it is
++         * part of the main Xen image.
++         */
++        .section .init.trampoline, "a", @progbits
+ ENTRY(trampoline_start)
+ #include "trampoline.S"
+ ENTRY(trampoline_end)
+diff --git a/xen/arch/x86/xen.lds.S b/xen/arch/x86/xen.lds.S
+index 888d5293f3d6..cef3d404a1a8 100644
+--- a/xen/arch/x86/xen.lds.S
++++ b/xen/arch/x86/xen.lds.S
+@@ -200,6 +200,9 @@ SECTIONS
+        _sinittext = .;
+        *(.init.multiboot)
+        *(.init.text)
++#ifndef EFI /* Non-EFI wants the trampoline in .init.text for disassembly. */
++       *(.init.trampoline)
++#endif
+        *(.text.startup)
+        _einittext = .;
+        /*
+@@ -232,6 +235,9 @@ SECTIONS
+ 
+        *(.init.data.multiboot)
+        *(.init.data)
++#ifdef EFI /* EFI needs the trampoline in .init.data for StrictNX compatibility. */
++       *(.init.trampoline)
++#endif
+        *(.init.data.rel)
+        *(.init.data.rel.*)
+        . = ALIGN(4);
 -- 
-2.56.0
+2.39.5
 
 
