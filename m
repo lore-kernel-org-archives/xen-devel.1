@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45206606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53685606A320
 	for <xen-devel@archiver.kernel.org>; Tue,  1 Dec 2026 17:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=U3PUDNpK
-Received: from list by lists.xenproject.org with outflank-mailman.1508937.1701794 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=zb9mPxNQ
+Received: from list by lists.xenproject.org with outflank-mailman.1508934.1701785 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYRgU-0004Zc-Ce; Tue, 01 Dec 2026 17:30:30 +0000
+	id 1xYRgP-0004Bx-18; Tue, 01 Dec 2026 17:30:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1508937.1701794; Tue, 01 Dec 2026 17:30:30 +0000
+Received: by outflank-mailman (output) from mailman id 1508934.1701785; Tue, 01 Dec 2026 17:30:24 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYRgU-0004ZN-9E; Tue, 01 Dec 2026 17:30:30 +0000
-Received: by outflank-mailman (input) for mailman id 1508937;
- Tue, 01 Dec 2026 17:30:29 +0000
+	id 1xYRgO-0004Bj-Tj; Tue, 01 Dec 2026 17:30:24 +0000
+Received: by outflank-mailman (input) for mailman id 1508934;
+ Tue, 01 Dec 2026 17:30:23 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <bernhard.kaindl@citrix.com>) id 1xYRgS-0004V3-PN
- for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 17:30:29 +0000
+ (envelope-from <bernhard.kaindl@citrix.com>) id 1xYRgN-000467-K9
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 17:30:23 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYRgR-00FA2Z-Qu
- for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 18:30:27 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xYRgN-007LMU-0J
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 18:30:23 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <bernhard.kaindl@citrix.com>)
- id 6b0f0420-8faa-0a2a0a5109dd-0a2a450ab66c-30
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 18:30:27 +0100
-Received: from [40.93.194.43]
- (helo=SN4PR0501CU005.outbound.protection.outlook.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b0f0424-e002-0a2a0a5209dd-0a2a4508a8ae-12
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 18:30:22 +0100
+Received: from [40.107.200.12]
+ (helo=CH5PR02CU005.outbound.protection.outlook.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <bernhard.kaindl@citrix.com>)
- id 6b0f0432-f2d2-0a2a450a0019-285dc22bddc0-3
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 18:30:27 +0100
+ id 6b0f042d-f659-0a2a45080019-286bc80c8cc4-3
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 18:30:22 +0100
 Received: from LV3PR03MB7707.namprd03.prod.outlook.com (2603:10b6:408:28b::21)
  by DS0PPF05D0BD7C3.namprd03.prod.outlook.com (2603:10b6:f:fc02::385)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:30:24 +0000
+ 2026 17:30:20 +0000
 Received: from LV3PR03MB7707.namprd03.prod.outlook.com
  ([fe80::97e8:ef9c:9031:e2bf]) by LV3PR03MB7707.namprd03.prod.outlook.com
  ([fe80::97e8:ef9c:9031:e2bf%4]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 17:30:24 +0000
+ 17:30:20 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,28 +54,29 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hsQT5+NgVZBrU9WsVkb3N1xGHuhGZMq9uLN9PV1ljXwLJvsysBb9d7Su6Daw/AwvL97eMZZcogJ3ysyofk1FBWYZyMSSV/G80RnuWFZN+mjT8q2RQhgC23RzKgLXINV1O774zGCrEZOEWoT7v0+jkODKfkztqLPwfSI6NuDqO5SRQygh8/L/16rNXGfhY1PUkcImbBMahedbtm6cKCUsmSsFZ0ei5OsydLQCWMflrOdct7Vg9c4yfl0Mh3SGJvGzcuhDM1etq1n4G4vmRXa+0jUquCORSfkGpFueMQ8paxLUhDAptroOuEu7S1479oXDmXrA+uogZqDYD0/UhcTNWA==
+ b=pcEq9uPFny+WpJaKZcaAkvooBgvzHErHoKyRDireRIr4P+cTOhj+evhBcnsMSuMB9NmjlzyVP/GHhDEMmGDiiGEvb+RwIQOWyR5s05bgOw+a7RhmCuJSu2/b75XeispjZly/F7B59ecFW2G+MEDvQnMlCC8hQZJgUovPBOPS+0p+hp+Enh7xpLWnGqBiWWLv2mBxCiOPMeaaRrLoPTmr+A8eWu2apeTOhh+A+4Yf0yTJOmIJrvT3WLHKNrqMSQoETvDcG94OWp2hOF6k5VSt0H4IxjpRQbhWoGa47elBOd1FUtmZ3Agh6Gpn3FdU/ge5yQyB9onpqSjYne/Dz8d2aw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IDhBarhLtYR/FJIXg4ZRs0Kzg8oc/8xLIjbhGS5IQmk=;
- b=oZO2e6Qal2o1fL1vmF2Av0hsIm+tBfr4hMgSduYOAD/LS2dleopLyGmbTLI7eh/nLXI+xpUmkxgJu/ANH4fFoNYHFMWvrDHzG7+j5OrfLuH/eFW31Q6wdPMo1RUUUpTzR4upddJb7opPt/RKM32PSBEAXTSlaZNq8Y4ec7tMVAkTdq6oI6OrYMFmEjlKx3rGfpIKeNZ1ZXR1apiAOoBX2WLmVzkEeWcCEhm6QHvUHl6o0Ees6ZP2vGhPV0zLQcJQTOsNiCxBrXl8zhLzcSRqh9RMh2PR6xZqRGCCFXV1EUGrpfJ9D6a6fb7B7HbuBcjLIU93GJnr+K26Pue4J1WGXg==
+ bh=MNA/clTQV8yx4qvHJw+qv5wdeJFNJi8XLQE+5XdMFHI=;
+ b=P7KX3WATS+Ft3rVE5Yakqpp3YxIARjEqM1WXFYfvio9Xi66yUya4FPUkPzK5nVzwDu3bqJfn01oh55V6jIQXc1BkRfNPM2xMpartQOOS96T7u1zvFoECSfgwXQO9zUIqUVGCRMZDKkPOLN1ODybyLi8UPggk2rKxxvDcrsH3N3b22EljAvmdVgxSo1r2CRN7sP1oCcXtfxT+I24nrFzhTpgNnbuZ9WSoQGOBe8wQWZeKzShAkFDqCdjgWPwod6A8zbWhmbO5hJRwUQWk6MI8KwVpG7WkwSFKA6v1c3JkhkNm1E3y2qBF82pKmsPiXHdqmywGjTMEO7SW7pS4CZaSnA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
  dkim=pass header.d=citrix.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IDhBarhLtYR/FJIXg4ZRs0Kzg8oc/8xLIjbhGS5IQmk=;
- b=U3PUDNpKseJs0dE+kX94tCpQ6o+Ix+3KU5t7LCBbQ4MLEOLNBcMdDoguH3JrHBQIGBX2ItwQ3QCzH1SJjiWMJN3x6cQeyQ2KMHJybx9fX0GRzLAtzOErMZ2zzDNDxcMH3v+SlItLUZlKfs7QB3sMNGDsdHubHRnSRV3DXL+Qte0=
+ bh=MNA/clTQV8yx4qvHJw+qv5wdeJFNJi8XLQE+5XdMFHI=;
+ b=zb9mPxNQ9FZ5KaNi+0+YbSjt4cMZjGhG8t66JbdpVNuJjWzJauvvB795YpNKusTSi8Qu97OummElbRyuL69oSneGmp7u9TXlzJJRIMwdGu5PjKxp8Ptl/vUgVGCyOqFDydjyOzqQMmcMmQief1L4zXEMAlLd5nV1XNBZoU0l+BM=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=citrix.com;
 From: Bernhard Kaindl <bernhard.kaindl@citrix.com>
-Date: Tue, 01 Dec 2026 18:29:45 +0100
-Subject: [PATCH v8 5/8] xen/domctl: add XEN_DOMCTL_set_memory_claims
+Date: Tue, 01 Dec 2026 18:29:44 +0100
+Subject: [PATCH v8 4/8] xen/mm: add domain_set_claims() for new claim
+ requests
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-claims-main-v8-v8-5-d0e0d1630cc1@citrix.com>
+Message-Id: <20261201-claims-main-v8-v8-4-d0e0d1630cc1@citrix.com>
 References: <20261201-claims-main-v8-v8-0-d0e0d1630cc1@citrix.com>
 In-Reply-To: <20261201-claims-main-v8-v8-0-d0e0d1630cc1@citrix.com>
 To: xen-devel@lists.xenproject.org, 
@@ -93,85 +94,85 @@ Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
  Bernhard Kaindl <contact@bernhard.kaindl.dev>, 
  Bernhard Kaindl <bernhard.kaindl@citrix.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796146196; l=9179;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796146196; l=9470;
  i=bernhard.kaindl@citrix.com; s=20261024; h=from:subject:message-id;
- bh=g22ZZX63keuqrboFfJB3z844tj/Ij7ZRmv51psNf458=;
- b=aG0SFEOS14q5/sBjnGNBtlHh9ainqbI+lKoMebMB2HmRTs3bBUp9zGr2CRAXuJp9WRg84vXkJ
- m8WWoeTaNTuBfbWizs6dYJx+eR1PspJgGdbTjSS9Fu2ChAFmqeFmtCu
+ bh=rTRrW8rLMTrQYPIzaXIhui8rghtLwe10QXAQC0Daq5g=;
+ b=uMJo8O1s5iKixzFWHY7JRx7olUblB4maCNN34CMNFHPbw/2MHRo0Kdi/K034f2Xc7LmXXVf7e
+ 7QYSAjJdBFpDF0Vor7wqxyZ4lcrw2AwNrKdMwyIRqSNGBmpBe2kzfbo
 X-Developer-Key: i=bernhard.kaindl@citrix.com; a=ed25519;
  pk=oIjnI/us0Uh5d/WP18V5IQq/FrLPUp+W0JAhJ9QCQIs=
-X-ClientProxiedBy: VI1PR07CA0153.eurprd07.prod.outlook.com
- (2603:10a6:802:16::40) To LV3PR03MB7707.namprd03.prod.outlook.com
+X-ClientProxiedBy: VI1PR07CA0150.eurprd07.prod.outlook.com
+ (2603:10a6:802:16::37) To LV3PR03MB7707.namprd03.prod.outlook.com
  (2603:10b6:408:28b::21)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: LV3PR03MB7707:EE_|DS0PPF05D0BD7C3:EE_
-X-MS-Office365-Filtering-Correlation-Id: d8696188-df34-4005-cd32-08df4fd0c88e
+X-MS-Office365-Filtering-Correlation-Id: 810e2500-8c4f-4677-7acc-08df4fd0c61a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021123027099003|261021133027099003|261021121427099003|261021135927099003|261028144727099003|261102123227099003|261021130227099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	Njhs3+KMrm/4znpghGDLnreuowggaJeKNxrTPKGqOEE5yB+ZgeC3yQQsneIMJLE5N3GKV5+eO9udowHA3NHDiESGNUgEXDTpwxdUrDSfkHbA4wFVlLo3OX41Fbrc3ZIY9LLLgwdj4ZlbCW2Xjh6/lF7WMoCFYtikqkRBiufDDhy0hdOkyIVs/KbPR2KeJb2Hi/zeSKpZHz8G7WaJab5dqxQJt2CQEwErfae1vmS+Ag0WB1RKenMC3WCIsQmpBp+tTBKppyzcuixi61FJ0CjUexp3nBj+n2ywnjSuA3nV45uQWaboDDrWXq1E8+LakTAARkAqn/rq6wbbABE8JE7m1pB0Nr2i45XaX1ZqxPxlOevx6GMpxbVOnJ5d1Ft3kqrMUutBhNIl4A6wOBgcSh+IYU0dcUVPakiUVnSaIHONTB+pfxaJjEV4MLbTeOBzDjoKx7A0lYJAFGv//YW9QOzvVSD+DYnGrt6yIx5E1FDBSNmLroD141Aefk0JxabVC+MGsoWXjBlfQQ52t7Qz6LQMqN8yRSX/KOxxNijhRk1CoZR7BHBjRwrizVhAuXsS9ul/ECAo2bZff95AZDXJjDM9jO3unLLhyXFU9Bvcaj4fF9JmjUb3eHWB1PX9s6ZjJxJI
+	bnTdROFQ6c1NZcNtxxETdSuv+7UcX2tMc8XYkpSYZMjqFHre1sEGJCgh5q1lh8SnXRE+uEWARzyN2Yreeld1/Eyf4BbXkz4zJmNZaIzHzShJixCtGFHK5R9myLuCYgj1lW00nARP4OXA3gratzYOJQZrSf+Ll051yBxCCwRxeHQu0Y3EB/7XZ8QcDLQfT6VgD+qhRV8AGuiIm8rRmFwiN5OMvOSuckPJY0E3tfPCYkcEqQ+5Plk/iBvE4QHiB+k13uTcsVxo082o0w1G8lANFhtlGMSBg3olOpPv64aApu5qh8OIzG9iK725HPG7upMjt0qz3qYmaDl6AcSwfmxnoEAdZnWFD1eJ9wTaGz6FJHU5Dkih8rXfA98KhTfhSVTtuSSaERVQL9NM1v360xNhCJLqBGvEVwde/+ZqGsQXPCj9SIPAfILVaGCiw0OocR5aQKaJjrBVJOQyne4Ow+dbTPUXL+ZmSLkBtODPJ8kw3m+5LzpUZErJlmBs3N1yej/Qi6nof1ndcSNQJgDdprHsAWc9SWvMLvlOoFN9YYneDEkgLCfOxdxNbU1ebmQCzrB4/bL3KVbdLX3VfjeVxyAQ6p+nGs44FOlcM9/mfYS+Qqt31oimoIZw82o/nN//YJf8xJOhT8Q8f7Ss8rnWOlrCeiRl6PnBQTHetsLoPTj6NcM=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR03MB7707.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021123027099003)(261021133027099003)(261021121427099003)(261021135927099003)(261028144727099003)(261102123227099003)(261021130227099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR03MB7707.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?T3hhYnh3ZzBwRVdWZkRMV1k4UkJ6QlVaTW4vdVhCQVA4dFBuQWwxdFR0dldo?=
- =?utf-8?B?VG8wVEczby80QnEwd2htOVQvRTg2VkJKbHZWdDRGTkhaTzlwQnpibmRvVFpG?=
- =?utf-8?B?djBSQW8zZHRxT3pINm5nSWphMEU2U1FIRTd5dDUreHBiZEpQUm4zWFZZc2ht?=
- =?utf-8?B?MjRnOUhyaERlckdpMEZiT2ZxSlF6ZWt4RExEWWQrTEcrY3Z6WDFBNWN2Smd2?=
- =?utf-8?B?cUxmQThwZGRMRWRGQzBHT3M3eGZORER6WUt1clNCMkY0aXR3K2RQbktZRWht?=
- =?utf-8?B?Uk1xSFJDUFAyeWx6WGVOcnhXYVprdkdldExXT2xRWGZLcWJwcXVSYzRKeUdG?=
- =?utf-8?B?MjI0MCtIMmtmRXljM3VZa1dWUXhBcnd3YllwYXdaN2puczFIQTh5a1NzU1NR?=
- =?utf-8?B?ZW04NUJQM3JlQVRkamt1MU1sMG95WlZJUFhMNVBjME8wUDl0L3VjbnZBUHJQ?=
- =?utf-8?B?U0lsaDA4WTBqck9aSkNIdDlDTnBpRmVtMEpIdm1KbERpeU5KZ2hSK3hSYW1K?=
- =?utf-8?B?cU5ndzNudFI0bmMzQVk3L01KbWRYUDF5RUhHaUhjM0hYSnF2Z3Z1WE9aTkdq?=
- =?utf-8?B?ZWI5VEpjQ1R2RlBGYk9NaWRHbkhDMmZyVjdHbitMTFlhaXZnTjMzdTdUcjcw?=
- =?utf-8?B?T3NpNXpzMnRYZ054dE1aRytQRjIwdHBpNkU3K05oSDR0STVLSnVoUjdtVUNu?=
- =?utf-8?B?R2piaDE4ME5GYnZtVGhpbHVUMGxXanZlUFB4czJKMnJ3Z2hOdlJkZGFadmN4?=
- =?utf-8?B?eFVJZWRtbnFTYlg2UElSVml4bTVTWWxpRHhWMUpUUVNVQXc2N3loSmpTZFJt?=
- =?utf-8?B?VGd2dVVsdnFwdHkzdlQ5Um1ONzMzSE90OVcwRmNiaGhwQS81MzJpaFF5QWNa?=
- =?utf-8?B?VW4xYmsvdEl2bVBHYUludm5zU1JGS2Q2Rkwzb3BnV3d4ajZIZ29tQ0p1MTlS?=
- =?utf-8?B?Skx1d3NjbGNlMHo5YzNPQ0xOSmllM3pmQ1VxSEtQSDBvR2xoRkMxNHBybTRC?=
- =?utf-8?B?anhhQTd1cDBhMGFseGZEV3R0dkRVZkVqYjIvM3hzazdTL0JoT0RxMDNlY0ZS?=
- =?utf-8?B?RWd1dm1rdjFOTUdCL1VwUms5d215WUdTVlRoMERQWHNoRENnM0hEQnNKUmdl?=
- =?utf-8?B?SzlOWTUzWHRwMnZDSVZveXlKa3NhWEVwblY5a3UwUGRCaXZUK3BSaFBQemxC?=
- =?utf-8?B?c1Q4YUxQd2p0aEVmcm9oNTlqSWxTa0FjeXhpbWhaSDRETGFnQnJYWXYwMzV0?=
- =?utf-8?B?S3l6cGdXSzVRaGxncnN4a3dYL20vMVp0WlpzT1laVml1L1FzR0NYZ0RZSFFO?=
- =?utf-8?B?Z1BYa2Q4SjNBSFJjN240dndJRFBMaUhtRVpKZit3RklhQkc4ZVJvZ3Fic3l1?=
- =?utf-8?B?RU9GanBCRGU4dTNnNmdLZTFJYkNsQ2F3UHFsSEo1RjYxb3dwMkNSQzlodU9v?=
- =?utf-8?B?WTNKSkxDMUh2a2RPRDByS1c2TExnWm1ZN01oTGhnUzNld0JDRFVaTk0vNnY3?=
- =?utf-8?B?Z2l6aE5EV0VzQUhGa1dGU3hGYnJZT1JDeHFqU3p3a2UrbDhwaGpYaEkySWt5?=
- =?utf-8?B?L1VIa2Rvc0NSRWVPbmRtVmp4V3FYTHBYbUltVThUM1JDOUxUYmp2bWx4YmlX?=
- =?utf-8?B?dFZFSzNoVCs1OWlUY3lhRGdNd3RoQSt2Y1d2eXN4bVhQU1hOM0pVZm0zRWNs?=
- =?utf-8?B?NFV5L3JiOVBFclVtU0toTExCa0lRYzIrVWVsdWh4amxyYnhVNkFnWXNnV3Nq?=
- =?utf-8?B?T04zbXZrRlFwQmFyS3dJTS80cTVEZWo0RXpnZmNkNFhVdWF4b1Nsa0orU0x5?=
- =?utf-8?B?VXI3TGw0eWpBSzlQVTVvaTQyRUNybW82S3k3MDN5dHJ6Y1lGRDNWL0VxNEJX?=
- =?utf-8?B?NkFyQWVNS1NVZGhjS3VTM2hGVEkrRGlDOVp3V1MwR2ppRjk4TDlhL09qRllx?=
- =?utf-8?B?MWZRNmI5amE3NCsrQnA1RVFPQU9JTUJCaCtTOUhjOW9iUkRjTm4ySmkvY0t3?=
- =?utf-8?B?N1V2YTVna01uRi9lOURUNXcxRnArN3NSTEFOZDdtWDJVS0ZZV25CZGF6Tk5u?=
- =?utf-8?B?VWY3VzFEZ010ZURaMHJTZU5US3crZ3lub0hPejhNczVieVc1dDd0U2x2U1k4?=
- =?utf-8?B?cFFKbGRBRFRleERQd2NuaW9OZ21WQklGa1lNODNCNFZwNFgyTWNsOVBpSlFF?=
- =?utf-8?B?ZTR4cXNyZkl4UXlQSjZSQzg1cnZCQ1NRVGJiUFpuNnFDVSt0dnVJcHpxUThz?=
- =?utf-8?B?RHlVVHFOREhTR3JwN0MwbU1CUktwTjlCWEVYMkpKNFVQYnJWbEpQS1BDWkVu?=
- =?utf-8?B?THU5NGtkRkFGanJLMXhESWVyOHRKendleEJlL2NOY2lPVTFDcHBsNjdSUFcv?=
- =?utf-8?Q?WFvn2MtqRMiA8sV8=3D?=
+	=?utf-8?B?c21jY1p2MGZVR1RWaStrTi9KVTNPdjNTN2p2R2FWRnNoS1VZaFdsb0dJd0Jw?=
+ =?utf-8?B?b205QzdhdWR6MmZwQ01URWl6WlVFY3JjTncrSmJhdzZweW1sWVNITTJVUDNC?=
+ =?utf-8?B?NTZYUW1CT0loN29VenpFS3RjQ2JhRkRpZmRER053Q3ZOQjZDRkZVbDZzdzll?=
+ =?utf-8?B?Z2JNZGxwQzBqekx1clZ4WlU5azRpVXZrTmw5TytudHRXWTA5MTB3NmQxRDBM?=
+ =?utf-8?B?em10d0FYaUVsZW04TE9mYmlyMHY0RjJSR29rVkdQemxoUUdNT0F0cTV2YTlr?=
+ =?utf-8?B?R2N0SlN0RWVqQ3dyT21TOGtEcFdPZUZsZ0RkZEpwVjY5ZkJRaktRbUlVblpn?=
+ =?utf-8?B?S2h6bmF6b1dmU1Z3M2M2L01CdUNEdldXM05WWVFVSk03L3RHOVBpSGxIR3Bm?=
+ =?utf-8?B?dnBFenpEa1J5RUFXMVRGaUNIMU9VOHd6U21GeFozY2xMbjlLaE1kREFhMlpz?=
+ =?utf-8?B?NTlVNVR4a09RTlNuUU5oY3ZjVGtXZlMxT2RhN1VINW40UjNEQ0Nzd3VibjNv?=
+ =?utf-8?B?K2VrTXNDQXBuL2QyU0JEb0VFNElyZW14S3VLZSt3SEErQm1OSERMMHNYNFdC?=
+ =?utf-8?B?UFBNTDZrNTQwenJSY2ZLRVg1YXNOMDczM2Jib2p4dUdsdDRkSUk1QnZORnJt?=
+ =?utf-8?B?VU9hemRSNzRaR1dVaEdYbFBVMmJZdDlNOVFFc21JdFhnY0s5dWtXcXdIcUI0?=
+ =?utf-8?B?ZlFJQ3V1dDVqV3JRUkRuRTFhQlVEV3VxaUpZbnFNOTkyRVRPWnVQdC9jSHli?=
+ =?utf-8?B?RGZnVGdiL1lvYi94cEVvM3V0OS9WMEdnS29HOHZIRmh6OVM3aDIrMS92enR3?=
+ =?utf-8?B?aFNhTTVadHhYL054VmZGajAwcjd2VFcwcHdxME5kL2x5RW14ODY2T2pIbzdj?=
+ =?utf-8?B?d2hzd3BJWEl6R3pBQWcrTFBrMXd6d3Y3UmZ1QlA3cEROODJkckViWHJXTkF1?=
+ =?utf-8?B?V1FZNGYwejBNUlZoQkpKcFlSeDdLV3ZFRVhFUmxUZDFqZlJLS0NURHhaR2xp?=
+ =?utf-8?B?WUk3VDhlQ25GdVdRMDVlNGYwdCtMVkdaaDE1Wmh6Q2hCWmg5akZZOGk5ZUJL?=
+ =?utf-8?B?WXNJOGc1UXJVd3pKb2JJbkh1V2NrNG1pcXg2eUJuM1pCblljVEFmdExaS0VY?=
+ =?utf-8?B?dHE3M1dhMUVabEVlbUVNS3lIZ3FPem9oNnBxRFFCTGhiakNvWlRaYlN3SThP?=
+ =?utf-8?B?QS9iV1NhSGMrS1FqLzJDVnErSWwzVHdVQUlWTjJoMTh3RTY1UzhoenIxVERN?=
+ =?utf-8?B?c1pkd09kd2d5VUF5MGhBUlQwUEJlZUd0eUF6OCtQOFZBanJROEZWb3cwTUpj?=
+ =?utf-8?B?Qm9kVm83UmsyTDdnZ1V4ZjVBUTBidEtNOGl5N00zaGVWQVJlcUJ4b0UydS9a?=
+ =?utf-8?B?WjA4Z0RPMlJ0Wk9ndXNkamlTY0ZpcjZVK0RUN3VrdFVKa1ArZHd5L0hDT2sz?=
+ =?utf-8?B?UUVzQm1qSGVtZnlBeG9tTVBqYnh1VTJENHphRTk4b0NocDVXMFAwVFpoM2tC?=
+ =?utf-8?B?OGxKQTBMaVJxY3AxWk5wME5iRGNlbFN5RkYrajZySVNvQ0ZZd0pZelNaRHJx?=
+ =?utf-8?B?OHNRdkQzWFFxSmZ5NXVYR2QxSFBDSGc5eE5mV3hZVG8xQ0hyOFdHUS9pc0xq?=
+ =?utf-8?B?cktXUGxCRWl0WmVhUW56UDdGZEwrRVczNHRoM0xuN0M3czZORnYxMjdtc0cx?=
+ =?utf-8?B?M3ZTNGxpWmlJUWZxdFNoWHhNRGpMUmVJWEcyd3czKzdPWk5ZUFdPalg3MHdZ?=
+ =?utf-8?B?US93a0lnVEo4L2VtNXRNeVF0OUxVbnRxOFBNRnFKbE55dXNGQ0IrcHBaR2wz?=
+ =?utf-8?B?SkswL2VtMStpemFzKzNNMG1hK2FVZGVNUGFQMDFNU1V5SG9vWjh0UGs5TitU?=
+ =?utf-8?B?SlkvcWNaSGVuN1RpQjZSQm5Ia2krNnEwRzQyR2VTeTJaSzc3TlVCWEMyNTBD?=
+ =?utf-8?B?Y1hhN3R3WHRibDBzQUNPUFU3QnB5LzhlKytXWFAxdStteEJwaWJoeVhBRDFP?=
+ =?utf-8?B?V3VENnZjRFNFamZKQjMzL0J5dkQ3cEhjeTRCekpENWluT1NSeVQvRGcrcVRI?=
+ =?utf-8?B?OEgrVDN5WDlQcnhvMys4a3NVNlNDSndNcXV2cTdIa2wraGV0dlI0TU5IZzZH?=
+ =?utf-8?B?L3BsbmJFWEY2R1pmM3ZGc0FxUVo4S25jSjYzLzl0MHIvMU5ENFdZdHRQaXln?=
+ =?utf-8?B?RkdXWkU2U2U5N2lpSTZBT3B1anRFL0loeHNGLzQ0L1NnZ1Rhcm9MU3pLMllV?=
+ =?utf-8?B?RVkwd3pxS1M3Qkx1bDZLR0RpVWNvV3dZL1d1Y3ZZcS9UMTkwZ2xBR0tqZnBW?=
+ =?utf-8?B?UHpzNk1IbVVONmJXdEFDdGdHR05oVXpRZUFpeFhlbmtXV3ZHOHNta0tqQlpm?=
+ =?utf-8?Q?q7ISyxqg3WaKFbaM=3D?=
 X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d8696188-df34-4005-cd32-08df4fd0c88e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 810e2500-8c4f-4677-7acc-08df4fd0c61a
 X-MS-Exchange-CrossTenant-AuthSource: LV3PR03MB7707.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:30:24.7722
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:30:20.6470
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CJ5rZlOaJN1cTS2aNUADiCWY1xN2b+DXGZ1Gq0Fybl5ORGsRTPJbOsw4Tk7G8/MFCQLVbIalYfxIc0aIdU1qRKMP+oO1BAPOYlDXAZj4mzo=
+X-MS-Exchange-CrossTenant-UserPrincipalName: KQa0CR/ayj9aSZ6QDHmQ6BT7QUjQpAMdis/KjwoJ1IV14kqeReLB5oRWNKdW10PHNLNcc2XlzfL23y0WMHFHkN0B2wOUlSz+6XxgiBHYd+0=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PPF05D0BD7C3
-X-purgate-ID: tlsNG-4011c0/1796146227-51CC3CFC-76DBC807/0/0
+X-purgate-ID: tlsNG-c1860d/1796146222-CD54C87B-643901FA/0/0
 X-purgate-type: clean
-X-purgate-size: 9181
+X-purgate-size: 9472
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -180,220 +181,273 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce XEN_DOMCTL_set_memory_claims to pass claim requests
-to domain_set_claims():
+A claim request needs validation and capacity checks before any claims
+are installed. Take d->page_alloc_lock and:
 
-- Reuse FLASK's existing setclaim permission through flask_domctl().
-- Reject new claim requests after domain creation has finished.
-- Reject new claims with a separate Xenheap or LLC coloring:
-  - the admission counters would include Xen-only pages, and
-  - the colored allocator does not redeem claims.
+1. Validate page counts, padding and targets, rejecting duplicates and
+   keeping domain_tot_pages(d) plus requested claims within d->max_pages.
 
-The domctl lock serializes installation with domain destruction.
-An empty request to release outstanding claims is routed to
-domain_set_outstanding_pages(d, 0).
+2. Take heap_lock, reject requests when the domain has claims,
+   and check unclaimed capacity on the host and each requested node.
 
-Suggested-by: Andrew Cooper <andrew.cooper3@citrix.com>
+3. Update all claim counters before releasing heap_lock.
+
+domain_set_claims() has no callers in this commit.
+Existing claim handling code is not changed.
+
 Assisted-by: Vibe:Mistral-Medium-3.5, Copilot:claude-opus-5-5 # review
 Assisted-by: Copilot:gpt-6.2-astra, Copilot:gpt-6.2-sol # review
 Signed-off-by: Bernhard Kaindl <bernhard.kaindl@citrix.com>
 ---
 v8:
 - Refactor the submission into smaller topic-focused patches.
-- Document the operation's failure modes by error code.
-- Adapt to the domctl changes in Xen 4.22: check the setclaim
-  permission in flask_domctl() instead of calling xsm_claim_pages().
-- Rename the operation from XEN_DOMCTL_claim_memory to
-  XEN_DOMCTL_set_memory_claims.
-- Rename the fields claim_set and nr_entries to claims and nr_claims.
-- Allow release before the lifecycle and LLC-coloring checks;
-  reject nonzero padding for both installation and release.
-- Use domain_set_outstanding_pages(d, 0) to release all claims.
-- Use xvmalloc_array() because the buffer need not be physically
-  contiguous.
-- Reject new claims with a separate Xenheap builds: The counters
-  would include Xen-only pages, so claim protection would not work.
-- Reject installation after domain creation finishes and
-  document the domain builder's serialization requirement.
-- Roger suggested restricting claims to domain build:
-  https://lore.kernel.org/xen-devel/Z9BZ-V8fWHOAwMJ7@macbook.local/
-  Afterwards, return -EEXIST as XEN_DOMCTL_set_cpu_policy does.
+- Rename domain_set_claim_entries() to domain_set_claims()
+  and separate validation, admission and installation.
+- Remove support for replacing claims; no use case requires
+  atomic replacement of existing outstanding claims.
+- Add struct claim_request to pass the request between the functions.
+- Allocate the claims array only for requests with per-node
+  claims.
+- The new claim path reserves the MSB of the claim target for
+  special targets.
+- Rename XEN_DOMCTL_CLAIM_MEMORY_HOST (host-wide claim target) to
+  XEN_DOMCTL_MEMORY_CLAIM_TARGET_HOST to also match the structure
+  xen_domctl_memory_claim, so the domctl names share the same prefix.
 ---
- xen/include/public/domctl.h         | 48 +++++++++++++++++++++++++++++++++++++
- xen/xsm/flask/policy/access_vectors |  2 +-
- xen/xsm/flask/hooks.c               |  3 +++
- xen/common/domctl.c                 | 44 ++++++++++++++++++++++++++++++++++
- 4 files changed, 96 insertions(+), 1 deletion(-)
+ xen/include/public/domctl.h |  13 ++++
+ xen/include/xen/mm.h        |  12 ++++
+ xen/common/page_alloc.c     | 170 ++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 195 insertions(+)
 
 diff --git a/xen/include/public/domctl.h b/xen/include/public/domctl.h
-index 163e246ff4..76d6b81687 100644
+index 4ca8a2d7ca..163e246ff4 100644
 --- a/xen/include/public/domctl.h
 +++ b/xen/include/public/domctl.h
-@@ -1279,6 +1279,7 @@ struct xen_domctl_get_domain_state {
+@@ -1279,6 +1279,19 @@ struct xen_domctl_get_domain_state {
      uint64_t unique_id;      /* Unique domain identifier. */
  };
  
-+/* XEN_DOMCTL_set_memory_claims */
- /*
-  * Special target for a host-wide claim, not associated with a NUMA node.
-  * Other values with bit 31 set are reserved for future special targets.
-@@ -1291,6 +1292,51 @@ typedef struct xen_domctl_memory_claim {
-     uint32_t target;        /* NUMA node or special target constant. */
-     uint32_t pad;           /* Must be zero. */
- } xen_domctl_memory_claim_t;
-+DEFINE_XEN_GUEST_HANDLE(xen_domctl_memory_claim_t);
-+
 +/*
-+ * XEN_DOMCTL_set_memory_claims
-+ *
-+ * The purpose of this domctl is to allow a domain builder to reserve
-+ * memory on the host and the NUMA nodes where the domain will be placed
-+ * before starting to populate the physmap of a new domain.
-+ *
-+ * The domain builder must serialize claim installation with allocations
-+ * for the domain, including completion of any allocation continuation.
-+ *
-+ * Each claim reserves pages either on one online NUMA node or host-wide.
-+ * Targets must be unique, and each claim must be for at least one page.
-+ * New claims can only be set while the domain has no outstanding claims
-+ * and domain creation is not yet complete. At installation, the sum of
-+ * allocated and requested pages must not exceed the domain's page limit.
-+ * An empty array releases all outstanding claims. The domain builder
-+ * should release unused claims before completing domain creation.
-+ *
-+ * Ref-counted buddy allocations consume claims: first the domain's claim
-+ * on the allocation node, then its host-wide claim, and then its claims
-+ * on other nodes.
-+ *
-+ * XEN_DOMCTL_set_memory_claims fails without changing the claims with:
-+ *  EOPNOTSUPP - non-empty request with separate Xen heap or LLC coloring
-+ *  E2BIG      - nr_claims is above the maximum number of nodes plus one
-+ *               for the host-wide claim
-+ *  ESRCH      - the domain does not exist, or claims were requested for
-+ *               an already dying domain
-+ *  EEXIST     - claims requested for a domain whose creation is finished
-+ *  EFAULT     - the claims array cannot be read from the guest
-+ *  ENOENT     - a request targets a node that does not exist or is offline
-+ *  EINVAL     - pad not zero, duplicate or reserved target, claims for
-+ *               zero pages, claims plus allocated pages above the maximum
-+ *               of the domain, or the domain already has outstanding claims
-+ *  ENOMEM     - allocation failure or not enough unclaimed memory,
-+ *               in total or on a node
++ * Special target for a host-wide claim, not associated with a NUMA node.
++ * Other values with bit 31 set are reserved for future special targets.
 + */
-+struct xen_domctl_memory_claims {
-+    /* IN: array of claims. */
-+    XEN_GUEST_HANDLE_64(xen_domctl_memory_claim_t) claims;
-+    uint32_t nr_claims;     /* IN: number of claims. */
-+    uint32_t pad;           /* IN: Must be zero. */
-+};
- 
++#define XEN_DOMCTL_MEMORY_CLAIM_TARGET_HOST 0x80000000U
++
++/* Memory claim structure */
++typedef struct xen_domctl_memory_claim {
++    uint64_aligned_t pages; /* Number of claimed pages. */
++    uint32_t target;        /* NUMA node or special target constant. */
++    uint32_t pad;           /* Must be zero. */
++} xen_domctl_memory_claim_t;
++
  struct xen_domctl {
  /* Stable domctl ops: interface_version is required to be 0.  */
-@@ -1384,6 +1430,7 @@ struct xen_domctl {
- #define XEN_DOMCTL_gsi_permission                88
- #define XEN_DOMCTL_set_llc_colors                89
- #define XEN_DOMCTL_get_domain_state              90 /* stable interface */
-+#define XEN_DOMCTL_set_memory_claims             91
- #define XEN_DOMCTL_gdbsx_guestmemio            1000
- #define XEN_DOMCTL_gdbsx_pausevcpu             1001
- #define XEN_DOMCTL_gdbsx_unpausevcpu           1002
-@@ -1452,6 +1499,7 @@ struct xen_domctl {
- #endif
-         struct xen_domctl_set_llc_colors    set_llc_colors;
-         struct xen_domctl_get_domain_state  get_domain_state;
-+        struct xen_domctl_memory_claims     memory_claims;
-         uint8_t                             pad[128];
-     } u;
- };
-diff --git a/xen/xsm/flask/policy/access_vectors b/xen/xsm/flask/policy/access_vectors
-index bbb9c117ec..0658853f23 100644
---- a/xen/xsm/flask/policy/access_vectors
-+++ b/xen/xsm/flask/policy/access_vectors
-@@ -215,7 +215,7 @@ class domain2
-     settsc
- # XEN_DOMCTL_scheduler_op with XEN_DOMCTL_SCHEDOP_putinfo
-     setscheduler
--# XENMEM_claim_pages
-+# XENMEM_claim_pages, XEN_DOMCTL_set_memory_claims
-     setclaim
- # XEN_DOMCTL_cacheflush
-     cacheflush
-diff --git a/xen/xsm/flask/hooks.c b/xen/xsm/flask/hooks.c
-index d65ba0aeae..f9b6eab109 100644
---- a/xen/xsm/flask/hooks.c
-+++ b/xen/xsm/flask/hooks.c
-@@ -881,6 +881,9 @@ static int cf_check flask_domctl(struct domain *d, struct xen_domctl *op)
-     case XEN_DOMCTL_set_llc_colors:
-         return current_has_perm(d, SECCLASS_DOMAIN2, DOMAIN2__SET_LLC_COLORS);
- 
-+    case XEN_DOMCTL_set_memory_claims:
-+        return flask_claim_pages(d);
+     uint32_t cmd;
+diff --git a/xen/include/xen/mm.h b/xen/include/xen/mm.h
+index 8f4bba9491..4402b6e14e 100644
+--- a/xen/include/xen/mm.h
++++ b/xen/include/xen/mm.h
+@@ -128,7 +128,19 @@ mfn_t xen_map_to_mfn(unsigned long va);
+  * page range in Xen virtual address space.
+  */
+ int populate_pt_range(unsigned long virt, unsigned long nr_mfns);
 +
-     default:
-         return avc_unknown_permission("domctl", op->cmd);
-     }
-diff --git a/xen/common/domctl.c b/xen/common/domctl.c
-index 83405a766a..55906bd301 100644
---- a/xen/common/domctl.c
-+++ b/xen/common/domctl.c
-@@ -51,6 +51,46 @@ static int xenctl_bitmap_to_nodemask(nodemask_t *nodemask,
-                                    MAX_NUMNODES);
+ /* Claim handling */
++struct xen_domctl_memory_claim;
++struct claim_request {
++    unsigned int nr_entries;
++    struct xen_domctl_memory_claim *entries;
++    /* Sums of pages, computed by domain_set_claims(). */
++    unsigned long total_pages; /* Of all entries. */
++    unsigned long node_pages;  /* Of the per-node entries. */
++};
++
++int domain_set_claims(struct domain *d, struct claim_request *request);
++
+ unsigned long __must_check domain_adjust_tot_pages(struct domain *d,
+     long pages);
+ int domain_set_outstanding_pages(struct domain *d, unsigned long pages);
+diff --git a/xen/common/page_alloc.c b/xen/common/page_alloc.c
+index df23c31d85..19a7d2f089 100644
+--- a/xen/common/page_alloc.c
++++ b/xen/common/page_alloc.c
+@@ -592,6 +592,176 @@ static void domain_redeem_other_node_claims(struct domain *d,
+     ASSERT(!pages);
  }
  
-+static int set_memory_claims(struct domain *d,
-+                             const struct xen_domctl_memory_claims *op)
++/* Validate a claim request and compute its ->total_pages and ->node_pages. */
++static int domain_validate_claim_request(const struct domain *d,
++                                         struct claim_request *request)
 +{
-+    struct claim_request request = { .nr_entries = op->nr_claims };
-+    int ret;
++    nodemask_t seen = NODE_MASK_NONE;
++    bool host_seen = false;
 +
-+    if ( op->pad )
++    request->total_pages = request->node_pages = 0;
++    /* d->page_alloc_lock guards d->max_pages and domain_tot_pages(d) */
++    ASSERT(rspin_is_locked(&d->page_alloc_lock));
++
++    for ( unsigned int i = 0; i < request->nr_entries; ++i )
++    {
++        const unsigned int target = request->entries[i].target;
++        const uint64_t target_pages = request->entries[i].pages;
++
++        /* The sum request->total_pages is bounded by max_pages. */
++        if ( !target_pages || request->entries[i].pad ||
++             target_pages > d->max_pages - request->total_pages )
++            return -EINVAL;
++
++        request->total_pages += target_pages;
++
++        if ( target == XEN_DOMCTL_MEMORY_CLAIM_TARGET_HOST )
++        {
++            if ( host_seen )
++                return -EINVAL;
++
++            host_seen = true;
++            continue;
++        }
++
++        /* Bit 31 marks special targets. */
++        if ( target & 0x80000000U )
++            return -EINVAL;
++
++        if ( target >= MAX_NUMNODES || !node_online(target) )
++            return -ENOENT;
++
++        /* Reject duplicated targets. */
++        if ( node_test_and_set(target, seen) )
++            return -EINVAL;
++
++        request->node_pages += target_pages;
++    }
++
++    /*
++     * Pages awaiting assignment are not included in domain_tot_pages(d).
++     * By design, d->page_alloc_lock does not guard the allocation itself.
++     * Builders should allocate pages only after requests to claim memory.
++     */
++    if ( domain_tot_pages(d) > d->max_pages ||
++         request->total_pages > d->max_pages - domain_tot_pages(d) )
 +        return -EINVAL;
 +
-+    /* Releasing is harmless in any domain state. */
-+    if ( !op->nr_claims )
-+        return domain_set_outstanding_pages(d, 0);
++    return 0;
++}
 +
-+    if ( IS_ENABLED(CONFIG_SEPARATE_XENHEAP) || llc_coloring_enabled )
-+        return -EOPNOTSUPP;
++/* Check if the request's claims can be satisfied using unclaimed memory. */
++static int check_memory_for_claim_request(const struct claim_request *request)
++{
++    /*
++     * heap_lock guards total_avail_pages, outstanding_claims,
++     * node_avail_pages and node_claimed_pages.
++     */
++    ASSERT(spin_is_locked(&heap_lock));
 +
-+    if ( d->is_dying )
-+        return -ESRCH;
-+
-+    /* Allow one claim for every node plus one host-wide claim. */
-+    if ( op->nr_claims > MAX_NUMNODES + 1U )
-+        return -E2BIG;
-+
-+    if ( d->creation_finished )
-+        return -EEXIST;
-+
-+    request.entries = xvmalloc_array(struct xen_domctl_memory_claim,
-+                                     request.nr_entries);
-+    if ( !request.entries )
++    /* Check if host has enough unclaimed pages for the request. */
++    if ( request->total_pages > total_avail_pages ||
++         outstanding_claims > total_avail_pages - request->total_pages )
 +        return -ENOMEM;
 +
-+    if ( copy_from_guest(request.entries, op->claims, request.nr_entries) )
-+        ret = -EFAULT;
-+    else
-+        ret = domain_set_claims(d, &request);
++    /* Check if each node has enough unclaimed pages for the request. */
++    for ( unsigned int i = 0; i < request->nr_entries; ++i )
++    {
++        const unsigned int target = request->entries[i].target;
 +
-+    xvfree(request.entries);
++        if ( target == XEN_DOMCTL_MEMORY_CLAIM_TARGET_HOST )
++            continue;
++
++        /* The host-wide check bounds this sum by total_avail_pages. */
++        if ( request->entries[i].pages + node_claimed_pages[target] >
++             node_avail_pages[target] )
++            return -ENOMEM;
++    }
++
++    return 0;
++}
++
++/*
++ * Install the claims of the request, using *claims as the per-node array.
++ * On return, *claims is the array for the caller to free: the unused new
++ * one on failure, else the one that was replaced, if any.
++ */
++static int domain_install_claims(struct domain *d,
++                                 const struct claim_request *request,
++                                 unsigned int **claims)
++{
++    unsigned int *new_claims = *claims;
++    int ret;
++
++    ASSERT(rspin_is_locked(&d->page_alloc_lock));
++    spin_lock(&heap_lock);
++    if ( d->outstanding_pages )
++    {
++        ret = -EINVAL;
++        goto out;
++    }
++
++    ret = check_memory_for_claim_request(request);
++    if ( ret )
++        goto out;
++
++    /* Validation bounded the sums by max_pages, so they fit the fields. */
++    d->node_claims = request->node_pages;
++    d->outstanding_pages = request->total_pages;
++    outstanding_claims += d->outstanding_pages;
++    /* Without outstanding claims, a previous array only holds zeros. */
++    *claims = d->claims;
++    d->claims = new_claims;
++
++    for ( unsigned int i = 0; i < request->nr_entries; ++i )
++    {
++        const unsigned int target = request->entries[i].target;
++
++        if ( target == XEN_DOMCTL_MEMORY_CLAIM_TARGET_HOST )
++            continue;
++
++        new_claims[target] = request->entries[i].pages;
++        node_claimed_pages[target] += new_claims[target];
++    }
++
++ out:
++    spin_unlock(&heap_lock);
 +    return ret;
 +}
 +
- void getdomaininfo(struct domain *d, struct xen_domctl_getdomaininfo *info)
- {
-     struct vcpu *v;
-@@ -853,6 +893,10 @@ long do_domctl(XEN_GUEST_HANDLE_PARAM(xen_domctl_t) u_domctl)
-         break;
-     }
- 
-+    case XEN_DOMCTL_set_memory_claims:
-+        ret = set_memory_claims(d, &op->u.memory_claims);
-+        break;
++/* Atomically set the claims of a domain that has no outstanding claims. */
++int domain_set_claims(struct domain *d, struct claim_request *request)
++{
++    unsigned int *new_claims = NULL;
++    int ret;
 +
-     case XEN_DOMCTL_setdomainhandle:
-         memcpy(d->handle, op->u.setdomainhandle.handle,
-                sizeof(xen_domain_handle_t));
++    ASSERT(request->nr_entries);
++
++    /* Acquire d->page_alloc_lock for domain_validate_claim_request() */
++    nrspin_lock(&d->page_alloc_lock);
++    ret = domain_validate_claim_request(d, request);
++    if ( ret )
++        goto out;
++
++    if ( request->node_pages )
++    {
++        new_claims = xvzalloc_array(unsigned int, MAX_NUMNODES);
++        if ( !new_claims )
++        {
++            ret = -ENOMEM;
++            goto out;
++        }
++    }
++
++    ret = domain_install_claims(d, request, &new_claims);
++
++ out:
++    nrspin_unlock(&d->page_alloc_lock);
++    xvfree(new_claims);
++
++    return ret;
++}
++
+ int domain_set_outstanding_pages(struct domain *d, unsigned long pages)
+ {
+     int ret = -ENOMEM;
 
 -- 
 2.43.0
