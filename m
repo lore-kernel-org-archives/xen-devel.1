@@ -2,45 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B217A606A31A
-	for <xen-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB6A606A31A
+	for <xen-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:03:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=uzIYaulx
-Received: from list by lists.xenproject.org with outflank-mailman.1508320.1701227 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dKv4Teq9
+Received: from list by lists.xenproject.org with outflank-mailman.1508329.1701237 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYJkK-0001ea-DO; Tue, 01 Dec 2026 09:01:56 +0000
+	id 1xYJlD-00028V-ON; Tue, 01 Dec 2026 09:02:51 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1508320.1701227; Tue, 01 Dec 2026 09:01:56 +0000
+Received: by outflank-mailman (output) from mailman id 1508329.1701237; Tue, 01 Dec 2026 09:02:51 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYJkK-0001eT-AL; Tue, 01 Dec 2026 09:01:56 +0000
-Received: by outflank-mailman (input) for mailman id 1508320;
- Tue, 01 Dec 2026 09:01:54 +0000
+	id 1xYJlD-00028O-L1; Tue, 01 Dec 2026 09:02:51 +0000
+Received: by outflank-mailman (input) for mailman id 1508329;
+ Tue, 01 Dec 2026 09:02:49 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Mykyta_Poturai@epam.com>)
- id 1xYJkI-0001eJ-GQ; Tue, 01 Dec 2026 09:01:54 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xYJlB-00028D-Qx
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 09:02:49 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYJkG-00724I-Uk; Tue, 01 Dec 2026 10:01:52 +0100
-Received: from [10.42.69.9] (helo=localhost)
+ id 1xYJlB-0072oF-6t
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 10:02:49 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Mykyta_Poturai@epam.com>)
- id 6b0e8cfe-bab6-0a2a0a5309dd-0a2a4509a37e-14
- for <multiple-recipients>; Tue, 01 Dec 2026 10:01:52 +0100
-Received: from [52.101.72.114]
- (helo=AM0PR02CU008.outbound.protection.outlook.com)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Mykyta_Poturai@epam.com>)
- id 6b0e8cfe-be1a-0a2a45090019-346548723e29-3
- for <multiple-recipients>; Tue, 01 Dec 2026 10:01:52 +0100
-Received: from AS2PR03MB9076.eurprd03.prod.outlook.com (2603:10a6:20b:5fb::5)
- by BESPR03MB11771.eurprd03.prod.outlook.com with HTTP via P2P;
- Tue, 1 Dec 2026 09:01:41 +0000
-Received: from AS2PR03MB9076.eurprd03.prod.outlook.com
- ([fe80::bfe6:8f84:2f09:349c]) by AS2PR03MB9076.eurprd03.prod.outlook.com
- ([fe80::bfe6:8f84:2f09:349c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 09:01:41 +0000
+ (envelope-from <jbeulich@suse.com>)
+ id 6b0e8d33-e002-0a2a0a5209dd-0a2a4505d5bc-38
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 10:02:49 +0100
+Received: from [209.85.221.49] (helo=mail-wr1-f49.google.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b0e8d38-4cb1-0a2a45050019-d155dd31a84d-3
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 10:02:48 +0100
+Received: by mail-wr1-f49.google.com with SMTP id
+ ffacd0b85a97d-4a5024b3c28so7009354f8f.0
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 01:02:48 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb88442995sm1053874985e9.2.2026.12.01.01.02.47
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 01 Dec 2026 01:02:47 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,270 +50,333 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lTgiFyCUMN0RJfzDVXaCn5ycWWvmkWu4qK1YGGfawK7a4BkHHELueDAhAGYCPyz0Vyqon8HbMLvnjlAvUHtiZ12sd/riTWSc8B4hoeTekS/RY/iN+5HIpr5pDkWDo6x2q3uYL+Q6mnGLC3Z1HJmkp25NRqceNGfJCOppPGW7B8Gth2lSwLKh5E+efPHe41V77iqCiXqn8fPyylljBAQuh780/T85e5ujlvGizFXRmcYrZ3j3dd/nuqhVbyP1ZX1mW2yw6Tu9/p5eZGgfsXB0h3JY31cbFuBhiM6jwDnFGSmsrwb4TjcDylNLsUalqQH5au/46ICDC5Gg9LMy/0+IMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=B+4EdQpIyHYFK9OqOHjxCvy0fZ4riAK0vseJeLqKqwc=;
- b=exNzwkWwJb37FQg8ztsGgdwPetqUXrylV4NYDjTSsO6EEBP3jYT1oXWv1ORJx7TogyBnIDecn8T5N26d6WZ13ANAiBP215JWDstHUTKWK1TmNwOsxqiV9BZvWAhy0fQSCieCrqjDR+PNd4grHVHKun0dTao1D2+gRMPWD40RECqqtnTmV6lqsw1CUJ4Agzmn+IY5RMlR7t7sdBPRMX6QAyvNkiGPa8w8urIkiL/vDazc0+vVrnnQTgNTKpsbBuQOPXAPgfLHxTTwVBeiWpF1iyMA9FMSFSzSrNq+EAhmWk2VyPCSBWlkR3U/PFaJS9Tgmo7uBfh5fXJMBvLuMguukQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
- dkim=pass header.d=epam.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=B+4EdQpIyHYFK9OqOHjxCvy0fZ4riAK0vseJeLqKqwc=;
- b=uzIYaulxI5AFvNVEg3Ui5x1ZSvRUitS9/Xwrp+cJckVMMlXoq4+Uu2Nyyi9oxXY5ITEOfOFlqFQvQRyeL0ovxv3snDZHA/Sijk94vq/NWSDGp0sL/x8oeBVWi19V77Nx91f8Je2sMxKpbmlwreWUTbgp0bCFk44EWc2o968TF6C1cROohDlGiD/8J1A5hxdM6LBEEWKndIwS6P5/tiPtSHt3DO1MQN5uBKAaLvp4BY2NgO9VaVXljOt3FJ7GhwHhkUauFD0ntd3m/l0jZKNBSdcdqx6W3FR61geB53zBBTfd8s/6rZydcfggI9mS7XeRCTowEbHRrqnPJnXh0p2gwQ==
-From: Mykyta Poturai <Mykyta_Poturai@epam.com>
-To: Mykola Kvach <Mykola_Kvach@epam.com>, "xen-devel@lists.xenproject.org"
-	<xen-devel@lists.xenproject.org>
-CC: Andrew Cooper <andrew.cooper3@citrix.com>, Anthony PERARD
-	<anthony.perard@vates.tech>, Michal Orzel <michal.orzel@amd.com>, Jan Beulich
-	<jbeulich@suse.com>, Julien Grall <julien@xen.org>,
-	=?utf-8?B?Um9nZXIgUGF1IE1vbm7DqQ==?= <roger@xenproject.org>, Stefano
- Stabellini <sstabellini@kernel.org>, Bertrand Marquis
-	<bertrand.marquis@arm.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
-	"ayan.kumar.halder | Guest" <ayan.kumar.halder@amd.com>, Oleksandr Tyshchenko
-	<Oleksandr_Tyshchenko@epam.com>, Xen-devel
-	<xen-devel-bounces@lists.xenproject.org>
-Subject: Re: [RFC PATCH v2] xen/arm: select GIC interrupt priorities at boot
-Thread-Topic: [RFC PATCH v2] xen/arm: select GIC interrupt priorities at boot
-Thread-Index: AQHdePB27tWQxiUixUiSX1M4ufH8RrdH8niA
-Date: Tue, 1 Dec 2026 09:01:41 +0000
-Message-ID: <DN99TEJ4AV8K.2FXS5PE1KAVYK@epam.com>
-References: <20261120130933.102952-1-mykola_kvach@epam.com>
-In-Reply-To: <20261120130933.102952-1-mykola_kvach@epam.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=epam.com;
-x-ms-traffictypediagnostic: AS2PR03MB9076:EE_|BESPR03MB11771:EE_
-x-ms-publictraffictype: Email
-client-request-id: 908b6e88-1c88-46be-8574-2ea39feec268
-request-id: c079adfe-3875-4d2a-978b-08df4f89b732
-x-ms-office365-filtering-correlation-id: c079adfe-3875-4d2a-978b-08df4f89b732
-x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|18002099003|22082099003|3023799007|56012099006|260925021311599003|260925021911599003|260925022911599003|261028144727099003|10067099003|261022075727099003|261021121427099003|261026121527099003|261102123227099003|261021123027099003|261026140227099003|261022105027099003|38070700021;
-x-microsoft-antispam-message-info:
- gsWN4+Sibe6dadx9On5nblBe++PgekTfFHkQ68g90fjbFob7MPbdT5fJ10kVFxkAIeSzMR+eTv4GgC7N8YBW6rhdqCRajuDeLWWdu2dq3GmrZ0ehBx0iM4vRVr5JyNd0xJ/dSjqhfAsSaU6Ho2xCyyIBsn4lnzEdAb7C8DmvE0oOsefqFTdGlSB2fbKNI9hvqtUH8wP9aJYyX++v0bC+FwB/IdSIbATkKehgINEF2szoL+NZPrk0PjJLNMgWlZTOEH2nTFRl36g7EmYaqFWCr92VeoUq2H46IQ8+tW97ham+fvLasByfIfTJ2qLs2zkbTbfCXTNGpVS82XDUuWoYK3jeXdUKEvplWr4CjvqVEot88z2kTDjNUyTFInVwzEvcwEkO1Jn/gbV6xtsCrDTDokG/kG4qCHpXVPPQ/gyYT/TfLs/JrL13xxREYwbbptoKuwTQTVutTd2Dwo7GD8+oX2AYAwWI/poRY7eVc883pm8fcov8cOSEKy3xAAaN7mflxUY9jQy5S2F2cn5dB1++RZ011qJG/NvDvIiwYF0k6iifeYBJxdpjy56r2A3mUXShfgqEGRf4b7p80bocbZrpR425XqWZ9iP447TJCSD7U3yfaeoU4H5pNNBb5VWgKkb+sqdPt8qdman/hkOwOL5jsK6It8nSVl1IyNkUensabKIuAkD18BWt9aQ6O7vsjJzO
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(56012099006)(260925021311599003)(260925021911599003)(260925022911599003)(261028144727099003)(10067099003)(261022075727099003)(261021121427099003)(261026121527099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?cGVTWS9adDllS1N6Tk5wTmhtWFN5MGVpRVVSenNoek1DbzY5Uk5VZkI0M1lw?=
- =?utf-8?B?VHkzekNCTkdaWExpaHdNQWlUTVFtVnJIeFBKbnlMdjNVU1g1UjErR05lMVFL?=
- =?utf-8?B?dFlmZTBjM1BIMEZqSVVoeHJjMXdicGdNMy9oQ3gydHFOLzhJQ3NkUVh5bVhP?=
- =?utf-8?B?UnZpZm5LWE03WE9zUzBIV01uTTdkbE1TVkFncUZWeWpmWGh6YnhoTTA1S29B?=
- =?utf-8?B?eW5wQUViUEVia1dpSHNtZkZvSlVNR1ovNnVDQkZqUjF4SEVQelR1UXV0RjFM?=
- =?utf-8?B?djg0ZytTSmJ5N2JvcmwyRVpxME5HaC9idnNIMm8vOVA5TzE1ejZLd3EvTmpO?=
- =?utf-8?B?Zno5Rm1ZbTRLajFGZWZFQ2VUMG5OYVNTRHFNUTZkbmVwbVZjRnRvTExScEtO?=
- =?utf-8?B?R25MckRudUlHazFwMnBqVGx2Z1c3TEx2RmVTanEvZlJ2K2VZSElMWVAzb1E1?=
- =?utf-8?B?M2RzWHNZeFJvZkNYNk1VTXZRWWczOTB5SWVqUUk4UlZlNnhTeHJFd1AxL05N?=
- =?utf-8?B?OXBOK1Y0VzZEVmJVclFnbWxLYVozalRKekxUVEVGSlMrYmVqbkNkQjliT01X?=
- =?utf-8?B?WXh3K3hFM1REWXFLQmFJQlJBZ0hGcS9FMDJhNDVoSlJUMkVERWYvRDFCMVFH?=
- =?utf-8?B?aGlpbVFycWtxZUwxVUZFQzByUUUza3lHN2szUldZa0pWQmpBQlZ2T0RXaHBN?=
- =?utf-8?B?TzQxaG0vUFA0a0tCdXB5b0UyRzJyTjNZZFhGZTNCMy9GTTlaUmZnU0NTRXBi?=
- =?utf-8?B?czJjWUwzL0d2NlN1MUkzUzF2R21yaVQ0ZjZidVVua0xuRkVCNlA4SzA1Um1Y?=
- =?utf-8?B?aEVXWWIvYzl3Vk9vRVNKdUZhbCs5THRzY0djRzVRRENveW5xSEdpYlJkK0Nj?=
- =?utf-8?B?Tkk2VEIwVVFVdWRXZ3NmaXlwNHlNZDhDNkJVZzc2T3JYMTJ1QXUwU3o5MHp4?=
- =?utf-8?B?eUE5M1kxNG5XdGYzd1VBSi9Kanh3S0tzUFZSeWpmMDRvL3J0RG5rY3FiMkZy?=
- =?utf-8?B?SGVWekJjTlJicmxscm5RSEkzVHhZS0h6WmovVVE3dm5sU3NhTWh6UUVWakll?=
- =?utf-8?B?b3NuZXpYelhNRS96TFpUNUtzOHRnREk4MitidVcrK3ZGVFl4TnlZZ0J2Sm0r?=
- =?utf-8?B?SjNhYkRXR09ydmdDcTZSWUhsUEhsK1JsZENEY0tqT2RNVlhkY3Q4MVVMRlpw?=
- =?utf-8?B?MWlveWVabUJKN1NlRHdIWXI1WEhWZVFsd09LbktJdFJJUHdNNDM4US93QjA3?=
- =?utf-8?B?UjVOaURxR2J3ZVBTb3VxWmVtYUpHd0c0SUtMdm1sSEFsa2E1eTh4R2trZG9S?=
- =?utf-8?B?MmR6OTVFSkV2TUxkbS9BZCtiYjRrdmRUck9ObnRNN0E4elFFYkVzQStxakhH?=
- =?utf-8?B?eHo0bEdxWHRmN21GdHc3Tko3aFBITVBnajRmWVhFdFBuNXNKaHNqSDdwSS8y?=
- =?utf-8?B?bHdqQzU3U2h1K2pEYytaMmMwa1NSdmJrdUdabHhPdjJyS3E4ZklGaDVJbUNr?=
- =?utf-8?B?YlZxaTloM1hFUHB5SWFDOUt4NEo1ZzdsV2tFTmQyZGdDbGdWS3g2VksxS0pN?=
- =?utf-8?B?Q2tNTHozaGxxMXh4Y25CN1g1U0ZYS2x4U1hUb1NSaHVhb2FQNmJUVmtrRUtn?=
- =?utf-8?B?TjFhdXVKN01UVGZXS2g0RUN4Q0dxM1ZnVEVuWXdIQVgrdXh4MkxaVGhmOWpu?=
- =?utf-8?B?Z0RRb1VHYkdYRDNiK3VEQmdTNVJSUmtXa2hRcWxnbE5pM1Q3VlhhZ3BEdjdM?=
- =?utf-8?B?TGVPd0RnTk1UVWQ1RVlhS093cWhuQWI2QjR4NWhYVnArZVI0UHpQVHhmc3h4?=
- =?utf-8?B?UmNLeEhMWktwTUVJbHVtMDZLaWE4dXlCWHZ5MCtyYnhPNm0wNElrN05zaUZD?=
- =?utf-8?B?S2F2M2pSZEFoZE1BamdjS0NoTitpUWp0T0FRRC8wbWN4WUpTTWpZSzZkWlRL?=
- =?utf-8?B?MzRxY2Z4dHJVTUlhUDB3YWxvc1ZOVUxLeEtPaWR1UUpnUmlCWXlLTHRxZHBQ?=
- =?utf-8?B?MFExNTVlMTFmUGU2M21ZV0lnemFzMVhmOVdrT1BqZkpLZnU0M1VsTVBwaERP?=
- =?utf-8?B?V0lpV1hGaGRvQmxVaVdSRlU1OGgrU3R5WkQrc3NmdzI2a2Zzem5xYmFlVFpI?=
- =?utf-8?B?T3poV29zcFRsVVc0dHUzQjUzQXZZWGg2TzNSQ3R4YXMraElZMVgvV2hWa3pP?=
- =?utf-8?B?UzBFN09GKzUvQ00xQVZHQXJYaTNBQnRpUWdPSW1rWlhFaVBNMkk2Vzk5bW9D?=
- =?utf-8?B?NmRYTU1lenVDakNabnlXMnRTUzROT29mQ0FlWlM5cmd6akd2V2pXemc2WkRo?=
- =?utf-8?B?cU5TSEtiOVhTSmhjbXBaWXJNaXd1NWFrbmtjU3ZqUGJKNHJjMFJ2dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <B961D35A51EBF24898114FD571760081@eurprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:Autocrypt:Content-Language:Cc:To:Subject:From:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796115768; x=1796720568; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:autocrypt:content-language
+         :cc:to:subject:from:user-agent:mime-version:date:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=DDrvxc4h1QubX0DeQGvI9q+e86OdLiEhWz9waom5glI=;
+        b=dKv4Teq9s+odUFxPvIMCJAm6xMXy3Yarg9bRJkrz/6GTskxnlF+bhS65XYjmk3DIr/
+         u2M2DvSKYx2hIIHTD3+TC9z9w6UBn0WVHQUkol3ghghEIcHL/pQVGDgwqrDNxLmW04kl
+         gJXYrorszzf39E2D6SPaM1aPl+pH5RBNrgyqim5vZmk0HkiCQ13cHpScb7fGJMy8NA2j
+         kTRVMh3AQW4SMPjAwoAIELjgaPLFdcfknLYwCr/LywoByAKe3yBH7Qf3RtqYVXiOednC
+         UnZDPh6fzHfn401XsxllbU+3AscszeJNGGnW4Fy1Kffk3e6bOaNJJXYhdwSVjgqk2DbA
+         EKHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796115768; x=1796720568;
+        h=content-transfer-encoding:content-type:autocrypt:content-language
+         :cc:to:subject:from:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DDrvxc4h1QubX0DeQGvI9q+e86OdLiEhWz9waom5glI=;
+        b=gpLUf9aX5oKlhQJbPF7lpbV+378up8/SYz3ubZw3Mq2KGJsJlYbq/0ruwJ+GIJxXTb
+         JeDWnxF8YY1HvZeU/TtEDz8Zg9njN+PwAZb9ETO8IUapk3dSeOdiKNUwF8y3ZY6h+KGI
+         UNjxeKbWMqgLMvqfGtV1fn9dvx+SZ0ym+mA4hwJ5FN24ph2z5iNkcN4BcsBv87+qi0Tp
+         /FJIFlK1W7jNfyNlSrpRHi9ZnqU0qVUax6AC2T8nHNmLF0uujakwprHrXOzdCKGM3yBX
+         cIhpoyh2Bibp04coqlysQgLi7a+O/LblocoOJ5hA0babQOWbJnbOKDxYxQshNBdBPTI0
+         cBbA==
+X-Gm-Message-State: APuU4Z8XOx+DmV5knaqppNWgGfWJEfl5QiCl5XdRO8bwOLCGRdvtyGEQ
+	HqLiP0xciqJGCzEBzW+mPADv6q2NmulZ1Z+R1q4As+l1Be+ZSv65pnQuUI7jTLWiRxjjSDphYDy
+	2vDJXqA==
+X-Gm-Gg: AZFdTZe26rGgkUkoDaqNKGQ60RxRG15sZKWJqbFDbo8ctH01/YEkJrqHjN658IlVlTH
+	4BbzSzw63yj6hdqi3vcoxFa3NoLVE1ZNz+1Ga8JVltKw/+ax1AhChOltOx3z7gDm8lkDZhgv+wi
+	AV+fEf4XbCh6w0qoGGPe2pCdhrGOWyiEiYWuN6Ao1lsw6buGQ4WjAi2D4x08nmSaIJ9Vevs/Hsk
+	nlKyFDf5j2JZFko2+ziPti7s8ACD4mK36DVkxizzjLs87rj+6Kf0xViWVEPFVoX4BtxMYReKUC/
+	ZaWrgf7AAW9Ll039AFOa9Ip9v0Fk5kLdM+cf18r+XSIza7Ufnf3PT3Bq0/LxNiQO1/bZxlDYkc2
+	SK/qkYAyAR1r47UQIOI2xh4OSv58tcwnk3Rig6tPrZLnPguCccq3EdCphowSDBtjgS1ANtl5C1q
+	G8ecdoeXweByuIlaLVAHtWmRRlutk8oBqMr3FmjWvWP4bBMvx6nYZSo69byZ37k/elWQfyUvOjq
+	7V2u1T/6MlCaRGEqQiF4de/jhmEgARFU6+OtPYcUreIIU4nwD4gdhR81WWb7b7CBeF000N2cS1d
+	eRsXVmA91Jy8RXMMy9qrWokZLijOcXzm+zcbL3s+AdkqtteTu/tSKp0j4xssog5Y5wwvn8Ci1+h
+	6llzGTPKkk3b6b8yt
+X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bb8881099cmr688466385e9.12.1796115768048;
+        Tue, 01 Dec 2026 01:02:48 -0800 (PST)
+Message-ID: <0692b458-1b58-4a5f-9672-0181deb72730@suse.com>
+Date: Tue, 1 Dec 2026 10:02:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: epam.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS2PR03MB9076.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c079adfe-3875-4d2a-978b-08df4f89b732
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 09:01:41.2343
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 0V5NSFC5kBalX7v519f64Z7sgCUg8bjKvRzY08RApet8gvqz82sljo/lv/HUzJsdSkfEXJV9qxm7sd59XBWMTQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR03MB11771
-X-purgate-ID: tlsNG-bad1c0/1796115712-3BCD7034-3BE2AF02/0/0
+User-Agent: Mozilla Thunderbird
+From: Jan Beulich <jbeulich@suse.com>
+Subject: [PATCH v2] x86/vLAPIC: only accept interrupts on enabled LAPICs
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-c201ff/1796115768-720AA2A1-4875D3C0/0/0
 X-purgate-type: clean
-X-purgate-size: 11160
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 10297
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gRnJpIE5vdiAyMCwgMjAyNiBhdCAzOjEwIFBNIEVFVCwgTXlrb2xhIEt2YWNoIHdyb3RlOg0K
-PiBBZGQgYm9vdCBwYXJhbWV0ZXJzIGZvciBvcmRpbmFyeSBJUlFzLCBkeW5hbWljIFNHSXMgYW5k
-IFhlbiBJUElzIHNvDQo+IHBsYXRmb3JtcyBjYW4gZ2l2ZSBhbiBGRi1BIG5vdGlmaWNhdGlvbiBT
-R0kgaGlnaGVyIHByaW9yaXR5IHRoYW4gZGV2aWNlDQo+IElSUXMuIEtlZXAgdGhlIGRlZmF1bHRz
-IG9mIDB4YTAgZm9yIElSUXMgYW5kIGR5bmFtaWMgU0dJcyBhbmQgMHg5MCBmb3INCj4gSVBJcy4N
-Cj4NCj4gQW4gSVJRIGhhbmRsZXIgY2FuIHdhaXQgZm9yIGFuIElQSSBpbiBvbl9zZWxlY3RlZF9j
-cHVzKCksIHNvIGludGVybmFsDQo+IElQSXMgbXVzdCBiZSBhYmxlIHRvIHByZWVtcHQgb3JkaW5h
-cnkgSVJRcy4gV2FybiB3aGVuIGEgZHluYW1pYyBTR0kgaXMNCj4gcmVnaXN0ZXJlZCBhdCBJUEkg
-cHJpb3JpdHkgb3IgaGlnaGVyLg0KPg0KPiBTaWduZWQtb2ZmLWJ5OiBNeWtvbGEgS3ZhY2ggPG15
-a29sYV9rdmFjaEBlcGFtLmNvbT4NCj4gLS0tDQo+IENoYW5nZXMgaW4gdjI6DQo+IC0gS2VlcCBk
-eW5hbWljIFNHSXMgYXQgMHhhMCBieSBkZWZhdWx0LiB2MSB1c2VkIDB4OTAuDQo+IC0gQWRkIGJv
-b3QgcGFyYW1ldGVycyBmb3IgYWxsIHRocmVlIGNsYXNzZXMsIGFzIEJlcnRyYW5kIHN1Z2dlc3Rl
-ZC4NCj4gLSBXYXJuIG9uY2UgZm9yIGEgZHluYW1pYyBTR0kgYXQgSVBJIHByaW9yaXR5IG9yIGhp
-Z2hlci4NCj4NCj4gT3JpZ2luYWwgcGF0Y2ggYW5kIHJldmlldzoNCj4gaHR0cHM6Ly9sb3JlLmtl
-cm5lbC5vcmcveGVuLWRldmVsL2Y3NDc1YzAwODNiZjQ5OTVmMmVjNGFmYTNhYWY0NGI5Njc2ZmQx
-YWIuMTc1Njg2Nzc2MC5naXQubXlrb2xhX2t2YWNoQGVwYW0uY29tLw0KPg0KPiBXb3VsZCB0aGVz
-ZSB0aHJlZSBwcmlvcml0eSBjbGFzc2VzIGNvdmVyIHRoZSByZWFsLXRpbWUgdXNlIGNhc2UsIG9y
-IGRvZXMNCj4gYW4gaW5kaXZpZHVhbCBpbnRlcnJ1cHQgbmVlZCBpdHMgb3duIHByaW9yaXR5Pw0K
-Pg0KPiBMZXZlbCAwIHByb2dyYW1zIDB4ZjAuIFdpdGggZm91ciBlZmZlY3RpdmUgcHJpb3JpdHkg
-Yml0cywgdGhpcyBjYW4gbWFzaw0KPiB0aGUgd2hvbGUgY2xhc3MsIGluY2x1ZGluZyB0aW1lciBQ
-UElzIGZvciBnaWMtcHJpLWlycT0wLiBTaG91bGQgWGVuDQo+IGV4cG9zZSBsZXZlbCAwIG9uIHRo
-ZXNlIHN5c3RlbXM/DQo+DQo+IElmIEVMMyBzZWxlY3RzIGEgY29tbW9uIGJpbmFyeSBwb2ludCwg
-ZGlmZmVyZW50IElSUSBhbmQgSVBJIGxldmVscyBjYW4NCj4gc2hhcmUgYSBwcmVlbXB0aW9uIGdy
-b3VwLiBTaG91bGQgWGVuIGNoZWNrIHRoZSBlZmZlY3RpdmUgZ3JvdXBzPw0KPiAtLS0NCj4gIGRv
-Y3MvbWlzYy94ZW4tY29tbWFuZC1saW5lLnBhbmRvYyB8IDE2ICsrKysrKysrKysrKysNCj4gIHhl
-bi9hcmNoL2FybS9naWMuYyAgICAgICAgICAgICAgICB8IDM4ICsrKysrKysrKysrKysrKysrKysr
-KysrKysrKysrKysNCj4gIHhlbi9hcmNoL2FybS9pbmNsdWRlL2FzbS9naWMuaCAgICB8IDIzICsr
-KysrKysrKysrKystLS0tLS0NCj4gIHhlbi9hcmNoL2FybS9pcnEuYyAgICAgICAgICAgICAgICB8
-IDE0ICsrKysrKysrKysrLQ0KPiAgNCBmaWxlcyBjaGFuZ2VkLCA4MyBpbnNlcnRpb25zKCspLCA4
-IGRlbGV0aW9ucygtKQ0KPg0KPiBkaWZmIC0tZ2l0IGEvZG9jcy9taXNjL3hlbi1jb21tYW5kLWxp
-bmUucGFuZG9jIGIvZG9jcy9taXNjL3hlbi1jb21tYW5kLWxpbmUucGFuZG9jDQo+IGluZGV4IGE2
-ZjA4NDYzZDE3NzY4NmNkZGQ3MTg0MzdiMjkwMTMyNzNiZjA0NjguLjBkMmZiNWVmNjM3OWEzZDVk
-NmY3ODE0YzdjM2I3Mjg2M2UyYzQ4MDMgMTAwNjQ0DQo+IC0tLSBhL2RvY3MvbWlzYy94ZW4tY29t
-bWFuZC1saW5lLnBhbmRvYw0KPiArKysgYi9kb2NzL21pc2MveGVuLWNvbW1hbmQtbGluZS5wYW5k
-b2MNCj4gQEAgLTEyODMsNiArMTI4MywyMiBAQCBhdmFpbGFibGUgb24gSW50ZWwgUGFudGhlciBM
-YWtlIGFuZCBEaWFtb25kIFJhcGlkcyBDUFVzLCBhbmQgQU1EIFplbjYgQ1BVcy4NCj4gIEZSRUQg
-aXMgZnVsbHkgc3VwcG9ydGVkIG9uIEFNRCBoYXJkd2FyZS4gIE9uIEludGVsIGhhcmR3YXJlIGl0
-IGlzIHN0aWxsIHRlY2gNCj4gIHByZXZpZXcsIGFuZCBpbiBwYXJ0aWN1bGFyIG5vdCBzZWN1cml0
-eSBzdXBwb3J0ZWQuDQo+ICANCj4gKyMjIyBnaWMtcHJpLWlycSwgZ2ljLXByaS1zZ2ksIGdpYy1w
-cmktaXBpIChhcm0pDQo+ICs+IGA9IDxpbnRlZ2VyPmANCj4gKw0KPiArPiBEZWZhdWx0OiBgZ2lj
-LXByaS1pcnE9NSBnaWMtcHJpLXNnaT01IGdpYy1wcmktaXBpPTZgDQo+ICsNCj4gK1NldCB0aGUg
-cGh5c2ljYWwgR0lDIHByaW9yaXR5IGZvciBvcmRpbmFyeSBJUlFzLCBkeW5hbWljYWxseSByZXF1
-ZXN0ZWQgU0dJcw0KPiArYW5kIFhlbidzIGludGVybmFsIElQSXMsIHJlc3BlY3RpdmVseS4gT3Jk
-aW5hcnkgSVJRcyBpbmNsdWRlIFhlbidzIHRpbWVyDQo+ICtQUElzLCBwaHlzaWNhbCBTUElzIHJv
-dXRlZCB0byBndWVzdHMgYW5kIHBoeXNpY2FsIExQSXMuIENob29zZSBsZXZlbHMNCj4gK3RoYXQg
-bGV0IGludGVybmFsIElQSXMgcHJlZW1wdCBvcmRpbmFyeSBJUlFzLg0KPiArDQo+ICtMZXZlbHMg
-MCAobG93ZXN0KSB0aHJvdWdoIDcgKGhpZ2hlc3QpIHByb2dyYW0gR0lDIHByaW9yaXRpZXMgZnJv
-bSBgMHhmMGANCj4gK3RvIGAweDgwYCwgaW4gc3RlcHMgb2YgYDB4MTBgLiBUaGUgR0lDIGRlbGl2
-ZXJzIGFuIGludGVycnVwdCBvbmx5DQo+ICtpZiBpdHMgcHJpb3JpdHkgaXMgaGlnaGVyIHRoYW4g
-dGhlIGVmZmVjdGl2ZSBwcmlvcml0eSBtYXNrLiBEZXBlbmRpbmcgb24NCj4gK3RoZSBpbXBsZW1l
-bnRlZCBwcmlvcml0eSBiaXRzLCB0aGUgbWFzayBjYW4gYmxvY2sgbGV2ZWwgMC4gVGhpcyBjYW4g
-c3RvcA0KPiArWGVuJ3MgdGltZXIgaW50ZXJydXB0cyB3aGVuIGBnaWMtcHJpLWlycT0wYC4NCj4g
-Kw0KPiAgIyMjIGdpYy10ZXN0IChhcm0pDQo+ICA+IGA9IDxib29sZWFuPmANCj4gIA0KPiBkaWZm
-IC0tZ2l0IGEveGVuL2FyY2gvYXJtL2dpYy5jIGIveGVuL2FyY2gvYXJtL2dpYy5jDQo+IGluZGV4
-IGM0YmRhNDM1YmQ2MWY2OTZmZjMxNzBlZDFkOWU1ZWMzYjRhMGY1ZGUuLjk5ZGM1ZWI4MjU0ZDEz
-NDUyYTRhY2E3MTdjZjc4N2UwYzA3OGJmYTQgMTAwNjQ0DQo+IC0tLSBhL3hlbi9hcmNoL2FybS9n
-aWMuYw0KPiArKysgYi94ZW4vYXJjaC9hcm0vZ2ljLmMNCj4gQEAgLTE0LDYgKzE0LDcgQEANCj4g
-ICNpbmNsdWRlIDx4ZW4vaXJxLmg+DQo+ICAjaW5jbHVkZSA8eGVuL3NjaGVkLmg+DQo+ICAjaW5j
-bHVkZSA8eGVuL2Vycm5vLmg+DQo+ICsjaW5jbHVkZSA8eGVuL3BhcmFtLmg+DQo+ICAjaW5jbHVk
-ZSA8eGVuL3NvZnRpcnEuaD4NCj4gICNpbmNsdWRlIDx4ZW4vbGlzdC5oPg0KPiAgI2luY2x1ZGUg
-PHhlbi9kZXZpY2VfdHJlZS5oPg0KPiBAQCAtMzUsNiArMzYsNDMgQEAgREVGSU5FX1BFUl9DUFUo
-dWludDY0X3QsIGxyX21hc2spOw0KPiAgDQo+ICBjb25zdCBzdHJ1Y3QgZ2ljX2h3X29wZXJhdGlv
-bnMgKmdpY19od19vcHM7DQo+ICANCj4gKyNkZWZpbmUgR0lDX1BSSV9MRVZFTChsZXZlbCkgKEdJ
-Q19QUklfTE9XRVNUIC0gKChsZXZlbCkgKiAweDEwVSkpDQo+ICsNCj4gK3Vuc2lnbmVkIGludCBf
-X3JvX2FmdGVyX2luaXQgZ2ljX3ByaV9pcnEgPSBHSUNfUFJJX0xFVkVMKDVVKTsNCj4gK3Vuc2ln
-bmVkIGludCBfX3JvX2FmdGVyX2luaXQgZ2ljX3ByaV9zZ2kgPSBHSUNfUFJJX0xFVkVMKDVVKTsN
-Cj4gK3Vuc2lnbmVkIGludCBfX3JvX2FmdGVyX2luaXQgZ2ljX3ByaV9pcGkgPSBHSUNfUFJJX0xF
-VkVMKDZVKTsNCj4gKw0KPiArc3RhdGljIGludCBfX2luaXQgcGFyc2VfZ2ljX3ByaShjb25zdCBj
-aGFyICpzLCB1bnNpZ25lZCBpbnQgKnByaW9yaXR5KQ0KPiArew0KPiArICAgIGNvbnN0IGNoYXIg
-KmVuZDsNCj4gKyAgICB1bnNpZ25lZCBsb25nIGxldmVsID0gc2ltcGxlX3N0cnRvdWwocywgJmVu
-ZCwgMCk7DQo+ICsNCj4gKyAgICBpZiAoIGVuZCA9PSBzIHx8ICplbmQgfHwgbGV2ZWwgPiA3ICkN
-Cj4gKyAgICAgICAgcmV0dXJuIC1FSU5WQUw7DQo+ICsNCj4gKyAgICAqcHJpb3JpdHkgPSBHSUNf
-UFJJX0xFVkVMKCh1bnNpZ25lZCBpbnQpbGV2ZWwpOw0KPiArDQo+ICsgICAgcmV0dXJuIDA7DQo+
-ICt9DQo+ICsNCj4gK3N0YXRpYyBpbnQgX19pbml0IGNmX2NoZWNrIHBhcnNlX2dpY19wcmlfaXJx
-KGNvbnN0IGNoYXIgKnMpDQo+ICt7DQo+ICsgICAgcmV0dXJuIHBhcnNlX2dpY19wcmkocywgJmdp
-Y19wcmlfaXJxKTsNCj4gK30NCj4gK2N1c3RvbV9wYXJhbSgiZ2ljLXByaS1pcnEiLCBwYXJzZV9n
-aWNfcHJpX2lycSk7DQo+ICsNCj4gK3N0YXRpYyBpbnQgX19pbml0IGNmX2NoZWNrIHBhcnNlX2dp
-Y19wcmlfc2dpKGNvbnN0IGNoYXIgKnMpDQo+ICt7DQo+ICsgICAgcmV0dXJuIHBhcnNlX2dpY19w
-cmkocywgJmdpY19wcmlfc2dpKTsNCj4gK30NCj4gK2N1c3RvbV9wYXJhbSgiZ2ljLXByaS1zZ2ki
-LCBwYXJzZV9naWNfcHJpX3NnaSk7DQo+ICsNCj4gK3N0YXRpYyBpbnQgX19pbml0IGNmX2NoZWNr
-IHBhcnNlX2dpY19wcmlfaXBpKGNvbnN0IGNoYXIgKnMpDQo+ICt7DQo+ICsgICAgcmV0dXJuIHBh
-cnNlX2dpY19wcmkocywgJmdpY19wcmlfaXBpKTsNCj4gK30NCj4gK2N1c3RvbV9wYXJhbSgiZ2lj
-LXByaS1pcGkiLCBwYXJzZV9naWNfcHJpX2lwaSk7DQo+ICsNCj4gIHN0YXRpYyB2b2lkIF9faW5p
-dCBfX21heWJlX3VudXNlZCBidWlsZF9hc3NlcnRpb25zKHZvaWQpDQo+ICB7DQo+ICAgICAgLyog
-Q2hlY2sgb3VyIGVudW0gZ2ljX3NnaSBvbmx5IGNvdmVycyBTR0lzICovDQo+IGRpZmYgLS1naXQg
-YS94ZW4vYXJjaC9hcm0vaW5jbHVkZS9hc20vZ2ljLmggYi94ZW4vYXJjaC9hcm0vaW5jbHVkZS9h
-c20vZ2ljLmgNCj4gaW5kZXggN2NlYWU0OTc3NGJmMjllMWRlZGM2YzIyM2MzMGExNjI2NWI1MzI3
-NS4uMDg4M2Q1YzY2MTMzY2QxOThmNjI4MWRjNmJiNDk2ODY5OGY2NDJmZiAxMDA2NDQNCj4gLS0t
-IGEveGVuL2FyY2gvYXJtL2luY2x1ZGUvYXNtL2dpYy5oDQo+ICsrKyBiL3hlbi9hcmNoL2FybS9p
-bmNsdWRlL2FzbS9naWMuaA0KPiBAQCAtMTUzLDcgKzE1Myw4IEBADQo+ICAgKiBHSUNDX0JQUiB0
-byAwIGJ1dCB3ZSBtdXN0IGV4cGVjdCB0aGF0IGl0IG1pZ2h0IGJlIDMuIFRoaXMgbWVhbnMgd2UN
-Cj4gICAqIGNhbiByZWx5IG9uIHByZWVtcHRpb24gYmV0d2VlbiB0aGUgZm9sbG93aW5nIHJhbmdl
-czoNCj4gICAqIDB4ZjAuLjB4ZmYNCj4gLSAqIDB4ZTAuLjB4ZGYNCj4gKyAqIDB4ZTAuLjB4ZWYN
-Cj4gKyAqIDB4ZDAuLjB4ZGYNCj4gICAqIDB4YzAuLjB4Y2YNCj4gICAqIDB4YjAuLjB4YmYNCj4g
-ICAqIDB4YTAuLjB4YWYNCj4gQEAgLTE2NSwxMyArMTY2LDcgQEANCj4gICAqIEEgR0lDIG11c3Qg
-c3VwcG9ydCBhIG1pbmltdW0gb2YgMTYgcHJpb3JpdHkgbGV2ZWxzLg0KPiAgICovDQo+ICAjZGVm
-aW5lIEdJQ19QUklfTE9XRVNUICAgICAweGYwVQ0KPiAtI2RlZmluZSBHSUNfUFJJX0lSUSAgICAg
-ICAgMHhhMFUNCj4gLSNkZWZpbmUgR0lDX1BSSV9JUEkgICAgICAgIDB4OTBVIC8qIElQSXMgbXVz
-dCBwcmVlbXB0IG5vcm1hbCBpbnRlcnJ1cHRzICovDQoNCmFjY29yZGluZyB0byB0aGlzLi4uDQoN
-Cj4gICNkZWZpbmUgR0lDX1BSSV9ISUdIRVNUICAgIDB4ODBVIC8qIEhpZ2hlciBwcmlvcml0aWVz
-IGJlbG9uZyB0byBTZWN1cmUtV29ybGQgKi8NCj4gLSNkZWZpbmUgR0lDX1BSSV9JUlFfQUxMICAg
-ICgoR0lDX1BSSV9JUlEgPDwgMjQpIHwgKEdJQ19QUklfSVJRIDw8IDE2KSB8XA0KPiAtICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgIChHSUNfUFJJX0lSUSA8PCA4KSB8IEdJQ19QUklfSVJRKQ0K
-PiAtI2RlZmluZSBHSUNfUFJJX0lQSV9BTEwgICAgKChHSUNfUFJJX0lQSSA8PCAyNCkgfCAoR0lD
-X1BSSV9JUEkgPDwgMTYpIHxcDQo+IC0gICAgICAgICAgICAgICAgICAgICAgICAgICAgKEdJQ19Q
-UklfSVBJIDw8IDgpIHwgR0lDX1BSSV9JUEkpDQo+ICANCj4gICNkZWZpbmUgR0lDX1BSSV9UT19H
-VUVTVChwcmkpICgocHJpKSA+PiAzKSAvKiBHSUNIX0xSIGFuZCBHSUNIX1ZNQ1Igb25seSBzdXBw
-b3J0DQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgNSBi
-aXRzIGZvciBndWVzdCBpcnEgcHJpb3JpdHkgKi8NCj4gQEAgLTE4MCw2ICsxNzUsMjAgQEANCj4g
-ICNkZWZpbmUgR0lDSF9MUl9BQ1RJVkUgICAgICAgICAgMg0KPiAgDQo+ICAjaWZuZGVmIF9fQVNT
-RU1CTEVSX18NCj4gKw0KPiArZXh0ZXJuIHVuc2lnbmVkIGludCBnaWNfcHJpX2lycTsNCj4gK2V4
-dGVybiB1bnNpZ25lZCBpbnQgZ2ljX3ByaV9zZ2k7DQo+ICtleHRlcm4gdW5zaWduZWQgaW50IGdp
-Y19wcmlfaXBpOw0KPiArDQo+ICsjZGVmaW5lIEdJQ19QUklfSVJRICAgICAgICBnaWNfcHJpX2ly
-cQ0KPiArI2RlZmluZSBHSUNfUFJJX1NHSSAgICAgICAgZ2ljX3ByaV9zZ2kNCj4gKyNkZWZpbmUg
-R0lDX1BSSV9JUEkgICAgICAgIGdpY19wcmlfaXBpDQo+ICsNCj4gKyNkZWZpbmUgR0lDX1BSSV9J
-UlFfQUxMICAgICgoR0lDX1BSSV9JUlEgPDwgMjQpIHwgKEdJQ19QUklfSVJRIDw8IDE2KSB8XA0K
-PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgIChHSUNfUFJJX0lSUSA8PCA4KSB8IEdJQ19Q
-UklfSVJRKQ0KPiArI2RlZmluZSBHSUNfUFJJX0lQSV9BTEwgICAgKChHSUNfUFJJX0lQSSA8PCAy
-NCkgfCAoR0lDX1BSSV9JUEkgPDwgMTYpIHxcDQo+ICsgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgKEdJQ19QUklfSVBJIDw8IDgpIHwgR0lDX1BSSV9JUEkpDQo+ICsNCj4gICNpbmNsdWRlIDx4
-ZW4vZGV2aWNlX3RyZWUuaD4NCj4gICNpbmNsdWRlIDx4ZW4vaXJxLmg+DQo+ICANCj4gZGlmZiAt
-LWdpdCBhL3hlbi9hcmNoL2FybS9pcnEuYyBiL3hlbi9hcmNoL2FybS9pcnEuYw0KPiBpbmRleCA4
-ZDM1MTdlNzYxNjIxYzQ5MzBjOTQ0MGViZDA2MDc2MmI4MzY5ZTRlLi4yOWYyMTIyNGZmZGRlNjIw
-MzA3ZTRmNThmZDdkZDI0N2Q5NzViYTgyIDEwMDY0NA0KPiAtLS0gYS94ZW4vYXJjaC9hcm0vaXJx
-LmMNCj4gKysrIGIveGVuL2FyY2gvYXJtL2lycS5jDQo+IEBAIC00NTMsNyArNDUzLDE5IEBAIGlu
-dCBzZXR1cF9pcnEodW5zaWduZWQgaW50IGlycSwgdW5zaWduZWQgaW50IGlycWZsYWdzLCBzdHJ1
-Y3QgaXJxYWN0aW9uICpuZXcpDQo+ICAgICAgLyogRmlyc3QgdGltZSB0aGUgSVJRIGlzIHNldHVw
-ICovDQo+ICAgICAgaWYgKCBkaXNhYmxlZCApDQo+ICAgICAgew0KPiAtICAgICAgICBnaWNfcm91
-dGVfaXJxX3RvX3hlbihkZXNjLCBHSUNfUFJJX0lSUSk7DQo+ICsgICAgICAgIHVuc2lnbmVkIGlu
-dCBwcmlvID0gR0lDX1BSSV9JUlE7DQo+ICsNCj4gKyAgICAgICAgaWYgKCBkZXNjLT5pcnEgPj0g
-R0lDX1NHSV9TVEFUSUNfTUFYICYmIGRlc2MtPmlycSA8IE5SX0dJQ19TR0kgKQ0KPiArICAgICAg
-ICB7DQo+ICsgICAgICAgICAgICBwcmlvID0gR0lDX1BSSV9TR0k7DQo+ICsNCj4gKyAgICAgICAg
-ICAgIGlmICggcHJpbyA8PSBHSUNfUFJJX0lQSSApDQo+ICsgICAgICAgICAgICAgICAgcHJpbnRr
-X29uY2UoWEVOTE9HX1dBUk5JTkcNCj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAiU0dJ
-ICV1IHByaW9yaXR5ICUjeCBhdCBvciBhYm92ZSBJUEkgJSN4XG4iLA0KPiArICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgIGRlc2MtPmlycSwgcHJpbywgR0lDX1BSSV9JUEkpOw0KPiArICAgICAg
-ICB9DQoNCi4uLiBzaG91bGQgd2UgYWxzbyBjaGVjayBvcmRpbmFyeSBJUlFzIGluIHRoZSBzYW1l
-IHdheT8gV2h5IG9ubHkgU0dJcz8NCk1heWJlIHJlbW92ZSB0aGlzIHdhcm5pbmcgZnJvbSBoZXJl
-IGFuZCBkbyBhbGwgY2hlY2tzIG9uY2Ugc29tZXdoZXJlDQpkdXJpbmcgaW5pdD8NCg0KPiArDQo+
-ICsgICAgICAgIGdpY19yb3V0ZV9pcnFfdG9feGVuKGRlc2MsIHByaW8pOw0KPiAgICAgICAgICAv
-KiBJdCdzIGZpbmUgdG8gdXNlIHNtcF9wcm9jZXNzb3JfaWQoKSBiZWNhdXNlOg0KPiAgICAgICAg
-ICAgKiBGb3IgU0dJIGFuZCBQUEk6IGlycV9kZXNjIGlzIGJhbmtlZA0KPiAgICAgICAgICAgKiBG
-b3IgU1BJOiB3ZSBkb24ndCBjYXJlIGZvciBub3cgd2hpY2ggQ1BVIHdpbGwgcmVjZWl2ZSB0aGUN
-Cg0K
+In hardware-disabled mode the APIC behaves as if absent altogether. In
+software-disabled mode it only accepts INIT, NMI, SMI, and SIPI.
+
+Integrate the enabled checking into vlapic_match_dest(), requiring the
+delivery mode to be passed in. This way (for vlapic_lowest_prio() and
+vioapic_deliver()) the cheaper check also is done first.
+
+Modernize a few involved types at the same time.
+
+Fixes: 7429bfd50dd7 ("This patch provide local APIC support for vmx guest")
+Fixes: e03ad58f0b8c ("x86 hvm: Clean up vlapic/vioapic/vmsi delivery")
+Fixes: d75c52c50c4b ("iommu: Fix pirq conflict issue when guest adopts per-cpu vector")
+Fixes: 023e3bc72dc3 ("x86: Make assigned devices' interrupts delivery to right vcpu")
+Fixes: 7242e0dc2c6c ("hvm: Improve APIC INIT/SIPI emulation, fixing it for call paths other than x86_emulate()")
+Fixes: 35a1caf8b6b5 ("pass-through: update IRTE according to guest interrupt config changes")
+Reported-by: Roger Pau Monné <roger.pau@amd.com>
+Signed-off-by: Jan Beulich <jbeulich@suse.com>
+---
+What correct (or maybe merely "best") behavior is in _hvm_dpci_msi_eoi()
+isn't quite clear to me: SDM section "Local APIC State After It Has Been
+Software Disabled" doesn't cover the EOI register's behavior in that mode.
+Nor does APM's "Local APIC Enable" section. Do we perhaps need a fake
+APIC_DM_EOI mode which would then also only check HW-disabled?
+---
+v2: Add missing "break" in vlapic_match_dest() and use vlapic_disabled()
+    there. Re-base.
+
+--- a/xen/arch/x86/hvm/vioapic.c
++++ b/xen/arch/x86/hvm/vioapic.c
+@@ -438,9 +438,8 @@ static void vioapic_deliver(struct hvm_v
+ 
+         /* Force to pick vCPU 0 if part of the destination list */
+         if ( (irq == hvm_isa_irq_to_gsi(0)) && pt_active(&d->arch.vpit.pt0) &&
+-             vlapic_match_dest(lapic0, NULL, 0, dest, dest_mode) &&
+-             /* Mimic the vlapic_enabled check found in vlapic_lowest_prio. */
+-             vlapic_enabled(lapic0) )
++             vlapic_match_dest(lapic0, NULL, 0, dest, dest_mode,
++                               APIC_DM_LOWEST) )
+             target = lapic0;
+         else
+ #endif
+@@ -463,8 +462,8 @@ static void vioapic_deliver(struct hvm_v
+         {
+             struct vlapic *vlapic = vcpu_vlapic(v);
+ 
+-            if ( vlapic_enabled(vlapic) &&
+-                 vlapic_match_dest(vlapic, NULL, 0, dest, dest_mode) )
++            if ( vlapic_match_dest(vlapic, NULL, 0, dest, dest_mode,
++                                   APIC_DM_FIXED) )
+                 ioapic_inj_irq(vioapic, vlapic, vector, trig_mode,
+                                delivery_mode);
+         }
+@@ -473,8 +472,8 @@ static void vioapic_deliver(struct hvm_v
+     case dest_NMI:
+     {
+         for_each_vcpu ( d, v )
+-            if ( vlapic_match_dest(vcpu_vlapic(v), NULL,
+-                                   0, dest, dest_mode) &&
++            if ( vlapic_match_dest(vcpu_vlapic(v), NULL, 0, dest, dest_mode,
++                                   APIC_DM_NMI) &&
+                  !test_and_set_bool(v->arch.nmi_state.pending) )
+                 vcpu_kick(v);
+         break;
+--- a/xen/arch/x86/hvm/vlapic.c
++++ b/xen/arch/x86/hvm/vlapic.c
+@@ -238,12 +238,29 @@ static bool vlapic_match_logical_addr(co
+ 
+ bool vlapic_match_dest(
+     const struct vlapic *target, const struct vlapic *source,
+-    int short_hand, uint32_t dest, bool dest_mode)
++    unsigned int short_hand, uint32_t dest, bool dest_mode, unsigned int dm)
+ {
+     HVM_DBG_LOG(DBG_LEVEL_VLAPIC, "target %p, source %p, dest %#x, "
+                 "dest_mode %#x, short_hand %#x",
+                 target, source, dest, dest_mode, short_hand);
+ 
++    switch ( dm )
++    {
++    default:
++        if ( vlapic_disabled(target) )
++            return false;
++        break;
++
++    case APIC_DM_SMI:
++    case APIC_DM_REMRD:
++    case APIC_DM_NMI:
++    case APIC_DM_INIT:
++    case APIC_DM_STARTUP:
++        if ( vlapic_hw_disabled(target) )
++            return false;
++        break;
++    }
++
+     switch ( short_hand )
+     {
+     case APIC_DEST_NOSHORT:
+@@ -317,7 +333,8 @@ static void cf_check vlapic_init_sipi_ac
+     struct vcpu *origin = data;
+     uint32_t icr = vcpu_vlapic(origin)->init_sipi.icr;
+     uint32_t dest = vcpu_vlapic(origin)->init_sipi.dest;
+-    uint32_t short_hand = icr & APIC_SHORT_MASK;
++    unsigned int short_hand = icr & APIC_SHORT_MASK;
++    unsigned int dm = icr & APIC_DM_MASK;
+     bool dest_mode = icr & APIC_DEST_MASK;
+     struct vcpu *v;
+ 
+@@ -327,7 +344,7 @@ static void cf_check vlapic_init_sipi_ac
+     for_each_vcpu ( origin->domain, v )
+     {
+         if ( vlapic_match_dest(vcpu_vlapic(v), vcpu_vlapic(origin),
+-                               short_hand, dest, dest_mode) )
++                               short_hand, dest, dest_mode, dm) )
+             vlapic_init_sipi_one(v, icr);
+     }
+ 
+@@ -399,8 +416,8 @@ struct vlapic *vlapic_lowest_prio(
+     do {
+         v = v->next_in_list ? : d->vcpu[0];
+         vlapic = vcpu_vlapic(v);
+-        if ( vlapic_match_dest(vlapic, source, short_hand, dest, dest_mode) &&
+-             vlapic_enabled(vlapic) &&
++        if ( vlapic_match_dest(vlapic, source, short_hand, dest, dest_mode,
++                               APIC_DM_LOWEST) &&
+              ((ppr = vlapic_get_ppr(vlapic)) < target_ppr) )
+         {
+             target = vlapic;
+@@ -498,13 +515,14 @@ void vlapic_ipi(
+ {
+     unsigned int dest;
+     unsigned int short_hand = icr_low & APIC_SHORT_MASK;
++    unsigned int dm = icr_low & APIC_DM_MASK;
+     bool dest_mode = icr_low & APIC_DEST_MASK;
+ 
+     HVM_DBG_LOG(DBG_LEVEL_VLAPIC, "icr = 0x%08x:%08x", icr_high, icr_low);
+ 
+     dest = _VLAPIC_ID(vlapic, icr_high);
+ 
+-    switch ( icr_low & APIC_DM_MASK )
++    switch ( dm )
+     {
+     case APIC_DM_INIT:
+     case APIC_DM_STARTUP:
+@@ -546,7 +564,7 @@ void vlapic_ipi(
+         for_each_vcpu ( vlapic_domain(vlapic), v )
+         {
+             if ( vlapic_match_dest(vcpu_vlapic(v), vlapic,
+-                                   short_hand, dest, dest_mode) )
++                                   short_hand, dest, dest_mode, dm) )
+                 vlapic_accept_irq(v, icr_low);
+         }
+         if ( batch )
+--- a/xen/arch/x86/hvm/vmsi.c
++++ b/xen/arch/x86/hvm/vmsi.c
+@@ -89,8 +89,8 @@ int vmsi_deliver(
+         for_each_vcpu ( d, v )
+         {
+             target = vcpu_vlapic(v);
+-            if ( vlapic_enabled(target) &&
+-                 vlapic_match_dest(target, NULL, 0, dest, dest_mode) )
++            if ( vlapic_match_dest(target, NULL, 0, dest, dest_mode,
++                                   MASK_INSR(delivery_mode, APIC_DM_MASK)) )
+                 vmsi_inj_irq(target, vector, trig_mode, delivery_mode);
+         }
+         break;
+@@ -125,7 +125,8 @@ void vmsi_deliver_pirq(struct domain *d,
+ }
+ 
+ /* Return value, -1 : multi-dests, non-negative value: dest_vcpu_id */
+-int hvm_girq_dest_2_vcpu_id(struct domain *d, uint8_t dest, uint8_t dest_mode)
++int hvm_girq_dest_2_vcpu_id(struct domain *d, unsigned int dest, bool dest_mode,
++                            unsigned int delivery_mode)
+ {
+     int dest_vcpu_id = -1, w = 0;
+     struct vcpu *v;
+@@ -135,7 +136,8 @@ int hvm_girq_dest_2_vcpu_id(struct domai
+  
+     for_each_vcpu ( d, v )
+     {
+-        if ( vlapic_match_dest(vcpu_vlapic(v), NULL, 0, dest, dest_mode) ) 
++        if ( vlapic_match_dest(vcpu_vlapic(v), NULL, 0, dest, dest_mode,
++                               MASK_INSR(delivery_mode, APIC_DM_MASK)) )
+         {
+             w++;
+             dest_vcpu_id = v->vcpu_id;
+--- a/xen/arch/x86/include/asm/hvm/hvm.h
++++ b/xen/arch/x86/include/asm/hvm/hvm.h
+@@ -299,7 +299,8 @@ int vmsi_deliver(
+     uint8_t delivery_mode, uint8_t trig_mode);
+ struct hvm_pirq_dpci;
+ void vmsi_deliver_pirq(struct domain *d, const struct hvm_pirq_dpci *pirq_dpci);
+-int hvm_girq_dest_2_vcpu_id(struct domain *d, uint8_t dest, uint8_t dest_mode);
++int hvm_girq_dest_2_vcpu_id(struct domain *d, unsigned int dest, bool dest_mode,
++                            unsigned int delivery_mode);
+ 
+ enum hvm_intblk
+ hvm_interrupt_blocked(struct vcpu *v, struct hvm_intack intack);
+--- a/xen/arch/x86/include/asm/hvm/vlapic.h
++++ b/xen/arch/x86/include/asm/hvm/vlapic.h
+@@ -136,6 +136,6 @@ struct vlapic *vlapic_lowest_prio(
+ 
+ bool vlapic_match_dest(
+     const struct vlapic *target, const struct vlapic *source,
+-    int short_hand, uint32_t dest, bool dest_mode);
++    unsigned int short_hand, uint32_t dest, bool dest_mode, unsigned int dm);
+ 
+ #endif /* __ASM_X86_HVM_VLAPIC_H__ */
+--- a/xen/drivers/passthrough/x86/hvm.c
++++ b/xen/drivers/passthrough/x86/hvm.c
+@@ -191,7 +191,7 @@ static struct vcpu *vector_hashing_dest(
+     for_each_vcpu ( d, v )
+     {
+         if ( !vlapic_match_dest(vcpu_vlapic(v), NULL, APIC_DEST_NOSHORT,
+-                                dest_id, dest_mode) )
++                                dest_id, dest_mode, APIC_DM_LOWEST) )
+             continue;
+ 
+         __set_bit(v->vcpu_id, dest_vcpu_bitmap);
+@@ -371,7 +371,8 @@ int pt_irq_create_bind(
+         delivery_mode = MASK_EXTR(pirq_dpci->gmsi.gflags,
+                                   XEN_DOMCTL_VMSI_X86_DELIV_MASK);
+ 
+-        dest_vcpu_id = hvm_girq_dest_2_vcpu_id(d, dest, dest_mode);
++        dest_vcpu_id = hvm_girq_dest_2_vcpu_id(d, dest, dest_mode,
++                                               delivery_mode);
+         pirq_dpci->gmsi.dest_vcpu_id = dest_vcpu_id;
+ 
+         pirq_dpci->gmsi.posted = false;
+@@ -819,9 +820,11 @@ static int cf_check _hvm_dpci_msi_eoi(
+         unsigned int dest = MASK_EXTR(pirq_dpci->gmsi.gflags,
+                                       XEN_DOMCTL_VMSI_X86_DEST_ID_MASK);
+         bool dest_mode = pirq_dpci->gmsi.gflags & XEN_DOMCTL_VMSI_X86_DM_MASK;
++        unsigned int dm = MASK_EXTR(pirq_dpci->gmsi.gflags,
++                                    XEN_DOMCTL_VMSI_X86_DELIV_MASK);
+ 
+         if ( vlapic_match_dest(vcpu_vlapic(current), NULL, 0, dest,
+-                               dest_mode) )
++                               dest_mode, MASK_INSR(dm, APIC_DM_MASK)) )
+         {
+             __msi_pirq_eoi(pirq_dpci);
+             return 1;
 
