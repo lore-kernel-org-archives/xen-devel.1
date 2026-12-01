@@ -2,48 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95AC606A31A
-	for <xen-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C70606A31A
+	for <xen-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CMe5PJzu
-Received: from list by lists.xenproject.org with outflank-mailman.1508738.1701605 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=google header.b=bLp772W6
+Received: from list by lists.xenproject.org with outflank-mailman.1508750.1701613 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYQ1z-0003hk-SF; Tue, 01 Dec 2026 15:44:35 +0000
+	id 1xYQ9z-0005Wn-Jn; Tue, 01 Dec 2026 15:52:51 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1508738.1701605; Tue, 01 Dec 2026 15:44:35 +0000
+Received: by outflank-mailman (output) from mailman id 1508750.1701613; Tue, 01 Dec 2026 15:52:51 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYQ1z-0003hd-OE; Tue, 01 Dec 2026 15:44:35 +0000
-Received: by outflank-mailman (input) for mailman id 1508738;
- Tue, 01 Dec 2026 15:44:34 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xYQ9z-0005Wg-Gz; Tue, 01 Dec 2026 15:52:51 +0000
+Received: by outflank-mailman (input) for mailman id 1508750;
+ Tue, 01 Dec 2026 15:52:50 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jgross@suse.com>) id 1xYQ1x-0003hX-WE
- for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 15:44:34 +0000
+ (envelope-from <andrew.cooper3@citrix.com>) id 1xYQ9y-0005WZ-6M
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 15:52:50 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYQ1x-00D8vG-CT
- for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 16:44:33 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xYQ9x-00Erub-0R
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 16:52:49 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jgross@suse.com>)
- id 6b0eeb5c-8faa-0a2a0a5109dd-0a2a4504d0da-20
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 16:44:33 +0100
-Received: from [209.85.128.53] (helo=mail-wm1-f53.google.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jgross@suse.com>)
- id 6b0eeb61-b57f-0a2a45040019-d1558035c132-3
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 16:44:33 +0100
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bb606491faso62087565e9.3
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 07:44:33 -0800 (PST)
-Received: from ?IPV6:2a00:12d0:afa3:c01:92cc:e257:77ba:97a1?
- (2a00-12d0-afa3-c01-92cc-e257-77ba-97a1.ip.tng.de.
- [2a00:12d0:afa3:c01:92cc:e257:77ba:97a1])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab69bf61e8sm74281214f8f.11.2026.12.01.07.44.32
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 07:44:32 -0800 (PST)
+ (envelope-from <andrew.cooper3@citrix.com>)
+ id 6b0eed4e-2eae-0a2a0a5409dd-0a2a4506abf6-12
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 16:52:48 +0100
+Received: from [209.85.221.42] (helo=mail-wr1-f42.google.com)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <andrew.cooper3@citrix.com>)
+ id 6b0eed50-195a-0a2a45060019-d155dd2aa464-3
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 16:52:48 +0100
+Received: by mail-wr1-f42.google.com with SMTP id
+ ffacd0b85a97d-4c3f0acc1easo1914747f8f.0
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 07:52:48 -0800 (PST)
+Received: from localhost.localdomain (host-78-146-248-75.as13285.net.
+ [78.146.248.75]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4b8e564e39asm34733545f8f.57.2026.12.01.07.52.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 07:52:47 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,197 +50,208 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=citrix.com header.i="@citrix.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796139873; x=1796744673; darn=lists.xenproject.org;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tLLRFQc8vJeUtW8vzHTk6P8ul2k0puKCNut3hH7DnYQ=;
-        b=CMe5PJzujiD2HPqDgSFyVtTJRA2UVybmOHr2v8zLZTDcS3gkoDNuBHSsUlB1YjDM8e
-         tyeQ+Z72rPx1i2y3I0R5CDbIRtwiZlg7SgMBSt/MonlDJIcF/vZbIMrVAr9GE8DkH354
-         XPMFVlDsVZz6FNTUmioBqliX0kp8YU0pUiH1dXPDaUs7d2SzyQLKh5aXb1A/Z/jlgPfC
-         QKtwUVlSCp766Tyq4qVaGyar/yJEiftqk5ugVjO8iyQBbelOH2L0NHBh0ABzLAJCGMye
-         CSUtXk7LFxQI+9oXBq8pvvrjzM9uSjBIT95LBmlGzzzvz71stWqVhPGAocZA1CTjIXw9
-         3KJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139873; x=1796744673;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=citrix.com; s=google; t=1796140368; x=1796745168; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tLLRFQc8vJeUtW8vzHTk6P8ul2k0puKCNut3hH7DnYQ=;
-        b=QG3CNNWmX1RTvzpnff4IHSrQuT5bjdTTQeIF1QJDNwwb2o42N9kaD5qqagkEdlIOrv
-         2TxBeJP1Llwk2NqixVuKvfnKGOq1f8PERcnWhmLSeg4Q9tCYr9ebpsC1QsEnYtJ/kj/k
-         YD4xiGLoQLE6b4vUv8c6NsCHSQW3zWMeaBwF4one3508GwKjQ+33jcQTXWkFWs+A/5Vn
-         ptdmenszlwTv6gKtdGdavAtLImpO7mzyt2p44ny7P/qjqgovlrYQAt+4LSmOgnQJMx8O
-         unyHx8Prmh7+UoF60bsTw698ZGsS2zW3lQ/6NIcyiqf5S5IZwsyPm40sdu9SQpQ801hP
-         vGpQ==
-X-Forwarded-Encrypted: i=1; AL+hErHsCR4W5r3poO3ar3H9UoqzH0r5SVFCVlGxLNGQjXr7OSOe/2NgCmcaODMMnEo69VPy7xSa9OqJIDQ=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z+31tyj9oBSwtfqMNzIoKRLxzfNiHwllVHning/zFIdXl1uwSEV
-	tmdjab79m3xdo6yKI9AbBaAfQ5x4s59iehhY+cWXPdoN43IkgeX6CuvwYerDBAkJvIc=
-X-Gm-Gg: AZFdTZetkLrhSeb1UWRxoB7p88iaAdpJVPXCiWXQDJzV2eBg0zxSiY/kyx00pdobZSj
-	y4A82e1WmCEGkJxjHhaYD/IFi8+4trAcrR4iTy9KhIw0rh9+JF+X/HcQ1MZ4y4yP2HuVLqi4Nqx
-	Ly7sSWDwxsR1QLIXfu6lIwL61eVug/uXqI6OneSkP6QvZ1s7B12No8RfqOU54sjtsB5EOhT7rfn
-	vgZzxD++iC8Zh9GMstGEr0onogQaewWG8TUKYPcPGd9gm+ko6syVWuv/GcqJ+wRs2mCU1Vm88A/
-	ipdyRdCVKE51ZY5K5HuBWlK+/d9pGtL+wZ2RsUoYig/goSyZD+6gcap2FgEUWWnATCcRgNC1kfY
-	HUDDrR6/Mv7xCArL8qKPC68snVqsealr60EtnqVQmlf25zjRncEVBbCZsvjC4WGiuh8y9tLw+ZW
-	X66M25bd010+Wfd+6Fk9EF1B0iN4hlC1pwlk4/jDwrz4QUrwXL5Gl9SppyqHDFCm45QHj/h36ti
-	DLgJQOa5iDG/+EvwCW1jh5hsGWVM5xCKDdDnJuu11DnO7nwNpLQe/F/RFiduN2rIs3WERYNxkwA
-	YSxJebI9A/KB0UWkIwkeBt7lkT4/XIEauUJ/A4dRHaLkIMB/OEh7CDzhkJcPTrvf5a+1AZvdyds
-	AtOlOUFcfnzC5/15aRwKW3KC8+tlgZO7q9D2g2XCvQEn5pfvBeD+QPzdIT0d0K9CYqJzkQYI=
-X-Received: by 2002:a05:600c:5395:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bb8880e599mr740311175e9.8.1796139872702;
-        Tue, 01 Dec 2026 07:44:32 -0800 (PST)
-Message-ID: <635b2cb6-f074-4d6f-8487-d4fca611a8bc@suse.com>
-Date: Tue, 1 Dec 2026 16:44:31 +0100
+        bh=oS/VqkXA+omHeFCvFBO+8WJQgY3XcAfdhZc18gsqmw0=;
+        b=bLp772W6c5wbDt4/s2H1+RbywfT6swiO4PoP0Z+BF9PVgRupYDe5sDBdOV7oAWK9Qs
+         rlqxKsu48NJGyyZ9kjSZThpMdNP5kZR7Je3qYvm20++Ymi6VrsHpwzOq8O8rg9CJp75q
+         JeODxY9FSh+aCAGALKGa0djwp3WwrnMHLRRgg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796140368; x=1796745168;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oS/VqkXA+omHeFCvFBO+8WJQgY3XcAfdhZc18gsqmw0=;
+        b=cPC9ol2QnYJCw9dSq/mKq857IFtgC2o9u0ManLx9LYwDkZ+XyJUREqcHbontNovWeA
+         8N496cw5fFtTkc6fx4d8jy6uqH0c75nP6emTURACtqsPJ/a4Am6tjF+ui9gvVR21U2LR
+         g1ADF+GhXnCzoJGhi0M4OmlFit6kS2lI+vKJa9v8MqAZcWswCL46WqSFmIlRaf1nR7dA
+         0tDoCSgtRAdCPIGMTFIhdKJfe/8uvtD0VH0PXlAT6pPQ3r5SQr1PceO1p+m+dIYEO2Mx
+         XK5/H4upMuy54nUkwNYD/qAOXdvuSE6/chgx/658RSgrOnjCJzDlOe0eGZdcPTkKvMRK
+         t9AA==
+X-Gm-Message-State: APuU4Z8G4SdSAR6SzJgPOMnhjw+IGpPYpZ5oSOiGkEb7VA99BXvjVWzd
+	nVOnLJ+LvtUWruALXW5LO/0aIIGrSARgcU2xZKNj1MVzflwhEv4ffWs7cQGVSJK87bDdRfq1/89
+	CfWMb
+X-Gm-Gg: AZFdTZdBkExt1oDuR5lTxNSQsdaz/Bqao6F5+BgbOkmWWxwPOLkGIm89CPRHI6ekJyI
+	MeEH+BxgWTa7oOrm2Zl8uB0tCwQo8RoN0JaQSemNQDEl2IBFCqIzQxM+CcPYruoVNPJL4XGAcma
+	kVi4D8Ibz75jY/grr8qOzuwDEe4Q/ueAmIqfZC45OPyP78rjhTF2MAYX87reIiz0/I/jDawaobA
+	zi2dIhApMZ3j7df3IkWin4LtmhjmlFF7LmGQJQyVArxTY+s1ECXmPsZtoEdxULZ5X8X6K3owCay
+	Ciptd34bagwdNR/on/4LJyq1iaVI0QeepmTkoj0MtqCfh4IcVKzrvfnB8bDcb+1JsVMFhPXI+FY
+	as6a7bRID4ruPQ7qR+qENi7vSGarAZvbaMvh6L9voaIvK9ddC0j3PdAXNDB/L32nhGgsHK7+tJy
+	KcFpJTJ7kRzMOkC3eobhLYoyJ7ghQk87ZtAf7aFw3YjVvaj6LT0J5CS04tI2vOiwUpyIPLiLDc/
+	Bxt/tH5R7eWtGujFDjUNVe0AV/BApVdTX/HxRsf80h2Kkj4YO0xDlcCHo6YPWqxY6o0znWJ0WVU
+	MPa9wgzL3i1RbbUk2qlZNKw50low+MkpPK5vwgpznmCGaluM8qdHOx/9GWBXqHgp75NRjhqsJY2
+	ZCUA=
+X-Received: by 2002:adf:e00e:0:10b0:4bb:c87d:62bd with SMTP id ffacd0b85a97d-4bbc87d6304mr28822109f8f.23.1796140367859;
+        Tue, 01 Dec 2026 07:52:47 -0800 (PST)
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+To: Xen-devel <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+	Jan Beulich <jbeulich@suse.com>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
+	Teddy Astie <teddy.astie@vates.tech>
+Subject: [PATCH] x86/cpufeatureset: Spelling and grammar fixes
+Date: Tue,  1 Dec 2026 15:52:46 +0000
+Message-Id: <20261201155246.954740-1-andrew.cooper3@citrix.com>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] xen/domain: fix domain_pause() and domain_unpause()
-To: Jan Beulich <jbeulich@suse.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
-References: <20261201084146.3180387-1-jgross@suse.com>
- <20261201084146.3180387-3-jgross@suse.com>
- <e069f32c-cf81-4733-b026-325ceb21f77f@suse.com>
-Content-Language: en-US
-From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <e069f32c-cf81-4733-b026-325ceb21f77f@suse.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------9o4CB7fTi0Ex2c45WsyHRM9f"
-X-purgate-ID: tlsNG-ebf023/1796139873-C1AD0B50-9AD0D512/35/110847
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-16d1c6/1796140368-F607177B-69B5E196/0/0
 X-purgate-type: clean
-X-purgate-size: 5842
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 8844
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------9o4CB7fTi0Ex2c45WsyHRM9f
-Content-Type: multipart/mixed; boundary="------------nwENyww0E57LzXvSND2Mim64";
- protected-headers="v1"; hp="clear"
-Message-ID: <635b2cb6-f074-4d6f-8487-d4fca611a8bc@suse.com>
-Date: Tue, 1 Dec 2026 16:44:31 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] xen/domain: fix domain_pause() and domain_unpause()
-To: Jan Beulich <jbeulich@suse.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
-References: <20261201084146.3180387-1-jgross@suse.com>
- <20261201084146.3180387-3-jgross@suse.com>
- <e069f32c-cf81-4733-b026-325ceb21f77f@suse.com>
-Content-Language: en-US
-From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <e069f32c-cf81-4733-b026-325ceb21f77f@suse.com>
+No functional change.
 
---------------nwENyww0E57LzXvSND2Mim64
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Assisted-by: LLM
+Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
+---
+CC: Jan Beulich <jbeulich@suse.com>
+CC: Roger Pau Monné <roger@xenproject.org>
+CC: Teddy Astie <teddy.astie@vates.tech>
 
-T24gMDEuMTIuMjYgMTY6MzAsIEphbiBCZXVsaWNoIHdyb3RlOg0KPiBPbiAwMS4xMi4yMDI2
-IDA5OjQxLCBKdWVyZ2VuIEdyb3NzIHdyb3RlOg0KPj4gLS0tIGEveGVuL2NvbW1vbi9kb21h
-aW4uYw0KPj4gKysrIGIveGVuL2NvbW1vbi9kb21haW4uYw0KPj4gQEAgLTE2MjQsMTcgKzE2
-MjQsMTkgQEAgaW50IHZjcHVfdW5wYXVzZV9ieV9zeXN0ZW1jb250cm9sbGVyKHN0cnVjdCB2
-Y3B1ICp2KQ0KPj4gICBzdGF0aWMgdm9pZCBfZG9tYWluX3BhdXNlKHN0cnVjdCBkb21haW4g
-KmQsIGJvb2wgc3luYykNCj4+ICAgew0KPj4gICAgICAgc3RydWN0IHZjcHUgKnY7DQo+PiAr
-ICAgIGludCBwYXVzaW5nID0gYXRvbWljX2luY19hbmRfdGVzdCgmZC0+cGF1c2VfY291bnQp
-Ow0KPiANCj4gV2hpbGUgYXRvbWljX2luY19hbmRfdGVzdCgpJ3MgcmV0dXJuIHR5cGUgaXMg
-aW5kZWVkICJpbnQiLCBpdCByZXR1cm5zIGENCj4gYm9vbGVhbi4gVG8gYXZvaWQgdGhlIGlt
-cHJlc3Npb24gdGhhdCBhIGNvdW50IGlzIHN0b3JlZCBpbiAicGF1c2luZyIsIEkNCj4gd291
-bGQgcHJlZmVyIGlmIHdlIGNvdWxkIHVzZSBib29sIGhlcmUgcmlnaHQgYXdheS4gQnV0IHNl
-ZSBhbHNvIGJlbG93Lg0KDQpJJ20gZmluZSB3aXRoIHVzaW5nIGJvb2wuDQoNCj4gDQo+PiAt
-ICAgIGF0b21pY19pbmMoJmQtPnBhdXNlX2NvdW50KTsNCj4+IC0NCj4+IC0gICAgZm9yX2Vh
-Y2hfdmNwdSAoIGQsIHYgKQ0KPj4gLSAgICAgICAgdmNwdV9zbGVlcF9ub3N5bmModik7DQo+
-PiArICAgIGlmICggcGF1c2luZyApDQo+PiArICAgICAgICBmb3JfZWFjaF92Y3B1ICggZCwg
-diApDQo+PiArICAgICAgICAgICAgdmNwdV9zbGVlcF9ub3N5bmModik7DQo+PiAgIA0KPj4g
-KyAgICAvKiBXYWl0IG1pZ2h0IGJlIG5lZWRlZCBldmVuIGlmIGFscmVhZHkgcGF1c2VkLCBj
-b3VsZCBoYXZlIGJlZW4gbm9zeW5jLiAqLw0KPj4gICAgICAgaWYgKCBzeW5jICkNCj4+ICAg
-ICAgICAgICBmb3JfZWFjaF92Y3B1ICggZCwgdiApDQo+PiAgICAgICAgICAgICAgIHZjcHVf
-d2FpdF9zbGVlcCh2KTsNCj4+ICAgDQo+PiAtICAgIGFyY2hfZG9tYWluX3BhdXNlKGQpOw0K
-Pj4gKyAgICBpZiAoIHBhdXNpbmcgKQ0KPj4gKyAgICAgICAgYXJjaF9kb21haW5fcGF1c2Uo
-ZCk7DQo+IA0KPiBJIGRvbid0IHRoaW5rIHRoaXMgaXMgY29ycmVjdDogVHdvIHJhY2luZyAi
-bm9zeW5jIiBjYWxscyBjb3VsZCBoYXZlIHRoZQ0KPiAid3JvbmciIG9uZSBza2lwIHRoaXMg
-Y2FsbC4gKElPVyB0aGUgb25lIHdpdGggInBhdXNpbmciIHNldCB0byBmYWxzZQ0KPiB3b3Vs
-ZCBuZWVkIHRvIHdhaXQgZm9yIHRoZSBvdGhlciBvbmUgdG8gaGF2ZSBoYWQgYXJjaF9kb21h
-aW5fcGF1c2UoKQ0KPiByZXR1cm5pbmcuKQ0KDQpIbW0sIHJpZ2h0Lg0KDQpXb3VsZCB5b3Ug
-cHJlZmVyIHRvIGRvIHRoZSBjYWxsIG9mIGFyY2hfZG9tYWluX3BhdXNlKCkgdW5jb25kaXRp
-b25hbGx5LA0Kb3Igc2hvdWxkIHRoZSBjb25kaXRpb24gYmU6DQoNCisgICAgaWYgKCBwYXVz
-aW5nIHx8ICFzeW5jICkNCg0KDQpKdWVyZ2VuDQo=
+Review of the XSAVES patch pointed out the ADDR_MSK_EXT mistake, so I asked AI
+to point out other mistakes too.
+---
+ xen/include/public/arch-x86/cpufeatureset.h | 38 ++++++++++-----------
+ 1 file changed, 19 insertions(+), 19 deletions(-)
 
---------------nwENyww0E57LzXvSND2Mim64--
+diff --git a/xen/include/public/arch-x86/cpufeatureset.h b/xen/include/public/arch-x86/cpufeatureset.h
+index 16423d18f533..8cd56a929023 100644
+--- a/xen/include/public/arch-x86/cpufeatureset.h
++++ b/xen/include/public/arch-x86/cpufeatureset.h
+@@ -47,12 +47,12 @@ enum {
+  * A featureset is a bitmap of x86 features, represented as a collection of
+  * 32bit words.
+  *
+- * Words are as specified in vendors programming manuals, and shall not
+- * contain any synthesied values.  New words may be added to the end of
++ * Words are as specified in vendors' programming manuals, and shall not
++ * contain any synthesised values.  New words may be added to the end of the
+  * featureset.
+  *
+  * All featureset words currently originate from leaves specified for the
+- * CPUID instruction, but this is not preclude other sources of information.
++ * CPUID instruction, but this does not preclude other sources of information.
+  */
+ 
+ /*
+@@ -72,12 +72,12 @@ enum {
+  *   'S' = All HVM guests (not PV guests).
+  *   'H' = HVM HAP guests (not PV or HVM Shadow guests).
+  *   Upper case => Available by default
+- *   Lower case => Can be opted-in to, but not available by default.
++ *   Lower case => Can be opted in to, but not available by default.
+  *
+  * Migration: '|'
+- *   This bit should be visible to a guest if any anywhere it might run has
+- *   the bit set.  i.e. it needs accumulating across the migration pool,
+- *   rather than intersecting.
++ *   This bit should be visible to a guest if anywhere it might run has the
++ *   bit set.  i.e. it needs accumulating across the migration pool, rather
++ *   than intersecting.
+  */
+ 
+ /* Intel-defined CPU features, CPUID level 0x00000001.edx, word 0 */
+@@ -114,7 +114,7 @@ XEN_CPUFEATURE(PBE,           0*32+31) /*   Pending Break Enable */
+ XEN_CPUFEATURE(SSE3,          1*32+ 0) /*A  Streaming SIMD Extensions-3 */
+ XEN_CPUFEATURE(PCLMULQDQ,     1*32+ 1) /*A  Carry-less multiplication */
+ XEN_CPUFEATURE(DTES64,        1*32+ 2) /*   64-bit Debug Store */
+-XEN_CPUFEATURE(MONITOR,       1*32+ 3) /*   Monitor/Mwait support */
++XEN_CPUFEATURE(MONITOR,       1*32+ 3) /*   MONITOR/MWAIT support */
+ XEN_CPUFEATURE(DSCPL,         1*32+ 4) /*   CPL Qualified Debug Store */
+ XEN_CPUFEATURE(VMX,           1*32+ 5) /*h  Virtual Machine Extensions */
+ XEN_CPUFEATURE(SMX,           1*32+ 6) /*   Safer Mode Extensions */
+@@ -146,8 +146,8 @@ XEN_CPUFEATURE(HYPERVISOR,    1*32+31) /*!A Running under some hypervisor */
+ XEN_CPUFEATURE(SYSCALL,       2*32+11) /*A  SYSCALL/SYSRET */
+ XEN_CPUFEATURE(NX,            2*32+20) /*A  Execute Disable */
+ XEN_CPUFEATURE(MMXEXT,        2*32+22) /*A  AMD MMX extensions */
+-XEN_CPUFEATURE(FFXSR,         2*32+25) /*A  FFXSR instruction optimizations */
+-XEN_CPUFEATURE(PAGE1GB,       2*32+26) /*H  1Gb large page support */
++XEN_CPUFEATURE(FFXSR,         2*32+25) /*A  FFXSR instruction optimisations */
++XEN_CPUFEATURE(PAGE1GB,       2*32+26) /*H  1GB large page support */
+ XEN_CPUFEATURE(RDTSCP,        2*32+27) /*A  RDTSCP */
+ XEN_CPUFEATURE(LM,            2*32+29) /*A  Long Mode (x86-64) */
+ XEN_CPUFEATURE(3DNOWEXT,      2*32+30) /*A  AMD 3DNow! extensions */
+@@ -155,7 +155,7 @@ XEN_CPUFEATURE(3DNOW,         2*32+31) /*A  3DNow! */
+ 
+ /* AMD-defined CPU features, CPUID level 0x80000001.ecx, word 3 */
+ XEN_CPUFEATURE(LAHF_LM,       3*32+ 0) /*A  LAHF/SAHF in long mode */
+-XEN_CPUFEATURE(CMP_LEGACY,    3*32+ 1) /*!A If yes HyperThreading not valid */
++XEN_CPUFEATURE(CMP_LEGACY,    3*32+ 1) /*!A If yes, Hyper-Threading not valid */
+ XEN_CPUFEATURE(SVM,           3*32+ 2) /*h  Secure virtual machine */
+ XEN_CPUFEATURE(EXTAPIC,       3*32+ 3) /*   Extended APIC space */
+ XEN_CPUFEATURE(CR8_LEGACY,    3*32+ 4) /*S  CR8 in 32-bit mode */
+@@ -168,14 +168,14 @@ XEN_CPUFEATURE(IBS,           3*32+10) /*   Instruction Based Sampling */
+ XEN_CPUFEATURE(XOP,           3*32+11) /*A  extended AVX instructions */
+ XEN_CPUFEATURE(SKINIT,        3*32+12) /*   SKINIT/STGI instructions */
+ XEN_CPUFEATURE(WDT,           3*32+13) /*   Watchdog timer */
+-XEN_CPUFEATURE(LWP,           3*32+15) /*   Light Weight Profiling */
+-XEN_CPUFEATURE(FMA4,          3*32+16) /*A  4 operands MAC instructions */
++XEN_CPUFEATURE(LWP,           3*32+15) /*   Lightweight Profiling */
++XEN_CPUFEATURE(FMA4,          3*32+16) /*A  4-operand MAC instructions */
+ XEN_CPUFEATURE(NODEID_MSR,    3*32+19) /*   NodeId MSR */
+ XEN_CPUFEATURE(TBM,           3*32+21) /*A  trailing bit manipulations */
+-XEN_CPUFEATURE(TOPOEXT,       3*32+22) /*   topology extensions CPUID leafs */
++XEN_CPUFEATURE(TOPOEXT,       3*32+22) /*   topology extensions CPUID leaves */
+ XEN_CPUFEATURE(DBEXT,         3*32+26) /*A  data breakpoint extension */
+ XEN_CPUFEATURE(MONITORX,      3*32+29) /*   MONITOR extension (MONITORX/MWAITX) */
+-XEN_CPUFEATURE(ADDR_MSK_EXT,  3*32+30) /*A  Address Mask Extentions */
++XEN_CPUFEATURE(ADDR_MSK_EXT,  3*32+30) /*A  Address Mask Extensions */
+ 
+ /* Intel-defined CPU features, CPUID level 0x0000000D:1.eax, word 4 */
+ XEN_CPUFEATURE(XSAVEOPT,      4*32+ 0) /*A  XSAVEOPT instruction */
+@@ -279,7 +279,7 @@ XEN_CPUFEATURE(UINTR,         9*32+ 5) /*   User-mode Interrupts */
+ XEN_CPUFEATURE(AVX512_VP2INTERSECT, 9*32+8) /*a  VP2INTERSECT{D,Q} insns */
+ XEN_CPUFEATURE(SRBDS_CTRL,    9*32+ 9) /*   MSR_MCU_OPT_CTRL and RNGDS_MITG_DIS. */
+ XEN_CPUFEATURE(MD_CLEAR,      9*32+10) /*!A| VERW clears microarchitectural buffers */
+-XEN_CPUFEATURE(RTM_ALWAYS_ABORT, 9*32+11) /*! RTM disabled (but XBEGIN wont fault) */
++XEN_CPUFEATURE(RTM_ALWAYS_ABORT, 9*32+11) /*! RTM disabled (but XBEGIN won't fault) */
+ XEN_CPUFEATURE(TSX_FORCE_ABORT, 9*32+13) /* MSR_TSX_FORCE_ABORT.RTM_ABORT */
+ XEN_CPUFEATURE(SERIALIZE,     9*32+14) /*A  SERIALIZE insn */
+ XEN_CPUFEATURE(HYBRID,        9*32+15) /*   Heterogeneous platform */
+@@ -324,7 +324,7 @@ XEN_CPUFEATURE(MOVRS,        10*32+31) /*a  MOV-read-shared instructions */
+ /* AMD-defined CPU features, CPUID level 0x80000021.eax, word 11 */
+ XEN_CPUFEATURE(NO_NEST_BP,         11*32+ 0) /*A  No Nested Data Breakpoints */
+ XEN_CPUFEATURE(FS_GS_NS,           11*32+ 1) /*S| FS/GS base MSRs non-serialising */
+-XEN_CPUFEATURE(LFENCE_DISPATCH,    11*32+ 2) /*A  LFENCE always serializing */
++XEN_CPUFEATURE(LFENCE_DISPATCH,    11*32+ 2) /*A  LFENCE always serialising */
+ XEN_CPUFEATURE(VERW_CLEAR,         11*32+ 5) /*!A| VERW clears microarchitectural buffers */
+ XEN_CPUFEATURE(NSCB,               11*32+ 6) /*A  Null Selector Clears Base (and limit too) */
+ XEN_CPUFEATURE(AUTO_IBRS,          11*32+ 8) /*S  Automatic IBRS */
+@@ -338,7 +338,7 @@ XEN_CPUFEATURE(AVX512_BMM,         11*32+23) /*a  AVX512 Bitmap Manipulation Ins
+ XEN_CPUFEATURE(SBPB,               11*32+27) /*A  Selective Branch Predictor Barrier */
+ XEN_CPUFEATURE(IBPB_BRTYPE,        11*32+28) /*A  IBPB flushes Branch Type predictions too */
+ XEN_CPUFEATURE(SRSO_NO,            11*32+29) /*A  Hardware not vulnerable to Speculative Return Stack Overflow */
+-XEN_CPUFEATURE(SRSO_US_NO,         11*32+30) /*A! Hardware not vulnerable to SRSO across the User/Supervisor boundary */
++XEN_CPUFEATURE(SRSO_US_NO,         11*32+30) /*!A Hardware not vulnerable to SRSO across the User/Supervisor boundary */
+ XEN_CPUFEATURE(SRSO_MSR_FIX,       11*32+31) /*   MSR_BP_CFG.BP_SPEC_REDUCE available */
+ 
+ /* Intel-defined CPU features, CPUID level 0x00000007:1.ebx, word 12 */
+@@ -386,7 +386,7 @@ XEN_CPUFEATURE(MCU_EXT,            16*32+16) /*   MCU_STATUS/ENUM MSRs */
+ XEN_CPUFEATURE(FB_CLEAR,           16*32+17) /*!A| Fill Buffers cleared by VERW */
+ XEN_CPUFEATURE(FB_CLEAR_CTRL,      16*32+18) /*   MSR_OPT_CPU_CTRL.FB_CLEAR_DIS */
+ XEN_CPUFEATURE(RRSBA,              16*32+19) /*!  Restricted RSB Alternative */
+-XEN_CPUFEATURE(BHI_NO,             16*32+20) /*A  No Branch History Injection  */
++XEN_CPUFEATURE(BHI_NO,             16*32+20) /*A  No Branch History Injection */
+ XEN_CPUFEATURE(XAPIC_STATUS,       16*32+21) /*   MSR_XAPIC_DISABLE_STATUS */
+ XEN_CPUFEATURE(OVRCLK_STATUS,      16*32+23) /*   MSR_OVERCLOCKING_STATUS */
+ XEN_CPUFEATURE(PBRSB_NO,           16*32+24) /*A  No Post-Barrier RSB predictions */
 
---------------9o4CB7fTi0Ex2c45WsyHRM9f
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+base-commit: 091d3c200281ea44846ccdf1e5d39985321c643e
+prerequisite-patch-id: 3e7784160b85d3cc590cc51477024aad54e18759
+-- 
+2.39.5
 
------BEGIN PGP SIGNATURE-----
-
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsO618FAwAAAAAACgkQsN6d1ii/Ey+f
-jQf/XnrCo1QGNiFgNeIyjWYrA5btGr0aaikokJNnfAMNImr3MI8a0/midp6fynTFFJ1T1b7IYC2r
-CpqI/JaB2A4BMjj7+PTHH+0Tk4pVI2laNTy2jEGUyOY14ZMXwcsWjZ6N0FvMPSrTbMz7IPwt/v+9
-LqUpn5x+BiA3MAiQmgZUDExXUfH0QrjN6AGceQOWoqYn05TG0LZK3IG1JwAkTn6SOj81PcrOTNhP
-ZnR7oq2QNN8USAaA1frfZCaQyfZL5y4Jwpt3UAyT4XTxmDPBPV99IYHEZenPAM4uzJoYFH0gE8fW
-In+M5FX7ZG3wHHFFVGwzjCFcLhT6zucnTK7+U9UgMg==
-=qCEi
------END PGP SIGNATURE-----
-
---------------9o4CB7fTi0Ex2c45WsyHRM9f--
 
