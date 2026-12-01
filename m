@@ -2,46 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C70606A31A
-	for <xen-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B44606A325
+	for <xen-devel@archiver.kernel.org>; Tue,  1 Dec 2026 15:54:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=google header.b=bLp772W6
-Received: from list by lists.xenproject.org with outflank-mailman.1508750.1701613 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=lGiI1tsC
+Received: from list by lists.xenproject.org with outflank-mailman.1508758.1701623 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYQ9z-0005Wn-Jn; Tue, 01 Dec 2026 15:52:51 +0000
+	id 1xYQAx-0005yO-Sy; Tue, 01 Dec 2026 15:53:51 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1508750.1701613; Tue, 01 Dec 2026 15:52:51 +0000
+Received: by outflank-mailman (output) from mailman id 1508758.1701623; Tue, 01 Dec 2026 15:53:51 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYQ9z-0005Wg-Gz; Tue, 01 Dec 2026 15:52:51 +0000
-Received: by outflank-mailman (input) for mailman id 1508750;
- Tue, 01 Dec 2026 15:52:50 +0000
+	id 1xYQAx-0005yF-Q0; Tue, 01 Dec 2026 15:53:51 +0000
+Received: by outflank-mailman (input) for mailman id 1508758;
+ Tue, 01 Dec 2026 15:53:51 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <andrew.cooper3@citrix.com>) id 1xYQ9y-0005WZ-6M
- for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 15:52:50 +0000
+ (envelope-from <luca@edera.dev>) id 1xYQAx-0005y7-0E
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 15:53:51 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYQ9x-00Erub-0R
- for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 16:52:49 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xYQAw-00Es6c-Cb
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 16:53:50 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <andrew.cooper3@citrix.com>)
- id 6b0eed4e-2eae-0a2a0a5409dd-0a2a4506abf6-12
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 16:52:48 +0100
-Received: from [209.85.221.42] (helo=mail-wr1-f42.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <andrew.cooper3@citrix.com>)
- id 6b0eed50-195a-0a2a45060019-d155dd2aa464-3
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 16:52:48 +0100
-Received: by mail-wr1-f42.google.com with SMTP id
- ffacd0b85a97d-4c3f0acc1easo1914747f8f.0
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 07:52:48 -0800 (PST)
-Received: from localhost.localdomain (host-78-146-248-75.as13285.net.
- [78.146.248.75]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4b8e564e39asm34733545f8f.57.2026.12.01.07.52.47
+ (envelope-from <luca@edera.dev>)
+ id 6b0eed77-8faa-0a2a0a5109dd-0a2a4507c786-46
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 16:53:50 +0100
+Received: from [209.85.128.48] (helo=mail-wm1-f48.google.com)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <luca@edera.dev>)
+ id 6b0eed8e-b4ea-0a2a45070019-d1558030d8e9-3
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 16:53:50 +0100
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bba5e17728so58455015e9.2
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 07:53:50 -0800 (PST)
+Received: from framework13.tail696c1.ts.net
+ ([2a01:e11:3:1ff0:831:b00b:e409:f875])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bb884865b1sm1043191765e9.5.2026.12.01.07.53.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 07:52:47 -0800 (PST)
+ Tue, 01 Dec 2026 07:53:49 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,208 +51,111 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=citrix.com header.i="@citrix.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=edera.dev header.i="@edera.dev" header.h="In-Reply-To:Content-Disposition:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=citrix.com; s=google; t=1796140368; x=1796745168; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oS/VqkXA+omHeFCvFBO+8WJQgY3XcAfdhZc18gsqmw0=;
-        b=bLp772W6c5wbDt4/s2H1+RbywfT6swiO4PoP0Z+BF9PVgRupYDe5sDBdOV7oAWK9Qs
-         rlqxKsu48NJGyyZ9kjSZThpMdNP5kZR7Je3qYvm20++Ymi6VrsHpwzOq8O8rg9CJp75q
-         JeODxY9FSh+aCAGALKGa0djwp3WwrnMHLRRgg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796140368; x=1796745168;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=edera.dev; s=google; t=1796140430; x=1796745230; darn=lists.xenproject.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=oS/VqkXA+omHeFCvFBO+8WJQgY3XcAfdhZc18gsqmw0=;
-        b=cPC9ol2QnYJCw9dSq/mKq857IFtgC2o9u0ManLx9LYwDkZ+XyJUREqcHbontNovWeA
-         8N496cw5fFtTkc6fx4d8jy6uqH0c75nP6emTURACtqsPJ/a4Am6tjF+ui9gvVR21U2LR
-         g1ADF+GhXnCzoJGhi0M4OmlFit6kS2lI+vKJa9v8MqAZcWswCL46WqSFmIlRaf1nR7dA
-         0tDoCSgtRAdCPIGMTFIhdKJfe/8uvtD0VH0PXlAT6pPQ3r5SQr1PceO1p+m+dIYEO2Mx
-         XK5/H4upMuy54nUkwNYD/qAOXdvuSE6/chgx/658RSgrOnjCJzDlOe0eGZdcPTkKvMRK
-         t9AA==
-X-Gm-Message-State: APuU4Z8G4SdSAR6SzJgPOMnhjw+IGpPYpZ5oSOiGkEb7VA99BXvjVWzd
-	nVOnLJ+LvtUWruALXW5LO/0aIIGrSARgcU2xZKNj1MVzflwhEv4ffWs7cQGVSJK87bDdRfq1/89
-	CfWMb
-X-Gm-Gg: AZFdTZdBkExt1oDuR5lTxNSQsdaz/Bqao6F5+BgbOkmWWxwPOLkGIm89CPRHI6ekJyI
-	MeEH+BxgWTa7oOrm2Zl8uB0tCwQo8RoN0JaQSemNQDEl2IBFCqIzQxM+CcPYruoVNPJL4XGAcma
-	kVi4D8Ibz75jY/grr8qOzuwDEe4Q/ueAmIqfZC45OPyP78rjhTF2MAYX87reIiz0/I/jDawaobA
-	zi2dIhApMZ3j7df3IkWin4LtmhjmlFF7LmGQJQyVArxTY+s1ECXmPsZtoEdxULZ5X8X6K3owCay
-	Ciptd34bagwdNR/on/4LJyq1iaVI0QeepmTkoj0MtqCfh4IcVKzrvfnB8bDcb+1JsVMFhPXI+FY
-	as6a7bRID4ruPQ7qR+qENi7vSGarAZvbaMvh6L9voaIvK9ddC0j3PdAXNDB/L32nhGgsHK7+tJy
-	KcFpJTJ7kRzMOkC3eobhLYoyJ7ghQk87ZtAf7aFw3YjVvaj6LT0J5CS04tI2vOiwUpyIPLiLDc/
-	Bxt/tH5R7eWtGujFDjUNVe0AV/BApVdTX/HxRsf80h2Kkj4YO0xDlcCHo6YPWqxY6o0znWJ0WVU
-	MPa9wgzL3i1RbbUk2qlZNKw50low+MkpPK5vwgpznmCGaluM8qdHOx/9GWBXqHgp75NRjhqsJY2
-	ZCUA=
-X-Received: by 2002:adf:e00e:0:10b0:4bb:c87d:62bd with SMTP id ffacd0b85a97d-4bbc87d6304mr28822109f8f.23.1796140367859;
-        Tue, 01 Dec 2026 07:52:47 -0800 (PST)
-From: Andrew Cooper <andrew.cooper3@citrix.com>
-To: Xen-devel <xen-devel@lists.xenproject.org>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
-	Jan Beulich <jbeulich@suse.com>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH] x86/cpufeatureset: Spelling and grammar fixes
-Date: Tue,  1 Dec 2026 15:52:46 +0000
-Message-Id: <20261201155246.954740-1-andrew.cooper3@citrix.com>
-X-Mailer: git-send-email 2.39.5
+        bh=QS+dRDODIN6N3tytA31efW6d9PHvuPVUgwg0JfnjSu0=;
+        b=lGiI1tsCDawczXTqQXvGfoQIjBYcdRYMFV8Kgklfr7OuUFflo1N2s9YFpCJB4lMW6n
+         kgt59urCXqCAZkv5s0qVJJKmxB0AihrdfrudgtCMYXo5rcgbWcs6M57k2QJi8RRyQJTZ
+         TcevdjMs1P0DRGRqrOlYHcAf2vG6UgWymbHkTsIsCojPXhYV8foDMgw1GWu6LZ3IT6Ja
+         QjmotYK7uRY3vufm3IDSyBI4KPB8P4mrLBBRDbFUZnje3Az58btvATrZNc2F7a3k4rwF
+         gck4C5JAEwlN+QEA3spRBTiPP9dTCMhUoD4draIRgXYo/fHyLazjXsy4Pe8Bso1aYG4r
+         elOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796140430; x=1796745230;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QS+dRDODIN6N3tytA31efW6d9PHvuPVUgwg0JfnjSu0=;
+        b=2Cb04A8nGD5PhjsRyUvY0zAmwclYyt4u/FrWcxZ5FEKfdJHXU1cQ9IThFmxyM4/eP7
+         D8p+WLJnNTLeA95cF/14NNOvKAVx29pZgYxK3X0XsggcaOHJyB/wxkYP93nhVbNAOKd+
+         jL7i0Fqqs8d7PKvz58v/20PPk9iOVz34O/jlztmVXxsRs8uBO0NxMbJV72DdDTxsSYkk
+         AtyjKBlmU1ZkSRx6k5v0gtVjdypHDvFhMpuaRqisvShFsTQ9yIEEelVaZ7Kw+zflz42e
+         oINiKwnz7+6OeR5R0+mRqLhL+npKgQrRW6LdU7n8+uX34pLOU4gARpo6uB6NiZSmmXjq
+         MUjg==
+X-Forwarded-Encrypted: i=1; AL+hErGR8k8v8NnQxc2UJzGleYTeyIQ3kuxMzqNSBfwdq6GU9aHQzWVJggyD11ST7m+KGs6qjSq59WshEjE=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z8PZPJmAHU/s6XCyg7wiNuOx3oCl/acw08YfIVfqkEIpKAAPKuY
+	6Ax+BqzUZU1iWltD1qTTUcE6/VPKLGtkllugzAW9sBHLD5klTnNslkeRMF/svJI8CdY=
+X-Gm-Gg: AZFdTZfypYk90KG14k/E3703YqsF92ymy5gWyukpCkmu+j4UFGDWmtzBAgWP7tqubhB
+	C62qpDM8A0SYP4K9dkzRqeM0FMcscwS7EKhz0X0PJNZK1C0m/xr/94fgtrf7r3xjwrq21w13lKr
+	HRIzIW2S/KTMEoZtBDz1Dy4t2qvibSDMF3E4H2x9/tjI9mFu2VRiKty/y9Ru/jrhOTqsx1QRzxA
+	5MZEBhoFO8LwFD94JBfP5JPVkVtH3VEsWAvURiFZEzChMWJUf5T1OqeX4SO2vTCsvyIzWT6Ank6
+	UNWwoH5SBMZEyPFzelh3e7b4jjTwtwdYJtWx/OJlvaNMvAiEypSR1PXQF5qBBTTBwffJgodlauI
+	tt+3tCbEmOs9ImPo+zSrdZ7rpRGafg+PD5yLHXVAiYIUmHmzTDBbK3drPQRv3OCvV2SwtYhLmSj
+	Q11OMrV36cr+9b5gGQDtmIFlB1GIjc0Rvs9oVDthSFcYUqMSyAKE6ilUDm2CDoG0hZaBmEy0kOq
+	3yzGWAkINqhl+sFINzU4scs2RriTZjcN6Oz/6goQ1Rp9CdgQBAbGpdct5sDjvV9I6BIeFLlrEzK
+	ANau3KYJhI8gySFHq3rxbWnHs5X1/5eWcJu3ZN47
+X-Received: by 2002:a05:600c:64c8:b0:4a0:1c0e:b057 with SMTP id 5b1f17b1804b1-4bb887e2380mr679339755e9.4.1796140429528;
+        Tue, 01 Dec 2026 07:53:49 -0800 (PST)
+Date: Tue, 1 Dec 2026 16:53:47 +0100
+From: Luca Di Maio <luca@edera.dev>
+To: Jan Beulich <jbeulich@suse.com>
+Cc: Stefano Stabellini <sstabellini@kernel.org>, 
+	Julien Grall <julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, 
+	Michal Orzel <michal.orzel@amd.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
+	xen-devel@lists.xenproject.org
+Subject: Re: [PATCH 1/5] xen/arm64: detect the LSE atomic instructions
+Message-ID: <aw7sOItN98l1Q7PZ@framework13.tail696c1.ts.net>
+References: <20261125175555.2110163-1-luca@edera.dev>
+ <20261125175555.2110163-2-luca@edera.dev>
+ <92037524-9d94-447a-8066-8c4e9f496124@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-16d1c6/1796140368-F607177B-69B5E196/0/0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <92037524-9d94-447a-8066-8c4e9f496124@suse.com>
+X-purgate-ID: tlsNG-ef75cf/1796140430-A6EDEAE4-092AC97C/0/0
 X-purgate-type: clean
-X-purgate-size: 8844
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-purgate-size: 1592
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-No functional change.
+On Thu, Nov 26, 2026 at 08:58:21AM +0100, Jan Beulich wrote:
+> On 25.11.2026 18:55, Luca Di Maio wrote:
+> > Load/store exclusive loops give no forward-progress guarantee, so many
+> > CPUs contending on one cache line can livelock. Add the
+> > ARM64_HAS_LSE_ATOMICS capability and system_uses_lse_atomics(), patched
+> > at boot like Linux's alternative_has_cap_likely(), for the next patches.
+> > Assemblers older than binutils 2.26 lack .arch_extension, so Xen built
+> > with one keeps the exclusive loops.
+> > 
+> > Assisted-by: Claude:claude-opus-5-5
+> > Signed-off-by: Luca Di Maio <luca@edera.dev>
+> > ---
+> >  xen/arch/arm/arch.mk                  |  3 +++
+> >  xen/arch/arm/cpufeature.c             | 10 +++++++++
+> >  xen/arch/arm/include/asm/arm64/lse.h  | 31 +++++++++++++++++++++++++++
+> >  xen/arch/arm/include/asm/cpufeature.h |  3 ++-
+> >  4 files changed, 46 insertions(+), 1 deletion(-)
+> >  create mode 100644 xen/arch/arm/include/asm/arm64/lse.h
+> > 
+> > diff --git a/xen/arch/arm/arch.mk b/xen/arch/arm/arch.mk
+> > index dea8dbd18a..fe8e02229f 100644
+> > --- a/xen/arch/arm/arch.mk
+> > +++ b/xen/arch/arm/arch.mk
+> > @@ -19,6 +19,9 @@ endif
+> >  CFLAGS-$(CONFIG_ARM_64) += -mgeneral-regs-only # No fp registers etc
+> >  $(call cc-option-add,CFLAGS-$(CONFIG_ARM_64),CC,-mno-outline-atomics)
+> >  
+> > +# Binutils >= 2.26
+> > +$(call as-option-add,CFLAGS-$(CONFIG_ARM_64),CC,".arch_extension lse",-DHAVE_AS_LSE)
+> 
+> Wouldn't this better be done in Kconfig nowadays?
+> 
+> Jan
 
-Assisted-by: LLM
-Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
----
-CC: Jan Beulich <jbeulich@suse.com>
-CC: Roger Pau Monné <roger@xenproject.org>
-CC: Teddy Astie <teddy.astie@vates.tech>
+Hi Jan, thanks for the review.
+I'll do that in V2
 
-Review of the XSAVES patch pointed out the ADDR_MSK_EXT mistake, so I asked AI
-to point out other mistakes too.
----
- xen/include/public/arch-x86/cpufeatureset.h | 38 ++++++++++-----------
- 1 file changed, 19 insertions(+), 19 deletions(-)
-
-diff --git a/xen/include/public/arch-x86/cpufeatureset.h b/xen/include/public/arch-x86/cpufeatureset.h
-index 16423d18f533..8cd56a929023 100644
---- a/xen/include/public/arch-x86/cpufeatureset.h
-+++ b/xen/include/public/arch-x86/cpufeatureset.h
-@@ -47,12 +47,12 @@ enum {
-  * A featureset is a bitmap of x86 features, represented as a collection of
-  * 32bit words.
-  *
-- * Words are as specified in vendors programming manuals, and shall not
-- * contain any synthesied values.  New words may be added to the end of
-+ * Words are as specified in vendors' programming manuals, and shall not
-+ * contain any synthesised values.  New words may be added to the end of the
-  * featureset.
-  *
-  * All featureset words currently originate from leaves specified for the
-- * CPUID instruction, but this is not preclude other sources of information.
-+ * CPUID instruction, but this does not preclude other sources of information.
-  */
- 
- /*
-@@ -72,12 +72,12 @@ enum {
-  *   'S' = All HVM guests (not PV guests).
-  *   'H' = HVM HAP guests (not PV or HVM Shadow guests).
-  *   Upper case => Available by default
-- *   Lower case => Can be opted-in to, but not available by default.
-+ *   Lower case => Can be opted in to, but not available by default.
-  *
-  * Migration: '|'
-- *   This bit should be visible to a guest if any anywhere it might run has
-- *   the bit set.  i.e. it needs accumulating across the migration pool,
-- *   rather than intersecting.
-+ *   This bit should be visible to a guest if anywhere it might run has the
-+ *   bit set.  i.e. it needs accumulating across the migration pool, rather
-+ *   than intersecting.
-  */
- 
- /* Intel-defined CPU features, CPUID level 0x00000001.edx, word 0 */
-@@ -114,7 +114,7 @@ XEN_CPUFEATURE(PBE,           0*32+31) /*   Pending Break Enable */
- XEN_CPUFEATURE(SSE3,          1*32+ 0) /*A  Streaming SIMD Extensions-3 */
- XEN_CPUFEATURE(PCLMULQDQ,     1*32+ 1) /*A  Carry-less multiplication */
- XEN_CPUFEATURE(DTES64,        1*32+ 2) /*   64-bit Debug Store */
--XEN_CPUFEATURE(MONITOR,       1*32+ 3) /*   Monitor/Mwait support */
-+XEN_CPUFEATURE(MONITOR,       1*32+ 3) /*   MONITOR/MWAIT support */
- XEN_CPUFEATURE(DSCPL,         1*32+ 4) /*   CPL Qualified Debug Store */
- XEN_CPUFEATURE(VMX,           1*32+ 5) /*h  Virtual Machine Extensions */
- XEN_CPUFEATURE(SMX,           1*32+ 6) /*   Safer Mode Extensions */
-@@ -146,8 +146,8 @@ XEN_CPUFEATURE(HYPERVISOR,    1*32+31) /*!A Running under some hypervisor */
- XEN_CPUFEATURE(SYSCALL,       2*32+11) /*A  SYSCALL/SYSRET */
- XEN_CPUFEATURE(NX,            2*32+20) /*A  Execute Disable */
- XEN_CPUFEATURE(MMXEXT,        2*32+22) /*A  AMD MMX extensions */
--XEN_CPUFEATURE(FFXSR,         2*32+25) /*A  FFXSR instruction optimizations */
--XEN_CPUFEATURE(PAGE1GB,       2*32+26) /*H  1Gb large page support */
-+XEN_CPUFEATURE(FFXSR,         2*32+25) /*A  FFXSR instruction optimisations */
-+XEN_CPUFEATURE(PAGE1GB,       2*32+26) /*H  1GB large page support */
- XEN_CPUFEATURE(RDTSCP,        2*32+27) /*A  RDTSCP */
- XEN_CPUFEATURE(LM,            2*32+29) /*A  Long Mode (x86-64) */
- XEN_CPUFEATURE(3DNOWEXT,      2*32+30) /*A  AMD 3DNow! extensions */
-@@ -155,7 +155,7 @@ XEN_CPUFEATURE(3DNOW,         2*32+31) /*A  3DNow! */
- 
- /* AMD-defined CPU features, CPUID level 0x80000001.ecx, word 3 */
- XEN_CPUFEATURE(LAHF_LM,       3*32+ 0) /*A  LAHF/SAHF in long mode */
--XEN_CPUFEATURE(CMP_LEGACY,    3*32+ 1) /*!A If yes HyperThreading not valid */
-+XEN_CPUFEATURE(CMP_LEGACY,    3*32+ 1) /*!A If yes, Hyper-Threading not valid */
- XEN_CPUFEATURE(SVM,           3*32+ 2) /*h  Secure virtual machine */
- XEN_CPUFEATURE(EXTAPIC,       3*32+ 3) /*   Extended APIC space */
- XEN_CPUFEATURE(CR8_LEGACY,    3*32+ 4) /*S  CR8 in 32-bit mode */
-@@ -168,14 +168,14 @@ XEN_CPUFEATURE(IBS,           3*32+10) /*   Instruction Based Sampling */
- XEN_CPUFEATURE(XOP,           3*32+11) /*A  extended AVX instructions */
- XEN_CPUFEATURE(SKINIT,        3*32+12) /*   SKINIT/STGI instructions */
- XEN_CPUFEATURE(WDT,           3*32+13) /*   Watchdog timer */
--XEN_CPUFEATURE(LWP,           3*32+15) /*   Light Weight Profiling */
--XEN_CPUFEATURE(FMA4,          3*32+16) /*A  4 operands MAC instructions */
-+XEN_CPUFEATURE(LWP,           3*32+15) /*   Lightweight Profiling */
-+XEN_CPUFEATURE(FMA4,          3*32+16) /*A  4-operand MAC instructions */
- XEN_CPUFEATURE(NODEID_MSR,    3*32+19) /*   NodeId MSR */
- XEN_CPUFEATURE(TBM,           3*32+21) /*A  trailing bit manipulations */
--XEN_CPUFEATURE(TOPOEXT,       3*32+22) /*   topology extensions CPUID leafs */
-+XEN_CPUFEATURE(TOPOEXT,       3*32+22) /*   topology extensions CPUID leaves */
- XEN_CPUFEATURE(DBEXT,         3*32+26) /*A  data breakpoint extension */
- XEN_CPUFEATURE(MONITORX,      3*32+29) /*   MONITOR extension (MONITORX/MWAITX) */
--XEN_CPUFEATURE(ADDR_MSK_EXT,  3*32+30) /*A  Address Mask Extentions */
-+XEN_CPUFEATURE(ADDR_MSK_EXT,  3*32+30) /*A  Address Mask Extensions */
- 
- /* Intel-defined CPU features, CPUID level 0x0000000D:1.eax, word 4 */
- XEN_CPUFEATURE(XSAVEOPT,      4*32+ 0) /*A  XSAVEOPT instruction */
-@@ -279,7 +279,7 @@ XEN_CPUFEATURE(UINTR,         9*32+ 5) /*   User-mode Interrupts */
- XEN_CPUFEATURE(AVX512_VP2INTERSECT, 9*32+8) /*a  VP2INTERSECT{D,Q} insns */
- XEN_CPUFEATURE(SRBDS_CTRL,    9*32+ 9) /*   MSR_MCU_OPT_CTRL and RNGDS_MITG_DIS. */
- XEN_CPUFEATURE(MD_CLEAR,      9*32+10) /*!A| VERW clears microarchitectural buffers */
--XEN_CPUFEATURE(RTM_ALWAYS_ABORT, 9*32+11) /*! RTM disabled (but XBEGIN wont fault) */
-+XEN_CPUFEATURE(RTM_ALWAYS_ABORT, 9*32+11) /*! RTM disabled (but XBEGIN won't fault) */
- XEN_CPUFEATURE(TSX_FORCE_ABORT, 9*32+13) /* MSR_TSX_FORCE_ABORT.RTM_ABORT */
- XEN_CPUFEATURE(SERIALIZE,     9*32+14) /*A  SERIALIZE insn */
- XEN_CPUFEATURE(HYBRID,        9*32+15) /*   Heterogeneous platform */
-@@ -324,7 +324,7 @@ XEN_CPUFEATURE(MOVRS,        10*32+31) /*a  MOV-read-shared instructions */
- /* AMD-defined CPU features, CPUID level 0x80000021.eax, word 11 */
- XEN_CPUFEATURE(NO_NEST_BP,         11*32+ 0) /*A  No Nested Data Breakpoints */
- XEN_CPUFEATURE(FS_GS_NS,           11*32+ 1) /*S| FS/GS base MSRs non-serialising */
--XEN_CPUFEATURE(LFENCE_DISPATCH,    11*32+ 2) /*A  LFENCE always serializing */
-+XEN_CPUFEATURE(LFENCE_DISPATCH,    11*32+ 2) /*A  LFENCE always serialising */
- XEN_CPUFEATURE(VERW_CLEAR,         11*32+ 5) /*!A| VERW clears microarchitectural buffers */
- XEN_CPUFEATURE(NSCB,               11*32+ 6) /*A  Null Selector Clears Base (and limit too) */
- XEN_CPUFEATURE(AUTO_IBRS,          11*32+ 8) /*S  Automatic IBRS */
-@@ -338,7 +338,7 @@ XEN_CPUFEATURE(AVX512_BMM,         11*32+23) /*a  AVX512 Bitmap Manipulation Ins
- XEN_CPUFEATURE(SBPB,               11*32+27) /*A  Selective Branch Predictor Barrier */
- XEN_CPUFEATURE(IBPB_BRTYPE,        11*32+28) /*A  IBPB flushes Branch Type predictions too */
- XEN_CPUFEATURE(SRSO_NO,            11*32+29) /*A  Hardware not vulnerable to Speculative Return Stack Overflow */
--XEN_CPUFEATURE(SRSO_US_NO,         11*32+30) /*A! Hardware not vulnerable to SRSO across the User/Supervisor boundary */
-+XEN_CPUFEATURE(SRSO_US_NO,         11*32+30) /*!A Hardware not vulnerable to SRSO across the User/Supervisor boundary */
- XEN_CPUFEATURE(SRSO_MSR_FIX,       11*32+31) /*   MSR_BP_CFG.BP_SPEC_REDUCE available */
- 
- /* Intel-defined CPU features, CPUID level 0x00000007:1.ebx, word 12 */
-@@ -386,7 +386,7 @@ XEN_CPUFEATURE(MCU_EXT,            16*32+16) /*   MCU_STATUS/ENUM MSRs */
- XEN_CPUFEATURE(FB_CLEAR,           16*32+17) /*!A| Fill Buffers cleared by VERW */
- XEN_CPUFEATURE(FB_CLEAR_CTRL,      16*32+18) /*   MSR_OPT_CPU_CTRL.FB_CLEAR_DIS */
- XEN_CPUFEATURE(RRSBA,              16*32+19) /*!  Restricted RSB Alternative */
--XEN_CPUFEATURE(BHI_NO,             16*32+20) /*A  No Branch History Injection  */
-+XEN_CPUFEATURE(BHI_NO,             16*32+20) /*A  No Branch History Injection */
- XEN_CPUFEATURE(XAPIC_STATUS,       16*32+21) /*   MSR_XAPIC_DISABLE_STATUS */
- XEN_CPUFEATURE(OVRCLK_STATUS,      16*32+23) /*   MSR_OVERCLOCKING_STATUS */
- XEN_CPUFEATURE(PBRSB_NO,           16*32+24) /*A  No Post-Barrier RSB predictions */
-
-base-commit: 091d3c200281ea44846ccdf1e5d39985321c643e
-prerequisite-patch-id: 3e7784160b85d3cc590cc51477024aad54e18759
--- 
-2.39.5
-
+thanks
+L.
 
