@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 939D0606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95054606A32E
 	for <xen-devel@archiver.kernel.org>; Tue,  1 Dec 2026 17:30:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=yBDEwwR6
-Received: from list by lists.xenproject.org with outflank-mailman.1508931.1701767 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=NH2F3nvF
+Received: from list by lists.xenproject.org with outflank-mailman.1508929.1701750 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYRgH-0003ct-Eu; Tue, 01 Dec 2026 17:30:17 +0000
+	id 1xYRg8-00035X-Ud; Tue, 01 Dec 2026 17:30:08 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1508931.1701767; Tue, 01 Dec 2026 17:30:17 +0000
+Received: by outflank-mailman (output) from mailman id 1508929.1701750; Tue, 01 Dec 2026 17:30:08 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYRgH-0003cl-BZ; Tue, 01 Dec 2026 17:30:17 +0000
-Received: by outflank-mailman (input) for mailman id 1508931;
- Tue, 01 Dec 2026 17:30:16 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xYRg8-000356-Qw; Tue, 01 Dec 2026 17:30:08 +0000
+Received: by outflank-mailman (input) for mailman id 1508929;
+ Tue, 01 Dec 2026 17:30:08 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <bernhard.kaindl@citrix.com>) id 1xYRgG-0003bz-7b
- for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 17:30:16 +0000
+ (envelope-from <bernhard.kaindl@citrix.com>) id 1xYRg8-00032w-1C
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 17:30:08 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYRgF-00F9vC-Jt
- for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 18:30:15 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xYRg7-008cl3-AN
+ for xen-devel@lists.xenproject.org; Tue, 01 Dec 2026 18:30:07 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <bernhard.kaindl@citrix.com>)
- id 6b0f041c-e002-0a2a0a5209dd-0a2a450b9db6-18
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 18:30:15 +0100
-Received: from [52.101.85.49]
- (helo=BYAPR05CU005.outbound.protection.outlook.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b0f0405-2eae-0a2a0a5409dd-0a2a4505ddde-42
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 18:30:07 +0100
+Received: from [52.101.48.57]
+ (helo=MW6PR02CU001.outbound.protection.outlook.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <bernhard.kaindl@citrix.com>)
- id 6b0f0425-b7e8-0a2a450b0019-34655531dd3b-3
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 18:30:15 +0100
+ id 6b0f041d-4cb1-0a2a45050019-346530392ac9-3
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 18:30:07 +0100
 Received: from LV3PR03MB7707.namprd03.prod.outlook.com (2603:10b6:408:28b::21)
  by DS0PPF05D0BD7C3.namprd03.prod.outlook.com (2603:10b6:f:fc02::385)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:30:12 +0000
+ 2026 17:30:04 +0000
 Received: from LV3PR03MB7707.namprd03.prod.outlook.com
  ([fe80::97e8:ef9c:9031:e2bf]) by LV3PR03MB7707.namprd03.prod.outlook.com
  ([fe80::97e8:ef9c:9031:e2bf%4]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 17:30:12 +0000
+ 17:30:04 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,31 +54,32 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Oos6HoORvA0SlzRTlpTtfy2LYaZjlB40EWnDKNVN4ZMSho0ln+qvtC7EBG+dAql233kS2m/z8jQ5EHKeZE8D2q8zB4VNvMF3QFa3Uxtm+L/3mZ4Rstfbq5brtF6c3quwW3nc/eXKJ7RyRNsOOAO4+4l2gU9pYWbtut2NpavzItBezNP3qQMzyNGk9w6wKO22lziGclcb9zPwW0z4xtvLssTPLE3xyXMUQjfTg3S63BBc4uKw6HPhOIQ4F2N6p4VQbGAOwb3MqtaDYDuqggqV3cbTpErKAIAo0hswtKzsR+BO6I49LO6qyhyBv0Nd5/4t+9aX+tXwf03eq9ohIeqzEQ==
+ b=WuesP/RdeqpFxQJw8Zh5tF8qsA3WVnxgvYtpGvbtzgXEHQgYwgbhvmTfHHRlOeKO4xABtQlSSgsWiJfT86Ym4m+nNLB8diJIIPaAv6CzgG5eCxwWEj+IcL+/Y74Ol2k0J/xDbs5wjKXtZ+r09Fl5DqnLliDrat6bjH5MsmwuO9U8619rA4OsNZjin1EFCVh8hKWuFdhRc5VJ17tquTdNCZhOv8gMA7jYAkY3E8jXjbaObEbAnmHJXMcLTVsv5PFxupYUH9qNrpvHq2fQmY1DSwEliiGf0y0p5M77hZYXtmovi/+xD+OZmbhkZvj1Zv3tSC0BF0VyOsxPGQa5ugF/lw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6nrbX/cklIzLAkdgntjtSKVdc6PUmEQihyWsJryKXD8=;
- b=ItwPrbPx3b7j9m+YL3br8960BVWtu3XwV4XZhR1Q7P9618WA9Yk/eNum8UR18+qnoRYVGEDR5GOb5OgWJrAcQ1JbyTZfy6lbTy4bynj44YO6OTKaxSMaQpdBOLgTVQcDbkYGqC+t4seZKOaF9erZ6Q0g6d96iKfOOPkVXevDd5dXPRMLUc2iQbgbyHn0c+4KEnajOyLYKHg5y3Su+XOWh+snwlG29VQHtFFsm2ys8Sw2LY8KK5SwMWvvSUthJHCvDOM17xp1uJOyPPfMmhSL3Z92CpkoiwkFa92IK2Np/MzMM7OzPn4z+MB0cLIDibwPefD1T81HfRtQU1mGu9uYOA==
+ bh=C6SjSYjDuuq+jUSVUdtPv7Sw7eEXCwpDFm1+or1uUgQ=;
+ b=i43ZZ0fK1xHnrL90F1dVOXfL6v5B1kjZczNZug4rv3koYpryXf05IITZYOGxqfOHBvVIyCDId5U3vXHBPWNeh9zcXBxfBHtXF5SaAzVz6wF5adq1nYkpGd8OYi5Uxbrvdo1eGPNeJeMpt6VnT72uQZcNG1XObnxROGTQGIjiTO4FcXLDKut7ayT7v7r3SDtTzNcJ6G3shJiuhTRXhN4Pa5YN3eyZtbR5jYXk2l/JfhBXT73wVmWSlLsch3OLG1Dcu9UKl1/VZTG4oS3Y5MLEubc4NHFmf324QY2YZhgDShJ2Xn9y2ubIR8eOV6W2O60OnfgP9ZmmhpgMMssja21vdw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
  dkim=pass header.d=citrix.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6nrbX/cklIzLAkdgntjtSKVdc6PUmEQihyWsJryKXD8=;
- b=yBDEwwR6X35cYM6ST05vFxyHqihlzJLwNH1yhlnMsLfBT/H+czb9k2k2yuDgCIdJm7wwctbLFy5T0/SZRsvJVMhfp6ur2p+jLLSe4Ub743NE1N0RFnpr8vpnNL0uOvknYzvb1FJjqdRxTCTd72gZIWlKat+umbURgsGpGvTPh9o=
+ bh=C6SjSYjDuuq+jUSVUdtPv7Sw7eEXCwpDFm1+or1uUgQ=;
+ b=NH2F3nvFliGA8154RqJfvenN0QzwrXoqh/3D12S8k47AXe7RKAFHisbx1a6hHhIuitZ88GPz9LkKrgN6SHS4kaqcydVYVHhuzsREC/rvYycGzjdgRj40ZYuIO+9KBa/ZzmvpsYJ7NomYkr1rgB4ydb7fPCtabz2WDdHxAAbWtOw=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=citrix.com;
 From: Bernhard Kaindl <bernhard.kaindl@citrix.com>
-Date: Tue, 01 Dec 2026 18:29:42 +0100
-Subject: [PATCH v8 2/8] xen/mm: release per-node claims in
- domain_set_outstanding_pages()
+Subject: [PATCH v8 0/8] xen/mm: introduce per-node NUMA memory claims
+Date: Tue, 01 Dec 2026 18:29:40 +0100
+Message-Id: <20261201-claims-main-v8-v8-0-d0e0d1630cc1@citrix.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-claims-main-v8-v8-2-d0e0d1630cc1@citrix.com>
-References: <20261201-claims-main-v8-v8-0-d0e0d1630cc1@citrix.com>
-In-Reply-To: <20261201-claims-main-v8-v8-0-d0e0d1630cc1@citrix.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAYED2sC/yXMQQqDMBBA0avIrB1wLITgVaSLmE7aEU1LpgZBv
+ LtRl2/x/wbKSVihqzZInEXlGwtsXYH/uPhmlFcxtE1riB4N+snJrDg7iZgtkuFAnsnaYKBEv8R
+ B1mvYP2/rMozs/+cF9v0A40/7mHIAAAA=
+X-Change-ID: 20261130-claims-main-v8-16ef1ce188f6
 To: xen-devel@lists.xenproject.org, 
  Baptiste Le Duc <baptiste.le-duc@vates.tech>
 Cc: Andrew Cooper <andrew.cooper3@citrix.com>, 
@@ -92,203 +93,183 @@ Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
  Community Manager <community.manager@xenproject.org>, 
  Juergen Gross <jgross@suse.com>, 
  Bernhard Kaindl <contact@bernhard.kaindl.dev>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger.pau@citrix.com>, 
  Bernhard Kaindl <bernhard.kaindl@citrix.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796146196; l=4326;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796146196; l=4129;
  i=bernhard.kaindl@citrix.com; s=20261024; h=from:subject:message-id;
- bh=6lPWtXE5gdERZDD9RBQrfldDZLIZ866PulXbPc2wPlQ=;
- b=rgDad6ugPrwkpPgfnASUX/mmLnCkzwcG7G3faYrcXFB9QdYtFAy6cx2yy/jmGWNnyv3IXZLF+
- zlyMzkGFnNhAcHb0xFhz1i0zxQIh1lOFV1B+iwDrvbHP4FkYg7fZEOx
+ bh=rk5Wqr10p/R/SIWnhfgJU12njMCVHz4M+wHa1EcGfFk=;
+ b=c12qWXnEyUcmyoR3zpb0EPyh00hJHJNv2dsJWtwqjY6wE/0dDkGCV83HI5tHON6ABPkJhu4Lh
+ 7hjUUCnoVuMBXiTOTYX7fRQQFy1ZBBPWHCjupp3jRdIKfcYZopjdov7
 X-Developer-Key: i=bernhard.kaindl@citrix.com; a=ed25519;
  pk=oIjnI/us0Uh5d/WP18V5IQq/FrLPUp+W0JAhJ9QCQIs=
-X-ClientProxiedBy: VI1PR09CA0125.eurprd09.prod.outlook.com
- (2603:10a6:803:78::48) To LV3PR03MB7707.namprd03.prod.outlook.com
+X-ClientProxiedBy: VI1PR09CA0100.eurprd09.prod.outlook.com
+ (2603:10a6:803:78::23) To LV3PR03MB7707.namprd03.prod.outlook.com
  (2603:10b6:408:28b::21)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: LV3PR03MB7707:EE_|DS0PPF05D0BD7C3:EE_
-X-MS-Office365-Filtering-Correlation-Id: 285440e2-8e2b-4757-16a2-08df4fd0c10f
+X-MS-Office365-Filtering-Correlation-Id: b762b6c0-3c08-48f4-1947-08df4fd0bc16
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|6133799003|261009223027099003|18002099003|56012099006|10067099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	H68KUnZJv6qJTtKZGcffGnTUrhwT2PQk9gzYjk/KNljygqSUnJ8ehJu+q+oJKtA4eq59Cx/fJlnppfXsCoqCbshSTYoq38Dm6eNb2eOuhDm1fYmrCdBCZ1KTwh4muakHP2llilrUVIRwMVkkzfiExaLApvA3TTIgZxTiFsqIl2/BsrK0tGlXMKJwxcPDte0HUch2dwu2ABXH67G9qTunqRawQjVnIhmWaooUmj+A+Vb9xFUL+RiljK9b9rl4ekMc019i+mPhyvkv8MU51HwVDQqPKaFg9Gjpqzpus9fUhBx3eZLjsAiGJnDpTl+MdPOjNd5zMopa+lX68XjX5Ku7EDDBfM9O9Nc+VDk3US2oy/BuH4i9cdkHSLgeEycpFmqYenwqAUS2wiUVRJ2t1vpJuoo3s6fzGMJ6sL41i0mgs6sHM4W/gkqUSQsRLhrFhRD/IME2T7Bb0iNhxe/v9fuIc0aIeaYQMtHh0kc20nRpkpuo002iXTaayQgsGPvjBHWt98sTBY8ZCxp2CLUj02LEA9hWm+bZ2Qtxt0ySRmefiEjh3oB25pfmE3ppYskUEWgAbbj0CbjqZVEJODFJ/MM/X42suG026IQ1yhHwo0pm7svqKFBpJs1P+fW+gkAJsEE/dH0l8hNitTiy44HKpsIgPIsW39Id4GmjrPXf8A/XuD4=
+	KEtyhD3pwzVURWJl1sstX2ZNyF6P0rJtTf2jrwD1nRFpmle+QSirS3rDqdoxKRwZAFWNgnn5JIiK6MWH7acM+OYrboukvNtnFstA63ljtBF5JwfTQfCZ3o6HVcfm8pcKL6Fmyqhd0FsfDdCRDcO4R02kvQK+2DBNzMff/l6bLngAnAJNx8sPXcztNYJ3WTzrJ/+Zq9klTeele6i4LeNI8WQmgJ8SUB8kw1rAhzZrqACWUhcms+ybe6McC3vQYRHoW/NZ+K094W2Ua6mTqJJyERhDi1wrGCK2hedj3i/yT3gf65Wozy4D+/sCIDj/qA52WQA/iNmslJ7xu7LSedKfEvWlfXPOIGwS43/R4lnJvwGyK5el6ODh5WEYLhhE8p8oBHtZh/pYVnWE7nRy0U9qPqMhyq/p2owa3cFEQ+PS7cduAJnfwmIOiD4Yo1kadUAA/LQyl81qaHiA56+ZQbn+WZbnp/vAAtix0tdDBZhXy0OLYDGgxcMGnVPz69U7mOCvl+Q9GRE+rQ4dbTZheHGA/4UUKF3jRVA8PuoxtNWh3A/w5nkyFearyYWI9eUF18+/LJunvF5XEEsfX8DfTntJwXLBmGrw9XaVWRZoUL7yk6GZZVHXvy34QpxMIrfzNn+B
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR03MB7707.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR03MB7707.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(6133799003)(261009223027099003)(18002099003)(56012099006)(10067099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Yk9JelkxaWRLTmpSNjkvM1pISXF2L3pyS2p0dmhoRk9DV3g3K2xDOGc1SlRl?=
- =?utf-8?B?RG1hYUpXNUNnQThDNWlkMzVxb3grMU1NSkUzMUt2VEdpTjZocGFzV3FRSmt4?=
- =?utf-8?B?NmF1ajhvU2pyNHRaUmtHQkFPSlUvZWplZWNRRGE2ckFWUUhtalBBQit5ekRV?=
- =?utf-8?B?Ly9kVFFTK0lpMGhlRnl3QjBkVnFFY0Y0R2xLYng1OEEyMlNkWWNJZ3lYejUy?=
- =?utf-8?B?Z3BSTE9sUmE4QjlyZ0ZOSnI5bGdyV25mcDdIQkR4Z0d4ak5ib0Rmb1VKcExh?=
- =?utf-8?B?TlVyQkpFT1ZOQS9PUGFSRXB0dFBiQlFrYnJGSnpseG9MT3VXR0xWS0hkWGhh?=
- =?utf-8?B?TWZrUk9JM2ZXZXJlNG9aOHZwWmtGNTNjSVFDaUJKc3RTblF3UDluaWZ3YXpG?=
- =?utf-8?B?eW1kU3NWSlBpRXpGOEUyS25RZmhrZi8rMmJqTlZZS1M1cktHQTIrK1pmSVA5?=
- =?utf-8?B?Smp3a2dsZUZMRzNFQXd6R3Y2VDlsQUNvMi9oZGlXcWh3bStSNHlsY2NiTmJo?=
- =?utf-8?B?OVBjMkFtd3JsTDRLbjRqM1ZxNmVZQVY5bjRFekRvRW1pQnByd1c1TmxKYzRW?=
- =?utf-8?B?eDJnN1AxeUJseEF6RE9ObW8rRnRCcWxWRGg1eDZ5TGMwc1ZKaEpwQnpLcVR2?=
- =?utf-8?B?NE1YN1hDVzZvTlNSNzRoZlVwR0d3SXpiVGloeVlSSXpseW9YVWQvQUhaS1cv?=
- =?utf-8?B?RGJlSXlYQjBvQUFUOHlSVzcvaGhpeWFhRURpdG9rbEIxMFhqY2Y3eStweVVn?=
- =?utf-8?B?TGdlWHJrVlhNQnh1Tm83WDVtMjdXdkNWTHk4RGZMSU5zaWtjWmQxYVNkZWlR?=
- =?utf-8?B?ZFJSbjczQXBUOEMydDYvYlpUTHIySHVUeWdlK2tUNm9tZlk3R2xNYllobWo4?=
- =?utf-8?B?NTBwYTNWZDZHck80MHFuNnUrQ3VBemFKOE1FRHMzNnhLeTN4dWNsK21BZm9T?=
- =?utf-8?B?T05UdmMrUkhGaEVod1k2TEZkbmVrRjFQVE9TL21yY3R2amJ1K1VqNk9NRHJr?=
- =?utf-8?B?V3pKWjFMT1ltMTk1ajBBU1pjbFo3OTVPck5mdHlpMzVyY1B1RVUvRzFQcVFs?=
- =?utf-8?B?TmpZeTRaTElpbXZhL3JhdCs2WGxSSVBOVDJhWnBoVGhMMk95TE15cFl5eVZQ?=
- =?utf-8?B?ckhkNWR1WmFCRTI5MzIzd0QxWjN3RDZXSlFOY0FuUWdkRjk1a2ZnbXpvVmxh?=
- =?utf-8?B?SGtlZ2xCclg5QmVuUWcyK3g0dnhDL2NTTDVmejJYaHlrZGIxYkIySFZUdlMy?=
- =?utf-8?B?b0w1ZEtlVGpZbGl0K2d3OGpsREd2WE1mUElLL3E3RzJzaWNWeXRlSjU0MnVs?=
- =?utf-8?B?dWpHRU4va1lVTi96OGFZNjZSbGJzdEg1b0VheTBXQjNiMHpxeXFJa2tDSFJh?=
- =?utf-8?B?TVFFWjd2WTFLS1FuWmxJaFlhRFAwS2pwQi85Vy9qT09SWm1xejRsZGxuMXVJ?=
- =?utf-8?B?c0xDdGYzMVVTY1VKWWhNY3JOQkdXSGhLNFFrK1BjNUFjdzd0bE8xbXdKN0s0?=
- =?utf-8?B?MjNSMnpHVVM3NERuekdsNkdBSUtoRm9JU01SV0ROUWYvZUZZV3lkaXN3MC9O?=
- =?utf-8?B?SVZoc0NCMFZLSHRrKzFNNFZGY1FWRWlUczlEMCtxaVNCczZYam1abHJnSk9M?=
- =?utf-8?B?bDFZeDQ5MlFoL3ZWNnduYjU2RnFuUFBCR2pYSS9LdG5qWEZweXg4TkJrR0o4?=
- =?utf-8?B?Uyt5VlZkdVk3a3dMdUlGYkdwcG9wV2NHeTd4ejJ5MnJKUm1VQk5sTWI5NUhR?=
- =?utf-8?B?YUhLbFp3UE9WdDBES3Y4MHViQVNtUUxGOVJwUDVXdkVoN0k3by9NUTQwQ3lz?=
- =?utf-8?B?Rk12K1pidVE5RkFYTEV5ZGtKZzM0cW5TRTNSdzVZU1BBNmNOUFAwK05kTVRX?=
- =?utf-8?B?YjNqWXIybFp4UUR0TjBpR1dEWDE4N0xBVjFLdm81amVCdmNabys1VnFZWGRC?=
- =?utf-8?B?Zk1zcVh1YmRXTFRTcEZBS1lpMFVZcStTakxDNlFJSjRkTG1DTmlnU25PZDEr?=
- =?utf-8?B?T1V0eVREbzhHeHN5S2l2U3ZnWnRtTzUwS0VOTVphVGFvSFZDSzlPSXdXYTE5?=
- =?utf-8?B?ODA5Y09ZSzZySkpzU0JkempBZGRVMkxhM2tUdnNiMDd0dFNGY2E1Z1U2bDZU?=
- =?utf-8?B?ZjJkcEJDbGFHOGNlZi9WajY5ZU56VE5tY3BQV0pueld2ZmhMYW1VblRtYkt4?=
- =?utf-8?B?cWwydytBR29qR2JJajA4VjVtSlN4amU4U3d1UWt6aWRSaHphUEU4R3EzKzlH?=
- =?utf-8?B?ZkljbkcrN1c5NkM1dFlNS0J1WkNPWVBIYUtFcElTdVlTWHJ5Y2ZZSlZPS2l2?=
- =?utf-8?B?UlR2aEc1ajZGdjdBUS8yU2VtRmZFZkxrZmIzQ1hITk55enRrN1hPLzNBNHFK?=
- =?utf-8?Q?uAcjcFN/g2IVPfP8=3D?=
+	=?utf-8?B?V0RMQXpyazFxdTgvR1k5N0RXVWpSaFVyY0pkYklmaldhaDZoZWFxb1c0MU9Y?=
+ =?utf-8?B?enVmMnBvYWYxV2FCKzZlODIrcFFUNnNqN3lsY3E3MTJBeXV4dWYrZS9peEl0?=
+ =?utf-8?B?am9YczFHUHppeXBiaU5DQ1piYVVZNzN6dU1pL1cyUGhnYWcybXhVL0wzY255?=
+ =?utf-8?B?YjAxS1RIQmdadVpCRFVGQWovQUhzbXZQcXZnM2E5UStvbnZpaTJ4QW03QUdG?=
+ =?utf-8?B?Sy9DSFNPQWJST2xVdysyTU9oUERXdnAyUXBYdms5VFYySGQ1blpEYWE4V3pZ?=
+ =?utf-8?B?K1JuNGFhNHBPeVA5MDRxN01HbnprTGF5MHBjU0pLR0grd1MxWWF4aDl4Qk1k?=
+ =?utf-8?B?aDJoNkU4cDV5Q3cyRFk1M3Z6VEU5RWphVVQ4bFVqK0RhdVF1TjlUYWZtSHVQ?=
+ =?utf-8?B?dVRFayswZzY2Uk54YllRRHJSWFMzVllWMnBxTzRDaWVydEUwL2hWamgvbjNU?=
+ =?utf-8?B?TGVBci92eU9WRy92aTBVVzVkUUY3OHhTNUZFVms1enU5aExrUkN0RVNRazRR?=
+ =?utf-8?B?Mno4Y01od0xxcEU4NG5TcXE1bjZIRC9zWEZia1MzaHBDTG85VDJzRlNEN2NG?=
+ =?utf-8?B?Nm9lK3p5KzlQSkVvUDRUQlRCY2lraVJoaXVSWHZJaXlPa0lOY2JaQ0ZUZjJZ?=
+ =?utf-8?B?c0NtK1lkMUYyN0JmZmRMajZRTEkycFN6cWhmWnlHZ2FHZlV6UzIvTmtxYXhJ?=
+ =?utf-8?B?bWhBeENkSUxPWlhOQnVoSVlSbXZGZlc5SW55V2hYSUx5eGtVSGdZME82Y2Nu?=
+ =?utf-8?B?ckIyOVAzcmdINGwwZFJPc0lxQ1ltV3doVjlqS2NMZWFwZXVyNUNiRllWTGJ6?=
+ =?utf-8?B?TVMyRWN4WUM5NzF5OGJheFBGSGF3NEZYcWY0aEs3dHd1T2NCRENlTFN1ZS82?=
+ =?utf-8?B?V2N4WWdSSFYvMmEzSlBpWWxsZ2FtYVFzL1JMN004QjF6enpVVWpaalErSmx3?=
+ =?utf-8?B?K2phQ1BHYm5Ia2JIbEFzcUNxRy9KOFBOc3E4TDNJUHNyYzNvVDhnL2dFV3hk?=
+ =?utf-8?B?QXB6QXgxSjRVTm14TzlIN2lHRmdyRDdZeHJKdEN4R0x4UnprZXZPeTdLTi9C?=
+ =?utf-8?B?alBDRlN2a1N3NnRXR0R6OFFNeUx0SHJ1QWZJTk5ON3FLMDgrSjJtU3BMY04x?=
+ =?utf-8?B?RFhka21rOE42d1RXWmp0SEtnOE1weElETVFxRHZGS2ZRS2laZURlNlBSc3hv?=
+ =?utf-8?B?Zzd1MHEwNjlua1NYMGEwYjFid3BYL0ZUNmUwbjBheUljLzRVbmVXTTlNNklF?=
+ =?utf-8?B?bzVDNVB2NTl2YXFjTjg0a1A4ZnlMS2NaSVV0eEhJUUpZU05mSlJUZmN3NWIr?=
+ =?utf-8?B?RGIzeGJFdnZsam5sS28rM2ZJaXc0ekdSc2E3Z2lPVVlPYkorYlFvbFFmYVl4?=
+ =?utf-8?B?WmN1QnRoNmhtaW8rY3ZOenBod3lvaTU0TFZzOFE5bE42UWxkclJPU016bGlN?=
+ =?utf-8?B?QXJqcC9yR3hsRzVOTVNiMkFjZFZJRCtBOWtESWZNUHZ6VjdobGEyOVFUR0p1?=
+ =?utf-8?B?akpDY1l3ck1QOU1UeW9LdjgvY01LVmFoRGlhUmdpZkxxUnBjSTFtNnNZUUFz?=
+ =?utf-8?B?ZlpLVXRaN3ZqeHlMVVJXR1d0N2F2VXJ1RkU5d3FKSGNabTQ4RmhQeVFPR3B0?=
+ =?utf-8?B?Nzl4N3ZQRmhUbnlvWTNJRGcrNThqRmFsRzJ4NmkyOEp4MDhPMGJUTkJQaUZy?=
+ =?utf-8?B?KzZ3dkRja1NHa0RWWlNZc3JoYzRWcUtZRGZYSTZqNGJtVC80ZUZ5aC9WNDRu?=
+ =?utf-8?B?Y3BNZDB3RU5ZMXRKeXRkMjJOeWR2TEVrY0sydUZVb1ZKZFV5UFN1Y3gwbXI0?=
+ =?utf-8?B?K1RBalE2QkNKZXhXaURFTmZGSUpJenZhMllINUxGellpWkV2UUoyWGpnSjk2?=
+ =?utf-8?B?TnlHcGJaS2FKTDNXcFhHU0dldEl2Tk8wS0pVWGVzMjRKSm1JZjlGRG5JcTlw?=
+ =?utf-8?B?UVFHWkVHaFVJYUFxN1QweGZrMnMxMXlSclcxUXJmbG44MDRPSjU2WFFzTXJX?=
+ =?utf-8?B?c1BTTnFsazJtRUpxZXZxaThZSW5CZlBXWjltTS95SWtVOElFVFVPZUVrY2FC?=
+ =?utf-8?B?UkpPU1kvNnBLdGFCNTdyZ0UxTnRHTDJ0KzhTbjhLRnV3a2R3bmF4L1ViV3dU?=
+ =?utf-8?B?Tjh4anQzckE2TFV1Z0FLY0NUbTlVWjRHcVU0RVdiYnpnMnBLZ0JQbFNIQjFY?=
+ =?utf-8?B?bjEyQzNQRFhDYlp2T1dMYnJSTVpXWkt4UkJyZVpjZzlNR0RwNUk5SG1rYW5E?=
+ =?utf-8?B?OEErNEN0WW1FZTNRQTJQdzJuOEZXVlkrZjZ4bUg2VWs2WjRSbzBSTHRFU1RO?=
+ =?utf-8?B?QXJOeDRFRHVJaW55M0xpaUsyTFpzQjU0L21nTG55bzRCb2JyelZaNWhVbVVP?=
+ =?utf-8?Q?QZqtdFKXJSQTpT/E=3D?=
 X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 285440e2-8e2b-4757-16a2-08df4fd0c10f
+X-MS-Exchange-CrossTenant-Network-Message-Id: b762b6c0-3c08-48f4-1947-08df4fd0bc16
 X-MS-Exchange-CrossTenant-AuthSource: LV3PR03MB7707.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:30:12.2442
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:30:03.9628
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hvKz4e/xDlOYy6WGVLDpdcIFqzHHfUVv56HPi4h2rCzQiAPvxIICzLF49VHa2PNwnjdxSPKsz3AjOiKqzeCKgnvJ0Xv6wwizon9EJsvrF6U=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6BBlGk4kpHX7vgJuOJie5Hm+UDYtgwo82e3F+x7+vgTpDYuCNih6aCA6uPq9unkE3qVglwANmOeOCquotxpWwFpGdMO1kGPSp+lUUAnf3Vo=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PPF05D0BD7C3
-X-purgate-ID: tlsNG-42698a/1796146215-A8AC89EA-4BBB19F6/0/0
+X-purgate-ID: tlsNG-c201ff/1796146207-F68B62A1-A7096E2F/0/0
 X-purgate-type: clean
-X-purgate-size: 4328
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 4131
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-domain_set_outstanding_pages(d, 0) releases a domain's claim
-during destruction and when a domain builder (using libxenguest)
-finishes populating the domain’s physmap.
+The page allocator supports domain-scoped claims that allow toolstacks
+to reserve a quantity of available memory before populating the guest
+physical memory of new domains they are building.
 
-It does not release per-node claims yet. Leaving those claims
-recorded would keep the corresponding memory unavailable to
-other allocations:
+Claims let a domain builder fail early if there is not enough memory,
+even when several domain builds run in parallel. A host-wide claim can
+still succeed when too little memory is free on a required NUMA node.
+Per-node claims let the builder reserve capacity where it is needed.
 
-1. Extend this code path to subtract the domain's per-node claims
-   from node_claimed_pages[] and detach its claims array.
+In the future, also claiming contiguous extents such as superpages
+may be desirable, so a new, extensible claims API is needed.
 
-2. Introduce d->node_claims as the cached sum of d->claims[] to
-   avoid scanning the remainder of d->claims[] when the domain
-   has no further per-node claims.
+Based on current needs, add domain-scoped, per-node claims to claim
+memory capacity on selected nodes with domctls and libxc wrappers:
 
-3. Detach d->claims while holding heap_lock, which protects the
-   per-node claims. Free the array after dropping the lock,
-   since xvfree() can acquire the same lock.
+1. XEN_DOMCTL_set_memory_claims with xc_domain_set_memory_claims()
+   - A zero claim count releases the outstanding claims for the domain.
 
-Note: Per-node claims are included in d->outstanding_pages,
-so the existing update of outstanding_claims also removes
-those pages from the host-wide claim total.
+2. XEN_DOMCTL_get_memory_claims with xc_domain_get_memory_claims()
+   - Report the domain's outstanding claims by NUMA node and separately
+     report any host-wide claim.
 
-When the domain has no per-node claims, the existing behavior
-remains unchanged.
+Install claims before domain creation completes. The domain builder
+should explicitly release any outstanding claims it no longer needs.
+Automatic release when domain creation finishes is follow-up work.
 
-Assisted-by: Vibe:Mistral-Medium-3.5, Copilot:claude-opus-5-5 # review
-Assisted-by: Copilot:gpt-6.2-astra, Copilot:gpt-6.2-sol # review
-Signed-off-by: Bernhard Kaindl <bernhard.kaindl@citrix.com>
+The per-patch notes explain the design decisions and address likely
+reviewer concerns:
+https://xen.kaindl.dev/claims-docs-v8/designs/claims/code-review
+
+The v7 submission:
+https://lists.xen.org/archives/html/xen-devel/2026-05/msg00363.html
+
+Summary of changes in v8:
+
+- Split the submission into two groups of 4 patches each:
+  - Group 1: Protection, release, redemption and request installation.
+    1. xen/mm: protect per-node claims in get_free_buddy()
+    2. xen/mm: release per-node claims in domain_set_outstanding_pages()
+    3. xen/mm: redeem per-node claims for allocations
+    4. xen/mm: add domain_set_claims() for new claim requests
+  - Group 2: Handlers and xenctrl wrappers for the set and get paths.
+    5. xen/domctl: add XEN_DOMCTL_set_memory_claims
+    6. libxc: add xc_domain_set_memory_claims()
+    7. xen/domctl: add XEN_DOMCTL_get_memory_claims
+    8. libxc: add xc_domain_get_memory_claims()
+
+- Split the domctl into separate set and get domctl paths.
+- Convert d->claims[node] to be allocated dynamically when needed.
+- Refactor claims installation into small, focused functions.
+- Drop support for replacing existing claims; it is not required.
+- Omit the change to reserve_offlined_page() in v8:
+  The least intrusive guard is to clamp unclaimed pages to be >= 0.
+- Use 'per-node claims' instead of 'node-specific claims':
+  ('node-specific claims' is outdated terminology from when
+   the series only supported a single NUMA node claim.)
+- Rename the feature "per-node NUMA memory claims" to match.
+- See the individual patches for their change histories.
+
 ---
-v8:
-- Refactor the submission into smaller topic-focused patches.
-- Release per-node claims inline rather than through helpers.
+Bernhard Kaindl (8):
+      xen/mm: protect per-node claims in get_free_buddy()
+      xen/mm: release per-node claims in domain_set_outstanding_pages()
+      xen/mm: redeem per-node claims for allocations
+      xen/mm: add domain_set_claims() for new claim requests
+      xen/domctl: add XEN_DOMCTL_set_memory_claims
+      libxc: add xc_domain_set_memory_claims()
+      xen/domctl: add XEN_DOMCTL_get_memory_claims
+      libxc: add xc_domain_get_memory_claims()
+
+ xen/include/public/domctl.h         |  90 ++++++++++
+ xen/xsm/flask/policy/access_vectors |   5 +-
+ xen/xsm/flask/hooks.c               |   6 +
+ xen/include/xen/mm.h                |  17 ++
+ xen/include/xen/sched.h             |   4 +
+ xen/common/domctl.c                 |  80 +++++++++
+ xen/common/page_alloc.c             | 348 +++++++++++++++++++++++++++++++++++-
+ tools/include/xenctrl.h             |  22 +++
+ tools/libs/ctrl/xc_domain.c         |  51 ++++++
+ CHANGELOG.md                        |   5 +
+ 10 files changed, 620 insertions(+), 8 deletions(-)
 ---
- xen/include/xen/sched.h |  2 ++
- xen/common/page_alloc.c | 26 ++++++++++++++++++++++++--
- 2 files changed, 26 insertions(+), 2 deletions(-)
+base-commit: 2d05921accad21e44de5b68dab0c1606e3ff4872
+change-id: 20261130-claims-main-v8-16ef1ce188f6
 
-diff --git a/xen/include/xen/sched.h b/xen/include/xen/sched.h
-index 2ee5354bae..b2b00c3077 100644
---- a/xen/include/xen/sched.h
-+++ b/xen/include/xen/sched.h
-@@ -429,6 +429,8 @@ struct domain
-     unsigned int     xenheap_pages;     /* pages allocated from Xen heap */
-     /* Pages claimed but not possessed, protected by global heap_lock. */
-     unsigned int     outstanding_pages;
-+    /* Cached sum of per-node claims, protected by global heap_lock. */
-+    unsigned int     node_claims;
-     /* Per-node claims array or NULL, protected by global heap_lock. */
-     unsigned int    *claims;
-     unsigned int     max_pages;         /* maximum value for domain_tot_pages() */
-diff --git a/xen/common/page_alloc.c b/xen/common/page_alloc.c
-index fba5a907e3..ceb074a249 100644
---- a/xen/common/page_alloc.c
-+++ b/xen/common/page_alloc.c
-@@ -527,12 +527,14 @@ int domain_set_outstanding_pages(struct domain *d, unsigned long pages)
- {
-     int ret = -ENOMEM;
-     unsigned long claim, avail_pages;
-+    unsigned int *old_claims = NULL;
- 
-     /*
-      * Two locks are needed here:
-      *  - d->page_alloc_lock: protects accesses to d->{tot,max,extra}_pages.
--     *  - heap_lock: protects accesses to d->outstanding_pages, total_avail_pages
--     *    and outstanding_claims.
-+     *  - heap_lock: protects accesses to d->outstanding_pages,
-+     *    d->node_claims, d->claims[], total_avail_pages, outstanding_claims,
-+     *    and node_claimed_pages[].
-      */
-     nrspin_lock(&d->page_alloc_lock);
-     spin_lock(&heap_lock);
-@@ -540,6 +542,25 @@ int domain_set_outstanding_pages(struct domain *d, unsigned long pages)
-     /* pages==0 means "unset" the claim. */
-     if ( pages == 0 )
-     {
-+        unsigned int node;
-+
-+        /* Release per-node claims included in d->outstanding_pages. */
-+        ASSERT(d->outstanding_pages >= d->node_claims);
-+        if ( d->claims )
-+            for_each_online_node ( node )
-+            {
-+                if ( !d->node_claims )
-+                    break;
-+
-+                ASSERT(node_claimed_pages[node] >= d->claims[node]);
-+                node_claimed_pages[node] -= d->claims[node];
-+                d->node_claims -= d->claims[node];
-+            }
-+        ASSERT(!d->node_claims);
-+
-+        /* Detach d->claims; xvfree() can take heap_lock, so free it later. */
-+        old_claims = d->claims;
-+        d->claims = NULL;
-         outstanding_claims -= d->outstanding_pages;
-         d->outstanding_pages = 0;
-         ret = 0;
-@@ -581,6 +602,7 @@ int domain_set_outstanding_pages(struct domain *d, unsigned long pages)
- out:
-     spin_unlock(&heap_lock);
-     nrspin_unlock(&d->page_alloc_lock);
-+    xvfree(old_claims);
-     return ret;
- }
- 
-
--- 
-2.43.0
+Best regards,
+--  
+Bernhard Kaindl <bernhard.kaindl@citrix.com>
 
 
