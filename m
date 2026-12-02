@@ -2,35 +2,35 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA05B606A323
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4651A606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=Li6eLX8H
-Received: from list by lists.xenproject.org with outflank-mailman.1509922.1702564 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=x6r5/ari
+Received: from list by lists.xenproject.org with outflank-mailman.1509923.1702573 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiM6-0006ck-Ot; Wed, 02 Dec 2026 11:18:34 +0000
+	id 1xYiM8-0006rS-0q; Wed, 02 Dec 2026 11:18:36 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1509922.1702564; Wed, 02 Dec 2026 11:18:34 +0000
+Received: by outflank-mailman (output) from mailman id 1509923.1702573; Wed, 02 Dec 2026 11:18:35 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiM6-0006cT-L6; Wed, 02 Dec 2026 11:18:34 +0000
-Received: by outflank-mailman (input) for mailman id 1509922;
- Wed, 02 Dec 2026 11:18:32 +0000
+	id 1xYiM7-0006qi-Sg; Wed, 02 Dec 2026 11:18:35 +0000
+Received: by outflank-mailman (input) for mailman id 1509923;
+ Wed, 02 Dec 2026 11:18:33 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiM4-0006I7-Rj
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:18:32 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiM5-0006Qj-LU
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:18:33 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiM4-00000006snp-2lZo;
- Wed, 02 Dec 2026 11:18:32 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiM5-00000006sny-2OwF;
+ Wed, 02 Dec 2026 11:18:33 +0000
 Received: from [217.155.165.12]
  (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiM4-0000000HXHL-0q3V;
- Wed, 02 Dec 2026 11:18:32 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiM5-0000000HXHL-0VKA;
+ Wed, 02 Dec 2026 11:18:33 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,20 +42,18 @@ Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=GhP09Nu8iGKK8/m90sGfx/UndVhIh6ymkgEQtgL/Ems=; b=Li6eLX8H1f8rfd0r3X72QiyLE+
-	9kPbYLrPqcu4smkp8V3AI901+eRvNqn/2BqP2E2bHgYHT6AJrkz1fwYWK34KC2nAb4sXNPwGZjS1E
-	1pWClyaBRSSghECrPiwOOpGUVrkrxFLKuk/8T565LHPUdlg5a3xLUw/8iYKCFcnatxXI=;
+	bh=AWPcjH0VyAouWW+vbXCgoR3O+3Ba6GBMW9AQhOmm6N8=; b=x6r5/arigyOpQrsOz0lWjqmvCj
+	qDkOmInISPTlwNEk6B4UKIs5VWDR+e+jAbMmfL2ql0YWvV/amf837yobDVFIABZgGsFMBzgFoMnvB
+	Mh/LoyL7HebmxB8lyDaXhPw/3HTeld0VQLyFSx0gNwt0+9vcz8YEIc+Rnv7AgxIzaN34=;
 From: George Dunlap <gwd@xenproject.org>
 To: xen-devel@lists.xenproject.org
-Cc: Ross Lagerwall <ross.lagerwall@citrix.com>,
-	Jan Beulich <jbeulich@suse.com>,
+Cc: Jan Beulich <jbeulich@suse.com>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Jason Andryuk <jason.andryuk@amd.com>,
 	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v8 05/65] x86/svm: allocate VMCBs from the domain heap behind the vCPU state window
-Date: Wed,  2 Dec 2026 11:17:21 +0000
-Message-ID: <20261201-asi-hvm-v8-5-ccdab7ae3032@xenproject.org>
+Subject: [PATCH v8 06/65] x86/vmx: move the guest MSR load/save list off the xenheap
+Date: Wed,  2 Dec 2026 11:17:22 +0000
+Message-ID: <20261201-asi-hvm-v8-6-ccdab7ae3032@xenproject.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
@@ -69,275 +67,390 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VMCB holds the full guest register save area, and lives on the
-xenheap.  Move it to the domain heap and map it at a fixed slot in the
-owning vCPU's state window.  Hardware is unaffected: VMRUN, VMLOAD and
-VMSAVE address the VMCB physically, and vmcb_pa now derives from the
-page rather than from virt_to_maddr() on a directmap VA.
+The guest MSR load/save list holds guest MSR values (SPEC_CTRL, LBR,
+PT, vPMU global control, and EFER on hardware without dedicated
+controls), and lives on the xenheap.  Move the page to the domain heap
+and map it at its fixed slot in the owning vCPU's state window.
+Hardware is unaffected: the VMCS MSR-area pointers hold the physical
+address, now derived from the page rather than from virt_to_maddr() on
+a directmap VA.
 
-A vCPU can have two VMCBs: the primary (nv_n1vmcx) and the nested L2
-one (nv_n2vmcx).  Both move, taking the first two slots in the window
-stride.  The nested code's swapping of svm->vmcb / svm->vmcb_pa
-between the two works unchanged, now swapping between two window VAs.
-free_vmcb() takes a VMCB out of the window with unmap_vcpu_state()
-before freeing the page: the window is in the per-domain area that all
+The host MSR load list is left on the xenheap: it holds Xen's own
+exit-time values, not guest data, so relocating it would serve no
+isolation purpose.
+
+The window VA is for use in the owning vCPU's context only.  Almost
+all accesses have v == current and keep going through vmx->msr_area
+unchanged (the vmentry-path LBR fixups, the failed-vmentry dump, vPMU,
+and the MSR intercepts).  The remote accessors -- vmx_add_msr() /
+vmx_del_msr() from vCPU construction, policy updates and context
+load, and single-entry reads/writes from the HVM context save/load
+and get/set-reg paths, all of which already require the target vCPU
+to be paused -- dispatch through a transient mapping of the page,
+dropped with unmap_vcpu_state_page(), which also drops this CPU's
+translations of it:
+
+ * vmx_add_msr() and vmx_del_msr() map internally around their
+   search/insert/remove.
+
+ * vmx_read_guest_msr(), vmx_read_guest_loadonly_msr() and
+   vmx_write_guest_msr() move out of line and do the same, via
+   vmx_find_msr_in(), the existing lookup parameterised on the mapped
+   area.  vmx_find_msr() itself is unchanged for its remaining
+   callers, which all run in current context and dereference the
+   returned pointer through the window.
+
+vmx_destroy_vmcs() takes the page out of the window before freeing it,
+with unmap_vcpu_state(): the window is in the per-domain area that all
 its domain's vCPUs share, which outlives a vCPU whose creation fails.
 
-The window VA is for use in the owning vCPU's context only.
-SVM_MAP_VMCB() and SVM_MAP_VMCB_ONE() return it for v == current, and
-a transient map_domain_page() mapping otherwise, which SVM_UNMAP_VMCB()
-drops with unmap_vcpu_state_page(), along with this CPU's translations
-of it.  svm_ctxt_switch_to() no longer touches the VMCB, as it runs
-before write_ptbase(); svm_ctxt_switch_from() keeps dereferencing the
-window VA, as the outgoing page tables are still loaded at that point.
-svm_asm_do_resume() reads the VMCB's interrupt shadow through the
-window VA just before VMRUN, with the vCPU's own page tables loaded.
+The new page pointer goes with the existing page_info pointers after
+pi_desc rather than next to msr_area: struct pi_desc is 64-byte
+aligned, so inserting eight bytes ahead of it would have added 56
+bytes of padding, growing struct vmx_vcpu from 448 to 512 bytes and,
+via the union in struct arch_vcpu, every struct vcpu by 64 bytes
+(x86_64 defconfig).
 
 Assisted-by: Claude Code:claude-fable-5, Claude Code:claude-opus-5-5
 Signed-off-by: George Dunlap <gwd@xenproject.org>
 ---
-CC: Ross Lagerwall <ross.lagerwall@citrix.com>
-
 Changes in v7:
-- Rebase over "x86/svm: Drop 'struct' from the vmcb_struct type".
+- Retitle (was: "x86/vmx: move the guest MSR load/save list off
+  always-mapped memory"): on its own, the move takes the list off the
+  xenheap; the directmap still maps the domain-heap page.
 - Standalone on staging, without per-vCPU page tables or the sparse
-  directmap view: the message and two comments say that the window VA
-  is for use in the owning vCPU's context only, and need not be mapped
-  before write_ptbase(), as the domain's vCPUs share the window.
+  directmap view: the message and two comments in vmcs.h say that the
+  window VA is for use in the owning vCPU's context only, as the
+  domain's vCPUs share the window.
 
 Changes in v5:
-- Describe the mapping in terms of SVM_MAP_VMCB(), SVM_MAP_VMCB_ONE()
-  and SVM_UNMAP_VMCB(), which clears the pointer (George).
-- v4's 26/30, "x86/svm: clear the VMCB clean bits in
-  svm_ctxt_switch_from()", is dropped.  Ross's "x86/svm: Don't clear
-  clean bits on every context switch", now in staging as 69633efbca3c,
-  removes the clearing from svm_ctxt_switch_to() instead.
-- svm_asm_do_resume() now reads the VMCB through svm.vmcb (staging's
-  "x86/svm: Work around VMRUN's corruption of VMCB.INTR_SHADOW"); it
-  runs in the vCPU's own context, where the window VA is valid.
+- Map and unmap through VMX_MAP_MSR_AREA() and VMX_UNMAP_MSR_AREA(),
+  which clears the pointer (George).
 
 Changes in v4:
 - New in this version.
 ---
- xen/arch/x86/hvm/svm/nestedsvm.c |  8 +++---
- xen/arch/x86/hvm/svm/svm.c       | 10 ++++++++
- xen/arch/x86/hvm/svm/vmcb.c      | 43 ++++++++++++++++++++++----------
- xen/arch/x86/hvm/svm/vmcb.h      | 15 ++++++++---
- 4 files changed, 56 insertions(+), 20 deletions(-)
+ xen/arch/x86/hvm/vmx/vmcs.c             | 142 ++++++++++++++++++++++--
+ xen/arch/x86/include/asm/hvm/vmx/vmcs.h |  63 +++--------
+ 2 files changed, 147 insertions(+), 58 deletions(-)
 
-diff --git a/xen/arch/x86/hvm/svm/nestedsvm.c b/xen/arch/x86/hvm/svm/nestedsvm.c
-index b2166fc594..1051709ee4 100644
---- a/xen/arch/x86/hvm/svm/nestedsvm.c
-+++ b/xen/arch/x86/hvm/svm/nestedsvm.c
-@@ -71,10 +71,9 @@ int cf_check nsvm_vcpu_initialise(struct vcpu *v)
-         goto err;
-     memset(msrpm, 0x0, MSRPM_SIZE);
+diff --git a/xen/arch/x86/hvm/vmx/vmcs.c b/xen/arch/x86/hvm/vmx/vmcs.c
+index 8ec7ae7403..592722f1ca 100644
+--- a/xen/arch/x86/hvm/vmx/vmcs.c
++++ b/xen/arch/x86/hvm/vmx/vmcs.c
+@@ -1416,8 +1416,11 @@ static struct vmx_msr_entry *locate_msr_entry(
+     return start;
+ }
  
--    nv->nv_n2vmcx = alloc_vmcb();
-+    nv->nv_n2vmcx = alloc_vmcb(v, VCPU_STATE_IDX_N2VMCB, &nv->nv_n2vmcx_pa);
-     if ( nv->nv_n2vmcx == NULL )
-         goto err;
--    nv->nv_n2vmcx_pa = virt_to_maddr(nv->nv_n2vmcx);
+-struct vmx_msr_entry *vmx_find_msr(const struct vcpu *v, uint32_t msr,
+-                                   enum vmx_msr_list_type type)
++/* As vmx_find_msr(), but reaching the guest MSR area through @area. */
++static struct vmx_msr_entry *vmx_find_msr_in(const struct vcpu *v,
++                                             struct vmx_msr_entry *area,
++                                             uint32_t msr,
++                                             enum vmx_msr_list_type type)
+ {
+     const struct vmx_vcpu *vmx = &v->arch.hvm.vmx;
+     struct vmx_msr_entry *start = NULL, *ent, *end;
+@@ -1435,11 +1438,11 @@ struct vmx_msr_entry *vmx_find_msr(const struct vcpu *v, uint32_t msr,
+         break;
  
-     return 0;
+     case VMX_MSR_GUEST:
+-        start    = vmx->msr_area;
++        start    = area;
+         break;
  
-@@ -95,7 +94,10 @@ void cf_check nsvm_vcpu_destroy(struct vcpu *v)
-      * of l1 vmcb page.
-      */
-     if ( nv->nv_n1vmcx )
+     case VMX_MSR_GUEST_LOADONLY:
+-        start    = vmx->msr_area;
++        start    = area;
+         substart = subend;
+         subend   = total;
+         break;
+@@ -1458,6 +1461,77 @@ struct vmx_msr_entry *vmx_find_msr(const struct vcpu *v, uint32_t msr,
+     return ((ent < end) && (ent->index == msr)) ? ent : NULL;
+ }
+ 
++struct vmx_msr_entry *vmx_find_msr(const struct vcpu *v, uint32_t msr,
++                                   enum vmx_msr_list_type type)
++{
++    ASSERT(v == current || type == VMX_MSR_HOST);
++
++    return vmx_find_msr_in(v, v->arch.hvm.vmx.msr_area, msr, type);
++}
++
++static struct vmx_msr_entry *vmx_msr_area_map(const struct vcpu *v)
++{
++    const struct vmx_vcpu *vmx = &v->arch.hvm.vmx;
++
++    if ( v == current || !vmx->msr_area )
++        return vmx->msr_area;
++
++    return map_domain_page(page_to_mfn(vmx->msr_area_pg));
++}
++
++static void vmx_msr_area_unmap(const struct vcpu *v,
++                               const struct vmx_msr_entry *area)
++{
++    if ( v != current && area )
++        unmap_vcpu_state_page(area);
++}
++
++#define VMX_MAP_MSR_AREA(v) vmx_msr_area_map(v)
++
++/* Drops the mapping of a guest MSR area and nullifies its pointer. */
++#define VMX_UNMAP_MSR_AREA(v, area) do {  \
++    vmx_msr_area_unmap(v, area);          \
++    (area) = NULL;                        \
++} while ( false )
++
++int vmx_read_guest_msr(const struct vcpu *v, uint32_t msr, uint64_t *val)
++{
++    struct vmx_msr_entry *area = VMX_MAP_MSR_AREA(v);
++    const struct vmx_msr_entry *ent =
++        area ? vmx_find_msr_in(v, area, msr, VMX_MSR_GUEST) : NULL;
++
++    *val = ent ? ent->data : 0;
++    VMX_UNMAP_MSR_AREA(v, area);
++
++    return ent ? 0 : -ESRCH;
++}
++
++int vmx_read_guest_loadonly_msr(const struct vcpu *v, uint32_t msr,
++                                uint64_t *val)
++{
++    struct vmx_msr_entry *area = VMX_MAP_MSR_AREA(v);
++    const struct vmx_msr_entry *ent =
++        area ? vmx_find_msr_in(v, area, msr, VMX_MSR_GUEST_LOADONLY) : NULL;
++
++    *val = ent ? ent->data : 0;
++    VMX_UNMAP_MSR_AREA(v, area);
++
++    return ent ? 0 : -ESRCH;
++}
++
++int vmx_write_guest_msr(struct vcpu *v, uint32_t msr, uint64_t val)
++{
++    struct vmx_msr_entry *area = VMX_MAP_MSR_AREA(v);
++    struct vmx_msr_entry *ent =
++        area ? vmx_find_msr_in(v, area, msr, VMX_MSR_GUEST) : NULL;
++
++    if ( ent )
++        ent->data = val;
++    VMX_UNMAP_MSR_AREA(v, area);
++
++    return ent ? 0 : -ESRCH;
++}
++
+ int vmx_add_msr(struct vcpu *v, uint32_t msr, uint64_t val,
+                 enum vmx_msr_list_type type)
+ {
+@@ -1503,13 +1577,38 @@ int vmx_add_msr(struct vcpu *v, uint32_t msr, uint64_t val,
+     {
+         paddr_t addr;
+ 
+-        if ( (*ptr = alloc_xenheap_page()) == NULL )
++        if ( type == VMX_MSR_HOST )
+         {
+-            rc = -ENOMEM;
+-            goto out;
++            if ( (*ptr = alloc_xenheap_page()) == NULL )
++            {
++                rc = -ENOMEM;
++                goto out;
++            }
++
++            addr = virt_to_maddr(*ptr);
+         }
++        else
++        {
++            struct page_info *pg = alloc_domheap_page(v->domain,
++                                                      MEMF_no_owner);
++            mfn_t mfn;
+ 
+-        addr = virt_to_maddr(*ptr);
++            if ( pg == NULL )
++            {
++                rc = -ENOMEM;
++                goto out;
++            }
++
++            mfn = page_to_mfn(pg);
++            clear_domain_page(mfn);
++            populate_perdomain_mapping(v,
++                                       VCPU_STATE_ADDR(v,
++                                                       VCPU_STATE_IDX_VMX_MSR),
++                                       &mfn, 1, __PAGE_HYPERVISOR_RW);
++            vmx->msr_area_pg = pg;
++            *ptr = (void *)VCPU_STATE_ADDR(v, VCPU_STATE_IDX_VMX_MSR);
++            addr = mfn_to_maddr(mfn);
++        }
+ 
+         switch ( type )
+         {
+@@ -1525,7 +1624,7 @@ int vmx_add_msr(struct vcpu *v, uint32_t msr, uint64_t val,
+         }
+     }
+ 
+-    start = *ptr;
++    start = type == VMX_MSR_HOST ? *ptr : VMX_MAP_MSR_AREA(v);
+     end   = start + total;
+     ent   = locate_msr_entry(start + substart, start + subend, msr);
+ 
+@@ -1565,6 +1664,8 @@ int vmx_add_msr(struct vcpu *v, uint32_t msr, uint64_t val,
+     rc = 0;
+ 
+  out:
++    if ( type != VMX_MSR_HOST )
++        VMX_UNMAP_MSR_AREA(v, start);
+     vmx_vmcs_exit(v);
+ 
+     return rc;
+@@ -1576,6 +1677,7 @@ int vmx_del_msr(struct vcpu *v, uint32_t msr, enum vmx_msr_list_type type)
+     struct vmx_msr_entry *start = NULL, *ent, *end;
+     unsigned int substart = 0, subend = vmx->msr_save_count;
+     unsigned int total = vmx->msr_load_count;
++    int rc = 0;
+ 
+     ASSERT(v == current || !vcpu_runnable(v));
+ 
+@@ -1605,11 +1707,17 @@ int vmx_del_msr(struct vcpu *v, uint32_t msr, enum vmx_msr_list_type type)
+     if ( !start )
+         return -ESRCH;
+ 
++    if ( type != VMX_MSR_HOST )
++        start = VMX_MAP_MSR_AREA(v);
++
+     end = start + total;
+     ent = locate_msr_entry(start + substart, start + subend, msr);
+ 
+     if ( (ent == end) || (ent->index != msr) )
+-        return -ESRCH;
 +    {
-         v->arch.hvm.svm.vmcb = nv->nv_n1vmcx;
-+        v->arch.hvm.svm.vmcb_pa = nv->nv_n1vmcx_pa;
++        rc = -ESRCH;
++        goto out;
 +    }
  
-     if ( svm->ns_cached_msrpm )
-     {
-@@ -113,7 +115,7 @@ void cf_check nsvm_vcpu_destroy(struct vcpu *v)
+     memmove(ent, ent + 1, sizeof(*ent) * (end - ent - 1));
  
-     if ( nv->nv_n2vmcx )
-     {
--        free_vmcb(nv->nv_n2vmcx);
-+        free_vmcb(v, VCPU_STATE_IDX_N2VMCB, nv->nv_n2vmcx_pa);
-         nv->nv_n2vmcx = NULL;
-         nv->nv_n2vmcx_pa = INVALID_PADDR;
-     }
-diff --git a/xen/arch/x86/hvm/svm/svm.c b/xen/arch/x86/hvm/svm/svm.c
-index 00fbf631ad..2f9ef2c392 100644
---- a/xen/arch/x86/hvm/svm/svm.c
-+++ b/xen/arch/x86/hvm/svm/svm.c
-@@ -265,6 +265,10 @@ static void cf_check svm_enable_msr_interception(struct domain *d, uint32_t msr)
+@@ -1632,7 +1740,11 @@ int vmx_del_msr(struct vcpu *v, uint32_t msr, enum vmx_msr_list_type type)
  
- static void svm_save_dr(struct vcpu *v)
- {
-+    /*
-+     * @v is the outgoing vCPU, whose page tables are still loaded: the
-+     * VMCB's window VA serves, although current has moved on.
-+     */
-     struct vmcb *vmcb = v->arch.hvm.svm.vmcb;
-     unsigned int flag_dr_dirty = v->arch.hvm.flag_dr_dirty;
+     vmx_vmcs_exit(v);
  
-@@ -939,6 +943,12 @@ static void cf_check svm_ctxt_switch_to(struct vcpu *v)
- {
-     int cpu = smp_processor_id();
- 
-+    /*
-+     * NB we cannot access the VMCB here: this runs before
-+     * write_ptbase(), so the incoming vCPU's state window need not
-+     * be reachable yet.
-+     */
+-    return 0;
++ out:
++    if ( type != VMX_MSR_HOST )
++        VMX_UNMAP_MSR_AREA(v, start);
 +
-     /*
-      * This is required, because VMRUN does consistency check and some of the
-      * DOM0 selectors are pointing to invalid GDT locations, and cause AMD
-diff --git a/xen/arch/x86/hvm/svm/vmcb.c b/xen/arch/x86/hvm/svm/vmcb.c
-index f90609198a..88a968ee57 100644
---- a/xen/arch/x86/hvm/svm/vmcb.c
-+++ b/xen/arch/x86/hvm/svm/vmcb.c
-@@ -6,6 +6,7 @@
-  *
-  */
++    return rc;
+ }
  
-+#include <xen/domain_page.h>
- #include <xen/init.h>
- #include <xen/keyhandler.h>
- #include <xen/lib.h>
-@@ -23,30 +24,40 @@
- #include "svm.h"
- #include "vmcb.h"
+ void vmx_set_eoi_exit_bitmap(struct vcpu *v, u8 vector)
+@@ -1829,7 +1941,13 @@ void vmx_destroy_vmcs(struct vcpu *v)
+     vmx_free_vmcs(vmx->vmcs_pa);
  
--struct vmcb *alloc_vmcb(void)
-+struct vmcb *alloc_vmcb(struct vcpu *v, unsigned int idx, paddr_t *pa)
- {
--    struct vmcb *vmcb;
-+    struct page_info *pg = alloc_domheap_page(v->domain, MEMF_no_owner);
-+    mfn_t mfn;
+     free_xenheap_page(v->arch.hvm.vmx.host_msr_area);
+-    free_xenheap_page(v->arch.hvm.vmx.msr_area);
++    if ( v->arch.hvm.vmx.msr_area_pg )
++    {
++        unmap_vcpu_state(v, VCPU_STATE_IDX_VMX_MSR, 1);
++        free_domheap_page(v->arch.hvm.vmx.msr_area_pg);
++        v->arch.hvm.vmx.msr_area_pg = NULL;
++        v->arch.hvm.vmx.msr_area = NULL;
++    }
+     free_xenheap_page(v->arch.hvm.vmx.msr_bitmap);
+ }
+ 
+diff --git a/xen/arch/x86/include/asm/hvm/vmx/vmcs.h b/xen/arch/x86/include/asm/hvm/vmx/vmcs.h
+index d0716e97d2..8ef07a7393 100644
+--- a/xen/arch/x86/include/asm/hvm/vmx/vmcs.h
++++ b/xen/arch/x86/include/asm/hvm/vmx/vmcs.h
+@@ -140,6 +140,10 @@ struct vmx_vcpu {
+      * context.  However, the data can be modified by toolstack/migration
+      * actions.  Remote access is only permitted for paused vcpus, and is
+      * protected under the domctl lock.
++     *
++     * The guest list is a domain-heap page (msr_area_pg, below) mapped at a
++     * fixed slot in the owning vCPU's state window: msr_area holds that
++     * window VA, for use in the owning vCPU's context only.
+      */
+     struct vmx_msr_entry *msr_area;
+     struct vmx_msr_entry *host_msr_area;
+@@ -185,6 +189,9 @@ struct vmx_vcpu {
+ 
+     struct page_info     *pml_pg;
+ 
++    /* Backing page of msr_area; see the comment there. */
++    struct page_info     *msr_area_pg;
 +
-+    ASSERT(idx < VCPU_STATE_NR_PAGES);
+     /* Bitmask of trapped CR4 bits. */
+     unsigned long        cr4_host_mask;
  
--    vmcb = alloc_xenheap_page();
--    if ( vmcb == NULL )
-+    if ( pg == NULL )
-     {
-         printk(XENLOG_WARNING "Warning: failed to allocate vmcb.\n");
-         return NULL;
-     }
- 
--    clear_page(vmcb);
--    return vmcb;
-+    mfn = page_to_mfn(pg);
-+    clear_domain_page(mfn);
-+    populate_perdomain_mapping(v, VCPU_STATE_ADDR(v, idx), &mfn, 1,
-+                               __PAGE_HYPERVISOR_RW);
-+    *pa = mfn_to_maddr(mfn);
-+
-+    return (struct vmcb *)VCPU_STATE_ADDR(v, idx);
+@@ -669,55 +676,19 @@ static inline int vmx_add_host_load_msr(struct vcpu *v, uint32_t msr,
+     return vmx_add_msr(v, msr, val, VMX_MSR_HOST);
  }
  
--void free_vmcb(struct vmcb *vmcb)
-+void free_vmcb(struct vcpu *v, unsigned int idx, paddr_t pa)
- {
--    free_xenheap_page(vmcb);
-+    ASSERT(idx < VCPU_STATE_NR_PAGES);
-+
-+    unmap_vcpu_state(v, idx, 1);
-+    free_domheap_page(maddr_to_page(pa));
- }
- 
- struct vmcb *svm_vmcb_map_one(const struct vcpu *v,
-                               struct vmcb *va, paddr_t pa)
- {
--    return va;
-+    return v == current ? va : map_domain_page(maddr_to_mfn(pa));
- }
- 
- struct vmcb *svm_vmcb_map(const struct vcpu *v)
-@@ -56,6 +67,8 @@ struct vmcb *svm_vmcb_map(const struct vcpu *v)
- 
- void svm_vmcb_unmap(const struct vcpu *v, const struct vmcb *vmcb)
- {
-+    if ( v != current )
-+        unmap_vcpu_state_page(vmcb);
- }
- 
- /* This function can directly access fields which are covered by clean bits. */
-@@ -219,26 +232,29 @@ int svm_create_vmcb(struct vcpu *v)
-     int rc;
- 
-     if ( (nv->nv_n1vmcx == NULL) &&
--         (nv->nv_n1vmcx = alloc_vmcb()) == NULL )
-+         (nv->nv_n1vmcx = alloc_vmcb(v, VCPU_STATE_IDX_VMCB,
-+                                     &nv->nv_n1vmcx_pa)) == NULL )
-     {
-         printk("Failed to create a new VMCB\n");
-         return -ENOMEM;
-     }
- 
-     svm->vmcb = nv->nv_n1vmcx;
-+    svm->vmcb_pa = nv->nv_n1vmcx_pa;
- 
-     vmcb = SVM_MAP_VMCB(v);
-     rc = construct_vmcb(v, vmcb);
-     SVM_UNMAP_VMCB(v, vmcb);
-     if ( rc != 0 )
-     {
--        free_vmcb(nv->nv_n1vmcx);
-+        free_vmcb(v, VCPU_STATE_IDX_VMCB, nv->nv_n1vmcx_pa);
-         nv->nv_n1vmcx = NULL;
-+        nv->nv_n1vmcx_pa = INVALID_PADDR;
-         svm->vmcb = NULL;
-+        svm->vmcb_pa = INVALID_PADDR;
-         return rc;
-     }
- 
--    svm->vmcb_pa = nv->nv_n1vmcx_pa = virt_to_maddr(svm->vmcb);
-     return 0;
- }
- 
-@@ -248,7 +264,7 @@ void svm_destroy_vmcb(struct vcpu *v)
-     struct svm_vcpu *svm = &v->arch.hvm.svm;
- 
-     if ( nv->nv_n1vmcx != NULL )
--        free_vmcb(nv->nv_n1vmcx);
-+        free_vmcb(v, VCPU_STATE_IDX_VMCB, nv->nv_n1vmcx_pa);
- 
-     if ( svm->msrpm != NULL )
-     {
-@@ -260,6 +276,7 @@ void svm_destroy_vmcb(struct vcpu *v)
-     nv->nv_n1vmcx = NULL;
-     nv->nv_n1vmcx_pa = INVALID_PADDR;
-     svm->vmcb = NULL;
-+    svm->vmcb_pa = INVALID_PADDR;
- }
- 
- static void svm_dump_sel(const char *name, const struct segment_register *s)
-diff --git a/xen/arch/x86/hvm/svm/vmcb.h b/xen/arch/x86/hvm/svm/vmcb.h
-index 070a44ff6c..6aaeb68507 100644
---- a/xen/arch/x86/hvm/svm/vmcb.h
-+++ b/xen/arch/x86/hvm/svm/vmcb.h
-@@ -536,12 +536,19 @@ struct vmcb {
-     uint64_t res18[291];
- };
- 
--struct vmcb *alloc_vmcb(void);
--void free_vmcb(struct vmcb *vmcb);
 +/*
-+ * VMCBs are domain-heap pages: hardware addresses them physically, and
-+ * Xen maps each one at a fixed slot in the owning vCPU's state window,
-+ * so the returned virtual address is for use in that vCPU's context only.
-+ * @idx is the VCPU_STATE_IDX_* slot to place the mapping in.
++ * Look an MSR up in the guest or host list of @v.  The returned pointer
++ * reaches the guest lists through the vCPU state window, so for those it
++ * is for use (and the call permitted) only in current context; the
++ * single-entry accessors below handle paused remote vCPUs.
 + */
-+struct vmcb *alloc_vmcb(struct vcpu *v, unsigned int idx, paddr_t *pa);
-+void free_vmcb(struct vcpu *v, unsigned int idx, paddr_t pa);
+ struct vmx_msr_entry *vmx_find_msr(const struct vcpu *v, uint32_t msr,
+                                    enum vmx_msr_list_type type);
  
- /*
-- * Access a VMCB of a vCPU that may not be current.  SVM_MAP_VMCB() takes
-- * the active VMCB, SVM_MAP_VMCB_ONE() a specific one.
-+ * Access a VMCB of a vCPU that may not be current: the window VA for
-+ * current, a transient mapping otherwise.  SVM_MAP_VMCB() takes the active
-+ * VMCB, SVM_MAP_VMCB_ONE() a specific one.
-  */
- struct vmcb *svm_vmcb_map_one(const struct vcpu *v,
-                               struct vmcb *va, paddr_t pa);
+-static inline int vmx_read_guest_msr(const struct vcpu *v, uint32_t msr,
+-                                     uint64_t *val)
+-{
+-    const struct vmx_msr_entry *ent = vmx_find_msr(v, msr, VMX_MSR_GUEST);
+-
+-    if ( !ent )
+-    {
+-        *val = 0;
+-        return -ESRCH;
+-    }
+-
+-    *val = ent->data;
+-
+-    return 0;
+-}
+-
+-static inline int vmx_read_guest_loadonly_msr(
+-    const struct vcpu *v, uint32_t msr, uint64_t *val)
+-{
+-    const struct vmx_msr_entry *ent =
+-        vmx_find_msr(v, msr, VMX_MSR_GUEST_LOADONLY);
+-
+-    if ( !ent )
+-    {
+-        *val = 0;
+-        return -ESRCH;
+-    }
+-
+-    *val = ent->data;
+-
+-    return 0;
+-}
+-
+-static inline int vmx_write_guest_msr(struct vcpu *v, uint32_t msr,
+-                                      uint64_t val)
+-{
+-    struct vmx_msr_entry *ent = vmx_find_msr(v, msr, VMX_MSR_GUEST);
+-
+-    if ( !ent )
+-        return -ESRCH;
+-
+-    ent->data = val;
+-
+-    return 0;
+-}
+-
++int vmx_read_guest_msr(const struct vcpu *v, uint32_t msr, uint64_t *val);
++int vmx_read_guest_loadonly_msr(const struct vcpu *v, uint32_t msr,
++                                uint64_t *val);
++int vmx_write_guest_msr(struct vcpu *v, uint32_t msr, uint64_t val);
+ 
+ /* MSR intercept bitmap infrastructure. */
+ enum vmx_msr_intercept_type {
 -- 
 2.56.0
 
