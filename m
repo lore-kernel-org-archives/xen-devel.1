@@ -2,35 +2,35 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3C3606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1489606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:26:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=1ckPLe5n
-Received: from list by lists.xenproject.org with outflank-mailman.1510032.1702767 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=LIbxc4Rj
+Received: from list by lists.xenproject.org with outflank-mailman.1510039.1702808 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiTi-0007ZB-Ok; Wed, 02 Dec 2026 11:26:26 +0000
+	id 1xYiTu-0001Ew-Rb; Wed, 02 Dec 2026 11:26:38 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510032.1702767; Wed, 02 Dec 2026 11:26:26 +0000
+Received: by outflank-mailman (output) from mailman id 1510039.1702808; Wed, 02 Dec 2026 11:26:38 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiTh-0007Vw-Hp; Wed, 02 Dec 2026 11:26:25 +0000
-Received: by outflank-mailman (input) for mailman id 1510032;
+	id 1xYiTs-00015S-Jq; Wed, 02 Dec 2026 11:26:36 +0000
+Received: by outflank-mailman (input) for mailman id 1510039;
  Wed, 02 Dec 2026 11:26:11 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiTS-0004Db-RT
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:10 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiTT-0004EB-3q
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:11 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiTS-00000006szJ-2ut7;
- Wed, 02 Dec 2026 11:26:10 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiTT-00000006t0P-07qd;
+ Wed, 02 Dec 2026 11:26:11 +0000
 Received: from [217.155.165.12]
  (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiMT-0000000HXHL-31AX;
- Wed, 02 Dec 2026 11:18:58 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiMv-0000000HXHL-2gcG;
+ Wed, 02 Dec 2026 11:19:26 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -40,25 +40,27 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=Kg6LNB6wBvZy6WoYziffTKhKYuUrGfViBP7NtGyGs/M=; b=1ckPLe5n2HZyr5b30QA5yToDow
-	dKlvvUTfWVlmqDuxbuS7XxsXFVBlg3qwVN4GEXeIyhRiyuv3SAQdFH1nkSakiyw/2dmrYUJFQtOzx
-	t2ULvAtKBXih5Bfu2zdcVxTlP0o//A8zkTNghGApBoCzGCFWVITIGZvYWDihphkvBTx0=;
+	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
+	bh=UskwA6lHiNHONz0lTZX1jVkHd0RsNmTimnzgNU+Ct1E=; b=LIbxc4RjrJc5jON3/njg7cWoT6
+	T1n/nawo9Y0bYRxq7GEKc1ZjCP9htypbyTZFsG160Hyssucfrs4VcPdyuVaE3jQ+Qfc6HqUshH0rz
+	T6sfbzNqSIdtw35fTpOqLBVhZtsocH2r6mUQHU4axG1Lz8xV62SUhpUuYLM18W9frFEg=;
 From: George Dunlap <gwd@xenproject.org>
 To: xen-devel@lists.xenproject.org
-Cc: Jan Beulich <jbeulich@suse.com>,
+Cc: Roger Pau Monne <roger.pau@citrix.com>,
+	Jan Beulich <jbeulich@suse.com>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
 	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v8 30/65] x86/mm: let Xen's page-table walker operate on a given root
-Date: Wed,  2 Dec 2026 11:17:46 +0000
-Message-ID: <20261201-asi-hvm-v8-30-ccdab7ae3032@xenproject.org>
+Subject: [PATCH v8 56/65] x86/mm: write shadow stack tokens for the address the stack is used at
+Date: Wed,  2 Dec 2026 11:18:12 +0000
+Message-ID: <20261201-asi-hvm-v8-56-ccdab7ae3032@xenproject.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -67,275 +69,95 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-map_pages_to_xen() and modify_xen_mappings() maintain Xen's own
-mappings, walking from idle_pg_table, whose Xen slots every other root
-page-table copies.  A later patch introduces a second, sparse directmap
-hierarchy: page tables for the directmap virtual address range that some
-guest contexts use in place of idle_pg_table's.  It needs the same
-maintenance at the same virtual addresses.
+From: Roger Pau Monne <roger.pau@citrix.com>
 
-Give virt_to_xen_l{3,2,1}e() the L4 to walk from, and move the bodies of
-map_pages_to_xen() and modify_xen_mappings() into map_pages_in() and
-modify_mappings_in(), which take the root as well.  The public functions
-pass idle_pg_table.  The EFI runtime-services page-tables mirror
-idle_pg_table's L4 entries only, so a newly allocated L3 is propagated
-to them only when the root is idle_pg_table.
+A supervisor shadow stack token holds the linear address it is used at.
+On entry to Xen from a guest, and when an IST vector switches stacks,
+the CPU takes SSP from MSR_PL0_SSP or from the interrupt SSP table, and
+before it uses the shadow stack there, checks that the token at that
+address contains the address itself, with the busy bit clear.  SETSSBSY,
+on the SYSCALL and SYSENTER paths, checks it the same way.  So a token
+must name the address its stack is used at, which need not be the
+address memguard_guard_stack() writes it through.
 
-map_pages_in() and modify_mappings_in() free page-table pages through
-free_pagetable_in(), which takes the root too and for now only calls
-free_xen_pagetable().
+The two are the same today: a stack is used at its directmap address.
+But soon we'll want to make it possible for these to differ.
 
-TLB flushing is unaffected: flushes are by virtual address and go to
-every online CPU, which covers both hierarchies.
+Give write_sss_token() the address the token is used at, separately
+from the pointer it writes through.  No functional change.
 
-No functional change.
-
-Assisted-by: Claude Code:claude-opus-5-5
+Signed-off-by: Roger Pau Monné <roger.pau@citrix.com>
+Assisted-by: Claude Code:claude-fable-5, Claude Code:claude-opus-4-8, Claude Code:claude-opus-5-5
 Signed-off-by: George Dunlap <gwd@xenproject.org>
 ---
-Changes in v5:
-- Free page-table pages through free_pagetable_in(), for now a plain
-  wrapper, split out of "x86/mm: build and maintain a sparse view of the
-  directmap".
-
-Changes in v4:
-- Message: name the second hierarchy as sparse; flushes reach every CPU
-  (Roger).
-
-Changes in v3:
+Changes in v8:
 - New in this version.
+
+Changes since previously posted version ("x86: adventures in Address Space Isolation", v2):
+- Split out of "x86/mm: switch to a per-CPU mapped stack when using
+  ASI" (now "x86/mm: run every CPU on a per-CPU stack address"):
+  write_sss_token()'s separate address alone, without
+  memguard_guard_stack() taking a CPU.
 ---
- xen/arch/x86/mm.c | 78 ++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 56 insertions(+), 22 deletions(-)
+ xen/arch/x86/mm.c | 24 ++++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
 diff --git a/xen/arch/x86/mm.c b/xen/arch/x86/mm.c
-index 1f6bd75c89..20e626337c 100644
+index be429a174f..51f11d8a39 100644
 --- a/xen/arch/x86/mm.c
 +++ b/xen/arch/x86/mm.c
-@@ -5247,13 +5247,14 @@ static DEFINE_SPINLOCK(map_pgdir_lock);
+@@ -6797,17 +6797,20 @@ void free_pervcpu_mappings(struct vcpu *v)
+     free_perdomain_l3(l3pg);
+ }
  
- /*
-  * For virt_to_xen_lXe() functions, they take a linear address and return a
-- * pointer to Xen's LX entry. Caller needs to unmap the pointer.
-+ * pointer to Xen's LX entry in the page-table hierarchy rooted at @root
-+ * (idle_pg_table for Xen's own mappings).  Caller needs to unmap the pointer.
-  */
--static l3_pgentry_t *virt_to_xen_l3e(unsigned long v)
-+static l3_pgentry_t *virt_to_xen_l3e(l4_pgentry_t *root, unsigned long v)
+-static void write_sss_token(unsigned long *ptr)
++static void write_sss_token(unsigned long *ptr, unsigned long va)
  {
-     l4_pgentry_t *pl4e;
+     /*
+      * A supervisor shadow stack token is its own linear address, with the
+-     * busy bit (0) clear.
++     * busy bit (0) clear: @va is the address the token is used at.
+      */
+-    *ptr = (unsigned long)ptr;
++    *ptr = va;
+ }
  
--    pl4e = &idle_pg_table[l4_table_offset(v)];
-+    pl4e = &root[l4_table_offset(v)];
-     if ( !(l4e_get_flags(*pl4e) & _PAGE_PRESENT) )
++/* Guard a xenheap stack, at @p, which is also the address it is used at. */
+ void memguard_guard_stack(void *p)
+ {
++    unsigned long va = (unsigned long)p;
++
+     ASSERT(opt_fred >= 0); /* Confirm that FRED-ness has been resolved */
+ 
+     /*
+@@ -6818,17 +6821,22 @@ void memguard_guard_stack(void *p)
+      */
+     if ( IS_ENABLED(CONFIG_XEN_SHSTK) && !opt_fred )
      {
-         bool locking = system_state > SYS_STATE_boot;
-@@ -5269,7 +5270,8 @@ static l3_pgentry_t *virt_to_xen_l3e(unsigned long v)
-             l4_pgentry_t l4e = l4e_from_mfn(l3mfn, __PAGE_HYPERVISOR);
+-        write_sss_token(p + (IST_MCE * IST_SHSTK_SIZE) - 8);
+-        write_sss_token(p + (IST_NMI * IST_SHSTK_SIZE) - 8);
+-        write_sss_token(p + (IST_DB  * IST_SHSTK_SIZE) - 8);
+-        write_sss_token(p + (IST_DF  * IST_SHSTK_SIZE) - 8);
++        write_sss_token(p + (IST_MCE * IST_SHSTK_SIZE) - 8,
++                        va + (IST_MCE * IST_SHSTK_SIZE) - 8);
++        write_sss_token(p + (IST_NMI * IST_SHSTK_SIZE) - 8,
++                        va + (IST_NMI * IST_SHSTK_SIZE) - 8);
++        write_sss_token(p + (IST_DB  * IST_SHSTK_SIZE) - 8,
++                        va + (IST_DB  * IST_SHSTK_SIZE) - 8);
++        write_sss_token(p + (IST_DF  * IST_SHSTK_SIZE) - 8,
++                        va + (IST_DF  * IST_SHSTK_SIZE) - 8);
+     }
+     map_pages_to_xen((unsigned long)p, virt_to_mfn(p), 1, PAGE_HYPERVISOR_SHSTK);
  
-             l4e_write(pl4e, l4e);
--            efi_update_l4_pgtable(l4_table_offset(v), l4e);
-+            if ( root == idle_pg_table )
-+                efi_update_l4_pgtable(l4_table_offset(v), l4e);
-             l3mfn = INVALID_MFN;
-         }
-         if ( locking )
-@@ -5280,11 +5282,11 @@ static l3_pgentry_t *virt_to_xen_l3e(unsigned long v)
-     return map_l3t_from_l4e(*pl4e) + l3_table_offset(v);
+     /* Primary Shadow Stack.  1x 4k in stack page 5. */
+     p += PRIMARY_SHSTK_SLOT * PAGE_SIZE;
++    va += PRIMARY_SHSTK_SLOT * PAGE_SIZE;
+     if ( IS_ENABLED(CONFIG_XEN_SHSTK) && !opt_fred )
+-        write_sss_token(p + PAGE_SIZE - 8);
++        write_sss_token(p + PAGE_SIZE - 8, va + PAGE_SIZE - 8);
+ 
+     map_pages_to_xen((unsigned long)p, virt_to_mfn(p), 1, PAGE_HYPERVISOR_SHSTK);
  }
- 
--static l2_pgentry_t *virt_to_xen_l2e(unsigned long v)
-+static l2_pgentry_t *virt_to_xen_l2e(l4_pgentry_t *root, unsigned long v)
- {
-     l3_pgentry_t *pl3e, l3e;
- 
--    pl3e = virt_to_xen_l3e(v);
-+    pl3e = virt_to_xen_l3e(root, v);
-     if ( !pl3e )
-         return NULL;
- 
-@@ -5318,11 +5320,11 @@ static l2_pgentry_t *virt_to_xen_l2e(unsigned long v)
-     return map_l2t_from_l3e(l3e) + l2_table_offset(v);
- }
- 
--static l1_pgentry_t *virt_to_xen_l1e(unsigned long v)
-+static l1_pgentry_t *virt_to_xen_l1e(l4_pgentry_t *root, unsigned long v)
- {
-     l2_pgentry_t *pl2e, l2e;
- 
--    pl2e = virt_to_xen_l2e(v);
-+    pl2e = virt_to_xen_l2e(root, v);
-     if ( !pl2e )
-         return NULL;
- 
-@@ -5398,7 +5400,7 @@ mfn_t xen_map_to_mfn(unsigned long va)
-     bool locking = system_state > SYS_STATE_boot;
-     unsigned int l2_offset = l2_table_offset(va);
-     unsigned int l1_offset = l1_table_offset(va);
--    const l3_pgentry_t *pl3e = virt_to_xen_l3e(va);
-+    const l3_pgentry_t *pl3e = virt_to_xen_l3e(idle_pg_table, va);
-     const l2_pgentry_t *pl2e = NULL;
-     const l1_pgentry_t *pl1e = NULL;
-     struct page_info *l3page;
-@@ -5438,7 +5440,21 @@ mfn_t xen_map_to_mfn(unsigned long va)
-     return ret;
- }
- 
--int map_pages_to_xen(
-+/*
-+ * Free a page-table page that the hierarchy rooted at @root has stopped
-+ * using.
-+ */
-+static void free_pagetable_in(const l4_pgentry_t *root, mfn_t mfn)
-+{
-+    free_xen_pagetable(mfn);
-+}
-+
-+/*
-+ * map_pages_to_xen() in the hierarchy rooted at @root: idle_pg_table's, or
-+ * another hierarchy sharing its virtual addresses.
-+ */
-+static int map_pages_in(
-+    l4_pgentry_t *root,
-     unsigned long virt,
-     mfn_t mfn,
-     unsigned long nr_mfns,
-@@ -5489,7 +5505,7 @@ int map_pages_to_xen(
-         UNMAP_DOMAIN_PAGE(pl3e);
-         UNMAP_DOMAIN_PAGE(pl2e);
- 
--        pl3e = virt_to_xen_l3e(virt);
-+        pl3e = virt_to_xen_l3e(root, virt);
-         if ( !pl3e )
-             goto out;
- 
-@@ -5542,10 +5558,10 @@ int map_pages_to_xen(
-                         ol2e = l2t[i];
-                         if ( (l2e_get_flags(ol2e) & _PAGE_PRESENT) &&
-                              !(l2e_get_flags(ol2e) & _PAGE_PSE) )
--                            free_xen_pagetable(l2e_get_mfn(ol2e));
-+                            free_pagetable_in(root, l2e_get_mfn(ol2e));
-                     }
-                     unmap_domain_page(l2t);
--                    free_xen_pagetable(l3e_get_mfn(ol3e));
-+                    free_pagetable_in(root, l3e_get_mfn(ol3e));
-                 }
-             }
- 
-@@ -5613,7 +5629,7 @@ int map_pages_to_xen(
-             free_xen_pagetable(l2mfn);
-         }
- 
--        pl2e = virt_to_xen_l2e(virt);
-+        pl2e = virt_to_xen_l2e(root, virt);
-         if ( !pl2e )
-             goto out;
- 
-@@ -5643,7 +5659,7 @@ int map_pages_to_xen(
-                         flush_flags(l1e_get_flags(l1t[i]));
-                     flush_area(virt, flush_flags);
-                     unmap_domain_page(l1t);
--                    free_xen_pagetable(l2e_get_mfn(ol2e));
-+                    free_pagetable_in(root, l2e_get_mfn(ol2e));
-                 }
-             }
- 
-@@ -5658,7 +5674,7 @@ int map_pages_to_xen(
-             /* Normal page mapping. */
-             if ( !(l2e_get_flags(*pl2e) & _PAGE_PRESENT) )
-             {
--                pl1e = virt_to_xen_l1e(virt);
-+                pl1e = virt_to_xen_l1e(root, virt);
-                 if ( pl1e == NULL )
-                     goto out;
-             }
-@@ -5775,7 +5791,7 @@ int map_pages_to_xen(
-                     flush_area(virt - PAGE_SIZE,
-                                FLUSH_TLB_GLOBAL |
-                                FLUSH_ORDER(PAGETABLE_ORDER));
--                    free_xen_pagetable(l2e_get_mfn(ol2e));
-+                    free_pagetable_in(root, l2e_get_mfn(ol2e));
-                 }
-                 else if ( locking )
-                     spin_unlock(&map_pgdir_lock);
-@@ -5822,7 +5838,7 @@ int map_pages_to_xen(
-                 flush_area(virt - PAGE_SIZE,
-                            FLUSH_TLB_GLOBAL |
-                            FLUSH_ORDER(2*PAGETABLE_ORDER));
--                free_xen_pagetable(l3e_get_mfn(ol3e));
-+                free_pagetable_in(root, l3e_get_mfn(ol3e));
-             }
-             else if ( locking )
-                 spin_unlock(&map_pgdir_lock);
-@@ -5843,6 +5859,15 @@ int map_pages_to_xen(
-     return rc;
- }
- 
-+int map_pages_to_xen(
-+    unsigned long virt,
-+    mfn_t mfn,
-+    unsigned long nr_mfns,
-+    pte_attr_t flags)
-+{
-+    return map_pages_in(idle_pg_table, virt, mfn, nr_mfns, flags);
-+}
-+
- int __init populate_pt_range(unsigned long virt, unsigned long nr_mfns)
- {
-     return map_pages_to_xen(virt, INVALID_MFN, nr_mfns, MAP_SMALL_PAGES);
-@@ -5859,8 +5884,12 @@ int __init populate_pt_range(unsigned long virt, unsigned long nr_mfns)
-  * flags are ignored.
-  *
-  * It is an error to call with present flags over an unpopulated range.
-+ *
-+ * modify_mappings_in() does so in the hierarchy rooted at @root, as
-+ * map_pages_in() does.
-  */
--int modify_xen_mappings(unsigned long s, unsigned long e, pte_attr_t nf)
-+static int modify_mappings_in(l4_pgentry_t *root, unsigned long s,
-+                              unsigned long e, pte_attr_t nf)
- {
-     bool locking = system_state > SYS_STATE_boot;
-     l3_pgentry_t *pl3e = NULL;
-@@ -5887,7 +5916,7 @@ int modify_xen_mappings(unsigned long s, unsigned long e, pte_attr_t nf)
-         UNMAP_DOMAIN_PAGE(pl2e);
-         UNMAP_DOMAIN_PAGE(pl3e);
- 
--        pl3e = virt_to_xen_l3e(v);
-+        pl3e = virt_to_xen_l3e(root, v);
-         if ( !pl3e )
-             goto out;
- 
-@@ -6070,7 +6099,7 @@ int modify_xen_mappings(unsigned long s, unsigned long e, pte_attr_t nf)
-                 if ( locking )
-                     spin_unlock(&map_pgdir_lock);
-                 flush_area(NULL, FLUSH_TLB_GLOBAL); /* flush before free */
--                free_xen_pagetable(l1mfn);
-+                free_pagetable_in(root, l1mfn);
-             }
-             else if ( locking )
-                 spin_unlock(&map_pgdir_lock);
-@@ -6114,7 +6143,7 @@ int modify_xen_mappings(unsigned long s, unsigned long e, pte_attr_t nf)
-                 if ( locking )
-                     spin_unlock(&map_pgdir_lock);
-                 flush_area(NULL, FLUSH_TLB_GLOBAL); /* flush before free */
--                free_xen_pagetable(l2mfn);
-+                free_pagetable_in(root, l2mfn);
-             }
-             else if ( locking )
-                 spin_unlock(&map_pgdir_lock);
-@@ -6138,6 +6167,11 @@ int modify_xen_mappings(unsigned long s, unsigned long e, pte_attr_t nf)
- 
- #undef flush_area
- 
-+int modify_xen_mappings(unsigned long s, unsigned long e, pte_attr_t nf)
-+{
-+    return modify_mappings_in(idle_pg_table, s, e, nf);
-+}
-+
- int destroy_xen_mappings(unsigned long s, unsigned long e)
- {
-     return modify_xen_mappings(s, e, _PAGE_NONE);
 -- 
 2.56.0
 
