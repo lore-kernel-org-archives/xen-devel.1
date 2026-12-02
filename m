@@ -2,46 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B77606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:11:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6234606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 06:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzKtxA6r
-Received: from list by lists.xenproject.org with outflank-mailman.1509248.1701960 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=e7fbPvi5
+Received: from list by lists.xenproject.org with outflank-mailman.1509308.1701975 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYdYi-0007Sy-Sc; Wed, 02 Dec 2026 06:11:16 +0000
+	id 1xYdZk-0008N6-9U; Wed, 02 Dec 2026 06:12:20 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1509248.1701960; Wed, 02 Dec 2026 06:11:16 +0000
+Received: by outflank-mailman (output) from mailman id 1509308.1701975; Wed, 02 Dec 2026 06:12:20 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYdYi-0007SR-OY; Wed, 02 Dec 2026 06:11:16 +0000
-Received: by outflank-mailman (input) for mailman id 1509248;
- Wed, 02 Dec 2026 03:17:12 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xYdZk-0008Mz-5z; Wed, 02 Dec 2026 06:12:20 +0000
+Received: by outflank-mailman (input) for mailman id 1509308;
+ Wed, 02 Dec 2026 04:42:18 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <ericcurtin17@gmail.com>) id 1xYaqG-00062c-5m
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 03:17:12 +0000
+ (envelope-from <chenaibing@cmss.chinamobile.com>) id 1xYcAb-0002rs-34
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 04:42:18 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYaqF-009gat-2t
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 04:17:11 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xYcAZ-00EYGS-8d
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 05:42:15 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <ericcurtin17@gmail.com>)
- id 6b0f8d42-bab6-0a2a0a5309dd-0a2a4507a1ba-22
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 04:17:11 +0100
-Received: from [209.85.221.53] (helo=mail-wr1-f53.google.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <ericcurtin17@gmail.com>)
- id 6b0f8db6-b4ea-0a2a45070019-d155dd35ad74-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 04:17:11 +0100
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4a9be758734so7949245f8f.1
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 19:17:10 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 19:17:09 -0800 (PST)
+ (envelope-from <chenaibing@cmss.chinamobile.com>)
+ id 6b0fa180-bab6-0a2a0a5309dd-0a2a450be750-26
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 05:42:09 +0100
+Received: from [111.22.67.137] (helo=cmccmta4.chinamobile.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTP (eXpurgate 4.57.1)
+ (envelope-from <chenaibing@cmss.chinamobile.com>)
+ id 6b0fa19f-b7e8-0a2a450b0019-6f164389f44e-1
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 05:42:07 +0100
+Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
+ by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b0fa19d980-2c733;
+ Wed, 02 Dec 2026 12:42:05 +0800 (CST)
+Received: from FHD-W7400297 (unknown[10.55.1.70])
+ by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b0fa19cef7-37ad3;
+ Wed, 02 Dec 2026 12:42:05 +0800 (CST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,128 +48,90 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=default header.d=cmss.chinamobile.com header.i="@cmss.chinamobile.com" header.h="From:Subject:Message-ID:To:Cc:MIME-Version"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181430; x=1796786230; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mZQVyr58FLeZrJT4c2eA1afU4lT521vudEi1NTFyPk4=;
-        b=AzKtxA6rkZz+uffOIP5XEVbUbVKYxZalOAtGmGe3evNQMlmijFkOtBemlSRjvigQr7
-         h665ICMVUm7UIm8MN4oPg1D3Ok3hiR1suWKZ5Jl1FBXXso3q6KDN8oVUAgbPttO4Zdrw
-         7beFoKyqhaH0BESb+JGa4qSltVKWitcefR0WJ95wwrJuuh+06riXFwU/YpnyAHBl5bB7
-         GtiK3iP1a3X26l2LGWO6um00cvvI1VfPjnz3llG5qPXSsOFz59S0g19n5zVtRE1761vQ
-         La3McIxVKZMV26bUdBvE0QRPhpcogjDat7BG3FloD2EzQJ9Qu5U+jozFaqehqwiRQpnM
-         mU4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181430; x=1796786230;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mZQVyr58FLeZrJT4c2eA1afU4lT521vudEi1NTFyPk4=;
-        b=ZqsxpLblc9uTjwMkAyj1dXKnwP2S00wE0LdJDWBo6iT+3pgcCiAkODcxmRVWLm4xJc
-         iRieWCJVPBJ0r4rzVWnCWmiOX9vsUsdpdg28uUAwGT2FJqwY8LGg6XMztInMVjA3uI8k
-         8MjhuLr2AKYvcQEeGv+CF6l7eIK1P95W8J6R9RZ1kWCDuF0+kPKWmCo6lTQ+y/tM0amA
-         NSR/DUGYn+P34xxrLDZIPnAY/dnXG4DTj/VIwuuS2m0SBJrtmyI2FIGAmMoFboZOOVFZ
-         kxTgZqmKG2dGbFBRKg2kPZtcZARwvAs+RhHASzyYKTYVWUD/z7UddmsBzGmN28YN3tq5
-         NzmQ==
-X-Forwarded-Encrypted: i=1; AL+hErHm9W0+0BUN4xVtCBdOhANf+K0kPPOmK1HgRsvjiaVR5CG3Qw5cSCwdpITmf4kau//BnxDwhmINmHQ=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z+woEFNQc1s630dBT6fpsA/MLmlVyCh4rlqYTGLRYbtse9qWYXk
-	IUJn2DTU7iOCQbEeYDVm5lefRMiYATkzB3VI6iEp9SEAfXpmdUG+RqjD8AEUqU6RaU4klgzV
-X-Gm-Gg: AZFdTZfMdYU1dHUuUfpE3+1isGWeppg5dPa/IH0vdBj90r+qCd3uvyg//oaBqv603v1
-	d73bXuJTgJ8XvgYK6CqBwY8vs5bW3KOGm1aN/oJR8paUO7GjmuJYQlIreyKvXXnMd0z5lwutzXc
-	YANJiGfCkn88xDxkBQ/T93wZ7Q1SgWnthK4oo9KbatNNyXov0Y6s+lmFphQBcO+ZTSdTaCXZpWg
-	3WGNhJ7DVOoavFIygZIarMih9q8n4BXxvPIyw/iOUaYSnUUIaYHthxW1k2wjNvvYJwvf9w39OUt
-	WAFAPEA1Z61vwwBRaVa1SyHYOMktzUmDKJ5OJ+Wo5lX7fPHRjJEeibnPu58UZ3FToLJ91Y8zWdy
-	zcS5YUSuxDPUvSkW6UKY/pne2uwic2BI6SRX+aeKXDRM6WtW9eQPOrGShkyjLap25zTIPt4HoFI
-	ODlFKYqq9fYn/i3GfmQgcBNo/ujNjGAq2Zt0hMHC/f0J36HKKQMLuRMtC/n7DfMvbpNpyIITpzc
-	0orvjPvx3n71UsSLJd+evMswpG9a4lSxOoIsQW2D/Cd9837EPrDS59lpa/4CMKRUWdykaQMLJDz
-	UfDHPtlbT3ku9qI+F76GIJ+mCwWwxK7HSQ7Ukg==
-X-Received: by 2002:a05:6000:2902:b0:4ba:e268:831a with SMTP id ffacd0b85a97d-4bae2688342mr49340793f8f.6.1796181430419;
-        Tue, 01 Dec 2026 19:17:10 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	xen-devel@lists.xenproject.org,
-	linux-block@vger.kernel.org
-Subject: [RFC PATCH v2 06/13] xen/blkback: Size indirect_pages for the largest page size
-Date: Wed,  2 Dec 2026 03:16:27 +0000
-Message-ID: <20261202031647.1690622-7-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
-References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=e7fbPvi5rAI3UB2PfhabjVAC5sECmq+WcIyEwG7L2Zl7vf/w/yIk08/vP2yLxES3pmj6SVpNLvJMR
+	 Rqf4XjR9/WnbTi2f/iCCwLwePuurFl7KKb4SSyB0FCLd0VIYfBkVucLRDwL9Q7T52XPKw0gHFKctj8
+	 7c4wtkucsFNEGJg0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+X-RM-TRANSID:2ee86b0fa19d980-2c733
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+X-RM-TRANSID:2ee46b0fa19cef7-37ad3
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Wei Liu <wei.liu@kernel.org>,
+	Paul Durrant <paul@xen.org>
+Cc: xen-devel@lists.xenproject.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next] xen-netback: size the queue name for multi-digit ids
+Date: Wed,  2 Dec 2026 12:42:03 +0800
+Message-ID: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-ef75cf/1796181431-348C9AE4-49A6F3EF/0/0
+X-purgate-ID: tlsNG-42698a/1796186529-A96C29EA-18384DE3/0/0
 X-purgate-type: clean
-X-purgate-size: 2612
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 1963
+X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Eric Curtin <eric.curtin@docker.com>
+xenvif_connect() names each queue with
 
-With arm64 boot-time page size selection PAGE_SIZE is not a
-compile-time constant. MAX_INDIRECT_PAGES depends on the number of
-segments that fit in an indirect frame, which depends on the guest page
-size, so it cannot size the indirect_pages array in struct pending_req.
+	snprintf(queue->name, sizeof(queue->name), "%s-q%u",
+		 be->vif->dev->name, queue->id);
 
-Add SEGS_PER_INDIRECT_FRAME_MIN, computed with the largest page size
-(the fewest segments per frame), and MAX_INDIRECT_PAGES_MAX derived from
-it, and use that for the array. Check the maximum against
-BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST in xen_blkif_alloc().
+QUEUE_NAME_SIZE is IFNAMSIZ + 5, which has room for a three digit queue
+id.  The interface name can be 15 characters and %u can print ten
+digits, so the format can produce 28 bytes including the terminator into
+a 21 byte buffer.  gcc notices this in a W=1 build, and CONFIG_WERROR
+turns it into a build failure:
 
-No functional change for compile-time page sizes.
+  drivers/net/xen-netback/xenbus.c:783:65: error: '%u' directive output
+    may be truncated writing between 1 and 10 bytes into a region of
+    size between 4 and 19 [-Werror=format-truncation=]
 
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+The id is bounded by the multi-queue-num-queues value that the guest
+requests, which xen-netback validates against the max_queues module
+parameter, but gcc analyses the full range of %u.
+
+Size the buffer for what the format allows: IFNAMSIZ + 12 covers the 15
+character interface name, "-q", ten digits and the terminator, and
+IRQ_NAME_SIZE, which derives from it, still fits the "-tx" and "-rx"
+suffixes.
+
+No functional change for the default configuration.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/r/202606111107.k8nf2OCl-lkp@intel.com/
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
 ---
- drivers/block/xen-blkback/common.h | 7 ++++++-
- drivers/block/xen-blkback/xenbus.c | 2 +-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ drivers/net/xen-netback/common.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/block/xen-blkback/common.h b/drivers/block/xen-blkback/common.h
-index f5890b3f1df9..14c244aa8807 100644
---- a/drivers/block/xen-blkback/common.h
-+++ b/drivers/block/xen-blkback/common.h
-@@ -65,6 +65,11 @@ extern unsigned int xenblk_max_queues;
+diff --git a/drivers/net/xen-netback/common.h b/drivers/net/xen-netback/common.h
+index 17421da13..b12fbb19a 100644
+--- a/drivers/net/xen-netback/common.h
++++ b/drivers/net/xen-netback/common.h
+@@ -98,7 +98,7 @@ struct xenvif_rx_meta {
+ #define XEN_NETBK_LEGACY_SLOTS_MAX XEN_NETIF_NR_SLOTS_MIN
  
- #define MAX_INDIRECT_PAGES \
- 	((MAX_INDIRECT_SEGMENTS + SEGS_PER_INDIRECT_FRAME - 1)/SEGS_PER_INDIRECT_FRAME)
-+#define SEGS_PER_INDIRECT_FRAME_MIN	\
-+	(XEN_PAGES_PER_INDIRECT_FRAME / XEN_PFN_PER_PAGE_MAX)
-+#define MAX_INDIRECT_PAGES_MAX \
-+	((MAX_INDIRECT_SEGMENTS + SEGS_PER_INDIRECT_FRAME_MIN - 1) / \
-+	 SEGS_PER_INDIRECT_FRAME_MIN)
- #define INDIRECT_PAGES(_segs) DIV_ROUND_UP(_segs, XEN_PAGES_PER_INDIRECT_FRAME)
+ /* Queue name is interface name with "-qNNN" appended */
+-#define QUEUE_NAME_SIZE (IFNAMSIZ + 5)
++#define QUEUE_NAME_SIZE (IFNAMSIZ + 12)
  
- /* Not a real protocol.  Used to generate ring structs which contain
-@@ -353,7 +358,7 @@ struct pending_req {
- 	struct list_head	free_list;
- 	struct grant_page	*segments[MAX_INDIRECT_SEGMENTS];
- 	/* Indirect descriptors */
--	struct grant_page	*indirect_pages[MAX_INDIRECT_PAGES];
-+	struct grant_page	*indirect_pages[MAX_INDIRECT_PAGES_MAX];
- 	struct seg_buf		seg[MAX_INDIRECT_SEGMENTS];
- 	struct bio		*biolist[MAX_INDIRECT_SEGMENTS];
- 	struct gnttab_unmap_grant_ref unmap[MAX_INDIRECT_SEGMENTS];
-diff --git a/drivers/block/xen-blkback/xenbus.c b/drivers/block/xen-blkback/xenbus.c
-index 8d0ff8fcac22..d2d51fe6081d 100644
---- a/drivers/block/xen-blkback/xenbus.c
-+++ b/drivers/block/xen-blkback/xenbus.c
-@@ -174,7 +174,7 @@ static struct xen_blkif *xen_blkif_alloc(domid_t domid)
- {
- 	struct xen_blkif *blkif;
- 
--	BUILD_BUG_ON(MAX_INDIRECT_PAGES > BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST);
-+	BUILD_BUG_ON(MAX_INDIRECT_PAGES_MAX > BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST);
- 
- 	blkif = kmem_cache_zalloc(xen_blkif_cachep, GFP_KERNEL);
- 	if (!blkif)
+ /* IRQ name is queue name with "-tx" or "-rx" appended */
+ #define IRQ_NAME_SIZE (QUEUE_NAME_SIZE + 3)
+
+
 
