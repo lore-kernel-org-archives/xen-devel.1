@@ -2,35 +2,35 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B5D606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:27:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 079E7606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=E13v3YxU
-Received: from list by lists.xenproject.org with outflank-mailman.1510064.1703059 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=RXxB2+ii
+Received: from list by lists.xenproject.org with outflank-mailman.1510068.1703082 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUu-00061G-JG; Wed, 02 Dec 2026 11:27:40 +0000
+	id 1xYiV0-0007DP-DQ; Wed, 02 Dec 2026 11:27:46 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510064.1703059; Wed, 02 Dec 2026 11:27:40 +0000
+Received: by outflank-mailman (output) from mailman id 1510068.1703082; Wed, 02 Dec 2026 11:27:46 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUt-0005uy-0y; Wed, 02 Dec 2026 11:27:39 +0000
-Received: by outflank-mailman (input) for mailman id 1510064;
+	id 1xYiUy-00072r-Rl; Wed, 02 Dec 2026 11:27:44 +0000
+Received: by outflank-mailman (input) for mailman id 1510068;
  Wed, 02 Dec 2026 11:26:12 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiTT-0004GM-VF
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:11 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiTU-0004I1-D4
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:12 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiTT-00000006t3P-3fyC;
- Wed, 02 Dec 2026 11:26:11 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiTU-00000006t4L-0YLo;
+ Wed, 02 Dec 2026 11:26:12 +0000
 Received: from [217.155.165.12]
  (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiMJ-0000000HXHL-15C2;
- Wed, 02 Dec 2026 11:18:47 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiMA-0000000HXHL-0YzI;
+ Wed, 02 Dec 2026 11:18:38 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,18 +42,22 @@ Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=eVK0DH89OJ01QXofFMN4m11ydKLXXdvhJrL0OuqjEOI=; b=E13v3YxUEIQUv/RoHLNSCs8afE
-	QnVhSmqVMVP9dSNtRlTQJ420c+U1qGgVsOtqmtMgtpwvg9RPTOPqKaTwora7Nc1KzWIWgmv5R1lw5
-	89s9aStyEOQ4mNaA+tUtl8mVrxccOuUDirG2NdJYFUmsPE/6BnQy/v2fbvPttpehwzuc=;
+	bh=F6j8ZiwtKK16qa7Tm/eZHyVNXaR3h4HnOKKDipTwRIo=; b=RXxB2+iiOWmRCWx+CMnfOxjxuy
+	tOEeB01XJS7a3UIdnfNZuMCuqhm+V1EeUWBRR0KSAm6++c5epREBOekvP3fnvsNsZY74z8wh8GNKp
+	wcsNCCsyRaM5eNWbnDazvoZptp9jmpS3MdFyS+rigSM5abqUggFHm7Yr8coM5zGZ7r30=;
 From: George Dunlap <gwd@xenproject.org>
 To: xen-devel@lists.xenproject.org
 Cc: Jan Beulich <jbeulich@suse.com>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v8 20/65] x86/xstate: move guest XSAVE areas behind the vCPU state window
-Date: Wed,  2 Dec 2026 11:17:36 +0000
-Message-ID: <20261201-asi-hvm-v8-20-ccdab7ae3032@xenproject.org>
+	Teddy Astie <teddy.astie@vates.tech>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Julien Grall <julien@xen.org>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Subject: [PATCH v8 11/65] x86/domain_page: introduce map_domain_pages()
+Date: Wed,  2 Dec 2026 11:17:27 +0000
+Message-ID: <20261201-asi-hvm-v8-11-ccdab7ae3032@xenproject.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
@@ -67,587 +71,379 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Guest vCPUs' XSAVE areas hold guest-owned register state, and live in
-always-mapped memory: xenheap objects when they fit a page,
-vmap-backed allocations on hardware (AMX-class) where they do not.
-Move them to individual domain-heap pages, installed once at vCPU
-creation at a fixed reservation in the common area of the per-vCPU
-state window, following the pattern set by the SVM VMCB and VMX MSR
-list relocations.
+map_domain_page() maps a single page, so callers needing a virtually
+contiguous mapping of several (not necessarily physically contiguous)
+frames have had to fall back to vmap(), which maps whatever the frames
+hold in every context for the lifetime of the mapping, and whose
+vunmap() flushes every CPU's TLB, once per page.  Provide a multipage
+counterpart which maps them in the per-domain area of the calling
+vCPU's domain instead, which only that domain's page tables carry:
 
-The seam introduced by the VCPU_MAP_XSAVE_AREA() wrappers now gains
-its real implementation.  The window address serves when v runs here
-on its own page tables: v == current, and this_cpu(pgtable_vcpu) == v.
-Neither test suffices alone.  Inside the EFI runtime bracket, and after
-a shadow-mode update_cr3() failure, `current`'s own page tables are not
-loaded.  While a CPU holds v's state lazily, v's page tables are
-loaded, but an IPI syncing that state for another CPU can switch them
-away at any time.  The page-table test also structurally rules out one
-vCPU reaching through a same-vcpu_id window address into another
-domain's state, which a dispatch on `current` alone would have made
-possible to get wrong silently.  With the owning vCPU running on its
-tables, or for an idle vCPU, the map is a pointer fetch, so the hot
-paths map nothing.  Otherwise (a paused, never-started or
-lazily held vCPU) the full-area map uses map_domain_pages() and can
-fail; those callers gained error handling in "x86/xstate: classify
-xsave-area seam accesses by failure mode".  The prefix variant maps
-only the area's first page, which the legacy region and header always
-fit, and hence cannot fail.  A mapping of a single page is dropped with
-unmap_vcpu_state_page(), which also flushes this CPU's translation of
-it; unmap_domain_pages() flushes a multipage mapping itself.
+    map_domain_pages(mfn, nr) / unmap_domain_pages(ptr, nr)
 
-__context_switch() saves the outgoing vCPU's FPU state after `current`
-has moved to the incoming vCPU, with interrupts off, while the outgoing
-vCPU's page tables -- and therefore its window -- are normally still
-loaded.  It takes the window address through a path of its own,
-vcpu_save_fpu_ctxt_switch(): the transient-mapping fallback must not
-run from there, as it would sync the local execution state and
-re-enter __context_switch().  The shadow-mode paths which abandon a
-vCPU's page tables early (update_cr3() failure in new_guest_cr3() and
-_toggle_guest_pt()) leave the idle tables loaded with the outgoing
-vCPU's state still in registers.  Those paths have already crashed the
-domain, so there is nothing worth saving, and the save is skipped there,
-as the register frame's already is: both sit under one test of the
-loaded page tables.  Anything else failing it is a page-table tracking
-bug rather than a recoverable state, so it is fatal in every build.
+Each vCPU has MAPCACHE_MULTIPAGE_ENTRIES slots of its own for such
+mappings, a fixed block at the end of the mapcache sub-area.  No
+single-page mapcache is needed: the multipage slots are in the same VA
+range whether or not the domain has one.  The mappings are
+order-aligned and tracked in a per-vCPU bitmap, and bypass the maphash
+and the deferred garbage/epoch machinery.
 
-The window reservation is fixed at three pages, sized for the largest
-save area current hardware produces (AMX TILEDATA); xstate_init()
-refuses, with an explanatory panic, hardware whose enabled feature
-set exceeds it.  It does so on every boot: every guest vCPU's area
-moves.
+At unmap a mapping's PTEs are cleared, and a local flush done.  Since
+each vCPU has its own slots, the local flush suffices for correctness,
+although every vCPU's slots are in the domain's one L3: even if a stray
+TLB entry is speculatively loaded on another processor, no other vCPU
+will use that mapping, and it will be flushed before the vCPU which owns
+the slots runs on that CPU.
 
-Idle vCPUs keep a globally-reachable area (xenheap, or vmap space where
-it exceeds a page, as with AMX) deliberately: it is scratch for
-accesses which execute with a guest's page tables loaded
-(read_bndcfgu(), xstate_set_init()) and holds no guest register state.
-On such paths the area a guest's MPX state is transiently saved into
-remains reachable from other contexts, as today.
+With regard to exposure: the domain's other vCPUs may be able to reach
+the mapping speculatively while it exists, and afterwards through a
+stale TLB entry until their CPU next flushes.  This doesn't expose
+anything new, as the page is already mapped in the directmap anyway
+(unless it's a PV domain and the page is past the short directmap), and
+it is less than vmap() exposes: every context carries the vmap area.
 
-The backing pages are caller-owned (no _PAGE_AVAIL0): the per-domain
-teardown reclaims only the page tables, so xstate_free_save_area()
-unmaps the pages from the window and frees them itself.  The window is
-in the per-domain area that all its domain's vCPUs share, which
-outlives a vCPU whose creation fails.  A failed partial allocation
-unwinds in place, and xstate_free_save_area() tolerates the resulting
-half-built state.
+An unmap will BUG() when given a pointer or a @nr which indexes
+outside the vCPU's slots, unless that pointer is in the vmap area (see
+below).
 
-Memory cost: sub-page areas (all non-AMX hardware) round up from a
-2.7KiB xenheap object to a full page per vCPU.
+These slots are not available before the first page-table switch in
+boot, nor with the idle vCPU's page tables loaded.  Currently no calls
+are made during boot, and the only known way to reach
+map_domain_pages() with the idle page tables loaded is on an error path
+that will already ultimately crash the host.  Nonetheless, for
+robustness, if called from a context where no mapping is available, it
+will fall back to using vmap(); and unmap recognizes such an address
+and vunmap()'s it.  This briefly exposes contents to every context,
+and requires a system-wide TLB shootdown on unmap, but allows
+execution to continue.  The alternative would be to BUG() in such a
+context.  The first fallback is logged.
 
-The move applies to PV vCPUs as to HVM ones.  A context switch now
-calls vcpu_xsave_area_ctxt_switch() for the save, and
-vcpu_map_xsave_area() and vcpu_unmap_xsave_area() around the restore,
-out of line, instead of reading v->arch.xsave_area.  The XRSTOR
-following write_ptbase() reaches the area through a 4KiB, non-global PTE
-in the per-domain area.  As switch_cr3_cr4() has just flushed every
-non-global translation, that takes a page walk on every switch to a
-guest vCPU, where a sub-page area, a xenheap object, was reached through
-a superpage of the directmap; the walk goes through the L1 table
-which the register frame's restore has just walked.  On an Intel NUC, a
-64-bit PV guest's vCPU context switch takes 15-30ns longer, with XPTI
-off or on and against either the tree before the XSAVE work or the one
-just before this change; code placement alone moves that measurement by
-up to about 20ns between builds.  That was measured while the PV
-guest's register frames were still in struct vcpu.
+The handling of a lazy context switch in mapcache_current_vcpu() moves
+into pgtable_current_vcpu(), which map_domain_pages() uses whatever the
+domain: an IPI can switch away page tables held lazily at any time.
 
-On AMX-class hardware, where the area takes three pages, a full-area
-map for a vCPU other than the one running here goes through
-map_domain_pages(): XEN_DOMCTL_getvcpuextstate and
-XEN_DOMCTL_setvcpuextstate make one for PV save, restore and migration,
-as the HVM XSAVE save record does for HVM guests.  The area is then
-mapped in the calling vCPU's multipage slots, which only the calling
-domain's page tables carry, and dropping the mapping flushes the
-calling CPU's translations alone.  Each of those operations can now
-fail with -ENOMEM.
+Eight slots hold the largest mapping a known caller needs, a
+three-page XSAVE area (four slots, order 2), with room for a two-page
+mapping beside it.  The multipage area takes 256MiB of address space
+for MAX_VIRT_CPUS, and one L1 table per 64 vCPUs.  The slot bitmap is a
+field of struct arch_vcpu, as struct mapcache_vcpu exists for PV vCPUs
+only; it sits in the struct's tail padding, which leaves its size
+unchanged.
+
+Later patches convert the two known in-tree consumers.  Moving the
+XSAVE areas off the xenheap needs the primitive too: the XSAVE area
+exceeds one page on AMX-class hardware, and XSAVE/XRSTOR require it to
+be virtually contiguous.
 
 Assisted-by: Claude Code:claude-fable-5, Claude Code:claude-opus-5-5
 Signed-off-by: George Dunlap <gwd@xenproject.org>
 ---
 Changes in v7:
-- Standalone on staging, without per-vCPU page tables or the sparse
-  directmap view: the message no longer speaks of asi=, of per-vCPU
-  page tables, or of a failure path staging does not take, and one
-  comment no longer of a per-vCPU mapcache.
-- Move to end of the slots.
-- Message: Remove "All slots are in use", as the slot-sharing has
-  freed up one slot.
-- Remove excessive BUILD_BUG_ON.
+- Standalone on staging, without the per-vCPU mapcache or the asi=
+  option: the multipage slots are each vCPU's block of the domain-wide
+  multipage area, the slot bitmap is a field of struct arch_vcpu (in its
+  tail padding), and there is no vmap-strict sub-option; the vmap()
+  fallback and its message stay.
 
 Changes in v5:
 - New in this version.
-
-xstate_init() now panics if the enabled XSAVE features need more than
-the three pages the window reserves.  No current hardware does.  Would
-you rather this did more, for instance size the window's XSAVE range
-from the size found at boot, or fall back to xenheap areas on such
-hardware?
 ---
- xen/arch/x86/domain.c             |  17 +--
- xen/arch/x86/i387.c               |  23 +++-
- xen/arch/x86/include/asm/config.h |   3 +
- xen/arch/x86/include/asm/domain.h |  15 ++-
- xen/arch/x86/include/asm/i387.h   |   1 +
- xen/arch/x86/include/asm/xstate.h |  60 +++++------
- xen/arch/x86/xstate.c             | 171 +++++++++++++++++++++++++++++-
- 7 files changed, 240 insertions(+), 50 deletions(-)
+ xen/arch/x86/domain_page.c        | 166 +++++++++++++++++++++++++++---
+ xen/arch/x86/include/asm/config.h |  11 ++
+ xen/arch/x86/include/asm/domain.h |   3 +
+ xen/include/xen/domain_page.h     |  21 ++++
+ 4 files changed, 188 insertions(+), 13 deletions(-)
 
-diff --git a/xen/arch/x86/domain.c b/xen/arch/x86/domain.c
-index a71c11cf52..938523b789 100644
---- a/xen/arch/x86/domain.c
-+++ b/xen/arch/x86/domain.c
-@@ -587,6 +587,8 @@ int arch_vcpu_create(struct vcpu *v)
-         BUILD_BUG_ON(VCPU_STATE_IDX_VMCB >= VCPU_STATE_NR_PAGES);
-         BUILD_BUG_ON(VCPU_STATE_IDX_N2VMCB >= VCPU_STATE_NR_PAGES);
-         BUILD_BUG_ON(VCPU_STATE_IDX_VMX_MSR >= VCPU_STATE_NR_PAGES);
-+        BUILD_BUG_ON(VCPU_STATE_IDX_XSAVE + VCPU_STATE_XSAVE_PAGES >
-+                     VCPU_STATE_NR_PAGES);
-         BUILD_BUG_ON(VCPU_STATE_IDX_REGS >= VCPU_STATE_NR_PAGES);
-         BUILD_BUG_ON(VCPU_STATE_IDX_EMUL >= VCPU_STATE_NR_PAGES);
-         /* Page tables only; torn down with the rest of the per-domain area. */
-@@ -2222,17 +2224,20 @@ static void __context_switch(void)
-     {
-         ASSERT(read_atomic(&p->dirty_cpu) == cpu);
-         /*
--         * p's frame is reached through its state window, mapped while p's
--         * own page tables are loaded, as they normally still are here.  Not
--         * so after the shadow-mode paths which abandon a vCPU's tables early
--         * (update_cr3() failure), which have crashed the domain: the frame
--         * is left unsaved.  A transient mapping would re-enter this function.
-+         * p's frame and XSAVE area are reached through its state window,
-+         * mapped while p's own page tables are loaded, as they normally
-+         * still are here.  Not so after the shadow-mode paths which abandon
-+         * a vCPU's tables early (update_cr3() failure), which have crashed
-+         * the domain: both are left unsaved.  A transient mapping would
-+         * re-enter this function.
-          */
-         if ( likely(this_cpu(pgtable_vcpu) == p) )
-+        {
-             memcpy(vcpu_user_regs(p), stack_regs, CTXT_SWITCH_STACK_BYTES);
-+            vcpu_save_fpu_ctxt_switch(p);
-+        }
-         else
-             BUG_ON(!domain_shutting_down(pd));
--        vcpu_save_fpu(p);
-         pd->arch.ctxt_switch->from(p);
-     }
- 
-diff --git a/xen/arch/x86/i387.c b/xen/arch/x86/i387.c
-index d49e391e99..239404b37b 100644
---- a/xen/arch/x86/i387.c
-+++ b/xen/arch/x86/i387.c
-@@ -177,7 +177,9 @@ void vcpu_restore_fpu(struct vcpu *v)
- 
-     ASSERT(!is_idle_vcpu(v));
- 
-+    /* v runs here on its own page tables: the map cannot fail. */
-     xsave_area = VCPU_MAP_XSAVE_AREA(v);
-+    BUG_ON(!xsave_area);
- 
-     if ( cpu_has_xsave )
-         fpu_xrstor(v, xsave_area, XSTATE_ALL);
-@@ -195,25 +197,36 @@ void vcpu_restore_fpu(struct vcpu *v)
-  * On each context switch, save the necessary FPU info of VCPU being switch 
-  * out. It dispatches saving operation based on CPU's capability.
+diff --git a/xen/arch/x86/domain_page.c b/xen/arch/x86/domain_page.c
+index 5bc3c29aad..e6701acbe6 100644
+--- a/xen/arch/x86/domain_page.c
++++ b/xen/arch/x86/domain_page.c
+@@ -6,6 +6,7 @@
+  * Copyright (c) 2003-2006, Keir Fraser <keir@xensource.com>
   */
--void vcpu_save_fpu(struct vcpu *v)
-+static void save_fpu(struct vcpu *v, struct xsave_struct *xsave_area)
+ 
++#include <xen/bitmap.h>
+ #include <xen/domain_page.h>
+ #include <xen/efi.h>
+ #include <xen/mm.h>
+@@ -18,24 +19,22 @@
+ #include <asm/hardirq.h>
+ #include <asm/setup.h>
+ 
+-static inline struct vcpu *mapcache_current_vcpu(void)
++/*
++ * The vCPU whose page tables are loaded here, and stay loaded until the
++ * caller is done with what it maps in them.
++ */
++static struct vcpu *pgtable_current_vcpu(void)
  {
--    struct xsave_struct *xsave_area;
--
-     ASSERT(!is_idle_vcpu(v));
+-    const struct vcpu *v = this_cpu(pgtable_vcpu);
+     const struct vcpu *curr = current;
  
-     /* This can happen, if a paravirtualised guest OS has set its CR0.TS. */
-     clts();
- 
--    xsave_area = VCPU_MAP_XSAVE_AREA(v);
--
-     if ( cpu_has_xsave )
-         fpu_xsave(v, xsave_area);
-     else
-         fpu_fxsave(v, &xsave_area->fpu_sse);
-+}
- 
-+/* Save the FPU state of v, the vCPU running here. */
-+void vcpu_save_fpu(struct vcpu *v)
-+{
-+    /* As in vcpu_restore_fpu(): the fastpath, which cannot fail. */
-+    struct xsave_struct *xsave_area = VCPU_MAP_XSAVE_AREA(v);
-+
-+    BUG_ON(!xsave_area);
-+    save_fpu(v, xsave_area);
-     VCPU_UNMAP_XSAVE_AREA(v, xsave_area);
- }
- 
-+/* As vcpu_save_fpu(), for __context_switch() switching v out. */
-+void vcpu_save_fpu_ctxt_switch(struct vcpu *v)
-+{
-+    save_fpu(v, vcpu_xsave_area_ctxt_switch(v));
-+}
-+
- /* Initialize FPU's context save area */
- int vcpu_init_fpu(struct vcpu *v)
- {
-diff --git a/xen/arch/x86/include/asm/config.h b/xen/arch/x86/include/asm/config.h
-index 8e9b856a6c..cea4cd4662 100644
---- a/xen/arch/x86/include/asm/config.h
-+++ b/xen/arch/x86/include/asm/config.h
-@@ -325,6 +325,9 @@ extern unsigned long xen_phys_start;
- /* Common slots */
- #define VCPU_STATE_IDX_REGS      2
- #define VCPU_STATE_IDX_EMUL      3
-+/* Pages reserved for the XSAVE area; bounded at boot in xstate_init(). */
-+#define VCPU_STATE_XSAVE_PAGES   3
-+#define VCPU_STATE_IDX_XSAVE     4 /* First of VCPU_STATE_XSAVE_PAGES slots */
- 
- #define ELFSIZE 64
- 
-diff --git a/xen/arch/x86/include/asm/domain.h b/xen/arch/x86/include/asm/domain.h
-index 3980d6228a..2386cedcd7 100644
---- a/xen/arch/x86/include/asm/domain.h
-+++ b/xen/arch/x86/include/asm/domain.h
-@@ -655,12 +655,19 @@ struct arch_vcpu
-     unsigned long cr3;                  /* (MA) value to install in HW CR3 */
+-    /*
+-     * During early boot pgtable_vcpu is not set, callers must handle NULL.
+-     * Non-PV domains don't have a mapcache, the directmap covers all physical
+-     * address space.
+-     */
+-    if ( !v || !is_pv_vcpu(v) )
++    /* During early boot pgtable_vcpu is not set, callers must handle NULL. */
++    if ( !this_cpu(pgtable_vcpu) )
+         return NULL;
  
      /*
--     * The save area for Processor Extended States and the bitmask of the
--     * XSAVE/XRSTOR features. They are used by: 1) when a vcpu (which has
--     * dirtied FPU/SSE) is scheduled out we XSAVE the states here; 2) in
--     * #NM handler, we XRSTOR the states we XSAVE-ed;
-+     * The save area for Processor Extended States, XSAVEd on context
-+     * switch out and XRSTORed on context switch in.  For guest vCPUs
-+     * the backing pages (xsave_pg[], xsave_pgcnt of them) come from the
-+     * domain heap and are mapped once, for the life of the vCPU, at a
-+     * fixed spot in the per-vCPU state window; xsave_area holds that
-+     * window address, valid whenever the owning vCPU's page tables are
-+     * loaded.  Idle vCPUs' areas are ordinary Xen allocations (xenheap,
-+     * or vmap space when larger than a page), reachable from every
-+     * context.  Any other access goes through VCPU_MAP_XSAVE_AREA().
+-     * If we are in a lazy context-switch state from a PV vCPU do a full switch
+-     * to the idle vCPU now, otherwise an incoming FLUSH_VCPU_STATE IPI would
+-     * change the page tables under our feet an invalidate any in-use mapcache
+-     * entries.
++     * If we are in a lazy context-switch state do a full switch to the idle
++     * vCPU now, otherwise an incoming FLUSH_VCPU_STATE IPI would change the
++     * page tables under our feet and invalidate any in-use mappings in them.
       */
-     struct xsave_struct *xsave_area;
-+    struct page_info *xsave_pg[VCPU_STATE_XSAVE_PAGES];
-+    unsigned int xsave_pgcnt;
-     uint64_t xcr0;
-     /* Accumulated eXtended features mask for using XSAVE/XRESTORE by Xen
-      * itself, as we can never know whether guest OS depends on content
-diff --git a/xen/arch/x86/include/asm/i387.h b/xen/arch/x86/include/asm/i387.h
-index 0717005d31..8d28de3ba8 100644
---- a/xen/arch/x86/include/asm/i387.h
-+++ b/xen/arch/x86/include/asm/i387.h
-@@ -29,6 +29,7 @@ struct ix87_env {
- 
- void vcpu_restore_fpu(struct vcpu *v);
- void vcpu_save_fpu(struct vcpu *v);
-+void vcpu_save_fpu_ctxt_switch(struct vcpu *v);
- int vcpu_init_fpu(struct vcpu *v);
- void vcpu_destroy_fpu(struct vcpu *v);
- 
-diff --git a/xen/arch/x86/include/asm/xstate.h b/xen/arch/x86/include/asm/xstate.h
-index c23308cbe2..a906df11ad 100644
---- a/xen/arch/x86/include/asm/xstate.h
-+++ b/xen/arch/x86/include/asm/xstate.h
-@@ -130,46 +130,43 @@ xsave_area_compressed(const struct xsave_struct *xsave_area)
+     if ( unlikely(this_cpu(curr_vcpu) != curr) )
+     {
+@@ -54,6 +53,21 @@ static inline struct vcpu *mapcache_current_vcpu(void)
+     return ACCESS_ONCE(this_cpu(pgtable_vcpu));
  }
  
- /*
-- * Fetch a pointer to a vCPU's XSAVE area
-+ * Fetch a pointer to a vCPU's XSAVE area.
-  *
-- * TL;DR: If v == current, the mapping is guaranteed to already exist.
-+ * Guest vCPUs' areas live on the domain heap, mapped once for the life
-+ * of the vCPU at a fixed spot in the owning vCPU's state window.  For a
-+ * vCPU running here on its own page tables, and for an idle vCPU, the
-+ * "map" is a pointer fetch.
-  *
-- * Despite the name, this macro might not actually map anything. The only case
-- * in which a mutation of page tables is strictly required is when ASI==on &&
-- * v!=current. For everything else the mapping already exists and needs not
-- * be created nor destroyed.
-+ * Otherwise -- a paused, never-started or lazily held vCPU -- the area
-+ * is genuinely mapped, and mapping the full, possibly multi-page area
-+ * can fail: VCPU_MAP_XSAVE_AREA() may return NULL, and callers must
-+ * handle that.  The _PREFIX variant below cannot fail.
-  *
-- *                         +-----------------+--------------+
-- *                         |   v == current  | v != current |
-- *          +--------------+-----------------+--------------+
-- *          | ASI  enabled | per-vCPU fixmap |  actual map  |
-- *          +--------------+-----------------+--------------+
-- *          | ASI disabled |             directmap          |
-- *          +--------------+--------------------------------+
-- *
-- * There MUST NOT be outstanding maps of XSAVE areas of the non-current vCPU
-- * at the point of context switch. Otherwise, the unmap operation will
-- * misbehave.
-- *
-- * TODO: Expand the macro to the ASI cases after infra to do so is in place.
-+ * There MUST NOT be outstanding maps of another vCPU's XSAVE area at
-+ * the point of context switch: such a mapping is only valid on the
-+ * pCPU that created it, and only until the next reschedule.
-  *
-  * @param v Owner of the XSAVE area
-  */
--#define VCPU_MAP_XSAVE_AREA(v) ((v)->arch.xsave_area)
-+struct xsave_struct *vcpu_map_xsave_area(const struct vcpu *v);
-+void vcpu_unmap_xsave_area(const struct vcpu *v, const void *area);
-+struct xsave_struct *vcpu_map_xsave_area_prefix(const struct vcpu *v);
-+void vcpu_unmap_xsave_area_prefix(const struct vcpu *v, const void *area);
-+struct xsave_struct *vcpu_xsave_area_ctxt_switch(const struct vcpu *v);
-+
-+#define VCPU_MAP_XSAVE_AREA(v) vcpu_map_xsave_area(v)
- 
- /*
-- * Drops the mapping of a vCPU's XSAVE area and nullifies its pointer on exit
-- *
-- * See VCPU_MAP_XSAVE_AREA() for additional information on the persistence of
-- * these mappings. This macro only tears down the mappings in the ASI=on &&
-- * v!=current case.
-- *
-- * TODO: Expand the macro to the ASI cases after infra to do so is in place.
-+ * Drops the mapping of a vCPU's XSAVE area and nullifies the local
-+ * pointer on exit.
-  *
-  * @param v Owner of the XSAVE area
-  * @param x XSAVE blob of v
-  */
--#define VCPU_UNMAP_XSAVE_AREA(v, x) do { (void)(v); (x) = NULL; } while (0)
-+#define VCPU_UNMAP_XSAVE_AREA(v, x) do {  \
-+    vcpu_unmap_xsave_area(v, x);          \
-+    (x) = NULL;                           \
-+} while ( false )
- 
- /*
-  * Variant of VCPU_MAP_XSAVE_AREA() for accessors which touch nothing
-@@ -177,7 +174,10 @@ xsave_area_compressed(const struct xsave_struct *xsave_area)
-  * XSTATE_AREA_MIN_SIZE bytes).  That prefix always fits within the
-  * area's first page, so this variant cannot fail.
-  */
--#define VCPU_MAP_XSAVE_AREA_PREFIX(v) VCPU_MAP_XSAVE_AREA(v)
--#define VCPU_UNMAP_XSAVE_AREA_PREFIX(v, x) VCPU_UNMAP_XSAVE_AREA(v, x)
-+#define VCPU_MAP_XSAVE_AREA_PREFIX(v) vcpu_map_xsave_area_prefix(v)
-+#define VCPU_UNMAP_XSAVE_AREA_PREFIX(v, x) do {  \
-+    vcpu_unmap_xsave_area_prefix(v, x);          \
-+    (x) = NULL;                                  \
-+} while ( false )
- 
- #endif /* __ASM_XSTATE_H */
-diff --git a/xen/arch/x86/xstate.c b/xen/arch/x86/xstate.c
-index 66e5e1f2e4..2d7c792a1d 100644
---- a/xen/arch/x86/xstate.c
-+++ b/xen/arch/x86/xstate.c
-@@ -5,6 +5,7 @@
-  *
-  */
- 
-+#include <xen/domain_page.h>
- #include <xen/param.h>
- #include <xen/percpu.h>
- #include <xen/sched.h>
-@@ -14,6 +15,7 @@
- #include <asm/cpu-policy.h>
- #include <asm/current.h>
- #include <asm/i387.h>
-+#include <asm/mm.h>
- #include <asm/msr.h>
- #include <asm/processor.h>
- #include <asm/xstate.h>
-@@ -555,9 +557,61 @@ int xstate_alloc_save_area(struct vcpu *v)
- 
-     /* XSAVE/XRSTOR requires the save area be 64-byte-boundary aligned. */
-     BUILD_BUG_ON(__alignof(*save_area) < 64);
--    save_area = _xvzalloc(size, __alignof(*save_area));
--    if ( save_area == NULL )
--        return -ENOMEM;
-+
-+    if ( !is_idle_vcpu(v) )
-+    {
-+        /*
-+         * The pages are the vCPU's own (no _PAGE_AVAIL0): the area teardown
-+         * leaves them alone, and xstate_free_save_area() frees them.
-+         */
-+        unsigned int nr = PFN_UP(size), i;
-+        mfn_t mfns[VCPU_STATE_XSAVE_PAGES];
-+
-+        /* xstate_init() bounds the host size against the reservation. */
-+        BUG_ON(nr > VCPU_STATE_XSAVE_PAGES);
-+
-+        for ( i = 0; i < nr; i++ )
-+        {
-+            struct page_info *pg = alloc_domheap_page(v->domain,
-+                                                      MEMF_no_owner);
-+
-+            if ( !pg )
-+            {
-+                while ( i-- )
-+                {
-+                    free_domheap_page(v->arch.xsave_pg[i]);
-+                    v->arch.xsave_pg[i] = NULL;
-+                }
-+                return -ENOMEM;
-+            }
-+
-+            v->arch.xsave_pg[i] = pg;
-+            mfns[i] = page_to_mfn(pg);
-+            clear_domain_page(mfns[i]);
-+        }
-+        v->arch.xsave_pgcnt = nr;
-+
-+        populate_perdomain_mapping(v, VCPU_STATE_ADDR(v, VCPU_STATE_IDX_XSAVE),
-+                                   mfns, nr, __PAGE_HYPERVISOR_RW);
-+
-+        /*
-+         * The window VA is not reachable from the creating context (v is
-+         * still being built); seed the initial register values through a
-+         * transient mapping of the first page instead.
-+         */
-+        save_area = map_domain_page(mfns[0]);
-+    }
-+    else
-+    {
-+        /*
-+         * Idle vCPUs' areas must be reachable from every context: they are
-+         * scratch for accesses made with a guest's page tables loaded
-+         * (read_bndcfgu(), xstate_set_init()).
-+         */
-+        save_area = _xvzalloc(size, __alignof(*save_area));
-+        if ( save_area == NULL )
-+            return -ENOMEM;
-+    }
- 
-     /*
-      * We're creating a vCPU, so conceptually we should be choosing the
-@@ -578,7 +632,15 @@ int xstate_alloc_save_area(struct vcpu *v)
-     save_area->fpu_sse.ftw = FXSAVE_FTW_RESET;
-     save_area->fpu_sse.mxcsr = MXCSR_DEFAULT;
- 
--    v->arch.xsave_area = save_area;
-+    if ( !is_idle_vcpu(v) )
-+    {
-+        unmap_domain_page(save_area);
-+        v->arch.xsave_area =
-+            (void *)VCPU_STATE_ADDR(v, VCPU_STATE_IDX_XSAVE);
-+    }
-+    else
-+        v->arch.xsave_area = save_area;
-+
-     v->arch.xcr0 = 0;
-     v->arch.xcr0_accum = 0;
- 
-@@ -587,7 +649,102 @@ int xstate_alloc_save_area(struct vcpu *v)
- 
- void xstate_free_save_area(struct vcpu *v)
- {
--    XVFREE(v->arch.xsave_area);
-+    if ( !is_idle_vcpu(v) )
-+    {
-+        unsigned int i, nr = v->arch.xsave_pgcnt;
-+
-+        if ( nr )
-+        {
-+            unmap_vcpu_state(v, VCPU_STATE_IDX_XSAVE, nr);
-+            for ( i = 0; i < nr; i++ )
-+            {
-+                free_domheap_page(v->arch.xsave_pg[i]);
-+                v->arch.xsave_pg[i] = NULL;
-+            }
-+            v->arch.xsave_pgcnt = 0;
-+        }
-+
-+        v->arch.xsave_area = NULL;
-+    }
-+    else
-+        XVFREE(v->arch.xsave_area);
-+}
-+
-+struct xsave_struct *vcpu_map_xsave_area(const struct vcpu *v)
++static inline struct vcpu *mapcache_current_vcpu(void)
 +{
-+    mfn_t mfns[VCPU_STATE_XSAVE_PAGES];
-+    unsigned int i;
-+
-+    if ( is_idle_vcpu(v) )
-+        return v->arch.xsave_area;
++    const struct vcpu *v = this_cpu(pgtable_vcpu);
 +
 +    /*
-+     * The window VA is valid while v's own page tables are loaded, but that
-+     * alone is not enough: while this CPU holds v's state lazily, an IPI
-+     * syncing that state for another CPU can switch v's page tables away
-+     * at any time.  Hence the window only for v running here on its own
-+     * page tables, which current's are not inside the EFI runtime bracket
-+     * or after a shadow-mode update_cr3() failure.
++     * During early boot pgtable_vcpu is not set, callers must handle NULL.
++     * Non-PV domains don't have a mapcache, the directmap covers all physical
++     * address space.
 +     */
-+    if ( v == current && this_cpu(pgtable_vcpu) == v )
-+        return v->arch.xsave_area;
++    if ( !v || !is_pv_vcpu(v) )
++        return NULL;
 +
-+    for ( i = 0; i < v->arch.xsave_pgcnt; i++ )
-+        mfns[i] = page_to_mfn(v->arch.xsave_pg[i]);
-+
-+    return map_domain_pages(mfns, v->arch.xsave_pgcnt);
++    return pgtable_current_vcpu();
 +}
 +
-+void vcpu_unmap_xsave_area(const struct vcpu *v, const void *area)
+ #define mapcache_l2_entry(e) ((e) >> PAGETABLE_ORDER)
+ #define MAPCACHE_L2_ENTRIES (mapcache_l2_entry(MAPCACHE_ENTRIES - 1) + 1)
+ #define MAPCACHE_L1ENT(idx) \
+@@ -223,6 +237,119 @@ void unmap_domain_page(const void *ptr)
+     local_irq_restore(flags);
+ }
+ 
++/*
++ * The mapcache index of @v's first map_domain_pages() slot: at its stride of
++ * the multipage area.
++ */
++static unsigned int multipage_first_slot(const struct vcpu *v)
 +{
-+    if ( !area || is_idle_vcpu(v) ||
-+         area == (const void *)v->arch.xsave_area )
-+        return;
-+
-+    /*
-+     * A single page comes from the single-page mapcache, which defers its
-+     * flushes; unmap_domain_pages() flushes a multipage mapping itself.
-+     */
-+    if ( v->arch.xsave_pgcnt == 1 )
-+        unmap_vcpu_state_page(area);
-+    else
-+        unmap_domain_pages(area, v->arch.xsave_pgcnt);
-+}
-+
-+struct xsave_struct *vcpu_map_xsave_area_prefix(const struct vcpu *v)
-+{
-+    /* The legacy region and header always fit the area's first page. */
-+    BUILD_BUG_ON(sizeof(struct xsave_struct) > PAGE_SIZE);
-+
-+    /* The window VA under vcpu_map_xsave_area()'s conditions. */
-+    if ( is_idle_vcpu(v) ||
-+         (v == current && this_cpu(pgtable_vcpu) == v) )
-+        return v->arch.xsave_area;
-+
-+    return map_domain_page(page_to_mfn(v->arch.xsave_pg[0]));
-+}
-+
-+void vcpu_unmap_xsave_area_prefix(const struct vcpu *v, const void *area)
-+{
-+    if ( !area || is_idle_vcpu(v) ||
-+         area == (const void *)v->arch.xsave_area )
-+        return;
-+
-+    unmap_vcpu_state_page(area);
++    return PFN_DOWN(MAPCACHE_MULTIPAGE_START(v) - MAPCACHE_VIRT_START);
 +}
 +
 +/*
-+ * The XSAVE area of @v for __context_switch() saving it: `current` has
-+ * moved on to the incoming vCPU, but @v's page tables are still loaded, and
-+ * interrupts are off, so the window VA serves.  A transient mapping is not
-+ * an option from there: it would sync the lazy state and re-enter
-+ * __context_switch().
++ * Multipage mappings come from slots of the vCPU whose page tables are
++ * loaded, which no other vCPU uses, and bypass the maphash and the
++ * garbage/epoch machinery: at unmap a mapping's PTEs are zapped, and their
++ * translations dropped from this CPU's TLB, at their addresses and at their
++ * aliases in the per-domain mirror.
 + */
-+struct xsave_struct *vcpu_xsave_area_ctxt_switch(const struct vcpu *v)
++void *map_domain_pages(const mfn_t *mfn, unsigned int nr)
 +{
-+    BUG_ON(is_idle_vcpu(v) || this_cpu(pgtable_vcpu) != v);
++    unsigned long flags;
++    unsigned int i, first;
++    struct vcpu *v;
++    int idx;
 +
-+    return v->arch.xsave_area;
- }
++    if ( !nr || nr > MAPCACHE_MULTIPAGE_ENTRIES )
++    {
++        ASSERT_UNREACHABLE();
++        return NULL;
++    }
++
++    if ( nr == 1 )
++        return map_domain_page(mfn[0]);
++
++    /* Early boot, or the idle vCPU's page tables: no multipage slots. */
++    v = pgtable_current_vcpu();
++    if ( !v || is_idle_vcpu(v) )
++    {
++        printk_once(XENLOG_WARNING
++                    "%pS: map_domain_pages() falling back to vmap()\n",
++                    __builtin_return_address(0));
++        return vmap(mfn, nr);
++    }
++
++    first = multipage_first_slot(v);
++
++    local_irq_save(flags);
++
++    idx = bitmap_find_free_region(&v->arch.multipage_inuse,
++                                  MAPCACHE_MULTIPAGE_ENTRIES,
++                                  get_order_from_pages(nr));
++    if ( idx >= 0 )
++        for ( i = 0; i < nr; i++ )
++            l1e_write(&MAPCACHE_L1ENT(first + idx + i),
++                      l1e_from_mfn(mfn[i], __PAGE_HYPERVISOR_RW));
++
++    local_irq_restore(flags);
++
++    if ( idx < 0 )
++        return NULL;
++
++    return (void *)MAPCACHE_VIRT_START + pfn_to_paddr(first + idx);
++}
++
++void unmap_domain_pages(const void *ptr, unsigned int nr)
++{
++    unsigned long va = (unsigned long)ptr & PAGE_MASK;
++    unsigned long flags, slot;
++    unsigned int idx, first, i;
++    struct vcpu *v;
++
++    BUG_ON(!nr);
++
++    if ( nr == 1 )
++    {
++        unmap_domain_page(ptr);
++        return;
++    }
++
++    if ( va >= VMAP_VIRT_START && va < VMAP_VIRT_END )
++    {
++        vunmap((void *)va);
++        return;
++    }
++
++    v = pgtable_current_vcpu();
++    BUG_ON(!v || is_idle_vcpu(v) || va < MAPCACHE_VIRT_START);
++
++    first = multipage_first_slot(v);
++    slot = PFN_DOWN(va - MAPCACHE_VIRT_START);
++    BUG_ON(slot < first || slot - first >= MAPCACHE_MULTIPAGE_ENTRIES);
++
++    idx = slot - first;
++    BUG_ON(nr > MAPCACHE_MULTIPAGE_ENTRIES - idx);
++
++    local_irq_save(flags);
++
++    for ( i = 0; i < nr; i++ )
++    {
++        unsigned long addr = va + i * PAGE_SIZE;
++
++        ASSERT(l1e_get_flags(MAPCACHE_L1ENT(slot + i)) & _PAGE_PRESENT);
++        l1e_write(&MAPCACHE_L1ENT(slot + i), l1e_empty());
++        flush_tlb_one_local(addr);
++        if ( !is_pv_64bit_vcpu(v) )
++            flush_tlb_one_local(addr - PERDOMAIN_VIRT_START +
++                                PERDOMAIN_ALT_VIRT_START);
++    }
++
++    bitmap_release_region(&v->arch.multipage_inuse, idx,
++                          get_order_from_pages(nr));
++
++    local_irq_restore(flags);
++}
++
+ void mapcache_domain_init(struct domain *d)
+ {
+     struct mapcache_domain *dcache = &d->arch.pv.mapcache;
+@@ -237,7 +364,7 @@ void mapcache_domain_init(struct domain *d)
  
- static bool valid_xcr0(uint64_t xcr0)
-@@ -934,6 +1091,10 @@ void xstate_init(struct cpuinfo_x86 *c)
-         xsave_cntxt_size = cpuid_count_ebx(0xd, 0);
-         printk("xstate: size: %#x and states: %#"PRIx64"\n",
-                xsave_cntxt_size, xfeature_mask);
+     BUILD_BUG_ON(MAPCACHE_VIRT_END + PAGE_SIZE * (3 +
+                  2 * PFN_UP(BITS_TO_LONGS(MAPCACHE_ENTRIES) * sizeof(long))) >
+-                 MAPCACHE_VIRT_START + (PERDOMAIN_SLOT_MBYTES << 20));
++                 MAPCACHE_MULTIPAGE_VIRT_START);
+     bitmap_pages = PFN_UP(BITS_TO_LONGS(MAPCACHE_ENTRIES) * sizeof(long));
+     dcache->inuse = (void *)MAPCACHE_VIRT_END + PAGE_SIZE;
+     dcache->garbage = dcache->inuse +
+@@ -254,6 +381,19 @@ int mapcache_vcpu_init(struct vcpu *v)
+     unsigned int ents = d->max_vcpus * MAPCACHE_VCPU_ENTRIES;
+     unsigned int nr = PFN_UP(BITS_TO_LONGS(ents) * sizeof(long));
+ 
++    BUILD_BUG_ON(MAPCACHE_MULTIPAGE_ENTRIES > BITS_PER_LONG);
 +
-+        if ( PFN_UP(xsave_cntxt_size) > VCPU_STATE_XSAVE_PAGES )
-+            panic("XSAVE area needs %lu pages, vCPU state window reserves %u\n",
-+                  PFN_UP(xsave_cntxt_size), VCPU_STATE_XSAVE_PAGES);
-     }
-     else
-     {
++    /* The vCPU's stride of the multipage area. */
++    if ( !is_idle_domain(d) )
++    {
++        int rc = create_perdomain_mapping(d, MAPCACHE_MULTIPAGE_START(v),
++                                          MAPCACHE_MULTIPAGE_ENTRIES,
++                                          NIL(l1_pgentry_t *), NULL);
++
++        if ( rc )
++            return rc;
++    }
++
+     if ( !is_pv_vcpu(v) || !dcache->inuse )
+         return 0;
+ 
+diff --git a/xen/arch/x86/include/asm/config.h b/xen/arch/x86/include/asm/config.h
+index b3c68308ad..8e9b856a6c 100644
+--- a/xen/arch/x86/include/asm/config.h
++++ b/xen/arch/x86/include/asm/config.h
+@@ -279,10 +279,21 @@ extern unsigned long xen_phys_start;
+ 
+ /* map_domain_page() map cache. The second per-domain-mapping sub-area. */
+ #define MAPCACHE_VCPU_ENTRIES    (CONFIG_PAGING_LEVELS * CONFIG_PAGING_LEVELS)
++/* Multipage slots of each vCPU, at its stride of the multipage area. */
++#define MAPCACHE_MULTIPAGE_ORDER    3
++#define MAPCACHE_MULTIPAGE_ENTRIES  (1U << MAPCACHE_MULTIPAGE_ORDER)
+ #define MAPCACHE_ENTRIES         (MAX_VIRT_CPUS * MAPCACHE_VCPU_ENTRIES)
+ #define MAPCACHE_VIRT_START      PERDOMAIN_VIRT_SLOT(1)
+ #define MAPCACHE_VIRT_END        (MAPCACHE_VIRT_START + \
+                                   MAPCACHE_ENTRIES * PAGE_SIZE)
++/* The multipage area, at the end of the sub-area. */
++#define MAPCACHE_MULTIPAGE_VA_SHIFT (MAPCACHE_MULTIPAGE_ORDER + PAGE_SHIFT)
++#define MAPCACHE_MULTIPAGE_VIRT_START \
++    (MAPCACHE_VIRT_START + (PERDOMAIN_SLOT_MBYTES << 20) - \
++     (MAX_VIRT_CPUS << MAPCACHE_MULTIPAGE_VA_SHIFT))
++#define MAPCACHE_MULTIPAGE_START(v) \
++    (MAPCACHE_MULTIPAGE_VIRT_START + \
++     ((v)->vcpu_id << MAPCACHE_MULTIPAGE_VA_SHIFT))
+ 
+ /* Argument translation area. The third per-domain-mapping sub-area. */
+ #define ARG_XLAT_VIRT_START      PERDOMAIN_VIRT_SLOT(2)
+diff --git a/xen/arch/x86/include/asm/domain.h b/xen/arch/x86/include/asm/domain.h
+index 6ba59deeb5..3980d6228a 100644
+--- a/xen/arch/x86/include/asm/domain.h
++++ b/xen/arch/x86/include/asm/domain.h
+@@ -685,6 +685,9 @@ struct arch_vcpu
+ 
+     struct vcpu_msrs *msrs;
+ 
++    /* Which of the vCPU's map_domain_pages() slots are in use. */
++    unsigned long multipage_inuse;
++
+     struct {
+         bool next_interrupt_enabled;
+     } monitor;
+diff --git a/xen/include/xen/domain_page.h b/xen/include/xen/domain_page.h
+index c89b149e54..bf45a4cf55 100644
+--- a/xen/include/xen/domain_page.h
++++ b/xen/include/xen/domain_page.h
+@@ -31,6 +31,27 @@ void *map_domain_page(mfn_t mfn);
+  */
+ void unmap_domain_page(const void *ptr);
+ 
++/*
++ * Map @nr page frames, not necessarily physically contiguous, at
++ * consecutive virtual addresses.  Returns the virtual address of the
++ * first frame, or NULL when no space is available.  As with
++ * map_domain_page(), the mapping is only valid within the current VCPU,
++ * and must be unmapped by it; unmap_domain_pages() takes the same @nr,
++ * and accepts a pointer carrying an in-page offset.  Implemented on x86
++ * only at present.
++ *
++ * @nr has an implementation-defined upper bound (x86:
++ * MAPCACHE_MULTIPAGE_ENTRIES).  Exceeding it is a caller bug rather than a
++ * transient failure, and fails the mapping; callers needing more pages
++ * than a per-VCPU window holds want vmap() directly.
++ *
++ * unmap_domain_pages() is fatal given a pointer or an @nr which indexes
++ * outside the current VCPU's multipage slots.  A wrong @nr within them
++ * is not detected: callers must pass the @nr they mapped with.
++ */
++void *map_domain_pages(const mfn_t *mfn, unsigned int nr);
++void unmap_domain_pages(const void *ptr, unsigned int nr);
++
+ /*
+  * Given a VA from map_domain_page(), return its underlying MFN.
+  */
 -- 
 2.56.0
 
