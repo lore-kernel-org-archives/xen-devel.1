@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47866606A322
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:21:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34EA606A32C
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 23:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okza3f2+
-Received: from list by lists.xenproject.org with outflank-mailman.1511190.1703610 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuRSiYSS
+Received: from list by lists.xenproject.org with outflank-mailman.1511197.1703618 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYtd4-0003mm-84; Wed, 02 Dec 2026 23:20:50 +0000
+	id 1xYtk7-0004jW-R1; Wed, 02 Dec 2026 23:28:07 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1511190.1703610; Wed, 02 Dec 2026 23:20:50 +0000
+Received: by outflank-mailman (output) from mailman id 1511197.1703618; Wed, 02 Dec 2026 23:28:07 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYtd4-0003md-2W; Wed, 02 Dec 2026 23:20:50 +0000
-Received: by outflank-mailman (input) for mailman id 1511190;
- Wed, 02 Dec 2026 23:20:48 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xYtk7-0004jP-Ne; Wed, 02 Dec 2026 23:28:07 +0000
+Received: by outflank-mailman (input) for mailman id 1511197;
+ Wed, 02 Dec 2026 23:28:05 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xYtd2-0003lm-9M
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 23:20:48 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xYtk5-0004jJ-Oj
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 23:28:05 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYtd1-0020ix-5U
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 00:20:47 +0100
-Received: from [10.42.69.9] (helo=localhost)
+ id 1xYtk4-00Ct7F-FZ
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 00:28:04 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b10a7c8-2eae-0a2a0a5409dd-0a2a4509a48c-6
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 00:20:47 +0100
+ id 6b10a97d-bab6-0a2a0a5309dd-0a2a4507aea8-4
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 00:28:04 +0100
 Received: from [172.234.252.31] (helo=sea.source.kernel.org)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b10a7cd-be1a-0a2a45090019-aceafc1faa1e-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 00:20:46 +0100
+ id 6b10a982-b4ea-0a2a45070019-aceafc1fbcb6-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 00:28:04 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A1B2D43D89;
- Wed,  2 Dec 2026 23:20:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DD91F00893;
- Wed,  2 Dec 2026 23:20:43 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D9E164497A;
+ Wed,  2 Dec 2026 23:28:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908151F00919;
+ Wed,  2 Dec 2026 23:28:00 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,33 +49,32 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796253644;
-	bh=5xFL8dY3MOiqa8lKM3WyZF3xPoXIqBz8V6vhYogffy8=;
+	s=k20260515; t=1796254081;
+	bh=c1dXOB6GZkoEBXj56POcB3dfihx/lR5SDtMSHr9hRXU=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=okza3f2+g21hhQeSOKGJJ4N1trCbpB/78ELYLD3kjJnLUTY2Wr5JMli8XTdfCpkho
-	 MFe31jT5CR2UtonqfAf1STzoBUZOQcWhoj2K3uITIdtNmC/wSRM/BDa3BdzA9H9Myq
-	 /puCSKFiq6BkPYDALk5LIwRbtLaLt7AZjM/bAnepKxKcGQmzk1Qst+ByjnLoixMqy6
-	 5tZCDEZ2JzHq4iInf5RJ0gqok6VlkiOPVU0gb2BZ6k7JRPUNO4AcOUwunXC8gJI5GR
-	 xM8Z7oh23C9lpOkxxzUFGWxQ4pnWOKUdZFJwFJ/Z3jhBkly41+AsFnnKxHeqJhIvWG
-	 45c3QX8MBZjxg==
-Date: Wed, 2 Dec 2026 15:20:42 -0800 (PST)
+	b=ZuRSiYSSwN6e6B9I6mP3U7YKjMOUHIAeNh85go8VzOzailU0op4R8I+5s+C2jvsFV
+	 pp1qWyJ5d0EiMOptZU220kgYWKSzPTck9GgAq+Ima4kDtX68hOhGdbTpp2ysJRgEdz
+	 K4aqc6QBSD/TZLvsihd21IzNdVBZzVyHQ1uHMPSY7tFRbtbJRo9Rj9u6AG994UQ7yc
+	 ByF3d/XK9uHFg8VOVJ8Xriowh/D9t23Zd8EokB7nFzPcWaM6k8TA2cnLZT1H00PUxk
+	 XjsmG6E1ctB6k4n6CCithG/VS5AOS801CHTtCgj6AGEY+GfBcei+22fZNM9wrFdKiY
+	 5DnVjJaDpIJfA==
+Date: Wed, 2 Dec 2026 15:27:59 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
-To: =?UTF-8?Q?Gabriel_Quint=C3=A1ns_Souto?= <gabi.qs.mail@gmail.com>
-cc: "Grall, Julien" <julien@xen.org>, "Orzel, Michal" <michal.orzel@amd.com>, 
-    mykyta_poturai@epam.com, xen-devel@lists.xenproject.org, 
-    Stefano Stabellini <sstabellini@kernel.org>, 
-    Bertrand Marquis <bertrand.marquis@arm.com>, 
-    Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: Re: xen/arm: picking up the new vGIC GICv3 series
-In-Reply-To: <DNA86AX6IXWO.332VCMHD6YS3@gmail.com>
-Message-ID: <2aa14722-984d-380a-4138-94e62b63c7d8@kernel.org>
-References: <CAJ9nuZQAohsJ==XNHQFMFUOHxg7Hv-m35M2e-idEiU0asvcMtQ@mail.gmail.com> <32610359-fd46-4aab-ae48-69297ada5b05@amd.com> <63197857-b1a1-48c7-b5f5-70fb68a35168@xen.org> <DNA86AX6IXWO.332VCMHD6YS3@gmail.com>
+To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
+cc: Stefano Stabellini <sstabellini@kernel.org>, 
+    Thomas Huth <thuth@redhat.com>, QEMU Developers <qemu-devel@nongnu.org>, 
+    "Edgar E. Iglesias" <edgar.iglesias@gmail.com>, 
+    Anthony PERARD <anthony@xenproject.org>, xen-devel@lists.xenproject.org
+Subject: Re: Can xenfv-4.2 be removed nowadays?
+In-Reply-To: <aw6UY3GpayzOM8CQ@redhat.com>
+Message-ID: <f6f8c821-5c8f-fa39-08cb-d6abfef4c5b7@kernel.org>
+References: <7b691889-f9a9-48bd-b671-af3f44cb97a7@redhat.com> <9649c8f9-0eec-a812-85d6-f858f5ac11b8@kernel.org> <aw6UY3GpayzOM8CQ@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-102752669-1796253644=:1012590"
-X-purgate-ID: tlsNG-bad1c0/1796253647-3A0C5034-42A95147/0/0
+Content-Type: multipart/mixed; boundary="8323329-1809879970-1796254081=:1012590"
+X-purgate-ID: tlsNG-ef75cf/1796254084-A4CCFAE4-8374D557/0/0
 X-purgate-type: clean
-X-purgate-size: 2813
+X-purgate-size: 4903
 X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
@@ -86,63 +85,125 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
   This message is in MIME format.  The first part should be readable text,
   while the remaining parts are likely unreadable without MIME-aware tools.
 
---8323329-102752669-1796253644=:1012590
+--8323329-1809879970-1796254081=:1012590
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8BIT
 
-On Wed, 2 Dec 2026, Gabriel Quintáns Souto wrote:
-> On Wed Dec 2, 2026 at 11:00 AM CET, Julien Grall wrote:
-> > Hi all,
-> >
-> > On 02/12/2026 07:18, Orzel, Michal wrote:
-> >> 
-> >> 
-> >> On 02-Dec-26 00:52, Gabriel Quintáns Souto wrote:
-> >>> Hi all,
-> >>>
-> >>> The new vGIC only supports GICv2 for now. Mykyta sent a series in 2023
-> >>> adding GICv3 support to it [1]. I rebased it on the current staging,
-> >>> and with NEW_VGIC and GICv3 it builds and boots dom0 on QEMU.
-> >  >>>> Mykyta, are you still working on it? If not, would you mind if I pick
-> >>> it up?
-> >>>
-> >>> If it makes sense to continue it now, I'd split it into smaller series
-> >>> and address the v1 comments. Longer term, I'd like to keep working on
-> >>> the new vGIC until it can replace the current one.
-> >> It's great that you want to help. One thing to pay attention to was that if I
-> >> remember correctly we were concerned about the performance of the new vs old
-> >> vGIC. Unfortunately I lost the maintainers conversation (Julien, Stefano,
-> >> Bertrand?) but I remember doing the IRQ latency measurements on old vs new vGIC
-> >> (both v2 and v3) and the latency was much higher in the latter case.
-> >
-> > Indeed there are some latency problem with the new vGIC. The new vGIC ws 
-> > started because the current one is not spec compliant (see below) and it 
-> > was difficult to update it.
-> >
-> > Regarding the issues in the current vGIC, IIRC this were:
-> >     * Properly handling level interrupts
-> >     * Support I{S,C}PENDR and I{S,C)ACTIVER
-> >
-> > In the ideal world we want a vGIC that is compliant and have good latency.
-> >
-> > As a side question, Gabriel/Mykyta, what's your long term aim with the 
-> > new vGIC? What are you trying to get out of it?
-> >
-> > Best regards,
+On Tue, 1 Dec 2026, Daniel P. Berrangé wrote:
+> On Mon, Nov 30, 2026 at 04:28:12PM -0800, Stefano Stabellini wrote:
+> > +xen-devel
+> > 
+> > On Fri, 27 Nov 2026, Thomas Huth wrote:
+> > >  Hi!
+> > > 
+> > > As you might know, since a couple of releases, QEMU has the policy to treat
+> > > all versioned machine types older than 6 years as obsolete and disables them
+> > > automatically. The code then can be removed.
+> > > 
+> > > This week, I started looking into removing the code of the old pc-q35-4.2 and
+> > > pc-i440fx-4.2 machine types - but I got stuck with the "xenfv-4.2" machine
+> > > since this is still calling the pc_i440fx_machine_4_2_options() function.
+> > > 
+> > > Being a Xen ignorant, this was quite confusing for me: Why is there this old
+> > > "xenfv-4.2" machine, but not a newer one? Is it still used, or could it be
+> > > removed nowadays, too? Or if it could not get removed completely, could it get
+> > > replaced by a newer variant or non-versioned machine type instead?
+> > 
+> > Upstream Xen (libxl) does not use versioned machine types: it always
+> > passes "-machine xenfv". From that point of view, xenfv-4.2 as such
+> > could be removed.
+> > 
+> > However, since the removal of xenfv-3.1, "xenfv" is an alias of
+> > xenfv-4.2 (see 6ccf1e73fc). If we remove xenfv-4.2, "xenfv" goes away
+> > with it and HVM guests started by libxl fail with:
+> > 
+> >   qemu-system-i386: unsupported machine type: "xenfv"
+> > 
+> > So xenfv-4.2 cannot simply be dropped, but we could turn it into a
+> > non-versioned machine type. It would need to keep the current 4.2
+> > properties so that live migration and save/restore of existing guests
+> > keep working.
 > 
-> In my case, there isn't a product or a specific use case behind it,
-> I'm doing it on my own since I'm interested in the new vGIC.
-> 
-> My aim would be for the new vGIC to support GICv3 and eventually
-> replace the current one.
-> 
-> Regarding the latency problems, would it make more sense to look into
-> them first, before the GICv3 part?
+> If it needs to keep ABI compat with 4.2, then that is defacto
+> a versioned machine type, whether it is used via the alias or
+> not. Effectively Xen has been relying on the fact that no one
+> would add a 'xenfv-11.2' and change 'xenfv' alias to point
+> to that.
 
-Hi Gabriel, yes, that could make sense. You can use any ARM board to
-measure interrupt latency with both the old and the new vGIC, and you
-should see the difference. If you do not have an ARM board available,
-you could use the Xilinx boards in GitLab CI: trigger your own pipeline
-with a job that measures the latency.
---8323329-102752669-1796253644=:1012590--
+Yes, I think that is a fair point
+ 
+ 
+> What was the criteria for deciding to switch from xenfv-3.1 to
+> xenfv-4.2, and can be it repeated to get onto something less
+> ancient ?
+
+Honestly even I don't remember how it happened back then. But yes I
+think we could upgrade to something less ancient.
+
+
+> Outside this xenfv machine, every versioned machine gets a new
+> version added in every release.
+> 
+> Each version, gets a 6 year lifetime before it is automatically
+> deleted. We decided 6 years was sufficiently long for live
+> migration compatibility between platform upgrades, without an
+> intervening cold reboot of a VM.
+
+Seems reasonable
+
+ 
+> QEMU only wants to promise ABI compatibility for versioned
+> machines that are following this scheme, but we've unfortunately
+> overlooked xenfv-4.2 which wasn't using any of our macros for
+> defining versions, as it was just hardcoded at a fixed version.
+> 
+> Being able to purge old versions is important for QEMU's ability
+> to drop historical technical debt, so we really don't want to get
+> fixated on an ancient version that can never be changed forever.
+> For every other versioned machine our current oldest version is
+> already raised to 6.0.
+
+I see your point
+
+
+ 
+> More generally though, I'm wondering if the 'xenfv' machine type
+> really needs to exist though ?
+> 
+> Compared to the regular i440fx machine type the only differences
+> appear to be
+> 
+>     m->max_cpus = HVM_MAX_VCPUS;
+>     m->default_machine_opts = "accel=xen,suppress-vmdesc=on";
+> 
+> The default_machine_opts are just syntax sugar, iow, from an machine
+> ABI point of view
+> 
+>    -M xenfv-4.2
+> 
+> would be functionally identical to
+> 
+>    -M pc-i440fx-4.2,suppress-vmdesc=on  -accel xen
+> 
+> The 'max_cpus' field is used to provide error checking on the -smp
+> value, and I would have thought the Xen mgmt tools would already
+> sanity check the CPU count before launching QEMU.
+> 
+> Unless I'm missing something else that's significant about 'xenfv',
+> it feels like it is redundant and the Xen tools could be updated
+> to use the standard pc-i440fx machine types, allowing us to phase
+> out 'xenfv', after a suitable time has passed to allow updated
+> Xen tools to deploy across the ecosystem.
+
+Yes it looks that way to me as well
+
+
+> With regards,
+> Daniel
+> -- 
+> |: https://berrange.com       ~~        https://hachyderm.io/@berrange :|
+> |: https://libvirt.org          ~~          https://entangle-photo.org :|
+> |: https://pixelfed.art/berrange   ~~    https://fstop138.berrange.com :|
+> 
+--8323329-1809879970-1796254081=:1012590--
 
