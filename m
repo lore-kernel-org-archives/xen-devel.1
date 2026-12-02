@@ -2,49 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D141606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2503606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 09:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=dU7WskGr
-Received: from list by lists.xenproject.org with outflank-mailman.1509752.1702368 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=sI6pQSiC
+Received: from list by lists.xenproject.org with outflank-mailman.1509763.1702378 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYgrR-0002FF-C3; Wed, 02 Dec 2026 09:42:49 +0000
+	id 1xYh1z-0004FL-A1; Wed, 02 Dec 2026 09:53:43 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1509752.1702368; Wed, 02 Dec 2026 09:42:49 +0000
+Received: by outflank-mailman (output) from mailman id 1509763.1702378; Wed, 02 Dec 2026 09:53:43 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYgrR-0002F8-90; Wed, 02 Dec 2026 09:42:49 +0000
-Received: by outflank-mailman (input) for mailman id 1509752;
- Wed, 02 Dec 2026 09:42:47 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a236228a77000637a@swg.vates.tech>)
- id 1xYgrP-0002F2-35
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 09:42:47 +0000
+	id 1xYh1z-0004FE-5D; Wed, 02 Dec 2026 09:53:43 +0000
+Received: by outflank-mailman (input) for mailman id 1509763;
+ Wed, 02 Dec 2026 09:53:42 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <Mykyta_Poturai@epam.com>) id 1xYh1y-0004F7-Iw
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 09:53:42 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYgrO-00H7TU-FY
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 10:42:46 +0100
-Received: from [10.42.69.11] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a236228a77000637a@swg.vates.tech>)
- id 6b0fe804-2eae-0a2a0a5409dd-0a2a450bc4f6-40
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 10:42:46 +0100
-Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a236228a77000637a@swg.vates.tech>)
- id 6b0fe816-b7e8-0a2a450b0019-b9ff1c23aebb-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 10:42:46 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a236228a77000637a.002 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Wed, 02 Dec 2026 09:42:43 +0000
-Received: from archlinux (88-164-48-32.subs.proxad.net [88.164.48.32])
- (Authenticated sender: thomas.odin@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id 29618812B8;
- Wed,  2 Dec 2026 10:42:42 +0100 (CET)
+ id 1xYh1x-00FUYQ-6B
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 10:53:41 +0100
+Received: from [10.42.69.8] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <Mykyta_Poturai@epam.com>)
+ id 6b0fea9f-8faa-0a2a0a5109dd-0a2a4508d5bc-22
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 10:53:41 +0100
+Received: from [52.101.65.110]
+ (helo=DU2PR03CU002.outbound.protection.outlook.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Mykyta_Poturai@epam.com>)
+ id 6b0feaa4-f659-0a2a45080019-3465416e34a2-3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 10:53:40 +0100
+Received: from AS2PR03MB9076.eurprd03.prod.outlook.com (2603:10a6:20b:5fb::5)
+ by GV4PR03MB442974.eurprd03.prod.outlook.com (2603:10a6:150:402::10)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 09:53:35 +0000
+Received: from AS2PR03MB9076.eurprd03.prod.outlook.com
+ ([fe80::bfe6:8f84:2f09:349c]) by AS2PR03MB9076.eurprd03.prod.outlook.com
+ ([fe80::bfe6:8f84:2f09:349c%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 09:53:34 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,46 +52,115 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=yOAyY07Pkl+uCJ9ihS0UsoShQ71qoHREfIii5VdyYtA=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:feedback-id;
- b=dU7WskGrP8b2RuvtOyj5jBh+akZq0sgp4fbGZP6TcdKMtxldMN7pXDOpJFD6rK7b7oCbU5SAG
- IJCkA3bMHTyPlICpdzvzN4CLmWJNeYoeNdy3VLWtRaEaRb8YMZaPBpYEFEIf8XsxCqshtvonvBf
- i+KDSM0bZ0L5DiEoGeg3gVcq4bTcYV77JT6C/rli4OjZfqJjIVUJffOAVtIdlTcRSY5MBMOr34L
- o09v94W4BzDor6f9fyOKIwAis0eRsmELIipOZSpP6nd3IB2gyo3d2PQd6mK8l8UGqUzC9Vg2sMJ
- X6rinxhfgRW0HkP+uE2xTGdTExM0JvCPJpdXpYeox6xQ==
-X-Zone-Loop: 79f5d9a09d1dbc6320f49e088239167a3d40127a7065
-x-campaign-type: default
-x-transaction-id: 56dcd1fd-f466-40ba-978e-9160a6aefe29
-x-swg-uid: 01-788c8b72-fd88-4300-9f87-7a36119572ee
-X-Mailer: Sweego
-Message-ID:
- <1796204563.8631fc262581453bbf619ec5b2062170.1a236228a77000637a@vates.tech>
-x-swg-bid: 1796204563.8631fc262581453bbf619ec5b2062170.1a236228a77000637a
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-From: ODIN Thomas <thomas.odin@vates.tech>
-To: xen-devel@lists.xenproject.org
-Cc: ODIN Thomas <thomas.odin@vates.tech>,
-	Jan Beulich <jbeulich@suse.com>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Teddy Astie <teddy.astie@vates.tech>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Juergen Gross <jgross@suse.com>
-Subject: [PATCH] x86/cpu-policy: Remove cpu_policy.x86_vendor
-Date: Wed,  2 Dec 2026 10:42:25 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=waCm3Qk5e8ceok3AtHafcelSveCx6/vLviRb499suueOVYpBo3ztrrUwjCJDiUdJaWAhMAwvq+G7rpCrt/ysQaaQjoeLq1IQYgRscXrBz8ibLkKDzEVvEZB4XvScdsv6cOx5cXINSmqO9ejakptOLt8KyEt2n8hy/vFuXk4eYeYJS/aN26V50LY2ER+IjosC19JCQVioQN9fOSK0zeoG+uJO0Adc7o6wctf3e1H0Si2xayVj7O++hvdXMEalCLAuaYrP8S+Rz6I2gvk2drjWYLVCPH7A/oo8OnvNqLlnzHcmYyokScXyXa9xC/GIF2KBT7x3Bt+FBE34RiJCRATHGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mclshlnKCVfZLhTpvFBbRtMKnLP101THPCVbuPHv6i4=;
+ b=QMJ04xlQwgBaIW3Wpr3uaRWoFwbpHK8kawi6U22L9QQ8/uDSbZlRRACQdOTbj+vd3juy6Am1gLX29/0oij+G2ffAmIYGcp2NqcFzSs1cwsnUIws8icHYQCxeQhohQg/CDJilizhGEgWeKP8lzDwnn0uqib5FuW9J/o0ktJMuy6m64AxLbNRNsaLsiUEDADdmg3WlyJhYFJJ0+PPj3FjZWM+JlAS7aGOZgZFmpW1E8pbJefF7P/pnWotNjm4J1GF4AQCogAaYbfQ14621vNlNmSKNtdwuAN2zChuT0+6zXlSX84V7T1zKqzk9DfVtLrpJ/ClNNQg6g9egj7M9NZ8UxQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
+ dkim=pass header.d=epam.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mclshlnKCVfZLhTpvFBbRtMKnLP101THPCVbuPHv6i4=;
+ b=sI6pQSiCGWvoxHmmBbVXLs14dl9BPNtDn0jLBOlq9Iphbheghn1bnyaMoVhVTB+aR5dJySiFGaEVJkIQtDNg5MLbY7u46RKS80Z5PIz4oWauRL0O8BuutVhWS2F5VDoBtajIkhQt7kepd/F/xSp8wt24Kf4Z1rteubHxYFlRSPAR4r8p+INxoCwjSabGWl6vo5LQTZcO7CKG7qelYwR7JbxmhaPdto/oXzL+TcBDIlfeLn5qAPvZm5A4FuGQ3f48rkocyAxhuiSnyuZnCZNztBOp8hMqHGKqDSpd2XGWankh3gZm5S8Wwul/Bqivd/S6RA5NUhmWqVPWZCbFDAiw1Q==
+From: Mykyta Poturai <Mykyta_Poturai@epam.com>
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+CC: Mykyta Poturai <Mykyta_Poturai@epam.com>, Andrew Cooper
+	<andrew.cooper3@citrix.com>, Anthony PERARD <anthony.perard@vates.tech>,
+	Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, Julien
+ Grall <julien@xen.org>, =?utf-8?B?Um9nZXIgUGF1IE1vbm7DqQ==?=
+	<roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>, Bertrand
+ Marquis <bertrand.marquis@arm.com>, Volodymyr Babchuk
+	<Volodymyr_Babchuk@epam.com>, "Hildebrand, Stewart"
+	<Stewart.Hildebrand@amd.com>
+Subject: [PATCH] arm/pci-designware: Make config space iATU index configurable
+Thread-Topic: [PATCH] arm/pci-designware: Make config space iATU index
+ configurable
+Thread-Index: AQHdgkL+mXAthoWhPUu85iW1eqm+hQ==
+Date: Wed, 2 Dec 2026 09:53:34 +0000
+Message-ID: <20261202-pci-dw-cfg-atu-v1-1-401a6ecb2f90@epam.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=epam.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AS2PR03MB9076:EE_|GV4PR03MB442974:EE_
+x-ms-office365-filtering-correlation-id: 1494dbca-ed52-487e-d211-08df505a215e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|11063799006|261009223027099003|18002099003|56012099006|10067099003|261102123227099003|261022105027099003|261021121427099003|261021123027099003|261028144727099003|261026140227099003|261026121527099003|38070700021;
+x-microsoft-antispam-message-info:
+ 1C68ghKKIKPyUuB3zZwGwglApfRaeTHh+wF34PzrfDkIgZv0JqKDVUTDX1r+5iM2v6WZ8urspsrKfPxS9GJp/c/ToJhskRv5ueb/hhqwhvJmwJMuDUjNij4AHcAm6JljO1OY+6fq73E1YZAzFOQ37F4qdHSLJZUfspzZizTRCzf83S+LCQgCCB9dDx0od6MxV8e3M4zPb/MyWY25o7LxlPuccjSJqY5xY40nBGUmxRMU41Jh/G90bsfxROBCqh3/6AuM+0ErKP4Dw3S9yX1jvCkBudRbTi/y40WPNg1CNzgEMp4xfWboI2cJ0ItjAG8g7KIjnAJAxpOqUEe/AKOMVSWc0ERasyc7lgdoR0IfWNTC53VHPEV2D0kJvppaYaGCNidgWvBOz9FXBUzPJUcmiE4/bFkvCSSz6qZ0m4+ji7LyRfwmD3sWLtK4urEeXvr0zvh++nSnNqS7L4HsFjRgaWgPVipMUAoO+PM91ybjz88oBB8Utl09iQQ0G2mUTOzhZkMEobL1lX+qRue0DlqnNrdeCM324pZ5NEiqNqgftjm8y9BM8FD9qHHet0paqjwcMippkWYsAyJZqAxrOZsQK4RMvaYilCXquWLJpwOzt450nNPti2KE93GXEQCiE4YzrYEN8a0dkv3HUQ4lkbNjw5IPQXpfl8rdfcexQozUiZMr4i8IxV6AAB8D/YaP3GS2sb+VuiP+vuQic0heaoIt/yrhNdVvSD4LajP06w6FFS8=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS2PR03MB9076.eurprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026140227099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?TmVFS29aL05FTkRqNkw1dC9qSTUrMGY1aFNpZC9jcTNzd0RwT09hWVN0a09z?=
+ =?utf-8?B?cU1xeWRVQTkyZlZRUXJhV3h6cjcrOWJKUzZCRy9oWHhlaGFIZVNTUjBFNGpt?=
+ =?utf-8?B?bXdCZ3dUU3VRRm1xMFVsZ1VlWWFqejFhWHFNNVBZaDJqSDJseElNRXJLUXRi?=
+ =?utf-8?B?VmVyeDUrM1hnM3hiQ2dZZTBXT2xMME9CQXNZQThQVHhac0tUT014b2lZRFFw?=
+ =?utf-8?B?SGp5ZGtrdklIOXl4cXVZZDFVVlplOHZOdFh6bHI1QUNwb2dKNTdSRFh2RkdK?=
+ =?utf-8?B?ZTlDbURKLzlkaUxUaFlHSmVUbHA3djNqQ05vdmV2d2FjbHZQdXQ3cm5GUU42?=
+ =?utf-8?B?YkF1OXFMVTFtSzlEUjBLS2taSW80b1VvS2xDS3dtY0lIUWxRU2RXZUMvM0V3?=
+ =?utf-8?B?d0tDbmRaNm1ZUU14NHhxcTBMWnF5TXg4MW1icGo0VUllUW9JZ2ErcXNUR0gz?=
+ =?utf-8?B?a2dKc2twRmlzYUllSEJIMWtlOUxVV2JMR011T2VIdk5lNEg0dWVBOHJmeklW?=
+ =?utf-8?B?TGtXSVhIdHV5NXd4NDVrNU5BUnkrZFJHZ3lzMEFQTDQwdGwyc2dFbVU3blFh?=
+ =?utf-8?B?UzhQUHB3WkgxbHZrUHQ4QXQ2SjZzV0pCKzJPazYybFRDUnorMFNZMFJBU1hY?=
+ =?utf-8?B?K09TUXJvR3BJUTRxNEhpZVhiZE9neVhBUWpES3pzc3pqMVZGS1BoT01CRWRn?=
+ =?utf-8?B?OUttWnpVdHI3dEFxK09tbDNrRUYrWCtrdXRQSlpMRktQaXNVenZrRE9mam4r?=
+ =?utf-8?B?VjNlekE1U0VNYk5Oc0pHVERaYmNOSjdCZmJBT3MxV1pDQVIrMG5FK1Mwb05J?=
+ =?utf-8?B?aVUzMnViTUdEWmtSb2ZLNjZrNW1ib2ZoWXJkejllTHFLc3Z1SUwra0lFdGc5?=
+ =?utf-8?B?YUtxcUVCc1lWbkljM3piblRFbE1PUkxOckl1VFV4V3l6RzZTNlFmbG5Yakgr?=
+ =?utf-8?B?b2c5U2Npekg3eDlTendDc1ZOQmJyejFMT2dySlgvWHoxaWFWMWIrcGtWUUk1?=
+ =?utf-8?B?dEM0d1U3QTFaN1ZkQVE0M1l5dGIyUUEwRG9LMmYxVlBIUnNGVU5wOFUwZmxK?=
+ =?utf-8?B?UjVIcUtNUFg1aXhFaVNBSTgvSyt0SFJabkM3SThpOFBPR0xsMlloNVhsSDRs?=
+ =?utf-8?B?S252dDQ0cnV2cnJwYTBiK2tBSnd2WktqRVNJOGV2L3F5SGswT3dNNUNHTmpR?=
+ =?utf-8?B?aEtSWlNaYzBCVFR0b0gyMncvZ29nUHJvN21XS0RQcStZUW4yaVpVVjNXVjYx?=
+ =?utf-8?B?RzRKZHY4YjJGcXJ0dDJUWjYvTkkvbUJJU0N1Y01YQzRXU1FkSEFXZU5hM0NJ?=
+ =?utf-8?B?bzVaaithbjBaZ2hhTHQvQkhjLzU4U2tpRFl4MTd0aGpnTEk1MzRLRHdJZy91?=
+ =?utf-8?B?RTdPaEg3K1VLc2Q2cFNENFRjdEtTYisyTitnVUI5UzFZdGttZzV0L0JwdDAr?=
+ =?utf-8?B?NmlrWjNyK3RMNjgzNGx2L2UvL1owOUZIYlJoSk5MeVVrb2x2U3lXci9jYUdw?=
+ =?utf-8?B?R05jdUoxNVJoNWhOaWI2WkRMUkZ0T3VSMEVBME5vcGZaWDFIYUxRdUtOclRB?=
+ =?utf-8?B?cXF3MHFTVE9qSC9CWFVSV1h6RGVuRWlpdlpYMWdwYkdXaWEzeDJUeHEyejZ3?=
+ =?utf-8?B?dGdMUHZGallMY2l3TGFnSU9MdDNyeUd4QWk3d1pMaFNRUUd2R3pZcFF5SVlz?=
+ =?utf-8?B?bEhMSHZkamlVcE9NdG9FZG1TTC83aTVERVFUS1MvUXZOSVNMYnNHZnRxNVFs?=
+ =?utf-8?B?bGkzQlV6Z3NVdEoyL0FLU05pUVJCK3RENDIyQWpMYmhNQ1JGaVNjTHZpU2tE?=
+ =?utf-8?B?QzhSQ0dXeWh1OStDVUtNVXpQSDhQd2NuRExNSS9HR0p6b2FoZTJLcDVrM1BZ?=
+ =?utf-8?B?Y2w3bXpJcy9CK3JoYlZNL21lRnRnYVA1MEtqSFVGVllqWDFIQkpxdElreXlL?=
+ =?utf-8?B?ZW11RWZZOXJuYlU3RWhlM1NrenkzSFEzTFBXMUI2UWs2M1lMSDhCTXpORVZM?=
+ =?utf-8?B?L2FoWDJ3ditSRjA3N040azk2d1M5UUFrTnB0M3ZweW81ZlpxdjJtWTNzRHR5?=
+ =?utf-8?B?aW94T043Y1FXRVJXZ2src2xyTGdXaFJpTUZuemRGUjhlMTZFRkNjV0ZEZ0pH?=
+ =?utf-8?B?NHVFbEJsZUtLVlcyY05qZ24rSUJpV28rNHMzNlVXc2lkV0RydFVsdmFPQXR3?=
+ =?utf-8?B?d08xd2pncEdQd3AyeTd1dmhtelhaZUNIVEhHaFZ6RWFsbFpvamsvUHZ0d1A5?=
+ =?utf-8?B?STBid2I2bEZtSVZydWZEV0dHcXA3d3pEeWFpMTNLZXNjZGNQdDNaMEs2RGg5?=
+ =?utf-8?B?ekFEak52V1ZlOHYrYUh0eHk3aVh6ZHRpeHVQeUVDdnl3T3ZTdmtVKzNISEhS?=
+ =?utf-8?Q?uaP+BkmIwY6hHHnw=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <3CAAEFA7881A7646838D3518EA312369@eurprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.307.1bdb42b926cf8996.1a2362287bf.45739470ec7f4fc8=-"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796204562367
-X-purgate-ID: tlsNG-42698a/1796204566-1BED69EA-B2F99A79/0/0
+X-OriginatorOrg: epam.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS2PR03MB9076.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1494dbca-ed52-487e-d211-08df505a215e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 09:53:34.6490
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: sS0K4Zwj0WVG4VKFrF9ED5zzmgiwqTuC2ZXpTMwVUk1zvI76ttwX15bgraa9nlPv8lTFdx7djOn402E1JuU9gQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR03MB442974
+X-purgate-ID: tlsNG-c1860d/1796205220-CFCD387B-170EAACB/0/0
 X-purgate-type: clean
-X-purgate-size: 23216
+X-purgate-size: 6146
 X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -101,603 +169,83 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.307.1bdb42b926cf8996.1a2362287bf.45739470ec7f4fc8=-
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-c520286a53 ("x86: Reject CPU policies with vendors other than the
-host's") made x86_cpu_policies_are_compatible() reject any guest CPU
-policy whose vendor doesn't match the host's, and that check runs
-before a policy is ever installed=2E  Every cpu_policy visible to a
-running domain, or to any other in-hypervisor consumer (the
-raw/host/pv_max/hvm_max policies, all derived from the host's own
-CPUID), therefore now necessarily has the same vendor as
-boot_cpu_data=2Ex86_vendor=2E
-
-The cached x86_vendor field is thus redundant, so we drop it, and
-x86_cpu_policy_recalc_synth() along with it, since that function's
-only job was to compute it=2E
-
-The lib/x86 code shared with the toolstack and the emulator's
-standalone test suite has no boot_cpu_data to fall back on (and isn't
-covered by the same guarantee), so those few spots compute the vendor
-from basic=2Evendor_ebx/ecx/edx via x86_cpuid_lookup_vendor() instead of
-caching it=2E
-
-No functional change=2E
-
-Suggested-by: Andrew Cooper <andrew=2Ecooper3@citrix=2Ecom>
-Signed-off-by: ODIN Thomas <thomas=2Eodin@vates=2Etech>
----
- tools/fuzz/cpu-policy/afl-policy-fuzzer=2Ec     |  3 +-
- tools/libs/guest/xg_cpuid_x86=2Ec               |  4 ++-
- tools/tests/x86_emulator/test_x86_emulator=2Ec  | 35 ++++++++++++-------
- xen/arch/x86/cpu-policy=2Ec                     | 13 +++----
- xen/arch/x86/cpu/mcheck/mce_intel=2Ec           |  3 +-
- xen/arch/x86/cpuid=2Ec                          |  2 +-
- xen/arch/x86/domain=2Ec                         |  3 +-
- xen/arch/x86/hvm/hvm=2Ec                        |  2 +-
- xen/arch/x86/hvm/ioreq=2Ec                      |  3 +-
- xen/arch/x86/include/asm/guest_pt=2Eh           |  4 ++-
- =2E=2E=2E/x86/lib/cpu-policy/copy-from-buffer=2Ec     |  2 --
- xen/arch/x86/lib/cpu-policy/cpuid=2Ec           |  8 -----
- xen/arch/x86/msr=2Ec                            | 33 ++++++++++-------
- xen/arch/x86/x86_emulate/private=2Eh            |  5 ++-
- xen/arch/x86/x86_emulate/x86_emulate=2Ec        |  7 ++--
- xen/include/xen/lib/x86/cpu-policy=2Eh          |  8 -----
- 16 files changed, 70 insertions(+), 65 deletions(-)
-
-diff --git a/tools/fuzz/cpu-policy/afl-policy-fuzzer=2Ec b/tools/fuzz/cpu-=
-policy/afl-policy-fuzzer=2Ec
-index b890308fb891=2E=2E0befe135ab66 100644
---- a/tools/fuzz/cpu-policy/afl-policy-fuzzer=2Ec
-+++ b/tools/fuzz/cpu-policy/afl-policy-fuzzer=2Ec
-@@ -40,7 +40,7 @@ static void check_policy(struct cpu_policy *cp)
-     cp->basic=2Eraw[7] =3D EMPTY_LEAF;
-     cp->basic=2Eraw[0xb] =3D EMPTY_LEAF;
-     cp->basic=2Eraw[0xd] =3D EMPTY_LEAF;
--    data_end =3D offsetof(typeof(*cp), x86_vendor) + sizeof(cp->x86_vendo=
-r);
-+    data_end =3D offsetof(typeof(*cp), hv2_limit) + sizeof(cp->hv2_limit)=
-;
-     if ( data_end < sizeof(*cp) )
-         memset((void *)cp + data_end, 0, sizeof(*cp) - data_end);
-=20
-@@ -49,7 +49,6 @@ static void check_policy(struct cpu_policy *cp)
-      * serialisation=2E
-      */
-     x86_cpu_policy_clear_out_of_range_leaves(cp);
--    x86_cpu_policy_recalc_synth(cp);
-=20
-     /* Serialise=2E=2E=2E */
-     rc =3D x86_cpuid_copy_to_buffer(cp, leaves, &nr_leaves);
-diff --git a/tools/libs/guest/xg_cpuid_x86=2Ec b/tools/libs/guest/xg_cpuid=
-_x86=2Ec
-index 0db6d77cd801=2E=2E588fb4707ee1 100644
---- a/tools/libs/guest/xg_cpuid_x86=2Ec
-+++ b/tools/libs/guest/xg_cpuid_x86=2Ec
-@@ -731,7 +731,9 @@ int xc_cpuid_apply_policy(xc_interface *xch, uint32_t =
-domid, bool restore,
-         else if ( !(p->policy=2Ebasic=2Elppp & 0x80) )
-             p->policy=2Ebasic=2Elppp *=3D 2;
-=20
--        switch ( p->policy=2Ex86_vendor )
-+        switch ( x86_cpuid_lookup_vendor(p->policy=2Ebasic=2Evendor_ebx,
-+                                         p->policy=2Ebasic=2Evendor_ecx,
-+                                         p->policy=2Ebasic=2Evendor_edx) =
-)
-         {
-         case X86_VENDOR_INTEL:
-             for ( i =3D 0; (p->policy=2Ecache=2Esubleaf[i]=2Etype &&
-diff --git a/tools/tests/x86_emulator/test_x86_emulator=2Ec b/tools/tests/=
-x86_emulator/test_x86_emulator=2Ec
-index dfadc0262468=2E=2Ecacfb0a55bb3 100644
---- a/tools/tests/x86_emulator/test_x86_emulator=2Ec
-+++ b/tools/tests/x86_emulator/test_x86_emulator=2Ec
-@@ -843,8 +843,10 @@ static void zap_fpsel(unsigned int *env, bool is_32bi=
-t)
-         env[3] &=3D ~0xffff;
-     }
-=20
--    if ( cpu_policy=2Ex86_vendor !=3D X86_VENDOR_AMD &&
--         cpu_policy=2Ex86_vendor !=3D X86_VENDOR_HYGON )
-+    if ( !(x86_cpuid_lookup_vendor(cpu_policy=2Ebasic=2Evendor_ebx,
-+                                   cpu_policy=2Ebasic=2Evendor_ecx,
-+                                   cpu_policy=2Ebasic=2Evendor_edx) &
-+           (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-         return;
-=20
-     if ( is_32bit )
-@@ -968,7 +970,7 @@ int main(int argc, char **argv)
-     bool stack_exec;
-     int rc;
- #ifdef __x86_64__
--    unsigned int vendor_native;
-+    struct cpuid_leaf vendor_native;
- #else
-     unsigned int bcdres_native, bcdres_emul;
- #endif
-@@ -1606,18 +1608,25 @@ int main(int argc, char **argv)
-         goto fail;
-     printf("okay\n");
-=20
--    vendor_native =3D cpu_policy=2Ex86_vendor;
--    for ( cpu_policy=2Ex86_vendor =3D X86_VENDOR_AMD; ; )
--    {
--        unsigned int v =3D cpu_policy=2Ex86_vendor =3D=3D X86_VENDOR_INTE=
-L;
--        const char *vendor =3D cpu_policy=2Ex86_vendor =3D=3D X86_VENDOR_=
-INTEL ? "Intel" : "AMD";
-+    vendor_native =3D cpu_policy=2Ebasic=2Eraw[0];
-+    cpu_policy=2Ebasic=2Evendor_ebx =3D X86_VENDOR_AMD_EBX;
-+    cpu_policy=2Ebasic=2Evendor_ecx =3D X86_VENDOR_AMD_ECX;
-+    cpu_policy=2Ebasic=2Evendor_edx =3D X86_VENDOR_AMD_EDX;
-+    for ( ; ; )
-+    {
-+        unsigned int vendor =3D x86_cpuid_lookup_vendor(
-+            cpu_policy=2Ebasic=2Evendor_ebx, cpu_policy=2Ebasic=2Evendor_=
-ecx,
-+            cpu_policy=2Ebasic=2Evendor_edx);
-+        unsigned int v =3D vendor =3D=3D X86_VENDOR_INTEL;
-+        const char *vendor_name =3D vendor =3D=3D X86_VENDOR_INTEL ? "Int=
-el" : "AMD";
-         uint64_t *stk =3D (void *)res + MMAP_SZ - 16;
-=20
-         regs=2Ercx =3D 2;
-         for ( i =3D 0; i < ARRAY_SIZE(vendor_tests); ++i )
-         {
-             printf("%-*s",
--                   40 - printf("Testing %s [%s]", vendor_tests[i]=2Edescr=
-, vendor),
-+                   40 - printf("Testing %s [%s]", vendor_tests[i]=2Edescr=
-,
-+                               vendor_name),
-                    "=2E=2E=2E");
-             memcpy(instr, vendor_tests[i]=2Eopcode, vendor_tests[i]=2Eopc=
-_len[v]);
-             regs=2Eeflags =3D EFLAGS_ALWAYS_SET;
-@@ -1646,11 +1655,13 @@ int main(int argc, char **argv)
-             printf("okay\n");
-         }
-=20
--        if ( cpu_policy=2Ex86_vendor =3D=3D X86_VENDOR_INTEL )
-+        if ( vendor =3D=3D X86_VENDOR_INTEL )
-             break;
--        cpu_policy=2Ex86_vendor =3D X86_VENDOR_INTEL;
-+        cpu_policy=2Ebasic=2Evendor_ebx =3D X86_VENDOR_INTEL_EBX;
-+        cpu_policy=2Ebasic=2Evendor_ecx =3D X86_VENDOR_INTEL_ECX;
-+        cpu_policy=2Ebasic=2Evendor_edx =3D X86_VENDOR_INTEL_EDX;
-     }
--    cpu_policy=2Ex86_vendor =3D vendor_native;
-+    cpu_policy=2Ebasic=2Eraw[0] =3D vendor_native;
-=20
-     printf("%-40s", "Testing cmpbxadd %rbx,%r9,(%rdx)=2E=2E=2E");
-     if ( stack_exec && cpu_has_cmpccxadd )
-diff --git a/xen/arch/x86/cpu-policy=2Ec b/xen/arch/x86/cpu-policy=2Ec
-index e797585528d0=2E=2E9e70ffe6c3be 100644
---- a/xen/arch/x86/cpu-policy=2Ec
-+++ b/xen/arch/x86/cpu-policy=2Ec
-@@ -279,7 +279,7 @@ static void recalculate_misc(struct cpu_policy *p)
-=20
-     p->extd=2Eraw[0x8]=2Ed =3D 0;
-=20
--    switch ( p->x86_vendor )
-+    switch ( boot_cpu_data=2Ex86_vendor )
-     {
-     case X86_VENDOR_INTEL:
-         p->basic=2El2_nr_queries =3D 1; /* Fixed to 1 query=2E */
-@@ -341,9 +341,6 @@ void calculate_raw_cpu_policy(void)
-=20
-     x86_cpu_policy_fill_native(p);
-=20
--    /* Nothing good will come from Xen and libx86 disagreeing on vendor=
-=2E */
--    ASSERT(p->x86_vendor =3D=3D boot_cpu_data=2Evendor);
--
-     /*
-      * Clear the truly dynamic fields=2E
-      *
-@@ -994,14 +991,12 @@ void recalculate_cpuid_policy(struct domain *d)
-         return;
-     }
-=20
--    p->x86_vendor =3D x86_cpuid_lookup_vendor(
--        p->basic=2Evendor_ebx, p->basic=2Evendor_ecx, p->basic=2Evendor_e=
-dx);
--
-     p->basic=2Emax_leaf   =3D min(p->basic=2Emax_leaf,   max->basic=2Emax=
-_leaf);
-     p->feat=2Emax_subleaf =3D min(p->feat=2Emax_subleaf, max->feat=2Emax_=
-subleaf);
-     p->extd=2Emax_leaf    =3D 0x80000000U | min(p->extd=2Emax_leaf & 0xff=
-ff,
--                                            ((p->x86_vendor & (X86_VENDOR=
-_AMD |
--                                                               X86_VENDOR=
-_HYGON))
-+                                            ((boot_cpu_data=2Ex86_vendor =
-&
-+                                              (X86_VENDOR_AMD |
-+                                               X86_VENDOR_HYGON))
-                                              ? CPUID_GUEST_NR_EXTD_AMD
-                                              : CPUID_GUEST_NR_EXTD_INTEL)=
- - 1);
-=20
-diff --git a/xen/arch/x86/cpu/mcheck/mce_intel=2Ec b/xen/arch/x86/cpu/mche=
-ck/mce_intel=2Ec
-index 673e608376d0=2E=2E440a6f84c97b 100644
---- a/xen/arch/x86/cpu/mcheck/mce_intel=2Ec
-+++ b/xen/arch/x86/cpu/mcheck/mce_intel=2Ec
-@@ -1018,7 +1018,6 @@ int vmce_intel_wrmsr(struct vcpu *v, uint32_t msr, u=
-int64_t val)
-=20
- int vmce_intel_rdmsr(const struct vcpu *v, uint32_t msr, uint64_t *val)
- {
--    const struct cpu_policy *cp =3D v->domain->arch=2Ecpu_policy;
-     unsigned int bank =3D msr - MSR_IA32_MC0_CTL2;
-=20
-     switch ( msr )
-@@ -1036,7 +1035,7 @@ int vmce_intel_rdmsr(const struct vcpu *v, uint32_t =
-msr, uint64_t *val)
-         return 1;
-     }
-=20
--    if ( !(cp->x86_vendor & X86_VENDOR_INTEL) )
-+    if ( !(boot_cpu_data=2Ex86_vendor & X86_VENDOR_INTEL) )
-         return 0;
-=20
-     if ( bank < GUEST_MC_BANK_NUM )
-diff --git a/xen/arch/x86/cpuid=2Ec b/xen/arch/x86/cpuid=2Ec
-index a9aeb2d268ad=2E=2E9ba57d68475e 100644
---- a/xen/arch/x86/cpuid=2Ec
-+++ b/xen/arch/x86/cpuid=2Ec
-@@ -483,7 +483,7 @@ void guest_cpuid(const struct vcpu *v, uint32_t leaf,
-=20
-     case 0x80000001U:
-         /* SYSCALL is hidden outside of long mode on Intel=2E */
--        if ( p->x86_vendor =3D=3D X86_VENDOR_INTEL &&
-+        if ( boot_cpu_data=2Ex86_vendor =3D=3D X86_VENDOR_INTEL &&
-              is_hvm_domain(d) && !hvm_long_mode_active(v) )
-             res->d &=3D ~cpufeat_mask(X86_FEATURE_SYSCALL);
-=20
-diff --git a/xen/arch/x86/domain=2Ec b/xen/arch/x86/domain=2Ec
-index 2407c575d9fb=2E=2E5a0ec3d9ad37 100644
---- a/xen/arch/x86/domain=2Ec
-+++ b/xen/arch/x86/domain=2Ec
-@@ -424,7 +424,8 @@ void domain_cpu_policy_changed(struct domain *d)
-              * If not emulating AMD or Hygon, clear the duplicated featur=
-es
-              * in e1d=2E
-              */
--            if ( !(p->x86_vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-+            if ( !(boot_cpu_data=2Ex86_vendor &
-+                   (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-                 edx &=3D ~CPUID_COMMON_1D_FEATURES;
-=20
-             switch ( boot_cpu_data=2Evendor )
-diff --git a/xen/arch/x86/hvm/hvm=2Ec b/xen/arch/x86/hvm/hvm=2Ec
-index 95247e772d09=2E=2E3dc18ec2c9b6 100644
---- a/xen/arch/x86/hvm/hvm=2Ec
-+++ b/xen/arch/x86/hvm/hvm=2Ec
-@@ -2681,7 +2681,7 @@ bool hvm_vcpu_virtual_to_linear(
-         else if ( last_byte > reg->limit )
-             goto out; /* last byte is beyond limit */
-         else if ( last_byte < offset &&
--                  v->domain->arch=2Ecpuid->x86_vendor =3D=3D X86_VENDOR_A=
-MD )
-+                  boot_cpu_data=2Ex86_vendor =3D=3D X86_VENDOR_AMD )
-             goto out; /* access wraps */
-     }
-=20
-diff --git a/xen/arch/x86/hvm/ioreq=2Ec b/xen/arch/x86/hvm/ioreq=2Ec
-index a5fa97e149ba=2E=2E8705bc22c260 100644
---- a/xen/arch/x86/hvm/ioreq=2Ec
-+++ b/xen/arch/x86/hvm/ioreq=2Ec
-@@ -17,6 +17,7 @@
- #include <xen/trace=2Eh>
- #include <xen/vpci=2Eh>
-=20
-+#include <asm/cpufeature=2Eh>
- #include <asm/hvm/emulate=2Eh>
- #include <asm/hvm/hvm=2Eh>
- #include <asm/hvm/vmx/vmx=2Eh>
-@@ -286,7 +287,7 @@ bool arch_ioreq_server_get_type_addr(const struct doma=
-in *d,
-         *addr =3D ((uint64_t)sbdf=2Esbdf << 32) | reg;
-         /* AMD extended configuration space access? */
-         if ( CF8_ADDR_HI(cf8) &&
--             d->arch=2Ecpuid->x86_vendor =3D=3D X86_VENDOR_AMD &&
-+             boot_cpu_data=2Ex86_vendor =3D=3D X86_VENDOR_AMD &&
-              (x86_fam =3D get_cpu_family(
-                  d->arch=2Ecpuid->basic=2Eraw_fms, NULL, NULL)) >=3D 0x10=
- &&
-              x86_fam < 0x17 )
-diff --git a/xen/arch/x86/include/asm/guest_pt=2Eh b/xen/arch/x86/include/=
-asm/guest_pt=2Eh
-index 21473f9bbc74=2E=2Eb204340f8d45 100644
---- a/xen/arch/x86/include/asm/guest_pt=2Eh
-+++ b/xen/arch/x86/include/asm/guest_pt=2Eh
-@@ -20,6 +20,8 @@
- #error GUEST_PAGING_LEVELS not defined
- #endif
-=20
-+#include <asm/cpufeature=2Eh>
-+
- /* Override get_gfn to work with gfn_t */
- #undef get_gfn
- #define get_gfn(d, g, t) get_gfn_type((d), gfn_x(g), (t), P2M_ALLOC)
-@@ -314,7 +316,7 @@ static always_inline bool guest_l4e_rsvd_bits(const st=
-ruct vcpu *v,
-                                               guest_l4e_t l4e)
- {
-     return l4e=2El4 & (guest_rsvd_bits(v) | GUEST_L4_PAGETABLE_RSVD |
--                     ((v->domain->arch=2Ecpuid->x86_vendor =3D=3D X86_VEN=
-DOR_AMD)
-+                     ((boot_cpu_data=2Ex86_vendor =3D=3D X86_VENDOR_AMD)
-                       ? _PAGE_GLOBAL : 0));
- }
- #endif /* GUEST_PAGING_LEVELS >=3D 4 */
-diff --git a/xen/arch/x86/lib/cpu-policy/copy-from-buffer=2Ec b/xen/arch/x=
-86/lib/cpu-policy/copy-from-buffer=2Ec
-index 24f7bc79d2bd=2E=2E09d7a845da45 100644
---- a/xen/arch/x86/lib/cpu-policy/copy-from-buffer=2Ec
-+++ b/xen/arch/x86/lib/cpu-policy/copy-from-buffer=2Ec
-@@ -143,8 +143,6 @@ int x86_cpuid_copy_from_buffer(struct cpu_policy *p,
-         }
-     }
-=20
--    x86_cpu_policy_recalc_synth(p);
--
-     return 0;
-=20
-  out_of_range:
-diff --git a/xen/arch/x86/lib/cpu-policy/cpuid=2Ec b/xen/arch/x86/lib/cpu-=
-policy/cpuid=2Ec
-index 3162e795bc21=2E=2E44f3468e7f70 100644
---- a/xen/arch/x86/lib/cpu-policy/cpuid=2Ec
-+++ b/xen/arch/x86/lib/cpu-policy/cpuid=2Ec
-@@ -108,12 +108,6 @@ void x86_cpu_featureset_to_policy(
-     p->extd=2Ee21c             =3D fs[FEATURESET_e21c];
- }
-=20
--void x86_cpu_policy_recalc_synth(struct cpu_policy *p)
--{
--    p->x86_vendor =3D x86_cpuid_lookup_vendor(
--        p->basic=2Evendor_ebx, p->basic=2Evendor_ecx, p->basic=2Evendor_e=
-dx);
--}
--
- void x86_cpu_policy_fill_native(struct cpu_policy *p)
- {
-     unsigned int i;
-@@ -234,8 +228,6 @@ void x86_cpu_policy_fill_native(struct cpu_policy *p)
-     if ( p->feat=2Earch_caps )
-         rdmsrl(MSR_ARCH_CAPABILITIES, p->arch_caps=2Eraw);
- #endif
--
--    x86_cpu_policy_recalc_synth(p);
- }
-=20
- void x86_cpu_policy_clear_out_of_range_leaves(struct cpu_policy *p)
-diff --git a/xen/arch/x86/msr=2Ec b/xen/arch/x86/msr=2Ec
-index e9fa02a03f71=2E=2Ea9f29e136e52 100644
---- a/xen/arch/x86/msr=2Ec
-+++ b/xen/arch/x86/msr=2Ec
-@@ -158,8 +158,8 @@ int guest_rdmsr(struct vcpu *v, uint32_t msr, uint64_t=
- *val)
-          * The MSR has existed on all Intel parts since before the 64bit =
-days,
-          * and is implemented by other vendors=2E
-          */
--        if ( !(cp->x86_vendor & (X86_VENDOR_INTEL | X86_VENDOR_CENTAUR |
--                                 X86_VENDOR_SHANGHAI)) )
-+        if ( !(boot_cpu_data=2Ex86_vendor &
-+               (X86_VENDOR_INTEL | X86_VENDOR_CENTAUR | X86_VENDOR_SHANGH=
-AI)) )
-             goto gp_fault;
-=20
-         *val =3D IA32_FEATURE_CONTROL_LOCK;
-@@ -235,7 +235,8 @@ int guest_rdmsr(struct vcpu *v, uint32_t msr, uint64_t=
- *val)
-          */
-     case MSR_IA32_PERF_STATUS:
-     case MSR_IA32_PERF_CTL:
--        if ( !(cp->x86_vendor & (X86_VENDOR_INTEL | X86_VENDOR_CENTAUR)) =
-)
-+        if ( !(boot_cpu_data=2Ex86_vendor &
-+               (X86_VENDOR_INTEL | X86_VENDOR_CENTAUR)) )
-             goto gp_fault;
-=20
-         *val =3D 0;
-@@ -244,7 +245,7 @@ int guest_rdmsr(struct vcpu *v, uint32_t msr, uint64_t=
- *val)
-         goto gp_fault;
-=20
-     case MSR_IA32_THERM_STATUS:
--        if ( cp->x86_vendor !=3D X86_VENDOR_INTEL )
-+        if ( boot_cpu_data=2Ex86_vendor !=3D X86_VENDOR_INTEL )
-             goto gp_fault;
-         *val =3D 0;
-         break;
-@@ -301,7 +302,8 @@ int guest_rdmsr(struct vcpu *v, uint32_t msr, uint64_t=
- *val)
-     case MSR_K8_IORR_MASK1:
-     case MSR_K8_TSEG_BASE:
-     case MSR_K8_TSEG_MASK:
--        if ( !(cp->x86_vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-+        if ( !(boot_cpu_data=2Ex86_vendor &
-+               (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-             goto gp_fault;
-         if ( !is_hardware_domain(d) )
-             return X86EMUL_UNHANDLEABLE;
-@@ -313,14 +315,16 @@ int guest_rdmsr(struct vcpu *v, uint32_t msr, uint64=
-_t *val)
-         break;
-=20
-     case MSR_K8_HWCR:
--        if ( !(cp->x86_vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-+        if ( !(boot_cpu_data=2Ex86_vendor &
-+               (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-             goto gp_fault;
-         *val =3D 0;
-         break;
-=20
-     case MSR_FAM10H_MMIO_CONF_BASE:
-         if ( !is_hardware_domain(d) ||
--             !(cp->x86_vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON)) ||
-+             !(boot_cpu_data=2Ex86_vendor &
-+               (X86_VENDOR_AMD | X86_VENDOR_HYGON)) ||
-              rdmsr_safe(msr, val) )
-             goto gp_fault;
-=20
-@@ -337,7 +341,8 @@ int guest_rdmsr(struct vcpu *v, uint32_t msr, uint64_t=
- *val)
-         break;
-=20
-     case MSR_AMD64_DE_CFG:
--        if ( !(cp->x86_vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-+        if ( !(boot_cpu_data=2Ex86_vendor &
-+               (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-             goto gp_fault;
-         *val =3D AMD64_DE_CFG_LFENCE_SERIALISE;
-         break;
-@@ -460,7 +465,7 @@ int guest_wrmsr(struct vcpu *v, uint32_t msr, uint64_t=
- val)
-          * for backwards compatiblity, the OS should write 0 to it before
-          * trying to access the current microcode version=2E
-          */
--        if ( cp->x86_vendor !=3D X86_VENDOR_INTEL || val !=3D 0 )
-+        if ( boot_cpu_data=2Ex86_vendor !=3D X86_VENDOR_INTEL || val !=3D=
- 0 )
-             goto gp_fault;
-         break;
-=20
-@@ -470,7 +475,7 @@ int guest_wrmsr(struct vcpu *v, uint32_t msr, uint64_t=
- val)
-          * to AMD CPUs as well (at least the architectural/CPUID part doe=
-s)=2E
-          */
-         if ( is_pv_domain(d) ||
--             cp->x86_vendor !=3D X86_VENDOR_AMD )
-+             boot_cpu_data=2Ex86_vendor !=3D X86_VENDOR_AMD )
-             goto gp_fault;
-         break;
-=20
-@@ -482,7 +487,7 @@ int guest_wrmsr(struct vcpu *v, uint32_t msr, uint64_t=
- val)
-          * by any CPUID bit=2E
-          */
-         if ( is_pv_domain(d) ||
--             cp->x86_vendor !=3D X86_VENDOR_INTEL )
-+             boot_cpu_data=2Ex86_vendor !=3D X86_VENDOR_INTEL )
-             goto gp_fault;
-         break;
-=20
-@@ -552,7 +557,8 @@ int guest_wrmsr(struct vcpu *v, uint32_t msr, uint64_t=
- val)
-          * a cpufreq controller dom0 which has full access=2E
-          */
-     case MSR_IA32_PERF_CTL:
--        if ( !(cp->x86_vendor & (X86_VENDOR_INTEL | X86_VENDOR_CENTAUR)) =
-)
-+        if ( !(boot_cpu_data=2Ex86_vendor &
-+               (X86_VENDOR_INTEL | X86_VENDOR_CENTAUR)) )
-             goto gp_fault;
-=20
-         if ( likely(!is_cpufreq_controller(d)) || wrmsr_safe(msr, val) =
-=3D=3D 0 )
-@@ -662,7 +668,8 @@ int guest_wrmsr(struct vcpu *v, uint32_t msr, uint64_t=
- val)
-          * OpenBSD 6=2E7 will panic if writing to DE_CFG triggers a #GP:
-          * https://www=2Eillumos=2Eorg/issues/12998 - drop writes=2E
-          */
--        if ( !(cp->x86_vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-+        if ( !(boot_cpu_data=2Ex86_vendor &
-+               (X86_VENDOR_AMD | X86_VENDOR_HYGON)) )
-             goto gp_fault;
-         break;
-=20
-diff --git a/xen/arch/x86/x86_emulate/private=2Eh b/xen/arch/x86/x86_emula=
-te/private=2Eh
-index ff0f3eba0e72=2E=2Eaf4ec5979af2 100644
---- a/xen/arch/x86/x86_emulate/private=2Eh
-+++ b/xen/arch/x86/x86_emulate/private=2Eh
-@@ -520,7 +520,10 @@ in_protmode(
- static inline bool
- _amd_like(const struct cpu_policy *cp)
- {
--    return cp->x86_vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON);
-+    unsigned int vendor =3D x86_cpuid_lookup_vendor(
-+        cp->basic=2Evendor_ebx, cp->basic=2Evendor_ecx, cp->basic=2Evendo=
-r_edx);
-+
-+    return vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON);
- }
-=20
- static inline bool
-diff --git a/xen/arch/x86/x86_emulate/x86_emulate=2Ec b/xen/arch/x86/x86_e=
-mulate/x86_emulate=2Ec
-index 20d90904b5f7=2E=2Ec45a1db20ac6 100644
---- a/xen/arch/x86/x86_emulate/x86_emulate=2Ec
-+++ b/xen/arch/x86/x86_emulate/x86_emulate=2Ec
-@@ -3185,8 +3185,11 @@ x86_emulate(
-          * in fact risking to make guest OSes vulnerable to the equivalen=
-t of
-          * XSA-7 (CVE-2012-0217)=2E
-          */
--        generate_exception_if(cp->x86_vendor =3D=3D X86_VENDOR_INTEL &&
--                              op_bytes =3D=3D 8 && !is_canonical_address(=
-_regs=2Ercx),
-+        generate_exception_if(x86_cpuid_lookup_vendor(
-+                                   cp->basic=2Evendor_ebx, cp->basic=2Eve=
-ndor_ecx,
-+                                   cp->basic=2Evendor_edx) =3D=3D X86_VEN=
-DOR_INTEL &&
-+                              op_bytes =3D=3D 8 &&
-+                              !is_canonical_address(_regs=2Ercx),
-                               X86_EXC_GP, 0);
- #endif
-=20
-diff --git a/xen/include/xen/lib/x86/cpu-policy=2Eh b/xen/include/xen/lib/=
-x86/cpu-policy=2Eh
-index d29e3803591d=2E=2E455397233401 100644
---- a/xen/include/xen/lib/x86/cpu-policy=2Eh
-+++ b/xen/include/xen/lib/x86/cpu-policy=2Eh
-@@ -385,9 +385,6 @@ struct cpu_policy
-=20
-     /* Toolstack selected Hypervisor max_leaf (if non-zero)=2E */
-     uint8_t hv_limit, hv2_limit;
--
--    /* Value calculated from raw data above=2E */
--    uint8_t x86_vendor;
- };
-=20
- struct cpu_policy_errors
-@@ -429,11 +426,6 @@ static inline uint64_t cpu_policy_xstates(const struc=
-t cpu_policy *p)
-  */
- const uint32_t *x86_cpu_policy_lookup_deep_deps(uint32_t feature);
-=20
--/**
-- * Recalculate the content in a CPU policy which is derived from raw data=
-=2E
-- */
--void x86_cpu_policy_recalc_synth(struct cpu_policy *p);
--
- /**
-  * Fill CPU policy using the native CPUID/RDMSR instruction=2E
-  *
---=20
-2=2E56=2E1
-
-
-
--- 
-Thomas Odin | Vates XCP-ng Developer
-
-XCP-ng & Xen Orchestra - Vates s=
-olutions
-
-web: https://vates=2Etech
----=Part.307.1bdb42b926cf8996.1a2362287bf.45739470ec7f4fc8=---
+WGVuIHByb2dyYW1zIG91dGJvdW5kIGlBVFUgd2luZG93IDEgZm9yIGNoaWxkIGJ1cyBjb25maWcg
+c3BhY2UNCmFjY2Vzc2VzLCBmb2xsb3dpbmcgdGhlIHByZS01LjExIExpbnV4IGxheW91dC4gU2lu
+Y2UgTGludXggY29tbWl0DQo5ZjllNTlhNDgwOTUgKCJQQ0k6IGR3YzogU3VwcG9ydCBtdWx0aXBs
+ZSBBVFUgbWVtb3J5IHJlZ2lvbnMiKSB0aGUNCmhhcmR3YXJlIGRvbWFpbiB1c2VzIHdpbmRvdyAw
+IGZvciBjb25maWcgc3BhY2UgYW5kIHdpbmRvd3MgMSBhbmQgdXANCmZvciBNRU0gcmFuZ2VzLCBz
+byBldmVyeSBjb25maWcgYWNjZXNzIGZyb20gWGVuIG92ZXJ3cml0ZXMgdGhlIGZpcnN0DQpNRU0g
+d2luZG93Lg0KDQpBZGQgdGhlICJwY2ktZHctY2ZnLWF0dSIgY29tbWFuZCBsaW5lIG9wdGlvbiB0
+byBzZWxlY3QgdGhlIHdpbmRvdyBhbmQNCmRlZmF1bHQgaXQgdG8gMCB0byBtYXRjaCBjdXJyZW50
+IExpbnV4LiBPbGRlciBrZXJuZWxzIG5lZWQNCnBjaS1kdy1jZmctYXR1PTEuDQoNClNpZ25lZC1v
+ZmYtYnk6IE15a3l0YSBQb3R1cmFpIDxteWt5dGFfcG90dXJhaUBlcGFtLmNvbT4NCi0tLQ0KIGRv
+Y3MvbWlzYy94ZW4tY29tbWFuZC1saW5lLnBhbmRvYyB8IDEwICsrKysrKysrKysNCiB4ZW4vYXJj
+aC9hcm0vcGNpL3BjaS1kZXNpZ253YXJlLmMgfCAxMiArKysrKysrKy0tLS0NCiB4ZW4vYXJjaC9h
+cm0vcGNpL3BjaS1kZXNpZ253YXJlLmggfCAgMSAtDQogMyBmaWxlcyBjaGFuZ2VkLCAxOCBpbnNl
+cnRpb25zKCspLCA1IGRlbGV0aW9ucygtKQ0KDQpkaWZmIC0tZ2l0IGEvZG9jcy9taXNjL3hlbi1j
+b21tYW5kLWxpbmUucGFuZG9jIGIvZG9jcy9taXNjL3hlbi1jb21tYW5kLWxpbmUucGFuZG9jDQpp
+bmRleCBhNmYwODQ2M2QxLi5jY2M4Zjg0OWRkIDEwMDY0NA0KLS0tIGEvZG9jcy9taXNjL3hlbi1j
+b21tYW5kLWxpbmUucGFuZG9jDQorKysgYi9kb2NzL21pc2MveGVuLWNvbW1hbmQtbGluZS5wYW5k
+b2MNCkBAIC0yMDc3LDYgKzIwNzcsMTYgQEAgYmVoYXZpb3IuKioNCiAgIEluIGl0cyBuZWdhdGl2
+ZSBmb3JtLCBhbGxvd3MgdG8gc3VwcHJlc3MgY2VydGFpbiBxdWlyayB3b3JrYXJvdW5kcywgaW4g
+Y2FzZQ0KICAgdGhleSBjYXVzZSBpc3N1ZXMuDQogDQorIyMjIHBjaS1kdy1jZmctYXR1IChhcm0p
+DQorPiBgPSA8aW50ZWdlcj5gDQorDQorPiBEZWZhdWx0OiBgMGANCisNCitPdXRib3VuZCBpQVRV
+IHdpbmRvdyB1c2VkIGJ5IFhlbiBmb3IgY29uZmlnIHNwYWNlIGFjY2Vzc2VzIG9uIERlc2lnbldh
+cmUgUENJZQ0KK2hvc3QgYnJpZGdlcy4gIEl0IG11c3Qgbm90IGNsYXNoIHdpdGggdGhlIHdpbmRv
+d3MgcHJvZ3JhbW1lZCBieSB0aGUgaGFyZHdhcmUNCitkb21haW4uICBMaW51eCA1LjExIGFuZCBs
+YXRlciB1c2Ugd2luZG93IDAgZm9yIGNvbmZpZyBzcGFjZSwgb2xkZXIgdmVyc2lvbnMNCit1c2Ug
+d2luZG93IDEuDQorDQogIyMjIHBjaS1waGFudG9tDQogPiBgPVs8c2VnPjpdPGJ1cz46PGRldmlj
+ZT4sPHN0cmlkZT5gDQogDQpkaWZmIC0tZ2l0IGEveGVuL2FyY2gvYXJtL3BjaS9wY2ktZGVzaWdu
+d2FyZS5jIGIveGVuL2FyY2gvYXJtL3BjaS9wY2ktZGVzaWdud2FyZS5jDQppbmRleCA5MDJkYTE5
+ZThjLi4xM2NiNTg1MDk2IDEwMDY0NA0KLS0tIGEveGVuL2FyY2gvYXJtL3BjaS9wY2ktZGVzaWdu
+d2FyZS5jDQorKysgYi94ZW4vYXJjaC9hcm0vcGNpL3BjaS1kZXNpZ253YXJlLmMNCkBAIC04LDYg
+KzgsNyBAQA0KICAqLw0KIA0KICNpbmNsdWRlIDx4ZW4vZGVsYXkuaD4NCisjaW5jbHVkZSA8eGVu
+L3BhcmFtLmg+DQogI2luY2x1ZGUgPGFzbS9pby5oPg0KIA0KICNpbmNsdWRlICJwY2ktZGVzaWdu
+d2FyZS5oIg0KQEAgLTI3LDYgKzI4LDEwIEBADQogICovDQogI2RlZmluZSBsb3dlcl8zMl9iaXRz
+KG4pICgodWludDMyX3QpKChuKSAmIDB4ZmZmZmZmZmZVKSkNCiANCisvKiBMaW51eCA+PSA1LjEx
+IHVzZXMgb3V0Ym91bmQgd2luZG93IDAgZm9yIGNvbmZpZyBzcGFjZSwgb2xkZXIgb25lcyB1c2Ug
+MS4gKi8NCitzdGF0aWMgdW5zaWduZWQgaW50IF9fcm9fYWZ0ZXJfaW5pdCBjZmdfYXR1X2luZGV4
+Ow0KK2ludGVnZXJfcGFyYW0oInBjaS1kdy1jZmctYXR1IiwgY2ZnX2F0dV9pbmRleCk7DQorDQog
+c3RhdGljIGludCBkd19wY2llX3JlYWQodm9pZCBfX2lvbWVtICphZGRyLCB1bnNpZ25lZCBpbnQg
+bGVuLCB1aW50MzJfdCAqdmFsKQ0KIHsNCiAgICAgaWYgKCAhSVNfQUxJR05FRCgodWludHB0cl90
+KWFkZHIsIGxlbikgKQ0KQEAgLTI4Miw4ICsyODcsNyBAQCB2b2lkIF9faW9tZW0gKmR3X3BjaWVf
+Y2hpbGRfbWFwX2J1cyhzdHJ1Y3QgcGNpX2hvc3RfYnJpZGdlICpicmlkZ2UsDQogICAgICAgICAg
+ICAgIFBDSUVfQVRVX0ZVTkMoUENJX0ZVTkMoc2JkZi5kZXZmbikpOw0KIA0KICAgICAvKiBGSVhN
+RTogUGFyZW50IGlzIHRoZSByb290IGJ1cywgc28gdXNlIFBDSUVfQVRVX1RZUEVfQ0ZHMC4gKi8N
+Ci0gICAgcmV0ID0gZHdfcGNpZV9wcm9nX291dGJvdW5kX2F0dShicmlkZ2UsIFBDSUVfQVRVX1JF
+R0lPTl9JTkRFWDEsDQotICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUENJRV9B
+VFVfVFlQRV9DRkcwLA0KKyAgICByZXQgPSBkd19wY2llX3Byb2dfb3V0Ym91bmRfYXR1KGJyaWRn
+ZSwgY2ZnX2F0dV9pbmRleCwgUENJRV9BVFVfVFlQRV9DRkcwLA0KICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgIGJyaWRnZS0+Y2hpbGRfY2ZnLT5waHlzX2FkZHIsIGJ1c2RldiwN
+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBicmlkZ2UtPmNoaWxkX2NmZy0+
+c2l6ZSk7DQogICAgIGlmICggcmV0ICkNCkBAIC0zMTMsNyArMzE3LDcgQEAgaW50IGR3X3BjaWVf
+Y2hpbGRfY29uZmlnX3JlYWQoc3RydWN0IHBjaV9ob3N0X2JyaWRnZSAqYnJpZGdlLCBwY2lfc2Jk
+Zl90IHNiZGYsDQogDQogICAgIHJldCA9IHBjaV9nZW5lcmljX2NvbmZpZ19yZWFkKGJyaWRnZSwg
+c2JkZiwgcmVnLCBsZW4sIHZhbHVlKTsNCiAgICAgaWYgKCAhcmV0ICYmIChwcml2LT5udW1fdmll
+d3BvcnQgPD0gMikgKQ0KLSAgICAgICAgcmV0ID0gZHdfcGNpZV9wcm9nX291dGJvdW5kX2F0dShi
+cmlkZ2UsIFBDSUVfQVRVX1JFR0lPTl9JTkRFWDEsDQorICAgICAgICByZXQgPSBkd19wY2llX3By
+b2dfb3V0Ym91bmRfYXR1KGJyaWRnZSwgY2ZnX2F0dV9pbmRleCwNCiAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgUENJRV9BVFVfVFlQRV9JTywNCiAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgYnJpZGdlLT5jaGlsZF9jZmctPnBoeXNfYWRkciwg
+MCwNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYnJpZGdlLT5jaGls
+ZF9jZmctPnNpemUpOw0KQEAgLTMyOSw3ICszMzMsNyBAQCBpbnQgZHdfcGNpZV9jaGlsZF9jb25m
+aWdfd3JpdGUoc3RydWN0IHBjaV9ob3N0X2JyaWRnZSAqYnJpZGdlLCBwY2lfc2JkZl90IHNiZGYs
+DQogDQogICAgIHJldCA9IHBjaV9nZW5lcmljX2NvbmZpZ193cml0ZShicmlkZ2UsIHNiZGYsIHJl
+ZywgbGVuLCB2YWx1ZSk7DQogICAgIGlmICggIXJldCAmJiAocHJpdi0+bnVtX3ZpZXdwb3J0IDw9
+IDIpICkNCi0gICAgICAgIHJldCA9IGR3X3BjaWVfcHJvZ19vdXRib3VuZF9hdHUoYnJpZGdlLCBQ
+Q0lFX0FUVV9SRUdJT05fSU5ERVgxLA0KKyAgICAgICAgcmV0ID0gZHdfcGNpZV9wcm9nX291dGJv
+dW5kX2F0dShicmlkZ2UsIGNmZ19hdHVfaW5kZXgsDQogICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgIFBDSUVfQVRVX1RZUEVfSU8sDQogICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgIGJyaWRnZS0+Y2hpbGRfY2ZnLT5waHlzX2FkZHIsIDAsDQogICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGJyaWRnZS0+Y2hpbGRfY2ZnLT5z
+aXplKTsNCmRpZmYgLS1naXQgYS94ZW4vYXJjaC9hcm0vcGNpL3BjaS1kZXNpZ253YXJlLmggYi94
+ZW4vYXJjaC9hcm0vcGNpL3BjaS1kZXNpZ253YXJlLmgNCmluZGV4IGJkOTNkYWI2ZjIuLjZkZmUy
+N2Q3ZTQgMTAwNjQ0DQotLS0gYS94ZW4vYXJjaC9hcm0vcGNpL3BjaS1kZXNpZ253YXJlLmgNCisr
+KyBiL3hlbi9hcmNoL2FybS9wY2kvcGNpLWRlc2lnbndhcmUuaA0KQEAgLTI1LDcgKzI1LDYgQEAN
+CiAjZGVmaW5lIFBDSUVfQVRVX1VQUEVSX1RBUkdFVCAgICAgICAgICAgMHg5MUMNCiAjZGVmaW5l
+IFBDSUVfQVRVX1VQUEVSX0xJTUlUICAgICAgICAgICAgMHg5MjQNCiANCi0jZGVmaW5lIFBDSUVf
+QVRVX1JFR0lPTl9JTkRFWDEgIDB4MQ0KICNkZWZpbmUgUENJRV9BVFVfVFlQRV9JTyAgICAgICAg
+MHgyDQogI2RlZmluZSBQQ0lFX0FUVV9UWVBFX0NGRzAgICAgICAweDQNCiANCg0KLS0tDQpiYXNl
+LWNvbW1pdDogYWJjNDdhY2E5OGZhODdlOWZkZWJkMGU5ZjdmYmJiYWE0ODIwNTZmYg0KY2hhbmdl
+LWlkOiAyMDI2MTIwMi1wY2ktZHctY2ZnLWF0dS0wMTE3ZDE4YjQ2MzANCg==
 
