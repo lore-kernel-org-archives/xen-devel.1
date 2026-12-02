@@ -2,35 +2,35 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B75606A322
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F6D606A322
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=EJ2x8vgI
-Received: from list by lists.xenproject.org with outflank-mailman.1510053.1702947 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=f8F6JpHN
+Received: from list by lists.xenproject.org with outflank-mailman.1510050.1702923 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUT-0000IG-GE; Wed, 02 Dec 2026 11:27:13 +0000
+	id 1xYiUN-0007QQ-Do; Wed, 02 Dec 2026 11:27:07 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510053.1702947; Wed, 02 Dec 2026 11:27:12 +0000
+Received: by outflank-mailman (output) from mailman id 1510050.1702923; Wed, 02 Dec 2026 11:27:06 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUR-00009x-Mu; Wed, 02 Dec 2026 11:27:11 +0000
-Received: by outflank-mailman (input) for mailman id 1510053;
+	id 1xYiUL-0007M0-Pk; Wed, 02 Dec 2026 11:27:05 +0000
+Received: by outflank-mailman (input) for mailman id 1510050;
  Wed, 02 Dec 2026 11:26:11 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiTT-0004Ej-DG
+ (envelope-from <gwd@xenproject.org>) id 1xYiTT-0004F9-Gi
  for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:11 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiTT-00000006t0p-0iZw;
+ (envelope-from <gwd@xenproject.org>) id 1xYiTT-00000006t1Z-1ffW;
  Wed, 02 Dec 2026 11:26:11 +0000
 Received: from [217.155.165.12]
  (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiN6-0000000HXHL-0ZJy;
- Wed, 02 Dec 2026 11:19:36 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiMQ-0000000HXHL-3QuZ;
+ Wed, 02 Dec 2026 11:18:55 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -40,28 +40,27 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=1mfntIqyagvWwW4QR57Dd+i1gQbuczNoRm1eAL+tWXg=; b=EJ2x8vgI57+IwQSc2XY7dJ+VdU
-	9otOAtFeeY6RiGzcr1uew7yJFMzPPvWyGL6Eywfj99SVvAaHMmnYsHpG3oX2cjvn08UMBHue0nBoK
-	sttnch5qz8s7JCcPdpehfciU/FT5c0gocrjT+roJJFcnYlK+HkE/1ihUnkhuWCcZ52CU=;
+	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
+	bh=KfMTo4V46uveJkPY1T0pWgSAcP413pwNq2deqJe/IkA=; b=f8F6JpHNdZJnq0GWYvHCOqNDA8
+	ExNSTHqZH4wdph7CisF9GLa5rZUlHDadidPQFw+YZCaS2TZapYEgv+PA9OKEuM3TaQqv5XGPIbNtS
+	1+RBANG5Ey19lwHASciddnSa8h2txSJKIsNMpbRlyXWYpOba4PhTFpfvp5/tHo0gpCpw=;
 From: George Dunlap <gwd@xenproject.org>
 To: xen-devel@lists.xenproject.org
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Michal Orzel <michal.orzel@amd.com>,
-	Jan Beulich <jbeulich@suse.com>,
-	Julien Grall <julien@xen.org>,
+Cc: =?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH v8 65/65] xen/wait: crash the domain if the saved stack is not this CPU's
-Date: Wed,  2 Dec 2026 11:18:21 +0000
-Message-ID: <20261201-asi-hvm-v8-65-ccdab7ae3032@xenproject.org>
+	Jan Beulich <jbeulich@suse.com>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Teddy Astie <teddy.astie@vates.tech>
+Subject: [PATCH v8 27/65] x86/domain_page: move struct mapcache_vcpu to struct arch_vcpu
+Date: Wed,  2 Dec 2026 11:17:43 +0000
+Message-ID: <20261201-asi-hvm-v8-27-ccdab7ae3032@xenproject.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -70,79 +69,93 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-check_wakeup_from_wait() copies the frames which __prepare_to_wait()
-saved back to the absolute address they were taken from (wqv->esp), in
-the stack the vCPU ran on when it went to wait.  That is the stack it
-runs on now only because the vCPU stayed pinned to the same pCPU, which
-the function checks (VCPU_AFFINITY_WAIT), crashing the domain if the
-pin was lost.  Each pCPU's stack is at an address of its own (with
-per-CPU stacks, at PCPU_STACK_VIRT()), so if anything else let the vCPU
-resume elsewhere, the copy would write into another pCPU's stack, which
-that pCPU may be using, and the vCPU would go on running on it; on the
-page-tables of a cpu_stack vCPU, which map no other pCPU's stack there,
-the copy would fault instead.
+From: Roger Pau Monné <roger.pau@citrix.com>
 
-Check the address itself as well: crash the domain, as for a lost pin,
-unless wqv->esp lies in the stack this CPU runs on
-(ptr_on_current_stack(): one XOR and a test).  The two failures share
-the crash path.
+struct mapcache_vcpu, the per-vCPU part of the mapcache (the maphash
+and the vCPU's shadow of the domain's TLB epoch), lives in struct
+pv_vcpu, as only PV vCPUs have a mapcache.  In preparation for
+implementing mapcaches for HVM domains, move it to struct arch_vcpu:
+v->arch.pv.mapcache becomes v->arch.mapcache.
 
-Assisted-by: Claude Code:claude-opus-5-5
+struct pv_vcpu shrinks from 512 to 376 bytes, and struct vcpu grows
+from 2688 to 2880 bytes (x86_64, debug build), within its page: from
+here on HVM vCPUs carry the 136-byte struct mapcache_vcpu too, ahead of
+its use by those of vCPU-PT domains.
+
+No functional change.
+
+Signed-off-by: Roger Pau Monné <roger.pau@citrix.com>
+Assisted-by: Claude Code:claude-fable-5, Claude Code:claude-opus-4-8, Claude Code:claude-opus-5-5
 Signed-off-by: George Dunlap <gwd@xenproject.org>
+Reviewed-by: Roger Pau Monné <roger@xenproject.org>
 ---
-Changes in v8:
-- New in this version.
+Changes in v7:
+- struct vcpu's sizes measured again: the register frame leaves it
+  earlier in the series now.
 
-Changes since previously posted version ("x86: adventures in Address Space Isolation", v2):
-- New.
+Changes in v3:
+- New in this version, split out of "x86/hvm: introduce per-vCPU
+  mapcache for vCPU-PT domains" for review.
 ---
- xen/common/wait.c | 25 ++++++++++++++++++++-----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ xen/arch/x86/domain_page.c        | 6 +++---
+ xen/arch/x86/include/asm/domain.h | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/xen/common/wait.c b/xen/common/wait.c
-index 2a12055f78..4e9145aa13 100644
---- a/xen/common/wait.c
-+++ b/xen/common/wait.c
-@@ -197,12 +197,19 @@ void check_wakeup_from_wait(void)
-     if ( unlikely(!(curr->affinity_broken & VCPU_AFFINITY_WAIT)) )
+diff --git a/xen/arch/x86/domain_page.c b/xen/arch/x86/domain_page.c
+index eb4bd8311f..29f86c34d4 100644
+--- a/xen/arch/x86/domain_page.c
++++ b/xen/arch/x86/domain_page.c
+@@ -141,7 +141,7 @@ void *map_domain_page(mfn_t mfn)
+         return mfn_to_virt(mfn_x(mfn));
+ 
+     cache = vcpu_mapcache(v, &dcache);
+-    vcache = &v->arch.pv.mapcache;
++    vcache = &v->arch.mapcache;
+     if ( !cache->inuse )
+         return mfn_to_virt(mfn_x(mfn));
+ 
+@@ -238,7 +238,7 @@ void unmap_domain_page(const void *ptr)
+ 
+     idx = PFN_DOWN(va - MAPCACHE_VIRT_START);
+     mfn = l1e_get_pfn(MAPCACHE_L1ENT(idx));
+-    hashent = &v->arch.pv.mapcache.hash[MAPHASH_HASHFN(mfn)];
++    hashent = &v->arch.mapcache.hash[MAPHASH_HASHFN(mfn)];
+ 
+     local_irq_save(flags);
+ 
+@@ -464,7 +464,7 @@ int mapcache_vcpu_init(struct vcpu *v)
+     BUILD_BUG_ON(MAPHASHENT_NOTINUSE < MAPCACHE_ENTRIES);
+     for ( i = 0; i < MAPHASH_ENTRIES; i++ )
      {
-         gdprintk(XENLOG_ERR, "vcpu affinity lost\n");
--        domain_crash(curr->domain);
-+        goto crash;
-+    }
+-        struct vcpu_maphash_entry *hashent = &v->arch.pv.mapcache.hash[i];
++        struct vcpu_maphash_entry *hashent = &v->arch.mapcache.hash[i];
  
--        /* Re-initiate scheduler and don't longjmp(). */
--        raise_softirq(SCHEDULE_SOFTIRQ);
--        for ( ; ; )
--            do_softirq();
-+    /*
-+     * The frames go back to the address they were taken from, which must lie
-+     * in the stack this CPU runs on, not in another CPU's.
-+     */
-+    if ( unlikely(!ptr_on_current_stack(wqv->esp)) )
-+    {
-+        gdprintk(XENLOG_ERR,
-+                 "saved stack pointer %p not on this CPU's stack\n",
-+                 wqv->esp);
-+        goto crash;
-     }
+         hashent->mfn = ~0UL; /* never valid to map */
+         hashent->idx = MAPHASHENT_NOTINUSE;
+diff --git a/xen/arch/x86/include/asm/domain.h b/xen/arch/x86/include/asm/domain.h
+index 39d9680bcf..d2515cd01a 100644
+--- a/xen/arch/x86/include/asm/domain.h
++++ b/xen/arch/x86/include/asm/domain.h
+@@ -542,9 +542,6 @@ struct arch_domain
  
-     /*
-@@ -247,6 +254,14 @@ void check_wakeup_from_wait(void)
-                      "c" ((char *)get_cpu_info() - (char *)wqv->esp)
-                    : "memory" );
-     unreachable();
+ struct pv_vcpu
+ {
+-    /* map_domain_page() mapping cache. */
+-    struct mapcache_vcpu mapcache;
+-
+     unsigned int vgc_flags;
+ 
+     struct trap_info *trap_ctxt;
+@@ -646,6 +643,9 @@ struct arch_vcpu
+ #define async_exception_state(t) async_exception_state[(t)-1]
+     uint8_t async_exception_mask;
+ 
++    /* map_domain_page() mapping cache. */
++    struct mapcache_vcpu mapcache;
 +
-+ crash:
-+    domain_crash(curr->domain);
-+
-+    /* Re-initiate scheduler and don't longjmp(). */
-+    raise_softirq(SCHEDULE_SOFTIRQ);
-+    for ( ; ; )
-+        do_softirq();
- }
- 
- #else /* !CONFIG_X86 */
+     /* Virtual Machine Extensions */
+     union {
+         struct pv_vcpu pv;
 -- 
 2.56.0
 
