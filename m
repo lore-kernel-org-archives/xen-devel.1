@@ -2,48 +2,60 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93DCE606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 07:14:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62793606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 07:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=DD7KIRdl
-Received: from list by lists.xenproject.org with outflank-mailman.1509396.1702011 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pjK4t1FZ
+Received: from list by lists.xenproject.org with outflank-mailman.1509403.1702019 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYeXa-0001pf-Am; Wed, 02 Dec 2026 07:14:10 +0000
+	id 1xYebp-0002WU-Px; Wed, 02 Dec 2026 07:18:33 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1509396.1702011; Wed, 02 Dec 2026 07:14:10 +0000
+Received: by outflank-mailman (output) from mailman id 1509403.1702019; Wed, 02 Dec 2026 07:18:33 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYeXa-0001pX-49; Wed, 02 Dec 2026 07:14:10 +0000
-Received: by outflank-mailman (input) for mailman id 1509396;
- Wed, 02 Dec 2026 07:14:09 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xYebp-0002WM-Kr; Wed, 02 Dec 2026 07:18:33 +0000
+Received: by outflank-mailman (input) for mailman id 1509403;
+ Wed, 02 Dec 2026 07:18:32 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xYeXY-0001pR-HH
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 07:14:09 +0000
+ (envelope-from <Michal.Orzel@amd.com>) id 1xYebn-0002W0-ON
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 07:18:31 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYeXX-00GZyl-MH
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 08:14:07 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xYebn-00Go5r-4Y
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 08:18:31 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b0fc538-e002-0a2a0a5209dd-0a2a450bd9a6-30
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:14:06 +0100
-Received: from [52.101.125.118]
- (helo=TYVP286CU001.outbound.protection.outlook.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b0fc53a-b7e8-0a2a450b0019-34657d7677e0-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:14:04 +0100
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
- by OSCP286MB5193.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:354::7) with
+ (envelope-from <Michal.Orzel@amd.com>)
+ id 6b0fc644-8faa-0a2a0a5109dd-0a2a4508b3e8-20
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:18:30 +0100
+Received: from [40.107.201.22]
+ (helo=CH4PR04CU002.outbound.protection.outlook.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Michal.Orzel@amd.com>)
+ id 6b0fc645-f659-0a2a45080019-286bc9161e92-3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:18:30 +0100
+Received: from SJ0PR13CA0011.namprd13.prod.outlook.com (2603:10b6:a03:2c0::16)
+ by DM4PR12MB6567.namprd12.prod.outlook.com (2603:10b6:8:8e::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 07:14:00 +0000
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 07:13:59 +0000
+ 2026 07:18:23 +0000
+Received: from PH5PEPF0000002B.namprd04.prod.outlook.com
+ (2603:10b6:a03:2c0:cafe::42) by SJ0PR13CA0011.outlook.office365.com
+ (2603:10b6:a03:2c0::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.4 via Frontend Transport; Wed, 2
+ Dec 2026 07:18:22 +0000
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ PH5PEPF0000002B.mail.protection.outlook.com (10.167.243.5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 07:18:22 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 01:18:20 -0600
+Received: from [192.168.31.141] (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 2 Dec 2026 01:18:19 -0600
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,170 +64,108 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KKXsK5owVNzUpeAgJ7I2GKj9d0vCV4QlWMze/mZZwvlxSSKgQlWz0QhcNLxc/kMAB3gDEXmAjR1EcQRdoBkjVHjq2xhfp8JhEUn9ZG10CezeugwKTZ91yzUoVamAHG5sCLVNXHSuQ5mfCgVwO8q95OLzpqPT6X3CAPK/wjtcDtUCYrf0v8omKoCS6zoPt7wrO0Bxx21dPzAguNbHYeH1u5sYkFSu0gSiVM5PSQPaMh1X75dswabOitndOKU6Mwl1sb3U1JjzzgPUXwWwCrBkeNAdq42VdA7yMbQAA9uLTJSx7GmdxOcCabZ/zs86kNnRTq2+OohDw4EYe8GhPoQG2A==
+ b=PtUYRrLW0UsBcawrX4C8RCv27DBunyoRHnDaLczcyyCQJXzW8DH50yZomNoqv/Jv4Wf9CBHmcLXi4pee2sHoNwosVYNuwzYNyv34XbxCjtIMl78qd+itMPCR5fRZN80A73QtwQwk/rm2VCW5qfy79Ds3aMYXBPeqIqMwFfiVYd4diBvB/w0KXBJIHYizxqdVKhDs1EQgGd90EBasMf097Fj3iH+xnjr17VRps44B5cWJY1+OTkV2TYuVWn0Lt2vSpRzqJX0ugtPEHHWeb8anedbSwoqS0KsYTIKVfICJJZ4iSUyyVk1VcGPz83XLt+wqKoNhx/VO4cDo7FCqOuu3rQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aGo8tY9V106XU2ZajcESakZ3uj+KsDWNaJo5tl0svnI=;
- b=HA3dirv4XlZfw1WglV3BZCK6ZsRJ7kp5Rpx0TtFk/FfmV/KRyA+0dzD6W+XsahOF4jg1o5HWwlYh9HaW9kXv1tovRseFvbx5EzsR+X18b83Qi4MsC+jeVpTq2DNm7FaDZx5duPrhSkjQTDICYhQ8fitOS7x+sEDhvM21zIUT+0eun7WT+VHredFWzWGZkmqVr1gHBUwznBAi2qPLAS4av49cdg7HzfYXUpoERIb+1UMXYsHOmthqRcaPeTu+5jZtTZZhaFMgR8YiQW+HmEim0FTYnQJFaCnJSqociYS43DutRCDPyDTgHiVmwhAcQftYU5tCc35kdDEv0K0HdFdvWg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
+ bh=AtOcFizAAIAx2CQNN1felez+EmNdo12KipHZ+Z+U53c=;
+ b=Bf+2ZVyh4oNzrn1VUpJIZ4I6M0pl8AVvhVXMk70uIY8ddVSvqDwFFlGgkwrDGQTsrmLsmnguwAMVrtX9cNUt/5x8Afwo/7Xq+gbIt6SucNINmAFIpxZMqT9+ijDJX6uDewkibRlyzIMaajZBLxoWAP6AyawJk0TKROYToIUzzuQYaVdxqx/IlXP4zZ31lmS7mGAqVVb/Eb3yBhntfC9EscM7xLkI2yyXRtJaXG5xHyVAvSN42+MuyJL28GP93Qnw5J53yufw2ptd/y2G7EIlmEJBbaGs/3BnBvhjBP9JtTDl19BaEULIQHHo7bPT0xXE9+gwXgSsigdL6weah+ZLLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aGo8tY9V106XU2ZajcESakZ3uj+KsDWNaJo5tl0svnI=;
- b=DD7KIRdlJE7hZxXhp6rCOvoZvXKYUIznMsWn9D12zJ7PKjtBZtq9dgKcSkAtaENshjg6ElRw12v97Qfqvrt+AbKyiqyZnwcIDL1MDie+D01qBuM6SBJ42pniwaW7ehLTZ+M6Hkvn63cmPlwH/8+SJeINSCl7Cl86BX4hkIRuNv8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-From: Hirokazu Takahashi <taka@valinux.co.jp>
-To: xen-devel@lists.xenproject.org
-Cc: michal.orzel@amd.com,
-	jbeulich@suse.com,
-	Hirokazu Takahashi <taka@valinux.co.jp>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Julien Grall <julien@xen.org>,
-	Bertrand Marquis <bertrand.marquis@arm.com>,
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: [PATCH] xen/acpi: Do not pass ACPI PPTT to Dom0
-Date: Wed,  2 Dec 2026 16:13:34 +0900
-Message-ID: <20261202071334.160204-1-taka@valinux.co.jp>
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TY4P286CA0044.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:36e::15) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:458::18)
+ bh=AtOcFizAAIAx2CQNN1felez+EmNdo12KipHZ+Z+U53c=;
+ b=pjK4t1FZHacuEaA4oVoOZlsvnpDBpED/z97vYDJWS43zBUE/JL0bgYtsGCeIN8lRDQMstlWhCBNOgnxyOmXUFwPKgPqnN81xaTbaWPDoevY9oUpmGmrjLnX27DmbAuS2KQO68QC7pn7hglqyCcW2iAC6t96k6tAxy0ZyUHGzsKk=
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Message-ID: <32610359-fd46-4aab-ae48-69297ada5b05@amd.com>
+Date: Wed, 2 Dec 2026 08:18:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: xen/arm: picking up the new vGIC GICv3 series
+To: =?UTF-8?Q?Gabriel_Quint=C3=A1ns_Souto?= <gabi.qs.mail@gmail.com>,
+	<mykyta_poturai@epam.com>, <xen-devel@lists.xenproject.org>
+CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
+	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, Volodymyr
+ Babchuk <Volodymyr_Babchuk@epam.com>
+References: <CAJ9nuZQAohsJ==XNHQFMFUOHxg7Hv-m35M2e-idEiU0asvcMtQ@mail.gmail.com>
+From: "Orzel, Michal" <michal.orzel@amd.com>
+Content-Language: en-US
+In-Reply-To: <CAJ9nuZQAohsJ==XNHQFMFUOHxg7Hv-m35M2e-idEiU0asvcMtQ@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|OSCP286MB5193:EE_
-X-MS-Office365-Filtering-Correlation-Id: f949af3e-0cf2-4ee2-15d1-08df5043d5f5
+X-MS-TrafficTypeDiagnostic: PH5PEPF0000002B:EE_|DM4PR12MB6567:EE_
+X-MS-Office365-Filtering-Correlation-Id: a6c0c96a-58a1-48de-db61-08df50447314
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|10070799003|261009223027099003|18002099003|56012099006|10067099003|261021121427099003|261022075727099003|261102123227099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003;
+	BCL:0;ARA:13230040|1800799024|376014|36860700016|23010399003|82310400026|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|11063799006|18002099003|13003099007;
 X-Microsoft-Antispam-Message-Info:
-	0EkQsE9DIA/uixN0HFhubySPuQKRzGkfKWdWQ9eSm/3Q6ADS81XJQ+OvQ6auWMpSoZ6+PhKZltxB8OgPKbF3GzGQvTLWp9XMPyomfq4Ac+92aHJOieBUKtekbW4q4FtVO3wW5Xvuw8qbEyYPsXEoMvJRMsEjKAJezWC8o9Z/Ttf25S1aRaNipniGS4Ouq65xb7fbhG5EytDRLP+u1Z02TrCJIXGbSA4+TUYmKs0O5kXXXUMUUENI1AXyRu6hCNkOGXR0Hrque/6wV4/7Q1JmvymLxZMLSKg5R/lxo2SZgvn6UwQd/ezC9o8LPQg0NFe4Q1xFa0tow4EitU9byS6MAvNfsN0wTHmlRCBbojmyOeEAHcgEMO/TKC1+73Z7it7i1mSjeDLrJzoJUgrEnhfOKRBWIJmBAd6gsAAkHeDq+PCMiO6BUY8eFj5ThtVhBcFQRe5rQmQBGMaqA2pNTRhtR5iYo6jt3IZOgUz2CZ9vznHzabCYnlT81w1v9tBPBJGwVFmQ8c3m3JwJ6xNhwXmxewcYlJ9GvSwfVPfgUUTnaEYyQynWwVOnN4fLUSd2PTPql0n59s+KKw6l+AEtqnrXzlbcE0YUhu9aDFza9eVofkJxqB5qMeYcnRaRAefcsTN2r7vN2sGtbtGKNkhrKd6CXux+0/sLw+If9XZWSWO40JI=
+	hEqK52RwBHjBJ0AKZQJmpcq2C977s3O2KbKGMphRhDOLVdl4b/BA0KXwc8cfDyvZ5FoaYfD0YrAXCGvDB+gWx87aSTMe/R4jrF+2xTdkModleJHKa16Ks5jKUQ4jJnP0okiNRuE0oyzVBuxKS3KL0M4sFgTB+yorQzZNHTKhf6+Y92K3F8SK7KdSLyakLCjReY4kE91VWX1l4+mUJWh3ka0R+PyskyBPDgjXnK8uPTKtZz0S0o1QNrPZbUxBQwbxzh1Og4fEQiFBdgSSsvYRixSokZ9+F7KDhZXw0llX17kQ9n+c71UGEzi9mmr+GTVQyqEMqSJdr7UpoJhI/GSmkhd0U3vuJpqeQXNtP4y7GkCqKaUSHSxfcmY8ApCJuOyvI+j8DXd6782XI5dSSXEIbdCSHcdxfzYq4PJEuiVCISR/CktvkfOSDlEwfsx2rPlG+8f1cAwb3nfTirN2dKR6fJiPDpukcyU73f8qEeanAWAb2PZ+fGhBGVsWEeVM0Cb0IyqQA/H3IM2ek5lnP94vxj7L/uFRysxBHrN+k0X4ViwpTG+G+4bJZYCnadw8zPEHA/NzdSpE6iOA2r4vhaVCbVhwqUcMOjuFp2YOFOUuAjt7jbP87xDdbcF6AcQKzBNvhl3f6gzz5agc8pQeMtR77QVL5IbQHOnLSuyC7DtMMT4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(10070799003)(261009223027099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261022075727099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(376014)(36860700016)(23010399003)(82310400026)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(11063799006)(18002099003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?NKKW19t8+l/p5FI+3dJbvVLZuLQBGAvsmqxhqj6+hdNp5f55psJdPK9BX91K?=
- =?us-ascii?Q?OoFxxG9q1i2VBlrgsJfOsjh3RNNqohoHK9ElPaL+OQgJboHqLj8sWR8u+UiO?=
- =?us-ascii?Q?RPt20mU24QJhla0kHCJefgEZsvt01FAqGGjcM1b5BPYb1mSmIwa98SFCv3Qe?=
- =?us-ascii?Q?JJnZk8jRbrhqe2iuVSvVkSCIEYpVJ2XbQ1LO/usVZHXd1rwIfzLQkzdjWWjR?=
- =?us-ascii?Q?dzMbqfFsqp9kmdiDBLUjSFAyFDosH0mAnmL68c5eNnz18rfPmPkYoht7Sp9s?=
- =?us-ascii?Q?SW1yS49bP5jVO958RqiX8E93uFjHngYw12rdcXeNRb53A52sXY/nPfB8a8Dy?=
- =?us-ascii?Q?/tFf0JKrfnljOAkKexaHfCI2Xd3QqMXOXiPQ1cJEldnrBnM6rO/ceVVumiQ5?=
- =?us-ascii?Q?aMIT7CPIsDIJSyztsf9f/f6T578T/15TYnnACPAUG07L1YArRYb6GT8M2qGI?=
- =?us-ascii?Q?Xve4UfEBRrAK2kzCctlH1zb1Hm+mTfdq1E64sJj/0X5Pndwk7SW5/SvxkH3p?=
- =?us-ascii?Q?Lr8aXwymRROnLCKzRTqkfBIP8vYTCCOe25Hx4RHcQiI1VP/LxMoSQxA4ABLt?=
- =?us-ascii?Q?g1sOEEjcd5nUWsdbksy0ghk8odut6D2VqDPkIpOe454m6OD4pBEogR+bvGuU?=
- =?us-ascii?Q?YNA3LfsDytsLyMKbvJgrFj+nede1qVr1tAbSbqvRe33pDSkkhwLpXyEgbUTk?=
- =?us-ascii?Q?OzLsY9SOxrdUeambsAx7bG4sc8gWTNq3u1yYPLjTn/bWk5l9N3Y1SNzHmOrP?=
- =?us-ascii?Q?BauGPg/cjcQfoLY/sSl9/TEgJ4vobU8+Jk7J5n+ahKb9OJkvTiLiEBvquBf4?=
- =?us-ascii?Q?sD9ANkKOJYafkkGPrGInssVStDdRQxOV7hlJzlPTi2nUXqwz+5W5XF9o9yg+?=
- =?us-ascii?Q?veUWeh759yRwg/qQET30J4//aF+5wyXPO9Pf6QWyp04xVdgmgsW8x7Dguuuy?=
- =?us-ascii?Q?oCYBy86f6c07tXRc3t9kQhdbfRjiOwsRWwpa/rDMU/2Mdt/gAwlSTCbBrPzP?=
- =?us-ascii?Q?SjABjK1emNOs4UMQWvOGfuvmABE5QICQtC8eU1Kna/Fd62BTOqIY9BNXgff3?=
- =?us-ascii?Q?ZkPX8aWldplEly2C62ubtJyURNZv3v135cWKukY2i8HnF8TlrbbMpga1c5mF?=
- =?us-ascii?Q?hbVS7dRgRnGG5peg7pqhijQRREgM6vwARqf1NsGAA4ijNX+LhKKhrBs+340M?=
- =?us-ascii?Q?ZdZnHhR+SIEky81w5HPpPwGabfBTOSGl5LHTDVDDJLc9wfstQ8szJGVVMC+t?=
- =?us-ascii?Q?K2Zy4wiwbxS4b0mULLakfp5LpJlPjXWLNfP2zQNcKFDFfRvwvSe+h118GtBc?=
- =?us-ascii?Q?1wmp6SALYqgsbqE6f+jNwOB9ed3um89KR7X4DDDvy3FHciQq1Zs6IR93mIbh?=
- =?us-ascii?Q?R5oc1ErMlng4HDCuG2VxT6WewDtTGbQubDHqvX7f7h7e6LE1XxPcvAinirWM?=
- =?us-ascii?Q?1o7skaH9cS87H5KfvrSndCdngQQUvDw9vKjnYUa1+o5dcSXaZGMey/+uXPEy?=
- =?us-ascii?Q?Z6Pkl5TBdJAW4X6JyhKvgam0kf9+HBDvF4RSXXkC0pypdwezr5y7nFFFwGXW?=
- =?us-ascii?Q?Y9gqF0SCyixmEqlyW7XPrqOFhxltLfuGsLvcq9fzNxQAUOaYvHv+/WR3h4W7?=
- =?us-ascii?Q?2D/PWvmsCYHKcF9nBmA/8huyhL/6rSWmfG9Nw+WJ/V9EkMOg5BaXN7hZnhNX?=
- =?us-ascii?Q?SNVn0nWfafjEcbpzb72y+DExtrhxtcW/cNDi2hWi3RRdK5evu/IsM+mVIjwo?=
- =?us-ascii?Q?Hj8Zx5GXCW3OmOu3LugLHn2Y9AbmtLf4z5c1QcEmAyXaAKsljwHNMnpHGj6S?=
-X-MS-Exchange-AntiSpam-MessageData-1: 4nRGg6g9zJv6gA==
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: f949af3e-0cf2-4ee2-15d1-08df5043d5f5
-X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 07:13:59.3900
+	xxT5uWl2Wqj13HYCldX4sShn/oLmKohjW4bLFB+OgDA/Q00adjSzQosIKzFCe23X+fe73uQ2C3JZ2ZX0O+BL6PqiyDTQhXhFW/GlLfXKd4uAgDi2lL8g5+5epxm0Ra62s0QD9xEaPeQo8guX0UW500PwQ6oQ5OwuD0lpR+nlrM3WD9JDagQA11rSFLnxam2l41vYcNYIxPNZWqKpdMt+tDOewtDjRy1yEpEL5hx8qOIwZNoAa7L/Sz84K0Cl21ompGhijSZmG5LN0lmLAP8bcWaly4k/2pMmEzb77ww5nFXFtISmvJ6ZjvMV1HJhURilcxj3+9sREGJZtaHk1I3jZJLMtS60T8BBk4tBpTz6kNB+R3itfa5ftIbD1zBp9AzpVQAm/j9Yf6As1ZvxvBaqC+HNfbpq+vr4jAa/8I5u4bILb1xxovl4d7MkwlycRNmD
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 07:18:22.7928
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VbCNMn5MSvq0tokwMNcsLdPE/hnCFRGeN8ZAsQoTE7U6a50FWP/Q6bMGUguPrDHSLODxK3QcDcK3d17LwG2/jQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCP286MB5193
-X-purgate-ID: tlsNG-42698a/1796195646-A82F49EA-6BA52CFE/0/0
+X-MS-Exchange-CrossTenant-Network-Message-Id: a6c0c96a-58a1-48de-db61-08df50447314
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH5PEPF0000002B.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6567
+X-purgate-ID: tlsNG-c1860d/1796195910-CF35D87B-4C02FFA6/0/0
 X-purgate-type: clean
-X-purgate-size: 2230
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-purgate-size: 1090
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PPTT received by Xen shows the topology of the physical CPUs,
-rather than the vCPUs used by Dom0. Leave topology-aware
-scheduling to Xen.
 
-Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
-Reviewed-by: Michal Orzel <michal.orzel@amd.com>
----
- xen/arch/arm/acpi/domain_build.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
 
-diff --git a/xen/arch/arm/acpi/domain_build.c b/xen/arch/arm/acpi/domain_build.c
-index db16f7fa94..5aa1733e7f 100644
---- a/xen/arch/arm/acpi/domain_build.c
-+++ b/xen/arch/arm/acpi/domain_build.c
-@@ -263,6 +263,34 @@ static void __init acpi_xsdt_modify_entry(u64 entry[],
-     }
- }
- 
-+static bool __init acpi_xsdt_remove_entry(u64 entry[],
-+                                          unsigned long *entry_count,
-+                                          const char *signature)
-+{
-+    unsigned long i;
-+    struct acpi_table_header *table;
-+    u64 size = sizeof(*table);
-+
-+    for ( i = 0; i < *entry_count; i++ )
-+    {
-+        table = acpi_os_map_memory(entry[i], size);
-+        if ( !table )
-+            continue;
-+
-+        if ( ACPI_COMPARE_NAME(table->signature, signature) )
-+        {
-+            acpi_os_unmap_memory(table, size);
-+            memmove(&entry[i], &entry[i + 1],
-+                    (*entry_count - i - 1) * sizeof(u64));
-+            (*entry_count)--;
-+            return true;
-+        }
-+        acpi_os_unmap_memory(table, size);
-+    }
-+
-+    return false;
-+}
-+
- static int __init acpi_create_xsdt(struct domain *d, struct membank tbl_add[])
- {
-     struct acpi_table_header *table = NULL;
-@@ -298,6 +326,9 @@ static int __init acpi_create_xsdt(struct domain *d, struct membank tbl_add[])
-                            ACPI_SIG_FADT, tbl_add[TBL_FADT].start);
-     acpi_xsdt_modify_entry(xsdt->table_offset_entry, entry_count,
-                            ACPI_SIG_MADT, tbl_add[TBL_MADT].start);
-+    if ( acpi_xsdt_remove_entry(xsdt->table_offset_entry, &entry_count,
-+                                ACPI_SIG_PPTT) )
-+        table_size -= sizeof(u64);
-     xsdt->table_offset_entry[entry_count] = tbl_add[TBL_STAO].start;
- 
-     xsdt->header.length = table_size;
--- 
-2.43.0
+On 02-Dec-26 00:52, Gabriel Quintáns Souto wrote:
+> Hi all,
+> 
+> The new vGIC only supports GICv2 for now. Mykyta sent a series in 2023
+> adding GICv3 support to it [1]. I rebased it on the current staging,
+> and with NEW_VGIC and GICv3 it builds and boots dom0 on QEMU.
+> 
+> Mykyta, are you still working on it? If not, would you mind if I pick
+> it up?
+> 
+> If it makes sense to continue it now, I'd split it into smaller series
+> and address the v1 comments. Longer term, I'd like to keep working on
+> the new vGIC until it can replace the current one.
+It's great that you want to help. One thing to pay attention to was that if I
+remember correctly we were concerned about the performance of the new vs old
+vGIC. Unfortunately I lost the maintainers conversation (Julien, Stefano,
+Bertrand?) but I remember doing the IRQ latency measurements on old vs new vGIC
+(both v2 and v3) and the latency was much higher in the latter case.
+
+~Michal
+
+> 
+> [1] https://lists.xenproject.org/archives/html/xen-devel/2023-11/msg00670.html
+> 
+> Best Regards,
+> Gabriel
 
 
