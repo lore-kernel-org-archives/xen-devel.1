@@ -2,35 +2,35 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37411606A337
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:27:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCB8606A329
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=1ddq7rc2
-Received: from list by lists.xenproject.org with outflank-mailman.1510058.1702967 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=JXHFVK79
+Received: from list by lists.xenproject.org with outflank-mailman.1510044.1702941 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUY-0001MD-Kq; Wed, 02 Dec 2026 11:27:18 +0000
+	id 1xYiUR-0008H0-JD; Wed, 02 Dec 2026 11:27:11 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510058.1702967; Wed, 02 Dec 2026 11:27:18 +0000
+Received: by outflank-mailman (output) from mailman id 1510044.1702941; Wed, 02 Dec 2026 11:27:11 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUW-0001Gu-UJ; Wed, 02 Dec 2026 11:27:16 +0000
-Received: by outflank-mailman (input) for mailman id 1510058;
- Wed, 02 Dec 2026 11:26:12 +0000
+	id 1xYiUP-00087R-Kl; Wed, 02 Dec 2026 11:27:09 +0000
+Received: by outflank-mailman (input) for mailman id 1510044;
+ Wed, 02 Dec 2026 11:26:11 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiTU-0004GQ-1K
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:12 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiTT-0004Ed-Bx
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:11 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiTT-00000006t2v-39Np;
+ (envelope-from <gwd@xenproject.org>) id 1xYiTT-00000006t0z-13MT;
  Wed, 02 Dec 2026 11:26:11 +0000
 Received: from [217.155.165.12]
  (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiMu-0000000HXHL-2YvQ;
- Wed, 02 Dec 2026 11:19:25 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiMF-0000000HXHL-1kAW;
+ Wed, 02 Dec 2026 11:18:43 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,22 +42,19 @@ Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=khCzC9HUhs3iLR0GygAqR9O5G1Jcj3LaPBP0ggMA2Ns=; b=1ddq7rc2DgilB9TYv/dmAavVf+
-	5r5pf+zXMretunBc14W83Fqqn5g5hyDM/TbO6JYTcEnnw83pp7B0cOjnL5Cqc79JChtj79TYqjeyr
-	KXVoWw8TIDeSsl70/e2JCmqo3yqYeFLxGdxDJqr5sJlUZC+HWGDjByG7cZ87w5XCUNZ0=;
+	bh=Ytvn2PPPiWBTwN//1Vz7ETLNCkOJ4KE5Ivj7OfNh1ck=; b=JXHFVK79PFRCSVQnkjaVsdAyKX
+	ha7xUz3O3N7JRjwLcvtJ/xH/L8ryuh8OR/Ob/W9jovpJSos8vRGGwLK2lb+c6z5R//qJ7At58hdI5
+	x8x8DfPYsNEG+GUA+kss/5GpG2RRecZpIt6Cg/mNm+/MrSdY5ESrAnXHRyJexaZtAkZc=;
 From: George Dunlap <gwd@xenproject.org>
 To: xen-devel@lists.xenproject.org
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Michal Orzel <michal.orzel@amd.com>,
+Cc: Alejandro Vallejo <alejandro.vallejo@cloud.com>,
 	Jan Beulich <jbeulich@suse.com>,
-	Julien Grall <julien@xen.org>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Stefano Stabellini <sstabellini@kernel.org>,
 	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v8 55/65] x86/spec-ctrl: keep cpu-stack off while XPTI is enabled
-Date: Wed,  2 Dec 2026 11:18:11 +0000
-Message-ID: <20261201-asi-hvm-v8-55-ccdab7ae3032@xenproject.org>
+Subject: [PATCH v8 16/65] x86/fpu: Pass explicit xsave areas to fpu_(f)xsave()
+Date: Wed,  2 Dec 2026 11:17:32 +0000
+Message-ID: <20261201-asi-hvm-v8-16-ccdab7ae3032@xenproject.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
@@ -71,86 +68,125 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-XPTI gives each pCPU a root page-table of its own, which the pCPU runs
-on while a 64-bit PV guest using XPTI is in context.  It maps the pCPU's
-stack, cloned at its directmap address: the entry paths read the
-stack's cpu_info block before they switch to the full page-tables, so
-the stack must be mapped at the address the pCPU runs on in both.
+From: Alejandro Vallejo <alejandro.vallejo@cloud.com>
 
-Per-CPU stacks, as the cpu-stack option describes them, move every
-pCPU onto a stack at an address of its own.  Giving XPTI's root
-page-tables their own mapping of the stack there is left for a later
-change.  Until then, keep cpu-stack off, for every domain kind, while
-XPTI is enabled for the hardware domain or for other PV domains, by
-default or explicitly, and say so in the boot log.
+Have the save entry point fetch the vCPU's XSAVE area once, through
+the VCPU_MAP_XSAVE_AREA() seam, and pass the resulting pointer down
+explicitly: xsave() gains an area parameter in place of its internal
+dereference, and fpu_fxsave() takes the legacy region directly.  The
+lower-level helpers no longer know where a vCPU's save area lives,
+which is the property the coming relocation of guest save areas
+relies on; the vcpu pointers become const on the way.
 
-XPTI's own handling is unchanged: with cpu-stack off its root clones
-the stack's directmap alias, as before.
+No functional change.
 
-Assisted-by: Claude Code:claude-opus-5-5
+Signed-off-by: Alejandro Vallejo <alejandro.vallejo@cloud.com>
+Assisted-by: Claude Code:claude-fable-5
 Signed-off-by: George Dunlap <gwd@xenproject.org>
+
 ---
-Changes in v8:
+Revived from "x86: Address Space Isolation FPU preparations" v3 patch
+10/12 (<20250110132823.24348-11-alejandro.vallejo@cloud.com>, Acked-by
+Jan Beulich; no v4 was ever posted).
+
+Changes in v5:
 - New in this version.
 
-Changes since previously posted version ("x86: adventures in Address Space Isolation", v2):
-- New.
+Changes since the previously posted version:
+ - Regenerated against the eager-FPU-only tree: the entry point is now
+   vcpu_save_fpu() (vcpu_xsave_mask()/_vcpu_save_fpu() no longer
+   exist), and the mask is always XSTATE_ALL.
+ - Expanded the commit message.
 ---
- docs/misc/xen-command-line.pandoc |  5 ++++-
- xen/arch/x86/spec_ctrl.c          | 17 +++++++++++++++++
- 2 files changed, 21 insertions(+), 1 deletion(-)
+ xen/arch/x86/i387.c               | 18 ++++++++++++------
+ xen/arch/x86/include/asm/xstate.h |  2 +-
+ xen/arch/x86/xstate.c             |  3 +--
+ 3 files changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/docs/misc/xen-command-line.pandoc b/docs/misc/xen-command-line.pandoc
-index 4404d70661..1941d790dd 100644
---- a/docs/misc/xen-command-line.pandoc
-+++ b/docs/misc/xen-command-line.pandoc
-@@ -238,7 +238,9 @@ are meant to be used for debugging purposes only.**
-   addresses, the stack of the CPU it runs on and no other; the page-tables
-   of all other contexts map every CPU's stack there.  `cpu-stack` relies
-   on `vcpu-pt`: enabling the former enables the latter, and disabling the
--  latter disables the former, whichever comes last.
-+  latter disables the former, whichever comes last.  It is disabled, with
-+  a boot-log warning, while XPTI is enabled for the hardware domain or for
-+  PV domains (see `xpti`), by default or explicitly.
+diff --git a/xen/arch/x86/i387.c b/xen/arch/x86/i387.c
+index c6796bc97b..65491b5697 100644
+--- a/xen/arch/x86/i387.c
++++ b/xen/arch/x86/i387.c
+@@ -109,7 +109,8 @@ static inline void fpu_fxrstor(struct vcpu *v)
+ /*******************************/
  
- * `directmap` (only available when Xen is built with
-   `CONFIG_SPARSE_DIRECTMAP`) runs guest contexts on a sparse view of the
-@@ -3166,6 +3168,7 @@ other for a PV domain.  Enabled explicitly, as a whole or with `dom0` or
- `domu`, XPTI keeps the PV domains it covers off the sparse view, and the boot
- log says so.  Left to its default, XPTI is disabled for the PV domains using
- the sparse view, with a boot-log warning where it would otherwise be enabled.
-+While XPTI is enabled, for `dom0` or `domu`, `asi=cpu-stack` is disabled.
+ /* Save x87 extended state */
+-static inline void fpu_xsave(struct vcpu *v)
++static inline void fpu_xsave(const struct vcpu *v,
++                             struct xsave_struct *xsave_area)
+ {
+     bool ok;
  
- ### xsave (x86)
- > `= <boolean>`
-diff --git a/xen/arch/x86/spec_ctrl.c b/xen/arch/x86/spec_ctrl.c
-index 474ce8b026..feb46b5826 100644
---- a/xen/arch/x86/spec_ctrl.c
-+++ b/xen/arch/x86/spec_ctrl.c
-@@ -2422,6 +2422,23 @@ void __init init_speculation_mitigations(void)
+@@ -119,15 +120,14 @@ static inline void fpu_xsave(struct vcpu *v)
+      */
+     ok = set_xcr0(v->arch.xcr0_accum | XSTATE_FP_SSE);
+     ASSERT(ok);
+-    xsave(v, XSTATE_ALL);
++    xsave(v, xsave_area, XSTATE_ALL);
+     ok = set_xcr0(v->arch.xcr0 ?: XSTATE_FP_SSE);
+     ASSERT(ok);
+ }
  
-     xpti_init_default();
+ /* Save x87 FPU, MMX, SSE and SSE2 state */
+-static inline void fpu_fxsave(struct vcpu *v)
++static inline void fpu_fxsave(const struct vcpu *v, fpusse_t *fpu_ctxt)
+ {
+-    fpusse_t *fpu_ctxt = &v->arch.xsave_area->fpu_sse;
+     unsigned int fip_width = v->domain->arch.x87_fip_width;
  
-+    /*
-+     * XPTI's per-CPU root page-table, on which a CPU runs while a PV guest
-+     * using XPTI is in context, maps the CPU's stack at its directmap
-+     * address.  Per-CPU stacks run each CPU on its stack at an address of
-+     * its own; until XPTI's root page-table is given its own mapping of the
-+     * stack there, they stay off while XPTI is enabled, for the hardware
-+     * domain or for other PV domains, wherever they would be in use: for
-+     * HVM domains, a PVH hardware domain included.
-+     */
-+    if ( IS_ENABLED(CONFIG_PV) && IS_ENABLED(CONFIG_HVM) &&
-+         (opt_xpti_hwdom || opt_xpti_domu) &&
-+         (opt_cpu_stack_hvm || (opt_dom0_pvh && opt_pvh_cpu_stack_hwdom)) )
-+    {
-+        printk(XENLOG_WARNING "XPTI enabled, disabling cpu-stack\n");
-+        opt_cpu_stack_hvm = opt_pvh_cpu_stack_hwdom = false;
-+    }
+     if ( fip_width != 4 )
+@@ -192,15 +192,21 @@ void vcpu_restore_fpu(struct vcpu *v)
+  */
+ void vcpu_save_fpu(struct vcpu *v)
+ {
++    struct xsave_struct *xsave_area;
 +
-     l1tf_calculations();
+     ASSERT(!is_idle_vcpu(v));
  
-     /*
+     /* This can happen, if a paravirtualised guest OS has set its CR0.TS. */
+     clts();
+ 
++    xsave_area = VCPU_MAP_XSAVE_AREA(v);
++
+     if ( cpu_has_xsave )
+-        fpu_xsave(v);
++        fpu_xsave(v, xsave_area);
+     else
+-        fpu_fxsave(v);
++        fpu_fxsave(v, &xsave_area->fpu_sse);
++
++    VCPU_UNMAP_XSAVE_AREA(v, xsave_area);
+ }
+ 
+ /* Initialize FPU's context save area */
+diff --git a/xen/arch/x86/include/asm/xstate.h b/xen/arch/x86/include/asm/xstate.h
+index 0519379edb..40bb6f152e 100644
+--- a/xen/arch/x86/include/asm/xstate.h
++++ b/xen/arch/x86/include/asm/xstate.h
+@@ -95,7 +95,7 @@ uint64_t get_xcr0(void);
+ void set_msr_xss(u64 xss);
+ uint64_t get_msr_xss(void);
+ uint64_t read_bndcfgu(void);
+-void xsave(struct vcpu *v, uint64_t mask);
++void xsave(const struct vcpu *v, struct xsave_struct *ptr, uint64_t mask);
+ void xrstor(struct vcpu *v, uint64_t mask);
+ void xstate_set_init(uint64_t mask);
+ bool xsave_enabled(const struct vcpu *v);
+diff --git a/xen/arch/x86/xstate.c b/xen/arch/x86/xstate.c
+index 9a5d0f6a6d..6a1487e7b9 100644
+--- a/xen/arch/x86/xstate.c
++++ b/xen/arch/x86/xstate.c
+@@ -304,9 +304,8 @@ void compress_xsave_states(struct vcpu *v, const void *src, unsigned int size)
+     VCPU_UNMAP_XSAVE_AREA(v, xstate);
+ }
+ 
+-void xsave(struct vcpu *v, uint64_t mask)
++void xsave(const struct vcpu *v, struct xsave_struct *ptr, uint64_t mask)
+ {
+-    struct xsave_struct *ptr = v->arch.xsave_area;
+     uint32_t hmask = mask >> 32;
+     uint32_t lmask = mask;
+     unsigned int fip_width = v->domain->arch.x87_fip_width;
 -- 
 2.56.0
 
