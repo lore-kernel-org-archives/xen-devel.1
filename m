@@ -2,35 +2,35 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A6A606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A16606A322
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:26:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=JTcgUM9w
-Received: from list by lists.xenproject.org with outflank-mailman.1510017.1702641 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=VpHoThxk
+Received: from list by lists.xenproject.org with outflank-mailman.1510023.1702684 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiTV-0004OS-DN; Wed, 02 Dec 2026 11:26:13 +0000
+	id 1xYiTY-0005B7-0V; Wed, 02 Dec 2026 11:26:16 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510017.1702641; Wed, 02 Dec 2026 11:26:13 +0000
+Received: by outflank-mailman (output) from mailman id 1510023.1702684; Wed, 02 Dec 2026 11:26:15 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiTV-0004N9-6m; Wed, 02 Dec 2026 11:26:13 +0000
-Received: by outflank-mailman (input) for mailman id 1510017;
+	id 1xYiTX-00058r-Gc; Wed, 02 Dec 2026 11:26:15 +0000
+Received: by outflank-mailman (input) for mailman id 1510023;
  Wed, 02 Dec 2026 11:26:10 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiTS-0004CF-CT
+ (envelope-from <gwd@xenproject.org>) id 1xYiTS-0004Cg-Hk
  for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:10 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiTS-00000006sxD-08TT;
+ (envelope-from <gwd@xenproject.org>) id 1xYiTS-00000006syJ-1siP;
  Wed, 02 Dec 2026 11:26:10 +0000
 Received: from [217.155.165.12]
  (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiMc-0000000HXHL-0Bxq;
- Wed, 02 Dec 2026 11:19:06 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiMG-0000000HXHL-1sOU;
+ Wed, 02 Dec 2026 11:18:44 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,22 +42,19 @@ Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=u0/qySfXzV87+NCGjxCGq0wG7klwDtq4tYzrUMJubqk=; b=JTcgUM9wPljwGrJxhp/w4MCfUK
-	bz/6FcC0CaRN+iMqSxAappkAZwdkk3UiWbEWY40yu6zG4kmzxBvoszx0ADAmL/wPq7k4gVq/kowF2
-	Yrbf4sZSNAc70NxQtuR9E0QLULfX89hznWxo6Z/9mCTHw7SeTmR0NICbmMzLw2+6YSF4=;
+	bh=/OLzlTrlubN8NAN1kAYBic8xWtlTF9quJyJ+TpSWiZ8=; b=VpHoThxkqGR2WxWaf0JaJmpShG
+	EoHRX3TCI9EHilsXrg+h+H1GNoYWddOUsKUmYOOhhe5ftf+88a1GbdyYzzbOpg51BZxIwmqL2J7iT
+	XRzilIMq+d1syTIzi6CucypbLhxMuXQayYSGMXgJQ8rBfSxDaO7ARwbX2rxA8neZ5MAc=;
 From: George Dunlap <gwd@xenproject.org>
 To: xen-devel@lists.xenproject.org
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Michal Orzel <michal.orzel@amd.com>,
+Cc: Alejandro Vallejo <alejandro.vallejo@cloud.com>,
 	Jan Beulich <jbeulich@suse.com>,
-	Julien Grall <julien@xen.org>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Stefano Stabellini <sstabellini@kernel.org>,
 	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v8 37/65] x86/spec-ctrl: add the vmap-strict sub-option of asi=
-Date: Wed,  2 Dec 2026 11:17:53 +0000
-Message-ID: <20261201-asi-hvm-v8-37-ccdab7ae3032@xenproject.org>
+Subject: [PATCH v8 17/65] x86/fpu: Pass explicit xsave areas to fpu_(f)xrstor()
+Date: Wed,  2 Dec 2026 11:17:33 +0000
+Message-ID: <20261201-asi-hvm-v8-17-ccdab7ae3032@xenproject.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
@@ -71,125 +68,148 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-map_domain_pages() falls back to vmap() where the loaded page tables
-have no slots for a multipage mapping: before the first page-table
-switch in boot, or with the idle vCPU's page tables loaded.  Currently
-no calls are made during boot, and the only known way to reach
-map_domain_pages() with the idle page tables loaded is on an error path
-that will already ultimately crash the host.  The fallback briefly
-exposes the pages to every context, and requires a system-wide TLB
-shootdown on unmap, but allows execution to continue.
+From: Alejandro Vallejo <alejandro.vallejo@cloud.com>
 
-For those who want stricter isolation guarantees, at the risk that
-more situations might come up in the future, a new sub-option,
-asi=vmap-strict, off by default, makes the fallback a BUG() instead.
-The boot log reports its setting.
+Mirror of the save-side change: the restore entry point fetches the
+vCPU's XSAVE area once, through the VCPU_MAP_XSAVE_AREA() seam, and
+passes the pointer down explicitly.  xrstor() gains an area parameter
+in place of its internal dereference (its fault-recovery writes go
+through the same mapped pointer), fpu_fxrstor() reduces to taking just
+the legacy region, and the two direct xrstor() callers -- XSETBV
+emulation and xstate_set_init() -- pass the pointers they already hold
+mapped.  In handle_xsetbv() this moves the xrstor inside the mapped
+section, where it belongs.
 
-Assisted-by: Claude Code:claude-fable-5, Claude Code:claude-opus-5-5
+No functional change.
+
+Signed-off-by: Alejandro Vallejo <alejandro.vallejo@cloud.com>
+Assisted-by: Claude Code:claude-fable-5
 Signed-off-by: George Dunlap <gwd@xenproject.org>
----
-Changes in v7:
-- Split out of "x86/domain_page: introduce map_domain_pages()", which
-  now comes before the asi= option.
----
- docs/misc/xen-command-line.pandoc    | 10 +++++++++-
- xen/arch/x86/domain_page.c           |  2 ++
- xen/arch/x86/include/asm/spec_ctrl.h |  1 +
- xen/arch/x86/spec_ctrl.c             |  7 +++++++
- 4 files changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/docs/misc/xen-command-line.pandoc b/docs/misc/xen-command-line.pandoc
-index 092c858f34..52e10eb393 100644
---- a/docs/misc/xen-command-line.pandoc
-+++ b/docs/misc/xen-command-line.pandoc
-@@ -203,7 +203,7 @@ to appropriate auditing by Xen.  Argo is disabled by default.
-     buggy or malicious other domain spamming the ring.
+---
+Revived from "x86: Address Space Isolation FPU preparations" v3 patch
+11/12 (<20250110132823.24348-12-alejandro.vallejo@cloud.com>, Acked-by
+Jan Beulich; no v4 was ever posted).
+
+Changes in v5:
+- New in this version.
+
+Changes since the previously posted version:
+ - Regenerated against the eager-FPU-only tree: the entry point is now
+   vcpu_restore_fpu() (the lazy/nonlazy split no longer exists), and
+   the mask is always XSTATE_ALL.
+ - Moved handle_xsetbv()'s xrstor() call inside its map/unmap
+   bracket, which the explicit-area form makes possible.
+ - Expanded the commit message.
+---
+ xen/arch/x86/i387.c               | 19 ++++++++++++-------
+ xen/arch/x86/include/asm/xstate.h |  2 +-
+ xen/arch/x86/xstate.c             |  7 +++----
+ 3 files changed, 16 insertions(+), 12 deletions(-)
+
+diff --git a/xen/arch/x86/i387.c b/xen/arch/x86/i387.c
+index 65491b5697..b796687eeb 100644
+--- a/xen/arch/x86/i387.c
++++ b/xen/arch/x86/i387.c
+@@ -20,7 +20,8 @@
+ /*     FPU Restore Functions   */
+ /*******************************/
+ /* Restore x87 extended state */
+-static inline void fpu_xrstor(struct vcpu *v, uint64_t mask)
++static inline void fpu_xrstor(const struct vcpu *v,
++                              struct xsave_struct *xsave_area, uint64_t mask)
+ {
+     bool ok;
  
- ### asi (x86)
--> `= List of [ <bool>, {pv,hvm,dom0}=<bool>, directmap=<bool>,
-+> `= List of [ <bool>, {pv,hvm,dom0}=<bool>, {directmap,vmap-strict}=<bool>,
- >              vcpu-pt=<bool> | vcpu-pt=hvm=<bool> ]`
- 
- > Default: `false`
-@@ -245,6 +245,14 @@ are meant to be used for debugging purposes only.**
-   and `dom0=`) set this too, on builds that support it; on other builds they
-   leave it off.
- 
-+* `vmap-strict` crashes the host when a multipage transient mapping
-+  (`map_domain_pages()`) is requested where the loaded page-tables
-+  have no slots for one: in early boot, or on the idle vCPU's
-+  page-tables.  By default such a mapping falls back to `vmap()`,
-+  which maps the pages in every context.  The first such mapping is
-+  logged.  The option is for hosts where a crash is preferable to such
-+  a mapping; none is known to be made in normal operation.
-+
- ### asid (x86)
- > `= <boolean>`
- 
-diff --git a/xen/arch/x86/domain_page.c b/xen/arch/x86/domain_page.c
-index a2fde8d7bd..a9a3aec82d 100644
---- a/xen/arch/x86/domain_page.c
-+++ b/xen/arch/x86/domain_page.c
-@@ -18,6 +18,7 @@
- #include <asm/flushtlb.h>
- #include <asm/hardirq.h>
- #include <asm/setup.h>
-+#include <asm/spec_ctrl.h>
- 
- /* Whether the vCPU supports mapcache usage, might not be in use. */
- static bool has_mapcache(const struct vcpu *v)
-@@ -417,6 +418,7 @@ void *map_domain_pages(const mfn_t *mfn, unsigned int nr)
-     v = pgtable_current_vcpu();
-     if ( !v || is_idle_vcpu(v) )
-     {
-+        BUG_ON(opt_vmap_strict);
-         printk_once(XENLOG_WARNING
-                     "%pS: map_domain_pages() falling back to vmap()\n",
-                     __builtin_return_address(0));
-diff --git a/xen/arch/x86/include/asm/spec_ctrl.h b/xen/arch/x86/include/asm/spec_ctrl.h
-index b62229ab5d..d9ad94ddb0 100644
---- a/xen/arch/x86/include/asm/spec_ctrl.h
-+++ b/xen/arch/x86/include/asm/spec_ctrl.h
-@@ -88,6 +88,7 @@ extern uint8_t default_scf;
- extern int8_t opt_xpti_hwdom, opt_xpti_domu;
- 
- extern bool opt_vcpu_pt_hwdom, opt_vcpu_pt_hvm;
-+extern bool opt_vmap_strict;
- 
- extern bool cpu_has_bug_l1tf;
- extern int8_t opt_pv_l1tf_hwdom, opt_pv_l1tf_domu;
-diff --git a/xen/arch/x86/spec_ctrl.c b/xen/arch/x86/spec_ctrl.c
-index 5ed81b950c..3a1755aba4 100644
---- a/xen/arch/x86/spec_ctrl.c
-+++ b/xen/arch/x86/spec_ctrl.c
-@@ -86,6 +86,9 @@ bool __ro_after_init opt_bp_spec_reduce = true;
- 
- static bool __initdata opt_ibpb_alt;
- 
-+/* BUG() where map_domain_pages() would fall back to vmap() (vmap-strict). */
-+bool __ro_after_init opt_vmap_strict;
-+
- /* Give each vCPU of an HVM domain its own per-domain area (vCPU-PT). */
- bool __ro_after_init opt_vcpu_pt_hvm;
- bool __ro_after_init opt_vcpu_pt_hwdom;
-@@ -591,6 +594,8 @@ static int __init cf_check parse_asi(const char *s)
-                     rc = -EINVAL;
-                 }
-             }
-+            else if ( (val = parse_boolean("vmap-strict", s, ss)) >= 0 )
-+                opt_vmap_strict = val;
-             else if ( (val = parse_boolean("vcpu-pt", s, ss)) != -1 )
-             {
-                 switch ( val )
-@@ -841,6 +846,8 @@ static void __init print_details(enum ind_thunk thunk)
-             printk("  ASI features for PV VMs:%s\n",
-                    sparse_dmap_pv() && !opt_xpti_domu
-                                           ? " sparse-directmap" : " None");
-+        printk("  ASI vmap-strict: %s\n",
-+               opt_vmap_strict            ? "enabled"           : "disabled");
-     }
+@@ -30,16 +31,14 @@ static inline void fpu_xrstor(struct vcpu *v, uint64_t mask)
+      */
+     ok = set_xcr0(v->arch.xcr0_accum | XSTATE_FP_SSE);
+     ASSERT(ok);
+-    xrstor(v, mask);
++    xrstor(v, xsave_area, mask);
+     ok = set_xcr0(v->arch.xcr0 ?: XSTATE_FP_SSE);
+     ASSERT(ok);
  }
  
+ /* Restore x87 FPU, MMX, SSE and SSE2 state */
+-static inline void fpu_fxrstor(struct vcpu *v)
++static inline void fpu_fxrstor(const fpusse_t *fpu_ctxt)
+ {
+-    const fpusse_t *fpu_ctxt = &v->arch.xsave_area->fpu_sse;
+-
+     /*
+      * Some CPUs don't save/restore FDP/FIP/FOP unless an exception
+      * is pending. Clear the x87 state here by setting it to fixed
+@@ -174,12 +173,18 @@ static inline void fpu_fxsave(const struct vcpu *v, fpusse_t *fpu_ctxt)
+ /* Restore FPU state whenever VCPU is schduled in. */
+ void vcpu_restore_fpu(struct vcpu *v)
+ {
++    struct xsave_struct *xsave_area;
++
+     ASSERT(!is_idle_vcpu(v));
+ 
++    xsave_area = VCPU_MAP_XSAVE_AREA(v);
++
+     if ( cpu_has_xsave )
+-        fpu_xrstor(v, XSTATE_ALL);
++        fpu_xrstor(v, xsave_area, XSTATE_ALL);
+     else
+-        fpu_fxrstor(v);
++        fpu_fxrstor(&xsave_area->fpu_sse);
++
++    VCPU_UNMAP_XSAVE_AREA(v, xsave_area);
+ 
+     /* Xen doesn't need TS set, but the guest might. */
+     if ( is_pv_vcpu(v) && (v->arch.pv.ctrlreg[0] & X86_CR0_TS) )
+diff --git a/xen/arch/x86/include/asm/xstate.h b/xen/arch/x86/include/asm/xstate.h
+index 40bb6f152e..3d57aaadd8 100644
+--- a/xen/arch/x86/include/asm/xstate.h
++++ b/xen/arch/x86/include/asm/xstate.h
+@@ -96,7 +96,7 @@ void set_msr_xss(u64 xss);
+ uint64_t get_msr_xss(void);
+ uint64_t read_bndcfgu(void);
+ void xsave(const struct vcpu *v, struct xsave_struct *ptr, uint64_t mask);
+-void xrstor(struct vcpu *v, uint64_t mask);
++void xrstor(const struct vcpu *v, struct xsave_struct *ptr, uint64_t mask);
+ void xstate_set_init(uint64_t mask);
+ bool xsave_enabled(const struct vcpu *v);
+ int __must_check validate_xstate(const struct domain *d,
+diff --git a/xen/arch/x86/xstate.c b/xen/arch/x86/xstate.c
+index 6a1487e7b9..de8c54684f 100644
+--- a/xen/arch/x86/xstate.c
++++ b/xen/arch/x86/xstate.c
+@@ -378,11 +378,10 @@ void xsave(const struct vcpu *v, struct xsave_struct *ptr, uint64_t mask)
+         ptr->fpu_sse.x[FPU_WORD_SIZE_OFFSET] = fip_width;
+ }
+ 
+-void xrstor(struct vcpu *v, uint64_t mask)
++void xrstor(const struct vcpu *v, struct xsave_struct *ptr, uint64_t mask)
+ {
+     uint32_t hmask = mask >> 32;
+     uint32_t lmask = mask;
+-    struct xsave_struct *ptr = v->arch.xsave_area;
+     unsigned int faults, prev_faults;
+ 
+     /*
+@@ -1011,8 +1010,8 @@ int handle_xsetbv(u32 index, u64 new_bv)
+         clts();
+ 
+         asm ( "stmxcsr %0" : "=m" (xsave_area->fpu_sse.mxcsr) );
++        xrstor(curr, xsave_area, mask);
+         VCPU_UNMAP_XSAVE_AREA(curr, xsave_area);
+-        xrstor(curr, mask);
+         if ( cr0 & X86_CR0_TS )
+             write_cr0(cr0);
+     }
+@@ -1079,7 +1078,7 @@ void xstate_set_init(uint64_t mask)
+ 
+     xstate = VCPU_MAP_XSAVE_AREA(v);
+     memset(&xstate->xsave_hdr, 0, sizeof(xstate->xsave_hdr));
+-    xrstor(v, mask);
++    xrstor(v, xstate, mask);
+     VCPU_UNMAP_XSAVE_AREA(v, xstate);
+ 
+     if ( cr0 & X86_CR0_TS )
 -- 
 2.56.0
 
