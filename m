@@ -2,35 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F1CA606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F811606A323
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:46:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=MzW8deyL
-Received: from list by lists.xenproject.org with outflank-mailman.1510067.1703075 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP
+Received: from list by lists.xenproject.org with outflank-mailman.1510484.1703236 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUy-0006o0-Ok; Wed, 02 Dec 2026 11:27:44 +0000
+	id 1xYimf-00029Q-09; Wed, 02 Dec 2026 11:46:01 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510067.1703075; Wed, 02 Dec 2026 11:27:44 +0000
+Received: by outflank-mailman (output) from mailman id 1510484.1703236; Wed, 02 Dec 2026 11:46:00 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUw-0006e8-UH; Wed, 02 Dec 2026 11:27:42 +0000
-Received: by outflank-mailman (input) for mailman id 1510067;
- Wed, 02 Dec 2026 11:26:12 +0000
-Received: from mail.xenproject.org ([104.130.215.37])
+	id 1xYime-00029I-Ry; Wed, 02 Dec 2026 11:46:00 +0000
+Received: by outflank-mailman (input) for mailman id 1510484;
+ Wed, 02 Dec 2026 11:45:59 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiTU-0004Hd-A8
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:12 +0000
-Received: from xenbits.xenproject.org ([104.239.192.120])
- by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiTU-00000006t4X-0jKM;
- Wed, 02 Dec 2026 11:26:12 +0000
-Received: from [217.155.165.12]
- (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
- by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
- TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiMq-0000000HXHL-03EP;
- Wed, 02 Dec 2026 11:19:20 +0000
+ (envelope-from <ljs@kernel.org>) id 1xYimd-00029C-7P
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:45:59 +0000
+Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
+ id 1xYimc-008UNr-Ic
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 12:45:58 +0100
+Received: from [10.42.69.8] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <ljs@kernel.org>)
+ id 6b1004d9-2eae-0a2a0a5409dd-0a2a4508e448-48
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 12:45:58 +0100
+Received: from [172.105.4.254] (helo=tor.source.kernel.org)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <ljs@kernel.org>)
+ id 6b1004f5-f659-0a2a45080019-ac6904fea362-3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 12:45:58 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 767CF6277C;
+ Wed,  2 Dec 2026 11:45:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FB61F00896;
+ Wed,  2 Dec 2026 11:45:42 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -39,85 +47,94 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=3WxmoBlnZ/r74TzJLpJMcTeGKxmsrfeIqVsxaNnzkU0=; b=MzW8deyL/Ke60tS5PMZgBiG7vI
-	0hlw4jervfm5fHrD146STTYjQqrQs3RbvdiGvCyBvC475f36bG8JN/YK7hQBOwgoqBrKW12igkdN0
-	aclT+qefV5WDosrgXTu3FisIehwOMcBOadCS9p1lUL1IOB03T+jAB30lSJTPMp3TpQW4=;
-From: George Dunlap <gwd@xenproject.org>
-To: xen-devel@lists.xenproject.org
-Cc: Jan Beulich <jbeulich@suse.com>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v8 51/65] x86/traps: have show_stack_overflow() expect the stack the TSS names
-Date: Wed,  2 Dec 2026 11:18:07 +0000
-Message-ID: <20261201-asi-hvm-v8-51-ccdab7ae3032@xenproject.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
-References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:Cc:Subject:References:In-Reply-To"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211956;
+	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fkfWhxQP0yio8lCunj1VLXR76A2hmLCicueloO37EzysdCZEjHhdgXcFuFlD/qwDJ
+	 GkCR/+RgjJS0Sw8QX4uvwN9jwYmDGL4hKXnKfmDPCSYlqawYF+2XBW3U/MzvPvJxCo
+	 hJYCQuDR4+LwlKWIdFpFaxgRX82Nklmuj26/wTZW8DF1IEvy53ldipB0QuXXLDzPlJ
+	 7+9oVS7tSmHqMuf2D/mL2WWlgNIecEYTxR8OMYh7CnuVxyFYaBPNlALODHdiyHqKNb
+	 4fY/1lRdJ8iM/9Cs14xbFrfil1NAymzT54Ee0EHFvbn0L+xAMJH1N/iJVA9oJxzuNU
+	 AVT9VC5FZAS0w==
+Date: Wed, 2 Dec 2026 11:45:40 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Paul Moore <paul@paul-moore.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
+	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
+	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
+	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
+	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
+	netdev@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+Message-ID: <axAEv-44Uw5tOsBE@gremlin>
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+ <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+ <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+In-Reply-To: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+X-purgate-ID: tlsNG-c1860d/1796211958-D477387B-6BCC7779/0/0
+X-purgate-type: clean
+X-purgate-size: 994
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-show_stack_overflow() says when a double fault's stack pointer is off
-the CPU's stack, by comparing the stack it is on with stack_base[],
-the address the stack was allocated at.  Eventually we plan to have
-stack_base[] be zero under some conditions.
+On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
+> On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
+> >
+> > Move from the deprecated mmap hook to the new mmap_prepare hook for the
+> > policy and status files.
+> >
+> > The policy file only sets VMA flags and operations. The status file remaps
+> > a single page, so use the PFN remap mmap action to do so.
+> >
+> > Acked-by: Paul Moore <paul@paul-moore.com>
+> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > ---
+> >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+> >  1 file changed, 11 insertions(+), 13 deletions(-)
+>
+> Similar to the vma_flags_t patch, I didn't see this get picked up so I
+> just merged it into the selinux/dev branch.  If you are merging this
+> via another route let me know so I can drop it.
 
-The TSS's rsp0 names the stack the CPU was set up to run on:
-load_system_tables() takes it from the running stack pointer, as
-init_fred_tss() does with FRED, and the report prints it already.
-Compare with that instead.  Once smp_prepare_cpus() has recorded the
-BSP's stack, the two name the same stack; a later change runs CPUs on
-their stacks at an address other than the one they were allocated at.
-Before smp_prepare_cpus(), stack_base[0] is NULL, so the check as it
-stands reports any double fault on the BSP as off its stack; rsp0
-names the BSP's stack from traps_init() on.
+Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
+you can keep this in your tree?
 
-Assisted-by: Claude Code:claude-opus-5-5
-Signed-off-by: George Dunlap <gwd@xenproject.org>
----
-Changes in v8:
-- New in this version.
+Andrew?
 
-Changes since previously posted version ("x86: adventures in Address Space Isolation", v2):
-- Split out of "x86/mm: switch to a per-CPU mapped stack when using
-  ASI" (now "x86/mm: run every CPU on a per-CPU stack address"), where
-  PCPU_STACK_VIRT() was expected with per-CPU stacks in use only; rsp0
-  is now expected in all cases.
----
- xen/arch/x86/traps.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/xen/arch/x86/traps.c b/xen/arch/x86/traps.c
-index 256f240546..6ecbe171fc 100644
---- a/xen/arch/x86/traps.c
-+++ b/xen/arch/x86/traps.c
-@@ -856,10 +856,13 @@ static void show_stack_overflow(unsigned int cpu, const struct cpu_user_regs *re
-     unsigned long esp = regs->rsp;
-     unsigned long curr_stack_base = esp & ~(STACK_SIZE - 1);
-     unsigned long esp_top, esp_bottom;
-+    /* The stack this CPU runs on, as its TSS names it. */
-+    const void *stack =
-+        _p(per_cpu(tss_page, cpu).tss.rsp0 & ~(STACK_SIZE - 1));
- 
--    if ( _p(curr_stack_base) != stack_base[cpu] )
-+    if ( _p(curr_stack_base) != stack )
-         printk("Current stack base %p differs from expected %p\n",
--               _p(curr_stack_base), stack_base[cpu]);
-+               _p(curr_stack_base), stack);
- 
-     esp_bottom = (esp | (STACK_SIZE - 1)) + 1;
-     esp_top    = esp_bottom - PRIMARY_STACK_SIZE;
--- 
-2.56.0
-
+--
+Cheers, Lorenzo
 
