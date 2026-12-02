@@ -2,46 +2,54 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0705606A323
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB84606A32A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=f3RlhjG1
-Received: from list by lists.xenproject.org with outflank-mailman.1510574.1703281 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Mjx+QM7h;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=Mjx+QM7h
+Received: from list by lists.xenproject.org with outflank-mailman.1510582.1703289 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYkXj-0002qm-I5; Wed, 02 Dec 2026 13:38:43 +0000
+	id 1xYkhV-0004jv-B8; Wed, 02 Dec 2026 13:48:49 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510574.1703281; Wed, 02 Dec 2026 13:38:43 +0000
+Received: by outflank-mailman (output) from mailman id 1510582.1703289; Wed, 02 Dec 2026 13:48:49 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYkXj-0002qf-EW; Wed, 02 Dec 2026 13:38:43 +0000
-Received: by outflank-mailman (input) for mailman id 1510574;
- Wed, 02 Dec 2026 13:38:42 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xYkhV-0004jo-8C; Wed, 02 Dec 2026 13:48:49 +0000
+Received: by outflank-mailman (input) for mailman id 1510582;
+ Wed, 02 Dec 2026 13:48:47 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xYkXi-0002qZ-0q
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 13:38:42 +0000
+ (envelope-from <jgross@suse.com>) id 1xYkhT-0004ic-HF
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 13:48:47 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYkXh-008sc9-DK
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 14:38:41 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xYkhS-000cfU-FP
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 14:48:46 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b101f51-bab6-0a2a0a5309dd-0a2a4508b532-38
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 14:38:41 +0100
-Received: from [209.85.128.45] (helo=mail-wm1-f45.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b101f61-f659-0a2a45080019-d155802dc5b8-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 14:38:41 +0100
-Received: by mail-wm1-f45.google.com with SMTP id
- 5b1f17b1804b1-4bb5b8ef642so108060115e9.1
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 05:38:41 -0800 (PST)
-Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
- [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb8538b2c5sm1065457575e9.5.2026.12.02.05.38.40
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 05:38:40 -0800 (PST)
+ (envelope-from <jgross@suse.com>)
+ id 6b1021a8-e002-0a2a0a5209dd-0a2a4503a7c0-46
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 14:48:46 +0100
+Received: from [195.135.223.130] (helo=smtp-out1.suse.de)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jgross@suse.com>)
+ id 6b1021be-fae8-0a2a45030019-c387df82859e-3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 14:48:46 +0100
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id 063F1223CC;
+ Wed,  2 Dec 2026 13:48:46 +0000 (UTC)
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9CD5D1378A;
+ Wed,  2 Dec 2026 13:48:45 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id 1FbAHr0hEGvMOQAAD6G6ig
+ (envelope-from <jgross@suse.com>); Wed, 02 Dec 2026 13:48:45 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,92 +58,97 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796218721; x=1796823521; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LofRE2TgVRdVP5hQlvFDlcSj74WKHhk3y2XYlfDtSOI=;
-        b=f3RlhjG1fU92U1I5vEUsz40MKfWhKTILTvYmEZORvlarbuovSzwNiHqnS/GcmotPzB
-         chk51PDZbzsOECxRlab8a6vvvPurB9kLrx5KtCBOK97Dpqpxv5aPK6T8CRwNb9YeNsb1
-         HI3iVR+hifGjp2TCmJccLuoZ0RvJE8FAffbqe/VtiuWj/o4LY0bYQ7AjokBltHx2q0S4
-         Ir0KElynhMllDtaaOCA5h/Ij9NFqp4wnu3z7TXD1RYKBY3nKAtEdU0fEQ2aHi8m73LDF
-         w2Ti4IXmvyUtRanqbS2XuC/tGWQ7qxNQdVgQlao/z4ZAIj52jSIohARs+YRpDEsG5Nfe
-         aa1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796218721; x=1796823521;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LofRE2TgVRdVP5hQlvFDlcSj74WKHhk3y2XYlfDtSOI=;
-        b=dZo4gHx9GqPNVCtVhFl61U0npOJ/zyYPVf/TigOGYnd00nVgdwr5lBRsgcHZIa3kgM
-         xvN61lBgj+Chq8KroV5BeKOPiqHSU57UP6j2w7lDC4AbXO6aBgp4tlpjScdxpajm2nGb
-         OvGuoZnYs/z8u3t9ck2VlThLglnX9HKMsWpg3E4bCuYeekyNHesWmwTKcRrPRvH0ZYuB
-         x8yjvxMjPmgBXsseitQR8TOib5+yJJvcgsMb1pc0JwJ0tFFkMrQdRsigrtv8M55RDhCM
-         xkH1W4XDdu8D8coxfUjAAKoIYOS1HLzh596s6c7IUGJ+nfI2MMC+3CH/ylHA89J7ThOu
-         iDDg==
-X-Forwarded-Encrypted: i=1; AL+hErHmbdgogmsqk9tW7nT7b7fB+Mj/uxvF+x7Y4Sp8c7H1HZhU7uGnPU3DxMS9tz5Gbl64lHpDo57NC60=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z8++9BNG8XNn1whQVLql2l1Vn8KJze45gM8FBo6EhXYQeZABGUJ
-	M5/HojUtY3+DCb2tC+wbRGNZZQAV1rIm2dH0VlZHjvsioM3TPJE2tBFr8k+iwcURug==
-X-Gm-Gg: AZFdTZfrfUiGtVxP6lkgLSgP+heXK+Tcji/f/Cne+ymiBp0czVjg8e/+ikc1230EKgw
-	BEtKUta0nBxi1jhWD1bSJUKJwjD9GZXBMlpRCpWGwFqK2t2PZojdrV25WmBwPfeDiEDazvZzhuZ
-	V+2omoNVXoa6M/ULZDH8vRaOINuv05IJ3HSlO6y0rOmIAqOVLuV6SsIIR1Hq3wjkiZOqFbO8J+7
-	m5XnBirKC/3yBCnlt995plsvIKF5q76+RfBztOXWQcviHCeFM1qFfdF4i8YfHrJQjQ0KVQV3RiW
-	pAIv7YIm6k1TxjIdZYFUWk6CJEOt6V9EL29UYwwLemhlZC0+JDLn3mozmECiDtRTPEFb6wipRXO
-	iJrM1fuW4MB/qABNhaOPR0RkGvZdQt20HxEnSg0sfUoGWjWZDCIIEz//U8a7UM5R2eo2RNUt05U
-	y6JPT8SKAG+ZmkYsaqF5+u64FvgNfWz4stLE9Dm7w0EZKye/D7JLUEGQL6RPEstIKx0sA4Cbv0k
-	H9johmvPcrIWpIFmwt3dxQJJfWjSZJo1IRJcQ1DPeNYF74qMk7H4zabMhVU5WGQZZgZekIBrBuw
-	e+NG47SFg/zJd/0/pmnu4nR66qXYg73kRCM3/cC1pBN7SwiwvTIPjUUaTnwTndf8tMxoacgIwxj
-	GE1RuenBYUUqOPU+zFsrz4E+G6mPfazV1Rjks
-X-Received: by 2002:a05:600c:a11:b0:4bb:69f2:87f7 with SMTP id 5b1f17b1804b1-4bb88812c92mr835264575e9.18.1796218720683;
-        Wed, 02 Dec 2026 05:38:40 -0800 (PST)
-Message-ID: <0975a182-3073-400e-84a0-f60f17296965@suse.com>
-Date: Wed, 2 Dec 2026 14:38:39 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Autocrypt"; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Autocrypt"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796219326; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=z+MetPMnQRRq/lpCkF0g27BtxVVmT+1mYMxpwoGZ3VM=;
+	b=Mjx+QM7hFbxbJkZ2HctCEiYgalId1xyBb9dxlp11RU+ghx6jopV4CMm1TqxQrAGdiWnND+
+	SYE1CshN+Dovt7rRgMWBbyKVsR8YdE3X/oJKHUandeXPxmAIJTvGMkMqB7WJxXkP2OOSzC
+	Nk/f0xZkKBbJXk/iAb3CcAeu2JNT4NM=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796219326; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=z+MetPMnQRRq/lpCkF0g27BtxVVmT+1mYMxpwoGZ3VM=;
+	b=Mjx+QM7hFbxbJkZ2HctCEiYgalId1xyBb9dxlp11RU+ghx6jopV4CMm1TqxQrAGdiWnND+
+	SYE1CshN+Dovt7rRgMWBbyKVsR8YdE3X/oJKHUandeXPxmAIJTvGMkMqB7WJxXkP2OOSzC
+	Nk/f0xZkKBbJXk/iAb3CcAeu2JNT4NM=
+Message-ID: <3680ab49-f6ad-434d-b04b-ea9ca84a0347@suse.com>
+Date: Wed, 2 Dec 2026 14:48:45 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2] xen/domain: fix domain_pause() and domain_unpause()
-To: Juergen Gross <jgross@suse.com>
+To: Jan Beulich <jbeulich@suse.com>
 Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
  Anthony PERARD <anthony.perard@vates.tech>,
  Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
  Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
 References: <20261202102220.164146-1-jgross@suse.com>
+ <0975a182-3073-400e-84a0-f60f17296965@suse.com>
 Content-Language: en-US
-From: Jan Beulich <jbeulich@suse.com>
-Autocrypt: addr=jbeulich@suse.com; keydata=
- xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
- hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
- 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
- /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
- O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
- MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
- nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
- 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
- Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
- AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
- e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
- hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
- IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
- FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
- t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
- AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
- HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
- mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
- m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
- EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
- wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
- nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <20261202102220.164146-1-jgross@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-c1860d/1796218721-D457487B-7BC317F6/0/0
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <0975a182-3073-400e-84a0-f60f17296965@suse.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------He32V0UnpGuh13t00d0OS7OX"
+X-Spam-Level: 
+X-Spamd-Result: default: False [-9.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	NEURAL_SPAM_LONG(3.50)[0.999];
+	BAYES_HAM(-3.00)[100.00%];
+	SIGNED_PGP(-2.00)[];
+	MIME_BASE64_TEXT_BOGUS(1.00)[];
+	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
+	NEURAL_HAM_SHORT(-0.20)[-0.999];
+	MIME_BASE64_TEXT(0.10)[];
+	XM_UA_NO_VERSION(0.01)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+	HAS_ATTACHMENT(0.00)[]
+X-Spam-Score: -9.79
+X-purgate-ID: tlsNG-33051d/1796219326-75C804E9-8B4872A6/35/110847
 X-purgate-type: clean
-X-purgate-size: 1816
+X-purgate-size: 6606
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
@@ -143,54 +156,112 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 02.12.2026 11:22, Juergen Gross wrote:
-> Calls of domain_pause() can be nested. So there should be no action
-> other than handling the paused counter if a nested call is detected.
-> 
-> Especially calling arch_domain_unpause() unconditionally in
-> domain_unpause() is wrong, but the actions in domain_pause() can be
-> skipped, too, if the domain was paused already.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------He32V0UnpGuh13t00d0OS7OX
+Content-Type: multipart/mixed; boundary="------------X7P8AVsYVFyFM80zSrt6ubN4";
+ protected-headers="v1"; hp="clear"
+Message-ID: <3680ab49-f6ad-434d-b04b-ea9ca84a0347@suse.com>
+Date: Wed, 2 Dec 2026 14:48:45 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] xen/domain: fix domain_pause() and domain_unpause()
+To: Jan Beulich <jbeulich@suse.com>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+ Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
+References: <20261202102220.164146-1-jgross@suse.com>
+ <0975a182-3073-400e-84a0-f60f17296965@suse.com>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <0975a182-3073-400e-84a0-f60f17296965@suse.com>
 
-The description feels somewhat stale with the v2 change. As does the
-title - domain_pause() is only being improved, but not really fixed in
-any way.
+--------------X7P8AVsYVFyFM80zSrt6ubN4
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-> Fixes: f6a07643e1cc ("x86/viridian: freeze time reference counter when domain is paused")
+T24gMDIuMTIuMjYgMTQ6MzgsIEphbiBCZXVsaWNoIHdyb3RlOg0KPiBPbiAwMi4xMi4yMDI2
+IDExOjIyLCBKdWVyZ2VuIEdyb3NzIHdyb3RlOg0KPj4gQ2FsbHMgb2YgZG9tYWluX3BhdXNl
+KCkgY2FuIGJlIG5lc3RlZC4gU28gdGhlcmUgc2hvdWxkIGJlIG5vIGFjdGlvbg0KPj4gb3Ro
+ZXIgdGhhbiBoYW5kbGluZyB0aGUgcGF1c2VkIGNvdW50ZXIgaWYgYSBuZXN0ZWQgY2FsbCBp
+cyBkZXRlY3RlZC4NCj4+DQo+PiBFc3BlY2lhbGx5IGNhbGxpbmcgYXJjaF9kb21haW5fdW5w
+YXVzZSgpIHVuY29uZGl0aW9uYWxseSBpbg0KPj4gZG9tYWluX3VucGF1c2UoKSBpcyB3cm9u
+ZywgYnV0IHRoZSBhY3Rpb25zIGluIGRvbWFpbl9wYXVzZSgpIGNhbiBiZQ0KPj4gc2tpcHBl
+ZCwgdG9vLCBpZiB0aGUgZG9tYWluIHdhcyBwYXVzZWQgYWxyZWFkeS4NCj4gDQo+IFRoZSBk
+ZXNjcmlwdGlvbiBmZWVscyBzb21ld2hhdCBzdGFsZSB3aXRoIHRoZSB2MiBjaGFuZ2UuIEFz
+IGRvZXMgdGhlDQo+IHRpdGxlIC0gZG9tYWluX3BhdXNlKCkgaXMgb25seSBiZWluZyBpbXBy
+b3ZlZCwgYnV0IG5vdCByZWFsbHkgZml4ZWQgaW4NCj4gYW55IHdheS4NCj4gDQo+PiBGaXhl
+czogZjZhMDc2NDNlMWNjICgieDg2L3ZpcmlkaWFuOiBmcmVlemUgdGltZSByZWZlcmVuY2Ug
+Y291bnRlciB3aGVuIGRvbWFpbiBpcyBwYXVzZWQiKQ0KPiANCj4gQXMgdG8gdGhlIHBhcnRp
+Y3VsYXIgaXNzdWUgdGhlcmU6IElzbid0IHRoZXJlIHRoZW4gYWxzbyBhIHJhY2UgYmV0d2Vl
+bg0KPiBkb21haW5fcGF1c2UoKSBhbmQgZG9tYWluX3VucGF1c2UoKT8gVmlyaWRpYW4ncyB0
+aGF3IG1heSBydW4gd2hpbGUgaXRzDQo+IGZyZWV6ZSBoYXNuJ3QgZmluaXNoZWQgKHBvc3Np
+Ymx5IG5vdCBldmVuIHN0YXJ0ZWQpIHlldC4NCj4gDQo+PiAtLS0gYS94ZW4vY29tbW9uL2Rv
+bWFpbi5jDQo+PiArKysgYi94ZW4vY29tbW9uL2RvbWFpbi5jDQo+PiBAQCAtMTYyNSwxNSAr
+MTYyNSwxNiBAQCBzdGF0aWMgdm9pZCBfZG9tYWluX3BhdXNlKHN0cnVjdCBkb21haW4gKmQs
+IGJvb2wgc3luYykNCj4+ICAgew0KPj4gICAgICAgc3RydWN0IHZjcHUgKnY7DQo+PiAgIA0K
+Pj4gLSAgICBhdG9taWNfaW5jKCZkLT5wYXVzZV9jb3VudCk7DQo+PiAtDQo+PiAtICAgIGZv
+cl9lYWNoX3ZjcHUgKCBkLCB2ICkNCj4+IC0gICAgICAgIHZjcHVfc2xlZXBfbm9zeW5jKHYp
+Ow0KPj4gKyAgICBpZiAoIGF0b21pY19pbmNfYW5kX3Rlc3QoJmQtPnBhdXNlX2NvdW50KSAp
+DQo+IA0KPiBEb2Vzbid0IHRoaXMgbmVlZCB0byBiZSAiaWYgKCBhdG9taWNfaW5jX3JldHVy
+bigmZC0+cGF1c2VfY291bnQpID09IDEgKSI/DQo+IFJpZ2h0IG5vdyB5b3UncmUgY2hlY2tp
+bmcgd2hldGhlciAtPnBhdXNlX2NvdW50IGlzIHplcm8gX2FmdGVyXyB0aGUNCj4gaW5jcmVt
+ZW50LCBqdXN0IGxpa2UgLi4uDQo+IA0KPj4gQEAgLTE2NTIsMTEgKzE2NTMsMTMgQEAgdm9p
+ZCBkb21haW5fdW5wYXVzZShzdHJ1Y3QgZG9tYWluICpkKQ0KPj4gICB7DQo+PiAgICAgICBz
+dHJ1Y3QgdmNwdSAqdjsNCj4+ICAgDQo+PiAtICAgIGFyY2hfZG9tYWluX3VucGF1c2UoZCk7
+DQo+PiAtDQo+PiAgICAgICBpZiAoIGF0b21pY19kZWNfYW5kX3Rlc3QoJmQtPnBhdXNlX2Nv
+dW50KSApDQo+IA0KPiAuLi4gaXQncyBhbiAiYWZ0ZXIgZGVjcmVtZW50IiBjaGVjayBoZXJl
+Lg0KPiANCj4gQXMgdG8gdGhlIGNvbW1lbnQgeW91IGFkZCBhaGVhZCBvZiB0aGUgYXJjaF9k
+b21haW5fcGF1c2UoKSBjYWxsOiBJdA0KPiBkb2Vzbid0IG5lZWQgdG8gYmUgdHdvIG5vc3lu
+YyBjYWxscy4gVHdvIHN5bmMgY2FsbHMgY2FuIGVxdWFsbHkgcmFjZSwgYXMNCj4gaW4gb25l
+IG9mIHRoZSB0d28gY2FsbGVycyByZWdhaW5pbmcgY29udHJvbCBiZWZvcmUgdGhlIGFyY2gg
+ZnVuY3Rpb24gaGFzDQo+IGZpbmlzaGVkIHJ1bm5pbmcuDQpBbGwgb2YgdGhhdCBzdWdnZXN0
+cyB0aGF0IGFuIGF0b21pYyBjb3VudGVyIGlzbid0IHRoZSBjb3JyZWN0IHNvbHV0aW9uIGhl
+cmUsDQphIGxvY2sgd291bGQgcHJvYmFibHkgYmUgYmV0dGVyLiBBcyBkb21haW5fcGF1c2Ug
+aXNuJ3QgYSBjcml0aWNhbCBwYXRoLCB0aGUNCnBvdGVudGlhbCBwZXJmb3JtYW5jZSBpbXBh
+Y3Qgc2hvdWxkIGJlIG5lZ2xlY3RhYmxlLg0KDQoNCkp1ZXJnZW4NCg==
 
-As to the particular issue there: Isn't there then also a race between
-domain_pause() and domain_unpause()? Viridian's thaw may run while its
-freeze hasn't finished (possibly not even started) yet.
+--------------X7P8AVsYVFyFM80zSrt6ubN4--
 
-> --- a/xen/common/domain.c
-> +++ b/xen/common/domain.c
-> @@ -1625,15 +1625,16 @@ static void _domain_pause(struct domain *d, bool sync)
->  {
->      struct vcpu *v;
->  
-> -    atomic_inc(&d->pause_count);
-> -
-> -    for_each_vcpu ( d, v )
-> -        vcpu_sleep_nosync(v);
-> +    if ( atomic_inc_and_test(&d->pause_count) )
+--------------He32V0UnpGuh13t00d0OS7OX
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-Doesn't this need to be "if ( atomic_inc_return(&d->pause_count) == 1 )"?
-Right now you're checking whether ->pause_count is zero _after_ the
-increment, just like ...
+-----BEGIN PGP SIGNATURE-----
 
-> @@ -1652,11 +1653,13 @@ void domain_unpause(struct domain *d)
->  {
->      struct vcpu *v;
->  
-> -    arch_domain_unpause(d);
-> -
->      if ( atomic_dec_and_test(&d->pause_count) )
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsQIb0FAwAAAAAACgkQsN6d1ii/Ey/x
+WAf/WfAdd/MasrtfvyKY8dO5+tjzWyCDWhtpaUWaf51V/UMgNVRqEt/a/OFeYw6CHb4+51ZhSuLI
+NBAggfZB19Metq4QOmJ2EgC0oi+JFwjO/V6t9CbjewBQu6ZWawKxWWc912JyAXoNFrQljHUI/CIB
+lD0aOZsu6mffViSZmVtgdV6qeeLMPKw/Yxx/wrndaNqnEji+STLJYUYhWhtnw7fgKql3ES1b6rUh
+p9tTD7GvK36vMVHq8joMHkhP0gyHefeahAYU1PbNNsoGUao82Q4xpZlp8hHdfPtttLWNd28okHzi
+6U3vGfPshXioey0agQv8F5uBo2FiQcxM1QuFfbeR/Q==
+=krC1
+-----END PGP SIGNATURE-----
 
-... it's an "after decrement" check here.
-
-As to the comment you add ahead of the arch_domain_pause() call: It
-doesn't need to be two nosync calls. Two sync calls can equally race, as
-in one of the two callers regaining control before the arch function has
-finished running.
-
-Jan
+--------------He32V0UnpGuh13t00d0OS7OX--
 
