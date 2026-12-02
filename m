@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD26F606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 07:34:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA08606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 07:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=KO8rJPvt
-Received: from list by lists.xenproject.org with outflank-mailman.1509470.1702092 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VPn1gJQq
+Received: from list by lists.xenproject.org with outflank-mailman.1509479.1702101 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYeqy-0000gC-3E; Wed, 02 Dec 2026 07:34:12 +0000
+	id 1xYexn-0002fZ-US; Wed, 02 Dec 2026 07:41:15 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1509470.1702092; Wed, 02 Dec 2026 07:34:12 +0000
+Received: by outflank-mailman (output) from mailman id 1509479.1702101; Wed, 02 Dec 2026 07:41:15 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYeqx-0000g5-Vs; Wed, 02 Dec 2026 07:34:11 +0000
-Received: by outflank-mailman (input) for mailman id 1509470;
- Wed, 02 Dec 2026 07:34:10 +0000
+	id 1xYexn-0002fR-Oj; Wed, 02 Dec 2026 07:41:15 +0000
+Received: by outflank-mailman (input) for mailman id 1509479;
+ Wed, 02 Dec 2026 07:41:14 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xYeqw-0000fv-HP
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 07:34:10 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xYexm-0002fK-Of
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 07:41:14 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYeqv-0095bd-PW
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 08:34:09 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xYexl-0097pr-Sh
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 08:41:13 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b0fc9e9-bab6-0a2a0a5309dd-0a2a4503afc4-24
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:34:09 +0100
-Received: from [209.85.128.52] (helo=mail-wm1-f52.google.com)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b0fcb96-e002-0a2a0a5209dd-0a2a45029e4a-6
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:41:13 +0100
+Received: from [209.85.128.43] (helo=mail-wm1-f43.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b0fc9f1-fae8-0a2a45030019-d1558034a4bc-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:34:09 +0100
-Received: by mail-wm1-f52.google.com with SMTP id
- 5b1f17b1804b1-4bb55cda775so76537645e9.0
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 23:34:09 -0800 (PST)
+ id 6b0fcb99-4900-0a2a45020019-d155802bc135-3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:41:13 +0100
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bb606491faso65176125e9.3
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 23:41:13 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb853a9687sm1203378315e9.10.2026.12.01.23.34.08
+ 5b1f17b1804b1-4bb90660cb4sm1075870755e9.2.2026.12.01.23.41.12
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 23:34:08 -0800 (PST)
+ Tue, 01 Dec 2026 23:41:13 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,60 +52,58 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796196849; x=1796801649; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796197273; x=1796802073; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FGxvZlt77rTvPeDtJmdZQheELZGtLBdqgIoyKYpuAgI=;
-        b=KO8rJPvtVnWCTOm2r7QvOEqApWAPttJdJvkRghkosoqVli3s7V0ikBZS+mBg63Svzq
-         KZwObua1Tb6Kffvug6M4LMs0/2mW4bMgHGb9Y00DQK+2mtJAvTeYYFP03HS1ycpn+Pol
-         MFuV04gsTyEfz9XOchWHFIhRYk9RMQx0ez15c7RDmGe04UKpClTp8eHYC/GNS1cJDXgY
-         9NH9KeVOXfj3ZZcz5rnMjVC+2ihGMzhsKxMFhEEf8TVI7Qth5llLtjexlGZc4byxxCqq
-         hs9SsjhoTx/hXR/IQzzUuOKFfvFDI5Z570Xa95Xe/9/NvU5kCjkUIqwhfVS3b1oRqQ1S
-         qyYw==
+        bh=DkP0Il4EE2lORDgt+sealqW6ci+a7gVFXJPoqgSj01M=;
+        b=VPn1gJQqiSyfq8bxN3bEUjj5BJiI831vHvB6+f4cDpEvsPqXNN2/smPYcz5OkW5aBp
+         Ix8MZXnhDmixp2TleV8kbr1XKgPyVxhnacPqYlfFLP9pQDUtpUVLD/YzdQBYl7PIkbSX
+         EBzXQvS5dazIvBJGDDNew3lfxp+fc0DIorvqbv6Hq6yDsd874Tvxp03NH/HE+2vbhCJ/
+         42MkcuWYHeygWuzAokq2w3j83JuPF7Ebv0vpg+fnvkxyxz59DdiPUaeCXU5R5f1rtbxo
+         582w5tUrFgi0+TdOJHC1NxvM/o2dzhkOlSvfW3RaPZLz6B8+bPCutAALZ08rYooMMiy2
+         x8FQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196849; x=1796801649;
+        d=1e100.net; s=20260707; t=1796197273; x=1796802073;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FGxvZlt77rTvPeDtJmdZQheELZGtLBdqgIoyKYpuAgI=;
-        b=dhG8vyy9yiH14FFg2mtwdtxIvsDgJ+7Vmg6CXA4DRv+dsX82oFv8EgVeu8Jmigb/Rk
-         lm0fusu/EVu02ER7Pm6uaUChYE+D3P+lCQo7L9GUUOd0hsE2d1kdIhw55SLC0PZ9S+7N
-         MnGDL8t9yCUZiiPOjUrS6+SktsPeJQih06mhiABA9SL1SXe2alNybL5V0sI14T3j/iZC
-         uBQAC0nZunrbnLLnEtoZJ0g0Er8S9XmoVmQWoTcMNzrevQsZW1MJ3RgxpaMzcnneH7q5
-         4BoBYfHYLzwNtPPvRhnraUCNgfY0+UCtR+J58o8MFz4uZunjuWo8q1Qef+S/5Cw7iVU9
-         I7Eg==
-X-Gm-Message-State: APuU4Z/4kvtwRxfu1AMCZ3aveOlxwxMoUMjZZCL0fRl26jjUZPzwgH3+
-	TmpclcwxsZeNtEg3kM6LEQlUtT4S3bLQVHfBi5xFFrghWAau+hPdEMNdjg6EWPC/mw==
-X-Gm-Gg: AZFdTZfEMV3dPKqUPBU+Vy7ogB4uKZ2YQNdBuU0nn+Xf4Fwxgio3C8e5yl6/RGxcYvP
-	7+4nI9PtyKNIZOWDtc1AEQaiIsNO/tjhbaQJXGj5L0T4d1FbCsMptHMatRFrTB+JcNbe+rsyR++
-	THEf1ZdOJ2pB6y8dNr+Di4GvWbKPNb/bCHr4zclzlS1QpAZeVOXK+kx9vbZFUH6R3EFzyOgnVa6
-	iuaVr9lZeCClF3jk7JkmHgxmvE3znvyZcOLqrxwHGo571aIejOHeDNIIAYYMgieIF1RFpYFLXfU
-	72nZReYXGsDqx11JSW6H5f40gj28x2u3hxA5vf43uOCOqUH+T/sFgaPNc1oigA3xISh88Y5ONr7
-	tYF8LIDU4pGRe8wWCKamFRzi+AuTjwXY/4zVnUvaLuPXfSD/JzJuwoHVD7btmUBtITz3OkIBiST
-	7rYgAQKrwoOuQpz6g7ZbUYG2TrwEkByKClRTMoz4LXynsa6ZIdlHQZt9eqy2qzwNgEvFxxes+EP
-	YM/mepOlb3335GUor2dwUVfZzJZCs1TUR218lGD/fmbV7APYsKMVlQxvf6qflv32D0Ipa6geaKN
-	Y9qfQQ3tqLXL/noesql2Yqgp0D3n/r2D5wPwgvbHMCvwWR8MK6aenG3/+ApNUlgpIqVV9BghmDe
-	4oEfjWe87EUH1tiw=
-X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bb8881099cmr740642285e9.12.1796196849094;
-        Tue, 01 Dec 2026 23:34:09 -0800 (PST)
-Message-ID: <13f2051a-f8df-44a6-8509-9f6568073950@suse.com>
-Date: Wed, 2 Dec 2026 08:34:08 +0100
+        bh=DkP0Il4EE2lORDgt+sealqW6ci+a7gVFXJPoqgSj01M=;
+        b=H0u0RDjlPE0l73v4Yl0OMHOmUVzxiFOtjLuPP7fmHNxbaR4MwgJvtwSXVZUgUlVrAT
+         NFB0y/m/beXHpIbpyB4x0oclkqv+VstEHW6/4gfrVjkl5/nIhuQuGvt/NW/mts4hT/eK
+         eg0y6mEDPZsbP2BfOinKxJaeEYWcPpboY5R27+Yv3TSITucgEcSNwQkSqDbw6MewfbJs
+         xJKvQZiwhYdmFFvt/mCnhrszmUX+mjII8jgsWIZQhGuPwvC1ojLkv9TZc/E6V/nxt+44
+         65mIh7v8P3cdB/aIuZukHGVpIHpShVu5f+Ee9d6GPDpMy8iIH9x8FyUmgWD+H0xK3L0F
+         Xumg==
+X-Gm-Message-State: APuU4Z/pUIUAUYls0GZRrD4hinzZ+CvMHjeGfdRQplY/K+b1hwu+2NxU
+	qoeplu53nKkTlN7rl1LH5MWXWbgDniUyZThhtqq2H1xj3K9VsAjOTEFnfyYM+DrkVg==
+X-Gm-Gg: AZFdTZc/TFtR1o+Xr/ITMDCLyVfz7EBYhmtEl4p6diZk8vLCUx2BUs5K1RpzqxIzrZ5
+	UPaR3fXFVwOz7D49N4EQ7PQxB/dnNs6VSLwqh6Z/QF+UUoq5PrFX9vNswZHc+zYlaZdB5/tpdXj
+	wL3rs8VsX1qVThU2Szs4L1ntRCQEWeQzF0faqXMLQFhRpLoQkm/Lh4Mog3jdedVTzAC6I/Y+Yr7
+	6vndxKQ9m/GcYAyoKcv2aTC7ywpft7GO++E3iuMOv4T8T3asE4A/TsxRmWTmk6897TvtYdmR5X5
+	R8ZLmxeU9FpwS8pfOphx14AEeduPn2FpLPJ4c8yHvYNBbmeiYF6pJqRbqQ+X4ttNtVKi/UPv13y
+	qNxO5zYDMc1xbvi5UU9renEpAJ5icQDnzYVA9Iks/g0KD2WmemIzOaKPeZ6tUClPftj7kFcE9+Y
+	zV6JfxPy5XmepTX45twH3NJdQ7MVvqNpeCmgBIINTJlTtT7PAhY5PGiS2DIhZOsYTULQmHXb3EE
+	9uCeTnP17bAqnpLuISccs+MwPgWxrhFVeB5bXjdLv3hpKHNaTyWoytW4FPcZVoromBCwDqgLzI0
+	8rSLetDoJxmwl3CeVYYiwC1o4cpBLsELcQaDtDDvHYg8Wki5N2KKKngGxwzBTfSe7OqbY869DCe
+	J/MXEgKywsB6bDKaB
+X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr789550335e9.14.1796197273237;
+        Tue, 01 Dec 2026 23:41:13 -0800 (PST)
+Message-ID: <16f2d950-40d3-4f33-9265-53f04c09f109@suse.com>
+Date: Wed, 2 Dec 2026 08:41:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/13] make better use of domain_vcpu()
+Subject: Re: [PATCH 03/13] x86/altp2m: don't blindly assume vCPU-s exist
 To: Stephen Cheng <stephen.cheng@citrix.com>
 Cc: xen-devel@lists.xenproject.org, Andrew Cooper
  <andrew.cooper3@citrix.com>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Teddy Astie <teddy.astie@vates.tech>,
- Julien Grall <julien@xen.org>, Stefano Stabellini <sstabellini@kernel.org>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Tamas K Lengyel <tamas@tklengyel.com>
+ <roger@xenproject.org>, Teddy Astie <teddy.astie@vates.tech>
 References: <1ea6d02b-8fba-4b1e-969c-033d6a7be233@suse.com>
- <20261202063237.177336-1-stephen.cheng@citrix.com>
+ <ffc99af3-01e9-478e-af05-a1fe7b45fd91@suse.com>
+ <20261202063844.177751-1-stephen.cheng@citrix.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -131,55 +129,54 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <20261202063237.177336-1-stephen.cheng@citrix.com>
+In-Reply-To: <20261202063844.177751-1-stephen.cheng@citrix.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-33051d/1796196849-6DCD34E9-6423661D/0/0
+X-purgate-ID: tlsNG-720697/1796197273-327956C6-DA14C9DA/0/0
 X-purgate-type: clean
-X-purgate-size: 1626
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1073
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 02.12.2026 07:32, Stephen Cheng wrote:
-> On 26/11/2026 12:48, Jan Beulich wrote:
->> I.e. reduce the number of instances where we access d->vcpu[] directly.
->> The series doesn't cover all cases, just a fair part. I think there are
->> no inter-dependencies between the individual patches.
->>
+On 02.12.2026 07:38, Stephen Cheng wrote:
+> On 26/11/2026 13:37, Jan Beulich wrote:
 >> [...]
->> 04: domctl: use domain_vcpu() in XEN_DOMCTL_{g,s}etvcpucontext handling
->> 05: vm-event: use domain_vcpu() in domctl handling
->> 06: numa: use domain_vcpu() in domain_to_node()
->> 07: x86/time: use domain_vcpu() in tsc_set_info()
->> 08: x86/paging: use domain_vcpu() in paging_domctl()
->> 09: x86/dm: use domain_vcpu()
->> 10: x86/HVM/MTRR: use domain_vcpu()
->> 11: x86/HVM: introduce hvm_load_vcpu_instance()
->> 12: x86/vPMU: use domain_vcpu()
->> 13: x86/domctl: use domain_vcpu() to handle various sub-ops
+>>      case HVMOP_altp2m_vcpu_disable_notify:
+>>      {
+>> -        struct vcpu *v;
+>> +        struct vcpu *v = domain_vcpu(d, a.u.enable_notify.vcpu_id);
+>>
+>> -        if ( a.u.disable_notify.vcpu_id >= d->max_vcpus )
+>> +        if ( !v )
 > 
-> One small thing: 11 does not apply without 10, since its mtrr.c hunk
-> is on top of 10's change to hvm_load_mtrr_msr(). Maybe 10 could leave
-> that function alone, as 11 rewrites it anyway.
+> I think this should be a.u.disable_notify.vcpu_id, probably a copy and
+> paste accident.
 
-Right, I did notice the double change to the function, but I wasn't
-bothered enough to do something about it. If anything, patches 10 and
-11 should be swapped, such that the description of what is now 10
-wouldn't be inaccurate (as to leaving one case unaddressed). I'm not
-sure though whether that would be worthwhile the effort.
+Not quite. You zapped the other hunk following this one:
 
-> I checked 04-10, 12 and 13 against the old code. In each of them the
-> new domain_vcpu() check covers the cases the old open-coded check did.
-> 
-> For patches 04-10, 12 and 13:
+@@ -4749,8 +4746,6 @@ static int do_altp2m_op(
+             break;
+         }
+ 
+-        v = d->vcpu[a.u.enable_notify.vcpu_id];
+-
+         altp2m_vcpu_disable_ve(v);
+         break;
+     }
+
+I did actually _move_ its array index to the function invocation. And while
+doing so I did notice it's "enable" there, but (not looking at the other
+field use) implied that "enable" and "disable" use the same struct.
+
+> With that changed:
 > Reviewed-by: Stephen Cheng <stephen.cheng@citrix.com>
 
-Thanks.
+Thanks. I've also amended the description accordingly.
 
 Jan
 
