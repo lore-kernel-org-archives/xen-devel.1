@@ -2,45 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D75606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB00606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S3wIFHVG
-Received: from list by lists.xenproject.org with outflank-mailman.1509597.1702217 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=E29CvyHh
+Received: from list by lists.xenproject.org with outflank-mailman.1509606.1702225 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYfh1-0007yG-A6; Wed, 02 Dec 2026 08:27:59 +0000
+	id 1xYfjK-0001I1-OS; Wed, 02 Dec 2026 08:30:22 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1509597.1702217; Wed, 02 Dec 2026 08:27:59 +0000
+Received: by outflank-mailman (output) from mailman id 1509606.1702225; Wed, 02 Dec 2026 08:30:22 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYfh1-0007y9-6z; Wed, 02 Dec 2026 08:27:59 +0000
-Received: by outflank-mailman (input) for mailman id 1509597;
- Wed, 02 Dec 2026 08:27:58 +0000
+	id 1xYfjK-0001Hu-Lf; Wed, 02 Dec 2026 08:30:22 +0000
+Received: by outflank-mailman (input) for mailman id 1509606;
+ Wed, 02 Dec 2026 08:30:21 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92) id 1xYfh0-0007xz-0z
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 08:27:58 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <Mykyta_Poturai@epam.com>)
+ id 1xYfjJ-0001Hk-7T; Wed, 02 Dec 2026 08:30:21 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYfgz-00F9oD-DO
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 09:27:57 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xYfjI-00FAL1-Jd; Wed, 02 Dec 2026 09:30:20 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b0fd686-e002-0a2a0a5209dd-0a2a4508ea0a-30
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 09:27:57 +0100
-Received: from [209.85.221.44] (helo=mail-wr1-f44.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b0fd68d-f659-0a2a45080019-d155dd2ced30-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 09:27:57 +0100
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4a68190a2a7so10606889f8f.1
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 00:27:57 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb8538b2c5sm1045524945e9.5.2026.12.02.00.27.55
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 00:27:56 -0800 (PST)
+ (envelope-from <Mykyta_Poturai@epam.com>)
+ id 6b0fd712-2eae-0a2a0a5409dd-0a2a4505a1b2-42
+ for <multiple-recipients>; Wed, 02 Dec 2026 09:30:20 +0100
+Received: from [52.101.84.96]
+ (helo=DB3PR0202CU003.outbound.protection.outlook.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Mykyta_Poturai@epam.com>)
+ id 6b0fd71a-4cb1-0a2a45050019-34655460a1af-4
+ for <multiple-recipients>; Wed, 02 Dec 2026 09:30:19 +0100
+Received: from AS2PR03MB9076.eurprd03.prod.outlook.com (2603:10a6:20b:5fb::5)
+ by DB4PR03MB8633.eurprd03.prod.outlook.com (2603:10a6:10:387::11)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 08:30:14 +0000
+Received: from AS2PR03MB9076.eurprd03.prod.outlook.com
+ ([fe80::bfe6:8f84:2f09:349c]) by AS2PR03MB9076.eurprd03.prod.outlook.com
+ ([fe80::bfe6:8f84:2f09:349c%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 08:30:14 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,197 +51,137 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796200077; x=1796804877; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HII3aepsT4z5aEgBZ330j2huVm8/WDLPLe7VHbczGVo=;
-        b=S3wIFHVGQq+WcujdQGmfLzmsLQAxQgQjTUxUzDl0Wveg0ygdeJs1zO47VIjLuLeTbL
-         zl7DzC8DiODx+FB84GuxT1YzPEl9lI2J5ffG/385ya7ls4HzhpZATlWMtbeOnVhOQvA/
-         ZWQJJLvSP+2sOHTICNEeJ2TMJ2S5aBTfVKQtt/guSofIuwDZ/pa/9gUTEKF+YiJKxa+b
-         cvY5p/83/scpkiu812+iqa41JjmIvx0lR1dgRPAJaD9ZdinxmNRHNjeRTA3X8oyVHSz3
-         rAxq/HolGVc7hzNJpNGMgp/gD2hPfM5pkP2NQ0Y3zq/zBsiCqDGFUulYyGRyZAVeNArG
-         9KRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200077; x=1796804877;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HII3aepsT4z5aEgBZ330j2huVm8/WDLPLe7VHbczGVo=;
-        b=XHbwWA9BTpgTVPNV047iP09hYtGEFoQ+tapm+QJd+r7JtcghANs6LjDdMGtWZ4QgeK
-         qdd1EzJy4W5xudtjCWFS7Fg4iz3fPP6EypRubbt3CCzxgFQO3x/D5vIm4pn5hFoyBCxs
-         IQnGzLXIf8d6qbp9Z+zE+1WDzKl0GgTqG4/2QPU4f9/s5TPhQfWsnok2D36aVNw3Ga8S
-         GckmrgPOuskjgDzAkD6vo50Xhuls1f20GXW0LBaT+sMawnQwUsNbVwpZpkaq/n/2ZjOc
-         mi/F8jZoRaOCT8Wyy53OXFxbqkYsNuCjezUq2qfqqNPRu+9xODugdw3LQPBfxDUHIrO5
-         Ay5Q==
-X-Gm-Message-State: APuU4Z/5Qh7IK8VElAH4+9EM+Lbsb5b7Ldi7w1zXz7ZwT0EWNxJlM7I8
-	pfaBYQYYFnTv73kWrPZDAZjVq7XonQLKkWZAm5J+DdwZlx5I/2CtI0+6
-X-Gm-Gg: AZFdTZeAUrPU/AgLW2rOENiGnLkoye/yrLAPsPPmTRDlaj3IJydKv4jM9BjOvLL1zzf
-	9+RuRuO4pjFgpKqjetSQz8dppcXmPn0DV8k/ffiPGqrf3ZvR0Xo1FpbR437sVlw4nVpPqZbZgm0
-	aWt9Zc22ZQgdKXlA7iR/8BU8pz79pp/XF8S0aksphZgPMQpMBJwpM2mkct0nKICODw8BjaFy2uF
-	UNZSO/PyPBkw7rg+GtLva4FGWxIKbmgd3EQmPKcWGyGyRIi4J0uHDb0w9i/CgJ6/nG0mlSsWIAm
-	SJ6mLWOVnGXqszs14jU9PMvAVFNS9/S1IXLhB49vDFyA61fonZHI48r8TJsWGwBFLbHFHEn80J1
-	3NvrnLZ2M79SfZfmoNX5Gs1WVVKJ5CLnaUG35osW5iGvoyw3y8KGtS/ue5gBcmcWIFX34NfPz+D
-	KvaZ/8KgFcIbuvRqc9JH4uKXW2cwSBoXiV9Y5E12h3OkHhiOwoFdcN1atEVKQXqYjtkk+meFvXy
-	iccGKulVPQbpmCQanBl2hIBejDN1eGWVBnpERrF2U0q0CbyKjqJ3jtX1bM0Mw4NL5tnkyI71I/w
-	d79DROUUFuEu4+Op2kT+l2YnNiGvCputllNE050If7lu/ikBRbbqrGGq6hJaJEP0Rr9U8PVtBnN
-	w
-X-Received: by 2002:a05:600d:8402:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bb88806287mr638529535e9.14.1796200076638;
-        Wed, 02 Dec 2026 00:27:56 -0800 (PST)
-Message-ID: <a2945487-71cd-415e-9108-298886104dab@gmail.com>
-Date: Wed, 2 Dec 2026 09:27:55 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MaBe44/dXzgkpVmMkMh6TlItHps/NDr1dQqRxpZgTN/mTC8DdyFdXd9V2GQuguumAZ71cApYjkW9Q1kAiG+gcWnaji8HmzJSTovqhdC9hkKgxl5MJH6ZUraM/4OCXsGoFsw72iNFy6cJWoa+xuAKQmFpDSkNe3uyA5y2aD/4RgepAM/JW99aEk6frh+nTD1uagq8qg7zWfpzlr5PlCAOVt9J8aoWPlg15vC7PqMHk3aZ1nuq90jiPG2Rtlyg9SX3hcM0q9mmfmJ0x8npcUF20f7uus21QUjCAL/b2n2liUKKmhLJAvUV5t4BCpwITcvC9cXxovUa+TcRNl0KujasTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k9C/yz4+bI25pK1w0WkIDKiP/eU9vOgxsBESibfyCho=;
+ b=nZ4DM9qwQK5E0syRmQXyW1tI10SSBsr9VxdT5OjhZGa8DE9M61PyZx3JQc8EW+FA624bolBYbfd4J9Gsm7jJz/Cz24sX2BUGPkywy/q+lq36lBspts4axDBy/FfUJ0+2HAfdspr7DqkERT+PmB0Jp1R/zih1YNhC2VlG5eKXQ4nsoSq+yE+qgReye+qMHToDBZRYnScETgE5oCRHnpXio7jWtXxF2c77th/YsT81/fQf1QB/ZPQysNTLksfxr8VybyddxUNsA4LUZzy9Rnnjz5to2uZbTZc3sUYPWdgbMylvBgT3Lx5rq7KgkxciWdOngyzzCOsZsWUitVv88B/dKg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
+ dkim=pass header.d=epam.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k9C/yz4+bI25pK1w0WkIDKiP/eU9vOgxsBESibfyCho=;
+ b=E29CvyHh6ybHVdNcaulyIW3X9frPoJaSNOPRjwzELVoxJ4EzerXwLSmrQZOwzlrPO5r7bSeyOduP13D4cOSKtjhYmIDT/xRv+umLoTlanWp5OuMxEwQiqd8xKOfnXse28a1f9Pc4UZ5/9PTZb4/FtsxJXtQNcVBd7tuF7choOaEGB+iWzgPkK9PhChs7ks/6ludKGSGAaD6dTqlZ/7sZ71XgkGwS6qzKwocqZy5Tb1udpjcMqBIy20nhpSZQQlBfH9Ncx3rCKTzAC+vAlHzOQpLzIGhwBLsJE7OV3vi1O/GL3hYZDjEHI0Ps+PTHcM9CQSgK5jw01iPVVvNt13zmHQ==
+From: Mykyta Poturai <Mykyta_Poturai@epam.com>
+To: =?utf-8?B?R2FicmllbCBRdWludMOhbnMgU291dG8=?= <gabi.qs.mail@gmail.com>,
+	Mykyta Poturai <Mykyta_Poturai@epam.com>, "xen-devel@lists.xenproject.org"
+	<xen-devel@lists.xenproject.org>
+CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
+	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, "Orzel,
+ Michal" <michal.orzel@amd.com>, Volodymyr Babchuk
+	<Volodymyr_Babchuk@epam.com>, Xen-devel
+	<xen-devel-bounces@lists.xenproject.org>
+Subject: Re: xen/arm: picking up the new vGIC GICv3 series
+Thread-Topic: xen/arm: picking up the new vGIC GICv3 series
+Thread-Index: AQHdge8J2j2mXDNEDEKDMkfg5Y6BIbdJatQA
+Date: Wed, 2 Dec 2026 08:30:13 +0000
+Message-ID: <DNA3U1XRL5SJ.1PWMVCPC56DUO@epam.com>
+References:
+ <CAJ9nuZQAohsJ==XNHQFMFUOHxg7Hv-m35M2e-idEiU0asvcMtQ@mail.gmail.com>
+In-Reply-To:
+ <CAJ9nuZQAohsJ==XNHQFMFUOHxg7Hv-m35M2e-idEiU0asvcMtQ@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=epam.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AS2PR03MB9076:EE_|DB4PR03MB8633:EE_
+x-ms-office365-filtering-correlation-id: efe9c197-1951-4e3c-9d4d-08df504e7cbf
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|22082099003|18002099003|11063799006|56012099006|10067099003|261009223027099003|261026121527099003|38070700021;
+x-microsoft-antispam-message-info:
+ ALLv3MKvgxnEmN3gj22izz0EACLgM5jqXScM5beFtav8NP6s396H44Gs1LwsoMMIclBYfx1A5QBCzTyuZxK1v84owUJPM4gRZzQI+G7Ead6rS5jVeI7Cy/THIZTUu8xtdLXSv6qctJgb0g83NCUf57cj5x5srL8qyHmIXOhEfB9GyCYFVxAtjz94C2GdY5jIkIpNva4mdp+FrUJ6NF8aSXipmM2ZChHrLEMZZYc5SNFeGuAaIpYRNb3KPdxxW+WhSPukETzEoUCn6pyLYm8QGTEyq5jNP7IW+KUdKdqPL6FA1GJb3trih+AJqk/X5sDQVXJJBs0P1wHd3aBGIsuWYO8l5x2Nk3lYtFOH92q9kpPEcATwPEdeFegdKHRQ30lZANUCRDCKk6Hex8c6MUNIlR1bNhaAezpK4KiGtREJrXRSnNQhqwTRHHB6BMDBTCHKGZxp/gt8+yPy+7Leq2R34yi65YTNrUvit/0tUrSYm9SplvnLFyl9fVMR/c2M97Lq9Eked1u/9y1g5GYCPEQteZx2MSqEfhmogtH/Rze/hg2jMwddPwPXlQjzwsfrf2quPdo/94QLBcp189ApAqXRATCvAy1kQTAld6Odf5Ry6I4FWBMyvZA1maxtcxmq2YJEfVm3x3emThgZhjS8v+zeUg8T6IrHyjjroOFstYcrQyA=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS2PR03MB9076.eurprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(22082099003)(18002099003)(11063799006)(56012099006)(10067099003)(261009223027099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?SnZGcUJXMHlUQjREM2FoeWJpaXZUY3dhMXBzZkdlVmtOUEFycHdlQTQyZDR4?=
+ =?utf-8?B?Q0w1Y1pXdk5pN1NhUjNzNzVPM3p6Vy9rZXBiUTFTRHNUbW5GUjZ4YUo3WlJ2?=
+ =?utf-8?B?Nmk4SUszdnM4c1FIV0l5OURhSldTWjZiTjhPaG9YK2hVTHBWZEJVc2toYWtH?=
+ =?utf-8?B?V2o2emdVdTh5R21KK2Yya2NIVWY0VTlRNWxweW80OTkvemRPSnVaK3RaWUtY?=
+ =?utf-8?B?UmRJZXpoakxtb3BoMzJUQkhQZVk4d1BZb3JJdmZES3ExMGpUcmJzT2xmL1FB?=
+ =?utf-8?B?NzMwR0tyb2hoZmtFUzJHcUtpY0J3NUh4WnE3QlZNNmRxZnFabGc1VHhlREo3?=
+ =?utf-8?B?RUkyeC9nRFJBdEFLcmVRbVpyNHpMTVhUN0d6bzJOa3AxMUEwbjRFd1Zqb2V0?=
+ =?utf-8?B?V0FMbzROUFpPQkRIcnA3ZndmeS85Q0NLNE9pRGFSMVBudTI2S1dxNjAzVDl3?=
+ =?utf-8?B?UXA5TnpuY25rWmRYUjcrMDZXdWNIb29MQlczcUtHeFVnVTFUSlZHdGJxS1Nq?=
+ =?utf-8?B?SzgyU3hDODh6aXRyeUNyWXJVS0YyVERhYjVoRzA0cWpJMXNqMGZ6Nnc3SGRW?=
+ =?utf-8?B?Qm5HT3piRHVNajVJTG45UHp0MFNRNTFwLzZRcHNmam96UVBVenhqRVRGaUpD?=
+ =?utf-8?B?SU1wbkNHVGJpTUFPWkNOVVlWeGJmQm9mam96ZmZ5Q1pOUzVtajd3ek40TzF1?=
+ =?utf-8?B?YmYvVWQ3aEd6ejR0YkxxNTRoZVdmeGdpV0VWMlVGL3hYVEgvZkViaU80L1Y5?=
+ =?utf-8?B?dDRWemlPUUFoaDU5ZmVJbjJFNmh5NWJQWDlKRW1RejJvaTZodERzUjgvV3Jp?=
+ =?utf-8?B?UDA5dFVhWjVac0RNUGtaQ3Q4ejducXBsRVB2VjAxZFNrWTQzZzMzUmV4ektZ?=
+ =?utf-8?B?N3RVU3FJVWp0WlpObDNWZG5rRHE2d0xraC8vYWc3Y2t0YVVkeDdLR0hpcXZR?=
+ =?utf-8?B?cElXOXpkcnIyS2lubUNZWFk5Z3BpMElDZlgydXlSalJCSlJUSjB0ZHpjU1px?=
+ =?utf-8?B?QUdvdU1iWTVuMG1ZSVZaSk5yWlhNNVpJTGk5RFh3YjIwN1U0K3RHU2FZdWIy?=
+ =?utf-8?B?UlZPM1lVdXpLemRWZmFqc1ZWRXhzSDVyY1NlU0UxckUra2NtcEcwNVBQcE12?=
+ =?utf-8?B?UWV5enowYjNJQlFBVjlnQUxVRXVPWVdKdVNKZm1ieHFSRW50MlBHaVphQk1q?=
+ =?utf-8?B?MWVpR1d2TUhJWExDaEdZMWh4Q0JWMEZRWWdIV0VMMUlkdUErVXFvSklSUGJG?=
+ =?utf-8?B?YUJSZkhkQzV4VjhhSDR2M01GVTR4c0V0b281TVdWcVVKOFdPeE9Bbnp0OXhS?=
+ =?utf-8?B?ZEFZK0ZRL1pzdTRMSzNHOGFYUHVWVEhXL1FQQXZmUkJEdU55TjZRZ3Nac2NN?=
+ =?utf-8?B?K00yMXBDdmpCU0kvcVdCaTl2TFpGeUdTWWlmUEtlVEtBQncwUmh1Uk1vbVgy?=
+ =?utf-8?B?Sys1Qnh1cGo5c2ZrMExQQ2Y0SHl6MUJ6R2xqSjJLK3dpRldtRDVrbXNuTGVh?=
+ =?utf-8?B?NzU1L2ZvTGcyOTkyV2VMTDA4M3FNWHJMQ1RINytBYm5VMWl1MktDK1FoRXpO?=
+ =?utf-8?B?d0pWYmNMUllyMFFMS3hDdjQybzZWbWZkVXVrL0NrTnd4bnVTYU5FZk5hU0c3?=
+ =?utf-8?B?ZXlFQTJDZGF3SEU2Uy9wc3F3UWxCYzFISG5zNFpaT1NFSW5rbTVuOG9Ia21M?=
+ =?utf-8?B?c24yMitqWmZ6V0NiTEc4cVRVRkFPOG9Pby9nUXFHdjB6c3BTeEVWdlpjd1JC?=
+ =?utf-8?B?dXlVQzAyemhNTFdUa2lvVWhPdkFzSjRZQTJSUW84VWg1ZEZQaDRoTU9VelJm?=
+ =?utf-8?B?TExGQWxqTTY4bW5vU3hUdVl2QVBJWkNFdk56OW9GRE5XalVTZS9UYnloRzRz?=
+ =?utf-8?B?b1AveUtBTDdlVXJkUkZJL0pIMlYwZEE2eStmWEFaeDBBNUlGd29MOWlpUXU4?=
+ =?utf-8?B?ZGlmTnBDSlJLZlpOSnVKNFphUUVpb2xVaGhGQTVockdzTVBYcTB5MEh0T0hE?=
+ =?utf-8?B?MlRSdmNhSmtreWxGMVl0cHlybUJLa3kwRXBIZkd3NnpYMnp1clZPd1BrV0xL?=
+ =?utf-8?B?ZmpNcTRpTmcrYmhhSzVCRlBtMko4elVUeHpMTEs0T1loaVA2MkxPR2hZaVU5?=
+ =?utf-8?B?QnJQOUx6ck14L1hpaGNNbzdycEpicVcxdGZZczJlK0FqbjFIQTJjVGVxMnNO?=
+ =?utf-8?B?N0w5MkJtVUVBM3EvcTBnZFdseWxORGVnVFJoSFAyZ0phZldwcmpsU2JVRmJy?=
+ =?utf-8?B?Zml1THc4bnN6YmxlOVpTaFZHTFJuQWd3WGJCSEo2ZDNUU0lxbHo5QWlPVkx2?=
+ =?utf-8?B?WWJsai9lK09NamltMjFlSkNkNFRrU2I2MkpjOTJCMzdHVHhISTlZU082VE44?=
+ =?utf-8?Q?XWFwaS9YfG4GEe5o=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <5206B3AD4FAE1745A445B0A9A398458F@eurprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 04/42] xen/riscv: define the IPRIO field of the APLIC
- target register
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: xen-devel@lists.xenproject.org,
- Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <1ea5498253b6b786edbc8f69d15f06f6daafa139.1794562488.git.oleksii.kurochko@gmail.com>
- <1795793029.8631fc262581453bbf619ec5b2062170.1a21d9b08eb0004767@vates.tech>
-Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <1795793029.8631fc262581453bbf619ec5b2062170.1a21d9b08eb0004767@vates.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-c1860d/1796200077-DF8D587B-84505FFE/10/73395122804
-X-purgate-type: spam
-X-purgate-size: 4727
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-OriginatorOrg: epam.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS2PR03MB9076.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: efe9c197-1951-4e3c-9d4d-08df504e7cbf
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 08:30:13.9471
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: F7chk1lQuni6HezaaBxbP5mvPX0D+Z/fFwRQaUcLr9bIKDSN8iLpLPXfNNJMY/7NVB9kh4tySDjYqASch2vfjQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB4PR03MB8633
+X-purgate-ID: tlsNG-c201ff/1796200219-F4AA72A1-E7A49F9E/0/0
+X-purgate-type: clean
+X-purgate-size: 1118
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 11/27/26 4:23 PM, Baptiste Le Duc wrote:
->> aplic_init_hw_interrupts() initialises the IPRIO field of the target
->> registers with APLIC_DEFAULT_PRIORITY, a constant private to aplic.c,
->> whereas, since commit 60004aa6da75 ("xen/riscv: add missing APLIC
->> register offsets, masks to asm/aplic.h"), the fields of each APLIC
->> register and the values they take are defined in <asm/aplic.h>, right
->> below the register's offset, as described at the top of that header.
->>
->> Define APLIC_TARGET_IPRIO and APLIC_TARGET_IPRIO_DEFAULT there
->> accordingly and use the latter instead of APLIC_DEFAULT_PRIORITY. As
->> the layout of the target register depends on the delivery mode, and
->> IPRIO overlaps with EIID, also note which fields exist in which mode.
->>
->> No functional change.
->>
->> Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-> 
-> Unlike v2, where the vAPLIC emulated direct delivery mode and used
-> it too, nothing in this series uses either macro outside of
-> aplic.c anymore. Is there a reason to move them beyond the header
-> convention?
-
-Probably, it isn't. Lets keep it in *.c file while it won't be a really 
-sense to move it to header.
-
-> 
->> [ ... 10 lines skipped ... ]
->> diff --git a/xen/arch/riscv/aplic.c b/xen/arch/riscv/aplic.c
->> index 79bbc0e864..bffa29bb21 100644
->> --- a/xen/arch/riscv/aplic.c
->> +++ b/xen/arch/riscv/aplic.c
->> @@ -28,8 +28,6 @@
->>   #include <asm/io.h>
->>   #include <asm/riscv_encoding.h>
->>   
->> -#define APLIC_DEFAULT_PRIORITY  1
->> -
->>   static struct aplic_priv aplic = {
->>       .lock = SPIN_LOCK_UNLOCKED,
->>   };
->> @@ -58,9 +56,9 @@ static void __init aplic_init_hw_interrupts(void)
->>           /*
->>            * Low bits of target register contains Interrupt Priority bits which
->>            * can't be zero according to AIA spec.
->> -         * Thereby they are initialized to APLIC_DEFAULT_PRIORITY.
->> +         * Thereby they are initialized to APLIC_TARGET_IPRIO_DEFAULT.
->>            */
->> -        writel(APLIC_DEFAULT_PRIORITY, &aplic.regs->target[i]);
->> +        writel(APLIC_TARGET_IPRIO_DEFAULT, &aplic.regs->target[i]);
->>       }
->>   
->>       writel(APLIC_DOMAINCFG_IE | APLIC_DOMAINCFG_DM, &aplic.regs->domaincfg);
->>
-> Furthermore, is the write needed at all? sourcecfg[i] is set to 0
-> just above, i.e. D = 0 and SM = Inactive, and AIA 4.5.16 says: "If
-> interrupt source i is inactive in this domain, register target[i]
-> is read-only zero." So the write is ignored. Also, domaincfg.DM is
-> forced to 1 (MSI delivery mode) right after, where IPRIO does not
-> exist and the low bits are EIID. As Xen doesn't use direct delivery
-> mode, is a default priority needed at all? (Btw, a comment saying
-> that MSI mode is forced there would help.)
-> 
-> Wouldn't it be simpler to drop the write, the comment and
-> APLIC_TARGET_IPRIO{,_DEFAULT} instead of moving the constant?
-
-I thought about that. It would be really simpler. So lets drop it + ...
-
-> 
-> Another question: is the clrie loop needed? Making a source inactive
-> already makes its enable bit read-only zero. If the intention is to
-> not have an interrupt fire before its sourcecfg[] is cleared, then
-> clearing domaincfg.IE first looks simpler. Something like:
-> 
-> @@ -222,21 +222,18 @@ static void __init aplic_init_hw_interrupts(void)
->   {
->       unsigned int i;
->   
-> -    /* Disable all interrupts */
-> -    for ( i = 0; i < ARRAY_SIZE(aplic.regs->clrie); i++)
-> -        writel(~0U, &aplic.regs->clrie[i]);
-> +    /*
-> +     * Stop delivery so that no source left active by firmware can raise
-> +     * an interrupt while the sources are being made inactive.
-> +     */
-> +    writel(0, &aplic.regs->domaincfg);
->   
-> -    /* Set interrupt type and default priority for all interrupts */
-> +    /*
-> +     * Make all sources inactive by writing 0 to sourcecfg[i]. Per the AIA
-> +     * spec, target[i] then becomes read-only zero.
-> +     */
->       for ( i = 0; i < aplic_info.num_irqs; i++ )
-> -    {
->           writel(0, &aplic.regs->sourcecfg[i]);
-> -        /*
-> -         * Low bits of target register contains Interrupt Priority bits which
-> -         * can't be zero according to AIA spec.
-> -         * Thereby they are initialized to APLIC_TARGET_IPRIO_DEFAULT.
-> -         */
-> -        writel(APLIC_TARGET_IPRIO_DEFAULT, &aplic.regs->target[i]);
-> -    }
->   
->       writel(APLIC_DOMAINCFG_IE | APLIC_DOMAINCFG_DM, &aplic.regs->domaincfg);
->   }
-> 
-
-... apply this suggestion.
-
-I will send a separate patch outside of this patch series as it doesn't 
-affect the work of virtual interrupt controller at all.
-
-Thanks.
-
-~ Oleksii
+T24gV2VkIERlYyAyLCAyMDI2IGF0IDE6NTIgQU0gRUVULCBHYWJyaWVsIFF1aW50w6FucyBTb3V0
+byB3cm90ZToNCj4gSGkgYWxsLA0KPg0KPiBUaGUgbmV3IHZHSUMgb25seSBzdXBwb3J0cyBHSUN2
+MiBmb3Igbm93LiBNeWt5dGEgc2VudCBhIHNlcmllcyBpbiAyMDIzDQo+IGFkZGluZyBHSUN2MyBz
+dXBwb3J0IHRvIGl0IFsxXS4gSSByZWJhc2VkIGl0IG9uIHRoZSBjdXJyZW50IHN0YWdpbmcsDQo+
+IGFuZCB3aXRoIE5FV19WR0lDIGFuZCBHSUN2MyBpdCBidWlsZHMgYW5kIGJvb3RzIGRvbTAgb24g
+UUVNVS4NCj4NCj4gTXlreXRhLCBhcmUgeW91IHN0aWxsIHdvcmtpbmcgb24gaXQ/IElmIG5vdCwg
+d291bGQgeW91IG1pbmQgaWYgSSBwaWNrDQo+IGl0IHVwPw0KDQpIaSBHYWJyaWVsLA0KDQpJJ20g
+bm90IHBsYW5uaW5nIHRvIGdldCBiYWNrIHRvIGl0IGFueSB0aW1lIHNvb24sIHNvIGZlZWwgZnJl
+ZSB0byBwaWNrIGl0DQp1cC4NCg0KVGhhbmtzLA0KTXlreXRhDQoNCj4gSWYgaXQgbWFrZXMgc2Vu
+c2UgdG8gY29udGludWUgaXQgbm93LCBJJ2Qgc3BsaXQgaXQgaW50byBzbWFsbGVyIHNlcmllcw0K
+PiBhbmQgYWRkcmVzcyB0aGUgdjEgY29tbWVudHMuIExvbmdlciB0ZXJtLCBJJ2QgbGlrZSB0byBr
+ZWVwIHdvcmtpbmcgb24NCj4gdGhlIG5ldyB2R0lDIHVudGlsIGl0IGNhbiByZXBsYWNlIHRoZSBj
+dXJyZW50IG9uZS4NCj4NCj4gWzFdIGh0dHBzOi8vbGlzdHMueGVucHJvamVjdC5vcmcvYXJjaGl2
+ZXMvaHRtbC94ZW4tZGV2ZWwvMjAyMy0xMS9tc2cwMDY3MC5odG1sDQo+DQo+IEJlc3QgUmVnYXJk
+cywNCj4gR2FicmllbA0KDQo=
 
