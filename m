@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876E9606A334
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 18:26:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A539606A32F
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 18:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=iCT/Ltee
-Received: from list by lists.xenproject.org with outflank-mailman.1510913.1703450 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=AexqTVsK
+Received: from list by lists.xenproject.org with outflank-mailman.1510915.1703470 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYp1Y-0001Vv-QJ; Wed, 02 Dec 2026 18:25:48 +0000
+	id 1xYp1i-0001zq-DQ; Wed, 02 Dec 2026 18:25:58 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510913.1703450; Wed, 02 Dec 2026 18:25:48 +0000
+Received: by outflank-mailman (output) from mailman id 1510915.1703470; Wed, 02 Dec 2026 18:25:58 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYp1Y-0001Vo-Ne; Wed, 02 Dec 2026 18:25:48 +0000
-Received: by outflank-mailman (input) for mailman id 1510913;
- Wed, 02 Dec 2026 18:25:47 +0000
+	id 1xYp1i-0001zb-7u; Wed, 02 Dec 2026 18:25:58 +0000
+Received: by outflank-mailman (input) for mailman id 1510915;
+ Wed, 02 Dec 2026 18:25:56 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <kevin.lampis@citrix.com>) id 1xYp1X-0001Vh-DQ
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 18:25:47 +0000
+ (envelope-from <kevin.lampis@citrix.com>) id 1xYp1g-0001yQ-LX
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 18:25:56 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYp1W-00BD8b-QC
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 19:25:46 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xYp1g-00BDE8-1o
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 19:25:56 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <kevin.lampis@citrix.com>)
- id 6b106295-8faa-0a2a0a5109dd-0a2a45048f22-28
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 19:25:46 +0100
-Received: from [40.93.195.25]
- (helo=SN4PR2101CU001.outbound.protection.outlook.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1062b2-8faa-0a2a0a5109dd-0a2a4503a294-2
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 19:25:56 +0100
+Received: from [52.101.57.63]
+ (helo=BN8PR05CU002.outbound.protection.outlook.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <kevin.lampis@citrix.com>)
- id 6b1062a9-b57f-0a2a45040019-285dc319f4de-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 19:25:46 +0100
+ id 6b1062b2-fae8-0a2a45030019-3465393f5db4-3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 19:25:55 +0100
 Received: from BY1PR03MB7996.namprd03.prod.outlook.com (2603:10b6:a03:5b2::8)
  by IA3PR03MB7547.namprd03.prod.outlook.com (2603:10b6:208:507::5)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
- 2026 18:25:42 +0000
+ 2026 18:25:53 +0000
 Received: from BY1PR03MB7996.namprd03.prod.outlook.com
  ([fe80::5068:e1b5:b478:8d07]) by BY1PR03MB7996.namprd03.prod.outlook.com
  ([fe80::5068:e1b5:b478:8d07%3]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 18:25:42 +0000
+ 18:25:53 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,20 +54,20 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iocgkyn5hgFsYAODZhrM8yMzizUeOndkLvAOJ/AFCjFG0WzLGDrZB/zRXHIddF1X5YbJLWcRxg9Lz+x4+rIwmQ48EfrpgIXbFoeW6qEz+neVKetN/ou6zIfZwHMexMB7m4X5PEGuSIqGU1QcaNjWz7vKwmrMHWazg+diZxDP/aj5UUkiT/lXAztTKXE2RF/kLAn6HGSgSlDYwUeNNsgUamI0m8ztAzm82gHOK3fURCt9hAxh4hv7GZ4YjE9smlmgWKtzaOh3GSseO5OVcDPB96eQotqX6oeMx6YeGZCZmi+6fVlqOer5xu49w0gPHMg9WvDD7cBkbSWMrxliHtvUPg==
+ b=ITXacYt9XAbQKppeg5qwg2WIp4iZBaX2IhTdZYVWhpGmQwB8mkYN2AUT9dNT1EqSjLqQWaGlNv5zq+uY+frWTJTsPUTpws6fe2mMJHhHfIGsLErxkKeNyQ0zQqdmZnIOksGITxo+oPtaaFB0AiogemWcpZ4xK93Il8Y6VZa3EbiFIdoPsy7d7HbYTQ4elFVVa17njho7abGovXg9EoeNqEzqetgEQD7ko/owMrfl0VttOchcmbFcRXaKepHdOHRSv2uENm1488Ki8opPsI8VPvY59ny1i2/MybkQgSmpGI1v1lI8GsNoi9Q6hqZ4ZpUld9BXpuwKQxm5Aami8ODz6g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=McvDnr9SsWyQY//SaoJWPNRnDFLVUCDaxnNqFkp3PM0=;
- b=ZX9N2ZyB/NAAM7w1sVI7+Vyt6K5TVPClnxle92pGGeKI/WIh/aWQCiZeI5+XI7tV2O63M/fhQHXl8DIv+XPKCEMun9GiFVOrCM2dpQ4XN/9Qwvt8PZThLj/68B61+pj+lxlnMhCu+cgzzPuHIn/2CawWQHwBie/uEi1o0T9C4i6kEaWlEkEG+/AjoUL51tSUVrCbL00Mt+5xcrBzoNhjFH8y0/6VV/pILi6IFlppRy76p07JuhPyG7e0mFS6bmsABezuIbz9RJV6dRCz+69i2FMeqk2htIHnUmYR+0A0t7Po1/s/8byR5Q7Zy2HnPCDhw0nBan4NTEES4AUWsmA5DQ==
+ bh=sqamNH5nYe11RI2JrIHDQ4nX5vq9rk8V6iZWmZ32Ks0=;
+ b=JoqccymMFyFVRkaoPHq/WYEGvPuk4rJrcupc1A9HIjredz8bJ4DLb9T04NpafgIiiK9u3LyD1jah0J6HEy0eMU3sd4h4Qt9DOddneMCnok1Nd44EfqT7h1wHg9WUAIeL+8qFyzfV35zCJkj9B78mlD2EZOUoLxtKVhZ69MAighHHpXG8tcgoIiIPvLv3VI4muZJeVUGEOmAmv3gwDeYzpmOCTnM+wSiHnnjsewAJzpxyayJONx5o4U4ISYeKyyRX28ZQD/bEAv/sJynWjeDzLkFNJP7uf0qJMxhwLbiFBXf6fXRQv6OI/AfA/RODlhmu6RDfvsrhkDq3yHboTwdq9A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
  dkim=pass header.d=citrix.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=McvDnr9SsWyQY//SaoJWPNRnDFLVUCDaxnNqFkp3PM0=;
- b=iCT/LteeybVxOI3EQxHhAZ2otGORm3RdfzoN1XoF0QHjIZFaRQ50AMEmc2mMVajT+N1wn+iFvcfux7AirNqtDuQuMvzPSQl7aiCButNFs3neTWvIa9OXqjl0H3gmmIjHMFu7UHUt/aCA6C+f86FBhvwtPA/+9rLJvO7PZDKllQE=
+ bh=sqamNH5nYe11RI2JrIHDQ4nX5vq9rk8V6iZWmZ32Ks0=;
+ b=AexqTVsKhKIJdOVN/fYBfQ5drUbYXRQGjhliEo91dqyBLGW6xzQ5iMZMmDFQrlkMJXA412y6UWtLcQc2tnJWexuojU1TUcvi1ViXEvXdTGeKk+2D5cis/L5kmrNn3WK9ngLj1U15wboSNZ6D3nR1ViAeYWpxds8vUk/GpTpj2dY=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=citrix.com;
 From: Kevin Lampis <kevin.lampis@citrix.com>
@@ -77,207 +77,306 @@ Cc: jbeulich@suse.com,
 	roger@xenproject.org,
 	teddy.astie@vates.tech,
 	Kevin Lampis <kevin.lampis@citrix.com>
-Subject: [PATCH v7 0/4] unmap_page_range optimisation
-Date: Wed,  2 Dec 2026 18:25:32 +0000
-Message-ID: <20261202182536.2452477-1-kevin.lampis@citrix.com>
+Subject: [PATCH v7 2/2] x86: extend do_mmu_update() to support returning the old PTE value
+Date: Wed,  2 Dec 2026 18:25:34 +0000
+Message-ID: <20261202182536.2452477-3-kevin.lampis@citrix.com>
 X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261202182536.2452477-1-kevin.lampis@citrix.com>
+References: <20261202182536.2452477-1-kevin.lampis@citrix.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: LO4P123CA0540.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:319::6) To BY1PR03MB7996.namprd03.prod.outlook.com
+X-ClientProxiedBy: LO4P265CA0117.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c3::20) To BY1PR03MB7996.namprd03.prod.outlook.com
  (2603:10b6:a03:5b2::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BY1PR03MB7996:EE_|IA3PR03MB7547:EE_
-X-MS-Office365-Filtering-Correlation-Id: 373f3fa2-f479-43ee-4e94-08df50a1ac4e
+X-MS-Office365-Filtering-Correlation-Id: 403025e7-b4d5-4aac-9deb-08df50a1b311
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|261009223027099003|18002099003|6133799003|56012099006|10067099003|261021121427099003|261026121527099003|261021135927099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021123027099003;
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|22082099003|261009223027099003|18002099003|6133799003|56012099006|10067099003|261026135527099003|261021121427099003|261026130827099003|261022115727099003|261026121527099003|261021135927099003|261026140227099003|261021130227099003|261028144727099003|261102123227099003|261022105027099003|261021133027099003|261022075727099003|261021123027099003|261022113327099003;
 X-Microsoft-Antispam-Message-Info:
-	bvKtmrNAaFXMAQ1rZvBcHmmN5ssOX4JoipziBmtnNMy+fj5k37CF6jlNR/uO5a4zt+DdMrEQHzBtTuFx5aygQtC2Jy0lbwIwfjsD17JOPO0IMFJ5iJNbaxXdhQeQ60UWEZlhOVYvu5ar4vmQlBwEur4NX5SCQllBXcYHPyLO60u7Hv06znrpYWKcbdYaY/3MdhxR/BR2jG4fYBX8b0pa6SABKHth/UBee6mTvtHjNPAv1XvfHxVTLhDyT3znHPVemyDzSybDO6xtgmg9iiq6p++Iag/CX/dW2eHAIJum04UikqMOmk1oPyQWK94Xvx9YCZMFKpFBFvpjSS/JGKYjqKYjdyntTaANGyhuGONQjZj2AgBzqTNH74w8MtYCRull3lPK3c6NQJzrGMJ7bCMoy1st+IUNIl1zcNsJz465T8kSU24zxQF1tEvvVcKSQxwH8W7Gx49DYGjT51VAaxJpxsY9S8vPeXp0EVd30Brfxv2wPgma5ag3Wn7beT+YTttp2uQ9mnL7tjRn+wUp7nWzWRwvvKrGEqBOn+v/duLUD5Jc44VeyoTjfshn2vTy7rCRP5RdkQzfihunW4tK+sn+RuRzP3XJfV+M/XKm/7K9ESY=
+	sGRjx1zv/vWwgVx7MTwoGd16R9dWLmy4RZLnrArCbgVXTjx98oQm9VjGmzAWqPnRotOZoYciJuCAmsBozXhIKPqLRCggjv0pUDRD12ICTKrdS6U6+j4GutO9W4JibQ+CCXW3ywD2z6qbKXCunNujan3TIjJTXcCpylg0gYs7chqiVN77R77so/S9DWN9v+3H13tuBqo78slU1cohQ9NC2M1QOyJqwxMvn1GYj+ZiQtKfwimI4E7pDdvQyZX+6cueHZvJsZbRzCKU9SHEgHVKaWnyD89jadHTNOq/PNueVZKL9xzZ9EjMQ6EJaf9hWw6SqQOokkVu7b0Fh5jQMpH8bwfSeO04+Ua4f29HZNCl9whVm5s5lpzpH091JUfB7B3mfNVltOZezmh9Aw3bB3nxVac6PA1yW0O8QBW1DwxBEAgkpvX6jTe7KiFDWuaGYDnewqBqN71U0tnd+hEz9hXouzCJ8AV+x7j4i3pw4TWX63EPTml7jmjceZonJuej85sTgqD0TV0VXVpZ4Kmasi4wKU14klnWZ9L0N7znlTTp27eNMpup94uIv9oTTs/rX/QlZ5FlDOecH0O+/5vhXIuQrmoV4csbONda1Z24DtXSYlfj6SQbHcHIBokyU3u7oOHWhpxhyWRVgoGC9Dt2K+64rdhC5Ez8cvOYpOG0XGQaPek=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BY1PR03MB7996.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(6133799003)(56012099006)(10067099003)(261021121427099003)(261026121527099003)(261021135927099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BY1PR03MB7996.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(22082099003)(261009223027099003)(18002099003)(6133799003)(56012099006)(10067099003)(261026135527099003)(261021121427099003)(261026130827099003)(261022115727099003)(261026121527099003)(261021135927099003)(261026140227099003)(261021130227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021133027099003)(261022075727099003)(261021123027099003)(261022113327099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?2A31PKbIqkt5AX6xHY3MAakCGEGkPRzn+qHvGx4p9HBHZ0zKL+zpTz9OpaT+?=
- =?us-ascii?Q?s9bdhlTM6BqjAxvhyB9owTl32JbAu9Rst6nZ+FfyCOkxwOJk3t1hYtbjAeSX?=
- =?us-ascii?Q?CViEWKQg7GT+lZ3KxQ8pkxnaLghhlan7MdKm7MEdKrGAXXhXiFXKkgvwPzLN?=
- =?us-ascii?Q?ITDKc3cPPcm59LGLHkI8zitknif8Uafw3xwVNBhqV0o0EFo/VL3t1tfKnslv?=
- =?us-ascii?Q?NfaykQ1wTM7ip2ZI8zJ55VMHrPLCfxQ7Td9eCE4SdofngdVgLL1iwmnLmFc6?=
- =?us-ascii?Q?MkHgLuJgeswEWywd7ijP3QZj0MdVrhos0jxAuvugBKO43OXwfIvpgZ9BmfWJ?=
- =?us-ascii?Q?YUBKzsbELHFcpV4TW4CqpkZU5UofWH4lCBX0RLRhb9NGEYOtxs609c7rPVZ6?=
- =?us-ascii?Q?VZn/vK/nlaj9BBSjz6y5Jakh9Q0b3kP1ls/eifFdOvAuqAQx56fNYhElqdD7?=
- =?us-ascii?Q?4v7+d8glyOo/46ZbNSFV8FPS4w3f3FrbkweS9Pp6O8b9UI1/8ts2g+YdUIVh?=
- =?us-ascii?Q?TFZpbX5TDsANW8xq26yIkXahXzTvis1QNO2zHBqZejMC5U/Pl3Tcc06etLLJ?=
- =?us-ascii?Q?nVAdumbXsw6+dIm1kwrqke5U1YAnlteEriWmefCYrasF2et29HB8bfgGgXIL?=
- =?us-ascii?Q?DFbWQt0eUAwnpnjg9GUvgVSzIim1MgQ6+N5EXoGvgNXn0+9u/Z2B44M8LsMh?=
- =?us-ascii?Q?Af4p2TxSiLZmLsa5NrqqEBWYwhlfkgBPR2SLoNOp9FIvNa+fG9lsCggYzA33?=
- =?us-ascii?Q?dS+MmdAqDt0lrNUFL9kN7LreoRhXdf/GPIeegwSNuGKm30AY4DHkQPXf23mF?=
- =?us-ascii?Q?gtS6w5f+MZcjvpBF/k5efWI/eDv0xU4bhUrrksWkUdODKOrxYYgNnKMc1U+T?=
- =?us-ascii?Q?Tzddto+mY58NAWkTgLL4lsR+6+SAj/jppcvpnOy3QaoR1Oc6dUDEmvvgvzcL?=
- =?us-ascii?Q?kB5f9Zf4tPpTRM1+chIdFCCIBNNctmOpCM6OCq1Cs1zcoWy2jsdS9LWEoPGe?=
- =?us-ascii?Q?VbL1uwDsb0dE/Im5h0FT5eGZq/zEuj19F03uXjp1F0FZ6Q6OqA7fDVF0VPyo?=
- =?us-ascii?Q?IgnahGgjprc1dG4IMX8Z/M13RE9jpaNeHdwAmGqPI5rdLDwyZ2+5j/QAuQoK?=
- =?us-ascii?Q?FxkSQPzdjcwnRVcyl8QN3uhPH53y5VognOe6fOstiiSTMzrD0KGjvzN3mmz5?=
- =?us-ascii?Q?3eH+wquzaU5LSicNjdgLDHXHP3sTpFK3s5p0COypVNCWuJG5J5CwAGbzoMwy?=
- =?us-ascii?Q?G37FZO123tbEQiXkRMP64IPk21TO6Q0V/Zl9Gi3mJYVB2IrdjdepIXpbzxvp?=
- =?us-ascii?Q?JKm4gdAB6nEKVJ9UlqdRiNcaTOIg57cbXlKZZTpmjNbl5xbO69nAeQa7RDDS?=
- =?us-ascii?Q?nwTEAD400CGIipsajJ7C2OV8narmIUT1oThKZSazl6Hksmtxjp1l7VqlNEP9?=
- =?us-ascii?Q?zMbgL5xofZiyG1nA+L/lB3NvRecLNZPta0Cxl9v+EseGCy2mO+RLrwU8RUaV?=
- =?us-ascii?Q?qPLiwog9iD1TDY/kW9KrWs640iEslwpkXPNsP95TRaRVvmTpKzmRSnv28nE4?=
- =?us-ascii?Q?0/9f5vrJf0tUHs0RDJ9LfHV7Ln5KhT/r9YDsdBMSZ6B8buvggK90B2opw69+?=
- =?us-ascii?Q?IM18bXd/lykRaLi6fFNRRI0KpKYowgx4vZhIJcrAj/mMECzes5h3E9sQZDMx?=
- =?us-ascii?Q?ZBjL9bERAChVay7OJxMzSweZWr7xx8LzRPo4KvnLV6Wy7ExCKXjzoVPEsu3z?=
- =?us-ascii?Q?yXR4HMG6ew=3D=3D?=
+	=?us-ascii?Q?G9aMst6Z+5j2ySIvdVp0FwhMhyXGXW/Ts/VGu+qdQ307y63zUoZ78PmogCox?=
+ =?us-ascii?Q?X7ZZQtsHSLEvi/zoJZd80LFhVcqBAuk0fCaXMiwbVseTUl46gAlgCqqHbPcm?=
+ =?us-ascii?Q?KbaKdZgIoWv6Mtueii5/hDJryWUm+awymAFrWFXNqEFPdYN3OI5LyduOzFEo?=
+ =?us-ascii?Q?xFHXXwUpD9Jk8YQTjyeNYJCZN/V0sJ/+1jS65mnUMJ09NPCGhLwrU4qviNod?=
+ =?us-ascii?Q?Z0M7tl03uT+vtK7CyMcfEc5jgExgZKTwgbXWUUL6Vt4p2/9BhUjiuRJTzz+G?=
+ =?us-ascii?Q?/46usf6U94yTtm7GUB7ZGi1oknx1KF2GqsLIR859U1YmfdDWeg+bQd6THDTx?=
+ =?us-ascii?Q?TaGv8smLm3FKMZF8oDBI9rFKTD+ve8uDuxtaAt6yxvY9MHbCsFJCiBW2dmaM?=
+ =?us-ascii?Q?cebQtgpDTx6q789z7ijkPsbtQC4QKhCEjpNWXm/hPPs8eilk2EV6EvhRkqNA?=
+ =?us-ascii?Q?wB0220YMrq6edjI7elVN5n4OxR9dniEbnsd79fMJ6a3tpZCqBDljZyLvughy?=
+ =?us-ascii?Q?GnbMBQQCvaVVoZ6tz9ZK6tMl0uywKqTMJwQThWMwNgr67mudo7ryE2klU5SE?=
+ =?us-ascii?Q?sfzeDxstMAeyGu2LBmZLlEp1rznRyHnLocfdqNcveXkYDUafoVAqtwouLdo9?=
+ =?us-ascii?Q?V+Pw6E6l7BsjPpIUgAaqNt1G0OW5/06dLUpeKWRo2xB8mfr0wS4vDIDwjQcC?=
+ =?us-ascii?Q?6KdUzKBZuBIEFwmPxWdcp0HjktuCISXukE7vBlR7QRVo4IqEUtnkBsX/bEDG?=
+ =?us-ascii?Q?IOSw57JFqd5sOzuafDGTfS2rZ6SNhpueGxKaml2xTITERnT3g9pNvTsa8DvS?=
+ =?us-ascii?Q?vkm4lDORYqFu6Q4MvwwtV6BwCl3cojuBwdIUGW1v6gcnA84HhmZ/CweXz5jO?=
+ =?us-ascii?Q?7hUCR/MdczYDIvfTFW0AHcaaNCgCVqW+LR/4pkoY1T+TNwEalkrEW4FaP4cQ?=
+ =?us-ascii?Q?WgILeNTQ3XxlM1PS8CVIQ1cP5HVuggM6j7ow/rfX51TR3JCypjnA+DgNJrgC?=
+ =?us-ascii?Q?g+R+VrJ0EiGKq6TZUIgJQciGbzwHbwT7VgYnJNHkRRopHDC30/2/caC4rk3T?=
+ =?us-ascii?Q?cazVShAX372Li4Iz4PNhFaadDwy8LoUPsQQYo25j9JoJ3mJoBwXc045lDNBr?=
+ =?us-ascii?Q?B2REhITc2nS8ruEkdpsqo6guTWnuCk/qPb10+YTy/5SpqzeGFsLOFg8n5bEO?=
+ =?us-ascii?Q?v2p2KO9mtHSRdweYzFP3LUJWubTy2iy3jYGd1X4UIbNCFfpFj9sEQyYBRhHP?=
+ =?us-ascii?Q?STZHFkvojZ1iDQ4WQ4vFRevzribzDkC3D4LTAOJpLXMnElAPvQyc252UAuOb?=
+ =?us-ascii?Q?mOQiVAKpKifE4LbR2VKtHEyQKdwJWwn8wk5DHtsEor5rYspkUaQyXT38YY86?=
+ =?us-ascii?Q?8XrAg9bTndGtFyb7BbozLvSPSIniZb2SNJ+0L5xRGsjcZFa6bI5di92mRXrW?=
+ =?us-ascii?Q?w34EjldZ2MD9ZB5FSlqR+C7wcJ6pXBUgq9pDt9PYztkvHhQ8EbXt/+cnDMhI?=
+ =?us-ascii?Q?OyGpsc/tcSq+gm1qBmV9Ny27ebnDqbCfqGtl2wK0nE/xZpJTtjrp5MRGHF+Q?=
+ =?us-ascii?Q?X7rMH8m8zjgM0UiF930kPg6G6K8AeL02nM1MvdBsHysEDpT/Bxf6yjn+PooW?=
+ =?us-ascii?Q?29eydXSatsk8uWmIuaS1mdNvYnMzJfM2Nzuz+YJ71FBc8FPcFtjeEUNBDDup?=
+ =?us-ascii?Q?7vd2nVWayb6bxD1SMHn50Q7nnU8ciQBJJqComxekZ5zlGEmZ95puO+USSE1m?=
+ =?us-ascii?Q?+fC7qRVPoA=3D=3D?=
 X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 373f3fa2-f479-43ee-4e94-08df50a1ac4e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 403025e7-b4d5-4aac-9deb-08df50a1b311
 X-MS-Exchange-CrossTenant-AuthSource: BY1PR03MB7996.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:25:42.6177
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:25:53.6120
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8PBx9ay/FdsGngCTIywlFv4/5TKu6rlEdb8kfZ3O8X4edDDhlyBW29I/u4R83H7EEj0+F904JRsO2/cTMzC7FQ==
+X-MS-Exchange-CrossTenant-UserPrincipalName: UeSBjCPOfPFIn48zlFQbDfFvKRbOV+Qp9a2dzc2wZRGWgPOoUIm7ZOT+Mg8VT+TfGc99/wqBvj+X4pRApqOeGw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR03MB7547
-X-purgate-ID: tlsNG-ebf023/1796235946-C12DCB50-81E217CE/0/0
+X-purgate-ID: tlsNG-33051d/1796235955-6CADC4E9-D0D2F119/0/0
 X-purgate-type: clean
-X-purgate-size: 3448
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 8741
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://lore.kernel.org/xen-devel/20260727150615.1373200-1-kevin.lampis@citrix.com/
+A new sub-op MMU_PT_UPDATE_SWAP when used will do an atomic swap to set
+the new value and return the old PTE value through the req.val field.
 
-Previous discussion:
-RFC: unmap_page_range optimisation (avoiding emulation faults during VM migration)
-https://lore.kernel.org/xen-devel/16133EFF-88FF-467F-B78F-E96EB148C3A5@citrix.com/
+- The old PTE value is passed back to the guest through the req.val field
 
-This series adds a new MMU_PT_UPDATE_SWAP sub-op to the mmu_update hypercall
-which Linux can use from a new pte_get_and_clear pv-op to significantly improve
-the performance of unmap_page_range.
+If MMU_PT_UPDATE_SWAP is not set then the old behavior is preserved
+  do_mmu_update -> mod_l*_entry -> UPDATE_ENTRY -> paging_write_guest_entry
 
-A microbenchmark[1] which allocates a large number of pages and then clears
-them shows a performance increase from 1100ms to 640ms using the
-new pte_get_and_clear pv-op.
+The new MMU_PT_UPDATE_SWAP call chain looks like this
+  do_mmu_update -> mod_l*_entry -> UPDATE_ENTRY -> paging_cmpxchg_guest_entry
 
-Further profiling the microbenchmark with bpftrace[2] shows that Linux calls
-unmap_page_range() 23 times with an average execution time of 48ms
-dropping to 28ms when using the new operation.
+New feature flag XENFEAT_mmu_pt_update_swap.
 
+Signed-off-by: Kevin Lampis <kevin.lampis@citrix.com>
+---
 Changes in v7:
-- Review comments for patches 1 and 2
+- Use __copy_field_to_guest
+- Put missing newlines back in (smaller diff)
 
 Changes in v6:
-- De-duplicate code in mm.c/mm.h
-- No changes to Linux or XTF patches
+- Use l1e_get_intpte instead of accessing fields directly
+- copy_field_to_guest once at the end of the switch
+  This removes duplication but keeps type safetly
+- I didn't go all the way with passing &req.val through as uint64_t
+  I hope this is an acceptable compromise between type safety and
+  de-duplication.
+- Blank lines between declarations and statements
 
 Changes in v5:
-- New Xen patch x86: rearrange how mod_l*_entry() functions call UPDATE_ENTRY
-- New XTF patch (XTF) Add test mmu-pt-update-swap
-- Review comments
+- Add braces to the case statements
+- Move copy_to_guest to the end so it doesn't interfere
+  with things like flush_linear_pt
+- Use copy_field_to_guest instead of copy_to_guest
+- Use the raw form of __copy_field_to_guest because
+  bounds have already been checked
+- Folded x86: New feature flag XENFEAT_mmu_pt_update_swap patch
+  into this one
 
 Changes in v4:
-- Review comments
+- Refactor how mod_l*_entry() is used
+  Checking `if (!rc)` multiple times in a row is inelegant but reduces
+  the diff size. Let me know if that's not the right tradeoff here.
 
 Changes in v3:
-- Extend swap to work with l2/l3/l4 PTEs and any value not just 0
-- Other review comments
+- Do swap for l2, l3, l4
+- Allow all values not just 0
 
 Changes in v2:
 - Add a sub-op to mmu_update instead of new hypercall
-- Add Linux patch
-- Other review comments
-
-[1] microbenchmark
-#include <err.h>
-#include <sys/mman.h>
-#include <time.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <unistd.h>
-
-static uint64_t nsec(void)
-{
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (uint64_t)ts.tv_sec * 1e9 + ts.tv_nsec;
-}
-
-int main(int argc, char **argv)
-{
-    const size_t len = 1024UL * 1024 * 1024 * 4;
-    const long pagesz = sysconf(_SC_PAGESIZE);
-
-    char *p = mmap(NULL, len,
-                   PROT_READ | PROT_WRITE,
-                   MAP_PRIVATE | MAP_ANONYMOUS,
-                   -1, 0);
-    if ( p == MAP_FAILED )
-        err(1, "mmap");
-
-    /* Fault every page in */
-    for (size_t i = 0; i < len; i += pagesz)
-        p[i] = 1;
-
-    uint64_t start = nsec();
-
-    if ( madvise(p, len, MADV_DONTNEED) )
-        err(1, "madvise");
-
-    uint64_t end = nsec();
-
-    printf("MADV_DONTNEED on %zu MB took %.3f ms\n",
-           len / 1024 / 1024,
-           (end - start) / 1e6);
-
-    munmap(p, len);
-    return 0;
-}
-
-[2] bpftrace
-bpftrace -e '
-kprobe:unmap_page_range
-/comm == "a.out"/
-{
-    @start[tid] = nsecs;
-}
-
-kretprobe:unmap_page_range
-/@start[tid] && comm == "a.out"/
-{
-    $delta = nsecs - @start[tid];
-    @count = count();
-    @total = sum($delta);
-    delete(@start[tid]);
-}
-
-interval:s:10
-{
-    printf("avg call time = %d ns (%d calls)\n",
-           (@total / @count), (uint64)@count);
-    exit();
-}'
-
-Kevin Lampis (4):
-  x86: extend mod_l*_entry() to optionally return the old PTE value
-  x86: extend do_mmu_update() to support returning the old PTE value
-  (Linux) xen: Add new Xen pv-op pte_get_and_clear.
-  (XTF) Add test mmu-pt-update-swap
-
- xen/arch/x86/mm.c             | 91 +++++++++++++++++++++++++++--------
- xen/arch/x86/pv/mm.h          | 28 +++++++++--
+- Rename to "swap" instead of "clear", although only `0` is accepted
+- Remove spurious curly brace from `case PGT_l1_page_table:`
+- Restructure `case PGT_l1_page_table:` to avoid diff churn
+- Add missing `MMU_PT_UPDATE_SWAP` check for the second
+  `PGT_writable_page` block
+---
+ xen/arch/x86/mm.c             | 54 +++++++++++++++++++++++++++++++----
  xen/common/kernel.c           |  1 +
  xen/include/public/features.h |  3 ++
  xen/include/public/xen.h      |  1 +
- 5 files changed, 100 insertions(+), 24 deletions(-)
+ 4 files changed, 54 insertions(+), 5 deletions(-)
 
+diff --git a/xen/arch/x86/mm.c b/xen/arch/x86/mm.c
+index 7ee71e5cc61d..833034944dac 100644
+--- a/xen/arch/x86/mm.c
++++ b/xen/arch/x86/mm.c
+@@ -4105,6 +4105,7 @@ long do_mmu_update(
+         case MMU_NORMAL_PT_UPDATE:
+         case MMU_PT_UPDATE_PRESERVE_AD:
+         case MMU_PT_UPDATE_NO_TRANSLATE:
++        case MMU_PT_UPDATE_SWAP:
+         {
+             p2m_type_t p2mt;
+ 
+@@ -4161,42 +4162,69 @@ long do_mmu_update(
+             if ( page_lock(page) )
+             {
+                 unsigned int update_flags = 0;
++                intpte_t old_pte = 0;
+ 
+                 if ( cmd == MMU_PT_UPDATE_PRESERVE_AD )
+                      update_flags = PTE_UPDATE_PRESERVE_AD;
+                 else if ( cmd == MMU_PT_UPDATE_NO_TRANSLATE )
+                      update_flags = PTE_UPDATE_NO_TRANSLATE;
++                else if ( cmd == MMU_PT_UPDATE_SWAP )
++                     update_flags = PTE_UPDATE_SWAP;
+ 
+                 switch ( page->u.inuse.type_info & PGT_type_mask )
+                 {
+                 case PGT_l1_page_table:
++                {
++                    l1_pgentry_t ol1e = {};
++
+                     rc = mod_l1_entry(va, l1e_from_intpte(req.val), mfn,
+-                                      update_flags, v, pg_owner, NULL);
++                                      update_flags, v, pg_owner, &ol1e);
++                    old_pte = l1e_get_intpte(ol1e);
+                     break;
+ 
++                }
+                 case PGT_l2_page_table:
++                {
++                    l2_pgentry_t ol2e = {};
++
+                     if ( unlikely(pg_owner != pt_owner) )
+                         break;
++
+                     rc = mod_l2_entry(va, l2e_from_intpte(req.val), mfn,
+-                                      update_flags, v, NULL);
++                                      update_flags, v, &ol2e);
++
+                     if ( !rc )
+                         flush_linear_pt = true;
++                    old_pte = l2e_get_intpte(ol2e);
+                     break;
+ 
++                }
+                 case PGT_l3_page_table:
++                {
++                    l3_pgentry_t ol3e = {};
++
+                     if ( unlikely(pg_owner != pt_owner) )
+                         break;
++
+                     rc = mod_l3_entry(va, l3e_from_intpte(req.val), mfn,
+-                                      update_flags, v, NULL);
++                                      update_flags, v, &ol3e);
++
+                     if ( !rc )
+                         flush_linear_pt = true;
++                    old_pte = l3e_get_intpte(ol3e);
+                     break;
+ 
++                }
+                 case PGT_l4_page_table:
++                {
++                    l4_pgentry_t ol4e = {};
++
+                     if ( unlikely(pg_owner != pt_owner) )
+                         break;
++
+                     rc = mod_l4_entry(va, l4e_from_intpte(req.val), mfn,
+-                                      update_flags, v, NULL);
++                                      update_flags, v, &ol4e);
++
+                     if ( !rc )
+                         flush_linear_pt = true;
+                     if ( !rc && pt_owner->arch.pv.xpti )
+@@ -4221,19 +4249,35 @@ long do_mmu_update(
+                                      mfn) + local_in_use) )
+                             flush_root_pt_others = true;
+                     }
++                    old_pte = l4e_get_intpte(ol4e);
+                     break;
+ 
++                }
+                 case PGT_writable_page:
++                    if ( unlikely(cmd == MMU_PT_UPDATE_SWAP) )
++                    {
++                        rc = -EINVAL;
++                        break;
++                    }
+                     perfc_incr(writable_mmu_updates);
+                     paging_write_guest_entry(v, va, req.val, mfn);
+                     rc = 0;
+                     break;
+                 }
+                 page_unlock(page);
++
++                if ( !rc && cmd == MMU_PT_UPDATE_SWAP )
++                {
++                    req.val = old_pte;
++                    if ( unlikely(__copy_field_to_guest(ureqs, &req, val)) )
++                        rc = -EFAULT;
++                }
++
+                 if ( rc == -EINTR )
+                     rc = -ERESTART;
+             }
+-            else if ( get_page_type(page, PGT_writable_page) )
++            else if ( likely(cmd != MMU_PT_UPDATE_SWAP) &&
++                      get_page_type(page, PGT_writable_page) )
+             {
+                 perfc_incr(writable_mmu_updates);
+                 paging_write_guest_entry(v, va, req.val, mfn);
+diff --git a/xen/common/kernel.c b/xen/common/kernel.c
+index 499023fae6fd..dc3cd9c3321b 100644
+--- a/xen/common/kernel.c
++++ b/xen/common/kernel.c
+@@ -690,6 +690,7 @@ long do_xen_version(int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+             if ( is_pv_domain(d) )
+             {
+                 fi.submap |= (1U << XENFEAT_mmu_pt_update_preserve_ad) |
++                             (1U << XENFEAT_mmu_pt_update_swap) |
+                              (1U << XENFEAT_highmem_assist) |
+                              (1U << XENFEAT_gnttab_map_avail_bits);
+                 if ( IS_ENABLED(CONFIG_PV32) && VM_ASSIST(d, pae_extended_cr3) )
+diff --git a/xen/include/public/features.h b/xen/include/public/features.h
+index 880193094713..227f1e408e41 100644
+--- a/xen/include/public/features.h
++++ b/xen/include/public/features.h
+@@ -128,6 +128,9 @@
+  */
+ #define XENFEAT_dm_msix_all_writes        20
+ 
++/* x86: Does this Xen host support the MMU_PT_UPDATE_SWAP hypercall? */
++#define XENFEAT_mmu_pt_update_swap        21
++
+ #define XENFEAT_NR_SUBMAPS 1
+ 
+ #endif /* __XEN_PUBLIC_FEATURES_H__ */
+diff --git a/xen/include/public/xen.h b/xen/include/public/xen.h
+index 2149b8dd3808..2c403ca47ed6 100644
+--- a/xen/include/public/xen.h
++++ b/xen/include/public/xen.h
+@@ -349,6 +349,7 @@ DEFINE_XEN_GUEST_HANDLE(xen_ulong_t);
+ #define MMU_PT_UPDATE_PRESERVE_AD  2 /* atomically: *ptr = val | (*ptr&(A|D)) */
+ #define MMU_PT_UPDATE_NO_TRANSLATE 3 /* checked '*ptr = val'. ptr is MA.      */
+                                      /* val never translated.                 */
++#define MMU_PT_UPDATE_SWAP         4 /* Update and return the old value. */
+ 
+ /*
+  * MMU EXTENDED OPERATIONS
 -- 
 2.52.0
 
