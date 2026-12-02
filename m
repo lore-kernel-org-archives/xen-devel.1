@@ -2,43 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56287606A32C
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42F2606A322
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 21:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS+4WfHU
-Received: from list by lists.xenproject.org with outflank-mailman.1511095.1703569 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=LKhQqiT1
+Received: from list by lists.xenproject.org with outflank-mailman.1511113.1703579 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYrWq-0006TX-ET; Wed, 02 Dec 2026 21:06:16 +0000
+	id 1xYsBF-0004gP-IH; Wed, 02 Dec 2026 21:48:01 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1511095.1703569; Wed, 02 Dec 2026 21:06:16 +0000
+Received: by outflank-mailman (output) from mailman id 1511113.1703579; Wed, 02 Dec 2026 21:48:01 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYrWq-0006TQ-Bm; Wed, 02 Dec 2026 21:06:16 +0000
-Received: by outflank-mailman (input) for mailman id 1511095;
- Wed, 02 Dec 2026 21:06:14 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xYsBF-0004gI-Fb; Wed, 02 Dec 2026 21:48:01 +0000
+Received: by outflank-mailman (input) for mailman id 1511113;
+ Wed, 02 Dec 2026 21:48:00 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <ljs@kernel.org>) id 1xYrWo-0006TK-Lv
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 21:06:14 +0000
+ (envelope-from <mjt@tls.msk.ru>) id 1xYsBC-0004gC-OS
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 21:48:00 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYrWo-00DtPn-1e
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 22:06:14 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xYsBC-001pvG-5C
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 22:47:58 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <ljs@kernel.org>)
- id 6b108833-8faa-0a2a0a5109dd-0a2a4508ec76-10
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 22:06:13 +0100
-Received: from [172.105.4.254] (helo=tor.source.kernel.org)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <ljs@kernel.org>)
- id 6b108844-f659-0a2a45080019-ac6904fea830-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 22:06:13 +0100
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AD01261B1C;
- Wed,  2 Dec 2026 21:06:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42EDD1F0089C;
- Wed,  2 Dec 2026 21:05:56 +0000 (UTC)
+ (envelope-from <mjt@tls.msk.ru>)
+ id 6b1091c9-8faa-0a2a0a5109dd-0a2a4502bd54-36
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 22:47:57 +0100
+Received: from [212.248.84.144] (helo=isrv.corpit.ru)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <mjt@tls.msk.ru>)
+ id 6b10920c-4900-0a2a45020019-d4f854909633-3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 22:47:57 +0100
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+ by isrv.corpit.ru (Postfix) with ESMTP id 0E7921EC26E;
+ Thu, 03 Dec 2026 00:47:56 +0300 (MSK)
+Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
+ by tsrv.corpit.ru (Postfix) with ESMTP id D484D46E686;
+ Thu, 03 Dec 2026 00:47:55 +0300 (MSK)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,132 +48,124 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:Cc:Subject:References:In-Reply-To"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245571;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PS+4WfHUp8ljOXns8PqbGCG5n1Fn9HD7kETdXjFgh1D0uf8O+rV4HPaP//EQwil2f
-	 bNvwVXKTtY5ZKNsNROHupHrZxIO2wKK13gWDYM1d8fE6+nBd+o3tvNB2HH/pNTyd/t
-	 Hpc9zoUeKIHN2Z4J3XS7/7M+YVcyNc1MbHd2+v+0EGKOt2JDY8Rm7glri44aJAyauQ
-	 1K3K1zR1eVxow1bUjzGN90RYnPtU+B2lT5zETITx3BGABidi3da3LedHUT25LJMfq0
-	 vuyvLvykftM1gUyl/qtGI4tXpaRi//I4y25x9zMxF9TwI8sXueo0KD1qt66zaVL6Aw
-	 89Fhua5zosOhQ==
-Date: Wed, 2 Dec 2026 21:05:53 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axCIH8JzS6jRtFtg@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
- <axAEv-44Uw5tOsBE@gremlin>
- <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
- <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=202602 header.d=tls.msk.ru header.i="@tls.msk.ru" header.h="Date:Subject:To:Cc:References:From:In-Reply-To"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+	t=1796248076; bh=0vMdSrmT7D5DLFrnNtoqHarLqShSFPI4tOOsywOoakI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LKhQqiT1jqHPq/vz2UcVQ0iCNXNqnjm59muZOZoeSsx982vwRE4hRU3TXQ9O+Fkro
+	 gpwUTeloyu5XlCL4QBD3ckOz+hm6O4hAwhV/rMkaPKC8sG4HIKfJCk/OvkxKcihFnH
+	 TT/FzE9gO4o7+AlHOQQaVA5BDjEoc98sGVAwCKVVO2t3jJTcdNVm+aZ+42x6Q8KcMx
+	 SEC6Mdol3Qc8QvMLW40gbciPGFHAmEP/QjiUVuzXvaMpnEMgtrLieZD28CGNBnozmV
+	 Lr3DLLuewHkQYoruA/gqlNwknl0Jv+osIFbcbkhdqXL/R01ICnarleNQUqJxCL8o/T
+	 9YCCjeTDqMvxQ==
+Message-ID: <dacba9ce-4692-4393-9414-ae8f5f8b204e@tls.msk.ru>
+Date: Thu, 3 Dec 2026 00:47:55 +0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 00/21] xen queue
+To: David Woodhouse <dwmw2@infradead.org>, qemu-devel@nongnu.org
+Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
+ <peter.maydell@linaro.org>, Paul Durrant <paul@xen.org>,
+ Stefano Stabellini <sstabellini@kernel.org>,
+ Anthony PERARD <anthony@xenproject.org>,
+ "Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Marcelo Tosatti <mtosatti@redhat.com>,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
+ Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>,
+ QEMU Stable <qemu-stable@nongnu.org>
+References: <20261130143619.219423-1-dwmw2@infradead.org>
+Content-Language: en-US, ru-RU
+From: Michael Tokarev <mjt@tls.msk.ru>
+In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
-X-purgate-ID: tlsNG-c1860d/1796245573-CDB4987B-228DAD29/0/0
+X-purgate-ID: tlsNG-720697/1796248077-F27956C6-3A96EC32/0/0
 X-purgate-type: clean
-X-purgate-size: 2664
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-purgate-size: 3881
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 04:04:18PM -0500, Paul Moore wrote:
-> On Wed, Dec 2, 2026 at 11:47 AM Andrew Morton <akpm@linux-foundation.org> wrote:
-> > On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-> > > On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> > > > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> > > > >
-> > > > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > > > > policy and status files.
-> > > > >
-> > > > > The policy file only sets VMA flags and operations. The status file remaps
-> > > > > a single page, so use the PFN remap mmap action to do so.
-> > > > >
-> > > > > Acked-by: Paul Moore <paul@paul-moore.com>
-> > > > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > > > > ---
-> > > > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> > > > >  1 file changed, 11 insertions(+), 13 deletions(-)
-> > > >
-> > > > Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> > > > just merged it into the selinux/dev branch.  If you are merging this
-> > > > via another route let me know so I can drop it.
-> > >
-> > > Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-> > > you can keep this in your tree?
-> > >
-> > > Andrew?
-> >
-> > Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
-> > and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
-> > merged into selinux/dev".
-> >
-> > - assumes that the patches weren't dependent on other things in that
-> >   series
-> >
-> > - assumes that Paul doesn't lose the patch ;) Not a very trusting
-> >   soul, sorry.
-> >
-> > Traditionally when this happens I hang on to the mm.git copy until broonie
-> > says "duplicate!", just to make sure it's safe.  I'll come up with a
-> > less disruptive way of doing this check-it-didnt-get-lost thing.
->
-> I'm sure Andrew sent an email when he merged the patches into his
-> tree, but I didn't see any comments in the patchwork series saying
-> they had been picked up so I merged them last night while trying to
-> make a dent in the review backlog.  My apologies for the confusion.
->
-> Regardless, both are now in the selinux/dev branch and will be sent up
-> to Linus during the next merge window.  Please note the small tweak to
-> the selinuxfs/mmap patch's subject line.
->
-> 7826de2fcd50 selinux: convert selinuxfs mmap hooks to mmap_prepare
-> cae5ac463902 selinux: convert VMA flag tests to use vma_flags_t
+On 11/30/26 17:35, David Woodhouse wrote:
 
-LGTM and thanks very much for taking these :)
+> KVM/Xen fixes for 11.2
+> 
+> Round up a bunch of open tickets in time for the 11.2 release. As noted in
+> https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/ I
+> used AI for almost all of this. I was hoping the policy change would go in
+> first, but I'm offering these for inclusion in time for 11.2 anyway.
+> 
+> Most notably, this fixes:
+> 
+>   • CVE-2026-61403: xen_xenstore get_req() copies a full header length
+>     regardless of how much was already consumed, so a guest feeding the
+>     header in two parts overshoots req_offset and the next length
+>     calculation underflows: a guest-controlled linear heap overwrite.
+>   • CVE-2026-123069: the per-vCPU Xen timers survive ACPI ejection of
+>     their vCPU, with the freed CPUState as the callback opaque.
+>   • CVE-2026-123070: PHYSDEVOP_eoi and irq_status_query index the PIRQ
+>     tables with no bounds check (OOB read).
+>   • CVE-2026-123071: the xen-console output trim underflows when the
+>     frontend sets a small enough 'limit' — up to ~2 KiB of
+>     guest-controlled bytes written *before* the buffer.
+>   • CVE-2026-123072: xen-9p-backend re-reads the guest's ring indices
+>     after validating the request, so the iovecs can reach up to 1 MiB
+>     past the end of the ring mapping (OOB read, disclosable via Twrite).
+>   • CVE-2026-123074: grant copy segments weren't validated against the
+>     page size. I don't believe this one is guest-reachable in-tree
+>     (xen-block already bounds its segments), so this is hardening to
+>     match Xen's GNTST_bad_copy_arg.
+> 
+> ----------------------------------------------------------------
+> David Woodhouse (21):
+>        hw/xen: Fix partial request header handling in emulated XenStore
+>        i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+>        i386/xen: Free Xen vCPU timers when a vCPU is destroyed
+>        hw/xen: Publish backend features before setting state to InitWait
+>        hw/i386/kvm/xen_gnttab: Fix error handling in xen_be_gnttab_map_refs()
+>        hw/xen: Validate grant copy segments against the page size
+>        hw/i386/kvm/xen_evtchn: Validate PIRQ numbers in physdev operations
+>        hw/i386/kvm/xen_evtchn: Fix off-by-one in do_remove_pci_vector()
+>        i386/xen: Don't inject event on invalid port in qmp_xen_event_inject()
+>        hw/i386/kvm/xen_evtchn: Reuse existing backend port in find_be_port()
+>        hw/i386/kvm/xen: Don't leak gnttab handle on reset
+>        hw/i386/kvm/xen_xenstore: Apply offset before truncation in xs_append_strings()
+>        hw/char/xen_console: Fix buffer trim when size exceeds twice the limit
+>        hw/9pfs/xen-9p-backend: Use validated snapshot for request iovecs
+>        hw/9pfs/xen-9p-backend: Validate the request header size field
+>        hw/9pfs/xen-9p-backend: Validate frontend-supplied connect parameters
+>        hw/9pfs/xen-9p-backend: Close event channel handle on disconnect
+>        hw/net/xen_nic: Bound the TX and RX rings' producer index
+>        hw/xen: Bound the rep count of PIO and MMIO ioreqs
+>        hw/i386/kvm/xen_evtchn: Hold port_lock for whole of bind_pirq_op
+>        hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
+Ok.  From this list of 21 patches, which ones should *not* be picked up for
+the active qemu stable series?
 
->
-> --
-> paul-moore.com
+I'm not sure about the following:
 
---
-Cheers, Lorenzo
+  i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+  hw/xen: Publish backend features before setting state to InitWait
+  hw/i386/kvm/xen_evtchn: Hold port_lock for whole of bind_pirq_op
+  hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
+
+should anything from these 4 be picked up?
+
+The rest seems to be something which should be in current stable series.
+
+Thanks,
+
+/mjt
+
 
