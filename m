@@ -2,35 +2,35 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCB8606A329
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99306606A31A
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=JXHFVK79
-Received: from list by lists.xenproject.org with outflank-mailman.1510044.1702941 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=LdUWptwb
+Received: from list by lists.xenproject.org with outflank-mailman.1510056.1702987 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUR-0008H0-JD; Wed, 02 Dec 2026 11:27:11 +0000
+	id 1xYiUd-0002Im-O1; Wed, 02 Dec 2026 11:27:23 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510044.1702941; Wed, 02 Dec 2026 11:27:11 +0000
+Received: by outflank-mailman (output) from mailman id 1510056.1702987; Wed, 02 Dec 2026 11:27:23 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiUP-00087R-Kl; Wed, 02 Dec 2026 11:27:09 +0000
-Received: by outflank-mailman (input) for mailman id 1510044;
- Wed, 02 Dec 2026 11:26:11 +0000
+	id 1xYiUb-00026w-Bq; Wed, 02 Dec 2026 11:27:21 +0000
+Received: by outflank-mailman (input) for mailman id 1510056;
+ Wed, 02 Dec 2026 11:26:12 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiTT-0004Ed-Bx
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:11 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiTU-0004GU-1l
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:12 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiTT-00000006t0z-13MT;
+ (envelope-from <gwd@xenproject.org>) id 1xYiTT-00000006t3W-3tKT;
  Wed, 02 Dec 2026 11:26:11 +0000
 Received: from [217.155.165.12]
  (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiMF-0000000HXHL-1kAW;
- Wed, 02 Dec 2026 11:18:43 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiMr-0000000HXHL-3fiT;
+ Wed, 02 Dec 2026 11:19:22 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,19 +42,18 @@ Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=Ytvn2PPPiWBTwN//1Vz7ETLNCkOJ4KE5Ivj7OfNh1ck=; b=JXHFVK79PFRCSVQnkjaVsdAyKX
-	ha7xUz3O3N7JRjwLcvtJ/xH/L8ryuh8OR/Ob/W9jovpJSos8vRGGwLK2lb+c6z5R//qJ7At58hdI5
-	x8x8DfPYsNEG+GUA+kss/5GpG2RRecZpIt6Cg/mNm+/MrSdY5ESrAnXHRyJexaZtAkZc=;
+	bh=SPkFtm8MNLd1y5pKeaqInw0VqNzGHGYBNuwtrgLr30E=; b=LdUWptwbOuQVXbAwu0dHgJ0p+R
+	t7wql8N5BhF+rIqEAY+t4U9f0nA8MS2As+dqAVHfE/SPu2TgKrs08xtgarqapeSHkFGDveSSE5GvD
+	POs7KYsj8KU5FWo02EOjrbw8pvSEwQmUTN26lqMTJGArWbDx7uKY7Tkg92cX0/E6z3eM=;
 From: George Dunlap <gwd@xenproject.org>
 To: xen-devel@lists.xenproject.org
-Cc: Alejandro Vallejo <alejandro.vallejo@cloud.com>,
-	Jan Beulich <jbeulich@suse.com>,
+Cc: Jan Beulich <jbeulich@suse.com>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
 	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v8 16/65] x86/fpu: Pass explicit xsave areas to fpu_(f)xsave()
-Date: Wed,  2 Dec 2026 11:17:32 +0000
-Message-ID: <20261201-asi-hvm-v8-16-ccdab7ae3032@xenproject.org>
+Subject: [PATCH v8 53/65] x86: keep a per-CPU mirror of current for cross-CPU readers
+Date: Wed,  2 Dec 2026 11:18:09 +0000
+Message-ID: <20261201-asi-hvm-v8-53-ccdab7ae3032@xenproject.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
@@ -68,125 +67,117 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alejandro Vallejo <alejandro.vallejo@cloud.com>
+get_cpu_current(cpu) reads another CPU's current vCPU by dereferencing
+that CPU's stack (the cpu_info block at its top) through stack_base[].
+It is the only runtime cross-CPU consumer of a stack address: the core
+scheduling rendezvous (sched_switch_units()) and the runqueue dump use
+it.  With per-CPU mapped stacks (Address Space Isolation), and even
+more so once the stack pages have no alias in the sparse directmap
+view, another CPU's stack is not reachable from every context, so the
+value must live somewhere that is.
 
-Have the save entry point fetch the vCPU's XSAVE area once, through
-the VCPU_MAP_XSAVE_AREA() seam, and pass the resulting pointer down
-explicitly: xsave() gains an area parameter in place of its internal
-dereference, and fpu_fxsave() takes the legacy region directly.  The
-lower-level helpers no longer know where a vCPU's save area lives,
-which is the property the coming relocation of guest save areas
-relies on; the vcpu pointers become const on the way.
+Keep a per-CPU mirror of current, written by set_current() alongside
+the stack field (one extra store on context switch), plus the one
+open-coded set_current() equivalent in cpu_smpboot_alloc(), and make
+get_cpu_current() read the mirror.
 
-No functional change.
+Note that the pre-existing per_cpu(curr_vcpu) is not a substitute: it
+tracks whose register state is loaded on the hardware, which lags
+behind current across lazy idle switches, whereas the scheduler wants
+the scheduling notion of current.  The stack-embedded field remains
+authoritative for entry code, which only ever reads it on the local
+CPU.
 
-Signed-off-by: Alejandro Vallejo <alejandro.vallejo@cloud.com>
-Assisted-by: Claude Code:claude-fable-5
+Groundwork for per-CPU stack mappings: cross-CPU readers of current
+must not depend on reaching another CPU's stack once stacks are mapped
+per-CPU.
+
+Assisted-by: Claude Code:claude-opus-4-8, Claude Code:claude-opus-5-5
 Signed-off-by: George Dunlap <gwd@xenproject.org>
-
 ---
-Revived from "x86: Address Space Isolation FPU preparations" v3 patch
-10/12 (<20250110132823.24348-11-alejandro.vallejo@cloud.com>, Acked-by
-Jan Beulich; no v4 was ever posted).
-
-Changes in v5:
+Changes in v8:
 - New in this version.
 
-Changes since the previously posted version:
- - Regenerated against the eager-FPU-only tree: the entry point is now
-   vcpu_save_fpu() (vcpu_xsave_mask()/_vcpu_save_fpu() no longer
-   exist), and the mask is always XSTATE_ALL.
- - Expanded the commit message.
+Changes since previously posted version ("x86: adventures in Address Space Isolation", v2):
+- New: v2 left get_cpu_current() reading the other CPU's stack
+  through stack_base[], which the full directmap kept reachable.
 ---
- xen/arch/x86/i387.c               | 18 ++++++++++++------
- xen/arch/x86/include/asm/xstate.h |  2 +-
- xen/arch/x86/xstate.c             |  3 +--
- 3 files changed, 14 insertions(+), 9 deletions(-)
+ xen/arch/x86/domain.c              |  1 +
+ xen/arch/x86/include/asm/current.h | 15 ++++++++++++++-
+ xen/arch/x86/include/asm/smp.h     |  7 +++----
+ xen/arch/x86/smpboot.c             |  1 +
+ 4 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/xen/arch/x86/i387.c b/xen/arch/x86/i387.c
-index c6796bc97b..65491b5697 100644
---- a/xen/arch/x86/i387.c
-+++ b/xen/arch/x86/i387.c
-@@ -109,7 +109,8 @@ static inline void fpu_fxrstor(struct vcpu *v)
- /*******************************/
+diff --git a/xen/arch/x86/domain.c b/xen/arch/x86/domain.c
+index f3e393088f..1df44f6216 100644
+--- a/xen/arch/x86/domain.c
++++ b/xen/arch/x86/domain.c
+@@ -79,6 +79,7 @@
+ #endif
  
- /* Save x87 extended state */
--static inline void fpu_xsave(struct vcpu *v)
-+static inline void fpu_xsave(const struct vcpu *v,
-+                             struct xsave_struct *xsave_area)
- {
-     bool ok;
+ DEFINE_PER_CPU(struct vcpu *, curr_vcpu);
++DEFINE_PER_CPU(struct vcpu *, current_vcpu);
  
-@@ -119,15 +120,14 @@ static inline void fpu_xsave(struct vcpu *v)
-      */
-     ok = set_xcr0(v->arch.xcr0_accum | XSTATE_FP_SSE);
-     ASSERT(ok);
--    xsave(v, XSTATE_ALL);
-+    xsave(v, xsave_area, XSTATE_ALL);
-     ok = set_xcr0(v->arch.xcr0 ?: XSTATE_FP_SSE);
-     ASSERT(ok);
+ static void cf_check default_idle(void);
+ void (*pm_idle) (void) __read_mostly = default_idle;
+diff --git a/xen/arch/x86/include/asm/current.h b/xen/arch/x86/include/asm/current.h
+index 875fe41d92..0e2218c0c4 100644
+--- a/xen/arch/x86/include/asm/current.h
++++ b/xen/arch/x86/include/asm/current.h
+@@ -101,8 +101,21 @@ static inline attr_const struct cpu_info *get_cpu_info(void)
+     return get_cpu_info_from_stack(sp);
  }
  
- /* Save x87 FPU, MMX, SSE and SSE2 state */
--static inline void fpu_fxsave(struct vcpu *v)
-+static inline void fpu_fxsave(const struct vcpu *v, fpusse_t *fpu_ctxt)
- {
--    fpusse_t *fpu_ctxt = &v->arch.xsave_area->fpu_sse;
-     unsigned int fip_width = v->domain->arch.x87_fip_width;
++/*
++ * Mirror of the stack-embedded ->current_vcpu, for readers on other CPUs,
++ * which need not be able to reach this CPU's stack.  Entry code reads the
++ * stack copy.  Unlike per_cpu(curr_vcpu), which tracks whose state is loaded
++ * and lags behind current across lazy idle switches, this follows current.
++ */
++DECLARE_PER_CPU(struct vcpu *, current_vcpu);
++
+ #define get_current()         (get_cpu_info()->current_vcpu)
+-#define set_current(vcpu)     (get_cpu_info()->current_vcpu = (vcpu))
++#define set_current(v) do {                                    \
++    struct vcpu *set_current__v = (v);                          \
++                                                                \
++    this_cpu(current_vcpu) = set_current__v;                    \
++    get_cpu_info()->current_vcpu = set_current__v;              \
++} while ( 0 )
+ #define current               (get_current())
  
-     if ( fip_width != 4 )
-@@ -192,15 +192,21 @@ void vcpu_restore_fpu(struct vcpu *v)
+ #define smp_processor_id()    (get_cpu_info()->processor_id)
+diff --git a/xen/arch/x86/include/asm/smp.h b/xen/arch/x86/include/asm/smp.h
+index 8278d0b225..77c489cfe5 100644
+--- a/xen/arch/x86/include/asm/smp.h
++++ b/xen/arch/x86/include/asm/smp.h
+@@ -63,11 +63,10 @@ void set_nr_sockets(void);
+ extern cpumask_t **socket_cpumask;
+ 
+ /*
+- * To be used only while no context switch can occur on the cpu, i.e.
+- * by certain scheduling code only.
++ * To be used only for an online CPU, and while no context switch can
++ * occur on it, i.e. by certain scheduling code only.
   */
- void vcpu_save_fpu(struct vcpu *v)
- {
-+    struct xsave_struct *xsave_area;
-+
-     ASSERT(!is_idle_vcpu(v));
+-#define get_cpu_current(cpu) \
+-    (get_cpu_info_from_stack((unsigned long)stack_base[cpu])->current_vcpu)
++#define get_cpu_current(cpu) per_cpu(current_vcpu, cpu)
  
-     /* This can happen, if a paravirtualised guest OS has set its CR0.TS. */
-     clts();
+ extern unsigned int disabled_cpus;
+ extern bool unaccounted_cpus;
+diff --git a/xen/arch/x86/smpboot.c b/xen/arch/x86/smpboot.c
+index d03c19f4c0..4bd37e3c99 100644
+--- a/xen/arch/x86/smpboot.c
++++ b/xen/arch/x86/smpboot.c
+@@ -1088,6 +1088,7 @@ static int cpu_smpboot_alloc(unsigned int cpu)
+     init_shadow_spec_ctrl_state(info);
  
-+    xsave_area = VCPU_MAP_XSAVE_AREA(v);
-+
-     if ( cpu_has_xsave )
--        fpu_xsave(v);
-+        fpu_xsave(v, xsave_area);
-     else
--        fpu_fxsave(v);
-+        fpu_fxsave(v, &xsave_area->fpu_sse);
-+
-+    VCPU_UNMAP_XSAVE_AREA(v, xsave_area);
- }
+     info->current_vcpu = idle_vcpu[cpu]; /* set_current() */
++    per_cpu(current_vcpu, cpu) = idle_vcpu[cpu];
+     per_cpu(curr_vcpu, cpu) = idle_vcpu[cpu];
+     per_cpu(pgtable_vcpu, cpu) = idle_vcpu[cpu];
  
- /* Initialize FPU's context save area */
-diff --git a/xen/arch/x86/include/asm/xstate.h b/xen/arch/x86/include/asm/xstate.h
-index 0519379edb..40bb6f152e 100644
---- a/xen/arch/x86/include/asm/xstate.h
-+++ b/xen/arch/x86/include/asm/xstate.h
-@@ -95,7 +95,7 @@ uint64_t get_xcr0(void);
- void set_msr_xss(u64 xss);
- uint64_t get_msr_xss(void);
- uint64_t read_bndcfgu(void);
--void xsave(struct vcpu *v, uint64_t mask);
-+void xsave(const struct vcpu *v, struct xsave_struct *ptr, uint64_t mask);
- void xrstor(struct vcpu *v, uint64_t mask);
- void xstate_set_init(uint64_t mask);
- bool xsave_enabled(const struct vcpu *v);
-diff --git a/xen/arch/x86/xstate.c b/xen/arch/x86/xstate.c
-index 9a5d0f6a6d..6a1487e7b9 100644
---- a/xen/arch/x86/xstate.c
-+++ b/xen/arch/x86/xstate.c
-@@ -304,9 +304,8 @@ void compress_xsave_states(struct vcpu *v, const void *src, unsigned int size)
-     VCPU_UNMAP_XSAVE_AREA(v, xstate);
- }
- 
--void xsave(struct vcpu *v, uint64_t mask)
-+void xsave(const struct vcpu *v, struct xsave_struct *ptr, uint64_t mask)
- {
--    struct xsave_struct *ptr = v->arch.xsave_area;
-     uint32_t hmask = mask >> 32;
-     uint32_t lmask = mask;
-     unsigned int fip_width = v->domain->arch.x87_fip_width;
 -- 
 2.56.0
 
