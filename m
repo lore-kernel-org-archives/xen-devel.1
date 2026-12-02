@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32178606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 07:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A90D606A32C
+	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 07:24:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=SrHw0ghM
-Received: from list by lists.xenproject.org with outflank-mailman.1509410.1702028 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GkLeVs3K
+Received: from list by lists.xenproject.org with outflank-mailman.1509421.1702038 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYedO-00041P-3z; Wed, 02 Dec 2026 07:20:10 +0000
+	id 1xYegy-0004eR-Nu; Wed, 02 Dec 2026 07:23:52 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1509410.1702028; Wed, 02 Dec 2026 07:20:10 +0000
+Received: by outflank-mailman (output) from mailman id 1509421.1702038; Wed, 02 Dec 2026 07:23:52 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYedO-00041I-16; Wed, 02 Dec 2026 07:20:10 +0000
-Received: by outflank-mailman (input) for mailman id 1509410;
- Wed, 02 Dec 2026 07:20:08 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xYegy-0004eJ-J4; Wed, 02 Dec 2026 07:23:52 +0000
+Received: by outflank-mailman (input) for mailman id 1509421;
+ Wed, 02 Dec 2026 07:23:51 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xYedM-00041A-0e
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 07:20:08 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xYegx-0004eD-AT
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 07:23:51 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xYedK-00ACnL-W6
- for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 08:20:07 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xYegw-007Neo-N0
+ for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 08:23:50 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b0fc68e-bab6-0a2a0a5309dd-0a2a4504a682-42
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:20:06 +0100
-Received: from [209.85.221.49] (helo=mail-wr1-f49.google.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b0fc778-2eae-0a2a0a5409dd-0a2a4501ac1c-28
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:23:50 +0100
+Received: from [209.85.221.41] (helo=mail-wr1-f41.google.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b0fc6a6-b57f-0a2a45040019-d155dd31b54f-3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:20:06 +0100
-Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-4c84abcb549so1910690f8f.1
- for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 23:20:06 -0800 (PST)
+ id 6b0fc786-5bcc-0a2a45010019-d155dd29dd44-3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 08:23:50 +0100
+Received: by mail-wr1-f41.google.com with SMTP id
+ ffacd0b85a97d-492690dd5daso9791999f8f.1
+ for <xen-devel@lists.xenproject.org>; Tue, 01 Dec 2026 23:23:50 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6a67f281sm72344808f8f.22.2026.12.01.23.20.05
+ 5b1f17b1804b1-4bb853368d3sm1034008755e9.1.2026.12.01.23.23.49
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 01 Dec 2026 23:20:06 -0800 (PST)
+ Tue, 01 Dec 2026 23:23:49 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,67 +52,57 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796196006; x=1796800806; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796196230; x=1796801030; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4igsdgDdPdcBUdGYxdiZp6DCmphq57r7dSqpJzZKeZA=;
-        b=SrHw0ghMjZpzyIZteX50GtRuXRQS+GzxyeCTjsyoCVMQ89zUp9woXuTkuvJrO3SuiE
-         d4ZKIPrsT5alImsPyiK8tQBkWk61+DQI5XyuwUIzoGrG9u6ZPaAhs6r9DOA95sp2znOl
-         /X4ZfdLgBka4xy4jFJpFA2S+raFN3nmN/whFUdeWe/TkzNXQ+QsdFhs5G2mkkFB+tpYD
-         XEi3747wzR8js6aYms0cCLM9i22GTDpTQPWEkQgYH1LefVyCuqBStmnKFqyZnAS8IUdo
-         /KPDTbeTK5Eq4ed59ALgTnAM2+FqUuia1MoPSm8HdXt52WfT27aXClYQEcmsULiZj5PC
-         AUww==
+        bh=oqBINUnWR/Fose5FzW31hDQl9T6ysTjmVucV3ThMzbg=;
+        b=GkLeVs3KIhALoBtlOq3H7mbwcPRoIJnEoY7PtbNX1vU4nMhryVxCxBDL9O/+TGAZGL
+         B2wE88xSDw8ip5RL8Zs7P4ZmthKpXxFoFi5dJWGQ9oy6rGZYqegkT8J3YFfn2AcTxB3k
+         xn4jfYkLBltTXdMnZJmx3BrSeELgt9p1YGTRcoNMTA3U8bTf5ft3Yv1lG5bgBIwoK5F1
+         F9XBR/ABUWIWrkdJFIW/ZOkIduJeR6TDC+u439GFXQCqXD2dP8qDQy+Fuv5T7Wb7JG0o
+         odXYGXJJCNEk84k0K2Z69egZ3GqI2AAr9jZ+qwMBiQOmcgoGu4Fkigk5FE8Ch9f42vFc
+         GUpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196006; x=1796800806;
+        d=1e100.net; s=20260707; t=1796196230; x=1796801030;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4igsdgDdPdcBUdGYxdiZp6DCmphq57r7dSqpJzZKeZA=;
-        b=amhzCVs3hsPkXocbQiZL8tiVmltTwFuvyLwNrPQTpxub14BTtdRH447AGGPXsmCkKE
-         KAlrINXRKYSK4uvZWqyXwK/GDfbzci4FMaKiCSMruCugMPh8nzNj3Btno/2GqY6TOblk
-         K21D9aWJXsM3Mkanw3C/1EtFR6l37aHZgHCMbU99z0i5hJeC37Hg7z19TggHg/p+OZid
-         ckO+O6jEqhA7tb2NoEL3OJrRgeJUa4gXtVvRMW/fMIpYeleBDZzlvTjhToI0QqURze0V
-         cwQnY/WjpusFvcW00+GGMAuWJohWl7/vMomji1nt7yeIiizr/JFqYlcxSUK/jtafsSJ9
-         hbMQ==
-X-Forwarded-Encrypted: i=1; AL+hErHK3XUiVerQfohv7PkFiDckuNDFs036+F/9Cka6gIcuTII/r0AM8HxgrvvlrAo6G00zzriLL524MCM=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z+DgmGERT2lT20tShZT5YuOZl7A2/6GTRgE2RZdiqdXZPNf8lcS
-	rZrP3ksXNSZN3uE6Ef6rYj4ewZFumk/xZzpItOn9xqq29J41ELh6SccxfQFwGyCAzA==
-X-Gm-Gg: AZFdTZfKlIqy/0fB1Klapzovio82PPcFptZDn57pPodErCicgnUou+cTubtQnX7ZgoZ
-	ORTydN0GFl/RYcg9rp0g6YHJTBWL5W0YvSTqoeAJgFUGi2EpFUGigZfTl+IJZSAg1cp15I+efTU
-	zU4J1ZLZsYccbgryLE2UEc6d7cEDgKJznE71grD1GNDznnY4xOeqZFctW1XN+8CTIk2DZb2JCrW
-	o5PrFv/rawoK4+DYPJhV0Xw23SeR/d2nS5cm3Ua1y6xTu0CwmMhaDIzGKXbPZPUOUDHUd33GR7C
-	7xz5fqnr/QjgfTbWTw1aBg+mRvxmJtrK0wyfw1zXNGtjT5ssLH7V02XzNEJwDSOpU2ZYYmzF9dO
-	AJysWRureBi0gemA/Qpp/ymKGnFweHIMAtpKwxwpzDTT/u+BYseofyn6I0lx377Qkt0F8tJZJPn
-	9zngS7DNqxDXAZqh4yJlQFuiK5vaMpQj719ZtASCXgurzSAc8cUeFOwCMIa3yqb45WI7054v9WD
-	O0YBejnsXFRR4lP52KLX0mzNTBG99wCDxW5fc1zx7uoVK4mxC4+ANmBuzKptOQSdb6rWLDxXT/1
-	xYYMoj6Xl9Dc4fAAWoWUUUz4nDzWTH8uCAvlUS3lriRufuOv8Lg++lGQ6sbZzgYl13Qzi8bt9XQ
-	zAwIZnCjZvj76oRYRkb0VnBpAy9d2g8c2uqFi
-X-Received: by 2002:a05:6000:4812:b0:4a9:1b17:4f34 with SMTP id ffacd0b85a97d-4abb57f7036mr70342559f8f.50.1796196006348;
-        Tue, 01 Dec 2026 23:20:06 -0800 (PST)
-Message-ID: <237340f5-a75f-48d6-baf8-daebd8083968@suse.com>
-Date: Wed, 2 Dec 2026 08:20:05 +0100
+        bh=oqBINUnWR/Fose5FzW31hDQl9T6ysTjmVucV3ThMzbg=;
+        b=Z8ZdBXn3czqqSC+t/N8k9FRfTV4rCVTDUFdblnF71URlDZvLGD6hTzPzJ5iyvW71jo
+         n4ul25cs94tJ7yLbTvqLzYvHil3z61EEw3jylgZXXwPMcImM7wZq4KI/oB8oYXo6wq0F
+         LPtbuaSVd+luuzMAxKCfkczIczX5QP9SinEGm6+6hfLvKPiHBeGdma0REosNKhWtZh+9
+         1D7cCPv5bBEFddSXDRGk2cEqywWGiY0DLYj6wjJ8M7bS5SOJMuVcBkithjtQJfxLOnUE
+         O+LWy0+1K4HXFnvHRcEhhB+fi3iv95f0ZG2Z7LmL1ao1xsuHsBjIBtRQW5LTpHT/8o49
+         EDVw==
+X-Forwarded-Encrypted: i=1; AL+hErEETAnoAQ8k7ouXo+51XWfUgmxlfX1C51YiaDw74ykuQ+bVPh+YmOlg93xsoBGL4jz3vo260DMVB3U=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z/7MBCMY6YotN1+Wz4GblqTpgwWJKsm10qh21HOpSjfS/Ox7AT7
+	yCHsz9XeJ5tyRUPs72q8nH6un4QTHmwwNvuKSyK3GrePJKB1BZZYJbX+8k+APo7Skg==
+X-Gm-Gg: AZFdTZdMheTdkqStm988L1Q4ywQeAGBgrFzprXZKYSyqr6/r3wBhRCRVDfNFzFyWkY2
+	RQ77QU8jzUPzWM7BNGT6mYJf3ySp8tHRl22XZsd0yvRQJaI8rs/BWxJKk8ATuzC/E2vP9CHRzsj
+	AYC984bpQodzJ0MO3HomX+ttxMH3c7Pqh+Ggi4d4GtR6mTWefjAg+C4q6AVDRg5Ue+1f33Zk81R
+	Ae9DAm/sKfgDV2YiEkH4sW85v3EyKpQRZTazwuzkO7Z46/YmY5Fz3IaBMrfl0kxoKJ/4RIjGh7f
+	W1vEJHpJuoAnX01HYFQmmkcdLwO/gxOT9qGCxgcwHAs11dquDTNw0nPi7Jj79MYBfK8FRKGFcSB
+	z2fgFcE9NTxKZmL2XKKhPGnHrScPIbdvnSy4vyYiaM7/XX84jvE3BOTlSJjFviuZLJueYoud//d
+	TlKgsuNp7Pu6Q7LBVU4RUkWKm+mHUQX8sWfKrnFEdfCE8+kxc0BS6oxrJwsTQjgr/jD+ubbfKXd
+	7dMOvXvcEsvGaySlhkRFu0RxNwe6ZUn7CIlYlCjBj7vXHQyoHNBRGQ+eqnP5l47XEEV3QoPM3Ih
+	yqnTv2zQlZm8zaC++rA0/dYXFEqTQ9ZBvXFcD6SAToKcrp9QF50Z74jK4J6FbqBmw7mA1MYIbBF
+	L9k2txQ93jm381S8=
+X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr856369595e9.18.1796196230150;
+        Tue, 01 Dec 2026 23:23:50 -0800 (PST)
+Message-ID: <912c74aa-27bf-4160-8645-f5d57c0ad57b@suse.com>
+Date: Wed, 2 Dec 2026 08:23:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] xen: handle domain_shutdown() return values
-To: Mykola Kvach <xakep.amatop@gmail.com>
-Cc: Mykola Kvach <Mykola_Kvach@epam.com>,
- Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
- Bertrand Marquis <bertrand.marquis@arm.com>,
- Michal Orzel <michal.orzel@amd.com>,
- Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Teddy Astie <teddy.astie@vates.tech>, Dario Faggioli <dfaggioli@suse.com>,
- Juergen Gross <jgross@suse.com>, George Dunlap <gwd@xenproject.org>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-References: <20261120160804.230032-1-mykola_kvach@epam.com>
- <23166d22-4d96-41c0-8da5-789fdc8b3cd7@suse.com>
- <CAGeoDV9wpYtgQJvL_ajGT8eZCzCt_BVm+niCXkps2WtdqoaCaw@mail.gmail.com>
+Subject: Re: [PATCH] x86/AMD: check divisor in amd_parse_freq()
+To: Stephen Cheng <stephen.cheng@citrix.com>
+Cc: andrew.cooper3@citrix.com, roger@xenproject.org, teddy.astie@vates.tech,
+ xen-devel@lists.xenproject.org
+References: <b63a5688-6bd2-4857-9ceb-7b799e67475e@suse.com>
+ <20261202054957.165824-1-stephen.cheng@citrix.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -138,12 +128,12 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <CAGeoDV9wpYtgQJvL_ajGT8eZCzCt_BVm+niCXkps2WtdqoaCaw@mail.gmail.com>
+In-Reply-To: <20261202054957.165824-1-stephen.cheng@citrix.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-ebf023/1796196006-53EC6B50-41017D16/0/0
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-d62444/1796196230-BE4D75FD-D92E7897/0/0
 X-purgate-type: clean
-X-purgate-size: 3658
+X-purgate-size: 1050
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
@@ -151,97 +141,31 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 01.12.2026 21:21, Mykola Kvach wrote:
-> On Mon, Nov 23, 2026 at 10:19 AM Jan Beulich <jbeulich@suse.com> wrote:
->> On 20.11.2026 17:08, Mykola Kvach wrote:
->>> --- a/xen/arch/x86/compat.c
->>> +++ b/xen/arch/x86/compat.c
->>> @@ -39,14 +39,11 @@ long do_sched_op_compat(int cmd, unsigned long arg)
->>>      case SCHEDOP_shutdown:
->>>          TRACE_TIME(TRC_SCHED_SHUTDOWN,
->>>                     current->domain->domain_id, current->vcpu_id, arg);
->>> -        domain_shutdown(current->domain, (u8)arg);
->>> -        break;
->>> +        return domain_shutdown(current->domain, (u8)arg);
->>>
->>>      default:
->>>          return -ENOSYS;
->>>      }
->>> -
->>> -    return 0;
->>>  }
+On 02.12.2026 06:49, Stephen Cheng wrote:
+> On 25/11/2026 07:37, Jan Beulich wrote:
+>> --- a/xen/arch/x86/cpu/amd.c
+>> +++ b/xen/arch/x86/cpu/amd.c
+>> @@ -497,6 +497,8 @@ static unsigned int attr_const amd_parse
+>>  		break;
 >>
->> I'm not quite sure whether we ought to alter the behavior of this (very)
->> legacy hypercall. The case you mention in the description (shim) post-
->> dates this hypercall's replacement by many years.
+>>  	case 0x17 ... 0x19:
+>> +		if (!(value & 0x3fff))
+>> +			break;
+>>  		freq = ((value & 0xff) * 25 * 8) / ((value >> 8) & 0x3f);
+>>  		break;
 > 
-> I tested a cancelled suspend through the legacy hypercall with PV32
-> and PV64 test guests. Without the shim, both saw 1. With the shim,
-> they saw 0 before v2 and 1 with v2. I haven't found a released guest
-> that relies on this, so the change is only for consistency: the newer
-> sched_op already returns this value in shim mode.
+> The divisor is bits 13:8, but the 0x3fff mask also covers bits 7:0. So
+> the check is only true when both fields are 0. With bits 13:8 == 0 and
+> bits 7:0 != 0, e.g. value = 0x78, we still divide by zero.
 > 
-> If you prefer, I can drop this hunk, or limit it to passing through
-> the result for SHUTDOWN_suspend.
+> Should this be !(value & 0x3f00), or !((value >> 8) & 0x3f) to match
+> the divisor expression?
 
-Well, personally I'd prefer (as said) that this hypercall wouldn't be
-altered in behavior. Yet both here and ...
+Yes, that's how I had it first. And then came the thinko: If the low 8
+bits are clear, the calculation is pointless to do as well. Just that
+the check would have needed to be !(value & 0x3f00) || !(value & 0xff).
+Yet having an || there isn't going to be helpful, so I'll just adjust
+the mask back to what it was.
 
->>> @@ -1750,12 +1754,16 @@ void hvm_triple_fault(void)
->>>      struct vcpu *v = current;
->>>      struct domain *d = v->domain;
->>>      u8 reason = d->arch.hvm.params[HVM_PARAM_TRIPLE_FAULT_REASON];
->>> +    int rc;
->>>
->>>      gprintk(XENLOG_ERR,
->>>              "Triple fault - invoking HVM shutdown action %d\n",
->>>              reason);
->>>      vcpu_show_execution_state(v);
->>> -    domain_shutdown(d, reason);
->>> +    rc = domain_shutdown(d, reason);
->>> +    if ( unlikely(rc < 0) )
->>> +        gprintk(XENLOG_ERR, "Failed to shut down after triple fault: %d\n",
->>> +                rc);
->>>  }
->>
->> Here and ...
->>
->>> --- a/xen/common/sched/core.c
->>> +++ b/xen/common/sched/core.c
->>> @@ -1588,6 +1588,7 @@ static void cf_check domain_watchdog_timeout(void *data)
->>>       */
->>>      struct domain *d = _p((unsigned long)data & PAGE_MASK);
->>>      unsigned int id = (unsigned long)data & ~PAGE_MASK;
->>> +    int rc;
->>>
->>>      BUILD_BUG_ON(alignof(*d) < PAGE_SIZE);
->>>
->>> @@ -1595,7 +1596,10 @@ static void cf_check domain_watchdog_timeout(void *data)
->>>          return;
->>>
->>>      printk("Watchdog timer %u fired for %pd\n", id, d);
->>> -    domain_shutdown(d, SHUTDOWN_watchdog);
->>> +    rc = domain_shutdown(d, SHUTDOWN_watchdog);
->>> +    if ( unlikely(rc) )
->>> +        printk(XENLOG_G_ERR "Watchdog timer %u failed to shut down %pd: %d\n",
->>> +               id, d, rc);
->>>  }
->>
->> ... here I wonder whether we shouldn't go farther than merely logging a
->> message. If the domain can't be "shut down", maybe it should be crashed?
-> 
-> domain_shutdown() can only fail in PV shim mode, where it forwards the
-> request to L0. domain_crash() calls domain_shutdown() with
-> SHUTDOWN_crash, which uses the same forwarding. So it would be a retry,
-> not a separate fallback.
-> 
-> For the watchdog, I agree that a failed shutdown can leave the guest
-> running. But a crash would make xl use on_crash instead of
-> on_watchdog.
-> 
-> So I'd keep the log. If you still prefer a crash here, I'll add it.
-
-... here other REST maintainers will want to voice an opinion, I think.
-
-Jan
+Thanks for noticing, Jan
 
