@@ -2,35 +2,35 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A3E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D078B606A322
 	for <xen-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=33eKwkLS
-Received: from list by lists.xenproject.org with outflank-mailman.1510018.1702646 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=JK3qGnT3
+Received: from list by lists.xenproject.org with outflank-mailman.1510026.1702692 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiTV-0004Vz-Oe; Wed, 02 Dec 2026 11:26:13 +0000
+	id 1xYiTY-0005N7-PO; Wed, 02 Dec 2026 11:26:16 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1510018.1702646; Wed, 02 Dec 2026 11:26:13 +0000
+Received: by outflank-mailman (output) from mailman id 1510026.1702692; Wed, 02 Dec 2026 11:26:16 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xYiTV-0004Up-HQ; Wed, 02 Dec 2026 11:26:13 +0000
-Received: by outflank-mailman (input) for mailman id 1510018;
+	id 1xYiTY-0005Ju-7a; Wed, 02 Dec 2026 11:26:16 +0000
+Received: by outflank-mailman (input) for mailman id 1510026;
  Wed, 02 Dec 2026 11:26:10 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xYiTS-0004CH-Cr
+ (envelope-from <gwd@xenproject.org>) id 1xYiTS-0004DE-ME
  for xen-devel@lists.xenproject.org; Wed, 02 Dec 2026 11:26:10 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiTS-00000006sxT-0mwh;
+ (envelope-from <gwd@xenproject.org>) id 1xYiTS-00000006syZ-2FQJ;
  Wed, 02 Dec 2026 11:26:10 +0000
 Received: from [217.155.165.12]
  (helo=0d551c38-7d31-4f5b-9244-acc6d616ddeb.fritz.box.net)
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xYiMD-0000000HXHL-1aSX;
- Wed, 02 Dec 2026 11:18:41 +0000
+ (envelope-from <gwd@xenproject.org>) id 1xYiMV-0000000HXHL-0Gxi;
+ Wed, 02 Dec 2026 11:18:59 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,19 +42,22 @@ Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=FlX8i68BurZZbddP5JFg/suxuQm3LKHJ87QfUKq0fho=; b=33eKwkLS8b50iQ9KuDeTWdJ3cg
-	mLviI+d8SF9kaMI9cd5t2Bmhg4H3GacG9VC2U+bxNSVmjYLve+GT9C9z+SMDfifIqSUBTZr5XXEtL
-	i0a+7O3oYCrrB1Igj8levqxcjILnoAKnTWE0bLFO7/7sB3+2eHcpDq4iX15h/go96/m0=;
+	bh=b6D7wQEGV0fRSXUcVuWgr5Ntiv1Rzw7iKqUHLDvOH0M=; b=JK3qGnT3RvDx/Zm1vJWxPz0zL6
+	/B8lwHYKXQqT82LTTo4f4rF2HieeUFOGy7hsmXYloUIX59Mxa39Kzf93YEjTTa0IhUdXG2zM3f3lq
+	JJ8n/gqFKFv8dCyeTsuQfBg5/7lGE6Ta4tAMv5RTTw5AKll5qBvOornf7w0nfxevGpnY=;
 From: George Dunlap <gwd@xenproject.org>
 To: xen-devel@lists.xenproject.org
-Cc: Alejandro Vallejo <alejandro.vallejo@cloud.com>,
-	Jan Beulich <jbeulich@suse.com>,
+Cc: Jan Beulich <jbeulich@suse.com>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v8 14/65] x86/emulator: Refactor FXSAVE_AREA to use wrappers
-Date: Wed,  2 Dec 2026 11:17:30 +0000
-Message-ID: <20261201-asi-hvm-v8-14-ccdab7ae3032@xenproject.org>
+	Teddy Astie <teddy.astie@vates.tech>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Julien Grall <julien@xen.org>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Subject: [PATCH v8 31/65] x86/mm: add hooks for a sparse view of the directmap
+Date: Wed,  2 Dec 2026 11:17:47 +0000
+Message-ID: <20261201-asi-hvm-v8-31-ccdab7ae3032@xenproject.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
 References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
@@ -68,140 +71,406 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alejandro Vallejo <alejandro.vallejo@cloud.com>
+The directmap maps all of RAM, and every root page-table carries it,
+so while any guest context runs, all guest memory is reachable from
+Xen's address space.  For ASI, guest contexts are to run on a sparse
+view of the directmap which maps only what Xen must reach through it
+at all times, leaving guest memory to transient mappings
+(map_domain_page()).
 
-The FXSAVE/FXRSTOR emulation scratch buffer is the calling vCPU's own
-XSAVE area, reached today through a raw pointer dereference.  Route it
-through the VCPU_MAP_XSAVE_AREA()/VCPU_UNMAP_XSAVE_AREA() seam
-instead, so the buffer keeps working when guest XSAVE areas move
-behind per-vCPU mappings.  This path always operates on `current`, for
-which the map has a fastpath; the unmap is a no-op outside Xen builds.
+A later patch builds such a sparse view alongside the full directmap,
+once the boot allocator has handed its memory to the heap.  It is then
+kept in step:
 
-The macro pair is named MAP_FXSAVE_AREA()/UNMAP_FXSAVE_AREA() rather
-than keeping the bare FXSAVE_AREA name, so that the mapping operation
-is visible at the use sites.
+ - xenheap allocations are added, and taken out again before the pages
+   are freed.  If that fails the pages stay mapped, and are leaked with
+   a warning rather than reused;
+ - memory handed to the heap later (boot modules, .init) is taken out,
+   and is not handed over if that fails;
+ - a PV dom0's initrd, assigned to dom0 in place, is taken out;
+ - page-tables from the boot allocator, which the sparse view maps with
+   every other boot-time allocation, are taken out when idle_pg_table's
+   hierarchy frees them, and are not freed if that fails, so that the
+   sparse view never keeps a page the heap may hand out;
+ - changes to the full directmap through map_pages_to_xen() and
+   modify_xen_mappings() are mirrored.  After boot, map_pages_to_xen()
+   maps into the directmap only memory Xen keeps (stack guard and shadow
+   stack pages, firmware tables); memory hot-add maps the new range into
+   the full directmap only, so that the sparse view never needs
+   page-table pages for it.
 
-blk_fxsave() saves directly into the caller's buffer when it is large
-enough, so it needs a second variable: the save destination and the
-mapped area are not the same pointer, and only the latter may be
-handed to the unmap.
+Add a hook at each of these points, and one where the view is to be
+built; x86's are stubs in a new asm/sparse-directmap.h.  map_pages_in()
+and modify_mappings_in() are no longer static: memory hot-add calls
+map_pages_in() on idle_pg_table, and the sparse view will use both.
 
-Signed-off-by: Alejandro Vallejo <alejandro.vallejo@cloud.com>
-Assisted-by: Claude Code:claude-fable-5, Claude Code:claude-opus-5-5
+Common code gains four hooks for this, arch_heap_pages_init(),
+arch_xenheap_needs_scrub() and arch_xenheap_pages_{alloc,free}(), no-ops
+until an architecture implements them.  A failed
+arch_xenheap_pages_alloc() may have mapped part of the pages:
+alloc_xenheap_pages() then takes them out through
+arch_xenheap_pages_free(), as a free would, before freeing them, and
+leaks them if that fails too.
+
+alloc_xenheap_pages() accepts pages still awaiting scrubbing
+(MEMF_no_scrub).  That is harmless while the directmap maps all memory
+anyway, but the sparse view would make such a page's contents, a dying
+domain's data for instance, reachable from every context on it until
+overwritten.  With a sparse view configured, arch_xenheap_needs_scrub()
+makes xenheap allocations scrub those pages first, as domain heap
+allocations do; clean pages need nothing extra.
+
+arch_mfns_in_directmap() says whether an MFN range is reachable through
+the directmap; it now answers for every context, so false once a sparse
+view is configured.  Its one caller, init_node_heap(), then keeps a NUMA
+node's heap metadata in the xenheap instead of carving it out of the
+node's memory through the directmap: carved out of a range handed to the
+heap, it would be left out of the sparse view, which every heap
+allocation needs it in.
+
+The hooks for now are just stubs.  No functional change.
+
+Assisted-by: Claude Code:claude-opus-5-5
 Signed-off-by: George Dunlap <gwd@xenproject.org>
-
 ---
-Revived from "x86: Address Space Isolation FPU preparations" v3 patch
-08/12 (<20250110132823.24348-9-alejandro.vallejo@cloud.com>, Acked-by
-Jan Beulich modulo the rename below; no v4 was ever posted).
-
 Changes in v5:
-- New in this version.
-
-Changes since the previously posted version:
- - Renamed FXSAVE_AREA to MAP_FXSAVE_AREA(), as requested by Jan
-   Beulich on the original thread ("the existing macro better would be
-   adjusted to become MAP_FXSAVE_AREA()"), making the map operation
-   visible at the use sites.
- - Introduced the separate save-destination variable in blk_fxsave().
-   The original unmapped `fxsr` after that variable had been
-   repointed at the caller's buffer, so the unmap received a pointer
-   that was never mapped.  Harmless while the unmap was a stub, but a
-   latent bug, and exactly the class of mistake Jan predicted in the
-   message quoted above when he objected to the mapping being
-   invisible at the use sites.
- - Reworded the commit message.
- - Unmap before raising #GP for a reserved MXCSR bit in blk_fxrstor:
-   generate_exception_if() leaves through the done: label, past the
-   unmap.
+- New in this version, split out of "x86/mm: build and maintain a sparse
+  view of the directmap".
 ---
- xen/arch/x86/x86_emulate/blk.c | 36 +++++++++++++++++++++++-----------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+ xen/arch/x86/include/asm/mm.h               | 12 +++++-
+ xen/arch/x86/include/asm/sparse-directmap.h | 30 +++++++++++++++
+ xen/arch/x86/mm.c                           | 30 ++++++++++++---
+ xen/arch/x86/pv/dom0_build.c                |  4 ++
+ xen/arch/x86/setup.c                        |  4 ++
+ xen/arch/x86/x86_64/mm.c                    | 10 ++++-
+ xen/common/page_alloc.c                     | 41 ++++++++++++++++++++-
+ xen/include/xen/mm.h                        | 21 +++++++++++
+ 8 files changed, 142 insertions(+), 10 deletions(-)
+ create mode 100644 xen/arch/x86/include/asm/sparse-directmap.h
 
-diff --git a/xen/arch/x86/x86_emulate/blk.c b/xen/arch/x86/x86_emulate/blk.c
-index 9fddf649ee..b3055c8084 100644
---- a/xen/arch/x86/x86_emulate/blk.c
-+++ b/xen/arch/x86/x86_emulate/blk.c
-@@ -11,9 +11,12 @@
-     !defined(X86EMUL_NO_SIMD)
- # ifdef __XEN__
- #  include <asm/xstate.h>
--#  define FXSAVE_AREA ((void *)&current->arch.xsave_area->fpu_sse)
-+/* Has a fastpath for `current`, so there's no actual map */
-+#  define MAP_FXSAVE_AREA() ((void *)VCPU_MAP_XSAVE_AREA(current))
-+#  define UNMAP_FXSAVE_AREA(x) VCPU_UNMAP_XSAVE_AREA(current, x)
- # else
--#  define FXSAVE_AREA get_fpu_save_area()
-+#  define MAP_FXSAVE_AREA() get_fpu_save_area()
-+#  define UNMAP_FXSAVE_AREA(x) ((void)(x))
- # endif
- #endif
+diff --git a/xen/arch/x86/include/asm/mm.h b/xen/arch/x86/include/asm/mm.h
+index 747484151f..80a3abc5ec 100644
+--- a/xen/arch/x86/include/asm/mm.h
++++ b/xen/arch/x86/include/asm/mm.h
+@@ -7,6 +7,7 @@
+ #include <xen/rwlock.h>
+ #include <asm/io.h>
+ #include <asm/page.h>
++#include <asm/sparse-directmap.h>
+ #include <asm/uaccess.h>
  
-@@ -254,7 +257,7 @@ int x86_emul_blk(
+ /*
+@@ -599,6 +600,11 @@ mfn_t alloc_xen_pagetable(void);
+ void free_xen_pagetable(mfn_t mfn);
+ void *alloc_mapped_pagetable(mfn_t *pmfn);
  
-     case blk_fxrstor:
-     {
--        struct x86_fxsr *fxsr = FXSAVE_AREA;
-+        struct x86_fxsr *fxsr = MAP_FXSAVE_AREA();
- 
-         ASSERT(!data);
-         ASSERT(bytes == sizeof(*fxsr));
-@@ -277,18 +280,26 @@ int x86_emul_blk(
-                               (unsigned int)offsetof(struct x86_fxsr, rsvd)));
-         memset(fxsr->rsvd, 0, sizeof(*fxsr) - offsetof(struct x86_fxsr, rsvd));
- 
--        generate_exception_if(fxsr->mxcsr & ~mxcsr_mask, X86_EXC_GP, 0);
-+        if ( fxsr->mxcsr & ~mxcsr_mask )
-+        {
-+            UNMAP_FXSAVE_AREA(fxsr);
-+            generate_exception(X86_EXC_GP, 0);
-+        }
- 
-         if ( s->rex_prefix & REX_W )
-             asm volatile ( "fxrstorq %0" :: "m" (*fxsr) );
-         else
-             asm volatile ( "fxrstor %0" :: "m" (*fxsr) );
++int map_pages_in(l4_pgentry_t *root, unsigned long virt, mfn_t mfn,
++                 unsigned long nr_mfns, pte_attr_t flags);
++int modify_mappings_in(l4_pgentry_t *root, unsigned long s, unsigned long e,
++                       pte_attr_t nf);
 +
-+        UNMAP_FXSAVE_AREA(fxsr);
+ int __sync_local_execstate(void);
+ 
+ /* Arch-specific portion of memory_op hypercall. */
+@@ -665,12 +671,16 @@ void write_32bit_pse_identmap(uint32_t *l2);
+ 
+ /*
+  * x86 maps part of physical memory via the directmap region.
+- * Return whether the range of MFN falls in the directmap region.
++ * Return whether the range of MFN falls in the directmap region in every
++ * context: never, with a sparse directmap view configured.
+  */
+ static inline bool arch_mfns_in_directmap(unsigned long mfn, unsigned long nr)
+ {
+     unsigned long eva = min(DIRECTMAP_VIRT_END, HYPERVISOR_VIRT_END);
+ 
++    if ( sparse_dmap_configured() )
++        return false;
 +
-         break;
+     return (mfn + nr) <= (virt_to_mfn(eva - 1) + 1);
+ }
+ 
+diff --git a/xen/arch/x86/include/asm/sparse-directmap.h b/xen/arch/x86/include/asm/sparse-directmap.h
+new file mode 100644
+index 0000000000..53747a98ad
+--- /dev/null
++++ b/xen/arch/x86/include/asm/sparse-directmap.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef X86_SPARSE_DIRECTMAP_H
++#define X86_SPARSE_DIRECTMAP_H
++
++#include <xen/mm-frame.h>
++#include <xen/mm-types.h>
++#include <asm/page.h>
++
++static inline bool sparse_dmap_configured(void) { return false; }
++static inline void sparse_dmap_init(void) {}
++static inline int sparse_dmap_mirror_map(unsigned long virt, mfn_t mfn,
++                                         unsigned long nr, pte_attr_t flags)
++{
++    return 0;
++}
++static inline int sparse_dmap_mirror_modify(unsigned long s, unsigned long e,
++                                            pte_attr_t nf)
++{
++    return 0;
++}
++static inline int sparse_dmap_remove(mfn_t mfn, unsigned long nr)
++{
++    return 0;
++}
++static inline int sparse_dmap_drop_pagetable(mfn_t mfn)
++{
++    return 0;
++}
++
++#endif /* X86_SPARSE_DIRECTMAP_H */
+diff --git a/xen/arch/x86/mm.c b/xen/arch/x86/mm.c
+index 20e626337c..46bdc3c6cb 100644
+--- a/xen/arch/x86/mm.c
++++ b/xen/arch/x86/mm.c
+@@ -128,6 +128,7 @@
+ #include <asm/setup.h>
+ #include <asm/shadow.h>
+ #include <asm/shared.h>
++#include <asm/sparse-directmap.h>
+ #include <asm/trampoline.h>
+ #include <asm/traps.h>
+ #include <asm/x86_emulate.h>
+@@ -5442,10 +5443,17 @@ mfn_t xen_map_to_mfn(unsigned long va)
+ 
+ /*
+  * Free a page-table page that the hierarchy rooted at @root has stopped
+- * using.
++ * using.  One of idle_pg_table's may be in the sparse directmap view: it is
++ * taken out first, under the sparse view's L3 lock inside an L3 lock of
++ * idle_pg_table's hierarchy (the only order in which the two nest), and
++ * kept if that fails.  The sparse view's own page-tables are not in it, and
++ * are freed directly: the caller may hold the sparse view's L3 lock.
+  */
+ static void free_pagetable_in(const l4_pgentry_t *root, mfn_t mfn)
+ {
++    if ( root == idle_pg_table && sparse_dmap_drop_pagetable(mfn) )
++        return;
++
+     free_xen_pagetable(mfn);
+ }
+ 
+@@ -5453,7 +5461,7 @@ static void free_pagetable_in(const l4_pgentry_t *root, mfn_t mfn)
+  * map_pages_to_xen() in the hierarchy rooted at @root: idle_pg_table's, or
+  * another hierarchy sharing its virtual addresses.
+  */
+-static int map_pages_in(
++int map_pages_in(
+     l4_pgentry_t *root,
+     unsigned long virt,
+     mfn_t mfn,
+@@ -5865,7 +5873,12 @@ int map_pages_to_xen(
+     unsigned long nr_mfns,
+     pte_attr_t flags)
+ {
+-    return map_pages_in(idle_pg_table, virt, mfn, nr_mfns, flags);
++    int rc = map_pages_in(idle_pg_table, virt, mfn, nr_mfns, flags);
++
++    if ( !rc )
++        rc = sparse_dmap_mirror_map(virt, mfn, nr_mfns, flags);
++
++    return rc;
+ }
+ 
+ int __init populate_pt_range(unsigned long virt, unsigned long nr_mfns)
+@@ -5888,8 +5901,8 @@ int __init populate_pt_range(unsigned long virt, unsigned long nr_mfns)
+  * modify_mappings_in() does so in the hierarchy rooted at @root, as
+  * map_pages_in() does.
+  */
+-static int modify_mappings_in(l4_pgentry_t *root, unsigned long s,
+-                              unsigned long e, pte_attr_t nf)
++int modify_mappings_in(l4_pgentry_t *root, unsigned long s,
++                       unsigned long e, pte_attr_t nf)
+ {
+     bool locking = system_state > SYS_STATE_boot;
+     l3_pgentry_t *pl3e = NULL;
+@@ -6169,7 +6182,12 @@ static int modify_mappings_in(l4_pgentry_t *root, unsigned long s,
+ 
+ int modify_xen_mappings(unsigned long s, unsigned long e, pte_attr_t nf)
+ {
+-    return modify_mappings_in(idle_pg_table, s, e, nf);
++    int rc = modify_mappings_in(idle_pg_table, s, e, nf);
++
++    if ( !rc )
++        rc = sparse_dmap_mirror_modify(s, e, nf);
++
++    return rc;
+ }
+ 
+ int destroy_xen_mappings(unsigned long s, unsigned long e)
+diff --git a/xen/arch/x86/pv/dom0_build.c b/xen/arch/x86/pv/dom0_build.c
+index 2296eab68c..5236206863 100644
+--- a/xen/arch/x86/pv/dom0_build.c
++++ b/xen/arch/x86/pv/dom0_build.c
+@@ -22,6 +22,7 @@
+ #include <asm/pv/mm.h>
+ #include <asm/setup.h>
+ #include <asm/shadow.h>
++#include <asm/sparse-directmap.h>
+ 
+ /* Allow ring-3 access in long mode as guest cannot use ring 1 ... */
+ #define BASE_PROT (_PAGE_PRESENT|_PAGE_RW|_PAGE_ACCESSED|_PAGE_USER)
+@@ -650,6 +651,9 @@ static int __init dom0_construct(const struct boot_domain *bd)
+         {
+             if ( assign_pages(mfn_to_page(_mfn(initrd_mfn)), count, d, 0) )
+                 BUG();
++            /* The initrd is dom0's now: out of the sparse directmap. */
++            if ( sparse_dmap_remove(_mfn(initrd_mfn), PFN_UP(initrd_len)) )
++                panic("Cannot unmap dom0's initrd\n");
+             /*
+              * We have mapped the initrd directly into dom0, and assigned the
+              * pages. Tell the boot_module handling that we've freed it, so the
+diff --git a/xen/arch/x86/setup.c b/xen/arch/x86/setup.c
+index 17f4f9de4f..b71c42263e 100644
+--- a/xen/arch/x86/setup.c
++++ b/xen/arch/x86/setup.c
+@@ -55,6 +55,7 @@
+ #include <asm/spec_ctrl.h>
+ #include <asm/stubs.h>
+ #include <asm/tboot.h>
++#include <asm/sparse-directmap.h>
+ #include <asm/trampoline.h>
+ #include <asm/traps.h>
+ 
+@@ -1938,6 +1939,9 @@ void asmlinkage __init noreturn __start_xen(void)
+         }
      }
  
-     case blk_fxsave:
++    /* The heap now has all memory, and page-tables come from it. */
++    sparse_dmap_init();
++
+     bsp_stack = cpu_alloc_stack(0); /* Needs to know IDT vs FRED */
+     if ( !bsp_stack )
+         panic("No memory for BSP stack\n");
+diff --git a/xen/arch/x86/x86_64/mm.c b/xen/arch/x86/x86_64/mm.c
+index 7b04537066..c5d9dd64a3 100644
+--- a/xen/arch/x86/x86_64/mm.c
++++ b/xen/arch/x86/x86_64/mm.c
+@@ -1231,8 +1231,14 @@ int memory_add(unsigned long spfn, unsigned long epfn, unsigned int pxm)
+     i = virt_to_mfn(HYPERVISOR_VIRT_END - 1) + 1;
+     if ( spfn < i )
      {
--        struct x86_fxsr *fxsr = FXSAVE_AREA;
-+        struct x86_fxsr *fxsr = MAP_FXSAVE_AREA();
-+        struct x86_fxsr *dst = fxsr;
- 
-         ASSERT(!data);
-         ASSERT(bytes == sizeof(*fxsr));
-@@ -296,17 +307,20 @@ int x86_emul_blk(
- 
-         if ( s->op_bytes < sizeof(*fxsr) )
-             /* Don't chance consuming uninitialized data. */
--            memset(fxsr, 0, s->op_bytes);
-+            memset(dst, 0, s->op_bytes);
-         else
--            fxsr = ptr;
-+            dst = ptr;
- 
-         if ( s->rex_prefix & REX_W )
--            asm volatile ( "fxsaveq %0" : "=m" (*fxsr) );
-+            asm volatile ( "fxsaveq %0" : "=m" (*dst) );
-         else
--            asm volatile ( "fxsave %0" : "=m" (*fxsr) );
-+            asm volatile ( "fxsave %0" : "=m" (*dst) );
-+
-+        if ( dst != ptr ) /* i.e. s->op_bytes < sizeof(*fxsr) */
-+            memcpy(ptr, dst, s->op_bytes);
-+
-+        UNMAP_FXSAVE_AREA(fxsr);
- 
--        if ( fxsr != ptr ) /* i.e. s->op_bytes < sizeof(*fxsr) */
--            memcpy(ptr, fxsr, s->op_bytes);
-         break;
+-        ret = map_pages_to_xen((unsigned long)mfn_to_virt(spfn), _mfn(spfn),
+-                               min(epfn, i) - spfn, PAGE_HYPERVISOR);
++        /*
++         * Into the full directmap only, not a sparse directmap view: the
++         * frame table and M2P carved from the start of the range are
++         * reached through their own mappings, and the rest goes to the
++         * heap, which the sparse view leaves out.
++         */
++        ret = map_pages_in(idle_pg_table, (unsigned long)mfn_to_virt(spfn),
++                           _mfn(spfn), min(epfn, i) - spfn, PAGE_HYPERVISOR);
+         if ( ret )
+             goto destroy_directmap;
      }
+diff --git a/xen/common/page_alloc.c b/xen/common/page_alloc.c
+index 56df17ea6c..9f1b798c73 100644
+--- a/xen/common/page_alloc.c
++++ b/xen/common/page_alloc.c
+@@ -1972,6 +1972,9 @@ static void init_heap_pages(
+     unsigned long i;
+     bool need_scrub = scrub_debug;
  
++    if ( !arch_heap_pages_init(page_to_mfn(pg), nr_pages) )
++        return;
++
+     /*
+      * Keep MFN 0 away from the buddy allocator to avoid crossing zone
+      * boundary when merging two buddies.
+@@ -2541,10 +2544,33 @@ void *alloc_xenheap_pages(unsigned int order, unsigned int memflags)
+     if ( !(memflags >> _MEMF_bits) )
+         memflags |= MEMF_bits(xenheap_bits);
+ 
+-    pg = alloc_domheap_pages(NULL, order, memflags | MEMF_no_scrub);
++    /*
++     * Pages still awaiting scrubbing may do as xenheap pages: the directmap
++     * maps them anyway.  Not so if an arch's sparse directmap view makes them
++     * reachable where the rest of the heap's memory is not.
++     */
++    if ( !arch_xenheap_needs_scrub() )
++        memflags |= MEMF_no_scrub;
++
++    pg = alloc_domheap_pages(NULL, order, memflags);
+     if ( unlikely(pg == NULL) )
+         return NULL;
+ 
++    if ( arch_xenheap_pages_alloc(page_to_mfn(pg), order) )
++    {
++        /*
++         * The hook may have mapped part of the pages before failing: take
++         * them out again as a free would, and leak them if that fails too.
++         */
++        if ( arch_xenheap_pages_free(page_to_mfn(pg), order) )
++            printk(XENLOG_WARNING
++                   "Leaking xenheap pages %"PRI_mfn"+%u: still mapped\n",
++                   mfn_x(page_to_mfn(pg)), 1U << order);
++        else
++            free_domheap_pages(pg, order);
++        return NULL;
++    }
++
+     for ( i = 0; i < (1u << order); i++ )
+         pg[i].count_info |= PGC_xen_heap;
+ 
+@@ -2563,6 +2589,19 @@ void free_xenheap_pages(void *v, unsigned int order)
+ 
+     pg = virt_to_page(v);
+ 
++    /*
++     * If the pages cannot be taken out of an arch's sparse directmap view,
++     * they may remain reachable through it: leak them rather than hand them
++     * out.
++     */
++    if ( arch_xenheap_pages_free(page_to_mfn(pg), order) )
++    {
++        printk(XENLOG_WARNING
++               "Leaking xenheap pages %"PRI_mfn"+%u: still mapped\n",
++               mfn_x(page_to_mfn(pg)), 1U << order);
++        return;
++    }
++
+     for ( i = 0; i < (1u << order); i++ )
+         pg[i].count_info &= ~PGC_xen_heap;
+ 
+diff --git a/xen/include/xen/mm.h b/xen/include/xen/mm.h
+index 8f4bba9491..f9cf7d39c7 100644
+--- a/xen/include/xen/mm.h
++++ b/xen/include/xen/mm.h
+@@ -94,6 +94,27 @@ bool scrub_free_pages(void);
+ #define alloc_xenheap_page() (alloc_xenheap_pages(0,0))
+ #define free_xenheap_page(v) (free_xenheap_pages(v,0))
+ 
++/*
++ * Hooks for an architecture keeping a second, sparse view of its directmap,
++ * which maps the xenheap but not the rest of the heap's memory.
++ */
++static inline bool arch_heap_pages_init(mfn_t mfn, unsigned long nr)
++{
++    return true;
++}
++static inline bool arch_xenheap_needs_scrub(void)
++{
++    return false;
++}
++static inline int arch_xenheap_pages_alloc(mfn_t mfn, unsigned int order)
++{
++    return 0;
++}
++static inline int arch_xenheap_pages_free(mfn_t mfn, unsigned int order)
++{
++    return 0;
++}
++
+ /* Free an allocation, and zero the pointer to it. */
+ #define FREE_XENHEAP_PAGES(p, o) do { \
+     void *_ptr_ = (p);                \
 -- 
 2.56.0
 
