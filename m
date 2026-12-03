@@ -2,43 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE42606A32C
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 12:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA539606A322
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 13:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=tklengyel.com header.i=@tklengyel.com header.a=rsa-sha256 header.s=zmail header.b=jv3GOSkY
-Received: from list by lists.xenproject.org with outflank-mailman.1512357.1704539 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=EMT4V5C9
+Received: from list by lists.xenproject.org with outflank-mailman.1512395.1704547 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ6Nv-0006GS-5s; Thu, 03 Dec 2026 12:58:03 +0000
+	id 1xZ6Ud-0007xA-UK; Thu, 03 Dec 2026 13:04:59 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1512357.1704539; Thu, 03 Dec 2026 12:58:03 +0000
+Received: by outflank-mailman (output) from mailman id 1512395.1704547; Thu, 03 Dec 2026 13:04:59 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ6Nv-0006GL-34; Thu, 03 Dec 2026 12:58:03 +0000
-Received: by outflank-mailman (input) for mailman id 1512357;
- Thu, 03 Dec 2026 12:58:01 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <tamas@tklengyel.com>) id 1xZ6Nt-0006GF-FS
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 12:58:01 +0000
+	id 1xZ6Ud-0007x3-Rd; Thu, 03 Dec 2026 13:04:59 +0000
+Received: by outflank-mailman (input) for mailman id 1512395;
+ Thu, 03 Dec 2026 13:04:58 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23c01c7470005c1a@swg.vates.tech>)
+ id 1xZ6Uc-0007ww-2v
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 13:04:58 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZ6Ns-003chr-Ca
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 13:58:00 +0100
-Received: from [10.42.69.12] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <tamas@tklengyel.com>)
- id 6b116750-e002-0a2a0a5209dd-0a2a450c9208-24
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 13:58:00 +0100
-Received: from [165.173.182.112] (helo=sender5-pp-f112.zoho.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <tamas@tklengyel.com>)
- id 6b116756-f479-0a2a450c0019-a5adb670a8fc-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 13:57:59 +0100
-Received: by smtp.zohomail.com with SMTPS id 179630267362678.39818860034188;
- Thu, 3 Dec 2026 04:57:53 -0800 (PST)
-Received: by mail-oi1-f177.google.com with SMTP id
- 5614622812f47-57297329b3eso7204546b6e.0
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 04:57:53 -0800 (PST)
+ id 1xZ6Ub-00CB2e-0I
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 14:04:57 +0100
+Received: from [10.42.69.1] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23c01c7470005c1a@swg.vates.tech>)
+ id 6b1168f5-bab6-0a2a0a5309dd-0a2a4501e18c-12
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 14:04:56 +0100
+Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23c01c7470005c1a@swg.vates.tech>)
+ id 6b1168f8-5bcc-0a2a45010019-b9ff1c12b6d9-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 14:04:56 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a23c01c7470005c1a.002 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Thu, 03 Dec 2026 13:04:39 +0000
+Received: from [192.168.0.230] (88-164-48-32.subs.proxad.net [88.164.48.32])
+ (Authenticated sender: thomas.odin@vates.tech)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 732B181FBF;
+ Thu,  3 Dec 2026 14:04:31 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,84 +53,165 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=zmail header.d=tklengyel.com header.i="@tklengyel.com" header.h="Content-Type:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Subject:To"
-ARC-Seal: i=1; a=rsa-sha256; t=1796302675; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=kw7EHz8aizmr48o0kfCox8Yxz2Jgnb7VpjZOtCaTRf6RP6xV+fC+bUIbq8bxC902NFV+IVDtfiqAy+iwkjn3L6g7533bvSAvHTUmiAqv6YSPEG7zc7Dom7Y8KY/cdqRFd4CbmJweIg+tBzX0Zy2vZ+SGzy99drt1DLfZfl8mGzk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796302675; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=D0KxOb/CGNYcO1tyeENpk2n8LncDtbpMiisU4jEArQQ=; 
-	b=iqFsH8Ish0qGApXSNC345eXbaCENGKItrpv1siDN//KkY8rEXAk42ZmLj+XQ3E1/mqEUCWrT0UsQmRhG75X6RvxsBkM8TDB4M/nSERtry3ZzxKgLmbFhEcyO0igy3JkN0tGaIT+CBSDOJIZdTUoIKnzPrpnFinCVga8Ub5ub0vc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=tklengyel.com;
-	spf=pass  smtp.mailfrom=tamas@tklengyel.com;
-	dmarc=pass header.from=<tamas@tklengyel.com>
-DKIM-Signature: a=rsa-sha256; b=jv3GOSkY3rZPrUCXIm3nQiVhk7N5DQmbIUNWOt2kHcdg7lNNr8dfTJrA16nABfLNjQiMJXnzmFnpP3w1XMZ+407yOjYCDznqK02Cvw2J2vmZep75D/C831dfGHAL8sNT1DDOf2HRfmPwiiPPh4U7EGM6zb0ItbaG2kjZLqfAw6M=; c=relaxed/relaxed; s=zmail; d=tklengyel.com; v=1; bh=D0KxOb/CGNYcO1tyeENpk2n8LncDtbpMiisU4jEArQQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-X-Gm-Message-State: APuU4Z9ezXNlRVQDxBbxKgNEDU6chRYj6uONhmw9D6pHnnqDax8N3KhA
-	MIgcrkHaR5ZvxGyriB4JB4mo1Wy9cbWAVIxOlaPZOpK05d8b/LVrhW17998ulOmV9hzWSVXCALi
-	MppAmb2UHNbIW155J3x9IbqswwkRF+/8=
-X-Received: by 2002:a05:6808:1711:b0:568:e5f:5dbe with SMTP id
- 5614622812f47-57a0d0ee5b6mr41954544b6e.61.1796302672691; Thu, 03 Dec 2026
- 04:57:52 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=62XjdEnRe6qrxiM/BjJ3G8YXiNl9HQVAFOmIx7WxRO0=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
+ b=EMT4V5C9Q9xLndqU9agsRjEcVxcWwqMPTt3fMKfdEcOc62bYBZUZllc1trssJPWDC+stsihi6
+ YXiurUQGlxu6N3qDaLo26WWpTT8d+zm/w17fPZhZrheh4MSLe4gkyMggmhT5Iwe+fwfpSZ5y3fY
+ rgYXCJivLRw1oKi4CwOW697QxHok93pr8Zxfpsle/MxqwUcJJbYLNu7sArGZVB4AoKUH8UqRtw/
+ dhIM4PNgBgGcdMJg52g8B/DAMBw1MIpUsKKUxrPdbsf7K0Sn5JohPxQi4dPTIBBC6iIYVuvBRsU
+ Zb3cjbGSID2TT4OLc9a70L0fDMMZOWYaaUtG47gT2T/w==
+X-Zone-Loop: 2b69d593fc6198730499e0dca7d62a36059e37b3f69f
+x-campaign-type: default
+x-transaction-id: dbf635cf-afaf-4801-8913-92376b972465
+x-swg-uid: 01-543d7206-57b4-4d3b-925d-81f02a56cae1
+X-Mailer: Sweego
+Message-ID:
+ <1796303079.8631fc262581453bbf619ec5b2062170.1a23c01c7470005c1a@vates.tech>
+x-swg-bid: 1796303079.8631fc262581453bbf619ec5b2062170.1a23c01c7470005c1a
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+Date: Thu, 3 Dec 2026 14:04:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <1ea6d02b-8fba-4b1e-969c-033d6a7be233@suse.com> <4d0b59f9-2a50-4ec8-9a0d-fb427cb57421@suse.com>
-In-Reply-To: <4d0b59f9-2a50-4ec8-9a0d-fb427cb57421@suse.com>
-From: Tamas K Lengyel <tamas@tklengyel.com>
-Date: Thu, 3 Dec 2026 07:57:15 -0500
-X-Gmail-Original-Message-ID: <CABfawhk1QY5VH1j6ZQrR7pKmMK+khfuuM10cT4qeOBL7NAJS8A@mail.gmail.com>
-X-Gm-Features: Aa3M54o0B-8GAOj-BkLJ92HJQnvYZydnC27CPIuEWaqXFgtpsrZI7ZfMBjr1eVU
-Message-ID: <CABfawhk1QY5VH1j6ZQrR7pKmMK+khfuuM10cT4qeOBL7NAJS8A@mail.gmail.com>
-Subject: Re: [PATCH 05/13] vm-event: use domain_vcpu() in domctl handling
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] x86/cpu-policy: Remove cpu_policy.x86_vendor
 To: Jan Beulich <jbeulich@suse.com>
-Cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-Content-Type: multipart/alternative; boundary="000000000000b705fb0661ba4e7e"
-X-purgate-ID: tlsNG-d25034/1796302680-006CEA5B-01E45205/0/0
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+ Teddy Astie <teddy.astie@vates.tech>,
+ Anthony PERARD <anthony.perard@vates.tech>, Juergen Gross <jgross@suse.com>,
+ xen-devel@lists.xenproject.org
+References: <1796204563.8631fc262581453bbf619ec5b2062170.1a236228a77000637a@vates.tech>
+ <5c31d401-d2f2-487c-bdbf-d7784a1e903c@suse.com>
+ <1796294356.8631fc262581453bbf619ec5b2062170.1a23b7cac120005c1a@vates.tech>
+ <e0402b7a-53bc-4524-90a7-7a811c13ba2a@suse.com>
+Content-Language: en-US
+From: ODIN Thomas <thomas.odin@vates.tech>
+In-Reply-To: <e0402b7a-53bc-4524-90a7-7a811c13ba2a@suse.com>
+X-BM-Disclaimer: Yes
+Content-Type: multipart/alternative; boundary="-=Part.391.21b276ebb836e915.1a23c01a99a.16eb805dbb6581dc=-"
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1796303071643
+X-purgate-ID: tlsNG-d62444/1796303096-4ED415FD-D33750CF/0/0
 X-purgate-type: clean
-X-purgate-size: 1438
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 3991
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000b705fb0661ba4e7e
-Content-Type: text/plain; charset="UTF-8"
+---=Part.391.21b276ebb836e915.1a23c01a99a.16eb805dbb6581dc=-
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 8:38=E2=80=AFAM Jan Beulich <jbeulich@suse.com> wro=
-te:
 
-> If for nothing else, then to reduce the number of open-coded d->vcpu[]
-> accesses.
->
-> No functional change intended.
->
-> Signed-off-by: Jan Beulich <jbeulich@suse.com>
->
 
-Acked-by: Tamas K Lengyel <tamas@tklengyel.com>
+On 12/3/26 12:07, Jan Beulich wrote:
+> On 03=2E12=2E2026 11:39, ODIN Thomas wrote:
+>> On 12/2/26 16:07, Jan Beulich wrote:
+>>> On 02=2E12=2E2026 10:42, ODIN Thomas wrote:
+>>>> c520286a53 ("x86: Reject CPU policies with vendors other than the
+>>>> host's") made x86_cpu_policies_are_compatible() reject any guest CPU
+>>>> policy whose vendor doesn't match the host's, and that check runs
+>>>> before a policy is ever installed=2E  Every cpu_policy visible to a
+>>>> running domain, or to any other in-hypervisor consumer (the
+>>>> raw/host/pv_max/hvm_max policies, all derived from the host's own
+>>>> CPUID), therefore now necessarily has the same vendor as
+>>>> boot_cpu_data=2Ex86_vendor=2E
+>>>>
+>>>> The cached x86_vendor field is thus redundant, so we drop it, and
+>>>> x86_cpu_policy_recalc_synth() along with it, since that function's
+>>>> only job was to compute it=2E
+>>>>
+>>>> The lib/x86 code shared with the toolstack and the emulator's
+>>>> standalone test suite has no boot_cpu_data to fall back on (and isn't
+>>>> covered by the same guarantee), so those few spots compute the vendor
+>>>> from basic=2Evendor_ebx/ecx/edx via x86_cpuid_lookup_vendor() instead=
+ of
+>>>> caching it=2E
+>>>
+>>> I wonder whether this somewhat ugly aspect was taken into account when=
+ =2E=2E=2E
+>>>
+>>>> No functional change=2E
+>>>>
+>>>> Suggested-by: Andrew Cooper <andrew=2Ecooper3@citrix=2Ecom>
+>>>
+>>> =2E=2E=2E Andrew suggested this=2E
+>>
+>> To be fair, in our discussion Andrew only suggested removing
+>> cpu_policy=2Ex86_vendor as a small, isolated cleanup task (since c52028=
+6a53
+>> made it redundant with the host vendor in Xen) to get familiar with the
+>> patch workflow before tackling the larger x86_cpu_policies_are_compatib=
+le() work=2E
+>>
+>> The x86_cpuid_lookup_vendor() fallback in the shared lib/x86 paths was
+>> something I ran into when implementing the removal, since those consume=
+rs
+>> don't have boot_cpu_data=2E There are five call sites that each spell o=
+ut
+>> x86_cpuid_lookup_vendor(p->basic=2Evendor_ebx, p->basic=2Evendor_ecx,
+>> p->basic=2Evendor_edx) instead of going through one accessor=2E Would a
+>> small helper wrapping that call be better here, or would you rather I k=
+eep
+>> the cached field around instead of working around its absence in lib/x8=
+6?
+>=20
+> Well, first and foremost you will need Andrew's input=2E
+>=20
+> Then: Yes, a helper would remove the fragility at call sites=2E It would=
+n't
+> remove the extra overhead=2E Take _amd_like() for example=2E That's a si=
+mple
+> logical-and expression right now, and you switch it to a function call=
+=2E
+> That's okay-ish for the test/fuzzing harnesses, but less so for code Xen=
+=2E
+> (Yes, emulation is slow anyway, but we shouldn't make it yet slower when
+> we can avoid doing so=2E) I'm therefore inclined to suggest that this ga=
+in
+> __XEN__-dependent logic, e=2Eg=2E:
+>=20
+> static inline bool
+> _amd_like(const struct cpu_policy *cp)
+> {
+> #ifdef __XEN__
+>      return boot_cpu_data=2Evendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON)=
+;
+> #else
+>      unsigned int vendor =3D x86_cpu_policy_lookup_vendor(cp);
+>=20
+>      return vendor & (X86_VENDOR_AMD | X86_VENDOR_HYGON);
+> #endif
+> }
+>=20
+> Of course the vendor retrieval itself may want further breaking out into
+> a function, thus limiting the #ifdef-ary to just there=2E
+>=20
+> Jan
 
---000000000000b705fb0661ba4e7e
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+I looked into how __XEN__ is used across the x86_emulate code - I
+hadn't really understood that pattern well before writing this patch=2E
 
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Nov 26,=
- 2026 at 8:38=E2=80=AFAM Jan Beulich &lt;<a href=3D"mailto:jbeulich@suse.co=
-m">jbeulich@suse.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quo=
-te" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204=
-);padding-left:1ex"><div>If for nothing else, then to reduce the number of =
-open-coded d-&gt;vcpu[]<br>
-accesses.<br>
-<br>
-No functional change intended.<br>
-<br>
-Signed-off-by: Jan Beulich &lt;<a href=3D"mailto:jbeulich@suse.com" target=
-=3D"_blank">jbeulich@suse.com</a>&gt;</div></blockquote><div><br></div><div=
->Acked-by: Tamas K Lengyel &lt;<a href=3D"mailto:tamas@tklengyel.com">tamas=
-@tklengyel.com</a>&gt;=C2=A0</div></div></div>
+I'll wait for Andrew's input on this before I put together a v2=2E
 
---000000000000b705fb0661ba4e7e--
+--
+ODIN Thomas
+
+
+-- 
+Thomas Odin | Vates XCP-ng Developer
+
+XCP-ng & Xen Orchestra - Vates s=
+olutions
+
+web: https://vates=2Etech
+---=Part.391.21b276ebb836e915.1a23c01a99a.16eb805dbb6581dc=---
 
