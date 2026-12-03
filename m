@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A4A606A322
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:11:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCE0606A697
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:16:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YMaaSiqJ
-Received: from list by lists.xenproject.org with outflank-mailman.1511915.1704264 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UwGsAqcw
+Received: from list by lists.xenproject.org with outflank-mailman.1511933.1704273 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ2qs-00043k-Tx; Thu, 03 Dec 2026 09:11:42 +0000
+	id 1xZ2vi-0004cw-Eq; Thu, 03 Dec 2026 09:16:42 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1511915.1704264; Thu, 03 Dec 2026 09:11:42 +0000
+Received: by outflank-mailman (output) from mailman id 1511933.1704273; Thu, 03 Dec 2026 09:16:42 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ2qs-00043d-QV; Thu, 03 Dec 2026 09:11:42 +0000
-Received: by outflank-mailman (input) for mailman id 1511915;
- Thu, 03 Dec 2026 09:11:41 +0000
+	id 1xZ2vi-0004cp-B7; Thu, 03 Dec 2026 09:16:42 +0000
+Received: by outflank-mailman (input) for mailman id 1511933;
+ Thu, 03 Dec 2026 09:16:41 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xZ2qr-00043V-H6
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 09:11:41 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xZ2vh-0004cj-4Y
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 09:16:41 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZ2qq-003Nm3-Hy
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 10:11:40 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xZ2vg-00DE5N-Gv
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 10:16:40 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b11323e-2eae-0a2a0a5409dd-0a2a450692c6-48
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 10:11:40 +0100
-Received: from [209.85.128.48] (helo=mail-wm1-f48.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b113370-8faa-0a2a0a5109dd-0a2a4508be42-42
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 10:16:40 +0100
+Received: from [209.85.221.43] (helo=mail-wr1-f43.google.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b11324c-195a-0a2a45060019-d1558030d41d-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 10:11:40 +0100
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4b467581b98so129306565e9.0
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 01:11:40 -0800 (PST)
+ id 6b113378-f659-0a2a45080019-d155dd2bc95d-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 10:16:40 +0100
+Received: by mail-wr1-f43.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so8356100f8f.3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 01:16:40 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe06edeb7sm87678035e9.11.2026.12.03.01.11.39
+ ffacd0b85a97d-4ab6c4353d6sm79298711f8f.56.2026.12.03.01.16.39
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 01:11:39 -0800 (PST)
+ Thu, 03 Dec 2026 01:16:39 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,59 +52,59 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796289100; x=1796893900; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796289400; x=1796894200; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7MCPr4BV4TRo0I7cZ62Y8koA4f2q0C6rHMEY6qfNSFk=;
-        b=YMaaSiqJhYV79jLdEL7+btvD7NSjmDxxtNbmil1ab3iSqnNK7OneeuSJw7OsoZ9BzQ
-         dFdMlgUJ6OPdLTJ0in4AOCYA0VOPwv4KkTmwfDDGA6MvRBrEYnkRCFWVkaxshezlu3Q+
-         vzM/vpm4Wono+lW8RZ4wfhMzBwgqXK4nvoMPRjgoKOAwupBsG48F7xW8tm4+vJQ096jU
-         Wo55UDq3TqJDJO4XUdyL2eNR8CTLBpYD3l7JHmYA9Re/P7yok6QpRApJVoPo3PtsXzbc
-         EKXOhZDX7xNtH8oA8IvKiXFQVIfMb1ZoVGYxa1LU+rEnteyhUSbE21Uh+T09XhpB2sML
-         mddQ==
+        bh=DnwEFTIY9U5wiyiegJkqCiTuIHnfavgL/FJuCZpDFrQ=;
+        b=UwGsAqcwAjQzaVhKo10Hg1tS+S8b1ELSn1/J0Jn7Z18i25xtsYfPDAoQKHaN33yw0A
+         8t9XNrwc7I8NpIVplGEjU/rAZmt/5bRDh6+nlZDVtURt3Hp/h/WfPhhjCJvd4YWLeMDJ
+         HUji79KhIHrlhHVK8XyVlqfdxJsyGV2qKGPE2z5Z5TZEDOKCvW++HxTMxRkvY6q4SKu7
+         aaR+5WbAVEFY2X5bsuc5tF7RSI/8cmrroGYbezAl+ZQlxG+TKX+IB6GjLfw9dZOD0trM
+         s43WudtVOrMGJb13SgqmAtDf7dVXcdinZNRrRHk5GezM5hv8DXkjoS353OXNHhv4RSAt
+         k1Lw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289100; x=1796893900;
+        d=1e100.net; s=20260707; t=1796289400; x=1796894200;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7MCPr4BV4TRo0I7cZ62Y8koA4f2q0C6rHMEY6qfNSFk=;
-        b=slUUf4oUBTlMW9qXTR+N0wKEKtqytbjdwJsEvs/DwQV9m4KbQh0qeuiGniILXaWuPw
-         HAHFOEihi7/eQblqn8TypaQPo3db1jcv2w0Puw6fjERV8iEnWRfKXtpeAJ7k/f+tzsdU
-         ZlYtKeCRMvBacefjnV08ulbwWSRwVgyFa8hW/CaauQVVzP0abZhkM1wkCsCrX3oFF4n6
-         7bLP4tx38hVF0mVMAB/hFSyTjy2SZqltDn3S2HC+34hdVOBHT/u3W7mZnHZX2yLAJoF1
-         bpklZAcot/3ceFHwWEY0dUNa740zEpzRrNtMtSXMV4RQ5LWx2AYuvSwUiOg/KWR1zicA
-         R+KA==
-X-Forwarded-Encrypted: i=1; AL+hErFqanw0pgBEgOCBUqjXopcxMpAAVwgDN1ah4RnCpyiT0la31BSC+79NgM4fFxIJJ9GsQ4WjGFuXaog=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z/+xXSXnTfNnrGh+sOBeLms+0jln+8n7tq6fj8AsWcC++L62ZpN
-	zZmlwht/rZS7XmSW7mwLdVcEzozYsccRzHLweo8WJdMNOzcdsj3KBBe3TOYxUAq37w==
-X-Gm-Gg: AZFdTZfFpq3PwJ6TJb++jw31UGHUCvHGUstezf1nywXB3m60IPiRFV3L5Oy4G/DC9Hi
-	1P0/NZOAqwhd0d0xg8rds1pESaAMjtqYoMnIXvd3oXtIXcYSLUk03cn8tqlGA5oE/GKjjuqBrtc
-	SG6mZ+OSnzJ4AtzpDa4/jnnQgKJO8tt0j3lG2V4+dUQBVNwhXCrByr1lIqpDK61Xqu3hmzB/qYI
-	bVJbs/08ONyMP1AcUiA4l1Tzj0ugMqhDhlKeaSiAJtEK7OtOEvdyvN2e0AXkSN/DGjYHvmee1IB
-	QMa6eJmaM0/7JKKQgXW5fMhNiV1tRVl5V9J4Pz5llWYE3Qjg+gHlGiK0QwsWveYO/WnC9dwE70h
-	G3CKLGkmh80bsSAdkuG3PmprADu4ATHWi2Z9L0RgvdxsWjsCg1pBwtj9B6pZXxy4sAsn87kTtuk
-	ql5PGXw9VAEM1neBhUXzxK61CyPBayajeVsihTpm6Cy0zkSw+KSRBfj4RTy+ES2zBVuC+juEAUv
-	nEg0QO58lxwFnZkuDX8QcBXmCnZEMqvbUgqhxaZOg/YRQRtQk5DhudS2T7f3t4BQYIB9Zl0FhT1
-	W7TtV3k9FULt+dVa6QQlXKZ927PN1ZkprfArl97LAYOK2VOZhl2zO6v+PHhIW6ppVF7dknbp4pY
-	/GMyvM+wHtVenT1NR
-X-Received: by 2002:a05:600c:468c:b0:4bb:6d61:af7c with SMTP id 5b1f17b1804b1-4bb88944bf5mr832720605e9.35.1796289099888;
-        Thu, 03 Dec 2026 01:11:39 -0800 (PST)
-Message-ID: <cfe9e6f6-3c13-4076-a7a7-c8e747d1d26f@suse.com>
-Date: Thu, 3 Dec 2026 10:11:38 +0100
+        bh=DnwEFTIY9U5wiyiegJkqCiTuIHnfavgL/FJuCZpDFrQ=;
+        b=lUCClAGZS9LHlcT041di2nCyILTbygBdI7+Z2VoEd/zfq+unPXyDXq8ITEzokhbJb8
+         GUdLlxvY4xYuTM4tt5QjWjR/tr7CBnicO0HgbdQhi+BuL27rTA+Ydy5WLvq8j49iWKme
+         RJLzRfAukhDl2K4yBsEiL7rsVmBatqVefoKkx0i55HAQsJbASvRgA66XyZe8+UOSDFoO
+         4B9hVGTPkRpDbm+3/76njDjCtsLMp78n5tSvtp9kW8Z9OVuBNo5wA1rv1iI285Fd1DhN
+         R2um9cGa2Oj5HqcAVsCdm7KVCwtQu9/+KrCt7Ly5hJp6FdU9gYej3M07/eELA6kAgd1l
+         ouIQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4efX+VMC7Dl1qLf24yP1G756E/V59mJbmZPSXHGCxGRL6bBAUayCjrEB3pERKRYNA4nLKBB/c/Bw=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z+3pgjFnYYEHrM67t+Ejc4AAGwBS/7hLR6jLwat7M/q+1vxC5a+
+	IO2ocobHl/mNFqrTHIxh61WK3Uzd+8+86ob9zcs7NS6/g4jY8WKwZeM1E3to5NpAhw==
+X-Gm-Gg: AZFdTZfopLHHck+kxzdG9WoHoBKurL/54CMGHucr+WohLA0/56PXSpXI2aUDKh7XlYi
+	TGzkkhWr+1GfAWgYxsCvVd0exVGUQ2gulTE9/it6RD55wzI3HThlpN5KW54yO0hA/DbVN6NjXmv
+	EOoKY9MOg+NWSNT6Yp17XV1O5guehvewWcmedG9GLNO+bh//rqc7w7RBv0rvzF5mf1aatb24gDW
+	ShxMDaJJd2Gh+yXMQ1LI4JXAykMPbpxLsxyDb1N8JPMsH+2C3Fv7FmmoYE6fbiKT58IltBg04at
+	7silyGcjYtMQTY2x8/alaNSbc6uRcEQf6CsbVSGXvF3bYdVnFPDTcsRI5Fl8iCZQoRN7X8mmnGC
+	fNMdfiDBuslwA4oCjrDqAK9WRpQHH9kofq81BDm22uSpi7ibZc3b7ZtN/52pclZqXKHWD6u5FlD
+	6wouxeJizqyBTwTbzzTGw08f9fBr9QGBvsn5vgSmXWtB6ElnqCr30oX+Rp3XYX2aeH5Zje4elzR
+	5k9psTfwoPwyXrNk0LbtxmwJ0ILfhsraCfWI5d75HZpqltuoHf9y3zvtWgGFq7QRtUGI3vZ0QpA
+	GErH6VLMQ+feZfHrZ2zQR8PJAubuiCIDaA9XXO8GcHs7pDzMhepXGa9ztRCPqjWIBXC8cQm8PeR
+	B6CcLU3b4lWck8E8j
+X-Received: by 2002:adf:e186:0:b0:48e:20ed:d5e7 with SMTP id ffacd0b85a97d-4abb3a4d37dmr85463692f8f.34.1796289399811;
+        Thu, 03 Dec 2026 01:16:39 -0800 (PST)
+Message-ID: <5193953b-802c-4746-bf1e-0d89a226138d@suse.com>
+Date: Thu, 3 Dec 2026 10:16:38 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xmalloc: correct _xrealloc() for large or changing
- alignment
-To: Stephen Cheng <stephen.cheng@citrix.com>
-Cc: andrew.cooper3@citrix.com, anthony.perard@vates.tech, julien@xen.org,
- michal.orzel@amd.com, roger@xenproject.org, sstabellini@kernel.org,
- xen-devel@lists.xenproject.org
-References: <98b59682-fb65-4403-9f67-45404d898550@suse.com>
- <20261203080649.291044-1-stephen.cheng@citrix.com>
+Subject: Re: [PATCH] x86/shim: Make PV_SHIM depend on CPU_ONLINE_OFFLINE
+To: "Orzel, Michal" <michal.orzel@amd.com>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Teddy Astie <teddy.astie@vates.tech>, xen-devel@lists.xenproject.org,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>
+References: <20261203073632.84097-1-michal.orzel@amd.com>
+ <0cd6f49c-3c26-4043-9596-006b4bc0a2c3@suse.com>
+ <25f9f15d-a006-49a0-b35e-3fcbbdd208ed@amd.com> <axEqCHtvmUkA8lLw@Mac.lan>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -130,62 +130,58 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <20261203080649.291044-1-stephen.cheng@citrix.com>
+In-Reply-To: <axEqCHtvmUkA8lLw@Mac.lan>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-16d1c6/1796289100-FD40B77B-BBB9E3C6/0/0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-c1860d/1796289400-D477387B-4E3282E8/0/0
 X-purgate-type: clean
-X-purgate-size: 1633
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 1584
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 03.12.2026 09:06, Stephen Cheng wrote:
-> On 25/11/2026 08:35, Jan Beulich wrote:
->> --- a/xen/common/xmalloc_tlsf.c
->> +++ b/xen/common/xmalloc_tlsf.c
->> @@ -681,13 +681,20 @@ void *_xrealloc(void *ptr, unsigned long
->>
->>          if ( tmp_size <= curr_size )
->>          {
->> +            void *p0 = p;
->> +
->>              /* Add alignment padding. */
->>              p = add_padding(p, align);
->>
->>              ASSERT(!((unsigned long)p & (align - 1)));
->>
->> -            return p;
->> +            if ( p == ptr )
->> +                return ptr;
->> +
->> +            return memmove(p, ptr, min(curr_size - (p - p0), size));
->>          }
+On 03.12.2026 09:36, Roger Pau Monné wrote:
+> On Thu, Dec 03, 2026 at 09:28:07AM +0100, Orzel, Michal wrote:
+>> On 03-Dec-26 09:09, Jan Beulich wrote:
+>>> On 03.12.2026 08:36, Michal Orzel wrote:
+>>>> PV shim calls cpu_up_helper() and cpu_down_helper() from
+>>>> pv_shim_cpu_{up,down}(). Since commit e8b34da6a098 ("Kconfig: Make cpu
+>>>> hotplug configurable"), these helpers are only built with
+>>>> CONFIG_CPU_ONLINE_OFFLINE. With this option disabled and PV_SHIM enabled
+>>>> the build fails at link time:
+>>>>
+>>>>   shim.c:866: undefined reference to `cpu_up_helper'
+>>>>   shim.c:899: undefined reference to `cpu_down_helper'
+>>>>
+>>>> Make PV_SHIM depend on CPU_ONLINE_OFFLINE.
+>>>>
+>>>> Fixes: e8b34da6a098 ("Kconfig: Make cpu hotplug configurable")
+>>>> Signed-off-by: Michal Orzel <michal.orzel@amd.com>
+>>>
+>>> I was tempted to give this an ack right away, but then I wondered:
+>>>
+>>>> --- a/xen/arch/x86/Kconfig
+>>>> +++ b/xen/arch/x86/Kconfig
+>>>> @@ -291,7 +291,7 @@ config PVH_GUEST
+>>>>  config PV_SHIM
+>>>>  	def_bool y
+>>>>  	prompt "PV Shim"
+>>>> -	depends on PV && XEN_GUEST
+>>>> +	depends on PV && XEN_GUEST && CPU_ONLINE_OFFLINE
+>>>
+>>> Might this not better be a select in this particular case?
+>> It's up to you. I can do either way because I don't have any preference here.
 > 
-> When the alignment gets larger, the new p can be above ptr. Then
-> add_padding() writes the padding marker (b->size = pad | FREE_BLOCK at
-> p - 8) inside the old data, before memmove() copies it. So 4 bytes of
-> the data are lost.
-> 
-> Would it be simpler to keep the block only when ptr itself can stay, and
-> take the _xmalloc() path otherwise? Like the page-aligned path above:
-> 
->         if ( !((unsigned long)ptr & (align - 1)) &&
->              size <= curr_size - (ptr - p) )
->             return ptr;
-> 
->         curr_size -= ptr - p;
-> 
-> Then nothing needs moving inside the block. As you mentioned, no in-tree
-> caller changes the alignment, so the extra allocation should not matter.
+> I would go with select, so that a user doesn't have to enable
+> CPU_ONLINE_OFFLINE to see PV_SHIM.  It's a non-trivial connection to
+> make.
 
-Hmm, I'd like to avoid discouraging use of xrealloc() because of it being
-incapable to re-use the same block. Granted uses with changing alignment
-are relatively unlikely, but still. v2 coming. Thanks for pointing out
-this issue.
+And with the adjustment (no need to re-submit):
+Acked-by: Jan Beulich <jbeulich@suse.com>
 
 Jan
 
