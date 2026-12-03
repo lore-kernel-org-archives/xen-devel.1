@@ -2,46 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCE0606A697
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:16:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE31606A681
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 09:19:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UwGsAqcw
-Received: from list by lists.xenproject.org with outflank-mailman.1511933.1704273 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=SwNb8/Zc
+Received: from list by lists.xenproject.org with outflank-mailman.1511945.1704280 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ2vi-0004cw-Eq; Thu, 03 Dec 2026 09:16:42 +0000
+	id 1xZ2yB-0005Zm-S2; Thu, 03 Dec 2026 09:19:15 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1511933.1704273; Thu, 03 Dec 2026 09:16:42 +0000
+Received: by outflank-mailman (output) from mailman id 1511945.1704280; Thu, 03 Dec 2026 09:19:15 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ2vi-0004cp-B7; Thu, 03 Dec 2026 09:16:42 +0000
-Received: by outflank-mailman (input) for mailman id 1511933;
- Thu, 03 Dec 2026 09:16:41 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xZ2vh-0004cj-4Y
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 09:16:41 +0000
+	id 1xZ2yB-0005Zf-PD; Thu, 03 Dec 2026 09:19:15 +0000
+Received: by outflank-mailman (input) for mailman id 1511945;
+ Thu, 03 Dec 2026 09:19:14 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
+ by lists.xenproject.org with esmtp (Exim 4.92) id 1xZ2yA-0005ZZ-0b
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 09:19:14 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZ2vg-00DE5N-Gv
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 10:16:40 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xZ2y9-00FLe0-Cv
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 10:19:13 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b113370-8faa-0a2a0a5109dd-0a2a4508be42-42
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 10:16:40 +0100
-Received: from [209.85.221.43] (helo=mail-wr1-f43.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b113401-bab6-0a2a0a5309dd-0a2a4502b716-46
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 10:19:13 +0100
+Received: from [209.85.221.47] (helo=mail-wr1-f47.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b113378-f659-0a2a45080019-d155dd2bc95d-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 10:16:40 +0100
-Received: by mail-wr1-f43.google.com with SMTP id
- ffacd0b85a97d-4ac109a8a12so8356100f8f.3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 01:16:40 -0800 (PST)
+ id 6b113411-4900-0a2a45020019-d155dd2fccd4-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 10:19:13 +0100
+Received: by mail-wr1-f47.google.com with SMTP id
+ ffacd0b85a97d-4ad6219f7d8so12988349f8f.0
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 01:19:13 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6c4353d6sm79298711f8f.56.2026.12.03.01.16.39
+ ffacd0b85a97d-4ab6c4353d6sm79313098f8f.56.2026.12.03.01.19.12
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 01:16:39 -0800 (PST)
+ Thu, 03 Dec 2026 01:19:12 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,59 +51,64 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796289400; x=1796894200; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796289553; x=1796894353; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DnwEFTIY9U5wiyiegJkqCiTuIHnfavgL/FJuCZpDFrQ=;
-        b=UwGsAqcwAjQzaVhKo10Hg1tS+S8b1ELSn1/J0Jn7Z18i25xtsYfPDAoQKHaN33yw0A
-         8t9XNrwc7I8NpIVplGEjU/rAZmt/5bRDh6+nlZDVtURt3Hp/h/WfPhhjCJvd4YWLeMDJ
-         HUji79KhIHrlhHVK8XyVlqfdxJsyGV2qKGPE2z5Z5TZEDOKCvW++HxTMxRkvY6q4SKu7
-         aaR+5WbAVEFY2X5bsuc5tF7RSI/8cmrroGYbezAl+ZQlxG+TKX+IB6GjLfw9dZOD0trM
-         s43WudtVOrMGJb13SgqmAtDf7dVXcdinZNRrRHk5GezM5hv8DXkjoS353OXNHhv4RSAt
-         k1Lw==
+        bh=YWhVYWft5e1r28CCzv/fuTLMHp8KN1hedBF5BXiB21o=;
+        b=SwNb8/ZcMs7lu+dv7rb/8WZUtrfoiSHLfBFDerPDn9FiflM09KbZ1K6zM/PALifjUQ
+         ie/0/52dsP9R76+m2A3Uxtrp3j7IgjAw8wsT7GeZZrnhWtWR1lVO5wJ71YOeSWCRbdA5
+         GlDLPP3fXFprrAPwh7MvJ8og5G97VN2ePmHJ951BvsATlvVEDgnclMPU34Htp6RDsIAX
+         5O0lF/t5uzrhfL/weDfGjT6y8pdIEwS/czk0Thd+Zm4f8JQ3Wq46oTlCrjsuLnM38Ejx
+         VLYnNoqroBIr8tWmqm9g+EY68ymQNFAha8wEh+ZUhn3JhJxLgcfm9MtbY+rqjJvS7ud2
+         1p/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289400; x=1796894200;
+        d=1e100.net; s=20260707; t=1796289553; x=1796894353;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DnwEFTIY9U5wiyiegJkqCiTuIHnfavgL/FJuCZpDFrQ=;
-        b=lUCClAGZS9LHlcT041di2nCyILTbygBdI7+Z2VoEd/zfq+unPXyDXq8ITEzokhbJb8
-         GUdLlxvY4xYuTM4tt5QjWjR/tr7CBnicO0HgbdQhi+BuL27rTA+Ydy5WLvq8j49iWKme
-         RJLzRfAukhDl2K4yBsEiL7rsVmBatqVefoKkx0i55HAQsJbASvRgA66XyZe8+UOSDFoO
-         4B9hVGTPkRpDbm+3/76njDjCtsLMp78n5tSvtp9kW8Z9OVuBNo5wA1rv1iI285Fd1DhN
-         R2um9cGa2Oj5HqcAVsCdm7KVCwtQu9/+KrCt7Ly5hJp6FdU9gYej3M07/eELA6kAgd1l
-         ouIQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4efX+VMC7Dl1qLf24yP1G756E/V59mJbmZPSXHGCxGRL6bBAUayCjrEB3pERKRYNA4nLKBB/c/Bw=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z+3pgjFnYYEHrM67t+Ejc4AAGwBS/7hLR6jLwat7M/q+1vxC5a+
-	IO2ocobHl/mNFqrTHIxh61WK3Uzd+8+86ob9zcs7NS6/g4jY8WKwZeM1E3to5NpAhw==
-X-Gm-Gg: AZFdTZfopLHHck+kxzdG9WoHoBKurL/54CMGHucr+WohLA0/56PXSpXI2aUDKh7XlYi
-	TGzkkhWr+1GfAWgYxsCvVd0exVGUQ2gulTE9/it6RD55wzI3HThlpN5KW54yO0hA/DbVN6NjXmv
-	EOoKY9MOg+NWSNT6Yp17XV1O5guehvewWcmedG9GLNO+bh//rqc7w7RBv0rvzF5mf1aatb24gDW
-	ShxMDaJJd2Gh+yXMQ1LI4JXAykMPbpxLsxyDb1N8JPMsH+2C3Fv7FmmoYE6fbiKT58IltBg04at
-	7silyGcjYtMQTY2x8/alaNSbc6uRcEQf6CsbVSGXvF3bYdVnFPDTcsRI5Fl8iCZQoRN7X8mmnGC
-	fNMdfiDBuslwA4oCjrDqAK9WRpQHH9kofq81BDm22uSpi7ibZc3b7ZtN/52pclZqXKHWD6u5FlD
-	6wouxeJizqyBTwTbzzTGw08f9fBr9QGBvsn5vgSmXWtB6ElnqCr30oX+Rp3XYX2aeH5Zje4elzR
-	5k9psTfwoPwyXrNk0LbtxmwJ0ILfhsraCfWI5d75HZpqltuoHf9y3zvtWgGFq7QRtUGI3vZ0QpA
-	GErH6VLMQ+feZfHrZ2zQR8PJAubuiCIDaA9XXO8GcHs7pDzMhepXGa9ztRCPqjWIBXC8cQm8PeR
-	B6CcLU3b4lWck8E8j
-X-Received: by 2002:adf:e186:0:b0:48e:20ed:d5e7 with SMTP id ffacd0b85a97d-4abb3a4d37dmr85463692f8f.34.1796289399811;
-        Thu, 03 Dec 2026 01:16:39 -0800 (PST)
-Message-ID: <5193953b-802c-4746-bf1e-0d89a226138d@suse.com>
-Date: Thu, 3 Dec 2026 10:16:38 +0100
+        bh=YWhVYWft5e1r28CCzv/fuTLMHp8KN1hedBF5BXiB21o=;
+        b=a3RBprwSsTm+7tdaxfuOT7cgxIHH67fd7tns398xWztf6co6U0z1go3P4fhMvxgF86
+         yFs+rc3xXgqB3UeFPHF+v3ZtzEfHoAS1ljG3edi6oAibs/fLQXMBie8q21ZDDN0p62FM
+         iZ6qVoQdoHL1Szxpb5F47h5xAc+4O3aHQGVNXLr8rkGtFaMxqLARpIpbWOqhffaVhmro
+         lNomQHEfPRJ/4piznUSMV1+bn9i6N8TwTEjtwLTOb1Qpq6H6BX3CMh1H6AdZEGg80BQh
+         wg686nkhJqfL2S1zVtMnrBGsyCEjrk7zuTstCtJ9P7scIcNDbFy0DhSw7bdjMFGBlFXs
+         khWg==
+X-Forwarded-Encrypted: i=1; AL+hErF0ZUydTrJrA/dOoHWeT5Qavvqo+uG2DmYTFbT5sni28UOBMST5yioBBhJDFH5JsbFnndfc4DIuwMo=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z9rFrezyxvqX8fhq43G1b7SKIziB1BN+JidRqtGdu2sOlAbMsTf
+	8yJYHtzGb6U2uIc1miikqZ7iKp5orm//DJGt5sJihFQUic9JaWnjPi6nBChpAECS6w==
+X-Gm-Gg: AZFdTZd10gp4u+5U7m05XJI0jbYSaZyoCcSp7aUPQuRzdMU94ZGR17K8E4jK0c64G82
+	BW6jUEpLlHHqMlThjC1IW4mbWTTZXQzPZw0vroZcLkm87i6tDKA7FaYqmREZdrnfTDMc+ZpfBS5
+	0BgtQK+cm9W9ul7WuJbmmPPKFcpILFP3+GRQiJJqgMrsKMa2sRAkSqO0CcbwxPNyVWAACJSeIyd
+	95Ylmm14YCnqDX3/vIs+deRgWXa4OGy90curEy4vtvZTc8DdSO1DL4RnyifGadl5Q2IpyKjTZWN
+	WVirOAwsL9BDcUg2QQtQLnCtwAsefS5XVyEiwd7YQMzxDgVN3TDbpY1WWtKomSuc8Dce6PbQ7xK
+	TtQAE+d6e8ycY4L18VX9GnBVhHmxIPxrwk4PmXk1JlIDX1bDsbf7AJLkrX5o8OwxCC3ezVAbfOc
+	Aw8eHeqKdz3zAmG2QzH9ys+cPhDw4Y40nH5XRsKmfN/Ru1lf2WItiIdkgAp4TN0yUnAWMJjjck5
+	n7CpqITbM5b2v6tXDWjiJQ8EyWiFOMvHlwwvjYhzOMhZ5hpD8ZXe33/aXLQkV77fKocfdXsZGNB
+	ka0sETbpw/l4zc9/OhfbbyOAqXJywMzPng0c0wYuNvJr+lBV4IinvThUaiY9lgNMZhbCCHHkEKj
+	ONdHc1CLXsfU4s8M=
+X-Received: by 2002:adf:e014:0:10b0:4a7:7bec:e159 with SMTP id ffacd0b85a97d-4abb400bb4fmr61272513f8f.15.1796289552821;
+        Thu, 03 Dec 2026 01:19:12 -0800 (PST)
+Message-ID: <9ac4dfcc-798c-4de4-a37d-718fb728790d@suse.com>
+Date: Thu, 3 Dec 2026 10:19:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/shim: Make PV_SHIM depend on CPU_ONLINE_OFFLINE
-To: "Orzel, Michal" <michal.orzel@amd.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- Teddy Astie <teddy.astie@vates.tech>, xen-devel@lists.xenproject.org,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>
-References: <20261203073632.84097-1-michal.orzel@amd.com>
- <0cd6f49c-3c26-4043-9596-006b4bc0a2c3@suse.com>
- <25f9f15d-a006-49a0-b35e-3fcbbdd208ed@amd.com> <axEqCHtvmUkA8lLw@Mac.lan>
+Subject: Re: [PATCH] xen/riscv: print the actual FID for unsupported vSBI
+ extensions
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: Bruno Verachten <gounthar@gmail.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+ Connor Davis <connojdavis@gmail.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+ Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
+References: <20261203090400.38509-1-oleksii.kurochko@gmail.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -130,58 +134,50 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <axEqCHtvmUkA8lLw@Mac.lan>
+In-Reply-To: <20261203090400.38509-1-oleksii.kurochko@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-c1860d/1796289400-D477387B-4E3282E8/0/0
-X-purgate-type: clean
-X-purgate-size: 1584
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-720697/1796289553-F2D906C6-79B3B69D/10/73395122804
+X-purgate-type: spam
+X-purgate-size: 1196
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 03.12.2026 09:36, Roger Pau Monné wrote:
-> On Thu, Dec 03, 2026 at 09:28:07AM +0100, Orzel, Michal wrote:
->> On 03-Dec-26 09:09, Jan Beulich wrote:
->>> On 03.12.2026 08:36, Michal Orzel wrote:
->>>> PV shim calls cpu_up_helper() and cpu_down_helper() from
->>>> pv_shim_cpu_{up,down}(). Since commit e8b34da6a098 ("Kconfig: Make cpu
->>>> hotplug configurable"), these helpers are only built with
->>>> CONFIG_CPU_ONLINE_OFFLINE. With this option disabled and PV_SHIM enabled
->>>> the build fails at link time:
->>>>
->>>>   shim.c:866: undefined reference to `cpu_up_helper'
->>>>   shim.c:899: undefined reference to `cpu_down_helper'
->>>>
->>>> Make PV_SHIM depend on CPU_ONLINE_OFFLINE.
->>>>
->>>> Fixes: e8b34da6a098 ("Kconfig: Make cpu hotplug configurable")
->>>> Signed-off-by: Michal Orzel <michal.orzel@amd.com>
->>>
->>> I was tempted to give this an ack right away, but then I wondered:
->>>
->>>> --- a/xen/arch/x86/Kconfig
->>>> +++ b/xen/arch/x86/Kconfig
->>>> @@ -291,7 +291,7 @@ config PVH_GUEST
->>>>  config PV_SHIM
->>>>  	def_bool y
->>>>  	prompt "PV Shim"
->>>> -	depends on PV && XEN_GUEST
->>>> +	depends on PV && XEN_GUEST && CPU_ONLINE_OFFLINE
->>>
->>> Might this not better be a select in this particular case?
->> It's up to you. I can do either way because I don't have any preference here.
+On 03.12.2026 10:04, Oleksii Kurochko wrote:
+> From: Bruno Verachten <gounthar@gmail.com>
 > 
-> I would go with select, so that a user doesn't have to enable
-> CPU_ONLINE_OFFLINE to see PV_SHIM.  It's a non-trivial connection to
-> make.
+> vsbi_handle_ecall() reports an unsupported extension with
+> "FID #%lu" and regs->a1, but the SBI calling convention puts the
+> function ID in a6, already read into fid a few lines up; a1 is the
+> second argument.  Print fid instead.
+> 
+> The decimal format is kept as the SBI spec refers to function IDs
+> in decimal (e.g. "FID #3"), which makes the log easy to match
+> against the spec.
+> 
+> Tested on QEMU with a guest module calling EID 0x0a000000, FID 5,
+> a1=0x1234: the log read "FID #4660" before and reads "FID #5" now.
+> 
+> Fixes: e717a5a4 ("xen/riscv: introduce vSBI extension framework")
 
-And with the adjustment (no need to re-submit):
-Acked-by: Jan Beulich <jbeulich@suse.com>
+Nit: Too few hash digits here; wants to be 12: e717a5a4ae52. Will adjust
+when committing.
+
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Bruno Verachten <gounthar@gmail.com>
+> Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+
+Reviewed-by: Jan Beulich <jbeulich@suse.com>
+
+> I put my Signed-off-by as I applied some comments mentioned here [1]
+> before sending it to ML.
+
+I think even if you didn't make any change, you'd still need to add it.
 
 Jan
 
