@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5319606A32D
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 07:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A832606A322
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 07:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DklCjliP
-Received: from list by lists.xenproject.org with outflank-mailman.1511703.1704100 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LsX1tWaw
+Received: from list by lists.xenproject.org with outflank-mailman.1511714.1704110 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ1bi-0007Et-0r; Thu, 03 Dec 2026 07:51:58 +0000
+	id 1xZ1iT-0008Ix-QJ; Thu, 03 Dec 2026 07:58:57 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1511703.1704100; Thu, 03 Dec 2026 07:51:57 +0000
+Received: by outflank-mailman (output) from mailman id 1511714.1704110; Thu, 03 Dec 2026 07:58:57 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ1bh-0007Em-UQ; Thu, 03 Dec 2026 07:51:57 +0000
-Received: by outflank-mailman (input) for mailman id 1511703;
- Thu, 03 Dec 2026 07:51:56 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xZ1iT-0008Iq-NN; Thu, 03 Dec 2026 07:58:57 +0000
+Received: by outflank-mailman (input) for mailman id 1511714;
+ Thu, 03 Dec 2026 07:58:56 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xZ1bg-0007Eg-Ny
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 07:51:56 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xZ1iR-0008Ik-Rm
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 07:58:55 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZ1bg-002YsJ-0D
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 08:51:56 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xZ1iR-0035mm-7H
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 08:58:55 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b111f98-e002-0a2a0a5209dd-0a2a4507e0fe-8
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:51:55 +0100
-Received: from [209.85.128.44] (helo=mail-wm1-f44.google.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b11213f-2eae-0a2a0a5409dd-0a2a450aa7f2-0
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:58:55 +0100
+Received: from [209.85.221.46] (helo=mail-wr1-f46.google.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b111f9b-b4ea-0a2a45070019-d155802cd847-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:51:55 +0100
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bba5e17728so72922045e9.2
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 23:51:55 -0800 (PST)
+ id 6b11213e-f2d2-0a2a450a0019-d155dd2eb906-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:58:55 +0100
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-491846221ffso12191891f8f.3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 23:58:55 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe0032c77sm57278245e9.2.2026.12.02.23.51.54
+ ffacd0b85a97d-4ab6a67fec7sm78256923f8f.26.2026.12.02.23.58.53
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 23:51:55 -0800 (PST)
+ Wed, 02 Dec 2026 23:58:54 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,64 +52,58 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796284315; x=1796889115; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796284734; x=1796889534; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=O9pTCcxY/9uE+5qPq2r9fyDd1YFu7iNyB/zq0wWxqUM=;
-        b=DklCjliPa79uPRdT9G7xz3RJuhiGc8SqUsRgfcDjJb1TAw+b3XmmV+jHHYtyOgI1Bl
-         /iuQXDiXv3xB98raLqYPE8HymMYrig8Nrz8injWxSdYoDrAHvV4of91FII0Km16VE0vE
-         GPR+QgjVOKVzmUSFwiwk5+D0L4JocoyyYaE0SIQ46o5XOO2/MPJk9rB8hrwZEj4lTn5v
-         PVXuu5swPIzNcpqMR5PEDJyqkWdU03RS9UKC1alsh3f2b5HxJcsDyCeXrnJhC+4tNUVY
-         vsQmYz7Tpyh/ivV4C+9fAFF/VXChKZRvq9G58lZzJLtfe5ekvmOyupdmlslB5WI+T+gA
-         n/7A==
+        bh=D9/482rwvFF33UYyw3zSrFyDtuyfMVjfG5b4yej8f7M=;
+        b=LsX1tWawrEjVEAkVxPvjIyV805lEgJzce3F6r2ZcC32sMSieTteNa96WCue/KBWqyC
+         xNwP/+FWH/glmdRutX020ii5ghSm964VAbWCWyWsyHkXkZ8hmB6xp0uI0iTUDgg1Q3ge
+         XlSoz5PjonwTuZqWwgh2O69MRmmPOEOjTlCeEf26ro3XKqhHJaNbAhj4I/p2Q5ufX2BP
+         XK0ak7PGwIQe9WUJ0LOYujK434dG/lnD6+hajg3CKonGfswMl33mfHIVHydjWo1jilSj
+         h1h6EVrn7fhF0VuuQFkHMdUr32BcBwGkMSaX7wxrVbMQn7en0bW3l1lOBo6zO2RGOgnt
+         acBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796284315; x=1796889115;
+        d=1e100.net; s=20260707; t=1796284734; x=1796889534;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O9pTCcxY/9uE+5qPq2r9fyDd1YFu7iNyB/zq0wWxqUM=;
-        b=MtjbhwvUiSczlbEyRDtsXUjcPtTrJXZ1PqE3CjRi1jxbKlP01vWuB+hg3VWTLISo1f
-         HJiqRaQ4D3H4bQM1dD+cfKg2+vVSDioO9RW4/BxroXaCABO20+LQYi7y7x533G+W/wJB
-         FxXuATb/REvwod4jfo5u6IrhnLW/3NQxcFzoR0vWplsXNwycI/6UBo49kGU4JJxce8Fw
-         hSetvwhpefQz9IKapO7LQgxe0mN3nPUg+3HjwVtQNYOQkXTKGCeLINcCbpqEUxJud1DZ
-         YDU70wSsiIybknxLf4PxAx4IB7QATItUcID2AArTM5KZ+Cknz8JJSdWcMA2nKMwau0eH
-         MpNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHh7uo3Sb5cJ0ENbY00UxdQWG5Y4eVIxSyOXeBHlQqWvCGj+H7uRXDegj0RDqm0C+yVJ/AfkqARmU=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z/XNuOH741OKJ0+lcuUAuqQxu5LroA8kHSTimKudcNFE6pG583O
-	PVF+Zs5xr8kS7exhKAMUPL78l0voW/AWP5ix/lbBawmzk/pl/n4RJ3KoSqTWIrj48Q==
-X-Gm-Gg: AZFdTZc/HOJEHpXbQFdf3eIF3HySZAKGhx0bwnzajYtgkGtMspcOL9aJSmuPlxZzgiK
-	kmjhqDysVkFdTxAW5L/MlOMWbOPuZFY3BMoRR+JRDuYX6s/ojwAZkzo+ChtOaLO4SyP6xa0c+S0
-	GgDrzQMZqhLYqbOwPYQWNs3gPf8OGnuTxgMtyAQ+x3Mr+YxlkmZY/+afIQCOIddozghMBhIbh+d
-	uP/3R3lsuzw2acsX5aVhd3SXqCKg9ssjkgCxBFWwfv6xPSY9DW1h2I9IuGgLul2kLQ6sgboeUWc
-	mdqZF2qwP/RRmKulKgerA04CqA4AMTJylNN+/2LQjTof2vyhSPHHKeIKDrmfVv71riNI05rk56l
-	JiaWKQPo6IAFHUNKhQt9YofkxKZVISSS4K3BacNnO7qHvPpNhidqCSdHysvRWNxWtmoBDA60xrd
-	W1rY1NbdbBAc5YVDu8HuWPziN6CYAg91Q3QH+PkNJyq8gJ+LnYqGJOKWCpp5C7uRVIU0XgsPTVV
-	0CYCO5NxQqxpl5vPBK2OcSETSnbLzEhf1HGfqEpczK/Gb9nXH53J0agDegcqGZ/Offc6EM7Iex2
-	KQrrPoTp6KSMUFhrXNFDe2wc1oCogeH7XDB58o9TvksEzxSV10lfk98h3IZNIYLJ+d9EzpoxXmw
-	pdjqC1GxX2olP8IO/
-X-Received: by 2002:a05:600c:4e8e:b0:4ba:59fa:510e with SMTP id 5b1f17b1804b1-4bb8893014dmr848619235e9.23.1796284315500;
-        Wed, 02 Dec 2026 23:51:55 -0800 (PST)
-Message-ID: <bf47279a-947b-4c03-92b1-febe70bf9b04@suse.com>
-Date: Thu, 3 Dec 2026 08:51:54 +0100
+        bh=D9/482rwvFF33UYyw3zSrFyDtuyfMVjfG5b4yej8f7M=;
+        b=mhJZVcHFMUjGT74ZJGnDk//sdJZuud6c27FnElWoSAZ6ns9+/92JHY9jrzMPnEQyt2
+         t3A2w6/3ucYaaWox48B2HWOd3sPpRil7c1y5mgMnuy465uhiNgcyrIFcZa2I3U37PkjL
+         IlCwhYR2Rp9tSJ2U1xacNrpaAV7VDYJBNyP+2Rb7TiUTe+1URInvKpg0WeMOLtQbGoGB
+         ECxfE4v6kAqAda8gYJQ6m2B/n5b0PZbSzeG+6+vUaEAh7Puzdgg8AMTveJEY7XUdutNg
+         0r1RVGU3PFw2yomo+rM4ksEVXE9t1DVXARM/aiU9xdaIcGRNlifOjpRcSAwGYIQoEflY
+         1kJw==
+X-Forwarded-Encrypted: i=1; AL+hErEd7LRMyFjQ0kZwirLpJWvzEX7/0zIAxdsLaEPex6Ya2UZOj67TxvhX+LkMih4G+nRkd0EiyzjX5eY=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z+lrpWyzQZ9AIoCKMblAtYlu1BfuINi/3b4VgIH1SkTEvSgS1/m
+	O8bG2+h73iLfN99pnEERy03/mq0knh4WgbkDjAdL9DVU+TmX4NRibROzuq0N5tSAQw==
+X-Gm-Gg: AZFdTZe5vDG/pyAUt4VRSP14rXjioEa6lB7hLwMyqkzJ5gb3Y07eJ0jMxWZ8ykVqkGG
+	KEtOGIbBz0Dr+MbBQv5i+pD5nsI8oPehSj5MAVsYW/50o+asjGyLwsR6ESuY/BuRpB68TqSFChd
+	Edy0Qh7Nb4wApvcNAhhBFKQEY4zfx/H+6VteK4EFrNttPSjWLIz6NfBpU3dqyg7rRdxsYoilGyX
+	lUK2bD0o69Yg7UoYEAu1CR2i2xdPbhN6Lc50P2FojunuBXAxDRHasoLiNuOKZyFkmVuceEAM0ao
+	o8dzcJFv4XvtYvvWEuNqpmDw+YB7Ma9jFwl9kMDm+T1sTLhtilX1VJrCAk9OSWnpiM9gKA2gzqO
+	b04r/ZyFIoH1yPVGd+RuQNZGJBF4bdmYOYhtVvN6tXqZ5Rqa3D8jA7M6jlg5qim3oKyvoRgp2IV
+	TeWiogWLLZmOSu6I4Hl6lsX515+7c89Q2au3wfCdAJ9OYtOHFTEAzcd73jF7Skj83pPA6dvzJiQ
+	py2NbcCptZg6MC0eDAXKMViiTjwLkhYM0Q6sawJn02+VT0BjmyIEjF+0GWvwN/EuLT/ngpUk0oX
+	mCyl9PdVnZZ6QCnfTssorNMsyP1ejCby2aNlDFtnuWIXO8+PGeaHBs74run14uI9tjY/47isxmp
+	1TlGBqM8zeLrmYi9v
+X-Received: by 2002:a05:6000:4617:b0:487:27f9:840 with SMTP id ffacd0b85a97d-4abb59e2898mr81312212f8f.53.1796284734471;
+        Wed, 02 Dec 2026 23:58:54 -0800 (PST)
+Message-ID: <8121bf61-bc57-43cf-aaa7-cfad9b0b0112@suse.com>
+Date: Thu, 3 Dec 2026 08:58:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] misra: deviate MISRA C Rule 18.3 for linker symbols
-To: Dmytro Prokopchuk <dmytro_prokopchuk1@epam.com>
-Cc: Nicola Vetrini <nicola.vetrini@bugseng.com>,
- Doug Goldstein <cardoe@cardoe.com>,
- Stefano Stabellini <sstabellini@kernel.org>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-References: <828b7d1a3e7f8095a3a9c22687bc430452cbfeb7.1796156489.git.dmytro_prokopchuk1@epam.com>
- <5fb81d1b-6d1d-4825-8b9b-43d2f178f25d@suse.com>
- <2fbe975b-9046-465f-a643-7b3511997dd6@epam.com>
+Subject: Re: [PATCH v7 1/4] x86: extend mod_l*_entry() to optionally return
+ the old PTE value
+To: Kevin Lampis <kevin.lampis@citrix.com>
+Cc: andrew.cooper3@citrix.com, roger@xenproject.org, teddy.astie@vates.tech,
+ xen-devel@lists.xenproject.org
+References: <20261202182536.2452477-1-kevin.lampis@citrix.com>
+ <20261202182536.2452477-2-kevin.lampis@citrix.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -135,50 +129,51 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <2fbe975b-9046-465f-a643-7b3511997dd6@epam.com>
+In-Reply-To: <20261202182536.2452477-2-kevin.lampis@citrix.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-ef75cf/1796284315-376D2AE4-6F632457/0/0
+X-purgate-ID: tlsNG-4011c0/1796284735-530D9CFC-B75F0B82/0/0
 X-purgate-type: clean
-X-purgate-size: 1374
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1519
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 02.12.2026 19:08, Dmytro Prokopchuk wrote:
-> On 12/2/26 09:46, Jan Beulich wrote:
->> On 01.12.2026 21:24, Dmytro Prokopchuk1 wrote:
->>> MISRA C Rule 18.3 states: "The relational operators >, >=, < and <= shall
->>> not be applied to objects of pointer type except where they point into
->>> the same object".
->>>
->>> Comparisons against symbols defined by the linker (e.g. _stext/_etext
->>> in is_kernel_text()) are used to check whether an address lies within
->>> a given section. Such comparisons are safe, as section boundaries are
->>> laid out by the linker.
->>>
->>> Deviate the rule for relational operators where at least one operand
->>> refers to a linker symbol, in the same way as already done for
->>> Rule 18.2.
->>
->> Imo covering all linker symbols goes too far. We have a number of cases
->> where linker symbols denote array boundaries. I think those would better
->> not be deviated.
+On 02.12.2026 19:25, Kevin Lampis wrote:
+> Calling mod_l*_entry() with a valid ol*e_out pointer will do atomic
+> CMPXCHG to set the new pte value and return the old pte value through
+> the ol*e_out pointer. If the ol*e_out pointer is NULL then old behavior
+> is preserved.
 > 
-> Agreed.
-> 
-> Deviating all linker symbols was too broad. For array boundaries (e.g. 
-> __setup_start/__setup_end, __initcall_*, etc.) the pointer being 
-> compared is expected to point into the same array, so Eclair must show 
-> such violations (if would be).
-> 
-> For v2 I'd like to restrict the deviation to these is_kernel*() macros 
-> only. Would that be acceptable?
+> Signed-off-by: Kevin Lampis <kevin.lampis@citrix.com>
+> Signed-off-by: Jan Beulich <jbeulich@suse.com>
 
-I think so. Question is what, if any, violations then remain.
+Apart from the style comment below, I'm now okay with the patch. Yet as
+indicated: Being listed (perhaps incorrectly) as the last one to have
+touched the patch, I can't really put my R-b right below this S-o-b.
+Imo as the last one to _actually_ have touched the patch, a tag of yours
+ought to be last: Either another S-o-b (likely most correct from a
+formal pov), or R-b.
+
+To avoid further back-and-forth, I wonder how difficult it would be for
+Andrew or Roger to offer an A-b (or better).
+
+> @@ -105,14 +106,31 @@ static inline intpte_t update_intpte(intpte_t *p, intpte_t old, intpte_t new,
+>      return old;
+>  }
+>  
+> +#define UPDATE_ENTRY0(_t ,_p ,_o ,_n ,_m ,_v , fl)                  \
+> +    ((void)update_intpte(&_t ## e_get_intpte(*(_p)),                \
+> +                                  _t ## e_get_intpte(_o),           \
+> +                                  _t ## e_get_intpte(_n),           \
+> +                                  _m, _v, fl))
+
+Indentation is now properly screwed here. Can be fixed while committing,
+sure, but can you please pay attention to such formal things?
 
 Jan
 
