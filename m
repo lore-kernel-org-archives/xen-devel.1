@@ -2,60 +2,60 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07271606A322
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 08:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE4C606A322
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 08:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=m3kCXnwf
-Received: from list by lists.xenproject.org with outflank-mailman.1511811.1704181 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sHldd0GW
+Received: from list by lists.xenproject.org with outflank-mailman.1511818.1704191 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ2B5-00014U-6Q; Thu, 03 Dec 2026 08:28:31 +0000
+	id 1xZ2EK-0002cz-KD; Thu, 03 Dec 2026 08:31:52 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1511811.1704181; Thu, 03 Dec 2026 08:28:31 +0000
+Received: by outflank-mailman (output) from mailman id 1511818.1704191; Thu, 03 Dec 2026 08:31:52 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ2B5-00014N-3q; Thu, 03 Dec 2026 08:28:31 +0000
-Received: by outflank-mailman (input) for mailman id 1511811;
- Thu, 03 Dec 2026 08:28:29 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xZ2EK-0002cs-HF; Thu, 03 Dec 2026 08:31:52 +0000
+Received: by outflank-mailman (input) for mailman id 1511818;
+ Thu, 03 Dec 2026 08:31:51 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Michal.Orzel@amd.com>) id 1xZ2B3-00014H-E6
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 08:28:29 +0000
+ (envelope-from <Michal.Orzel@amd.com>) id 1xZ2EJ-0002cT-4J
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 08:31:51 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZ2B2-003Cqc-0w
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 09:28:28 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xZ2EI-00DumY-Gv
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 09:31:50 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <Michal.Orzel@amd.com>)
- id 6b112825-2eae-0a2a0a5409dd-0a2a4506dce6-16
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 09:28:27 +0100
-Received: from [52.101.61.6]
- (helo=DM1PR04CU001.outbound.protection.outlook.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1128ef-8faa-0a2a0a5109dd-0a2a4501b5bc-28
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 09:31:50 +0100
+Received: from [40.107.209.49]
+ (helo=PH8PR06CU001.outbound.protection.outlook.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <Michal.Orzel@amd.com>)
- id 6b11282a-195a-0a2a45060019-34653d06ee63-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 09:28:27 +0100
-Received: from MN2PR01CA0064.prod.exchangelabs.com (2603:10b6:208:23f::33) by
- DS7PR12MB8201.namprd12.prod.outlook.com (2603:10b6:8:ef::13) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.11; Thu, 3 Dec 2026 08:28:22 +0000
-Received: from BN2PEPF0000A98D.namprd04.prod.outlook.com
- (2603:10b6:208:23f:cafe::49) by MN2PR01CA0064.outlook.office365.com
- (2603:10b6:208:23f::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 08:28:18 +0000
+ id 6b1128f4-5bcc-0a2a45010019-286bd1313940-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 09:31:50 +0100
+Received: from DM6P244CA0017.NAMP244.PROD.OUTLOOK.COM (2603:10b6:5:174::35) by
+ SA5PPF0EB7D076B.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8c5)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Thu, 3 Dec
+ 2026 08:31:44 +0000
+Received: from CY6PEPF0000004C.namprd03.prod.outlook.com
+ (2603:10b6:5:174:cafe::1) by DM6P244CA0017.outlook.office365.com
+ (2603:10b6:5:174::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6 via Frontend Transport; Thu, 3
+ Dec 2026 08:31:43 +0000
 Received: from satlexmb08.amd.com (165.204.84.17) by
- BN2PEPF0000A98D.mail.protection.outlook.com (10.167.248.132) with Microsoft
+ CY6PEPF0000004C.mail.protection.outlook.com (10.167.247.137) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 08:28:18 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ 15.21.662.3 via Frontend Transport; Thu, 3 Dec 2026 08:31:43 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 02:28:09 -0600
-Received: from [192.168.31.141] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 3 Dec 2026 02:28:08 -0600
+ 2026 02:31:43 -0600
+Received: from [192.168.31.141] (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 3 Dec 2026 02:31:41 -0600
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -66,72 +66,72 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mFa61ydZOEvYTxAuodNxnSi177oAvrdN+rD9+A2gc5DUKBtPs3C6CURTg7MuqKjuOI3aSbi8FnIurGFg6hgwjYlW8AMbXqx1R7idpwi52mivv9bZEfLyun0t0a1nZFZlm2K5HBsdZ27NlY97BzlwZeCtUGaFu8HocbBT2esz3kOJaPCDoMRy8DSjk4YcNLbCOYlkJoHGEW7Fhm/pkUXD2d3KwO5GLdtxSLt+GnpuCKV3/QmRx8y1iZKcUZECLcFN//1r2pOW0Tm8uSApoOxjG9ZCN16QyExNGXU7KAk9u3psmNtuVGHEGhjpVR8n4+FjijLPDz+4HCsSN9nZtugM0w==
+ b=SDgf0DNwlpPZBlWTEx8etjtMMhVRJ4fje6Rles6eRXy9WwVGH3UtpDry8qKyP2V2b0nMtnyP2/gL5Y8tEdXNvlCu/87ycDv0iB9IP14bk6L+V2g1b6chthiUi7eFqiKa8hDNRnYeKoxUILQp53AYGy/Z4f3Gep38wA3WRI/pypqv2pR7uPZhDH1b6bjyLFQ5vCPpOaFB+we4mu9+XyO9S5qAAvcitmYhHEdq1EhRKCT+tgR52YbUhQOKng+/o/KJFRV8kYz+pYt/TJay1Nnu+fwEsvaEcfUabwC6x6RgWeo4S1OWYCBNuajX4NorsJl7wq/CnHDdRza9PPMdu/VJqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MhSLRddBaPGD6lV9oEi3fZe7dfPqKpQHgL0Ou6xvR3s=;
- b=vEGL0R3qEQJc+Yg3qNDOUZxPnqXn74UEpOv6N/pR08bW6jS3DBCoal4/X8oupwU/MHa/wUBMgr6Nhf7h1MeEHDDb33CCa/mBFfC2G3CHi0k9pxzHG13Wwbv+RHXCeIkdSrzh6IDK2COTCxr92ZW5dP8PR+xR+jJ8Aj+FioY6EQHGRKdUXXSS1u7ZQGiiiugdxSObAJsKXihumORKz1H6ZhCQACq20nhoHwcyHBM/RPMMabEXX1rlQB84xu1DwpDINwSeUrRXe9IfwRaN50EAuFw9bc4RVbhVHMFOATTT3x7VrDszPUFg3JDikehrjYNCErmDklxCDcoVCpmrBmkZWg==
+ bh=zrEm22vrljt/sFeLn0pA0getnzMX2xgeG22kBaF3Zmk=;
+ b=tQqXYgYEMG8WXc/Taqccj1xouHGeEny2STlBdricjzUZ54DGtpuxaYTkBjpnNs4TSxEjhx21Uew91ONbq4B3SgKaaSSDOZ4SeumMCn05Le9WeS8ZiIJMm5RcF5ivDoBbu7VpzzUNXntHmv/zVIo5FA337Uhh8vDoE62yJGhLvbV0XPyje0sT++fgAf7HRFxeGcENtD1QBIsn/p932DGpx7bvM1eYzdb53hfq5d6sxy3TDbY1D3jSqnGOoM7KP3TZBa4jr0opgGwDeJO57Px7guuB9I9iNZF1AKZtBqepZFjgAQhfSw5fLVSvilJddQCPYWf2fMeL7Iwd1EU4RhZ2DQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=suse.com smtp.mailfrom=amd.com; dmarc=pass
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MhSLRddBaPGD6lV9oEi3fZe7dfPqKpQHgL0Ou6xvR3s=;
- b=m3kCXnwfhMg0hWMGQL/rJ11tT/XgSN5pNZ7OOq6XMqVza3FaqPbiix5J2rKhGgpzujnrs+SfK9LWnEBwN5fx8rGSf73w5HT+HO/8DN3wxvBpsRT4b/X7jV0ztRh5zf1YZvEmMxOuxe+HkW5i/NJ9JIQU9NGqzKWmlA8Wf/1lLG4=
+ bh=zrEm22vrljt/sFeLn0pA0getnzMX2xgeG22kBaF3Zmk=;
+ b=sHldd0GWmp9o3DSdMq+E18flGsp0ceV31Kv7mDjYzB88HP1qLRPuSSfudpbrYYN+pgLJoKlSCrZJtC0ailWbns5f5VMehkbtWvyFLYCXBavDiAf7wybwJ9FyJCRrofCIbcrcXb6NgQ52sMDw8ZCAEJsw9QLT8DYz7G8RgpZCHgg=
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Message-ID: <25f9f15d-a006-49a0-b35e-3fcbbdd208ed@amd.com>
-Date: Thu, 3 Dec 2026 09:28:07 +0100
+Message-ID: <fadfc9e9-5888-421c-8123-61a407d8bec1@amd.com>
+Date: Thu, 3 Dec 2026 09:31:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/shim: Make PV_SHIM depend on CPU_ONLINE_OFFLINE
-To: Jan Beulich <jbeulich@suse.com>
-CC: Andrew Cooper <andrew.cooper3@citrix.com>,
-	=?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, Teddy Astie
-	<teddy.astie@vates.tech>, <xen-devel@lists.xenproject.org>
-References: <20261203073632.84097-1-michal.orzel@amd.com>
- <0cd6f49c-3c26-4043-9596-006b4bc0a2c3@suse.com>
+Subject: Re: [PATCH] xen/arm: Do not expose Cortex-A53/A72 PMU nodes to the
+ hardware domain
+To: Deepak Das <deepakdas.linux@gmail.com>, <xen-devel@lists.xenproject.org>
+CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
+	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, Volodymyr
+ Babchuk <Volodymyr_Babchuk@epam.com>
+References: <20261203035159.374049-1-deepakdas.linux@gmail.com>
 From: "Orzel, Michal" <michal.orzel@amd.com>
 Content-Language: en-US
-In-Reply-To: <0cd6f49c-3c26-4043-9596-006b4bc0a2c3@suse.com>
+In-Reply-To: <20261203035159.374049-1-deepakdas.linux@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A98D:EE_|DS7PR12MB8201:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3b0a1174-9b1e-4516-6335-08df51176259
+X-MS-TrafficTypeDiagnostic: CY6PEPF0000004C:EE_|SA5PPF0EB7D076B:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5821c69c-97d8-447f-0301-08df5117dc6e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|10067099003|56012099006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|18002099003|22082099003|4143699003|11063799006;
+	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|261009223027099003|18002099003|22082099003|11063799006|56012099006|10067099003|261026140227099003|261102123227099003|261022075727099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003;
 X-Microsoft-Antispam-Message-Info:
-	xQO0eppiAsxGaGzj7myNVznhmWOORej0/CAcnNFQoE2c51Egy/Lq9+ttMGrIbhhQ8fUvt2lhsw9oOvnwPZNKgJKmmpVRDd6QGL+EO+bDGxxpxx30jO8vI+J4syquJQ/OXFve4Qb/JmzLxhDsDQ5mLVmbUSwI99lxXvs1j0xG0OnwhmQSALlNEyj/H0ITIaMg4GjHdUVqu2PUfAKuz8bCUAI7c2j0OVwuwW7d47WWlMGBuJI1G7dHpNQ2GypGX9Mx1ZBcm95ikhdOIUtWokBixy++BjjaO67g6m0cu2XjvBKvvdDKMYcA82wety3+FKUVUn9mExK3nBtR7E/r/pM6NSQwMi84QjhJIzaK1+TL46Pj3lwfFRYPGoKE6Q2QYhbfgsaJfPscR3B9lHN1Ys33s1R5OTMpdGIiPnAVEgDeyyQNMxbWg8DA5yPGZX5mwn0M8WfmypuRI6jxrxFT2m7F6dbdFckj8q4qi9uIBXZr8vgjxGH/8B5NIg2TvLgvyM8KnMywK0uN46hWVNWwOShMgmzDFZJ/FuoacsjWBaZ0Da1poc39E64ZWQ/mbeYnFRkvqT+b1TsG2fgiM4At8W371PNbj3J3UsEJzD+lyR4I/OiOZE6VD3ww8az7n5GzyaDtaZkoFxVmJl8zNg9IIAdCwuLtFVUnsdUTTVL4XzOU2hmTUKQlafptPBdZdEMgG8fM76SGOjUsUhKdGZhu6eUKAQ==
+	RXVtnaBwsbqbmD95vkzttYbe+AFqWxBiH3jN2Xr92cdzwovDWuoVpb5WwHheA2wKuFT+DcSrpKAJgcjnFsbdkU93MWurLc4OsJOwQg5F5zczPP+/AUVZtrpzAMm8NOZ2AxMpJTKjPEXGwIOOLlD6DibbrJBaxDchtDwjipXRAf0BN/D5iIQt+VslHfd7qWMyHZr57AY1+1s8UuHrqpTVG/u/Vl4xe5svuJ248BYORqQmAX1ivyU0wsP532VZOd7VedKGm7anqAJOP9yyi8t1YzPqzqyB1iTbeY7Sg+ncWo+mX6rZWvJ8TKXnJp6R/grKaD9xjtJ46LZ60YG6myoF+HwFh6dPaK0IlKbXJW3qc/yq/215waKsai1V/m1BaJaeT7SbX08y8OaOKWATF/aNpQ1eDNo12ZqXkHod2k4FtDjQlRtC5QW66CFxqBoiBspdiCtJPTRi8gWuPV5lBH0sfRlISCXqENAeCEjA3P5AZMc368mQC+BxXsZuGlNL34jxDBteGKxGCqh4h0uxvsH+MopNHCyxvh0NXshvEyfzFBjM1Ds1WUDHLIRqqM7e9kbGQCv/oC8ZYb/piykpoZln+yO9ctmexIuLJjDLif6/axjUMVCBhSqyI6mebxJ63dmh1dQIrJFix8qi5TTkhHiIJkppw91NFig28e95LYS6RA1KJba7lC7NSt4RhGBOEJaNOcCdAXI4gsMAnk+L+exWtg==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(261009223027099003)(18002099003)(22082099003)(11063799006)(56012099006)(10067099003)(261026140227099003)(261102123227099003)(261022075727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	LaUO1w4pMdzskUNPbvBKqGspRuNMlfjfSgPWUfuYZ4bYOCoiHIbPS29EL5Ibd8sqhQQUbTU+Z5cJKwmrvNvWnV1+5aXrSNE0+lTs/6HIkFwgbZHPFn4H7xWEqlJIlrSkybrdJfdZepXVk77OnyBmXswZc1ItJNl0KcA8g8ELTf6bXj/OPF1swOqtWcIf7rvtEwdpaF19OuRg0Dxz7PMwIg29gRJmJ3a1DIfXaMj/2YRLgmCi6YAXHX0TVWgS5kTsUWR981Cm9T0eXTqcADTOSo34ajX3JIe5MvWFa7rSaPXOj17ouSXUQtNFsJwG0Oy+aZOkS/SJJtEn8aY1YKO5S1My8OqV+M3f/8qqji96I5v1uyTy5Kzch9SyVXzrTY1pQXIbC5AdhxfHLTj5gPcqspa6QTCaOV6xCWMWdd8QQ7D6mJFVeSpddTHH2TNaaNGM
+	MeXlr4vuWSf9Wxfh7VPfP2UN5mNEnZc+Q4bJg2JsNBoTYZsiYM1FLeuTFtlshNNV0H9c09YIJcc8nMHXLzIidsq5AsqRSGZ/3HDAC4XYwmcmRtngNJmUO5i1vziTD0EYtaoAl9J0ExbNMiFmEhDT6TszFPuByq4Xb/bPLKUHdwpvcP3Ffau6kzD7k8dXUk0KZEcRpuEWjnn8833SJ25bp6qHKP55mxtWYdwDHMMLyQjWAGSVZBCPVNbc7AHP8GChAwhrZ/UqnG+QYSu77NWHppK6Lzw+aqhf9bWuIvI2c2bAjttvtLGhSE/zbAA0nxzW1kxi3ZjG/xP+E0oB93jXDXLRpnZOFDNqtptv7oTVLUTETLiOZ9B2ZVMovdvo7L7YZ4bCGMtYYkZhiaNKkzaRgMS1MnhlvD5iIxQABc3b1FuUTax+ilg3/ClfR8KPSN2J
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:28:18.5638
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:31:43.3300
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3b0a1174-9b1e-4516-6335-08df51176259
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5821c69c-97d8-447f-0301-08df5117dc6e
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BN2PEPF0000A98D.namprd04.prod.outlook.com
+	CY6PEPF0000004C.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8201
-X-purgate-ID: tlsNG-16d1c6/1796286507-FDA0C77B-ECDEB84A/0/0
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPF0EB7D076B
+X-purgate-ID: tlsNG-d62444/1796286710-4DF585FD-862D0E79/0/0
 X-purgate-type: clean
-X-purgate-size: 1181
+X-purgate-size: 2172
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -142,35 +142,50 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 03-Dec-26 09:09, Jan Beulich wrote:
-> On 03.12.2026 08:36, Michal Orzel wrote:
->> PV shim calls cpu_up_helper() and cpu_down_helper() from
->> pv_shim_cpu_{up,down}(). Since commit e8b34da6a098 ("Kconfig: Make cpu
->> hotplug configurable"), these helpers are only built with
->> CONFIG_CPU_ONLINE_OFFLINE. With this option disabled and PV_SHIM enabled
->> the build fails at link time:
->>
->>   shim.c:866: undefined reference to `cpu_up_helper'
->>   shim.c:899: undefined reference to `cpu_down_helper'
->>
->> Make PV_SHIM depend on CPU_ONLINE_OFFLINE.
->>
->> Fixes: e8b34da6a098 ("Kconfig: Make cpu hotplug configurable")
->> Signed-off-by: Michal Orzel <michal.orzel@amd.com>
+On 03-Dec-26 04:51, Deepak Das wrote:
+> handle_node() already skips the "arm,cortex-a7-pmu", "arm,cortex-a15-pmu"
+> and "arm,armv8-pmuv3" nodes when building the hardware domain DT,
+> because the PMU interrupt is a PPI, which cannot be routed to a guest.
 > 
-> I was tempted to give this an ack right away, but then I wondered:
+> Device trees often describe the PMU with a per-core-type compatible
+> instead. The Rockchip RK3399 has one PMU node per cluster,
+> "arm,cortex-a53-pmu" and "arm,cortex-a72-pmu", and each references a
+> GICv3 "ppi-partitions" child node. Those nodes are copied to the
+> hardware domain, and map_device_irqs_to_domain() then fails to route
+> their PPI ("IRQ can only be routed to an SPI"), which aborts domain
+> construction.
 > 
->> --- a/xen/arch/x86/Kconfig
->> +++ b/xen/arch/x86/Kconfig
->> @@ -291,7 +291,7 @@ config PVH_GUEST
->>  config PV_SHIM
->>  	def_bool y
->>  	prompt "PV Shim"
->> -	depends on PV && XEN_GUEST
->> +	depends on PV && XEN_GUEST && CPU_ONLINE_OFFLINE
+> Skip these two compatibles as well, in the same way as the existing
+> PMU entries.
 > 
-> Might this not better be a select in this particular case?
-It's up to you. I can do either way because I don't have any preference here.
+> Found while bringing up Xen on a FriendlyElec NanoPC-T4 (RK3399).
+> 
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Deepak Das <deepakdas.linux@gmail.com>
+> ---
+>  xen/arch/arm/domain_build.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/xen/arch/arm/domain_build.c b/xen/arch/arm/domain_build.c
+> index 57473507fa..45d6ad102f 100644
+> --- a/xen/arch/arm/domain_build.c
+> +++ b/xen/arch/arm/domain_build.c
+> @@ -1520,6 +1520,8 @@ static int __init handle_node(struct domain *d, struct kernel_info *kinfo,
+>          DT_MATCH_COMPATIBLE("arm,cortex-a15-pmu"),
+>          DT_MATCH_COMPATIBLE("arm,cortex-a53-edac"),
+>          DT_MATCH_COMPATIBLE("arm,armv8-pmuv3"),
+> +        DT_MATCH_COMPATIBLE("arm,cortex-a53-pmu"),
+> +        DT_MATCH_COMPATIBLE("arm,cortex-a72-pmu"),
+>          DT_MATCH_PATH("/cpus"),
+>          DT_MATCH_TYPE("memory"),
+>          /* The memory mapped timer is not supported by Xen. */
+
+I don't understand how your problem/description can lead to the failure you
+mentioned. We don't need to blacklist PMU nodes anymore because we have a check
+down below to see if the node uses PPI interrupts. It it does, we skip it
+anyway. Also, I don't understand what "ppi-partitions" has to do with all these
+given that it only impacts the number of interrupt cells and is used for PPI-CPU
+affinity.
 
 ~Michal
 
