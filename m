@@ -2,42 +2,42 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5724D606A322
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:21:12 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1513008.1704816 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D231B606A32F
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:21:18 +0000 (UTC)
+Received: from list by lists.xenproject.org with outflank-mailman.1513004.1704776 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZEEd-0005mh-0o; Thu, 03 Dec 2026 21:20:59 +0000
+	id 1xZEEY-0004tU-TO; Thu, 03 Dec 2026 21:20:54 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1513008.1704816; Thu, 03 Dec 2026 21:20:58 +0000
+Received: by outflank-mailman (output) from mailman id 1513004.1704776; Thu, 03 Dec 2026 21:20:54 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZEEc-0005mI-Pm; Thu, 03 Dec 2026 21:20:58 +0000
-Received: by outflank-mailman (input) for mailman id 1513008;
- Thu, 03 Dec 2026 21:20:57 +0000
+	id 1xZEEY-0004sz-NV; Thu, 03 Dec 2026 21:20:54 +0000
+Received: by outflank-mailman (input) for mailman id 1513004;
+ Thu, 03 Dec 2026 21:20:53 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
  (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xZEEa-0005gV-Og; Thu, 03 Dec 2026 21:20:56 +0000
+ id 1xZEEX-0004oP-35; Thu, 03 Dec 2026 21:20:53 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZEEa-00FI7G-5I; Thu, 03 Dec 2026 22:20:56 +0100
+ id 1xZEEW-00FI7G-Fd; Thu, 03 Dec 2026 22:20:52 +0100
 Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <andrewcoop@xenbits.xen.org>)
- id 6b11dd33-e002-0a2a0a5209dd-0a2a4501dbe0-4
- for <multiple-recipients>; Thu, 03 Dec 2026 22:20:56 +0100
+ id 6b11dd33-e002-0a2a0a5209dd-0a2a4501dbe0-2
+ for <multiple-recipients>; Thu, 03 Dec 2026 22:20:52 +0100
 Received: from [104.130.215.37] (helo=mail.xenproject.org)
  by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <andrewcoop@xenbits.xen.org>)
- id 6b11dd36-5bcc-0a2a45010019-6882d725c54e-3
- for <multiple-recipients>; Thu, 03 Dec 2026 22:20:56 +0100
+ id 6b11dd32-5bcc-0a2a45010019-6882d725d23c-3
+ for <multiple-recipients>; Thu, 03 Dec 2026 22:20:52 +0100
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
  (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xZEEW-000000091d7-0NAo; Thu, 03 Dec 2026 21:20:52 +0000
+ id 1xZEES-000000091cm-0Vuu; Thu, 03 Dec 2026 21:20:48 +0000
 Received: from andrewcoop by xenbits.xenproject.org with local (Exim 4.98.2)
  (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xZEEW-0000000CqXN-0AvL; Thu, 03 Dec 2026 21:20:52 +0000
+ id 1xZEES-0000000CqW3-0GNJ; Thu, 03 Dec 2026 21:20:48 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -56,13 +56,13 @@ To: xen-announce@lists.xen.org, xen-devel@lists.xen.org,
  xen-users@lists.xen.org, oss-security@lists.openwall.com
 From: Xen.org security team <security@xen.org>
 CC: Xen.org security team <security-team-members@xen.org>
-Subject: Xen Security Advisory 543 v1 (CVE-2026-142564) - x86:
- insufficient grant unmapping checks for HVM domains
-Message-Id: <E1xZEEW-0000000CqXN-0AvL@xenbits.xenproject.org>
-Date: Thu, 03 Dec 2026 21:20:52 +0000
-X-purgate-ID: tlsNG-d62444/1796332856-CB54D5FD-D36C7652/0/0
+Subject: Xen Security Advisory 542 v1 (CVE-2026-142563) - x86: VCVTPS2PH
+ used by a guest to crash Xen
+Message-Id: <E1xZEES-0000000CqW3-0GNJ@xenbits.xenproject.org>
+Date: Thu, 03 Dec 2026 21:20:48 +0000
+X-purgate-ID: tlsNG-d62444/1796332852-4C7545FD-4C927612/0/0
 X-purgate-type: clean
-X-purgate-size: 6422
+X-purgate-size: 7755
 X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
@@ -78,41 +78,29 @@ Content-Transfer-Encoding: 7bit
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA256
 
-           Xen Security Advisory CVE-2026-142564 / XSA-543
+           Xen Security Advisory CVE-2026-142563 / XSA-542
 
-       x86: insufficient grant unmapping checks for HVM domains
+              x86: VCVTPS2PH used by a guest to crash Xen
 
 ISSUE DESCRIPTION
 =================
 
-Grants allow a domain to map pages of another domain, either read-only
-or writable.  When an x86 HVM or PVH guest unmaps a grant, Xen checks
-that the address given by the guest holds a grant mapping of the right
-page, but not whether that mapping is the read-only or the writable one.
-
-A HVM/PVH domain which has the same page mapped both writable and read-only
-can therefore ask Xen to remove its writable mapping while naming the
-read-only one.  Xen then no longer accounts for a writable mapping, but
-the guest still has it.
-
-This is the same problem that XSA-234 fixed for PV guests.
+The emulation of VCVTPS2PH failed to set up suitable exception handling.
+As a result, Xen may crash with an unhandled exception.
 
 IMPACT
 ======
 
-A domain can retain an unaccounted writable mapping to a page.  This can
-lead to privilege escalation, Denial of Service (DoS) affecting the entire
-host, and information leaks.
+A malicious guest may be able to crash Xen, causing Denial of Service
+(DoS) affecting the entire host.
 
 VULNERABLE SYSTEMS
 ==================
 
-Xen versions 4.0 and onwards are vulnerable.  Xen versions 3.4 and
-older are not vulnerable.
+Xen versions 4.11 and later are vulnerable.  Xen versions 4.10 and
+earlier are not vulnerable.
 
-Only x86 systems are vulnerable.  Arm systems are not vulnerable.
-
-Only HVM and PVH domains can leverage the vulnerability.
+Only x86 systems are affected.  Arm systems are not affected.
 
 MITIGATION
 ==========
@@ -134,10 +122,14 @@ apply to the stable branches, and may not apply cleanly to the most
 recent release tarball.  Downstreams are encouraged to update to the
 tip of the stable branch before applying these patches.
 
-xsa543.patch           xen-unstable - Xen 4.17.x
+xsa542.patch           xen-unstable
+xsa542-4.22.patch      Xen 4.22.x - Xen 4.18.x
+xsa542-4.17.patch      Xen 4.17.x
 
-$ sha256sum xsa543*
-615a54b90403e655756fa984738097ee35e334550e7ce5a8e433fe8c8e77e5c4  xsa543.patch
+$ sha256sum xsa542*
+b42749398880642566f2854e0d12af136fd45bd5d81dfca249b6bbb2ed9c5871  xsa542.patch
+ff8577d7176f8df4e77792d1def09294b97339b846d13e3e93d4cc189f9c14e5  xsa542-4.17.patch
+67338c34663d224cf3aa6dc78b404f9cc63d76717e6d7db5c4898b4616a6b7ee  xsa542-4.22.patch
 $
 
 NOTE REGARDING LACK OF EMBARGO
@@ -146,67 +138,97 @@ NOTE REGARDING LACK OF EMBARGO
 The issue was (also) reported in public.
 -----BEGIN PGP SIGNATURE-----
 
-iQFABAEBCAAqFiEEI+MiLBRfRHX6gGCng/4UyVfoK9kFAmsR3RoMHHBncEB4ZW4u
-b3JnAAoJEIP+FMlX6CvZRq4H/2M0qRDDGj7UDLSmrnm7g+gUslArIzcNKl53asma
-XWqI31w2dQ6DknZMthHDBJvvorWUxEvcqpSNYqYKc6X4BZDfjfg8JozpHi9WBtLL
-4FmmQ2cSv8HBj0TUmuDQIGryexxQGM8zICTlumOSCeFyZL9YcQ0hTjYyWWYi+TcW
-Lbjpw0AeLQZSwOdTf9aqVH1sMM6MuFe8iLjlIuDpxAIjl5H79O0BUuvPruuQ6leY
-76biUX5No27HhXIOuJwJd5QYxzGEdqAk0cRm87/VopPhMb2VZ+O7B4cbnEsTg7x5
-Fith5amVEHpvy2uv7vUy7Ao8kUwud3oFh+Xvnvpbf93nAkQ=
-=l8Fd
+iQFABAEBCAAqFiEEI+MiLBRfRHX6gGCng/4UyVfoK9kFAmsR3RkMHHBncEB4ZW4u
+b3JnAAoJEIP+FMlX6CvZZhcH/3uTTnps1Vyz9sFBFoa1fqad9O74Vk3EY9jR7GYe
+1i+UmnGlXtMKEl4g0u57+eBDr4llcfQFgBhHiR7L694BepMu5zBiQKW7VMhwMuGd
+BVhVX9lrNK3WSDavFOAjyOSqhvoWKo7YTVhcjgznRarj4S2gt+JZwfy5L2oBkJ3q
+IPybMNeQdDHhBoeVOYNWTSAIOsFKzFlu5uBHNWTpTMtfPzbOudIlMEiT2jjmhKpC
+Ttv1Z+x5CwTCWV7shvs7SAJNuzpe9ZZoH8JVoE4b6ivEA2fPIi9UacKjODHJZBb2
++MnIrOksudkQ7SWa5z917Pmxx7b8ZdN3TkLo1MvL5W58DFo=
+=p9E/
 -----END PGP SIGNATURE-----
 
 --=separator
-Content-Type: application/octet-stream; name="xsa543.patch"
-Content-Disposition: attachment; filename="xsa543.patch"
+Content-Type: application/octet-stream; name="xsa542.patch"
+Content-Disposition: attachment; filename="xsa542.patch"
 Content-Transfer-Encoding: base64
 
-RnJvbTogUm9nZXIgUGF1IE1vbm5lIDxyb2dlckB4ZW5wcm9qZWN0Lm9yZz4KRGF0ZTogVGh1LCAz
-IERlYyAyMDI2IDE3OjUzOjQ0ICswMTAwClN1YmplY3Q6IFtQQVRDSF0geDg2L2h2bTogY2hlY2sg
-dGhlIHR5cGUgb2YgZ3JhbnQgbWFwcGluZ3Mgb24gdW5tYXAKTUlNRS1WZXJzaW9uOiAxLjAKQ29u
-dGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5j
-b2Rpbmc6IDhiaXQKCldoZW4gYSBncmFudCBpcyB1bm1hcHBlZCBmcm9tIGFuIEhWTS9QVkggZ3Vl
-c3QsIFhlbiByZW1vdmVzIHRoZSBwMm0gZW50cnkKYXQgdGhlIGFkZHJlc3Mgc3VwcGxpZWQgYnkg
-dGhlIGd1ZXN0IGFuZCByZWxlYXNlcyB0aGUgcGluIGhlbGQgYnkgdGhlCm1hcHBpbmcgaGFuZGxl
-LiAgcmVwbGFjZV9ncmFudF9wMm1fbWFwcGluZygpIG9ubHkgY2hlY2tzIHRoYXQgdGhlIGVudHJ5
-IGF0CnRoYXQgYWRkcmVzcyBpcyBhIGdyYW50IG1hcHBpbmcgb2YgdGhlIGV4cGVjdGVkIGZyYW1l
-LCBub3Qgd2hldGhlciBpdCdzIGEKcmVhZC1vbmx5IG9yIGEgcmVhZC13cml0ZSBvbmUuCgpBIGd1
-ZXN0IGhhdmluZyB0aGUgc2FtZSBmcmFtZSBtYXBwZWQgYm90aCByZWFkLXdyaXRlIGFuZCByZWFk
-LW9ubHkgY2FuCmhlbmNlIHVubWFwIHRoZSByZWFkLXdyaXRlIGhhbmRsZSB3aGlsZSBwYXNzaW5n
-IHRoZSBhZGRyZXNzIG9mIHRoZQpyZWFkLW9ubHkgbWFwcGluZy4gIFRoZSB3cml0ZSBwaW4gaXMg
-dGhlbiBkcm9wcGVkLCB0b2dldGhlciB3aXRoIHRoZQp3cml0YWJsZSB0eXBlIHJlZmVyZW5jZSBp
-ZiBvbmUgd2FzIHRha2VuLCB3aGlsZSB0aGUgcmVhZC13cml0ZSBwMm0gZW50cnkKc3RheXMgaW4g
-cGxhY2UgYmFja2VkIG9ubHkgYnkgdGhlIHJlYWQgcGluIG9mIHRoZSBvdGhlciBoYW5kbGUuCgpS
-ZWZ1c2UgdGhlIHVubWFwIHVubGVzcyB0aGUgdHlwZSBvZiB0aGUgcDJtIGVudHJ5IG1hdGNoZXMg
-dGhlIGZsYWdzIHRoZQpoYW5kbGUgd2FzIG1hcHBlZCB3aXRoLiAgVGhlIGZsYWdzIHBhc3NlZCB0
-byB0aGUgZnVuY3Rpb24gYXJlIGFscmVhZHkKdGhvc2Ugb2YgdGhlIGV4aXN0aW5nIG1hcHBpbmcs
-IHNvIG5vIG5ldyBwYXJhbWV0ZXIgaXMgbmVlZGVkLgoKVGhpcyBpcyB0aGUgSFZNIGNvdW50ZXJw
-YXJ0IG9mIFhTQS0yMzQsIHdoaWNoIGFkZGVkIHRoZSBlcXVpdmFsZW50IGNoZWNrCmZvciBQViBn
-dWVzdHMgaW4gMTZiMTQxNGRlOTFiICgiZ250dGFiOiBhbHNvIHZhbGlkYXRlIFBURSBwZXJtaXNz
-aW9ucyB1cG9uCmRlc3Ryb3kvcmVwbGFjZSIpLgoKVGhpcyBpcyBYU0EtNTQzIC8gQ1ZFLTIwMjYt
-MTQyNTY0CgpGaXhlczogYjM3ZDMwYzhmYzUyICgiTWFwcGluZyBncmFudCByZWZlcmVuY2VzIGlu
-dG8gSFZNIGd1ZXN0cywgdGFrZSAyIikKU2lnbmVkLW9mZi1ieTogUm9nZXIgUGF1IE1vbm7DqSA8
-cm9nZXJAeGVucHJvamVjdC5vcmc+ClJldmlld2VkLWJ5OiBBbmRyZXcgQ29vcGVyIDxhbmRyZXcu
-Y29vcGVyM0BjaXRyaXguY29tPgotLS0KIHhlbi9hcmNoL3g4Ni9odm0vZ3JhbnRfdGFibGUuYyB8
-IDUgKysrLS0KIDEgZmlsZSBjaGFuZ2VkLCAzIGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0p
-CgpkaWZmIC0tZ2l0IGEveGVuL2FyY2gveDg2L2h2bS9ncmFudF90YWJsZS5jIGIveGVuL2FyY2gv
-eDg2L2h2bS9ncmFudF90YWJsZS5jCmluZGV4IGFmZTQ0OWQ4ODgyYy4uZmE4YzE3MTk5ZGE0IDEw
-MDY0NAotLS0gYS94ZW4vYXJjaC94ODYvaHZtL2dyYW50X3RhYmxlLmMKKysrIGIveGVuL2FyY2gv
-eDg2L2h2bS9ncmFudF90YWJsZS5jCkBAIC0zOCw3ICszOCw4IEBAIGludCByZXBsYWNlX2dyYW50
-X3AybV9tYXBwaW5nKHVpbnQ2NF90IGFkZHIsIG1mbl90IGZyYW1lLAogICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgdWludDY0X3QgbmV3X2FkZHIsIHVuc2lnbmVkIGludCBmbGFncykKIHsK
-ICAgICB1bnNpZ25lZCBsb25nIGdmbiA9ICh1bnNpZ25lZCBsb25nKShhZGRyID4+IFBBR0VfU0hJ
-RlQpOwotICAgIHAybV90eXBlX3QgdHlwZTsKKyAgICBwMm1fdHlwZV90IHR5cGUsIGV4cF90eXBl
-ID0gKGZsYWdzICYgR05UTUFQX3JlYWRvbmx5KSA/IHAybV9ncmFudF9tYXBfcm8KKyAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA6IHAybV9n
-cmFudF9tYXBfcnc7CiAgICAgbWZuX3Qgb2xkX21mbjsKICAgICBzdHJ1Y3QgZG9tYWluICpkID0g
-Y3VycmVudC0+ZG9tYWluOwogCkBAIC00Niw3ICs0Nyw3IEBAIGludCByZXBsYWNlX2dyYW50X3Ay
-bV9tYXBwaW5nKHVpbnQ2NF90IGFkZHIsIG1mbl90IGZyYW1lLAogICAgICAgICByZXR1cm4gR05U
-U1RfZ2VuZXJhbF9lcnJvcjsKIAogICAgIG9sZF9tZm4gPSBnZXRfZ2ZuX3F1ZXJ5KGQsIGdmbiwg
-JnR5cGUpOwotICAgIGlmICggIXAybV9pc19ncmFudCh0eXBlKSB8fCAhbWZuX2VxKG9sZF9tZm4s
-IGZyYW1lKSApCisgICAgaWYgKCB0eXBlICE9IGV4cF90eXBlIHx8ICFtZm5fZXEob2xkX21mbiwg
-ZnJhbWUpICkKICAgICB7CiAgICAgICAgIHB1dF9nZm4oZCwgZ2ZuKTsKICAgICAgICAgZ2Rwcmlu
-dGsoWEVOTE9HX1dBUk5JTkcsCi0tIAoyLjU1LjAKCg==
+RnJvbTogSmFuIEJldWxpY2ggPGpiZXVsaWNoQHN1c2UuY29tPgpTdWJqZWN0OiB4ODZlbXVsOiBh
+ZGQgZ2V0X2ZwdSgpIHRvIFZDVlRQUzJQSCBoYW5kbGluZwoKTGlrZSBhbGwgb3RoZXIgU0lNRCBp
+bnNucyBiZWluZyBlbXVsYXRlZCwgd2Ugb2YgY291cnNlIG5lZWQgdG8gaW52b2tlCmdldF9mcHUo
+KSBpbiBhY2NvcmRhbmNlIHdpdGggdGhlIGV4dGVuZGVkIHN0YXRlcyBpbiB1c2UuCgpUaGlzIGlz
+IENWRS0yMDI2LTE0MjU2MyAvIFhTQS01NDIuCgpGaXhlczogMGFmMGU3NjQ4NTI2ICgieDg2ZW11
+bDogc3VwcG9ydCBGMTZDIGluc25zIikKRml4ZXM6IDQwMzdhNjJlZjkzZSAoIng4NmVtdWw6IHN1
+cHBvcnQgQVZYNTEyRiBmbG9hdGluZy1wb2ludCBjb252ZXJzaW9uIGluc25zIikKUmVwb3J0ZWQt
+Ynk6IE1hcmVrIE1hcmN6eWtvd3NraS1Hw7NyZWNraSA8bWFybWFyZWtAaW52aXNpYmxldGhpbmdz
+bGFiLmNvbT4KUmVwb3J0ZWQtYnk6IFJvZ2VyIFBhdSBNb25uw6kgPHJvZ2VyLnBhdUBhbWQuY29t
+PgpTaWduZWQtb2ZmLWJ5OiBKYW4gQmV1bGljaCA8amJldWxpY2hAc3VzZS5jb20+ClJldmlld2Vk
+LWJ5OiBBbmRyZXcgQ29vcGVyIDxhbmRyZXcuY29vcGVyM0BjaXRyaXguY29tPgoKLS0tIGEveGVu
+L2FyY2gveDg2L3g4Nl9lbXVsYXRlL3g4Nl9lbXVsYXRlLmMKKysrIGIveGVuL2FyY2gveDg2L3g4
+Nl9lbXVsYXRlL3g4Nl9lbXVsYXRlLmMKQEAgLTczNjgsMTIgKzczNjgsMTQgQEAgeDg2X2VtdWxh
+dGUoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWDg2X0VYQ19VRCk7CiAgICAg
+ICAgICAgICB2Y3B1X211c3RfaGF2ZShhdng1MTJmKTsKICAgICAgICAgICAgIGF2eDUxMl92bGVu
+X2NoZWNrKGZhbHNlKTsKKyAgICAgICAgICAgIGdldF9mcHUoWDg2RU1VTF9GUFVfem1tKTsKICAg
+ICAgICAgICAgIG9wYyA9IGluaXRfZXZleChzdHViKTsKICAgICAgICAgfQogICAgICAgICBlbHNl
+CiAgICAgICAgIHsKICAgICAgICAgICAgIGdlbmVyYXRlX2V4Y2VwdGlvbl9pZih2ZXgudyB8fCB2
+ZXgucmVnICE9IDB4ZiwgWDg2X0VYQ19VRCk7CiAgICAgICAgICAgICB2Y3B1X211c3RfaGF2ZShm
+MTZjKTsKKyAgICAgICAgICAgIGdldF9mcHUoWDg2RU1VTF9GUFVfeW1tKTsKICAgICAgICAgICAg
+IG9wYyA9IGluaXRfcHJlZml4ZXMoc3R1Yik7CiAgICAgICAgIH0KIAo=
+
+--=separator
+Content-Type: application/octet-stream; name="xsa542-4.17.patch"
+Content-Disposition: attachment; filename="xsa542-4.17.patch"
+Content-Transfer-Encoding: base64
+
+RnJvbTogSmFuIEJldWxpY2ggPGpiZXVsaWNoQHN1c2UuY29tPgpTdWJqZWN0OiB4ODZlbXVsOiBh
+ZGQgZ2V0X2ZwdSgpIHRvIFZDVlRQUzJQSCBoYW5kbGluZwoKTGlrZSBhbGwgb3RoZXIgU0lNRCBp
+bnNucyBiZWluZyBlbXVsYXRlZCwgd2Ugb2YgY291cnNlIG5lZWQgdG8gaW52b2tlCmdldF9mcHUo
+KSBpbiBhY2NvcmRhbmNlIHdpdGggdGhlIGV4dGVuZGVkIHN0YXRlcyBpbiB1c2UuCgpUaGlzIGlz
+IENWRS0yMDI2LTE0MjU2MyAvIFhTQS01NDIuCgpGaXhlczogMGFmMGU3NjQ4NTI2ICgieDg2ZW11
+bDogc3VwcG9ydCBGMTZDIGluc25zIikKRml4ZXM6IDQwMzdhNjJlZjkzZSAoIng4NmVtdWw6IHN1
+cHBvcnQgQVZYNTEyRiBmbG9hdGluZy1wb2ludCBjb252ZXJzaW9uIGluc25zIikKUmVwb3J0ZWQt
+Ynk6IE1hcmVrIE1hcmN6eWtvd3NraS1Hw7NyZWNraSA8bWFybWFyZWtAaW52aXNpYmxldGhpbmdz
+bGFiLmNvbT4KUmVwb3J0ZWQtYnk6IFJvZ2VyIFBhdSBNb25uw6kgPHJvZ2VyLnBhdUBhbWQuY29t
+PgpTaWduZWQtb2ZmLWJ5OiBKYW4gQmV1bGljaCA8amJldWxpY2hAc3VzZS5jb20+ClJldmlld2Vk
+LWJ5OiBBbmRyZXcgQ29vcGVyIDxhbmRyZXcuY29vcGVyM0BjaXRyaXguY29tPgoKLS0tIGEveGVu
+L2FyY2gveDg2L3g4Nl9lbXVsYXRlL3g4Nl9lbXVsYXRlLmMKKysrIGIveGVuL2FyY2gveDg2L3g4
+Nl9lbXVsYXRlL3g4Nl9lbXVsYXRlLmMKQEAgLTEwNzg3LDEyICsxMDc4NywxNCBAQCB4ODZfZW11
+bGF0ZSgKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBFWENfVUQpOwogICAgICAg
+ICAgICAgaG9zdF9hbmRfdmNwdV9tdXN0X2hhdmUoYXZ4NTEyZik7CiAgICAgICAgICAgICBhdng1
+MTJfdmxlbl9jaGVjayhmYWxzZSk7CisgICAgICAgICAgICBnZXRfZnB1KFg4NkVNVUxfRlBVX3pt
+bSk7CiAgICAgICAgICAgICBvcGMgPSBpbml0X2V2ZXgoc3R1Yik7CiAgICAgICAgIH0KICAgICAg
+ICAgZWxzZQogICAgICAgICB7CiAgICAgICAgICAgICBnZW5lcmF0ZV9leGNlcHRpb25faWYodmV4
+LncgfHwgdmV4LnJlZyAhPSAweGYsIEVYQ19VRCk7CiAgICAgICAgICAgICBob3N0X2FuZF92Y3B1
+X211c3RfaGF2ZShmMTZjKTsKKyAgICAgICAgICAgIGdldF9mcHUoWDg2RU1VTF9GUFVfeW1tKTsK
+ICAgICAgICAgICAgIG9wYyA9IGluaXRfcHJlZml4ZXMoc3R1Yik7CiAgICAgICAgIH0KIAo=
+
+--=separator
+Content-Type: application/octet-stream; name="xsa542-4.22.patch"
+Content-Disposition: attachment; filename="xsa542-4.22.patch"
+Content-Transfer-Encoding: base64
+
+RnJvbTogSmFuIEJldWxpY2ggPGpiZXVsaWNoQHN1c2UuY29tPgpTdWJqZWN0OiB4ODZlbXVsOiBh
+ZGQgZ2V0X2ZwdSgpIHRvIFZDVlRQUzJQSCBoYW5kbGluZwoKTGlrZSBhbGwgb3RoZXIgU0lNRCBp
+bnNucyBiZWluZyBlbXVsYXRlZCwgd2Ugb2YgY291cnNlIG5lZWQgdG8gaW52b2tlCmdldF9mcHUo
+KSBpbiBhY2NvcmRhbmNlIHdpdGggdGhlIGV4dGVuZGVkIHN0YXRlcyBpbiB1c2UuCgpUaGlzIGlz
+IENWRS0yMDI2LTE0MjU2MyAvIFhTQS01NDIuCgpGaXhlczogMGFmMGU3NjQ4NTI2ICgieDg2ZW11
+bDogc3VwcG9ydCBGMTZDIGluc25zIikKRml4ZXM6IDQwMzdhNjJlZjkzZSAoIng4NmVtdWw6IHN1
+cHBvcnQgQVZYNTEyRiBmbG9hdGluZy1wb2ludCBjb252ZXJzaW9uIGluc25zIikKUmVwb3J0ZWQt
+Ynk6IE1hcmVrIE1hcmN6eWtvd3NraS1Hw7NyZWNraSA8bWFybWFyZWtAaW52aXNpYmxldGhpbmdz
+bGFiLmNvbT4KUmVwb3J0ZWQtYnk6IFJvZ2VyIFBhdSBNb25uw6kgPHJvZ2VyLnBhdUBhbWQuY29t
+PgpTaWduZWQtb2ZmLWJ5OiBKYW4gQmV1bGljaCA8amJldWxpY2hAc3VzZS5jb20+ClJldmlld2Vk
+LWJ5OiBBbmRyZXcgQ29vcGVyIDxhbmRyZXcuY29vcGVyM0BjaXRyaXguY29tPgoKLS0tIGEveGVu
+L2FyY2gveDg2L3g4Nl9lbXVsYXRlL3g4Nl9lbXVsYXRlLmMKKysrIGIveGVuL2FyY2gveDg2L3g4
+Nl9lbXVsYXRlL3g4Nl9lbXVsYXRlLmMKQEAgLTczMDcsMTIgKzczMDcsMTQgQEAgeDg2X2VtdWxh
+dGUoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWDg2X0VYQ19VRCk7CiAgICAg
+ICAgICAgICBob3N0X2FuZF92Y3B1X211c3RfaGF2ZShhdng1MTJmKTsKICAgICAgICAgICAgIGF2
+eDUxMl92bGVuX2NoZWNrKGZhbHNlKTsKKyAgICAgICAgICAgIGdldF9mcHUoWDg2RU1VTF9GUFVf
+em1tKTsKICAgICAgICAgICAgIG9wYyA9IGluaXRfZXZleChzdHViKTsKICAgICAgICAgfQogICAg
+ICAgICBlbHNlCiAgICAgICAgIHsKICAgICAgICAgICAgIGdlbmVyYXRlX2V4Y2VwdGlvbl9pZih2
+ZXgudyB8fCB2ZXgucmVnICE9IDB4ZiwgWDg2X0VYQ19VRCk7CiAgICAgICAgICAgICBob3N0X2Fu
+ZF92Y3B1X211c3RfaGF2ZShmMTZjKTsKKyAgICAgICAgICAgIGdldF9mcHUoWDg2RU1VTF9GUFVf
+eW1tKTsKICAgICAgICAgICAgIG9wYyA9IGluaXRfcHJlZml4ZXMoc3R1Yik7CiAgICAgICAgIH0K
+IAo=
 
 --=separator--
 
