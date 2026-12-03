@@ -2,50 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EED61606A330
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 16:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45789606A32C
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 16:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=e3/Q/d80
-Received: from list by lists.xenproject.org with outflank-mailman.1512757.1704710 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hCSrV0eK
+Received: from list by lists.xenproject.org with outflank-mailman.1512775.1704718 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZA4E-00033H-3A; Thu, 03 Dec 2026 16:53:58 +0000
+	id 1xZA5e-00044h-DV; Thu, 03 Dec 2026 16:55:26 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1512757.1704710; Thu, 03 Dec 2026 16:53:58 +0000
+Received: by outflank-mailman (output) from mailman id 1512775.1704718; Thu, 03 Dec 2026 16:55:26 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZA4E-000336-0U; Thu, 03 Dec 2026 16:53:58 +0000
-Received: by outflank-mailman (input) for mailman id 1512757;
- Thu, 03 Dec 2026 16:53:57 +0000
+	id 1xZA5e-00044a-Ay; Thu, 03 Dec 2026 16:55:26 +0000
+Received: by outflank-mailman (input) for mailman id 1512775;
+ Thu, 03 Dec 2026 16:55:25 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23cd3a147000c7df@swg.vates.tech>)
- id 1xZA4C-0002xx-SL
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 16:53:56 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92) id 1xZA5d-00044M-KN
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 16:55:25 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZA4C-00DBER-8S
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 17:53:56 +0100
-Received: from [10.42.69.12] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23cd3a147000c7df@swg.vates.tech>)
- id 6b119ea0-bab6-0a2a0a5309dd-0a2a450ce6ce-12
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 17:53:56 +0100
-Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23cd3a147000c7df@swg.vates.tech>)
- id 6b119ea0-f479-0a2a450c0019-b9ff1c23b0a5-5
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 17:53:56 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a23cd3a147000c7df.007 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Thu, 03 Dec 2026 16:53:52 +0000
-Received: from localhost.localdomain
- (areims-651-1-80-194.w90-18.abo.wanadoo.fr [90.18.187.194])
- (Authenticated sender: anthony.perard)
- by mail2.vates.fr (Postfix) with ESMTPSA id 3B8AE834FF;
- Thu,  3 Dec 2026 17:53:51 +0100 (CET)
+ id 1xZA5c-00DBVv-1F
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 17:55:24 +0100
+Received: from [10.42.69.1] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b119eef-bab6-0a2a0a5309dd-0a2a4501bc9a-36
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 17:55:24 +0100
+Received: from [209.85.218.49] (helo=mail-ej1-f49.google.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b119efb-5bcc-0a2a45010019-d155da31e432-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 17:55:23 +0100
+Received: by mail-ej1-f49.google.com with SMTP id
+ a640c23a62f3a-c51d158acc6so17569266b.0
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:55:23 -0800 (PST)
+Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c525b400311sm3271366b.53.2026.12.03.08.55.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 08:55:22 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,177 +49,154 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=VuDfOFOobjlZmfPWgifykTpAkXJpHGKsx7X0jdRT5pU=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=e3/Q/d80jvdyD/H6PJWg+yf73JWXoJL5XSsAfctLAvoyH9JjGB3bu0KfwNXXCeeU8iYon05zN
- 2eaPDve5VRyYEG84yzULjWRwJ4ndf2WsYl8WIHJxmIdQpEe5rZhSvDdOMUBscQD1cOFuaGsWgay
- qXTC2cAKhlNPUxjiLWz7RN+qDimvRVaEvW9vZPDYnvUyGJAJHNqjgriRqF73R6nZ4iDyXaeT9d3
- +zs0Oct9+9DnYbNe94tH0LFF0lNFguceelaNLL+0mDFY76klEotsUfSeqg57hbNjvJP9YqR+GwX
- YeI/wYxw37ZwyvURBP4QKFBpZHalbBfLl1rmm1IVKzpA==
-X-Zone-Loop: 08eb656f9d31a97c25877a2a85bf0c83581d63f97b01
-x-campaign-type: default
-x-transaction-id: 78b2f05b-452c-4ccf-a233-056fb1031449
-x-swg-uid: 01-5c883958-5431-4561-8bbc-3a384c205edd
-X-Mailer: Sweego
-Message-ID:
- <1796316832.8631fc262581453bbf619ec5b2062170.1a23cd3a147000c7df@vates.tech>
-x-swg-bid: 1796316832.8631fc262581453bbf619ec5b2062170.1a23cd3a147000c7df
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796316923; x=1796921723; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hp+xQUNwUCqdyshIWQjDR8SnyQI7eaey7hLXyCRm2fs=;
+        b=hCSrV0eKz8n2MfkltJ3JzaYELZ5r63os4Ll09tc+HFsDpy+jnwDoOCZUjyz0AdknlT
+         QtxEhLYRAvbh4s5e7OysJ0r1WNQJi9QG4sMTXX4R68EPEjezC4k8GnaFctAh4+0+1Qdd
+         MDRYEvb3efsP8B4jsZB4sajeqhsn4Wy+6SsQpnz6Tl9uaI5XiMTnfqT/DwBHrSOzuXJw
+         B5/bk8g5xIPZ1OaL8+crYZqsNXvMHEinxoAgRCRdVcHf+XyaiUc8po/LXJV8Xo8apVRR
+         cM/EKZ573Fbrg9nsU+87NmlmkxgIOccA8B7IXydp7/ySOPArjRsx4+BmVSJjDRbkLgCp
+         M6zA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796316923; x=1796921723;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Hp+xQUNwUCqdyshIWQjDR8SnyQI7eaey7hLXyCRm2fs=;
+        b=CGC0Hvmhn03vUyOZcY1UKnvLuC1hPbvINIPUy7uyXOCNM00fE9IZ3pBqCqsHuv0aDF
+         uVqmWKD+yMhn4AdGAdcdNCuw1OxHsn3ZK6S4QzKjlZ39st0gA4gPeWblWza744DgKYc4
+         ynO/C9RfHLhYcTnqnzcWQHaKVG5yBTYTECPAqZaa+O++hrAOpCiR/5T0HdNTvZpruqpB
+         uKFZiG8AcRywnME3eF0CbPjEjAURCFGRu3KsFb+SamFFe1zT2RNCZqMvpp6ZseJSwSFD
+         OiWDvbHHa7SxEC7FYlxy7iiPZYhJ+tlxo6nNoPe24JNmcjCFqAj1T+mEgC+EmowNyoHG
+         OhDg==
+X-Gm-Message-State: APuU4Z8hOWOi28Wg7duO2hTn3Xz/AvQUwEh88EM9o13Mco81V0vgjKWP
+	+QDyIzUUHWUe7JJqdhOicLfPs5XGI/tNrE7W8vH87SZWXvBHm/okT2daqpcyQA==
+X-Gm-Gg: AZFdTZcY8XHLCMZAr6HyvTLk57MoyAsmQD6IwsnQMHJeRyC8v1c9OXynpY8/NN5TmGa
+	cf/lmisxdAInhzfzFQxgvr4muNlyUkChzT0Aqv/D4eH1mT9U6yzFZjiq9iNubhbazs0ifiM2Q0m
+	eunveXCw6mGIGWRuWIeRDzFS91/2734CZCpr4tN7t90tWcyZyNpHQp03xYJtwmGw/upWgFq3t8k
+	Uq/Ytv9wmJAEdeRS9QvMop5v5GF8JId4ZpcGinSN6X6GE/nC0fwgALPXeAK5a3BuFVbRCM3fqST
+	/d9gVncT3a6Xu5lyKnyMp2xEbj2lr7IRxyCXEyYBn5M+kVQ3bkFu3sKcH9Fb9aAjV8+9HkkIyDv
+	CnXje8jfsNZ+6osX7/5IiSuWXB8Uyobw/cQsbPtfSfoO6ZNswUlNYLnZZ0un2gVkw47//heHMCr
+	f86ocEupT0FTKHMxhyrmYTpo0BGWIgEOJdasWJYAKEZ6jMQGjyNBr2sOIgQlrWf8oO4S3k4GhPG
+	kWWMh7WEB3+GW+s7rDNJDZj5oGbrRbFFEQjbgnTJr/xnRKfSfyY14LTRF6r5XHi/hzEpfeIus42
+	Mplr0ff82Mz855zp1P7GTb3ARmsDiJo2f71IQe6kvycnmzl8MJAJ9drTqJXEh9uspPg/
+X-Received: by 2002:a17:906:9555:b0:c50:52b5:e17 with SMTP id a640c23a62f3a-c513a5e1d53mr3096288766b.13.1796316923038;
+        Thu, 03 Dec 2026 08:55:23 -0800 (PST)
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: Bruno Verachten <gounthar@gmail.com>,
+	Oleksii Kurochko <oleksii.kurochko@gmail.com>,
+	Alistair Francis <alistair.francis@wdc.com>,
+	Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+	Connor Davis <connojdavis@gmail.com>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Jan Beulich <jbeulich@suse.com>,
+	Julien Grall <julien@xen.org>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Subject: [PATCH] xen/riscv: look up exception table entries by faulting address
+Date: Thu,  3 Dec 2026 17:55:20 +0100
+Message-ID: <20261203165520.163545-1-oleksii.kurochko@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH 4/4] libxl: Add emulated TPM support on ARM
-From: Anthony PERARD <anthony.perard@vates.tech>
-To: Jason Andryuk <jason.andryuk@amd.com>
-Cc: xen-devel@lists.xenproject.org, 
- Stefano Stabellini <stefano.stabellini@amd.com>, 
- Anthony PERARD <anthony.perard@vates.tech>, Juergen Gross <jgross@suse.com>, 
- Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>, 
- Bertrand Marquis <bertrand.marquis@arm.com>, 
- Michal Orzel <michal.orzel@amd.com>, 
- Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
- Stefano Stabellini <stefano.stabellini@xilinx.com>
-In-Reply-To: <20261106231526.482418-5-jason.andryuk@amd.com>
-References: <20261106231526.482418-1-jason.andryuk@amd.com>
- <20261106231526.482418-5-jason.andryuk@amd.com>
-Date: Thu, 03 Dec 2026 17:53:44 +0100
-X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.3a9.53af08f1587c65a7.1a23cd39ea8.14733d08c080289c=-"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796316831401
-X-purgate-ID: tlsNG-d25034/1796316836-51D34A5B-BA8E19C8/0/0
-X-purgate-type: clean
-X-purgate-size: 4771
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-d62444/1796316923-4FB4E5FD-7CF8FABD/10/73395122804
+X-purgate-type: spam
+X-purgate-size: 3092
+X-Spam-Status: No, score=-20.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.3a9.53af08f1587c65a7.1a23cd39ea8.14733d08c080289c=-
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+From: Bruno Verachten <gounthar@gmail.com>
 
-Hi Jason,
+fixup_exception() searched the exception table with a key built on its
+own stack: key.insn = pc - &key.insn, the distance from the key.insn
+field to pc. key.insn is an int32_t, so this only works while the stack
+is within 2 GiB of Xen's text. Today that holds, as Xen runs on
+cpu0_boot_stack, which is part of the Xen image, and the existing users
+(csr_read_safe() and the A/D update probe) run at boot.
 
-> QEMU's ARM "xenpvh" machine runs as an IOREQ server and, when given a
-> "tpm-base-addr" machine property, instantiates a TPM TIS sysbus device
-> at that address connected to the "tpm0" TPM backend=2E  Hook the existin=
-g
+It stops holding once Xen runs on vCPU stacks: these are allocated with
+vzalloc() in arch_vcpu_create() and sit in the VMAP area, far more than
+2 GiB away from Xen's text. The distance is then truncated, the address
+the key decodes to lands next to the stack rather than in Xen's text,
+and bsearch() misses the entry, so a fault that is meant to be recovered
+from reaches the BUG_ON() or do_unexpected_trap() in do_trap() and stops
+Xen.
 
-Could you add a comment in the code about "tpm0"? To me, "tpm0" in the
-previous patch is just a random string internal to libxl, which could be
-change=2E
+Pass the faulting address itself as the key, with a comparator that
+takes it as such. The entries keep their relative encoding.
 
-> tpm_* configuration up to it so ARM guests can use an swtpm-backed TPM=
-=2E
->=20
-> Reserve GUEST_TPM_BASE/GUEST_TPM_SIZE in the ARM guest memory map and
-> add a "tcg,tpm-tis-mmio" node to the guest device tree when a TPM
-> version is configured=2E  The xenpvh machine has no CRB device, so TIS i=
-s
-> the default and only interface allowed for both TPM 1=2E2 and 2=2E0=2E
->=20
-> Add libxl__arch_pv_pvh_machinearg() returning the QEMU -machine argument
-> for a PV/PVH guest=2E  x86 returns plain "xenpv", while ARM uses "xenpvh=
-"
+Fixes: a651dabf873d ("xen/riscv: add exception table support")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Bruno Verachten <gounthar@gmail.com>
+Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+---
+I took the patch from [1] with some minimal changes which could be found
+in discussion from [1].
 
-"xenpv" and "xenpvh" aren't equivalent machine=2E And, they aren't arch
-specific=2E Both exist on both x86 and ARM and have different purpose=2E
-I think all the PV backend are only available on "xenpv", and are
-missing on "xenpvh"=2E Feel free to check and tell me I'm wrong, as I'm
-not completely certain=2E
+[1] https://gitlab.com/xen-project/people/olkur/xen/-/merge_requests/39
+---
+---
+ xen/arch/riscv/extable.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-> and appends tpm-base-addr when a TPM is configured=2E  uint64_t tpm_base
-> in ARM's libxl__arch_pvh_machinearg() is to allow PRIx64 to print the
-> value=2E  Otherwise the ull argument mismatches PRIx64's %lx format=2E
->=20
-> libxl__arch_pv_pvh_machinearg() also handles PV guests=2E  This keeps th=
-e
-> extra_pv handling identical between PV and PVH guests=2E
->=20
-> Signed-off-by: Stefano Stabellini <stefano=2Estabellini@xilinx=2Ecom>
-> [ Merge ARM parts with new libxl_dm implementation=2E ]
-> Signed-off-by: Jason Andryuk <jason=2Eandryuk@amd=2Ecom>
->
-> diff --git a/docs/man/xl=2Ecfg=2E5=2Epod=2Ein b/docs/man/xl=2Ecfg=2E5=2E=
-pod=2Ein
-> index c12d2dc4db89=2E=2Ee5952d7e27c6 100644
-> --- a/docs/man/xl=2Ecfg=2E5=2Epod=2Ein
-> +++ b/docs/man/xl=2Ecfg=2E5=2Epod=2Ein
-> @@ -823,11 +823,16 @@ value is optional if this is a guest domain=2E
-> =20
->  =3Ditem B<tpm_version=3DNUMBER>
-> =20
-> -Provides an emulated TPM to a QEMU-based HVM guest, backed by B<swtpm(8=
-)>=2E
-> -The TPM version to emulate is either B<1> for TPM 1=2E2 or B<2> for TPM=
- 2=2E0=2E
-> +Provides an emulated TPM to a QEMU-based HVM guest, or to an Arm guest,
-> +backed by B<swtpm(8)>=2E  The TPM version to emulate is either B<1> for
-> +TPM 1=2E2 or B<2> for TPM 2=2E0=2E
->  When this option is not specified, no TPM is provided and the other
->  B<tpm_*> options are ignored=2E
-> =20
-> +On Arm, QEMU's B<xenpvh> machine is started as an IOREQ server to emula=
-te
-> +a TPM TIS interface, and the guest device tree gains a
-> +C<tcg,tpm-tis-mmio> node describing it=2E
-
-That feels like implementation details that aren't useful in the
-manpage, especially about the QEMU machine been used, which could be
-changed without impact of the tpm feature=2E=2E=2E The part about which no=
-de
-in the device tree is been added might be ok, or also implementation
-detail that a user might not need to care about if it is standard=2E You
-haven't say anything about ACPI on the x86 part ;-)
-
-> +
->  One of B<tpm_statefile> or B<tpm_statedir> is required, but not both=2E
-> =20
->  =3Ditem B<tpm_statefile=3D"PATH">
-> diff --git a/tools/libs/light/libxl_dm=2Ec b/tools/libs/light/libxl_dm=
-=2Ec
-> index 843b8e29ebd3=2E=2Eebdd05586efe 100644
-> --- a/tools/libs/light/libxl_dm=2Ec
-> +++ b/tools/libs/light/libxl_dm=2Ec
-> @@ -3892,6 +3898,12 @@ int libxl__need_xenpv_qemu(libxl__gc *gc, libxl_d=
-omain_config *d_config)
->          goto out;
->      }
-> =20
-> +    /* QEMU provides the emulated TPM, e=2Eg=2E via the ARM xenpvh mach=
-ine=2E */
-> +    if (d_config->b_info=2Etpm=2Eversion) {
-
-This needs the "xenpvh" machine, the function is about the "xenpv"
-machine=2E
-
-
-Overall, that patch confuse both QEMU machine xenpv and xenpvh, but I
-don't think they are equivalent=2E They both exist on both x86 and Arm=2E
-The x86 xenpvh machine probably miss the TPM but that could by added I
-guess=2E
-
-I think that Arm guest which both try to use QEMU's PV backend (like
-for using a qcow2 storage) and TPM wouldn't work=2E If that the case, we
-might need to start two QEMU, or update QEMU's xenpvh machine to
-initialise the PV backend=2E
-
-Thanks,
-
-
+diff --git a/xen/arch/riscv/extable.c b/xen/arch/riscv/extable.c
+index 5b89c4278c65..c7898cac741f 100644
+--- a/xen/arch/riscv/extable.c
++++ b/xen/arch/riscv/extable.c
+@@ -42,6 +42,20 @@ static int cf_check cmp_ex(const void *a, const void *b)
+     return (insn_a > insn_b) - (insn_a < insn_b);
+ }
+ 
++/*
++ * bsearch() comparator looking up an exception table entry by address.
++ *
++ * pc_ptr - pointer to the faulting address
++ * ex - exception table entry to compare it with
++ */
++static int cf_check cmp_ex_addr(const void *pc_ptr, const void *ex)
++{
++    const unsigned long pc = *(const unsigned long *)pc_ptr;
++    const unsigned long insn = ex_insn(ex);
++
++    return (pc > insn) - (pc < insn);
++}
++
+ void init_or_livepatch sort_exception_table(struct exception_table_entry *start,
+                                  const struct exception_table_entry *stop)
+ {
+@@ -64,15 +78,12 @@ bool fixup_exception(struct cpu_user_regs *regs)
+     unsigned long pc = regs->sepc;
+     const struct virtual_region *region = find_text_region(pc);
+     const struct exception_table_entry *ex;
+-    struct exception_table_entry key;
+ 
+     if ( !region || !region->ex )
+         return false;
+ 
+-    key.insn = pc - (unsigned long)&key.insn;
+-
+-    ex = bsearch(&key, region->ex, region->ex_end - region->ex, sizeof(key),
+-                 cmp_ex);
++    ex = bsearch(&pc, region->ex, region->ex_end - region->ex, sizeof(*ex),
++                 cmp_ex_addr);
+ 
+     if ( !ex )
+         return false;
 -- 
-Anthony Perard | Vates XCP-ng Developer
+2.56.1
 
-XCP-ng & Xen Orchestra - Vate=
-s solutions
-
-web: https://vates=2Etech
----=Part.3a9.53af08f1587c65a7.1a23cd39ea8.14733d08c080289c=---
 
