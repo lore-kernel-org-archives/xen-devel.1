@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFF0606A33E
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 07:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8782F606A33F
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 07:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=eXsNYch7
-Received: from list by lists.xenproject.org with outflank-mailman.1511679.1704073 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ei4Vgro6
+Received: from list by lists.xenproject.org with outflank-mailman.1511688.1704082 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ1TR-0004Mr-Qz; Thu, 03 Dec 2026 07:43:25 +0000
+	id 1xZ1Z3-0005I4-EC; Thu, 03 Dec 2026 07:49:13 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1511679.1704073; Thu, 03 Dec 2026 07:43:25 +0000
+Received: by outflank-mailman (output) from mailman id 1511688.1704082; Thu, 03 Dec 2026 07:49:13 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ1TR-0004Mk-Ns; Thu, 03 Dec 2026 07:43:25 +0000
-Received: by outflank-mailman (input) for mailman id 1511679;
- Thu, 03 Dec 2026 07:43:24 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xZ1Z3-0005Hx-BD; Thu, 03 Dec 2026 07:49:13 +0000
+Received: by outflank-mailman (input) for mailman id 1511688;
+ Thu, 03 Dec 2026 07:49:12 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xZ1TP-0004LT-Ry
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 07:43:24 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xZ1Z2-0005Hr-27
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 07:49:12 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZ1TP-0032Tg-8L
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 08:43:23 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xZ1Z1-00DoAf-Do
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 08:49:11 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b111d97-8faa-0a2a0a5109dd-0a2a4501d9aa-6
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:43:22 +0100
-Received: from [209.85.221.48] (helo=mail-wr1-f48.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b111eed-bab6-0a2a0a5309dd-0a2a450ae530-28
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:49:11 +0100
+Received: from [209.85.221.54] (helo=mail-wr1-f54.google.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b111d9a-5bcc-0a2a45010019-d155dd30f142-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:43:22 +0100
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-4ac08f4a0b2so9873536f8f.3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 23:43:22 -0800 (PST)
+ id 6b111ef7-f2d2-0a2a450a0019-d155dd36b1ff-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:49:11 +0100
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4a357b1c649so7865027f8f.3
+ for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 23:49:11 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe005543esm57221065e9.5.2026.12.02.23.43.21
+ ffacd0b85a97d-4ceabeb4c7esm4226387f8f.18.2026.12.02.23.49.10
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 23:43:21 -0800 (PST)
+ Wed, 02 Dec 2026 23:49:10 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,60 +52,64 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796283802; x=1796888602; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796284151; x=1796888951; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eD8N9vhUFNVbJj32OTbwAh84y/5s8okL2wQKu03EhXQ=;
-        b=eXsNYch7Q/GSv6iPlXY4jPvpoe9LNn9DL8W4tbnc3H/PC3253pHWviIHYZkXBTZkr5
-         gyFT/QWX2BttUWm2Dvf8f+ZoN/vZni9Xm5WNkPNSj+W3o11O59w/aCzOFPoovOpfNxeZ
-         WlzCIELFkI0EgNe5jjN3k2i01fiDLvlNJNEZ977jZdTz/zbyesxKxbxKaFSVtDc72ubm
-         7goaOK0Dv4M6wDi7U9NljCF7+9E6ooUY9H+dL0imGyLJE93Ld2Butkvzw96usbcPN6w+
-         +sQabL0hjrCSuWjzzc9kpXjuxOxeuAt7tW/j8n3RAzb13ISG5tOVb9GsDaeXz4+1ghLd
-         8gFg==
+        bh=I+9SzuofN2ChXeR/Rlbz6/7W3wPXJ1I0DQoLUETAqiQ=;
+        b=Ei4Vgro6Inf+9UcMlE3ABSWF16nxVyZKeKRQeMd3YWKweAt6D9pbTIMoAdbXzalKUN
+         IQv7uKkE1vg33xGAUQ00h8H4abKR2NhV3/kpuSuBj6D3KmerZWwDwSyzW2/cIivIwnln
+         7Mhs+gh/MObr9bOWSh1ofJSZ09GgPI7skyGJvBCgyRsL8SvpFSGtl+VXfpxOw6xO9x0l
+         /XXV2LkESLTwrE4mcJUYGfVwnLv6si2oja/ixzT52K+8fNku2HHbtWaSDFbkcmkXGDls
+         UwQ6xMQU1G8yWsFIBJTgmXiT8OWQLXHZQYA2svZQxvqmMCjbVfzlq2OS/jns8EtuLIDM
+         KUWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796283802; x=1796888602;
+        d=1e100.net; s=20260707; t=1796284151; x=1796888951;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eD8N9vhUFNVbJj32OTbwAh84y/5s8okL2wQKu03EhXQ=;
-        b=dgxQhzhxfxn7ttA9VaVGA2z/VKgWcByVd/AryWC4YS0i+gTYKm66nEM9uQ7znwkCX5
-         Y76avF0cohLz+GxrcKygn1608epOWnb0a7z+cU7UVOsmmd48jG9yjdD0WHlRFH4Bd+t3
-         OHzlJF8tvoEfa0L9l3vrSHmhkCTDwyUbtdO+JMNcK6p6F3WvVNPcXCIRLoyzAa813BMa
-         sO3uFD8M+Br93fcsZM56oIy1Bl2Ud4f2n98d/z95f3iEz1+jrWrK5nyr/rQ/MAM3RW0w
-         2eklRP8CLjady04UyYGhLteSEzNGimT7peEoYaee4AatY3M3CaiAGSH5q6s1Tfhff9Uo
-         Qcfw==
-X-Forwarded-Encrypted: i=1; AL+hErHg7OoJP5wlwWhIBx6FoINv4y8g3u8ffpQ5vpqWr3TxBzMJVV6WoTxFjIEZ6xqDoZpogcgC2VuW1+0=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z9bHAxbp0/Et9wCkSvumAKe9gs3khw6vFoJ0ZZBh9ujk63FVUTv
-	OgSN4VFu8muM/xkWS2iX2sS2YJSre9k54/D28ky3oJpvKNC25SxZtZ/IO/LRYTh2oA==
-X-Gm-Gg: AZFdTZcBRigxTYQ9Y+PnPXaAW3T0meiBbK6iiVu/vjkYyhyRIFqTzzpL6o1odcDkVaN
-	c/LuQzbD1h+nK3swmI8zMnaKpBg9TuNR4mhS7kQtPwrOWGu2Ml2B0uuf5R0dJ6aotXqBqKghgw1
-	387NRyEjwoBdvvMvF8ZxIwU5orRwJ8f/l+4DoR7hWtHZJiVP6JtZ+xqmPTHx4dXU5zAyD+i4wJl
-	BHo7pKRQB3ck2XYEyTOFXfWMXox4TLiVrvhHb6MwfcSIl/QMUS/rAYNtqJpFoyGSijZbWc1KT7T
-	uS4XOTlubu6+qnLT2fVb/ZEolAKCh9loXsoQLuGcPae0v5XblxZRtXVB57WYBLJaHPV9Ts1YyZB
-	htxUs0lwFqOT8Un1RhF/BwRWM8JE4KH5cw0UPpTQoihsCG8AgL4KG7VQeh8k5Jn6Q+s6pKfEFYn
-	lpkmEjpg3Sb5PUdIfkyLppXs3ftxP7pc1l7dXSjNoVo/hhJMONfCiOatxbJ7kvXR+YI1OXNoZrk
-	f+mUMc2IPdMzsit8d7tFpV5/fZ84sxvKPMXygVFn92EPN05JXOPA4WvXN1848Ri1JEwd1F1k/b3
-	ukl3ysimlpawRO9sGpMXa7/eUNWkyI7vx4bulr1GwokCsPKBOKuNOm+OQNAYyXPLVva9rJVlXAp
-	xMGDgOzi4Jn89XCc=
-X-Received: by 2002:a05:600c:3555:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bb8881da76mr841339685e9.34.1796283802266;
-        Wed, 02 Dec 2026 23:43:22 -0800 (PST)
-Message-ID: <2e749ae2-6044-498f-944c-9f40760d26f1@suse.com>
-Date: Thu, 3 Dec 2026 08:43:21 +0100
+        bh=I+9SzuofN2ChXeR/Rlbz6/7W3wPXJ1I0DQoLUETAqiQ=;
+        b=l2s9MkPE/syq89f8vs8XjxY5E5LuSxLcw+7tuYLOd/8gSHtY5kS5OI9jT+q/mXzGDl
+         GdpLEjDYwlzmjs5XAq/gghIragvBeQNokh0CGzggvWqCimZ04iH8uBPkg7BshJ31dMbR
+         ulohVuxoB1rPlc5kRsf/A23UCkn5JMJpL2hf9MeIBFEqRfxg8Q6bPqWx3XTqFoVKFjqJ
+         9L/EB94gFPNqQicb+hP0cyBzVk7QnMzdfWHQ0CBHyWZGoYtDYglIUH7ieYVbyDVgCeT6
+         UmZ77y4BaEBuVzJTAhVvSbgjexFGmebjdtgWDw5JLA/xJypPjpSkn5f9QPFAAD0DsbSk
+         jwbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHsZFQ3J1eBhEKS/1Ia5dDejLySdSjiwTxaMEMRIndLPLdGXxIBbxjjo4BXPoMpqKJdFlqwKGhOkn8=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z8EeTOdT0bJ7bipUfidNYovqtaHSvSKdWc9XQtQ0wEJCN7jIA5E
+	G0o13hB68SVSa8JnyZu2U37wZZg4BP/T6AeiRrZyOL3fLULyVHItCJz/4sgyzMxZtQ==
+X-Gm-Gg: AZFdTZd0kA848ziPh22prTNzHzBm9DkxEsgsnoR1xe1OAjtfE9JvFctP1+++reLc27m
+	XKTQUSQ6X/ERzDtFMow6/30N0ATFanjzPs5IX8q3PvXjwt3p9mqCXtLSbjfLnfQtd2HZYKyZAEu
+	zyphjx4ijkzJ6qEly01ddQn17wLZtjkkhPBKYqrCgJ1XnKDMViceDNUrziM4YyC25VDK4sDAbNt
+	JijzuzhV1LIzaZyIKpSJZKEJA5PHZFztg/y9X08dMCajJGesILafEP/mOHVoqFyvFlBHyGseG3p
+	JDpYLIQSZkfUYuBp5RrLKTmv3LWbv9ScX0tzCeSLBli9UGxOjUCmcc+pn6oSd9iiuSyRpBQzqGY
+	s3PQXcGRbodg4at0KBGOZQSllFWIUEgOonqPkn3zOOk3jrq+PSukcpbvr89PNpOXofK3TumDLi/
+	n4aULV12mN6RcizHCiDKwYfTCOtoB9sUz+WEntERL3QTU1iugqzhYGbVCgI5uol9mfL75S++oZy
+	eK9uUye1ZsQzbTBGcs5bAWRxwyoLWs+I4rkA4RSgMAlmRjZp4eomcHB8LmgGUpc13zHTCdH3kD9
+	saEVz0Br2edbw+KcY9jBgBWmQnB7GWjO+izCr1uNw+Nce0Cz1DFRGCShcwUJEIsQONMJ+xJj5jP
+	a648E+pvhE2m5uX0=
+X-Received: by 2002:a5d:4605:0:b0:4a4:14db:2348 with SMTP id ffacd0b85a97d-4abb29105d1mr63955150f8f.35.1796284150673;
+        Wed, 02 Dec 2026 23:49:10 -0800 (PST)
+Message-ID: <fe5dc771-2838-425f-8e98-18044d920147@suse.com>
+Date: Thu, 3 Dec 2026 08:49:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 08/14] XSM: pass just SBDF to xsm_{,un}map_domain_irq()
+Subject: Re: [PATCH v2 10/14] XSM: fold xsm_{,un}bind_pt_irq() hooks
 To: "Daniel P. Smith" <dpsmith@apertussolutions.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+Cc: Julien Grall <julien@xen.org>, Stefano Stabellini
+ <sstabellini@kernel.org>, Volodymyr Babchuk <volodymyr_babchuk@epam.com>,
+ Bertrand Marquis <bertrand.marquis@arm.com>,
+ Michal Orzel <michal.orzel@amd.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
  Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
  <roger@xenproject.org>,
  "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
 References: <ef09b072-c935-459e-bf8b-81c96ff9cc46@suse.com>
- <f72a1f61-b258-4f7d-b61a-6ba04cb11207@suse.com>
- <0fd69dde-2e96-4710-ad1b-374cd9806b24@apertussolutions.com>
+ <51370c2d-89dd-4c82-9cc6-53a560d1c9ac@suse.com>
+ <719f6b06-704e-41c5-8173-67eb125e8b4c@apertussolutions.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -131,56 +135,41 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <0fd69dde-2e96-4710-ad1b-374cd9806b24@apertussolutions.com>
+In-Reply-To: <719f6b06-704e-41c5-8173-67eb125e8b4c@apertussolutions.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-d62444/1796283802-4C36A5FD-6929527D/0/0
+X-purgate-ID: tlsNG-4011c0/1796284151-502F0CFC-B9D7823F/0/0
 X-purgate-type: clean
-X-purgate-size: 1490
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1022
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 02.12.2026 20:46, Daniel P. Smith wrote:
-> On 8/17/26 4:54 AM, Jan Beulich wrote:
->> That's what Flask needs, and by unifying the hooks flask_map_domain_msi()
->> can then also serve both flask_{,un}map_domain_irq().
+On 02.12.2026 21:02, Daniel P. Smith wrote:
+> On 8/17/26 4:56 AM, Jan Beulich wrote:
+>> Like other resource management hooks they are mainly different in "add
+>> resource" vs "remove resource". Hence like in other cases a single hook
+>> can easily serve both purposes, with minor tweaking of
+>> flask_bind_pt_irq(). While adjusting that function, also defer the setting
+>> of "dperm", which is only needed in the "map" case.
+>>
+>> Rename hook and functions to fit xsm_{io{mem,port},{p,}irq}_mapping().
 >>
 >> Signed-off-by: Jan Beulich <jbeulich@suse.com>
->> Acked-by: Daniel P. Smith <dpsmith@apertussolutions.com>
 >> ---
->> How come Arm doesn't use xsm_unmap_domain_irq()?
->>
->> --- a/xen/arch/x86/irq.c
->> +++ b/xen/arch/x86/irq.c
->> @@ -2214,7 +2214,7 @@ int map_domain_pirq(
->>           return 0;
->>       }
->>   
->> -    ret = xsm_map_domain_irq(XSM_HOOK, d, irq, msi);
->> +    ret = xsm_map_domain_irq(XSM_HOOK, d, irq, msi ? &msi->sbdf : NULL);
->>       if ( ret )
->>       {
->>           dprintk(XENLOG_G_ERR, "dom%d: could not permit access to irq %d mapping to pirq %d\n",
->> @@ -2442,7 +2442,7 @@ int unmap_domain_pirq(struct domain *d,
->>        */
->>       if ( !d->is_dying )
->>           ret = xsm_unmap_domain_irq(XSM_HOOK, d, irq,
->> -                                   msi_desc ? msi_desc->dev : NULL);
->> +                                   msi_desc ? &msi_desc->dev->sbdf : NULL);
-> 
-> I know I acked this, and confirmed that action this morning, but I was 
-> thinking about it further would it hurt to make this:
-> 
-> 
-> msi_desc && msi_desc->dev ? &msi_desc->dev->sbdf : NULL);
+>> v2: Fix inverted part of conditional in flask_bind_pt_irq(). Rename hook,
+>>      functions, and new parameter.
+> Acked-by: Daniel P. Smith <dpsmith@apertussolutions.com>
 
-"hurt" as in what exactly? Yes, we could extend it, but doing so would
-effectively add dead code (in [at least] Misra's terms).
+Thanks for the acks thus far, yet this one is a duplicate (as the list
+archives also show [1], so it's not just a mail program anomaly here).
+Was this possibly meant for another patch?
 
 Jan
+
+[1] https://lists.xen.org/archives/html/xen-devel/2026-12/threads.html
 
