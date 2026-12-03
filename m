@@ -2,49 +2,53 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2AEB606A32D
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 17:01:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=U3biF0MO
-Received: from list by lists.xenproject.org with outflank-mailman.1512790.1704737 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC07B606A32C
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 20:05:59 +0000 (UTC)
+Received: from list by lists.xenproject.org with outflank-mailman.1512935.1704746 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZAAm-0006i1-AC; Thu, 03 Dec 2026 17:00:44 +0000
+	id 1xZD3c-0000ky-1V; Thu, 03 Dec 2026 20:05:32 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1512790.1704737; Thu, 03 Dec 2026 17:00:44 +0000
+Received: by outflank-mailman (output) from mailman id 1512935.1704746; Thu, 03 Dec 2026 20:05:32 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZAAm-0006hu-7V; Thu, 03 Dec 2026 17:00:44 +0000
-Received: by outflank-mailman (input) for mailman id 1512790;
- Thu, 03 Dec 2026 17:00:43 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23cd9db7c000c7df@swg.vates.tech>)
- id 1xZAAk-0006hn-Q6
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 17:00:43 +0000
+	id 1xZD3b-0000kr-V3; Thu, 03 Dec 2026 20:05:31 +0000
+Received: by outflank-mailman (input) for mailman id 1512935;
+ Thu, 03 Dec 2026 20:05:30 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <james@dingwall.me.uk>) id 1xZD3a-0000kl-LA
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 20:05:30 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZAAk-004Mqf-6B
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 18:00:42 +0100
-Received: from [10.42.69.9] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23cd9db7c000c7df@swg.vates.tech>)
- id 6b11a036-8faa-0a2a0a5109dd-0a2a4509afdc-12
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 18:00:42 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a23cd9db7c000c7df@swg.vates.tech>)
- id 6b11a039-be1a-0a2a45090019-b9ff1c228369-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 18:00:42 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a23cd9db7c000c7df.001 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Thu, 03 Dec 2026 17:00:40 +0000
-Received: from [192.168.1.18] (88-188-240-210.subs.proxad.net [88.188.240.210])
- (Authenticated sender: teddy.astie)
- by mail2.vates.fr (Postfix) with ESMTPSA id 4C16181F20;
- Thu,  3 Dec 2026 18:00:39 +0100 (CET)
+ id 1xZD3Z-00DdAW-J7
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 21:05:29 +0100
+Received: from [10.42.69.10] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <james@dingwall.me.uk>)
+ id 6b11cb79-2eae-0a2a0a5409dd-0a2a450ae85e-48
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 21:05:29 +0100
+Received: from [212.23.1.3] (helo=smarthost01b.sbp.mail.zen.net.uk)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <james@dingwall.me.uk>)
+ id 6b11cb89-f2d2-0a2a450a0019-d4170103bfb6-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 21:05:29 +0100
+Received: from [217.155.64.189] (helo=mail0.xen.dingwall.me.uk)
+ by smarthost01b.sbp.mail.zen.net.uk with esmtpsa (TLS1.3) tls
+ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.97)
+ (envelope-from <james@dingwall.me.uk>) id 1xZD3Y-00000009oVz-3OWp
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 20:05:28 +0000
+Received: from localhost (localhost [IPv6:::1])
+ by mail0.xen.dingwall.me.uk (Postfix) with ESMTP id 74357FAE08F
+ for <xen-devel@lists.xenproject.org>; Thu,  3 Dec 2026 20:05:28 +0000 (GMT)
+Received: from mail0.xen.dingwall.me.uk ([IPv6:::1])
+ by localhost (mail0.xen.dingwall.me.uk [IPv6:::1]) (amavis, port 10024)
+ with ESMTP id R7HIq5PEAkRh for <xen-devel@lists.xenproject.org>;
+ Thu,  3 Dec 2026 20:05:28 +0000 (GMT)
+Received: from ghoul.dingwall.me.uk (ghoul.dingwall.me.uk [192.168.1.200])
+ by dingwall.me.uk (Postfix) with ESMTPS id 4AF14FAE089
+ for <xen-devel@lists.xenproject.org>; Thu,  3 Dec 2026 20:05:28 +0000 (GMT)
+Received: by ghoul.dingwall.me.uk (Postfix, from userid 1000)
+ id 3D0F8846; Thu,  3 Dec 2026 20:05:28 +0000 (GMT)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,299 +57,112 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=WncYV3BXD52+ZL/FFsl3jSxlIvQgAaR4NnzsGUy8ZK0=;
- h=from:subject:date:message-id:to:mime-version:content-type:in-reply-to:references:feedback-id;
- b=U3biF0MO7LjMfJxLb1synnJJqJzClcaYDzN7+OCVnl6qU12PLWhIEXhSGSL/RMIqCgW3foAW3
- 2Dk+McbyKEaZxNa/qqjfWAaUXhvTUFzIdIfkep1W6ZsAQj+IDEg+uKrG5sGhOy7u6FtLPcIrW4p
- LyeIn7y2bO4Vwu2G6QADz4NtryIesFER5WNpGL40gRLEqQoMqOABmtERV3jSabyMOHeGsGqQbWn
- NvH8B3TXqs88GMCzhuXj5+E0s79wmMXLt1WRQHVJ4E9cxCRTqp1jWT0lFBdq4mW1v0onKYtosha
- 1PmpUU133Ql1NOQSitY7ubA00AMJOxdUSiQ7M+088/eQ==
-X-Zone-Loop: 4e5e15a51982d10cabed0099bc03f3f07ae6ca997aa3
-x-campaign-type: default
-x-transaction-id: 994b314b-ac07-4224-8769-14f8b4a98d36
-x-swg-uid: 01-5ca5a1cf-46b2-4b29-a43f-9667c6d4714f
-X-Mailer: Sweego
-Message-ID:
- <1796317240.8631fc262581453bbf619ec5b2062170.1a23cd9db7c000c7df@vates.tech>
-x-swg-bid: 1796317240.8631fc262581453bbf619ec5b2062170.1a23cd9db7c000c7df
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Thu, 3 Dec 2026 18:00:38 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; none
+X-Virus-Scanned: Debian amavis at dingwall.me.uk
+Date: Thu, 3 Dec 2026 20:05:28 +0000
+From: James Dingwall <james-xen@dingwall.me.uk>
+To: xen-devel@lists.xenproject.org
+Subject: Xen 4.22.1: CONFIG_LIVEPATCH=n with CONFIG_XSM=y crash
+Message-ID: <axHLiID9QfpHFKlS@dingwall.me.uk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/65] ASI: HVM, functionally complete
-To: George Dunlap <gwd@xenproject.org>, xen-devel@lists.xenproject.org
-References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- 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
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------4d6uf8Y0M3Czj9hBLGI6mMWb"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796317239394
-X-purgate-ID: tlsNG-bad1c0/1796317242-BF6D2034-9F47DC4A/0/0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Originating-smarthost01b-IP: [217.155.64.189]
+Feedback-ID: 217.155.64.189
+X-purgate-ID: tlsNG-4011c0/1796328329-59DDFCFC-EB05A6A8/0/0
 X-purgate-type: clean
-X-purgate-size: 14653
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 6356
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------4d6uf8Y0M3Czj9hBLGI6mMWb
-Content-Type: multipart/mixed; boundary="------------cHRnakiM7VDEX20bRnxs301F";
- protected-headers="v1"; hp="clear"
-Message-ID: <0911148e-9ca6-4caf-bddf-da5e8b53fe8b@vates.tech>
-Date: Thu, 3 Dec 2026 18:00:38 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/65] ASI: HVM, functionally complete
-To: George Dunlap <gwd@xenproject.org>, xen-devel@lists.xenproject.org
-References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- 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
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
+Hi,
 
---------------cHRnakiM7VDEX20bRnxs301F
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+I'm going through the process of updating our Xen build from 4.20.5 to 4.22.1.
+I've maintained the .config from 4.20.5 which had CONFIG_LIVEPATCH=n and
+CONFIG_XSM=y and just updated for the new release with `make -C xen oldconfig`.
+As soon as the dom0 memory is ballooned Xen crashes:
 
-TGUgMDIvMTIvMjAyNiDDoCAxMjoyMCwgR2VvcmdlIER1bmxhcCBhIMOpY3JpdMKgOg0KPiBU
-aGlzIGlzIGEgZnVuY3Rpb25hbGx5IGNvbXBsZXRlIHNlcmllcyB0byBpbXBsZW1lbnQgYWRk
-cmVzcyBzcGFjZQ0KPiBpc29sYXRpb24uICBJdCBkb2VzIG5vdCBpbmNsdWRlIGFueSBsb3ct
-aGFuZ2luZyBvcHRpbWl6YXRpb25zLg0KPiANCj4gVGhlIGFwcHJvYWNoIGlzIHRoZSBzYW1l
-IHNpbmNlIHYzOiBTdGFydCBieSBmb2N1c2luZyBvbiBqdXN0IGdldHRpbmcNCj4gQVNJIGFu
-ZCBpbnRyYS1kb21haW4gaXNvbGF0aW9uIGZvciBIVk0gZ3Vlc3RzLiAgUFYgc3VwcG9ydCBp
-cyBhZGRlZA0KPiB3aGVyZSBpdCdzIHNpbXBsZSB0byBkby4NCj4gDQo+IFRoZSBtYWluIGRp
-ZmZlcmVuY2UgaW4gdjg6DQo+IA0KPiAgICBUd28gcGF0Y2hlcyBmcm9tIHY3IGhhdmUgYmVl
-biBjaGVja2VkIGluLCBhbmQgY29tbWVudHMgb24gMy8gaGF2ZQ0KPiAgICBiZWVuIGFkZHJl
-c3NlZC4NCj4gDQo+ICAgIEluY2x1ZGUgUEgyLCBhbGxvd2luZyBIVk0gZG9tYWlucyB3aXRo
-IHBlci12Q1BVIGFyZWFzIHRvIG1hcCBvbmx5DQo+ICAgIHRoZSBzdGFjayBvZiB0aGUgcENQ
-VSBvbiB3aGljaCB0aGV5J3JlIHJ1bm5pbmcuDQo+IA0KPiBJbmNsdWRlZCBpbiB0aGlzIHZl
-cnNpb246DQo+IA0KPiAgICBBZGRpdGlvbmFsIHNhZmV0eSBwcmVjYXV0aW9ucyBmb3IgYSBw
-cmV2aW91c2x5IHBvc3RlZCBwYXRjaCAoMDEpLg0KPiANCj4gLSBYMSAoMDItMDYpOiBBZGQg
-YSB2Q1BVIHN0YXRlIHdpbmRvdyB0byB0aGUgcGVyLWRvbWFpbiBhcmVhIChib3RoIGZvcg0K
-PiAgICBQViBhbmQgSFZNKS4gIE1vdmUgU1ZNIFZNQ0Igc3RydWN0dXJlcyBhbmQgVk1YIGd1
-ZXN0IE1TUiBhcmVhcyBpbnRvDQo+ICAgIGl0Lg0KPiANCj4gLSBYMiAoMDctMTApOiBNb3Zl
-IGV2ZXJ5IHZDUFUncyBzYXZlZCByZWdpc3RlciBmcmFtZSAoUFYgYW5kIEhWTSksIGFuZA0K
-PiAgICB0aGUgSFZNIGVtdWxhdG9yJ3Mgb3BlcmFuZCBjYWNoZXMsIGludG8gdGhlIHZDUFUg
-c3RhdGUgd2luZG93LiAgMTANCj4gICAgYWxzbyBjbGVhcnMgdGhlIHZDUFUncyBjb3B5IG9m
-IGFuIGVtdWxhdGVkIEkvTyByZXF1ZXN0IG9uY2UgaXQgaGFzDQo+ICAgIGJlZW4gY29uc3Vt
-ZWQuDQo+IA0KPiAtIFgzICgxMS0xMyk6IEludHJvZHVjZSBtYXBfZG9tYWluX3BhZ2VzKCks
-IHdoaWNoIG1hcHMgc2V2ZXJhbCBwYWdlcw0KPiAgICBpbiB0aGUgY2FsbGluZyB2Q1BVJ3Mg
-cGVyLWRvbWFpbiBhcmVhLCBhbmQgdXNlIGl0IGluIHBsYWNlIG9mIHZtYXAoKQ0KPiAgICBm
-b3IgdGhlIHNoYWRvdyBjb2RlJ3MgY3Jvc3MtcGFnZSBlbXVsYXRlZCB3cml0ZXMgYW5kIHRo
-ZSBIVk0NCj4gICAgZW11bGF0b3IncyBtdWx0aS1mcmFtZSBhY2Nlc3Nlcy4NCj4gDQo+IC0g
-WDQgKDE0LTIwKTogTW92ZSB0aGUgZ3Vlc3QgWFNBVkUgYXJlYXMgaW50byB0aGUgdkNQVSBz
-dGF0ZSB3aW5kb3cuDQo+IA0KPiAtIFZIICgyMS0yOSk6IEdpdmUgZWFjaCB2Q1BVIG9mIGFu
-IEhWTSBndWVzdCBpdHMgb3duIHBlci1kb21haW4gYXJlYQ0KPiAgICBhbmQgaXRzIG93biBt
-YXBjYWNoZS4NCj4gDQo+IC0gRFYgKDMwLTM4KTogTWFpbnRhaW4gdHdvICJ2aWV3cyIgb2Yg
-dGhlIGRpcmVjdG1hcDogQSBmdWxsIGRpcmVjdG1hcCwNCj4gICAgYW5kIGEgc3BhcnNlIGRp
-cmVjdG1hcC4gIFRoZSBmdWxsIGRpcmVjdG1hcCBpcyB3aGF0IHdlIGhhdmUgbm93OyB0aGUN
-Cj4gICAgc3BhcnNlIGRpcmVjdG1hcCByZW1vdmVzIG5vbi14ZW5oZWFwIGhlYXAgbWVtb3J5
-Lg0KPiANCj4gLSBQSDEgKDM5LTQ5KTogUHJlcGFyYXRpb24gZm9yIHBlci1wQ1BVIHN0YWNr
-cywNCj4gICAgbW9kaWZ5aW5nIHJlbmRlenZvdXMgYW5kIGNhbGwtZnVuY3Rpb24gSVBJcyB0
-byBub3QgdXNlIHRoZSBzdGFjay4NCj4gDQo+IC0gUEgyICg1MC02NSksIG5ldyBpbiB0aGlz
-IHZlcnNpb246IE1vdmluZyBwQ1BVIHN0YWNrcyBpbnRvIHRoZQ0KPiAgICBwZXJkb21haW4g
-YXJlYSwgYWxsb2NhdGluZyB0aGVtIGZyb20gdGhlIGRvbWhlYXANCj4gDQo+IEltcGxlbWVu
-dGVkIGJ1dCBub3QgeWV0IHBvc3RlZDoNCj4gDQo+IC0gTzogQSBudW1iZXIgb2Ygb3B0aW1p
-emF0aW9ucyB0byBpbXByb3ZlIHBlcmZvcm1hbmNlDQo+IA0KPiBUaGUgZnVuY3Rpb25hbGl0
-eSBvZiAwMS0zOCAoWCwgVkgsIGFuZCBEVikgaXMgdGhlIGJhcmUgbWluaW11bSB0aGF0DQo+
-IFhlblNlcnZlciBuZWVkcyB0byBtYWtlIGl0IGludG8gNC4yMy4NCj4gDQo+IHY3IGNhbiBi
-ZSBmb3VuZCBoZXJlOg0KPiANCj4gaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcveGVuLWRldmVs
-LzIwMjYxMTE5LWFzaS1odm0tdjctMC02NTUxYjZkNWM4NzlAeGVucHJvamVjdC5vcmcvDQo+
-IA0KPiB2OCBpcyBiYXNlZCBvbiBzdGFnaW5nIDA5MWQzYzIwMDI4MS4gIHY3J3MgMDEtMDIg
-YXJlIGluIHN0YWdpbmcNCj4gKDlmOWUyNTMyYzIwZCwgZmY5Yzc5ZWMzNzBjKTsgdjcncyAw
-My01MCBhcmUgdjgncyAwMi00OS4NCj4gDQo+IENoYW5nZXMgaW4gdjg6DQo+IA0KPiAtIDAx
-IGlzIG5ldywgYWZ0ZXIgQW5kcmV3J3MgcmVwbHkgdG8gdjcncyAwMToNCj4gICAgcG9wdWxh
-dGVfcGVyZG9tYWluX21hcHBpbmcoKSBhc3NlcnRzIHRoYXQgX1BBR0VfQVZBSUwwIGlzIGNs
-ZWFyIGluIHRoZQ0KPiAgICBmbGFncyBpdCBpcyBnaXZlbiwgYW5kIG1hc2tzIGl0IG91dC4N
-Cj4gDQo+IC0gRm9sbG93aW5nIEphbidzIHJldmlldyBvZiB2NydzIDAzOiAwMiBhc3NlcnRz
-IHYgPT0gY3VycmVudCBpbg0KPiAgICBzdm1fZ3Vlc3RfeDg2X21vZGUoKSwgZ2l2ZXMgc3Zt
-X3NldF90c2Nfb2Zmc2V0KCkgb25lIGV4aXQgcGF0aCwgYW5kDQo+ICAgIG1hcHMgdGhlIFZN
-Q0IgdGhyb3VnaCBwb2ludGVycy10by1jb25zdCB3aGVyZSBpdCBvbmx5IHJlYWRzIGl0OyAw
-NA0KPiAgICBtYXBzIGl0IHRocm91Z2ggYSBwb2ludGVyLXRvLWNvbnN0IHRvby4NCj4gDQo+
-IC0gIk5vIGZ1bmN0aW9uYWwgY2hhbmdlIiBpcyBnb25lIGZyb20gZm91ciBtZXNzYWdlczog
-MDcgYW5kIDMzIGRyb3AgaXQsDQo+ICAgIDE4IHNheXMgdGhhdCB0aGUgbmV3IGVycm9yIHBh
-dGhzIGNhbm5vdCBiZSB0YWtlbiB5ZXQsIGFuZCA0NCBzYXlzIHdoYXQNCj4gICAgZG9lcyBj
-aGFuZ2UgKHRoZSBzbXBfcm1iKCkgb24gQXJtKS4NCj4gDQo+IC0gUEgyICg1MC02NSkgaXMg
-bmV3Lg0KPiANCj4gU29tZSBtb3JlIGRldGFpbHM6DQo+IA0KPiAxMCBhbHNvIGxpbWl0cyBl
-eHBvc3VyZSBvZiBpb3JlcSBzdGF0ZTogQ29tcGxldGVseSBpc29sYXRpbmcgZWFjaA0KPiB2
-Q1BVJ3MgSS9PIHJlcXVlc3RzIGZyb20gYmVpbmcgcmVhZCBieSBvdGhlciB2Q1BVcyBvZiB0
-aGUgc2FtZSBkb21haW4NCj4gaXMgY29tcGxpY2F0ZWQ7IGFzIGEgbWl0aWdhdGlvbiwgdGhp
-cyBwYXRjaCBjbGVhcnMgdGhlIGVtdWxhdGVkIEkvTw0KPiByZXF1ZXN0IG9uY2UgaXQgaGFz
-IGJlZW4gY29uc3VtZWQsIHJlZHVjaW5nIHRoZSB3aW5kb3cgYXZhaWxhYmxlIHRvDQo+IHJl
-YWQgdGhlIHBheWxvYWQuDQo+IA0KPiAxNC0xNyBhcmUgQWxlamFuZHJvJ3MgcGF0Y2hlcyBm
-cm9tICJ4ODY6IEFkZHJlc3MgU3BhY2UgSXNvbGF0aW9uIEZQVQ0KPiBwcmVwYXJhdGlvbnMi
-ICh2MywgSmFudWFyeSAyMDI1KSwgcmV2aXZlZC4NCj4gDQo+IFN0YXRlIGlzIG1vdmVkIGZy
-b20gdGhlIHhlbmhlYXAgaW50byB0aGUgcGVyLWRvbWFpbiBhcmVhIGZvciBib3RoIEFTSQ0K
-PiBhbmQgbm9uLUFTSSBkb21haW5zOiBWTUNCLCBNU1IgTGlzdCwgdkNQVSByZWdpc3RlciBm
-cmFtZSwgYW5kDQo+IFhTQVZFL0ZQVSBhcmVhcy4gIFNhbWUgaXMgdHJ1ZSBmb3IgdXNlcnMg
-b2YgbWFwX2RvbWFpbl9wYWdlcy4gIFRoaXMNCj4gcHJvdGVjdHMgbm9uLUFTSSBkb21haW5z
-IGZyb20gQVNJIGRvbWFpbnMuDQo+IA0KPiBPbmUga2V5IHRoaW5nIHRvIGdldCBmZWVkYmFj
-ayBvbiwgc3RpbGwgb3BlbiBmcm9tIHY2LCBpcyB0aGUgcXVlc3Rpb24NCj4gYmVsb3cgMjAn
-cyAiLS0tIjogeHN0YXRlX2luaXQoKSBub3cgcGFuaWNzIG9uIGhhcmR3YXJlIHdob3NlIFhT
-QVZFDQo+IGFyZWEgbmVlZHMgbW9yZSB0aGFuIHRoZSB0aHJlZSBwYWdlcyByZXNlcnZlZCBm
-b3IgaXQgaW4gdGhlIHZDUFUgc3RhdGUNCj4gd2luZG93LiAgTm8gY3VycmVudCBoYXJkd2Fy
-ZSBkb2VzLiAgU2hvdWxkIGl0IGRvIG1vcmUsIGZvciBpbnN0YW5jZQ0KPiBzaXplIHRoZSBy
-ZXNlcnZhdGlvbiBmcm9tIHRoZSBzaXplIGZvdW5kIGF0IGJvb3QsIG9yIGZhbGwgYmFjayB0
-bw0KPiB4ZW5oZWFwIGFyZWFzIG9uIHN1Y2ggaGFyZHdhcmU/DQo+IA0KPiBJbiBQSDEsIHRo
-ZSBkYXRhIHRoYXQgcmVuZGV6dm91cyBhbmQgY2FsbC1mdW5jdGlvbiBJUElzIGhhbmQgdG8g
-b3RoZXINCj4gQ1BVcyBtb3ZlcyBvZmYgdGhlIGluaXRpYXRpbmcgQ1BVJ3Mgc3RhY2suICA0
-NCBhZGRzIGJ5LXZhbHVlIHBheWxvYWRzDQo+IGZvciBjYWxsLWZ1bmN0aW9uIElQSXMsIHdo
-aWNoIDQ2LTQ4IHVzZSwgYW5kIDQ5IGFzc2VydHMgdGhhdCBhIHBheWxvYWQNCj4gcGFzc2Vk
-IGJ5IHBvaW50ZXIgaXMgbm90IG9uIHRoZSBzdGFjay4NCj4gDQo+IEluIFBIMiwgd2l0aCB0
-aGUgbmV3IGNwdS1zdGFjayBzdWItb3B0aW9uIG9mIGFzaT0gKDU0KSwgZWFjaCBwQ1BVJ3MN
-Cj4gc3RhY2sgaXMgbWFwcGVkIGF0IGFuIGFkZHJlc3Mgb2YgaXRzIG93biBpbiB0aGUgcGVy
-LWRvbWFpbiBhcmVhLCBhbmQNCj4gdGhlIHBDUFUgcnVucyBvbiBpdCB0aGVyZSAoNTgtNTkp
-OyBhbiBIVk0gdkNQVSdzIHBhZ2UtdGFibGVzIHRoZW4gbWFwDQo+IG9ubHkgdGhlIHN0YWNr
-IG9mIHRoZSBwQ1BVIGl0IHJ1bnMgb24gKDYwKSwgYW5kIHRoZSBzdGFja3MgY29tZSBmcm9t
-DQo+IHRoZSBkb21haW4gaGVhcCwgd2hpY2ggdGhlIHNwYXJzZSBkaXJlY3RtYXAgZG9lcyBu
-b3QgbWFwICg2MSkuICA2Mg0KPiB6ZXJvZXMgdGhlIHN0YWNrIG9uIGNvbnRleHQgc3dpdGNo
-LiAgNTQsIDU2LTU5IGFuZCA2MiBhcmUgUm9nZXIncywgZnJvbQ0KPiAieDg2OiBhZHZlbnR1
-cmVzIGluIEFkZHJlc3MgU3BhY2UgSXNvbGF0aW9uIiAodjIsIEphbnVhcnkgMjAyNSksDQo+
-IHJld29ya2VkIEhWTS1maXJzdDsgdGhlaXIgY2hhbmdlbG9ncyBzYXkgd2hhdCBjaGFuZ2Vk
-IHNpbmNlLiAgNTAgZml4ZXMNCj4gYSBidWcgaW4gc3RhZ2luZyB1bmRlciBGUkVEIGFuZCBh
-cHBsaWVzIG9uIGl0cyBvd247IDYzLTY1IGFkZCBjaGVja3MNCj4gdGhhdCBjb3VsZCBiZSBk
-cm9wcGVkLg0KPiANCj4gTm90ZSB0aGF0IGF0IHRoZSBlbmQgb2YgdGhpcyBzZXJpZXMsIFBW
-IGd1ZXN0cyBjYW4gYmUgZ2l2ZW4gdGhlIHNwYXJzZQ0KPiBkaXJlY3RtYXA7IHRoaXMgaXNv
-bGF0ZXMgdGhlbSBmcm9tIG90aGVyIGRvbWFpbnMsIGJ1dCBkb2Vzbid0IGlzb2xhdGUNCj4g
-dkNQVXMgd2l0aGluIGEgZG9tYWluLiAgV2l0aCB0aGlzIHNlcmllcywgYSBQViBkb21haW4n
-cyByZWdpc3Rlcg0KPiBmcmFtZXMgYW5kIFhTQVZFIGFyZWFzIGFyZSBhbHNvIG91dCBvZiBy
-ZWFjaCBvZiBkb21haW5zIG9uIHRoZSBzcGFyc2UNCj4gZGlyZWN0bWFwLCB3aGV0aGVyIG9y
-IG5vdCB0aGUgUFYgZG9tYWluIGl0c2VsZiBpcyBvbiBpdC4NCj4gDQo+IFRlc3Rpbmcgb2Yg
-djgsIG9uIHRoZSBzZXJpZXMgYXMgcG9zdGVkIChzdGFnaW5nIDA5MWQzYzIwMDI4MSk6DQo+
-IA0KPiAtIEJ1aWxkcyBvZiB4ZW4vIGF0IGVhY2ggb2YgdGhlIDY1IHBhdGNoZXMsIGluIHNl
-dmVuIGNvbmZpZ3VyYXRpb25zOg0KPiAgICBkZWJ1ZyBhbmQgcmVsZWFzZSwgIUhWTSwgIVBW
-LCB0aGUgUFYgc2hpbSwgYW5kIHNoYWRvdyBwYWdpbmcsIGRlYnVnDQo+ICAgIGFuZCByZWxl
-YXNlOyBmcm9tIDMyLCB3aGljaCBhZGRzIENPTkZJR19TUEFSU0VfRElSRUNUTUFQLCBhbHNv
-IHdpdGgNCj4gICAgaXQsIGRlYnVnIGFuZCByZWxlYXNlLiAgTm8gd2FybmluZ3Mgb3IgZXJy
-b3JzIGJleW9uZCB0aG9zZSBzdGFnaW5nDQo+ICAgIGl0c2VsZiBnaXZlcy4gIGFybTY0IGJ1
-aWxkcyBvZiA2NSwgZGVidWcgYW5kIHJlbGVhc2UuDQo+IA0KPiAtIE9uIGFuIEludGVsIE5V
-Qzogd2hvbGUtdHJlZSBidWlsZHMgKHhlbiwgdG9vbHMsIHN0dWJkb20sIGRvY3MpIGF0DQo+
-ICAgIGVhY2ggb2YgdGhlIDY1LCB3aXRoIHRvb2xzL3Rlc3RzL3ZwY2kgcnVuLg0KPiANCj4g
-LSBRRU1VIChUQ0cpIGJvb3RzIGF0IGVhY2ggb2YgdGhlIDY1OiBQViBkb20wcyB3aXRob3V0
-IGFzaT0sIHdpdGgNCj4gICAgYXNpPTEsIHdpdGggYXNpPTEsZG9tMD0wIGFuZCB3aXRoIHhw
-dGk9MTsgUFZIIGRvbTBzIHdpdGhvdXQgYXNpPSwNCj4gICAgd2l0aCBhc2k9MSBhbmQgd2l0
-aCBhc2k9MSxkb20wPTAsIG9uIEhBUCBhbmQgb24gc2hhZG93OyBhbmQgWFRGJ3MNCj4gICAg
-MzItYml0IFBWIGFuZCAzMi1iaXQgSFZNIHNlbGZ0ZXN0cyBhcyBkb20wIChhc2k9IGFycml2
-ZXMgd2l0aCAyMikuDQo+ICAgIEVhY2ggYm9vdCBnZXRzIHRvIGRvbTAncyB1c2Vyc3BhY2Ug
-KG9yIHRoZSB0ZXN0J3MgcmVzdWx0KSB3aXRoIG5vDQo+ICAgIGNyYXNoLCBhc3NlcnRpb24g
-b3IgV0FSTigpIGluIFhlbidzIGxvZy4NCj4gDQo+IC0gT24gdGhlIE5VQzogYm9vdHMgb2Yg
-NjUgd2l0aCBhc2k9MS4gIEluIGVhY2gsIGEgNjQtYml0IFBWIGd1ZXN0IGlzDQo+ICAgIGxp
-dmUtbWlncmF0ZWQgdG8gdGhlIHNhbWUgaG9zdCBpbiBzaGFkb3cgbG9nLWRpcnR5IG1vZGUg
-dW5kZXIgYQ0KPiAgICB2ZXJpZmllZCB3b3JrbG9hZCwgd2l0aCBhbiBIVk0gZ3Vlc3QgYmVz
-aWRlIGl0LCBhbmQgWFRGJ3MgZnVsbCBzdWl0ZSwNCj4gICAgMzItYml0IFBWIGluY2x1ZGVk
-LCBwYXNzZXMgdHdpY2UgKHRoZSB1c3VhbCBmb3VyIHNraXBzKS4NCj4gDQo+IC0gR2l0TGFi
-IENJDQo+ICAgIGh0dHBzOi8vZ2l0bGFiLmNvbS94ZW4tcHJvamVjdC9oYXJkd2FyZS94ZW4t
-c3RhZ2luZy8tL3BpcGVsaW5lcy8zMTQyMzA0Njg5DQo+IA0KPiBBIGRlcGVuZGVuY3kgZ3Jh
-cGggb2YgdGhlIGFib3ZlIGZ1bmN0aW9uYWxpdHkgY2FuIGJlIGZvdW5kIGhlcmU6DQo+IA0K
-PiBodHRwczovL3hlbmJpdHMueGVucHJvamVjdC5vcmcvcGVvcGxlL2dkdW5sYXAvYXNpLXNl
-cmllcy1kZXBzLmh0bWwNCj4gDQooLi4uKQ0KPiANCj4gDQo+IGJhc2UtY29tbWl0OiAwOTFk
-M2MyMDAyODFlYTQ0ODQ2Y2NkZjFlNWQzOTk4NTMyMWM2NDNlDQoNClRlc3RlZC1ieTogVGVk
-ZHkgQXN0aWUgPHRlZGR5LmFzdGllQHZhdGVzLnRlY2g+DQoNClRlc3RlZCB2YXJpb3VzIHdv
-cmtsb2FkcyBvbiBib3RoIEludGVsIGFuZCBBTUQgaGFyZHdhcmUgd2l0aCBib3RoIGFzaT0w
-IA0KYW5kIGFzaT0xIHdpdGggUFYgRG9tMCBhbmQgUFYgKFhURikgYW5kIFBWSCBEb21Vczsg
-d2l0aCB2YXJpb3VzIHRlc3RzIA0KKHNhdmUvcmVzdG9yZSBIVk0sIHN0cmVzcy10ZXN0aW5n
-LCAuLi4pLg0KSSBoYXZlbid0IHRlc3RlZCBhc2ktc3BlY2lmaWMgcHJvcGVydGllcyB0aG91
-Z2ggKHNpZGUgY2hhbm5lbHMsIC4uLikuDQoNClNvIGZhciwgZXZlcnl0aGluZyBzdXJ2aXZl
-ZCwgYW5kIG5vIGlzc3VlIGluIHNpZ2h0Lg0KDQpUZWRkeQ0K
+(XEN) [2026-12-03 13:24:40.751] ----[ Xen-4.22.1  x86_64  debug=n  Not tainted ]----
+(XEN) [2026-12-03 13:24:40.751] CPU:    0
+(XEN) [2026-12-03 13:24:40.751] RIP:    e008:[<ffff82d040235649>] do_memory_op+0x829/0x2b5e
+(XEN) [2026-12-03 13:24:40.751] RFLAGS: 0000000000010202   CONTEXT: hypervisor (d0v0)
+(XEN) [2026-12-03 13:24:40.751] rax: 0000000000000001   rbx: ffff831077c6ffff   rcx: 0000000000000001
+(XEN) [2026-12-03 13:24:40.751] rdx: 00000000ffffffff   rsi: ffff831077c6fd78   rdi: 0000000000000000
+(XEN) [2026-12-03 13:24:40.751] rbp: 0000000000000000   rsp: ffff831077c6fbf0   r8:  00000000000000ff
+(XEN) [2026-12-03 13:24:40.751] r9:  0000000000000001   r10: 0000000000000000   r11: 0000000000000000
+(XEN) [2026-12-03 13:24:40.751] r12: ffff83104f8d5000   r13: ffffc90040457dd8   r14: 0000000000000001
+(XEN) [2026-12-03 13:24:40.751] r15: 0000000000000000   cr0: 0000000080050033   cr4: 00000000003526e0
+(XEN) [2026-12-03 13:24:40.751] cr3: 00000009d2423000   cr2: ffff82d040459b40
+(XEN) [2026-12-03 13:24:40.751] fsb: 0000000000000000   gsb: ffff889046c00000   gss: 0000000000000000
+(XEN) [2026-12-03 13:24:40.751] ds: 0000   es: 0000   fs: 0000   gs: 0000   ss: e010   cs: e008
+(XEN) [2026-12-03 13:24:40.751] Xen code around <ffff82d040235649> (do_memory_op+0x829/0x2b5e):
+(XEN) [2026-12-03 13:24:40.751]  01 89 ac 24 8c 01 00 00 <48> 8b 15 f0 44 22 00 c7 84 24 90 01 00 00 00 00
+(XEN) [2026-12-03 13:24:40.751] Xen stack trace from rsp=ffff831077c6fbf0:
+(XEN) [2026-12-03 13:24:40.751]    ffff83104f8d5000 8086000000008086 0000000000000000 0000000000000000
+(XEN) [2026-12-03 13:24:40.751]    0000000000000003 0000000000000000 0000000000000000 8086000000008086
+(XEN) [2026-12-03 13:24:40.751]    0000000000000000 0000000000000000 0000000000000000 0203001a00000000
+(XEN) [2026-12-03 13:24:40.751]    0e00000001480000 ffff82d0402507e4 ffffffff83f508a0 0000000000000200
+(XEN) [2026-12-03 13:24:40.751]    0000000000000000 0000000000007ff0 ffff83104f8ecdf0 ffff83104f8dc080
+(XEN) [2026-12-03 13:24:40.751]    0000000100000007 0000000000000000 0000000000000000 0000000000000000
+(XEN) [2026-12-03 13:24:40.751]    0000000000000003 00000000000000c0 0000000000000000 0000000000000000
+(XEN) [2026-12-03 13:24:40.751]    0000000000000000 ffff82d0405ff058 ffff82d0405ff100 000000000000006f
+(XEN) [2026-12-03 13:24:40.751]    ffff83100000006f ffff82d040600118 0000000000000202 ffff82d0402567bd
+(XEN) [2026-12-03 13:24:40.751]    0000000000000202 aaaaaaaaaaaaaaaa ffff83104f8c1000 0000000000000000
+(XEN) [2026-12-03 13:24:40.751]    0000000000000206 ffff82d040350cb3 0000000000000000 0000000000000003
+(XEN) [2026-12-03 13:24:40.751]    0000000000000003 0000000000000006 ffff83104f8d5000 ffffffff83f508a0
+(XEN) [2026-12-03 13:24:40.751]    0000000000000200 0000000000000000 ffff831077c6fd8c 00000cfb4f8afe20
+(XEN) [2026-12-03 13:24:40.751]    ffffffff00000000 0000000000000001 0000000000000001 ffff83104f8d5000
+(XEN) [2026-12-03 13:24:40.751]    ffff83104f8c7000 0000000000000206 0000000000000000 0000000000000000
+(XEN) [2026-12-03 13:24:40.751]    0000000000000001 ffff83104f8d5000 ffff83104f8c7000 ffff889046c1fad0
+(XEN) [2026-12-03 13:24:40.751]    0000000000000000 ffff83104f8d5000 ffff82d040347b25 0000000000000000
+(XEN) [2026-12-03 13:24:40.751]    ffff831077c6fe48 0000000100007ff0 ffff82d04021ffcc ffff830043fbc070
+(XEN) [2026-12-03 13:24:40.751]    ffff82e000000000 0000000000000000 ffff888100000000 0000000000000006
+(XEN) [2026-12-03 13:24:40.751]    00000000009d2423 0000000000000000 ffff831077c6ff08 000000000000000c
+(XEN) [2026-12-03 13:24:40.751] Xen call trace:
+(XEN) [2026-12-03 13:24:40.751]    [<ffff82d040235649>] R do_memory_op+0x829/0x2b5e
+(XEN) [2026-12-03 13:24:40.751]    [<ffff82d0402507e4>] S common/sched/credit2.c#runq_tickle+0x304/0x651
+(XEN) [2026-12-03 13:24:40.751]    [<ffff82d0402567bd>] S vcpu_wake+0x13d/0x224
+(XEN) [2026-12-03 13:24:40.751]    [<ffff82d040350cb3>] S send_IPI_mask+0xc3/0x20b
+(XEN) [2026-12-03 13:24:40.751]    [<ffff82d040347b25>] S do_mmuext_op+0xda5/0x14eb
+(XEN) [2026-12-03 13:24:40.751]    [<ffff82d04021ffcc>] S do_event_channel_op+0x1cc/0x112a
+(XEN) [2026-12-03 13:24:40.751]    [<ffff82d04031d0fa>] S pv_hypercall+0x50a/0x563
+(XEN) [2026-12-03 13:24:40.751]    [<ffff82d04020142d>] S lstar_enter+0x13d/0x142
+(XEN) [2026-12-03 13:24:40.751]
+(XEN) [2026-12-03 13:24:40.751] Pagetable walk from ffff82d040459b40:
+(XEN) [2026-12-03 13:24:40.751]  L4[0x105] = 000000006fcb1063 ffffffffffffffff
+(XEN) [2026-12-03 13:24:40.751]  L3[0x141] = 000000006fcae063 ffffffffffffffff
+(XEN) [2026-12-03 13:24:40.751]  L2[0x002] = 0000001077c79063 ffffffffffffffff
+(XEN) [2026-12-03 13:24:40.751]  L1[0x059] = 0000000000000000 ffffffffffffffff
+(XEN) [2026-12-03 13:24:41.162]
+(XEN) [2026-12-03 13:24:41.165] ****************************************
+(XEN) [2026-12-03 13:24:41.172] Panic on CPU 0:
+(XEN) [2026-12-03 13:24:41.176] FATAL PAGE FAULT
+(XEN) [2026-12-03 13:24:41.180] [error_code=0000]
+(XEN) [2026-12-03 13:24:41.185] Faulting linear address: ffff82d040459b40
+(XEN) [2026-12-03 13:24:41.191] ****************************************
+(XEN) [2026-12-03 13:24:41.198]
+(XEN) [2026-12-03 13:24:41.201] Reboot in five seconds...
+(XEN) [2026-12-03 13:24:46.206] Resetting with ACPI MEMORY or I/O RESET_REG.
 
---------------cHRnakiM7VDEX20bRnxs301F--
+Google AI suggested that the xsm_ops structure was being freed and that
+toggling the LIVEPATCH .config option would prevent the crash, which it does.
+I don't know if this dependency between the config options needs to be
+expressed to avoid an invalid .config combination or whether a different
+change is needed to allow XSM to remain independent of LIVEPATCH.
 
---------------4d6uf8Y0M3Czj9hBLGI6mMWb
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Trying to summarise the complete exchange if LIVEPATCH=n then xsm_ops is
+in .init.data and gets unmapped after boot.  With LIVEPATCH=y xsm_ops is
+in .data.ro_after_init.  These are details that don't mean much to me so
+it is possible I have misunderstood.
 
------BEGIN PGP SIGNATURE-----
+I am building a patched tree but I don't believe there are changes which
+would cause this.
 
-wsD5BAABCAAjFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmsRoDYFAwAAAAAACgkQZg+p0QLLz9Cs
-gQv9HZ01dL1XvciF4Cgu5usRqamwfdPm0w3PHp8n4nCTIF+lw/98+ItxjftYk2PMq2M1/NV3NZ+D
-cNPbGvhQy7F6lfL3M/kY5OK/odnLNIWHpQQq4coW99drdwO9ED0l7k9dtItVCEo378V8AsOWLH6Q
-c1EHGSo/+I6lXxdQ3fo2bvgryuRBorc1BTG29C1698ZHclTh8e1UzsKZ4JgDy9yd58fCrG79bmSL
-qrdVl2pG4rRHhmnPUSh+g/B8OFA/nIPDzM0d5bR1hd9G0Z54rOAj4ROPQEhGoboevvKObdFamjhs
-DW5hibSXQJPkGrbEXvchB8rmd2to5f4fN21QtMG073np/G55aSfL9BoBwTQ/jvox8X/8Bo4Uvue9
-cWq+iZhm04Ce1w2vag16hZv5V7/QvB7nOuXBLHha3AvliuIXDLMaeKI9shcNVFvNVlmyV3Dm0gU+
-GfpGoMsgQ+CRVLctuchLcO8VqTJxcG/sJO/hRVIUGhhrRv8tkij/CqszHsGO
-=KjdP
------END PGP SIGNATURE-----
-
---------------4d6uf8Y0M3Czj9hBLGI6mMWb--
+Thanks,
+James
 
