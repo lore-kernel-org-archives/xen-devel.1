@@ -2,56 +2,60 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BBC606A322
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 07:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD7E606A322
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 07:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jz7hXvm0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Uh/AgZKz
-Received: from list by lists.xenproject.org with outflank-mailman.1511648.1704055 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1rD8hI2w
+Received: from list by lists.xenproject.org with outflank-mailman.1511666.1704064 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ1JP-0001ic-Kb; Thu, 03 Dec 2026 07:33:03 +0000
+	id 1xZ1Mx-0002H0-2s; Thu, 03 Dec 2026 07:36:43 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1511648.1704055; Thu, 03 Dec 2026 07:33:03 +0000
+Received: by outflank-mailman (output) from mailman id 1511666.1704064; Thu, 03 Dec 2026 07:36:43 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ1JP-0001iV-HW; Thu, 03 Dec 2026 07:33:03 +0000
-Received: by outflank-mailman (input) for mailman id 1511648;
- Thu, 03 Dec 2026 07:33:02 +0000
+	id 1xZ1Mx-0002Gt-0E; Thu, 03 Dec 2026 07:36:43 +0000
+Received: by outflank-mailman (input) for mailman id 1511666;
+ Thu, 03 Dec 2026 07:36:42 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <philmd@oss.qualcomm.com>) id 1xZ1JO-0001iP-JZ
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 07:33:02 +0000
+ (envelope-from <Michal.Orzel@amd.com>) id 1xZ1Mv-0002Gn-Oc
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 07:36:42 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZ1JN-00Ey4T-KC
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 08:33:01 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xZ1Mv-00Eyjz-15
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 08:36:41 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <philmd@oss.qualcomm.com>)
- id 6b111b27-8faa-0a2a0a5109dd-0a2a450c8956-14
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:33:01 +0100
-Received: from [205.220.180.131] (helo=mx0b-0031df01.pphosted.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <philmd@oss.qualcomm.com>)
- id 6b111b2b-f479-0a2a450c0019-cddcb48315b8-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:33:00 +0100
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B36k0Le2837709
- for <xen-devel@lists.xenproject.org>; Thu, 3 Dec 2026 07:32:59 GMT
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com
- [209.85.217.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb1y78k3f-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 07:32:59 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id
- ada2fe7eead31-7d2f2df81bbso7872214137.3
- for <xen-devel@lists.xenproject.org>; Wed, 02 Dec 2026 23:32:59 -0800 (PST)
-Received: from [192.168.69.201] (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ceb834dfc5sm4092980f8f.40.2026.12.02.23.32.56
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 02 Dec 2026 23:32:57 -0800 (PST)
+ (envelope-from <Michal.Orzel@amd.com>)
+ id 6b111c04-2eae-0a2a0a5409dd-0a2a4507d6a2-16
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:36:40 +0100
+Received: from [52.101.52.68]
+ (helo=BL2PR02CU003.outbound.protection.outlook.com)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Michal.Orzel@amd.com>)
+ id 6b111c07-b4ea-0a2a45070019-346534440db3-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 08:36:40 +0100
+Received: from SJ2P220CA0011.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:5da::15)
+ by SA3PR12MB9092.namprd12.prod.outlook.com (2603:10b6:806:37f::7)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 07:36:36 +0000
+Received: from SJ1PEPF00002315.namprd03.prod.outlook.com
+ (2603:10b6:a03:5da:cafe::7) by SJ2P220CA0011.outlook.office365.com
+ (2603:10b6:a03:5da::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 07:36:35 +0000
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SJ1PEPF00002315.mail.protection.outlook.com (10.167.242.169) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:36:35 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 01:36:35 -0600
+Received: from APPOL-18KY0J4.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 3 Dec 2026 01:36:34 -0600
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -60,153 +64,114 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=qcppdkim1 header.d=qualcomm.com header.i="@qualcomm.com" header.h="Cc:Content-Transfer-Encoding:Content-Type:Date:From:In-Reply-To:Message-ID:MIME-Version:References:Subject:To"; dkim=pass header.s=google header.d=oss.qualcomm.com header.i="@oss.qualcomm.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:Content-Language:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	t4JmgVMRIvI33fGOM2Yd5Hndbm164VaZRL1cat0k2zQ=; b=jz7hXvm0Fblbb0oZ
-	2UEbRiaTA57K37daAn4ciAN2uZc2vp2+H750955IRVGKhnDa5teTooUK16wH1gGw
-	VlLTml8pM6nzh6uAjMc/DaZOcoL4s+V5GdxK8AVONBRhPO54c4gzmqiVtBR1rJWt
-	vkC7gWEPlSiVVYx9cc+Ur4wet3yrpu9eehDvMHVyjG51HiN3VudZV9PS+Im2ez8A
-	kn/Cpka4rXQNgSJciIh3jxIXSlxmXexUM+b+hUOfg19TMdCmBgQOhzJ9hOhuH/uq
-	Q7fsRKxXP4QUmZjNvfBg4tGW0LLD37WPJQAXAoKXgHHHJLEzIa8Wn7VSCSNCN9tQ
-	AzyE6Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796283178; x=1796887978; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t4JmgVMRIvI33fGOM2Yd5Hndbm164VaZRL1cat0k2zQ=;
-        b=Uh/AgZKzdEatKXqAOLKXRCSf1krQT7g7OEc3YKwW3wiQb8RfvIJIVhPLHoHMAF2nxI
-         PygHxyTTNc4gEtvNvcRnpQqOzF0NBkHEFHSQCL/Qtc5pLskRYBNFVVLBxG43SYGYhyz7
-         3iMu1WjInprV9w6DiL9/ZzLoQqIG90lS2JW98vqctqCNYCjemFgLo2NiRjYxOYqwW62Y
-         7dEpNbca4xailesN7Jw3bGc6r0rylRvTkWf7xMfn58hP2TZKnkZLNcT2qocis1EUkUTO
-         XUbsH3TklW29ehez65Cu359Bp1u9+2jYBCSB5sVsHmc9qgW+vJZh/kOaAoE8ueBOo1YX
-         j1WQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796283178; x=1796887978;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t4JmgVMRIvI33fGOM2Yd5Hndbm164VaZRL1cat0k2zQ=;
-        b=rS4uXh7EU/vlppTGoWKAdnX4fXcdwsh0AGE7vQDLDhiT4PjHR0/TQoiqAa6IB6D2xe
-         zL1IoMNoB/Ev8Ie0es1zzeHGbHSZIPmver74ZxJL3XEyN8nCQgkb5Gcs4yTDVLb5Z4rM
-         lZOVwDZu5rMDoKn8fU+3FzB4Sh8GnOlMZ1ymOD50Wab7BGw5ImSAHl81vlyVaSlxFpQ1
-         U8wuQKRToM0jgcAjU/sew2juhj9F5uSWzeUDmv4FHGx8QrKGoxG5HAJUj56X0/xmi3aJ
-         OblottsCQn1cmrYasBrTGm9MHlo9h+bCSg4xnpKjjhU0a+h/XevfaPX2E4mLc14rHczt
-         UKRA==
-X-Forwarded-Encrypted: i=1; AL+hErFM24zQISD2Ys07FRsIKqtS0XrzM1ZTtiML+VRPecgjC/QAq1LKQGLWoK7TZSxx4HvGR4GheIedZOw=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z8AbMwR+uA4B4I19wqPyJ1Z7bjIMmeoaoxLqEg/XZRdpFmxgnW7
-	/x0Ssg+/SnklJa0dOObKBaZCNDmNesKcsgnTLF1gmRkAEqqNerbV8JBTKxAHeB1Ljvm6jzrHiY9
-	PMtjwop+/bogohy2zZVKez2S0xH0qWAiSMyWkFN6I+WCarGeBZos5WP1/1WyIaUNNWjBb5bpi5T
-	hmXg==
-X-Gm-Gg: AZFdTZdvV2zfsb7jsJIDyqAv8mJ6afHd31uC3uKvwTTzqo5qE8R5Nv9NFJXmq0Z4TQD
-	EEz3ALphpTsYSMQHidm16x/lLtlpVWofVajoamsyJ6UyYLZ5zFd4uvKZk5NJD6odpURZP9p/kw9
-	qq7rvN9xBxrJRzsEObbL9fhBq4bXQc1PtCTOGgvHNUlkuiw0thVFk3AkAh/k5WDSU7hK7bczfDB
-	Rxz9GwkfxqXoB6OX2WkQz1TqgEB4QVaHG4T90FOFENs66VCwvKicYRkph72nWOxFwopr0xj2Fa3
-	lpdmdybp2lY/Ztp4tiyY2qM0dDMrJYr3NqejDUNVLOAOu8FVFmFLNqdt6HtwdM67MMc+pF4nzjx
-	5plrof9Fw6nAMx3Gvk8w6HHuIsntGMF1XirHioypb1zCmZaSxU/bJaUQmbrAajNbF3jupyJEgl/
-	hehScA9A==
-X-Received: by 2002:a05:6102:3f94:b0:7cc:2674:b78c with SMTP id ada2fe7eead31-7d739391bf3mr27313232137.7.1796283178457;
-        Wed, 02 Dec 2026 23:32:58 -0800 (PST)
-X-Received: by 2002:a05:6102:3f94:b0:7cc:2674:b78c with SMTP id ada2fe7eead31-7d739391bf3mr27313213137.7.1796283178000;
-        Wed, 02 Dec 2026 23:32:58 -0800 (PST)
-Message-ID: <76de0429-b03f-436b-bc57-8aeeaf8eb9fd@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 08:32:56 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EJDFOml/9sTADFwEBneJnDcszNUehVRQuoHZMVHy49hVAorwI/Ie0y6xknCYc3OZEuY8e119vq4j5R/hTvmXcfWxH0mYac6xjNmPg1LYENThXGsPQ8a0JzYeocqR3JPvhN7PBxVBw7C0YQJHigJnFNfHdCSyvK/R9WjdpoiYecBwrT4npAwzIPT2BgjakcHdYkrvNhEVgvvN9HRmHaefaC7UKCZvT9AYRqK0IuH2xDBb9/pUMMPaqddm8I0IBwyWj5A/S9FzZDwx2X6Q40n6t1BxCqcnLDPQXUGQgKTSSczJSmJo7bMKMfaNVrsseXmnJK4w3ehbspuCZ71nggFsRg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=i7j1YNxj3cidJicVTOfeD80louXKEO/0FO9FwZ8AR0k=;
+ b=dxowLR8UWCbNkB2jpTyXjz1imen6o083qP+sBcdczj0q3HJEBL3VQKFw/PDx1JIP/NpPmzE4MNZMo9KzVmVZb4baXW2TyevwmhfIlD2xj9zrH/wpCb92A6xyV26tV3hDVO+72eFSdNVIQ5Ia7N9UPlK/aK3uxexMd8XplFS5LhmOIommC7pezI+EzxVwhlv3YZxqorUj0yFmAJnh+9ZQN78jARsQVj/OU8usweMN7T7Yo/+fyEK2xMvcHTesCRWjDC9h8W3WoKLqBl8V9VpPxM5lw/UEZhDhuJAKXrINOkR5bgMaHxJWEh27i2bZaspzSaib7XxqzG9YxuQd4ADo1w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.xenproject.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=i7j1YNxj3cidJicVTOfeD80louXKEO/0FO9FwZ8AR0k=;
+ b=1rD8hI2whWK9BRJ8Pi5uyvAfsl02Wk9FAmXdKJZovzlLzcKqvHkli7TPKY2+FqSwJkddvzjuVz3ViVICwiIe1HbGM9JN9y13QIV1zfRfyEmOk4VBVyFAH7S2jP5U/uRzxEVmI8+zhrU8UjywpqPUZzkZGVpLdx52o18pxSmGVmc=
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+From: Michal Orzel <michal.orzel@amd.com>
+To: <xen-devel@lists.xenproject.org>
+CC: Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>, Teddy Astie
+	<teddy.astie@vates.tech>
+Subject: [PATCH] x86/shim: Make PV_SHIM depend on CPU_ONLINE_OFFLINE
+Date: Thu, 3 Dec 2026 08:36:32 +0100
+Message-ID: <20261203073632.84097-1-michal.orzel@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Can xenfv-4.2 be removed nowadays?
-Content-Language: en-US
-To: =?UTF-8?Q?Daniel_P=2E_Berrang=C3=A9?= <berrange@redhat.com>
-Cc: Stefano Stabellini <sstabellini@kernel.org>,
-        Thomas Huth <thuth@redhat.com>,
-        QEMU Developers <qemu-devel@nongnu.org>,
-        "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
-        Anthony PERARD <anthony@xenproject.org>,
-        xen-devel@lists.xenproject.org
-References: <7b691889-f9a9-48bd-b671-af3f44cb97a7@redhat.com>
- <9649c8f9-0eec-a812-85d6-f858f5ac11b8@kernel.org>
- <aw6UY3GpayzOM8CQ@redhat.com>
- <f6f8c821-5c8f-fa39-08cb-d6abfef4c5b7@kernel.org>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <f6f8c821-5c8f-fa39-08cb-d6abfef4c5b7@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOSBTYWx0ZWRfX4wlR9d5MceOR
- 0M2vMN0Qmmj4hHp4RrgHCWTmr03wYFBjOYRQ5mLg+qLvELmR8j1IuQaI1BA0MYvi72YeyORp/cA
- XWvWmoT9eF6pwb6CovIYrm9Zy6tLTVFp/JZT+LtKdFxV4z1QZsbNHsDF9ppE3tBpzkukK0ySsrE
- xi8wMqdDGhqrhX/CbGcFbxh7u0uAGzE0n08NBg5RVksiL9i34BVmdh6Hbx9dRGimcyVRhJ98yVX
- nMIVwOVLIXQI800AVwgnhGfdDULD5QcsTScPdCo1kYgjEG/1Y1Im31r93HmkEmBkNp+1QnqiWTI
- OVbwFWOboV7WX1SKq3Q88SkBKLkok1oykLbf041hWoRj1SVqrvmQDdxGq9EZ7vxIZEqMMRgkdXd
- 2pvOmy9saxWF1VDEZ5SdAcoqDaxVcteW4qcWaaJvcyV/JT87E2Cysf8tmybtSa5iRhEF1NEUILl
- tD1fDrYy2oc5JeXD49A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOSBTYWx0ZWRfX8XDJneF//sYZ
- 9Iy672zZRHu09bBuAm4BTnbqMRMi9gtkN7KFIy7Nq6GM57pjMam11AmVRS2vjzDHWQOdN6+HePD
- lmywmi1cE9nS0g0RioqaFZE5LcOP2/8=
-X-Proofpoint-ORIG-GUID: dbwETbm8cbsc5kUdsr6sblVUmltAH-eB
-X-Proofpoint-GUID: dbwETbm8cbsc5kUdsr6sblVUmltAH-eB
-X-Authority-Analysis: v=2.4 cv=a+elZkSF c=1 sm=1 tr=0 ts=6b111b2b cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=LSc-BS0dPzDuajS63LcA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 suspectscore=0
- priorityscore=1501 spamscore=0 bulkscore=0 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030029
-X-purgate-ID: tlsNG-d25034/1796283181-76CDBA5B-CAFFC937/0/0
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF00002315:EE_|SA3PR12MB9092:EE_
+X-MS-Office365-Filtering-Correlation-Id: b31797ce-22a1-4c9f-6848-08df511028e5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|56012099006|260925022911599003|260925021911599003|260925021311599003|261021123027099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003|261028144727099003|261102123227099003|10067099003|261009223027099003|11063799006|18002099003|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	Hn08W2gjnXJFAyH+pW5NkC9FjGCGDtJXOmpbJxwA/cnGQ8mzOV5khYIebLFtfrtZAlAbTI58X9cugRFtxrR0qxcUrwxYQ0leBcp8qELKAoodzMecNAkDGdYHXe5Cho71o0I41FfjZnqq06fQG7jBrgVhHX7+RPzSiUplUGWwz8hIqNERqMjzCt2Vlr0ieI8FeIr0Mo0F5YoPgGc8eKdU+Wa2S4erVfmX3uvSvsFVGV7OxfScUv8FfuXuhA9K69AaaDwvB4xNa8E8c5useu8dUrhKNIBV5P8XO+0y8pb++Dr/YuZ7H4U/Q1Xe2Sk/E4gtJex/+cxQ9fXMPTT0q4vQYICFpn5MpU9IgptLxER3nWRns8aDGtmdHzeinYAeDtbnUnYX7Avla+El/d+SvHltkSxXldmOCrqwI1YTTKpaHFIRgqzW4mkCFAE5rztAaG+DJZ+0JrvmfJNGLWIpkWfEK6nXpkVGMLbg0Dgk2InbugfTwVYKUxUUQ6nR5YCH5EIK9B6Zt0VUVnaH0RKNsFAXox96UOxA+IEJNJVSY2L5I9XUfYgb4dvv0NJkJiYsHXKH7BgVjtMJ5aaMlEwHXvdKSgyEc8Q6mpG4lYwnYd3yhKtkBoTplIpbzCTIoC37z2mTEMCk7UjH3aZf3eueSD5WPQBB5qkLqefyhS0+WHrS6InCISoiXinYDAae++1WR/ifAmIwS4/bhhN96bcHvfTMzg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(56012099006)(260925022911599003)(260925021911599003)(260925021311599003)(261021123027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261028144727099003)(261102123227099003)(10067099003)(261009223027099003)(11063799006)(18002099003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ooVYX308Y3hn8DvggNav1cd/IpUytjX/e3XA/7rz5acEaa5z41F4AD/s3He3/NoB7MqiHZ9svF/EoXhK5DAEzRXddIvbqsXP2YFRsds9FrZtK4yEOeYbtPnYGNDS/I6ONrk8FUVsBuX3QVWjKUFZ8n5UDk1nDsrpLHLzj8G30SC5UG75uJugwcbKIUXU9TIwu/c5NrknXiTi/JjECrynRU4808SXXS3AS9gXFfgiSyQDGEk60Gk67t8v6QSR0kVzF222hfSrDG2M1FAZP12gqwoF6jw9oBmSM78zK0YiRkc3Dqo86QmmxJUMkBsyKKHfvY1zjQUqxUWypLh2oTk/PaIpcDy2ian6w8LYIzYU2uHXJsh9PjuXCUNt8l8oz6PD0AZuuQ/ad0NbrVEP9IWCXAVxWuJRrI0Dm/TpMRqJFgJpIp3/WNnCMMuB+v79Gba1
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:36:35.6368
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b31797ce-22a1-4c9f-6848-08df511028e5
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF00002315.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB9092
+X-purgate-ID: tlsNG-ef75cf/1796283400-A68D9AE4-7D7603A6/0/0
 X-purgate-type: clean
-X-purgate-size: 1465
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
+X-purgate-size: 1331
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 3/12/26 00:27, Stefano Stabellini wrote:
-> On Tue, 1 Dec 2026, Daniel P. Berrangé wrote:
->> On Mon, Nov 30, 2026 at 04:28:12PM -0800, Stefano Stabellini wrote:
+PV shim calls cpu_up_helper() and cpu_down_helper() from
+pv_shim_cpu_{up,down}(). Since commit e8b34da6a098 ("Kconfig: Make cpu
+hotplug configurable"), these helpers are only built with
+CONFIG_CPU_ONLINE_OFFLINE. With this option disabled and PV_SHIM enabled
+the build fails at link time:
 
+  shim.c:866: undefined reference to `cpu_up_helper'
+  shim.c:899: undefined reference to `cpu_down_helper'
 
->> Compared to the regular i440fx machine type the only differences
->> appear to be
->>
->>      m->max_cpus = HVM_MAX_VCPUS;
->>      m->default_machine_opts = "accel=xen,suppress-vmdesc=on";
->>
->> The default_machine_opts are just syntax sugar, iow, from an machine
->> ABI point of view
->>
->>     -M xenfv-4.2
->>
->> would be functionally identical to
->>
->>     -M pc-i440fx-4.2,suppress-vmdesc=on  -accel xen
->>
->> The 'max_cpus' field is used to provide error checking on the -smp
->> value, and I would have thought the Xen mgmt tools would already
->> sanity check the CPU count before launching QEMU.
->>
->> Unless I'm missing something else that's significant about 'xenfv',
->> it feels like it is redundant and the Xen tools could be updated
->> to use the standard pc-i440fx machine types, allowing us to phase
->> out 'xenfv', after a suitable time has passed to allow updated
->> Xen tools to deploy across the ecosystem.
+Make PV_SHIM depend on CPU_ONLINE_OFFLINE.
 
-- TYPE_IGD_PASSTHROUGH_I440FX_PCI_DEVICE is used when
-   xen_igd_gfx_pt_enabled() is true,
-- xen_igd_reserve_slot(pcms->pcibus) called,
-- pci_create_simple(pcms->pcibus, -1, "xen-platform") called.
+Fixes: e8b34da6a098 ("Kconfig: Make cpu hotplug configurable")
+Signed-off-by: Michal Orzel <michal.orzel@amd.com>
+---
+I found this issue when re-running the failed jobs on a recent Stefano push:
+Here, the randconfig job failed:
+https://gitlab.com/xen-project/hardware/xen/-/jobs/18591389353
+---
+ xen/arch/x86/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-We need to add "-device xen-platform" to the new command line.
+diff --git a/xen/arch/x86/Kconfig b/xen/arch/x86/Kconfig
+index 6b5562173bed..868fab16c2ce 100644
+--- a/xen/arch/x86/Kconfig
++++ b/xen/arch/x86/Kconfig
+@@ -291,7 +291,7 @@ config PVH_GUEST
+ config PV_SHIM
+ 	def_bool y
+ 	prompt "PV Shim"
+-	depends on PV && XEN_GUEST
++	depends on PV && XEN_GUEST && CPU_ONLINE_OFFLINE
+ 	help
+ 	  Build Xen with a mode which acts as a shim to allow PV guest to run
+ 	  in an HVM/PVH container. This mode can only be enabled with command
+-- 
+2.43.0
 
-No clue how to setup the IGD passthrough host bridge / slot reservation.
 
