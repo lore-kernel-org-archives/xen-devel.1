@@ -2,42 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23AB8606A322
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:54:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80484606A322
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 10:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KHA1i8en
-Received: from list by lists.xenproject.org with outflank-mailman.1512070.1704374 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QC5QhmG3
+Received: from list by lists.xenproject.org with outflank-mailman.1512081.1704385 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ4Rh-0008E8-BB; Thu, 03 Dec 2026 10:53:49 +0000
+	id 1xZ4Ty-0000MF-NX; Thu, 03 Dec 2026 10:56:10 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1512070.1704374; Thu, 03 Dec 2026 10:53:49 +0000
+Received: by outflank-mailman (output) from mailman id 1512081.1704385; Thu, 03 Dec 2026 10:56:10 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZ4Rh-0008E1-8M; Thu, 03 Dec 2026 10:53:49 +0000
-Received: by outflank-mailman (input) for mailman id 1512070;
- Thu, 03 Dec 2026 10:53:48 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xZ4Ty-0000M8-Jm; Thu, 03 Dec 2026 10:56:10 +0000
+Received: by outflank-mailman (input) for mailman id 1512081;
+ Thu, 03 Dec 2026 10:56:09 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
  (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 1xZ4Rg-0008Dn-CW
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 10:53:48 +0000
+ id 1xZ4Tx-0000M2-Rp
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 10:56:09 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZ4Rf-00BkMH-PA
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 11:53:47 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xZ4Tx-00EX0e-7s
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 11:56:09 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 6b114a1a-2eae-0a2a0a5409dd-0a2a45089314-34
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 11:53:47 +0100
-Received: from [209.85.218.52] (helo=mail-ej1-f52.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b114ac7-bab6-0a2a0a5309dd-0a2a450addea-8
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 11:56:09 +0100
+Received: from [209.85.208.41] (helo=mail-ed1-f41.google.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 6b114a3b-f659-0a2a45080019-d155da34a579-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 11:53:47 +0100
-Received: by mail-ej1-f52.google.com with SMTP id
- a640c23a62f3a-c50933bdf4bso166919066b.1
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 02:53:47 -0800 (PST)
+ id 6b114ac8-f2d2-0a2a450a0019-d155d029adfb-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 11:56:08 +0100
+Received: by mail-ed1-f41.google.com with SMTP id
+ 4fb4d7f45d1cf-6bb06dc1fd5so14682172a12.1
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 02:56:08 -0800 (PST)
+Received: from bala-Latitude-5580.. ([102.245.3.143])
+ by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6ba37108c8esm17533034a12.31.2026.12.03.02.56.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 02:56:07 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -46,96 +51,86 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1796295227; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sqgAUhtRkJ2kQUOYWdfLxwdCgZniRNd/WM46F0cM9jxGmMotcUtB7HsHf6gen8kyt1
-         f/mZvIeslUs1et6ROP04gvcPvmIMzLubqbRf5oWhs0Rr4bmbIOl3OeaLYzzc2r9hPCo1
-         q29F28p/USrucNZZm11djyNEl4sIen+xYIkq/EE2HIUkFilJW5JOYghHaApWpfky/OlM
-         fpqWvuFpACJ8n/UFnMI3xs+W211buxU2a8leW5B8+G8bzO5/1CkbYyOvHOtaiynwMuRX
-         98d29rb0+w9p+ztMMDGN/8B7H0ILQxc834PwyH3Fe9NSA5bLi/C0qf80UqEOUCTbTkoG
-         XrXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=p8IYqYO/lZfQE+5J7ox72nVQPW88Gx4N4hrDeAkyAPQ=;
-        fh=5jxDvpRZnmsDnjHRA82Q18B1XlzP4IgIqbhOeOTWgQM=;
-        b=FHzhdiTUm+9ttqhBzsbobLfDs1pOs3KcvBCnEaQ1H542GldnyjhjG6EyE286/mI7fl
-         tZWCM9Qo/KAbRzMi8BV1AB0ad0FNC2RKKnuqZcG5LCaBPngyVZLmgFmyUIaAXMXBYD/I
-         a72D9T8UQUkrdSCwdBXw+b8d4my1cB6MRov1t293npNlz4tC4mpEZqLey/kCpvLrjnQ/
-         Xk9ucL6vpBRVhy58RY+Hdl3GB0aQfsc/e0jFxCuP9w8R9qIHnt2YQbk1nVYAQMQ5mX6R
-         Xu+55GOW1jp31bvrzeFSvC8/V8xF7FeFtw9RSOwZDedyuVsc2i1BHIxurg0plv/dDpxd
-         aLXA==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796295227; x=1796900027; darn=lists.xenproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796295368; x=1796900168; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=p8IYqYO/lZfQE+5J7ox72nVQPW88Gx4N4hrDeAkyAPQ=;
-        b=KHA1i8enLUUebUJmyW/Y3YfoOQHqOt4ixIy1mZ6exXijXVPSGjDuu+66TGpNFC5+q0
-         irCrez79FjYDThmvFfBqvWXUEW49XNgVrndNSVTVLyxI0hEvKrVFXmQNagySl7tcCjVr
-         dsJGL4qjeNH6fXOI478TKEsNjxlGBnOnpFdqRFPbjDkTdD8R0HnVxvLTsi2FD3kwlwr6
-         75PdRPQdEFVfMVyIMR7zeffGKABcYHIZpKo4gVYXEK9h5n6TA0PtdtYlfo62ByGiX60u
-         39kuY2lYRSw49NYafaSzauct+bizuCNoeySANo5vU375v0XKTo/mcZFlArACYNrK1Dsj
-         9leg==
+        bh=UTQIovaKxAzXmPrw2hENYh2uK4LrUQbDXaDHtzs8KjM=;
+        b=QC5QhmG3tkeN2jCbUIqerGUJhyOjaUkd8MroTNvz9CeR2GQzEqU9lTFnAklV+grjX3
+         B/8SGSXZkF9n0m/xSuGdnRMZoiZQfa/2srB8YGdDVAUWNuzMb3wc+L5KtuPgFTrZk4ky
+         N+EafChBSQXtcfXImaDbbwo7AODGHmlntJ0vxVL0ehOnV07JQ/10pDpJNXmdn1TqQ6Ql
+         RFgTPrEAcguVqq9qZ+CNQCnsG5arWqZeXc5fpa11MinZzNV0Fd6uABHT63hnl/o4YNLX
+         JQ8rQ4FjqNkYIbh2uGW9etQd9mnrkfJJjIDMEFyxLfoLnj2q81xL2ykP2WSF4fEQviEw
+         KKjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796295227; x=1796900027;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=p8IYqYO/lZfQE+5J7ox72nVQPW88Gx4N4hrDeAkyAPQ=;
-        b=IzqCZefeQEiF0I5/lhjN/omiRBoXWMQz+wfAJ3HJqCL/bPfpsK/RhPFamuIWr4/R+m
-         GCZ44w07uYXjsRtYcIvQfG+EEfXmK8MuTUSL93Fo4d15vXsZ/UoKvrtQKDH5hx2FPQSL
-         B90wHOz0/r5dEz+9zrOnj0TfXTaJYqcBnn24oWXALzoSgAOKt450chQgJwGehQpc3qBR
-         KoATY+xm0nBkG9itG6HH+7rVf++Islex+cRKvmTKbUPDVSPb1qTHcYyHgVMToePgkC4V
-         FxwwlcPpcO5k5Yc4ALClwYmChbGjWm+2LpbWdNWrWc03YAbknhxumby3Oja8s9P3Bx4x
-         DLTw==
-X-Forwarded-Encrypted: i=1; AL+hErGAnvMDkqso10/H/6SsGXSP+iUqLFjARDAF9MZEfa4CLWy7tF1EFGtdvjpbBjtcF3lvBhORsDXF2CQ=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z+0wi/MhoZ0rJlUT4MIbZgnBUtfd9Gk+ir610ca5jdbViEg4SQK
-	bpjwDXXWzDbsg3LYb/jPMGZHSWqxKQj7PcrHZnFm7hLOe1PKUdsmlN1Pxn5+/nousvpoqSfdzgX
-	kwScVDgyeHe4RDIBnRN1RPUiiWqNunJg=
-X-Gm-Gg: AZFdTZdHcp3+RAl2E6hU7O1PJkIA8Lhwo54GDQTQJJ1ITkolvwKaGX+GoVlm4mAuqQU
-	1yAaNGXA9WwMV0MYiFqcYcgdJzqS+YAiJq7jpqoH+mhCxqvk2Cq3SUyYZHWLM6UyLu9DnBzsBnR
-	4KbkNdtW5QhyOy5CdCU0jiekdXrzvaMfSoMlQeH3SfmjP7j1athEzLe+turPFw+tWoiaCPp1cF4
-	8TzHRKlnYAag87N08shpqehE5oPlKoXO/ftNvk+WCJLxg69m9hkpPmyxEc47zcZSp0JAypQCF6+
-	DBqj+V9x+ZCdOrLKhiivx7p5HHVG2ESFZw5usClKzofQgLKjeERmw3cjFUMRctRXAE4TVedsKYM
-	AyzYP/GqKJk15tmxVTxR9tSqYOaejaNSN74si
-X-Received: by 2002:a17:907:d8b:b0:c46:78af:6150 with SMTP id
- a640c23a62f3a-c5248f5868emr130141466b.2.1796295227087; Thu, 03 Dec 2026
- 02:53:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796295368; x=1796900168;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UTQIovaKxAzXmPrw2hENYh2uK4LrUQbDXaDHtzs8KjM=;
+        b=biPXuwee+2WuQ9bYLFTZ0EQChfcz09jTnT+7YFgWM4PBWl0wK07mPDK+g0dIU2DkJn
+         I33uw5Gqyp9g1zvyQb1sm6ZdNlb6VjKzW9Ys2jycH5udDXXH+lDzARvI9cJwYcfZYMw2
+         WBfkDfOyCGrlUlvr86IgXOzPiQNbJVUvsKsZgbgk1MMJ+FUr9qdjxu2DfVvGcCtoB1pE
+         Y+G6Mtj2Z9stXcU3+AfHi12p5CiI5+6ih3gsMDnLcrEAXYCNcEZdiEekvuaPE01UXz8z
+         qa+oBbS+Jlqu4LOEK6PbNkQvq90Y1H16pGBL5NW3NWqYrKAeUe9HkFjblf9tijC4HjQN
+         6l+w==
+X-Gm-Message-State: APuU4Z+rbdXEVeiRtmBCSIAFrbDo7hYva+uvTtWd072UKTG+t81Lvpqo
+	/tJaDNNDQyV2uMCzs7QiDp8SSMYmyHYeWqzH2ZrVJw+uvpklyBfv8yRerjnVNg==
+X-Gm-Gg: AZFdTZdPb9D5SNemzIpa6AZ36AadHNWLihnS2CHpH+qby1BlQF+cD0EjCVLRdiLMipI
+	5GWPTmfnnRDuyDJHZ0C+khDbUm8U1AzV9IdqTQ03wK3haGJ2JADD0JJlz+pzfafISR7lB8pQTuj
+	GZxC3tiwOFZdmVzAbjutzNoS/tEWC9vH3OyacauKakw2WvFJjMxWeWtAFHEtUUKS9yiRAKGxqeV
+	dt0nRdwtRr+vMFCmcRzCZyR2BrwOUTttrPwEGF4HgnXZT1dWmOMEBbmFU8eE8qsqdl5tz1sKZoY
+	x/oJS7VWkNeJQBI/6JRuBatRZfKhSOO5K3LK2J+pPkC20JPoGVGWKHz+y31E2xiG6tmDmR8KdHH
+	w300DUTeh5F220MP3ljHZFuA2TjF7L0z6O4brE+5EzzJ3Z+A5YdUgqRL7iIphQA7MyZjHrGthwQ
+	8h+aZD9Xpm16QV6AP3QKAaOpDwZrqz9UBsN7JNCPREtZIogyqON2/25mETJFiDS3hVgPioE+A4n
+	xgSL/Vd5I/3LJs3zzrEUJv1Z7sCRsI1qc2M99fyAqnRVIZ3HBbGTgOi5BBoeQl2jhuf6lpPRZsQ
+	flaoUwFyOfCHP0+RbfIaJ6zmO2rwyjUe5ccWmttqXnoD0jO1UZ2tH4ONR43ssHZyTVkt24z3Tbe
+	BC2olOA==
+X-Received: by 2002:a05:6402:c88e:20b0:6ba:eaf2:159e with SMTP id 4fb4d7f45d1cf-6baeb1fe111mr16930868a12.18.1796295367609;
+        Thu, 03 Dec 2026 02:56:07 -0800 (PST)
+From: =?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: Anthony PERARD <anthony.perard@vates.tech>
+Subject: [PATCH 0/2] tools/xl: fix parsing of llc_colors ranges
+Date: Thu,  3 Dec 2026 11:54:22 +0100
+Message-Id: <20261203105424.765145-1-balaandeguefrancoislionnel@gmail.com>
+X-Mailer: git-send-email 2.39.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261127222049.128481-1-balaandeguefrancoislionnel@gmail.com> <20261203043613.238744-1-stephen.cheng@citrix.com>
-In-Reply-To: <20261203043613.238744-1-stephen.cheng@citrix.com>
-From: =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?= <balaandeguefrancoislionnel@gmail.com>
-Date: Thu, 3 Dec 2026 11:53:36 +0100
-X-Gm-Features: Aa3M54oz9811LW0cHTZM9ROWe7DzM4oQWxFg-k89EGFVewmsWDBIL49wwwFWmMo
-Message-ID: <CABqoPO4rgbLpfdEXsXBHMTOWh_noeSqRq5tQibW_gGi-UKAPHA@mail.gmail.com>
-Subject: Re: [PATCH] tools/xenconsoled: fix detection of sscanf() failure in xs_gather()
-To: Stephen Cheng <stephen.cheng@citrix.com>
-Cc: anthony.perard@vates.tech, xen-devel@lists.xenproject.org
-Content-Type: text/plain; charset="UTF-8"
-X-purgate-ID: tlsNG-c1860d/1796295227-CE54487B-14939AEF/0/0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-4011c0/1796295368-50CCBCFC-39197C20/0/0
 X-purgate-type: clean
-X-purgate-size: 303
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 725
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 03/12/2026 05:36, Stephen Cheng wrote:
-> Reviewed-by: Stephen Cheng <stephen.cheng@citrix.com>
+This series fixes two bugs in the parsing of the llc_colors option in
+xl. The first was reported by gcc -fanalyzer, and the second was found
+while reading the same code and reproduced with "xl -N create".
 
-Thanks for the review, Stephen.
+Patch 1 replaces an unchecked realloc() with xrealloc().
 
-Agreed, this can't happen with nodes written by libxl, as the guest
-only has read access. The patch is only about not using a value that
-was never parsed.
+Patch 2 fixes an integer overflow on ranges ending at UINT32_MAX, which
+makes xl write past the end of the array or through a NULL pointer.
 
-Bala
+Bala Andegue François Lionnel (2):
+  tools/xl: use xrealloc() when parsing llc_colors
+  tools/xl: fix overflow when parsing llc_colors ranges
+
+ tools/xl/xl_parse.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+
+base-commit: 091d3c200281ea44846ccdf1e5d39985321c643e
+-- 
+2.39.2
+
 
