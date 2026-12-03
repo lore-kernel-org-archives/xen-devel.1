@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342E0606A322
-	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:50:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 018D3606A322
+	for <xen-devel@archiver.kernel.org>; Thu,  3 Dec 2026 21:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=eJl69wXU
-Received: from list by lists.xenproject.org with outflank-mailman.1513250.1704925 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=M08RTUi4
+Received: from list by lists.xenproject.org with outflank-mailman.1513260.1704933 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZEhK-0006MC-Ie; Thu, 03 Dec 2026 21:50:38 +0000
+	id 1xZEkK-00077g-1f; Thu, 03 Dec 2026 21:53:44 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1513250.1704925; Thu, 03 Dec 2026 21:50:38 +0000
+Received: by outflank-mailman (output) from mailman id 1513260.1704933; Thu, 03 Dec 2026 21:53:44 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZEhK-0006M5-E3; Thu, 03 Dec 2026 21:50:38 +0000
-Received: by outflank-mailman (input) for mailman id 1513250;
- Thu, 03 Dec 2026 21:50:36 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xZEkJ-00077Z-Ud; Thu, 03 Dec 2026 21:53:43 +0000
+Received: by outflank-mailman (input) for mailman id 1513260;
+ Thu, 03 Dec 2026 21:53:42 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <andrew.cooper@citrix.com>) id 1xZEhI-0006Ly-8M
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 21:50:36 +0000
+ (envelope-from <andrew.cooper@citrix.com>) id 1xZEkI-00077T-IU
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 21:53:42 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZEhH-0037NH-31
- for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 22:50:35 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xZEkH-00HOyQ-Hc
+ for xen-devel@lists.xenproject.org; Thu, 03 Dec 2026 22:53:41 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <andrew.cooper@citrix.com>)
- id 6b11e407-bab6-0a2a0a5309dd-0a2a4505855e-34
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 22:50:34 +0100
-Received: from [52.101.193.20]
- (helo=CH1PR05CU001.outbound.protection.outlook.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b11e472-bab6-0a2a0a5309dd-0a2a450accce-40
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 22:53:41 +0100
+Received: from [52.101.53.31]
+ (helo=BL0PR03CU003.outbound.protection.outlook.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <andrew.cooper@citrix.com>)
- id 6b11e429-4cb1-0a2a45050019-3465c114659a-3
- for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 22:50:34 +0100
+ id 6b11e4e4-f2d2-0a2a450a0019-3465351f5995-3
+ for <xen-devel@lists.xenproject.org>; Thu, 03 Dec 2026 22:53:41 +0100
 Received: from CH8PR03MB8275.namprd03.prod.outlook.com (2603:10b6:610:2b9::7)
- by BN9PR03MB6025.namprd03.prod.outlook.com (2603:10b6:408:136::7)
+ by SN4PR03MB989348.namprd03.prod.outlook.com (2603:10b6:806:216::15)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 21:50:31 +0000
+ 2026 21:53:38 +0000
 Received: from CH8PR03MB8275.namprd03.prod.outlook.com
  ([fe80::a70d:dc32:bba8:ce37]) by CH8PR03MB8275.namprd03.prod.outlook.com
  ([fe80::a70d:dc32:bba8:ce37%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 21:50:31 +0000
+ 21:53:38 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,33 +54,32 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iRamYN4mm8ucAdLfg5fnz4prlrb17EpRsr1kGPAnYfki9B0uw4W36NAxZ89aTbYnzl2XOVaMgOfjqHTjc2gdXlcWEUFFB17Mfq6AnPq9UrZHoKDUI61C13Wbr7ujdjfIjEXD4OhEYUhmFmHMR2lzwxDOJmzKknc9d8JGRZqR9wl6g04+ckGiuQbhtTiSgecrb+xNgv2aeTpVUDCiPDHW0CjejiEWlsHVOWEP74o1p47R+DHv1MNDF5lTcnSANEwXvd5UHXbTaWrrbX2dhgrHi6wtXI+87pUWlKVRvRGx3BwmuM4eoK85eeW8QhPH1lQa3HUaUKBiI2nkqZ1jJDd+DA==
+ b=WbQsxmc44qipVW7Ntko2DQ6BuRb9WqyrMmMUHchPFdV194TclJ6jYWQJ4u/a6ggUG+a5ee6ps1NQ/fvBSduL+1sQOp8e0vJxBLaYYiWT35gdVkktkV5GheIBzRgBZXI3Jm0W7/u7HzLWWuVuf5SDOy0+REz4fae7R6REQk0CcFBOj+LbxUHugPAY6ZttPq61VAfBVJULjLhZgEzhvE8QbULwVpVdojLVuHq5OXLYM/ghVDDOniCJ4xgqdrZJ68d48HiHaGuSNHCaSEtInaUOda5mk7ilYGtlWKzETs9xzn8V7iRH5HvfvkSU4DrgPnwdpJE5/7rxZ6w9Xpd/059rmw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FWS1pTrIQy9g3RuPLl2NZ0u8DkKMVfDq75qnHz8ylR0=;
- b=VPxdRe06wyzs7Rss4sRnVnLpgmMqAWKvjDgf0xjpMXOxjquENHuQa8dZ0dQcMNa9wvjTaaWs+OUZM42LCd4gK4bZ3y1INY2AvEjzE7r1kPIWBzEOIQ+5seXDV3IfW6CmUp2sPxxOAY7qLzwOWBW6dzGfCyQsPJRl/F+nJiwALfvWTmiV1FHkPwuBMV6UB3Hx8SNUC6cmL8v1yiNi9RA2cwUTa8zYQzlLuxvdWsxL4gYZUvMsy5VtCbBfjcv2lgm+FCdUBGXHku+kdFY5ZV7ksqYwJX8wsWnP8z8Dp1LqG6RkXbWzqDU8FyT7dGW6xNODG8AVwLvXisCV2hf/KGJa+g==
+ bh=6aFEP35BxPy1keAhi6AnFH4SsqlV5ZoEfer+Yvguq/k=;
+ b=TiZUxgVM/OJBdB5ERP2YW1v/B2GY/Kt3EKPLKZswY3k2QFws8wE9h6Po5aNbIOH2jBjWSGt0eZXH5sLOyyVJ2FArjfelJFcrzXJj2bXED4s7gCiNh9Mu2wcjgu9hucUlquTm3w6ykCy5IgN1LLhCupgeO8z/DxrFDM6SqkRezMsWcrSTsifTIVN99+11kYLIAM6OMJ2n4bODc/Zs4uOk2oKM/vjnwnSp0NtwVi8kjW3loJk8dMdr5vFW3rVRoVeyqXzXPT+f+qZuwatjS1bP/hompuuV18AsydITytrBIQaK0fZGUOq0mePJslL78BCPBfOcRswvkcwejkeef35u6g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
  dkim=pass header.d=citrix.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FWS1pTrIQy9g3RuPLl2NZ0u8DkKMVfDq75qnHz8ylR0=;
- b=eJl69wXUiMs9puua/RJQnb4shanflUPfHN/D9+wpkvdS8y/cUtNoC3dUpPkeNTBdH20an/hbsqY76BV5M4NmAeUaIMMttk900lw5/HUwWYE7EyZE67HBqHMUy36envtgACctPd9RD6RBAGGI4u3eR+mkQ31HjiZkHtr/XkG/9k0=
+ bh=6aFEP35BxPy1keAhi6AnFH4SsqlV5ZoEfer+Yvguq/k=;
+ b=M08RTUi4e17MMvum7XkjuvN7mio95FpruhbX8oWok0QUY7sNXsTKHrt5WTqo39UKajVSSZE9RNqGu4l5M+P/63BvXDcZcv/46PJQayY0gH7U2u6CEjYz/Z8A3YCc+fSLexJDpCU5baRRtfmm6w6KoqNT8/sK8p0Ufm7yXF/ayUo=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=citrix.com;
-Message-ID: <24694473-dbab-4bc2-b7b6-c0452b1cb791@citrix.com>
-Date: Thu, 3 Dec 2026 21:50:28 +0000
+Message-ID: <fcc19409-9a60-4ff9-b420-c90f3c117508@citrix.com>
+Date: Thu, 3 Dec 2026 21:53:34 +0000
 User-Agent: Mozilla Thunderbird
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>
-Subject: Re: Xen 4.22.1: CONFIG_LIVEPATCH=n with CONFIG_XSM=y crash
-To: Teddy Astie <teddy.astie@vates.tech>,
- James Dingwall <james-xen@dingwall.me.uk>, xen-devel@lists.xenproject.org
-References: <axHLiID9QfpHFKlS@dingwall.me.uk>
- <1796333333.8631fc262581453bbf619ec5b2062170.1a23dcf6b21000c7df@vates.tech>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Oleksii Kurochko <oleksii.kurochko@gmail.com>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>
 Content-Language: en-GB
+To: xen-devel <xen-devel@lists.xenproject.org>
 From: Andrew Cooper <andrew.cooper3@citrix.com>
+Subject: RISC-V bugs from scanning
 Autocrypt: addr=andrew.cooper3@citrix.com; keydata=
  xsFNBFLhNn8BEADVhE+Hb8i0GV6mihnnr/uiQQdPF8kUoFzCOPXkf7jQ5sLYeJa0cQi6Penp
  VtiFYznTairnVsN5J+ujSTIb+OlMSJUWV4opS7WVNnxHbFTPYZVQ3erv7NKc2iVizCRZ2Kxn
@@ -124,269 +123,253 @@ Autocrypt: addr=andrew.cooper3@citrix.com; keydata=
  B8WrhBLXDiYlyJT6zOV2yZFuW47VrLsjYnHwn27hmxTC/7tvG3euCklmkn9Sl9IAKFu29RSo
  d5bD8kMSCYsTqtTfT6W4A3qHGvIDta3ptLYpIAOD2sY3GYq2nf3Bbzx81wZK14JdDDHUX2Rs
  6+ahAA==
-In-Reply-To: <1796333333.8631fc262581453bbf619ec5b2062170.1a23dcf6b21000c7df@vates.tech>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: LO3P123CA0030.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:388::13) To CH8PR03MB8275.namprd03.prod.outlook.com
+X-ClientProxiedBy: LO4P123CA0523.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c5::7) To CH8PR03MB8275.namprd03.prod.outlook.com
  (2603:10b6:610:2b9::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH8PR03MB8275:EE_|BN9PR03MB6025:EE_
-X-MS-Office365-Filtering-Correlation-Id: debfcfdc-7625-4503-af86-08df518773cb
+X-MS-TrafficTypeDiagnostic: CH8PR03MB8275:EE_|SN4PR03MB989348:EE_
+X-MS-Office365-Filtering-Correlation-Id: ddc91132-1932-4edb-7c18-08df5187e2df
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|11063799006|5023799004|4143699003|261009223027099003|18002099003|22082099003|260925021311599003|260925021911599003|56012099006|260925022911599003|10067099003|261022075727099003|261102123227099003|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261026121527099003|261022105027099003|261021135927099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|10067099003|260925021311599003|260925022911599003|56012099006|261026121527099003|260925021911599003|261026140227099003|261028144727099003|261021121427099003|261021135927099003|261022113327099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|11063799006|5023799004|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	K6OsmGU33lUxGBpavCbpWFrcZLMKBgOLqIObHxpF98KsUv5ZVVBsANtOtYMKWEe0jgRwHraFSLx6K5TWP2YXe2QY+gGZe7BUELI/R5XthPAE19eD7kF496vGgCm2s5P+wYYoj+2T21oSFlOmhWZL8NohdrEZXgvEg+6mAj4I8TW/jE5KqvkXrF5sNHAX2gMWrLHv7SZqXQorUQX3xJ7T9UpJJOZZp6Ugco1uw9JZRh5rQauqbkc4At0iyA94FAgWkWBWiMYf2e3gKMxM2k21/6euMBL4fmb0czdL8El3LTP9N5LpjGO9HrdS9CfhVyQe06Xt11J8Ydr6/eYl0mQP+kJzn9V2lvNCusrNoy/Fh/nLg7y4y4Lok4TAU4ehVCsE4S9hrKYqbZ0kTsz6glAalUCqMgEdK1WNusSRCLSiD8VecGbnvFbjXDsN1Zhx0t+Svlz7T+yWSjLj1bq/L5rEJNcBgbsFnW3YSWMwnuz/P1Rr7gPcZO0VB9P4ZSvfuRwP+Bhw3kfxgJxlFFPpXriKNSh2KrOqzmzqSkWTuxbq6820zqWs3yLpgJ/9DlbX2BfRymTSxFUmdXx5ajUTQ/3SFMwaRM/jd/TgUifD065dEGz235a7vfNq4TTSvAQkVt5szqJAmIWEtT5qUeWs6t7Nj3TemYV0kojRyrL6gBgJa44=
+	5IixDNAggJyo+ECVCb08hwonL04+AiUxn/aMOXbn+d8mBjHOlxsnPtb2evx/i3jiyG83D3eYtYgcO4Nh7ffclQ0JQCOflP15t/tJ8f7sS/L3/b4aA9TibPkgtDgeCiyHgUEJjLuzQFQ/m/b8GV2xP5CeX4UNd2z+gmSVHO0J+I42nYjg6GYLQZt2HbAgEj/nbeJpsBcf3elO2k22/Y2yMBxtSSOLQH+GUeB4+ccVXjjPwXdmAThDwwiGtcbXaOwgD4xF3UQAwMB5sW5CNmXRqiAHnD49vUKqaMnqrxoMXxH89e9E4zzylcWyxkKgAYapeEOmQpbFW1K6Zbaee+w4z/rzyE+R+Zd/CGjYh3tgMhaCvH3z8jbRQOy5cVYsIW5WTZl3YwyYa6+q9vZFUHhOucRjV3M9aACxK1onbOGDdWlmj/Tj3GJxplAMj31uQJ/EgVxmCwG6v+fL2IDPtTl4Mlwz91V4XS6SvRuD7De5y0Z36sq5dSoSNArus5/lvBCOT7IU2LB+jYtQF9wR/pbsV3AD9j6/FitXsvF/1AxNLNgtVoBO30tp5DOChveVSHMK1cn3JJbh2OPNl2u66bEzpjS/reYQgPEUHn1cP60DbpVc0mVRXFi56X/dyf2itBld
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR03MB8275.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(11063799006)(5023799004)(4143699003)(261009223027099003)(18002099003)(22082099003)(260925021311599003)(260925021911599003)(56012099006)(260925022911599003)(10067099003)(261022075727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022105027099003)(261021135927099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR03MB8275.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(10067099003)(260925021311599003)(260925022911599003)(56012099006)(261026121527099003)(260925021911599003)(261026140227099003)(261028144727099003)(261021121427099003)(261021135927099003)(261022113327099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?d0cvcTJGZjFXM2l0LytsbG9tYm9Iazd1d3BxYjRveXNNQ3hlRFJmaXAyMWVK?=
- =?utf-8?B?clRkUEZ2L2JhZm5aV0JpMDh2dE8zdGRPY3Ztd1diZnN3cm9VUmNzWStqSVc2?=
- =?utf-8?B?Z0d6S2IyMXU3Q3lxdmxlUFhjK2JBWGp2S21lRjVyR05sNlQ0TzdaM21YWlMr?=
- =?utf-8?B?R2ZtUFhHSkRmNFEyS0NURVlzOGpLamxPVS9vZy93NXZ6WXpoYXF6ZkhDWkJj?=
- =?utf-8?B?TkRjNlVUTHQxTVZvN3NydzhKZVdWTjJxNDJXKzRsWktSVlE0YlpEQ0VzSDJi?=
- =?utf-8?B?T2tmM2ZReURDMjZIMjFoT2dTQlFiT2dwa3RneEZWSjZlcHFpVlpkOTdQclZZ?=
- =?utf-8?B?bFYzTmNPTHpSNzhFQlF5c3Q2NHZQaVJ4S3AzY3BDTWM5Vy9FTWpSTjRmTWVI?=
- =?utf-8?B?VHg3OCsrVjRXQlZGaExXY245OVJxb0RUbDVMS0oveGZicmllUzVES0JuYzJE?=
- =?utf-8?B?anNNVzVSQS9td056KytPajVwdDlJZXJQWGlETmNycWdpbVQrOTMyMDV2YTBE?=
- =?utf-8?B?MUxPa2owQUZHaHVsU210aE56bUJpcUdJc1E1Ym5laVd6YnhVL1F1aTFOcmpl?=
- =?utf-8?B?eWxHU1dScStnd2NFanppR01vUHp0eDVOOUwrdXV3Ulpoc3RDUXRXVWR2cE80?=
- =?utf-8?B?cWQ0T1lsUlJFcjJpd2JBRlVwWkJpK0JRRnhJWmtiTUNxMlJtQUVMOXc0bTZ4?=
- =?utf-8?B?QVgvNFFrUXpHc1A0UDdQY21QZUJWTi91Uk1UN3BDYjB2aVNuTkZTby9jVmRC?=
- =?utf-8?B?VHJ1V2ZqUFoyYTk0UU1UQkkrN1ozdXJsRmRnb2VQY1kralQ0MDZHS2hJWDc0?=
- =?utf-8?B?c2FyaElRZ04weHRyWGN0TjFSKy9tVWNEMXBqeFZvZjlvSTF6ZEFRNlNNWDJN?=
- =?utf-8?B?NkljMk5tOVd5WHBMZCtrbjZrUm5IVWV2VDhCaG9naVhzNVZnazMyWVYwb1J6?=
- =?utf-8?B?N0svNGRhLzR5aFVZdFZ6RCtRY3BMa1NtVTNvSDlCUE1xNmh3UE5zdkNTdmdN?=
- =?utf-8?B?TWR6SDQ4bWUvWFJiSytvY0ttMnNSNDlZcUZ6SCtGNnQ5V1IwdFNHaFlGS0gz?=
- =?utf-8?B?dE5mNjRta3podmFKNk9ZQUxwcTVnOGE2dERWMFdMRFhESDNqT25SOWczWVV3?=
- =?utf-8?B?d083d3UxUXdMZmV1UysvTDRQU0NndElON0ZRTzdZbEVNWUp2OUpWeERRU1lu?=
- =?utf-8?B?bTRjNmdwWlpnRnJFOEN0eklRbWxFY2NsQlJLTUtUeXJqeTgvUHMzeUh2VmZj?=
- =?utf-8?B?YzRSMUt5V2REVm9aM1oxczE4c0VLNzAzR0wzYWxmdHNqekg2ZzVld3pENFVt?=
- =?utf-8?B?STRMeGdjaTdjYjZ5LytjankrMFdNN3F6S2NMOXhVU0t6MXVLTFZtanl2dWdl?=
- =?utf-8?B?THhvOUk1QllVaVdVa2xOUU5uaUtrMVduVnVkbE8vR2JneFJyamVuV292bEgr?=
- =?utf-8?B?UTNmampyZW5yMjl6UlErOFluRzBiN1k5ejZCUWQxancwVWhqZHNjc21rRkdw?=
- =?utf-8?B?aG8yOGtrZlNaa0pYMFJKcXJkOFVrdysvL1J1eS9LMmszZ0dkSXlMY3BtR0d3?=
- =?utf-8?B?dXlyUHdDSmpnQlo2K2ZZbFJHKytmWlR6RjNTaGxuZ0Znd3p4c1E3OEE2Sk4r?=
- =?utf-8?B?MEVOV2RYeEMxME1LK3EyWGMzT1ZMOEx2YkFqRm9Eak9WcnM4YUpwQzdRUDFa?=
- =?utf-8?B?bXc2OWNVaXNpUDB1eDJTT3lCanlLMnJqWkRqNjBtdEJVVEV6OWQ2MTdiNUZ3?=
- =?utf-8?B?eEpBbDNpRkRkNmVUSzJzZEtLWjZaK2RaTjdkazdva1R3NmRYQTVqODd5ZGlk?=
- =?utf-8?B?V1J0b2MvQm93MERiRWlMNVVOd1BGNmNjaGwyUlJLbUhsNDV4U0xPaW9lZ2FK?=
- =?utf-8?B?RWptNGFCbGl5ai9jckpOTjE1R3Vtc0Z5NGp3V0JMcGMwYmJrTVN2d1B2OGlq?=
- =?utf-8?B?UVU3cWZjUjU3VXQvdHEvam5GV1kvaGxtdlRGSVFOZ3NIUUszNHNMOXJIZnNp?=
- =?utf-8?B?N2NaRFpRYXFlM2t0UCtlbzJ1Wko1L0J5ajhVMTNJWi9pRXl0bDRScGF0NHdY?=
- =?utf-8?B?MzR5Z2pLLy9NbG8zQS91SWo5TnAyazB6Mm0rZUdFa05ucmx0MXllajlmVW10?=
- =?utf-8?B?dTUwRUFoWTUrUDRwLzdvR2J0cVFJRHRXM0tyRzFYRFZ5aGFHblVOdXh2SjZC?=
- =?utf-8?B?S0dFMWwybDkyOVRuZWx0dGFDTUxuUmNIc1BiTnA3OVhOODJwZi83dE5MTW5R?=
- =?utf-8?B?SFNTdnJVKzB2OHlRUlkrN0dtQVV0T2Y1YXh2WTZxZjZ0ZTJ2clF2S1F5aVNv?=
- =?utf-8?B?VjVvZWliS01uaytaN2dIOU9NcW92cTNaaGJmc1RwSVRXRGZvZHBoZGVlTElv?=
- =?utf-8?Q?QVYm09r29XR//f5M=3D?=
+	=?utf-8?B?QWZrSkE1aWlVRmxPZ21Ud3BZcWY5c3g3elhTdCtVZmtTQUExWDlRSVh0NGtG?=
+ =?utf-8?B?R05od2pFai9UclVQZXp0R0U4M2k2K3EzRUp3Y1RQbTdlZ2h0ZG8vajRWbmFx?=
+ =?utf-8?B?UW51MnNPYXBrRUxUQUJ0ZDkrckowQnJ6cWRmUktxZFBBbGtvQzJHSXpqejZP?=
+ =?utf-8?B?cWtiWWN1SC9DWmM0eGk4Y083ZXNxQlBBck90MWlNUHhpSFpjVVh0OFlubVNt?=
+ =?utf-8?B?NUhNbUhER2xjOGt1aUpWcTZaMVEwOTJGWWxDQTNSODBCNHhITTJoM1NzOHJK?=
+ =?utf-8?B?OUorbVdhU1BhbWFSZVNBeU4vVVRNbXB5azFia3lQVElmSjBadnpNZmhVZHIz?=
+ =?utf-8?B?YU1UbVQwN2UvSnIweWFSZlJnem9VaVVkQm1GWGo5OUNLUk5leTFyQ3Exdk4v?=
+ =?utf-8?B?eDRXWGpMOXdoeUk2UGpoa1V3Wk5xaTVwb0RmU0NpUEF5VFFKd3FGd2QzME5G?=
+ =?utf-8?B?VStJMnM2WXl3SjRIT2V6Y2pzM3d1Nm9mVi9BMXJDUkE2eDQzOU5BK2NTUXEx?=
+ =?utf-8?B?ejQwRU1VSWxaRXhmNTFkbDFZYjlsb3N6UDdQM3d4OTZTT01NTTl1aENiakdE?=
+ =?utf-8?B?ZUlRanVTYXNJWG9nUndpUzIwOW93dUNwejVRL1dBdUh2TG5WWU10ZjNsMU03?=
+ =?utf-8?B?SmpoVUNiMjRzUmRIYWdTUVY2anpmNFN4UFZwanJjTFQyTmNEN3I4UlZHQ29u?=
+ =?utf-8?B?ZXNSbWlBcEQ5VE40NVFBVi9OUk16bXBrWE9iZ0xSMUxyOFQ2Y0huTUVXM2t3?=
+ =?utf-8?B?WDN6QlZWUG4vb3BiUjQ3NjNiVFRrLzlKdU94Z2pWbkZMWEUwaUdBd3ROR2la?=
+ =?utf-8?B?SXc4b3hBYmduZVhYYk5WNDZVVU9OdWFoOUZVZmdkZ3RDRFd2OW1iZW5FVlhT?=
+ =?utf-8?B?ak14UVYrc3krTGQvajRYdFpLNHI0UVpGdWZ3U0JwYUZvV00rNFRWTUtPWjVi?=
+ =?utf-8?B?SFVDTGhaUWNLRHVRcjI4ZlBGblJkWjhIMjlGblNSQWRGbXFuU1VjcXdvU3c2?=
+ =?utf-8?B?WEV1TEdhVXk0K01IUm55T3ZJbHhzZ2J6WktXbVhQNm9pU2NwSEd2Nko1YndB?=
+ =?utf-8?B?ZThNTU53TlFJbVgzZFdtVWJ1a3VqQjhqNjY0SHN3ZktrTnVQVnJWUzhzSzFv?=
+ =?utf-8?B?TGNNMkc1ci96Sm9sNVNZYWhySU53ZGIzV1FPSWxyd2NGa2xaMzN3SklkeUJB?=
+ =?utf-8?B?V1hjVS9FMHJNWjZHMCtaOC9tbW4vZGZ2T3NwSU9GWmJ1NDR6Z1FiMEJkOTdt?=
+ =?utf-8?B?Zks0emkzUnV1ZWpSc0oxTnVGSlFyek9vOWxKQm9vSnNzSDUra2xvWFY0anNj?=
+ =?utf-8?B?SVJFRkVocVhxbVU3RTJXOVpPc2lUMnppOVB0d0hSbEVuUEtjRXFiUjNYNDdB?=
+ =?utf-8?B?R2g2bGp2SERCZDRnVGpwaXBaUWlnSVZKWXV5QStQcmJWUGhDdnFKcXNsR3kr?=
+ =?utf-8?B?alZTUmltVDVNTERnYkduNlNTdm9xVDJQUjVuQlNCWGxlb1UxNENESnR1UEoy?=
+ =?utf-8?B?OHBvYmtJem1Ic3dDMi9GZzlac2czbGNLSjlObUNlU2dRdHdzaDl5OTFRaEVt?=
+ =?utf-8?B?RjVMeUlQd0YyS1IwQVRsMGdGTndZY0dHV2NJL2I5SXNvR3dIaUN4bmlicTla?=
+ =?utf-8?B?TlA1S0pTSjViSnFNcSs2dG1COHNWOStJN0VKbWpEMmlGd3UxcDZZeXBhd0lj?=
+ =?utf-8?B?QkNGRHE0bU03dWRHMVpEMmdGY0FtRmNsaEFJM2xTcnEzTG9NTS85Mk9ZbGo0?=
+ =?utf-8?B?QTRadWRrYmFRcXlLaVFxcFZGUGlTTnZmdEV3RFd1ZUJSS1BkUXZ6QW9IUmdX?=
+ =?utf-8?B?YUNWYmV4UnpXSFB4VDBINmx5NVFRNTlGMW1rekNNT2lDdjVCV052NDZzU05S?=
+ =?utf-8?B?emdnMUdPR0hYZzlId1JzY3lhRTNpaTg0TVNyUzlKZ2tvM3gwMm1kejcxdVB5?=
+ =?utf-8?B?L2Q0S2JtY25KV3lBVVJnMTFUVzRySExJbXFqcHE2dkJXVDZ6K2VPTzQ2RFp3?=
+ =?utf-8?B?c2xZRkxDdUozSnBVVUhRaURKdkZYNXZYOE9acHNnQklCM3dJbks2aTBWWnB5?=
+ =?utf-8?B?Q3A2M2xNNi8zWWpCU3FPVGd0V0tGTFVwb0NXY0t4VlNSRmdNTzF4cHZlZ1FH?=
+ =?utf-8?B?MU5kaTgrYVhQWndWMjRsTmtlbjBMeDI0aWxwYXVaL1AwMEtWc0k3cHc0TTdi?=
+ =?utf-8?B?L2N5aUVNSzFnVXlrVGhxdGsvbEhLblpmZTk3Z1QwNi9IcVhvdURXYVUxcTJT?=
+ =?utf-8?B?bGg1ZEs5TU9uZytuZ2RCSktGWGF4MFNUbGRHNjlHaW1SbncwWGh5c3R2clk5?=
+ =?utf-8?B?ZE9Oa2NrSFFQS052ZldPeGtlaTYzMmZnT0lKQTVscThSR0hmNmRPSmcybm1p?=
+ =?utf-8?Q?Z+w/9wLYrt3ZBgRs=3D?=
 X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: debfcfdc-7625-4503-af86-08df518773cb
+X-MS-Exchange-CrossTenant-Network-Message-Id: ddc91132-1932-4edb-7c18-08df5187e2df
 X-MS-Exchange-CrossTenant-AuthSource: CH8PR03MB8275.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:50:31.6792
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:53:38.0208
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uwlq3yeyIiMAoZbXvOY41Dd3g/QxDfLziNpGjd+5q//vSIxgkxkz2oORY74a6zI0KgxBOqOfERASMdivXNJdsU3XWmzIuUKflwZS13L9ZMs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN9PR03MB6025
-X-purgate-ID: tlsNG-c201ff/1796334634-F54AC2A1-EB6BAD0D/0/0
+X-MS-Exchange-CrossTenant-UserPrincipalName: hOykQhzKSsKaSvTYUzazNG5EahNpMYlQfJBX9xkCIJTTElrTHWVPOdNWqbZzYAyW47pSV5b4uq8xTLZbcPWe8rxmeFSxld3WuFI77d2m7iw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR03MB989348
+X-purgate-ID: tlsNG-4011c0/1796334821-59DDFCFC-5539AE6A/0/0
 X-purgate-type: clean
-X-purgate-size: 9246
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 9642
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 03/12/2026 9:28 pm, Teddy Astie wrote:
-> Le 03/12/2026 à 21:10, James Dingwall a écrit :
->> Hi,
->>
->> I'm going through the process of updating our Xen build from 4.20.5
->> to 4.22.1.
->> I've maintained the .config from 4.20.5 which had CONFIG_LIVEPATCH=n and
->> CONFIG_XSM=y and just updated for the new release with `make -C xen
->> oldconfig`.
->> As soon as the dom0 memory is ballooned Xen crashes:
->>
->> (XEN) [2026-12-03 13:24:40.751] ----[ Xen-4.22.1  x86_64  debug=n 
->> Not tainted ]----
->> (XEN) [2026-12-03 13:24:40.751] CPU:    0
->> (XEN) [2026-12-03 13:24:40.751] RIP:    e008:[<ffff82d040235649>]
->> do_memory_op+0x829/0x2b5e
->> (XEN) [2026-12-03 13:24:40.751] RFLAGS: 0000000000010202   CONTEXT:
->> hypervisor (d0v0)
->> (XEN) [2026-12-03 13:24:40.751] rax: 0000000000000001   rbx:
->> ffff831077c6ffff   rcx: 0000000000000001
->> (XEN) [2026-12-03 13:24:40.751] rdx: 00000000ffffffff   rsi:
->> ffff831077c6fd78   rdi: 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751] rbp: 0000000000000000   rsp:
->> ffff831077c6fbf0   r8:  00000000000000ff
->> (XEN) [2026-12-03 13:24:40.751] r9:  0000000000000001   r10:
->> 0000000000000000   r11: 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751] r12: ffff83104f8d5000   r13:
->> ffffc90040457dd8   r14: 0000000000000001
->> (XEN) [2026-12-03 13:24:40.751] r15: 0000000000000000   cr0:
->> 0000000080050033   cr4: 00000000003526e0
->> (XEN) [2026-12-03 13:24:40.751] cr3: 00000009d2423000   cr2:
->> ffff82d040459b40
->> (XEN) [2026-12-03 13:24:40.751] fsb: 0000000000000000   gsb:
->> ffff889046c00000   gss: 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751] ds: 0000   es: 0000   fs: 0000   gs:
->> 0000   ss: e010   cs: e008
->> (XEN) [2026-12-03 13:24:40.751] Xen code around <ffff82d040235649>
->> (do_memory_op+0x829/0x2b5e):
->> (XEN) [2026-12-03 13:24:40.751]  01 89 ac 24 8c 01 00 00 <48> 8b 15
->> f0 44 22 00 c7 84 24 90 01 00 00 00 00
->> (XEN) [2026-12-03 13:24:40.751] Xen stack trace from
->> rsp=ffff831077c6fbf0:
->> (XEN) [2026-12-03 13:24:40.751]    ffff83104f8d5000 8086000000008086
->> 0000000000000000 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000003 0000000000000000
->> 0000000000000000 8086000000008086
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000000 0000000000000000
->> 0000000000000000 0203001a00000000
->> (XEN) [2026-12-03 13:24:40.751]    0e00000001480000 ffff82d0402507e4
->> ffffffff83f508a0 0000000000000200
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000000 0000000000007ff0
->> ffff83104f8ecdf0 ffff83104f8dc080
->> (XEN) [2026-12-03 13:24:40.751]    0000000100000007 0000000000000000
->> 0000000000000000 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000003 00000000000000c0
->> 0000000000000000 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000000 ffff82d0405ff058
->> ffff82d0405ff100 000000000000006f
->> (XEN) [2026-12-03 13:24:40.751]    ffff83100000006f ffff82d040600118
->> 0000000000000202 ffff82d0402567bd
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000202 aaaaaaaaaaaaaaaa
->> ffff83104f8c1000 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000206 ffff82d040350cb3
->> 0000000000000000 0000000000000003
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000003 0000000000000006
->> ffff83104f8d5000 ffffffff83f508a0
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000200 0000000000000000
->> ffff831077c6fd8c 00000cfb4f8afe20
->> (XEN) [2026-12-03 13:24:40.751]    ffffffff00000000 0000000000000001
->> 0000000000000001 ffff83104f8d5000
->> (XEN) [2026-12-03 13:24:40.751]    ffff83104f8c7000 0000000000000206
->> 0000000000000000 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000001 ffff83104f8d5000
->> ffff83104f8c7000 ffff889046c1fad0
->> (XEN) [2026-12-03 13:24:40.751]    0000000000000000 ffff83104f8d5000
->> ffff82d040347b25 0000000000000000
->> (XEN) [2026-12-03 13:24:40.751]    ffff831077c6fe48 0000000100007ff0
->> ffff82d04021ffcc ffff830043fbc070
->> (XEN) [2026-12-03 13:24:40.751]    ffff82e000000000 0000000000000000
->> ffff888100000000 0000000000000006
->> (XEN) [2026-12-03 13:24:40.751]    00000000009d2423 0000000000000000
->> ffff831077c6ff08 000000000000000c
->> (XEN) [2026-12-03 13:24:40.751] Xen call trace:
->> (XEN) [2026-12-03 13:24:40.751]    [<ffff82d040235649>] R
->> do_memory_op+0x829/0x2b5e
->> (XEN) [2026-12-03 13:24:40.751]    [<ffff82d0402507e4>] S
->> common/sched/credit2.c#runq_tickle+0x304/0x651
->> (XEN) [2026-12-03 13:24:40.751]    [<ffff82d0402567bd>] S
->> vcpu_wake+0x13d/0x224
->> (XEN) [2026-12-03 13:24:40.751]    [<ffff82d040350cb3>] S
->> send_IPI_mask+0xc3/0x20b
->> (XEN) [2026-12-03 13:24:40.751]    [<ffff82d040347b25>] S
->> do_mmuext_op+0xda5/0x14eb
->> (XEN) [2026-12-03 13:24:40.751]    [<ffff82d04021ffcc>] S
->> do_event_channel_op+0x1cc/0x112a
->> (XEN) [2026-12-03 13:24:40.751]    [<ffff82d04031d0fa>] S
->> pv_hypercall+0x50a/0x563
->> (XEN) [2026-12-03 13:24:40.751]    [<ffff82d04020142d>] S
->> lstar_enter+0x13d/0x142
->> (XEN) [2026-12-03 13:24:40.751]
->> (XEN) [2026-12-03 13:24:40.751] Pagetable walk from ffff82d040459b40:
->> (XEN) [2026-12-03 13:24:40.751]  L4[0x105] = 000000006fcb1063
->> ffffffffffffffff
->> (XEN) [2026-12-03 13:24:40.751]  L3[0x141] = 000000006fcae063
->> ffffffffffffffff
->> (XEN) [2026-12-03 13:24:40.751]  L2[0x002] = 0000001077c79063
->> ffffffffffffffff
->> (XEN) [2026-12-03 13:24:40.751]  L1[0x059] = 0000000000000000
->> ffffffffffffffff
->> (XEN) [2026-12-03 13:24:41.162]
->> (XEN) [2026-12-03 13:24:41.165] ****************************************
->> (XEN) [2026-12-03 13:24:41.172] Panic on CPU 0:
->> (XEN) [2026-12-03 13:24:41.176] FATAL PAGE FAULT
->> (XEN) [2026-12-03 13:24:41.180] [error_code=0000]
->> (XEN) [2026-12-03 13:24:41.185] Faulting linear address:
->> ffff82d040459b40
->> (XEN) [2026-12-03 13:24:41.191] ****************************************
->> (XEN) [2026-12-03 13:24:41.198]
->> (XEN) [2026-12-03 13:24:41.201] Reboot in five seconds...
->> (XEN) [2026-12-03 13:24:46.206] Resetting with ACPI MEMORY or I/O
->> RESET_REG.
->>
->> Google AI suggested that the xsm_ops structure was being freed and that
->> toggling the LIVEPATCH .config option would prevent the crash, which
->> it does.
->> I don't know if this dependency between the config options needs to be
->> expressed to avoid an invalid .config combination or whether a different
->> change is needed to allow XSM to remain independent of LIVEPATCH.
->>
->> Trying to summarise the complete exchange if LIVEPATCH=n then xsm_ops is
->> in .init.data and gets unmapped after boot.  With LIVEPATCH=y xsm_ops is
->> in .data.ro_after_init.  These are details that don't mean much to me so
->> it is possible I have misunderstood.
->>
->> I am building a patched tree but I don't believe there are changes which
->> would cause this.
->>
->> Thanks,
->> James
->
-> Hello,
->
-> Thanks, I took a look and managed to reproduce locally, it seems to be
-> a bug in alternative patching code, "g" constraint may add a load to a
-> register, which here could access no-longer-there address.
->
-> Can you try this change :
->
-> diff --git a/xen/arch/x86/include/asm/alternative-call.h
-> b/xen/arch/x86/include/asm/alternative-call.h
-> index 809023bc4d..c877998f83 100644
-> --- a/xen/arch/x86/include/asm/alternative-call.h
-> +++ b/xen/arch/x86/include/asm/alternative-call.h
-> @@ -94,7 +94,7 @@ struct alt_call {
->                    ".popsection"                                    \
->                    : ALT_CALL ## n ## _OUT, "=a" (ret_),            \
->                      "=r" (r10_), "=r" (r11_) ASM_CALL_CONSTRAINT   \
-> -                  : [addr] "i" (&(func)), "g" (func)               \
-> +                  : [addr] "i" (&(func))                           \
->                    : "memory" );                                    \
->      ret_;                                                          \
->  })
+Hello,
 
+As per the call earlier, here are the bugs reports:
 
-To explain this for more than the 5s I did to Teddy, I agree with
-Teddy's analysis that the "g" is probably the cause of this bug, with
-the compiler deciding to manifest it as "r".
+1. [#64] 4c6718375829 - riscv: a timebase-frequency below 500Hz makes cpu_khz
+   zero (pre-existing, from 025a9858fe69)
 
-The reason why the constraint is here is to tell the compiler that this
-asm block references func.  This matters for optimisation when trying to
-figure out whether func ends up ultimately referenced or not.
+   Severity: medium
 
-But in this case I'm pretty sure it provides no information beyond the
-[addr] "i" (&(func)) constraint, because that is a captured pointer
-which means func must be considered referenced too.  Hence why I think
-it's safe to delete the constraint.
+   preinit_dt_xen_time() in xen/arch/riscv/time.c sets cpu_khz =
+   DIV_ROUND(rate, 1000) without checking the result, which is 0 for a device
+   tree timebase-frequency below 500Hz (and for one within 500Hz of
+   UINT32_MAX). ticks_to_ns() and ns_to_ticks() then divide by zero, which
+   does not trap on RISC-V but makes NOW() constant and every timer deadline
+   appear to lie in the past, so Xen does not get through boot in a usable
+   state; Arm panics on a timer frequency below 1kHz instead. Host device tree
+   input only, not guest-triggerable; RISC-V is not security supported (it is
+   not mentioned in SUPPORT.md).
 
-I am intrigued as to why your compiler tried to manifest the "g"
-constraint in a register, but it is a valid transformation of the asm()
-statement as given.
+2. [#13] c7e36fc130b8 - riscv: IMSIC device tree properties allow undefined
+   shifts (pre-existing, from c9bd8b322ecb)
 
-~Andrew
+   Severity: low
+
+   imsic_parse_node() in xen/arch/riscv/imsic.c accepts guest-index-bits up to
+   52 although IMSIC_HART_SIZE() shifts a 32-bit value by it (now also used as
+   a divisor), accepts guest + hart index bits of 52, giving BIT(64, UL) for
+   the group size, checks group-index-bits + group-index-shift - 1 in 32-bit
+   arithmetic so that a huge shift wraps and passes, and does not require
+   group-index-shift to be at least guest + hart index bits + 12. Only device
+   trees with values outside the riscv,imsics binding are affected, and the
+   result is a mis-parsed or rejected node at boot. Firmware-provided data
+   only; not guest-triggerable. The xen-devel discussion of the introducing
+   commit could only be checked in part.
+
+3. [#15] c7e36fc130b8 - riscv/imsic: MMIO regset validation is looser than the
+   former exact-size check
+
+   Severity: low
+
+   Validation is looser than the former exact-size check: regsets of size 0,
+   sizes not a multiple of the per-hart size, and overlapping/duplicate
+   regsets within a group are now accepted. Harmless today (regsets are not
+   mapped anywhere yet), but will matter once guest interrupt files get mapped
+   from these ranges. It depends on host device tree / firmware provided data
+   processed at boot; not guest-exploitable.
+
+4. [#123] 13d4a6776b93 - riscv/p2m: p2m_set_type() swallows a failed metadata
+   page allocation, and its callers install inconsistent PTEs (pre-existing,
+   from df31e3163d6e)
+
+   Severity: low
+
+   p2m_set_type() in xen/arch/riscv/p2m.c returns void and, when
+   p2m_alloc_page() cannot supply the metadata page needed for a type stored
+   outside the PTE (p2m_map_foreign_rw/_ro), only calls domain_crash() and
+   returns, so its callers continue as if the type had been recorded.
+   p2m_split_superpage() then writes all 512 entries of the new table with the
+   p2m_ext_storage type bits copied from the superpage although the table has
+   no metadata page, reports success, and p2m_set_entry() in the same call
+   passes the replaced entry to p2m_free_subtree(), where p2m_get_type() maps
+   the NULL metadata page pointer (an ASSERT failure in debug builds, a wild
+   read otherwise). For a new leaf p2m_pte_from_mfn() produces a valid PTE
+   with the requested permissions but type p2m_invalid, and p2m_set_entry()
+   returns 0. This is latent: at this revision nothing built for RISC-V
+   creates foreign mappings, start_xen() creates no guest domain, and
+   domain_crash() itself ends in the unimplemented arch_domain_shutdown(), so
+   it cannot be triggered, by a guest or otherwise. RISC-V is not mentioned in
+   SUPPORT.md and so is not security supported.
+
+5. [#124] 13d4a6776b93 - riscv/paging: paging_ret_to_domheap() returns false,
+   i.e. success, when the pool holds fewer pages than requested (pre-existing,
+   from 824ec513843b)
+
+   Severity: low
+
+   paging_ret_to_domheap() in xen/arch/riscv/paging.c returns int (0 on
+   success, -errno on failure) but uses "return false" when the pool holds
+   fewer pages than requested, which its only caller, p2m_alloc_root_table(),
+   takes as success. With a P2M pool smaller than the four root table pages
+   (for example "xen,domain-p2m-mem-mb = <0>") the root table is therefore
+   allocated from the domheap without being accounted against the pool,
+   instead of the pool setup failing with -ENOMEM. The effect is limited to
+   this accounting, the pool size is chosen by the host administrator or the
+   toolstack, and at this revision no code path creates a domain on RISC-V:
+   not guest-triggerable, no security impact.
+
+6. [#125] 13d4a6776b93 - riscv/paging: total_pages tracks only the free pages
+   of the P2M pool, but is used as the pool size when resizing and reporting
+   (known) (pre-existing, from af87a609c79d and 6f7881e331ea and a8606445b129)
+
+   Severity: low
+
+   d->arch.paging.total_pages is decremented by paging_alloc_page() and
+   incremented by paging_free_page() in xen/arch/riscv/paging.c, so it counts
+   only the pages currently on the free list, yet paging_freelist_adjust()
+   compares it with the requested total pool size and
+   arch_get_paging_mempool_size() in xen/arch/riscv/p2m.c returns it as "the
+   size of the pool". Once P2M pages are in use, every
+   arch_set_paging_mempool_size(d, N) therefore tops the free list up to N,
+   leaving the pool larger than requested by the number of pages in use, and
+   the reported size excludes the pages in use; no counter of in-use pages
+   exists to compensate. Only the toolstack's
+   XEN_DOMCTL_{get,set}_paging_mempool_size can expose this, which is not
+   reachable on RISC-V at this revision (no hypercall entry, no domain is
+   created): a latent accounting bug, not guest-triggerable and without
+   security impact.
+
+   Already raised on xen-devel (review of the root table allocation:
+   total_pages should include pages in use; the effect on resizing and
+   reporting is not discussed):
+   https://lore.kernel.org/xen-devel/7491c934-f847-4fe2-9d9b-a500f0888198@suse.com/
+
+   Already raised on xen-devel (same point, follow-up):
+   https://lore.kernel.org/xen-devel/2aa2135f-e422-417f-a509-74f61c3b19de@suse.com/
+
+   Already raised on xen-devel (author's answer: total_pages is present only
+   for the freelist):
+   https://lore.kernel.org/xen-devel/6f9714f7-3b65-4903-acbf-a0aa537bb3f5@gmail.com/
+
+7. [#152] f0de6e9b8b66 - riscv: hartid_to_cpuid() matches pcpu_info[] entries
+   whose hart ID was never set (pre-existing, from c9bd8b322ecb and
+   f8b21e5a5ee6)
+
+   Severity: low
+
+   hartid_to_cpuid() in xen/arch/riscv/include/asm/smp.h compares only the
+   hart_id field of all NR_CPUS entries of pcpu_info[], without checking that
+   the entry's processor_id is valid, although the comment next to the array
+   in xen/arch/riscv/smp.c says that hart_id is meaningful only then. The
+   array is statically initialised with hart_id 0 everywhere, and only entry 0
+   is ever given a real hart ID, that of the boot hart. In a build with
+   CONFIG_NR_CPUS of 2 or more (the RISC-V default is 1) which is started on a
+   hart whose ID is not 0, a lookup of hart 0 therefore returns CPU 1 instead
+   of CPU_NONE. The only caller, imsic_init() in xen/arch/riscv/imsic.c,
+   checks the result against nr_cpu_ids only, records hart 0's interrupt file
+   in msi[1] for a CPU which Xen does not have, and counts it as a handler: a
+   device tree in which the boot hart itself has no usable IMSIC entry then no
+   longer fails with "No CPU handlers found", and hart 0 is not reported as
+   unsupported like the other harts Xen does not use. Otherwise the effect is
+   latent while Xen runs on a single CPU. It happens once at boot and depends
+   only on the build configuration and the firmware's hart numbering; it is
+   not guest-triggerable.
+
+8. [#157] 193f78719f5a - riscv/aplic: the source number check in
+   intc_route_irq_to_xen() is off by one, and source 0 is not rejected before
+   it indexes sourcecfg[] (pre-existing, from 8b5887d8cdda and a8b85fabf609)
+
+   Severity: low
+
+   intc_route_irq_to_xen() in xen/arch/riscv/intc.c asserts desc->irq <
+   num_irqs, while APLIC sources are numbered from 1 to num_irqs, the value of
+   riscv,num-sources, as the assertion which the reviewed commit adds to
+   aplic_set_irq_affinity() has it. With a valid host device tree whose
+   console UART uses the highest source number, a debug build fails the
+   assertion at boot when ns16550 sets up its interrupt; release builds work.
+   Apart from that assertion nothing validates the source number taken from
+   the device tree: aplic_irq_xlate() and platform_get_irq() pass source 0 on,
+   intc_route_irq_to_guest() has no check, and aplic_set_irq_type() in
+   xen/arch/riscv/aplic.c computes desc->irq - 1 as an unsigned index, so that
+   source 0 would write sourcecfg[0xffffffff], 16GiB beyond the mapped
+   registers, in debug and release builds alike. This second part is latent:
+   ns16550, the only user of setup_irq() on RISC-V, does not request IRQ 0,
+   and the guest routing path has no caller as long as RISC-V does not build
+   domains. The number comes from the host device tree only, so neither part
+   is guest-triggerable. RISC-V is not mentioned in SUPPORT.md, so it is not
+   security supported.
+
 
