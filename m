@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F6A606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D1F606A330
 	for <xen-devel@archiver.kernel.org>; Fri,  4 Dec 2026 20:51:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yy5ocVp4
-Received: from list by lists.xenproject.org with outflank-mailman.1514952.1705685 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2Tvizms
+Received: from list by lists.xenproject.org with outflank-mailman.1514950.1705660 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZaFB-00050c-T4; Fri, 04 Dec 2026 20:51:01 +0000
+	id 1xZaFA-0004Qq-6n; Fri, 04 Dec 2026 20:51:00 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1514952.1705685; Fri, 04 Dec 2026 20:51:01 +0000
+Received: by outflank-mailman (output) from mailman id 1514950.1705660; Fri, 04 Dec 2026 20:51:00 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZaFB-0004z1-Jh; Fri, 04 Dec 2026 20:51:01 +0000
-Received: by outflank-mailman (input) for mailman id 1514952;
- Fri, 04 Dec 2026 20:51:00 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xZaF9-0004PP-UO; Fri, 04 Dec 2026 20:50:59 +0000
+Received: by outflank-mailman (input) for mailman id 1514950;
+ Fri, 04 Dec 2026 20:50:59 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <freddy77@gmail.com>) id 1xZaFA-0004Qz-7p
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 20:51:00 +0000
+ (envelope-from <freddy77@gmail.com>) id 1xZaF9-0004Bb-1Z
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 20:50:59 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZaF9-00GVsz-Kj
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 21:50:59 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xZaF8-001bMw-Eh
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 21:50:58 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <freddy77@gmail.com>)
- id 6b13278a-bab6-0a2a0a5309dd-0a2a450bc204-40
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 21:50:59 +0100
-Received: from [209.85.128.51] (helo=mail-wm1-f51.google.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b132796-8faa-0a2a0a5109dd-0a2a4501ca56-14
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 21:50:58 +0100
+Received: from [209.85.221.49] (helo=mail-wr1-f49.google.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <freddy77@gmail.com>)
- id 6b1327b3-b7e8-0a2a450b0019-d1558033f134-3
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 21:50:59 +0100
-Received: by mail-wm1-f51.google.com with SMTP id
- 5b1f17b1804b1-4bb9d8e8e90so12536645e9.3
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 12:50:59 -0800 (PST)
+ id 6b1327b2-5bcc-0a2a45010019-d155dd31e128-3
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 21:50:58 +0100
+Received: by mail-wr1-f49.google.com with SMTP id
+ ffacd0b85a97d-48dee593f18so1394030f8f.3
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 12:50:58 -0800 (PST)
 Received: from localhost.localdomain (89.246.200.146.dyn.plus.net.
  [146.200.246.89]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d17426821asm6895228f8f.45.2026.12.04.12.50.58
+ ffacd0b85a97d-4d17426821asm6895228f8f.45.2026.12.04.12.50.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 12:50:58 -0800 (PST)
+ Fri, 04 Dec 2026 12:50:57 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -51,44 +51,44 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
 Precedence: list
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796417459; x=1797022259; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1796417458; x=1797022258; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qNACBJCaJ1FbrUA3ZbAm8dSfsFPeaqwDoQNUCCPatoY=;
-        b=Yy5ocVp4Pg+VI8aWEDl+oN8KWztNKw7Uoz0U3IUjFPjtwjSdb9b5RmFmx5f7jUybNt
-         AJusBst1PerUipI0tiP1i9HkURgxLPnT7fO5oSxWP1JN2qrlZR85o5OrSOPa/EBblBQV
-         6NuAMfIqdmj1L0A+WXhsH4swnrp4ZXgqit+KDOdnrUi8JKOBqDdBlbV/ekblDJq3QY0h
-         QRJOLv4A94zR4e2Nvvk0qXoOQ1zTl/tlrgZRUJpI/7rUAzRyLNhZPSR26hCCMZp7yo9o
-         XDhCD0BVhBO7q2CgCPpYCKevo86BKdqWSF9/efHIuffYoqIBhTLS0wZq8k6k7vO8NtE0
-         VUaQ==
+        bh=pV/j8CwxnJoSQXnEI/4W/6kDoWx6N+5awiytpzPLoHA=;
+        b=l2TvizmsrGXOFLTsaD/KnfJFffVVrzWkEg9UV/9nq6ODrUdIDT6wkl7txfyCL7K4yU
+         0x6d+NQZhpUQo6Ukz08bmOc4YQcKfA45rHZZ4ySJ6ia/39OeTQdR84o2dd6Kw01GH/r7
+         3DBeggq0rw1fyIWOPNLZFtHO2r53Idc30k8F8gq8DnMumAbcEh47WcPnyQhzWC8GiAdY
+         5Nb58/+w/oJ+yZEuMTXUasIo3zq/3T7Y6Xr8PppEI0NxELwlTAfpcIAYg2RcqhRIxukb
+         1IVMfgr+JL+2EQTjKxn4lw9FJX7NIpayuuygO4MYvJix8DRyOXIUQMMPaIrP39qlGgdT
+         yaDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417459; x=1797022259;
+        d=1e100.net; s=20260707; t=1796417458; x=1797022258;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qNACBJCaJ1FbrUA3ZbAm8dSfsFPeaqwDoQNUCCPatoY=;
-        b=bt6LAx0EvJwn0bv+J0xXlFSRhSzgsDCNUM5CzNzgivSonRHLHSz4gGOPHL3gYbRvWZ
-         TWjpv+lQiImjm+XxYksHhqArA+eq4dsed/cNFvCGspAfy+Zm8Iqqk4FIKDC1dsflOonT
-         Nr1Cly7R9cg0OPmkExfjkbrCXEST7+o8zvDHGSpAy2R5V89jrzspHThpnr3z5wMdzCI+
-         IGQqOGz9khXkFkNcQQolYG/rgFKhQR9OdQGktVMJR9+1fJL4G4MpiRTRRxuIaGalh+rC
-         wO27pC+chb3Jt/q0OzqmVQdgGf9ptF9FYT+P5AJ4zdXEEdR+SkexIOzAg+UZUzYjSWIu
-         KfWg==
-X-Gm-Message-State: APuU4Z+4jhj8rjxoo08vFytZJNwHv8qNdtfywhJtLzSubopmC/tmMJ7J
-	w3ALi2ySxn9ZhyfIjrqS2ROSdk51ECLt/qEjaDogMWAL3JpbubJd5HXYEXXx0Mxj
-X-Gm-Gg: AZFdTZemvyc6zb+nwRdCb0HDW0Ve0vhWYU7CUDRnjjmsgoox3xUHCN5sklzFpONkhQt
-	z5CDpqCkGOJF7YfZUftadSh/c7eYEVvnszMzAdA6DxR6Wly0jhPqptdOYOaxd46Q8XNbt8scH2f
-	sNqXRdqoYSqZxhxgsz3O7+gxAX886kxDIgETKIleUa4Y0VSj1bBP0O4Vgx/1M56rrla8ZqNMhB1
-	3K1BZvUTqyaOucXpJQKG2WaoPBDXPtfoZPIi0AliqKmtvCRXu+tUVrceKkDYDDOuPAXbTLVbo8G
-	1hPGCQy+AIJzPf6IpWXIElxoGpySegGo4jrsGAiozsR86p7DGxYqAUhm1ka2myBzlrqFaIPwa+G
-	Fm7XQx7uwEV1Jqxbttwr3llHbPLPIHijYC58pT8MjHapwtpaG09PHj1yDvXTo9eubvMDP0DczFX
-	BgGHYSshCatjLOsgXQzUkkQYVuDwq8NWDQ/TQinJwE+mfWQ7aTgfVKP03ClUxwABncI1QUUXSzJ
-	fq0DFAteBFqIxAnJd0PqGkYYtoeJG0bv1kwROIISyeDCdd6DCTpAru5nN1TM9VkBPe0lxMZF59c
-	1KdOSxkvIquFaIURGQ4yYm4F6RI/JmkeUXChKGATCP+HUbzjSbwq9kfcX/s7Vp2H0iTSJk/xMlr
-	P9D5KfyuMajQar/MOuNE0xUs=
-X-Received: by 2002:a05:600c:3b04:b0:4bb:6118:4c9a with SMTP id 5b1f17b1804b1-4bbeb8cf058mr58979475e9.30.1796417458944;
-        Fri, 04 Dec 2026 12:50:58 -0800 (PST)
+        bh=pV/j8CwxnJoSQXnEI/4W/6kDoWx6N+5awiytpzPLoHA=;
+        b=gywmmgdidLgA6r25wIGu54A7DSV8iOEPMQRmyCwpNd04wh3UC9EohYc0ZypTeL6Fh9
+         MTBWk4R9tuuJhsYuYDF67y4o1lbgookre1Mf9TNcBdFYrb2JB13b3XUtDihOYRqBPIvw
+         x/mYElWhZ6xefkW6fzArvsF8pOAZUhrhT/x8NOAI2jjbN/FKczCnCF8xmzpXVuRR6Thu
+         CqVycw4E+NmtdnaB9j6Hm1RVioCTEQCpW/loACTMsXsp4kccf7JO83l6DHgVXsO8nrUV
+         MLAFrbZWQPzyU+tRo90866yir6hey5GCmUzwF26Nhhw72PByHkvjx5YEp2N5GjoqOfRB
+         6/Fw==
+X-Gm-Message-State: AB4q+uGGKn+fTtAafEWp98KTvD9rVwb0Masg/wLSFSdnDTn/uR5YRoAV
+	ReRi7AI56wCaGLE7iovGA3xstu2Wf/4S/9BvJGG7MjhcqrnTjsB5cvqfdpgmbr2e
+X-Gm-Gg: AZFdTZcJ0mhlIi5RSQd0BBxvgOO7ifDWl8isQdOC5BG+u/+D08F+RgBDTuW2Pra5AH2
+	fOXdPinVkJ0Uj3KVnvD1BKKPuEZDKYbwrlev1J/wSqWL46TrSNxmCw1Haau+svGVphqIILzdnUm
+	URLAjaz4Bl6LoUdj6ZowGNQkg8nalXTSRDrMl7PdmL6aEl+BtBEwMboXd27PLXua0EJneCwY4uA
+	F8TvMzHd/Yi2HlatfN7RahyrO41z/Qy5miOW8tjWdE7wj2h+jBxziNqyk5c181ymv7aWe5oo3gh
+	MMKj+bQLpBs9b1/RGgAf/lRI5h+0nOyXrgTU/2fPzBWX44fg7ijkAM2QRGybYGbAq4Nij3Kzk7D
+	yMosjwIoLFjkSQXHH+Gzk8I7AJSm7pkpQFpkhNo9tMOG7IXUIIZ8R3KJf3dOdWuBnsYIt3ZRULb
+	8nbtpdz/a2KY+ErqH3Ii+cm6XLRXAQ4VPtcr/oxZ7mmEPOhopovZszmb/SZM0AQ9ds01mnrgqz1
+	Yfjluf5BQqhql5tzTE6R9F4+qYXfwMU2awIX8Va6hjY/8XuLRVftEusGHgiKVHdB1Fa+nFBdaGL
+	Ho3RpCwa8URKxy4PM8W4VdymwcwNhfJMJipgQ+/gsXxv92OGZBdzIQNu/IzMLx1IOp8BGOPsU68
+	fF4BXurGh7RsofIWKYMJ5Cok=
+X-Received: by 2002:a05:6000:2f87:b0:4a6:4ac6:d950 with SMTP id ffacd0b85a97d-4d1ebca0b25mr6330472f8f.39.1796417457739;
+        Fri, 04 Dec 2026 12:50:57 -0800 (PST)
 Sender: Frediano Ziglio <frediano.ziglio@gmail.com>
 From: Frediano Ziglio <freddy77@gmail.com>
 To: xen-devel@lists.xenproject.org
@@ -96,21 +96,19 @@ Cc: Frediano Ziglio <freddy77@gmail.com>,
 	Jan Beulich <jbeulich@suse.com>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Teddy Astie <teddy.astie@vates.tech>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	=?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>
-Subject: [PATCH 07/11] x86/boot: Apply relocations in the trampoline after the copy
-Date: Fri,  4 Dec 2026 20:50:40 +0000
-Message-ID: <20261204205045.596093-8-freddy77@gmail.com>
+	Teddy Astie <teddy.astie@vates.tech>
+Subject: [PATCH 05/11] x86/boot: Share the switch to 64-bit mode between SIPI and S3 paths
+Date: Fri,  4 Dec 2026 20:50:38 +0000
+Message-ID: <20261204205045.596093-6-freddy77@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204205045.596093-1-freddy77@gmail.com>
 References: <20261204205045.596093-1-freddy77@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-42698a/1796417459-198C19EA-3C0EF9EC/0/0
+X-purgate-ID: tlsNG-d62444/1796417458-4D75C5FD-2ADA0AB0/0/0
 X-purgate-type: clean
-X-purgate-size: 10934
+X-purgate-size: 6325
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -119,308 +117,197 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The trampoline relocations were applied to the trampoline inside the
-Xen image, before copying it to low memory.
+The S3 wakeup path duplicated the protected mode to 64-bit mode switch
+of the SIPI path: CR4, CR3, IA32_MISC_ENABLE, PAT, EFER and CR0 are set
+up the same way, with the same values (0x80050033 is the same CR0 value
+the SIPI path builds from the X86_CR0_* constants).
 
-Move the copy into C, together with the relocations, and apply them to
-the low memory copy, reading the original values from the image, so
-the image is never relocated.  The relocation entries are now 16-bit
-offsets from trampoline_start, and the segment relocations, no longer
-used, are removed.
+Move this into common_64, entered with DS set to BOOT_DS_TRAMP and EBP
+pointing to the 64-bit address to jump to, which is the only difference
+left between the two paths.  The S3 data is moved after the code.
 
-As the GDT in the image is no longer relocated, jump to the low memory
-copy using the flat BOOT_CS32 selector.
+There are two functional changes for S3:
+
+- The FPU is now initialised, as on the SIPI path.  Firmware can leave
+  it in any state, and the old code even had a "fpu init?" note.
+
+- WBINVD before enabling paging is dropped.  Caches are flushed with
+  ACPI_FLUSH_CPU_CACHE() before entering S3, and CR0.CD/NW are already
+  cleared by the first write to CR0 in real mode, so caches are enabled
+  with nothing stale to write back.  The SIPI path, which has the same
+  requirements, never had it.
 
 Signed-off-by: Frediano Ziglio <freddy77@gmail.com>
 ---
- xen/arch/x86/boot/Makefile              |  6 ++--
- xen/arch/x86/boot/build32.lds.S         |  4 +--
- xen/arch/x86/boot/copy-trampoline.c     | 42 +++++++++++++++++++++++++
- xen/arch/x86/boot/head.S                | 14 +++------
- xen/arch/x86/boot/reloc-trampoline.c    | 34 --------------------
- xen/arch/x86/boot/trampoline.S          | 19 +++++++----
- xen/arch/x86/efi/efi-boot.h             |  7 +----
- xen/arch/x86/include/asm/boot-helpers.h |  2 +-
- xen/arch/x86/xen.lds.S                  |  5 +--
- 9 files changed, 67 insertions(+), 66 deletions(-)
- create mode 100644 xen/arch/x86/boot/copy-trampoline.c
- delete mode 100644 xen/arch/x86/boot/reloc-trampoline.c
+ xen/arch/x86/boot/trampoline.S | 38 ++++++++++++++++---
+ xen/arch/x86/boot/wakeup.S     | 69 +++++-----------------------------
+ 2 files changed, 41 insertions(+), 66 deletions(-)
 
-diff --git a/xen/arch/x86/boot/Makefile b/xen/arch/x86/boot/Makefile
-index 8411535397..06fef25d22 100644
---- a/xen/arch/x86/boot/Makefile
-+++ b/xen/arch/x86/boot/Makefile
-@@ -4,9 +4,9 @@ obj-bin-y += $(obj64)
- 
- obj32 := cmdline.32.o
- obj32 += reloc.32.o
--obj32 += reloc-trampoline.32.o
-+obj32 += copy-trampoline.32.o
- 
--obj64 := reloc-trampoline.o
-+obj64 := copy-trampoline.o
- 
- nocov-y   += $(obj32) $(obj64)
- noubsan-y += $(obj32) $(obj64)
-@@ -94,7 +94,7 @@ cmd_combine = \
-               --bin1      $(obj)/built-in-32.base.bin \
-               --bin2      $(obj)/built-in-32.offset.bin \
-               --map       $(obj)/built-in-32.base.map \
--              --exports   cmdline_parse_early,reloc,reloc_trampoline32 \
-+              --exports   cmdline_parse_early,reloc,copy_trampoline32 \
-               --output    $@
- 
- targets += built-in-32.S
-diff --git a/xen/arch/x86/boot/build32.lds.S b/xen/arch/x86/boot/build32.lds.S
-index e4f7c7fc2f..5cb6f0162b 100644
---- a/xen/arch/x86/boot/build32.lds.S
-+++ b/xen/arch/x86/boot/build32.lds.S
-@@ -45,10 +45,10 @@ SECTIONS
-          */
-         DECLARE_IMPORT(__trampoline_rel_start);
-         DECLARE_IMPORT(__trampoline_rel_stop);
--        DECLARE_IMPORT(__trampoline_seg_start);
--        DECLARE_IMPORT(__trampoline_seg_stop);
-         DECLARE_IMPORT(trampoline_phys);
-         DECLARE_IMPORT(boot_vid_info);
-+        DECLARE_IMPORT(trampoline_start);
-+        DECLARE_IMPORT(trampoline_end);
-         . = . + GAP;
-         *(.text)
-         *(.text.*)
-diff --git a/xen/arch/x86/boot/copy-trampoline.c b/xen/arch/x86/boot/copy-trampoline.c
-new file mode 100644
-index 0000000000..280b24eabe
---- /dev/null
-+++ b/xen/arch/x86/boot/copy-trampoline.c
-@@ -0,0 +1,42 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#include <xen/compiler.h>
-+#include <xen/stdint.h>
-+
-+#include <asm/boot-helpers.h>
-+#include <asm/trampoline.h>
-+
-+extern const uint16_t __trampoline_rel_start[], __trampoline_rel_stop[];
-+
-+#if defined(__i386__)
-+void asmlinkage copy_trampoline32(void)
-+#elif defined (__x86_64__)
-+void copy_trampoline64(void)
-+#else
-+#error Unknown architecture
-+#endif
-+{
-+    const unsigned long dst_phys = (unsigned long)trampoline_phys;
-+    const unsigned long src_phys = (unsigned long)trampoline_start;
-+    const uint32_t *src = (const uint32_t *)trampoline_start;
-+    uint32_t *dst = (uint32_t *)dst_phys;
-+    const uint16_t *ptr;
-+
-+    /*
-+     * Copy bootstrap trampoline to low memory, below 1MB.
-+     *
-+     * Don't use memcpy(): the 32-bit version has no library to link against
-+     * and, unlike GCC, Clang emits a call for __builtin_memcpy() with a
-+     * variable size.  Both start and end are 4-byte aligned.
-+     */
-+    while ( src < (const uint32_t *)trampoline_end )
-+        *dst++ = *src++;
-+
-+    /*
-+     * Apply relocations to trampoline.
-+     *
-+     * This modifies the final copy of the trampoline.
-+     */
-+    for ( ptr = __trampoline_rel_start; ptr < __trampoline_rel_stop; ++ptr )
-+        *(uint32_t *)(*ptr + dst_phys) = *(uint32_t *)(*ptr + src_phys) + dst_phys;
-+}
-diff --git a/xen/arch/x86/boot/head.S b/xen/arch/x86/boot/head.S
-index 0e1388ac1f..88c9639f32 100644
---- a/xen/arch/x86/boot/head.S
-+++ b/xen/arch/x86/boot/head.S
-@@ -680,9 +680,6 @@ trampoline_setup:
-         shr     $PAGE_SHIFT, %ecx                /* %ecx = Slot to write */
-         mov     %edx, sym_offs(l1_bootmap)(%esi, %ecx, 8)
- 
--        /* Apply relocations to bootstrap trampoline. */
--        call    reloc_trampoline32
--
-         /* Do not parse command line on EFI platform here. */
-         cmpb    $0, sym_esi(efi_platform)
-         jnz     1f
-@@ -698,18 +695,15 @@ trampoline_setup:
-         call    cmdline_parse_early
- 
- 1:
-+        call    copy_trampoline32
-+
-         /* Switch to low-memory stack which lives at the end of trampoline region. */
-         mov     sym_esi(trampoline_phys), %edi
-         lea     TRAMPOLINE_SIZE(%edi), %esp
--        mov     $(trampoline_boot_cpu_entry-trampoline_start), %eax
--        pushl   $BOOT_CS32_TRAMP
-+        lea     trampoline_boot_cpu_entry-trampoline_start(%edi), %eax
-+        pushl   $BOOT_CS32
-         push    %eax
- 
--        /* Copy bootstrap trampoline to low memory, below 1MB. */
--        lea     sym_esi(trampoline_start), %esi
--        mov     $((trampoline_end - trampoline_start) / 4),%ecx
--        rep movsl
--
-         /* Jump into the relocated trampoline. */
-         lret
- 
-diff --git a/xen/arch/x86/boot/reloc-trampoline.c b/xen/arch/x86/boot/reloc-trampoline.c
-deleted file mode 100644
-index f52b9b265b..0000000000
---- a/xen/arch/x86/boot/reloc-trampoline.c
-+++ /dev/null
-@@ -1,34 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only */
--
--#include <xen/compiler.h>
--#include <xen/stdint.h>
--
--#include <asm/boot-helpers.h>
--#include <asm/trampoline.h>
--
--extern const int32_t __trampoline_rel_start[], __trampoline_rel_stop[];
--extern const int32_t __trampoline_seg_start[], __trampoline_seg_stop[];
--
--#if defined(__i386__)
--void asmlinkage reloc_trampoline32(void)
--#elif defined (__x86_64__)
--void reloc_trampoline64(void)
--#else
--#error Unknown architecture
--#endif
--{
--    uint32_t phys = trampoline_phys;
--    const int32_t *ptr;
--
--    /*
--     * Apply relocations to trampoline.
--     *
--     * This modifies the trampoline in place within Xen, so that it will
--     * operate correctly when copied into place.
--     */
--    for ( ptr = __trampoline_rel_start; ptr < __trampoline_rel_stop; ++ptr )
--        *(uint32_t *)(*ptr + (long)ptr) += phys;
--
--    for ( ptr = __trampoline_seg_start; ptr < __trampoline_seg_stop; ++ptr )
--        *(uint16_t *)(*ptr + (long)ptr) = phys >> 4;
--}
 diff --git a/xen/arch/x86/boot/trampoline.S b/xen/arch/x86/boot/trampoline.S
-index faa5bb9e30..c9c5d6c27e 100644
+index c34ca9beae..c52c27795d 100644
 --- a/xen/arch/x86/boot/trampoline.S
 +++ b/xen/arch/x86/boot/trampoline.S
-@@ -24,7 +24,7 @@
-         bootsym(sym),##opnd;               \
- 111:;                                      \
-         .pushsection .trampoline_rel, "a"; \
--        .long 111b - (off) - .;            \
-+        .word bootsym(111b) - (off);       \
-         .popsection
- 
- /* Start of the permanent trampoline code. */
-@@ -52,6 +52,8 @@ GLOBAL(entry_SIPI16)
+@@ -59,10 +59,20 @@ GLOBAL(entry_SIPI16)
  
          .code32
  trampoline_protmode_entry:
-+        /* This code will use %ebx to detect if BSP or not. */
++        mov     $bootsym(high_start_address), %ebp
 +
-         mov     $bootsym(high_start_address), %ebp
- 
          /* Set up a few descriptors: on entry only CS is guaranteed good. */
-@@ -160,10 +162,10 @@ gdt_48:
- 
-         /* Relocations for trampoline Real Mode segments. */
-         .pushsection .trampoline_rel, "a"
--        .long   trampoline_gdt + BOOT_PSEUDORM_CS + 2 - .
--        .long   trampoline_gdt + BOOT_PSEUDORM_DS + 2 - .
--        .long   trampoline_gdt + BOOT_DS_TRAMP+ 2 - .
--        .long   trampoline_gdt + BOOT_CS32_TRAMP + 2 - .
-+        .word   bootsym(trampoline_gdt) + BOOT_PSEUDORM_CS + 2
-+        .word   bootsym(trampoline_gdt) + BOOT_PSEUDORM_DS + 2
-+        .word   bootsym(trampoline_gdt) + BOOT_DS_TRAMP + 2
-+        .word   bootsym(trampoline_gdt) + BOOT_CS32_TRAMP + 2
-         .popsection
- 
- GLOBAL(trampoline_misc_enable_off)
-@@ -186,8 +188,13 @@ LABEL(trampoline_perm_end, 0)
- 
-         .code32
- trampoline_boot_cpu_entry:
-+        call    1f
-+1:
-+        pop     %ebx
-+        sub     $bootsym(1b), %ebx
-+
-         /* Switch to relocated trampoline GDT. */
--        lgdt    %cs:bootsym(gdt_48)
-+        lgdt    bootsym(gdt_48)(%ebx)
- 
          mov     $BOOT_DS_TRAMP, %eax
-         mov     %eax, %ds
-diff --git a/xen/arch/x86/efi/efi-boot.h b/xen/arch/x86/efi/efi-boot.h
-index 2baecb20b4..0f4598a0ca 100644
---- a/xen/arch/x86/efi/efi-boot.h
-+++ b/xen/arch/x86/efi/efi-boot.h
-@@ -121,11 +121,6 @@ static void __init efi_arch_relocate_image(unsigned long delta)
- static void __init relocate_trampoline(unsigned long phys)
- {
-     trampoline_phys = phys;
+         mov     %eax,%ds
+ 
++        /*
++         * Common path to 64-bit mode, used by SIPI and S3.
++         * On entry:
++         * - DS is BOOT_DS_TRAMP;
++         * - EBP is the trampoline offset of the 64-bit address to jump to;
++         * - EBX is passed on unchanged.
++         */
++common_64:
+         /* Set up FPU. */
+         fninit
+ 
+@@ -101,26 +111,42 @@ trampoline_protmode_entry:
+         or      bootsym(trampoline_efer), %eax
+         wrmsr
+ 
++        /* Enable paging */
+         mov     $(X86_CR0_PG | X86_CR0_AM | X86_CR0_WP | X86_CR0_NE |\
+                   X86_CR0_ET | X86_CR0_MP | X86_CR0_PE), %eax
+         mov     %eax,%cr0
+ 
+-        /* Now in compatibility mode. Long-jump into 64-bit mode. */
+-        mov     $BOOT_DS, %eax
+-        mov     %eax, %ds
+-        mov     %eax, %es
++        /*
++         * Now in compatibility mode.  Load the target address before
++         * switching DS: (%ebp) would use SS, which isn't set up on the SIPI
++         * path.
++         */
++        mov     %ebp, %eax
++        mov     4(%eax), %edx
++        mov     (%eax), %eax
++
++        /* Load correct selectors */
++        mov     $BOOT_DS, %ecx
++        mov     %ecx, %ds
++        mov     %ecx, %es
++
++        /* Long-jump into 64-bit mode. */
+         ljmp    $BOOT_CS64,$bootsym_rel(start64,6)
+ 
+         .code64
+ start64:
++        movl    %eax, %eax
++        shl     $32, %rdx
++        or      %rdx, %rax
+         /* Jump to high mappings. */
+-        movabs  $(abs___high_start + XEN_VIRT_START), %rdi
+-        jmpq    *%rdi
++        jmpq    *%rax
+ 
+ #include "video.h"
+ #include "wakeup.S"
+ 
+         .balign 8
++high_start_address:
++        .quad   abs___high_start + XEN_VIRT_START
+         .word   0
+ idt_48: .word   0, 0, 0 # base = limit = 0
+ 
+diff --git a/xen/arch/x86/boot/wakeup.S b/xen/arch/x86/boot/wakeup.S
+index 6d24ab2bdd..ecbf2852d8 100644
+--- a/xen/arch/x86/boot/wakeup.S
++++ b/xen/arch/x86/boot/wakeup.S
+@@ -101,12 +101,6 @@ bogus_real_magic:
+         movw    $0x0e00 + 'B', %fs:(0x12)
+         jmp     1b
+ 
+-        .align 4
+-real_magic:     .long 0x12345678
+-video_mode:     .word 0
+-GLOBAL(video_flags)
+-        .byte 0
 -
--    if ( !efi_enabled(EFI_LOADER) )
--        return;
+         .code32
+ 
+         # Now in protect mode, with paging disabled
+@@ -126,64 +120,19 @@ wakeup_32:
+         mov     %ss:(%eax), %eax
+         cmp     $0x9abcdef0, %eax
+         jne     bogus_saved_magic
+-        
+-        /* fpu init? */
 -
--    reloc_trampoline64();
- }
+-        /* Initialise CR4. */
+-        mov     $X86_CR4_PAE, %ecx
+-        mov     %ecx, %cr4
+-
+-        /* Load pagetable base register */
+-        mov     $abs_idle_pg_table, %eax
+-        add     bootsym(trampoline_xen_phys_start), %eax
+-        mov     %eax,%cr3
+-
+-        /* Reapply IA32_MISC_ENABLE modifications from early_init_intel(). */
+-        mov     bootsym(trampoline_misc_enable_off), %esi
+-        mov     bootsym(trampoline_misc_enable_off + 4), %edi
+-        mov     %esi, %eax
+-        or      %edi, %eax
+-        jz      1f
+-        mov     $MSR_IA32_MISC_ENABLE, %ecx
+-        rdmsr
+-        not     %esi
+-        not     %edi
+-        and     %esi, %eax
+-        and     %edi, %edx
+-        wrmsr
+-1:
+-        /* Set up PAT before enabling paging. */
+-        mov     $XEN_MSR_PAT & 0xffffffff, %eax
+-        mov     $XEN_MSR_PAT >> 32, %edx
+-        mov     $MSR_IA32_CR_PAT, %ecx
+-        wrmsr
+-
+-        /* Set up EFER (Extended Feature Enable Register). */
+-        movl    $MSR_EFER,%ecx
+-        rdmsr
+-        or      bootsym(trampoline_efer), %eax
+-        wrmsr
+-
+-        wbinvd
+-
+-        /* Enable paging and flush prefetch queue */
+-        mov     $0x80050033,%eax /* hi-to-lo: PG,AM,WP,NE,ET,MP,PE */
+-        mov     %eax,%cr0
+-        jmp     1f
+-1:
  
- DEFINE_BRK(efi, MB(1));
-@@ -260,7 +255,7 @@ static void __init noreturn efi_arch_post_exit_boot(void)
-     u64 cr4 = XEN_MINIMAL_CR4 & ~X86_CR4_PGE, efer;
+-        /* Now in compatibility mode. Long-jump to 64-bit mode */
+-        mov     $BOOT_DS, %eax
+-        mov     %eax, %ds
+-        ljmp    $BOOT_CS64, $bootsym_rel(wakeup_64,6)
++        mov     $bootsym(s3_start_address), %ebp
++        jmp     common_64
  
-     efi_arch_relocate_image(__XEN_VIRT_START - xen_phys_start);
--    memcpy(_p(trampoline_phys), trampoline_start, cfg.size);
-+    copy_trampoline64();
+ FUNC_LOCAL(bogus_saved_magic, 0)
+         movw    $0x0e00 + 'S', %ss:0xb8014
+         jmp     bogus_saved_magic
+ END(bogus_saved_magic)
  
-     /*
-      * We're in physical mode right now (i.e. identity map), so a regular
-diff --git a/xen/arch/x86/include/asm/boot-helpers.h b/xen/arch/x86/include/asm/boot-helpers.h
-index 391e16a730..8d9774860a 100644
---- a/xen/arch/x86/include/asm/boot-helpers.h
-+++ b/xen/arch/x86/include/asm/boot-helpers.h
-@@ -8,6 +8,6 @@
- #ifndef X86_BOOT_HELPERS_H
- #define X86_BOOT_HELPERS_H
- 
--void reloc_trampoline64(void);
-+void copy_trampoline64(void);
- 
- #endif /* X86_BOOT_HELPERS_H */
-diff --git a/xen/arch/x86/xen.lds.S b/xen/arch/x86/xen.lds.S
-index 9d8da60455..6b80de3955 100644
---- a/xen/arch/x86/xen.lds.S
-+++ b/xen/arch/x86/xen.lds.S
-@@ -243,13 +243,10 @@ SECTIONS
- #endif
-        *(.init.data.rel)
-        *(.init.data.rel.*)
--       . = ALIGN(4);
-+       . = ALIGN(2);
-        __trampoline_rel_start = .;
-        *(.trampoline_rel)
-        __trampoline_rel_stop = .;
--       __trampoline_seg_start = .;
--       *(.trampoline_seg)
--       __trampoline_seg_stop = .;
-        /*
-         * struct alt_inst entries. From the header (alternative.h):
-         * "Alternative instructions for different CPU types or capabilities"
+-        .code64
+-wakeup_64:
+-        /* Jump to high mappings and the higher-level wakeup code. */
+-        movabs  $(abs_s3_resume + XEN_VIRT_START), %rbx
+-        jmp     *%rbx
++        .align 8
++s3_start_address:
++        .quad   abs_s3_resume + XEN_VIRT_START
++real_magic:     .long 0x12345678
++video_mode:     .word 0
++GLOBAL(video_flags)
++        .byte 0
 -- 
 2.43.0
 
