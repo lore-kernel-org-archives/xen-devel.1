@@ -2,41 +2,52 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE69606A322
-	for <xen-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:05:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wi/B6Vt7
-Received: from list by lists.xenproject.org with outflank-mailman.1513902.1705316 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59E8606A322
+	for <xen-devel@archiver.kernel.org>; Fri,  4 Dec 2026 09:20:43 +0000 (UTC)
+Received: from list by lists.xenproject.org with outflank-mailman.1513943.1705324 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZPDv-0007li-Ay; Fri, 04 Dec 2026 09:04:59 +0000
+	id 1xZPSr-00031w-FY; Fri, 04 Dec 2026 09:20:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1513902.1705316; Fri, 04 Dec 2026 09:04:59 +0000
+Received: by outflank-mailman (output) from mailman id 1513943.1705324; Fri, 04 Dec 2026 09:20:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZPDv-0007lb-7V; Fri, 04 Dec 2026 09:04:59 +0000
-Received: by outflank-mailman (input) for mailman id 1513902;
- Fri, 04 Dec 2026 09:04:57 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xZPSr-00031p-Cl; Fri, 04 Dec 2026 09:20:25 +0000
+Received: by outflank-mailman (input) for mailman id 1513943;
+ Fri, 04 Dec 2026 09:20:24 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xZPDt-0007lM-Bn
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 09:04:57 +0000
+ (envelope-from <james@dingwall.me.uk>) id 1xZPSq-00031j-Fk
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 09:20:24 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZPDs-0017C0-H6
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 10:04:56 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xZPSp-00FM1U-Sd
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 10:20:23 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b128233-bab6-0a2a0a5309dd-0a2a4505ab3c-10
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 10:04:56 +0100
-Received: from [209.85.208.170] (helo=mail-lj1-f170.google.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b128238-4cb1-0a2a45050019-d155d0aab97c-3
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 10:04:56 +0100
-Received: by mail-lj1-f170.google.com with SMTP id
- 38308e7fff4ca-3ae854fd0f5so5226571fa.3
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 01:04:56 -0800 (PST)
+ (envelope-from <james@dingwall.me.uk>)
+ id 6b1285cd-bab6-0a2a0a5309dd-0a2a4509a326-44
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 10:20:23 +0100
+Received: from [212.23.1.3] (helo=smarthost01b.sbp.mail.zen.net.uk)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <james@dingwall.me.uk>)
+ id 6b1285d7-be1a-0a2a45090019-d41701038942-3
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 10:20:23 +0100
+Received: from [217.155.64.189] (helo=mail0.xen.dingwall.me.uk)
+ by smarthost01b.sbp.mail.zen.net.uk with esmtpsa (TLS1.3) tls
+ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.97)
+ (envelope-from <james@dingwall.me.uk>) id 1xZPSo-0000000Bqk5-2xeu;
+ Fri, 04 Dec 2026 09:20:22 +0000
+Received: from localhost (localhost [IPv6:::1])
+ by mail0.xen.dingwall.me.uk (Postfix) with ESMTP id 42BDCFAF082;
+ Fri,  4 Dec 2026 09:20:22 +0000 (GMT)
+Received: from mail0.xen.dingwall.me.uk ([127.0.0.1])
+ by localhost (mail0.xen.dingwall.me.uk [127.0.0.1]) (amavis, port 10024)
+ with ESMTP id vu2alwuZRqVu; Fri,  4 Dec 2026 09:20:22 +0000 (GMT)
+Received: from ghoul.dingwall.me.uk (ghoul.dingwall.me.uk [192.168.1.200])
+ by dingwall.me.uk (Postfix) with ESMTPS id 0C4BEFAF07F;
+ Fri,  4 Dec 2026 09:20:21 +0000 (GMT)
+Received: by ghoul.dingwall.me.uk (Postfix, from userid 1000)
+ id A6BC0EC; Fri,  4 Dec 2026 09:20:21 +0000 (GMT)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,186 +56,244 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1796375096; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d1Ds9bajgWBN1+GWo6CgV3IIxCoAU1vyIK14GBWJ5L2PXYc/VVP3chYSEwLAZ6LLD0
-         LoVL/5Vv9LcxA94O3DymUXrQURQ0n6amzZxDasjtvCqClJtRgOdlZsO/vLRFikhV6D/x
-         khgPsWAxcDKlUbBbumIlU3eLm8WzqXEVG7v/Ou0Ezs0kaFpTI4CSQaGt/Hyex07MuTKz
-         u01+UG/gd9MuSL+xChcRM0QJTptyzziV58b7SdebP7ml5u5j+zRAjBqPIEJerMId5XFB
-         ccT4ksUe50/6PL/DH7XwkMPEXU+3fZegy3xAjw3JBT2+c/PYJj+UNggX/DgNP088E6ty
-         1U2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZG0EUgIkin7YkeHfc5+Bl4Yvgs3CmIbUj396QQsLduw=;
-        fh=GldZTi0KZp1II6NZj18WzQVesZ+tJW4FCIWi3p8dyT8=;
-        b=gf/wbsqZ3Ms4jen5S92yALJl/gF+khzV6Wltaxw7qOokZjbDwrB7sXoMWdDE325GI0
-         My40KnF8WWXmKjYNTplod2zqAEog8XY9pp+5BWBw0UqDF6HWsgKisXvUzNcBHY6nuBPK
-         7Ir0blIgJ3BkNpkg4NQ25l5LZKKkwhV+jZIkqb+SFsFJpUo0sA2J3g5Y0ZTF2lXQ6ItN
-         Rko0OV439N7KCZZw3jaopkBGTU22FB6ARj7676sBzKsCXHhK24w/X0sofRMw7+6cTu1f
-         re0d9/Cv8ZyzAhLkBlBNERVtyVTmMLUkQxIqLzK4GRklS0bY47UsXPuFaTCetNmmyqJN
-         3N0g==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796375096; x=1796979896; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZG0EUgIkin7YkeHfc5+Bl4Yvgs3CmIbUj396QQsLduw=;
-        b=wi/B6Vt7Lr4oHo/QjehkWy3NGNwMx5bP3nOlNxkAqbYJDZkvkGavCiA8mg25dOW94H
-         znCDF7oZr7AW1XdRntvoI2/kr//1atHhR5TLMjoUQkKzz9OhplTvTDjPg4QUKHDcRRAn
-         LBfz+er0TFNVqYX57Ap9Eoj4pwiw87HVKxIp9DFFMs7/Oec7lqipt7qvUBjB7Jr/JXBS
-         M2JZ1ffmkphC4LzLNTP8+JHj9rf0oafwcVCAo6mh/vJeKm9zEplQMLIh25M5l4/hukq7
-         oGLeKq3vrZlmpb/6NCHgntcdYHnKS0ZnHdMwMbinSMmIOuiw88qukGLkIyVd7LFQHxqt
-         pz5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796375096; x=1796979896;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZG0EUgIkin7YkeHfc5+Bl4Yvgs3CmIbUj396QQsLduw=;
-        b=CSjxm83r/AhJFJza/npv5qml6GlPMAwvJZN/LsqwhBBOLM4tV4m8cRPKCaLUXJTEi+
-         uGUFtoq7uTFqvXDY5wALViVzSIirLcnOi848ZtePQ9/rTwY5NBZNrFPlm+EgMl0Eo2I2
-         kI6mnUpAAoHH2AHi3mZ+MlNvVHoKN1PxIlHRJM/CJBxqamBz2CSHZZQKEuhiSeved9Hi
-         cTtb8eULKrBYICqS5Abc6nJ/iU75inKC6+SU+1iZdylTNYvm+MK4YjxkPaahj6g/K75R
-         iDFYBCh0e+6dgJZ0+P7dWQiuoRc8W8Uc3snDbWMcfo9A494kbFyag5RUREkycKFXT8VD
-         H/CQ==
-X-Forwarded-Encrypted: i=1; AL+hErGz24tv9s/dh7dRgrxmXdpWt2NWEMZ2Axs4P3viXX+qj1+JfI1I8Ok6Cqgjl1fbnD/YeQg9rp5Hl+o=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z8wLcxlwo0yLirBFLpS49eHVfV5MR+Gje3nqB8cQlgqCI/z/rio
-	3R3Bc7pRwU+JaHfcuuah6KTNlrn/289kvVBK8doMnVdK9ZQ4T5DUq28/6BliBBQAVXdkur1xth0
-	O25RhdBYGMGbuKNQ/bEbdZvOdLebXXVg=
-X-Gm-Gg: AZFdTZfVniMcs4JlNpVXEVTeNWpyqmFOTNi1oKOvaLag6WVRLpPUXbcUW/uQwfr39Xl
-	HdpJeP2GHd1j47fD0MEf6kyNgjws6h0C1GEX/G8gzVvQ9SrNUuYZHnvt+NP85YY21cF3PkAeoCb
-	0NlEf8qT3CYrdFzSu70/+d9mFKEi/oC5C6PRGqqR6OohEiY8ZYQFZMLendHWFCOqOdVH3VfIBI0
-	67nlVrNWpOR1zURdY0GDlYER0RQGTggZpxFQhC1YIcALHoMHXTE8i/A/HbrgSFVeI20C1X37fGo
-	kzKbTK9VEgmlW5vQAu7W5xIOiUaXKr3V+Ls6swdtd84BJlp6f2EsTuBRzEGCi0Z/+FGYeap4pam
-	5436nqQoAHxPDny+Tm0gy6IznJhXUjuqfUxzp
-X-Received: by 2002:a05:651c:1507:b0:3af:af3d:51c3 with SMTP id
- 38308e7fff4ca-3b0040f0e16mr4031781fa.2.1796375095429; Fri, 04 Dec 2026
- 01:04:55 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; none
+X-Virus-Scanned: Debian amavis at dingwall.me.uk
+Date: Fri, 4 Dec 2026 09:20:21 +0000
+From: James Dingwall <james-xen@dingwall.me.uk>
+To: Teddy Astie <teddy.astie@vates.tech>
+Cc: xen-devel@lists.xenproject.org
+Subject: Re: Xen 4.22.1: CONFIG_LIVEPATCH=n with CONFIG_XSM=y crash
+Message-ID: <axKF1XZH8SUpC6_v@dingwall.me.uk>
+References: <axHLiID9QfpHFKlS@dingwall.me.uk>
+ <1796333333.8631fc262581453bbf619ec5b2062170.1a23dcf6b21000c7df@vates.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204005128.236457-1-mykola_kvach@epam.com> <DNBSZG69CHQK.YKVGXSZJV2TR@epam.com>
-In-Reply-To: <DNBSZG69CHQK.YKVGXSZJV2TR@epam.com>
-From: Mykola Kvach <xakep.amatop@gmail.com>
-Date: Fri, 4 Dec 2026 11:04:44 +0200
-X-Gm-Features: Aa3M54qgGrWG11ddtywNu1sjkp_niOBhUhTmxm0YlCvK8ByGfAC1NE7OVnqW7oc
-Message-ID: <CAGeoDV-C51miOLrahudovHhnAf2NqERn2igpqbTWuGPMkGXHRg@mail.gmail.com>
-Subject: Re: [PATCH] xen/arm: vgic: fix INTID calculation in GICv2 SGIPENDR handlers
-To: Mykyta Poturai <Mykyta_Poturai@epam.com>
-Cc: Mykola Kvach <Mykola_Kvach@epam.com>, 
-	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
-	Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>, 
-	Bertrand Marquis <bertrand.marquis@arm.com>, Michal Orzel <michal.orzel@amd.com>, 
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
-	Xen-devel <xen-devel-bounces@lists.xenproject.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-c201ff/1796375096-F56AD2A1-15ACF882/0/0
+In-Reply-To: <1796333333.8631fc262581453bbf619ec5b2062170.1a23dcf6b21000c7df@vates.tech>
+X-Originating-smarthost01b-IP: [217.155.64.189]
+Feedback-ID: 217.155.64.189
+X-purgate-ID: tlsNG-bad1c0/1796376023-BDCC7034-154C19B9/0/0
 X-purgate-type: clean
-X-purgate-size: 3379
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 10365
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mykyta,
+On Thu, Dec 03, 2026 at 10:28:51PM +0100, Teddy Astie wrote:
+> Le 03/12/2026 =E0 21:10, James Dingwall a =E9crit=A0:
+> > Hi,
+> >=20
+> > I'm going through the process of updating our Xen build from 4.20.5 to =
+4.22.1.
+> > I've maintained the .config from 4.20.5 which had CONFIG_LIVEPATCH=3Dn =
+and
+> > CONFIG_XSM=3Dy and just updated for the new release with `make -C xen o=
+ldconfig`.
+> > As soon as the dom0 memory is ballooned Xen crashes:
+> >=20
+> > (XEN) [2026-12-03 13:24:40.751] ----[ Xen-4.22.1  x86_64  debug=3Dn  No=
+t tainted ]----
+> > (XEN) [2026-12-03 13:24:40.751] CPU:    0
+> > (XEN) [2026-12-03 13:24:40.751] RIP:    e008:[<ffff82d040235649>] do_me=
+mory_op+0x829/0x2b5e
+> > (XEN) [2026-12-03 13:24:40.751] RFLAGS: 0000000000010202   CONTEXT: hyp=
+ervisor (d0v0)
+> > (XEN) [2026-12-03 13:24:40.751] rax: 0000000000000001   rbx: ffff831077=
+c6ffff   rcx: 0000000000000001
+> > (XEN) [2026-12-03 13:24:40.751] rdx: 00000000ffffffff   rsi: ffff831077=
+c6fd78   rdi: 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751] rbp: 0000000000000000   rsp: ffff831077=
+c6fbf0   r8:  00000000000000ff
+> > (XEN) [2026-12-03 13:24:40.751] r9:  0000000000000001   r10: 0000000000=
+000000   r11: 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751] r12: ffff83104f8d5000   r13: ffffc90040=
+457dd8   r14: 0000000000000001
+> > (XEN) [2026-12-03 13:24:40.751] r15: 0000000000000000   cr0: 0000000080=
+050033   cr4: 00000000003526e0
+> > (XEN) [2026-12-03 13:24:40.751] cr3: 00000009d2423000   cr2: ffff82d040=
+459b40
+> > (XEN) [2026-12-03 13:24:40.751] fsb: 0000000000000000   gsb: ffff889046=
+c00000   gss: 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751] ds: 0000   es: 0000   fs: 0000   gs: 00=
+00   ss: e010   cs: e008
+> > (XEN) [2026-12-03 13:24:40.751] Xen code around <ffff82d040235649> (do_=
+memory_op+0x829/0x2b5e):
+> > (XEN) [2026-12-03 13:24:40.751]  01 89 ac 24 8c 01 00 00 <48> 8b 15 f0 =
+44 22 00 c7 84 24 90 01 00 00 00 00
+> > (XEN) [2026-12-03 13:24:40.751] Xen stack trace from rsp=3Dffff831077c6=
+fbf0:
+> > (XEN) [2026-12-03 13:24:40.751]    ffff83104f8d5000 8086000000008086 00=
+00000000000000 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000003 0000000000000000 00=
+00000000000000 8086000000008086
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000000 0000000000000000 00=
+00000000000000 0203001a00000000
+> > (XEN) [2026-12-03 13:24:40.751]    0e00000001480000 ffff82d0402507e4 ff=
+ffffff83f508a0 0000000000000200
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000000 0000000000007ff0 ff=
+ff83104f8ecdf0 ffff83104f8dc080
+> > (XEN) [2026-12-03 13:24:40.751]    0000000100000007 0000000000000000 00=
+00000000000000 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000003 00000000000000c0 00=
+00000000000000 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000000 ffff82d0405ff058 ff=
+ff82d0405ff100 000000000000006f
+> > (XEN) [2026-12-03 13:24:40.751]    ffff83100000006f ffff82d040600118 00=
+00000000000202 ffff82d0402567bd
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000202 aaaaaaaaaaaaaaaa ff=
+ff83104f8c1000 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000206 ffff82d040350cb3 00=
+00000000000000 0000000000000003
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000003 0000000000000006 ff=
+ff83104f8d5000 ffffffff83f508a0
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000200 0000000000000000 ff=
+ff831077c6fd8c 00000cfb4f8afe20
+> > (XEN) [2026-12-03 13:24:40.751]    ffffffff00000000 0000000000000001 00=
+00000000000001 ffff83104f8d5000
+> > (XEN) [2026-12-03 13:24:40.751]    ffff83104f8c7000 0000000000000206 00=
+00000000000000 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000001 ffff83104f8d5000 ff=
+ff83104f8c7000 ffff889046c1fad0
+> > (XEN) [2026-12-03 13:24:40.751]    0000000000000000 ffff83104f8d5000 ff=
+ff82d040347b25 0000000000000000
+> > (XEN) [2026-12-03 13:24:40.751]    ffff831077c6fe48 0000000100007ff0 ff=
+ff82d04021ffcc ffff830043fbc070
+> > (XEN) [2026-12-03 13:24:40.751]    ffff82e000000000 0000000000000000 ff=
+ff888100000000 0000000000000006
+> > (XEN) [2026-12-03 13:24:40.751]    00000000009d2423 0000000000000000 ff=
+ff831077c6ff08 000000000000000c
+> > (XEN) [2026-12-03 13:24:40.751] Xen call trace:
+> > (XEN) [2026-12-03 13:24:40.751]    [<ffff82d040235649>] R do_memory_op+=
+0x829/0x2b5e
+> > (XEN) [2026-12-03 13:24:40.751]    [<ffff82d0402507e4>] S common/sched/=
+credit2.c#runq_tickle+0x304/0x651
+> > (XEN) [2026-12-03 13:24:40.751]    [<ffff82d0402567bd>] S vcpu_wake+0x1=
+3d/0x224
+> > (XEN) [2026-12-03 13:24:40.751]    [<ffff82d040350cb3>] S send_IPI_mask=
++0xc3/0x20b
+> > (XEN) [2026-12-03 13:24:40.751]    [<ffff82d040347b25>] S do_mmuext_op+=
+0xda5/0x14eb
+> > (XEN) [2026-12-03 13:24:40.751]    [<ffff82d04021ffcc>] S do_event_chan=
+nel_op+0x1cc/0x112a
+> > (XEN) [2026-12-03 13:24:40.751]    [<ffff82d04031d0fa>] S pv_hypercall+=
+0x50a/0x563
+> > (XEN) [2026-12-03 13:24:40.751]    [<ffff82d04020142d>] S lstar_enter+0=
+x13d/0x142
+> > (XEN) [2026-12-03 13:24:40.751]
+> > (XEN) [2026-12-03 13:24:40.751] Pagetable walk from ffff82d040459b40:
+> > (XEN) [2026-12-03 13:24:40.751]  L4[0x105] =3D 000000006fcb1063 fffffff=
+fffffffff
+> > (XEN) [2026-12-03 13:24:40.751]  L3[0x141] =3D 000000006fcae063 fffffff=
+fffffffff
+> > (XEN) [2026-12-03 13:24:40.751]  L2[0x002] =3D 0000001077c79063 fffffff=
+fffffffff
+> > (XEN) [2026-12-03 13:24:40.751]  L1[0x059] =3D 0000000000000000 fffffff=
+fffffffff
+> > (XEN) [2026-12-03 13:24:41.162]
+> > (XEN) [2026-12-03 13:24:41.165] ****************************************
+> > (XEN) [2026-12-03 13:24:41.172] Panic on CPU 0:
+> > (XEN) [2026-12-03 13:24:41.176] FATAL PAGE FAULT
+> > (XEN) [2026-12-03 13:24:41.180] [error_code=3D0000]
+> > (XEN) [2026-12-03 13:24:41.185] Faulting linear address: ffff82d040459b=
+40
+> > (XEN) [2026-12-03 13:24:41.191] ****************************************
+> > (XEN) [2026-12-03 13:24:41.198]
+> > (XEN) [2026-12-03 13:24:41.201] Reboot in five seconds...
+> > (XEN) [2026-12-03 13:24:46.206] Resetting with ACPI MEMORY or I/O RESET=
+_REG.
+> >=20
+> > Google AI suggested that the xsm_ops structure was being freed and that
+> > toggling the LIVEPATCH .config option would prevent the crash, which it=
+ does.
+> > I don't know if this dependency between the config options needs to be
+> > expressed to avoid an invalid .config combination or whether a different
+> > change is needed to allow XSM to remain independent of LIVEPATCH.
+> >=20
+> > Trying to summarise the complete exchange if LIVEPATCH=3Dn then xsm_ops=
+ is
+> > in .init.data and gets unmapped after boot.  With LIVEPATCH=3Dy xsm_ops=
+ is
+> > in .data.ro_after_init.  These are details that don't mean much to me so
+> > it is possible I have misunderstood.
+> >=20
+> > I am building a patched tree but I don't believe there are changes which
+> > would cause this.
+> >=20
+> > Thanks,
+> > James
+>=20
+> Hello,
+>=20
+> Thanks, I took a look and managed to reproduce locally, it seems to be a =
+bug
+> in alternative patching code, "g" constraint may add a load to a register,
+> which here could access no-longer-there address.
+>=20
+> Can you try this change :
+>=20
+> diff --git a/xen/arch/x86/include/asm/alternative-call.h
+> b/xen/arch/x86/include/asm/alternative-call.h
+> index 809023bc4d..c877998f83 100644
+> --- a/xen/arch/x86/include/asm/alternative-call.h
+> +++ b/xen/arch/x86/include/asm/alternative-call.h
+> @@ -94,7 +94,7 @@ struct alt_call {
+>                    ".popsection"                                    \
+>                    : ALT_CALL ## n ## _OUT, "=3Da" (ret_),            \
+>                      "=3Dr" (r10_), "=3Dr" (r11_) ASM_CALL_CONSTRAINT   \
+> -                  : [addr] "i" (&(func)), "g" (func)               \
+> +                  : [addr] "i" (&(func))                           \
+>                    : "memory" );                                    \
+>      ret_;                                                          \
+>  })
+>=20
+> Teddy
 
-Thank you for the reviiew.
+Hi Teddy,
 
-On Fri, Dec 4, 2026 at 10:57=E2=80=AFAM Mykyta Poturai <Mykyta_Poturai@epam=
-.com> wrote:
->
-> On Fri Dec 4, 2026 at 2:51 AM EET, Mykola Kvach wrote:
-> > GICD_CPENDSGIR (0xf10) and GICD_SPENDSGIR (0xf20) are 16-byte aligned
-> > regions for SGIs 0..15. However, vgic_mmio_read_sgipend(),
-> > vgic_mmio_write_sgipendc(), and vgic_mmio_write_sgipends() use
-> > VGIC_ADDR_TO_INTID(addr, 8), which masks addr with 0x3ff. Because addr
-> > is a full guest physical address, this gives INTIDs 784..815 instead
-> > of 0..15.
-> >
-> > As a result, any guest access hits ASSERT(intid < VGIC_NR_SGIS) in
-> > debug builds, or accesses wrong or out-of-bounds entries in
-> > d->arch.vgic.spis[] in release builds.
-> >
-> > Mask addr with 0x0fU instead (as in Linux KVM) and check
-> > intid + len <=3D VGIC_NR_SGIS in the assertions.
-> >
-> > Fixes: a11452f2d330 ("ARM: new VGIC: Add SGIPENDR register handlers")
-> > Assisted-by: Antigravity:gemini-4-neon
-> > Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
-> > ---
-> >  xen/arch/arm/vgic/vgic-mmio-v2.c | 12 ++++++------
-> >  1 file changed, 6 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/xen/arch/arm/vgic/vgic-mmio-v2.c b/xen/arch/arm/vgic/vgic-=
-mmio-v2.c
-> > index fc04741ca1..c1bf7da04d 100644
-> > --- a/xen/arch/arm/vgic/vgic-mmio-v2.c
-> > +++ b/xen/arch/arm/vgic/vgic-mmio-v2.c
-> > @@ -183,11 +183,11 @@ static void vgic_mmio_write_target(struct vcpu *v=
-cpu,
-> >  static unsigned long vgic_mmio_read_sgipend(struct vcpu *vcpu,
-> >                                              paddr_t addr, unsigned int=
- len)
-> >  {
-> > -    uint32_t intid =3D VGIC_ADDR_TO_INTID(addr, 8);
-> > +    uint32_t intid =3D addr & 0x0fU;
->
-> Maybe it would be better to add a new macro for this instead of
-> open-coding a constant 3 times?
+This patch works for me, thank you.  Xen is being built via a gitlab pipeli=
+ne
+where the container is based on the ubuntu:24.04 image.
 
-I see no reason for a new macro here: this matches Linux KVM, which
-makes comparing the two implementations easier, and the same file
-already open-codes addr & 0x0c in vgic_mmio_{read,write}_v2_misc().
+root@38c323f81d9d:/xen# gcc -v
+Using built-in specs.
+COLLECT_GCC=3Dgcc
+COLLECT_LTO_WRAPPER=3D/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper
+OFFLOAD_TARGET_NAMES=3Dnvptx-none:amdgcn-amdhsa
+OFFLOAD_TARGET_DEFAULT=3D1
+Target: x86_64-linux-gnu
+Configured with: ../src/configure -v --with-pkgversion=3D'Ubuntu 13.3.0-6ub=
+untu2~24.04' --with-bugurl=3Dfile:///usr/share/doc/gcc-13/README.Bugs --ena=
+ble-languages=3Dc,ada,c++,go,d,fortran,objc,obj-c++,m2 --prefix=3D/usr --wi=
+th-gcc-major-version-only --program-suffix=3D-13 --program-prefix=3Dx86_64-=
+linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=3D/usr/lib=
+exec --without-included-gettext --enable-threads=3Dposix --libdir=3D/usr/li=
+b --enable-nls --enable-bootstrap --enable-clocale=3Dgnu --enable-libstdcxx=
+-debug --enable-libstdcxx-time=3Dyes --with-default-libstdcxx-abi=3Dnew --e=
+nable-libstdcxx-backtrace --enable-gnu-unique-object --disable-vtable-verif=
+y --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobo=
+s-checking=3Drelease --with-target-system-zlib=3Dauto --enable-objc-gc=3Dau=
+to --enable-multiarch --disable-werror --enable-cet --with-arch-32=3Di686 -=
+-with-abi=3Dm64 --with-multilib-list=3Dm32,m64,mx32 --enable-multilib --wit=
+h-tune=3Dgeneric --enable-offload-targets=3Dnvptx-none=3D/build/gcc-13-fG75=
+Ri/gcc-13-13.3.0/debian/tmp-nvptx/usr,amdgcn-amdhsa=3D/build/gcc-13-fG75Ri/=
+gcc-13-13.3.0/debian/tmp-gcn/usr --enable-offload-defaulted --without-cuda-=
+driver --enable-checking=3Drelease --build=3Dx86_64-linux-gnu --host=3Dx86_=
+64-linux-gnu --target=3Dx86_64-linux-gnu --with-build-config=3Dbootstrap-lt=
+o-lean --enable-link-serialization=3D2
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)=20
 
-Best regards,
-Mykola
+In Andrew's first reply speculative hardening was mentioned, if it matters
+this is included as a boot parameter: spec-ctrl=3Dno-xen,gds-mit=3D0
 
->
-> >      uint32_t val =3D 0;
-> >      unsigned int i;
-> >
-> > -    ASSERT(intid < VGIC_NR_SGIS);
-> > +    ASSERT(intid + len <=3D VGIC_NR_SGIS);
-> >
-> >      for ( i =3D 0; i < len; i++ )
-> >      {
-> > @@ -205,11 +205,11 @@ static void vgic_mmio_write_sgipendc(struct vcpu =
-*vcpu,
-> >                                       paddr_t addr, unsigned int len,
-> >                                       unsigned long val)
-> >  {
-> > -    uint32_t intid =3D VGIC_ADDR_TO_INTID(addr, 8);
-> > +    uint32_t intid =3D addr & 0x0fU;
-> >      unsigned int i;
-> >      unsigned long flags;
-> >
-> > -    ASSERT(intid < VGIC_NR_SGIS);
-> > +    ASSERT(intid + len <=3D VGIC_NR_SGIS);
-> >
-> >      for ( i =3D 0; i < len; i++ )
-> >      {
-> > @@ -230,11 +230,11 @@ static void vgic_mmio_write_sgipends(struct vcpu =
-*vcpu,
-> >                                       paddr_t addr, unsigned int len,
-> >                                       unsigned long val)
-> >  {
-> > -    uint32_t intid =3D VGIC_ADDR_TO_INTID(addr, 8);
-> > +    uint32_t intid =3D addr & 0x0fU;
-> >      unsigned int i;
-> >      unsigned long flags;
-> >
-> > -    ASSERT(intid < VGIC_NR_SGIS);
-> > +    ASSERT(intid + len <=3D VGIC_NR_SGIS);
-> >
-> >      for ( i =3D 0; i < len; i++ )
-> >      {
->
+If the behaviour isn't as expected and you'd like more information from
+this environment please let me know.
+
+James
 
