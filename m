@@ -2,49 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46967606A680
-	for <xen-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B6E606A330
+	for <xen-devel@archiver.kernel.org>; Fri,  4 Dec 2026 15:17:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=DQcTHMEo
-Received: from list by lists.xenproject.org with outflank-mailman.1514512.1705559 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=rVtMj6vE
+Received: from list by lists.xenproject.org with outflank-mailman.1514570.1705582 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZUeY-0008Ug-W7; Fri, 04 Dec 2026 14:52:50 +0000
+	id 1xZV26-0004Gd-Q7; Fri, 04 Dec 2026 15:17:10 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1514512.1705559; Fri, 04 Dec 2026 14:52:50 +0000
+Received: by outflank-mailman (output) from mailman id 1514570.1705582; Fri, 04 Dec 2026 15:17:10 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZUeY-0008UZ-Sr; Fri, 04 Dec 2026 14:52:50 +0000
-Received: by outflank-mailman (input) for mailman id 1514512;
- Fri, 04 Dec 2026 14:52:49 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xZV26-0004GW-NV; Fri, 04 Dec 2026 15:17:10 +0000
+Received: by outflank-mailman (input) for mailman id 1514570;
+ Fri, 04 Dec 2026 15:17:10 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2418b1a65000feca@swg.vates.tech>)
- id 1xZUeX-0008UT-AZ
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 14:52:49 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a241a162f6000feca@swg.vates.tech>)
+ id 1xZV25-0004GQ-Uh
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 15:17:10 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZUeW-008K0Y-E7
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 15:52:48 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xZV25-002IE9-83
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 16:17:09 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2418b1a65000feca@swg.vates.tech>)
- id 6b12d3c0-8faa-0a2a0a5109dd-0a2a4504acfe-0
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 15:52:48 +0100
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a241a162f6000feca@swg.vates.tech>)
+ id 6b12d972-2eae-0a2a0a5409dd-0a2a4503c7ca-10
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 16:17:09 +0100
 Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2418b1a65000feca@swg.vates.tech>)
- id 6b12d3c0-b57f-0a2a45040019-b9ff1c22a4fd-3
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 15:52:48 +0100
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a241a162f6000feca@swg.vates.tech>)
+ id 6b12d974-fae8-0a2a45030019-b9ff1c2294cb-3
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 16:17:09 +0100
 Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
  by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a2418b1a65000feca.005 for <xen-devel@lists.xenproject.org>
+ 1a241a162f6000feca.006 for <xen-devel@lists.xenproject.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 04 Dec 2026 14:52:45 +0000
-Received: from julian.home (82-67-211-29.subs.proxad.net [82.67.211.29])
- (Authenticated sender: julian.vetter@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id B25D28343A;
- Fri,  4 Dec 2026 15:52:43 +0100 (CET)
+ Fri, 04 Dec 2026 15:17:05 +0000
+Received: from leducb.local (213.40.31.93.rev.sfr.net [93.31.40.213])
+ (Authenticated sender: baptiste.le-duc)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 567FA820BF;
+ Fri,  4 Dec 2026 16:17:04 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,185 +53,348 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Feedback-ID"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=Sw0R0F1wluuW+wnAd19vAGmiGBG/3J0UTFdfjr71o1M=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:feedback-id;
- b=DQcTHMEoc3iHYBorYOu/9scevaaSFzKxCHy2w88F+Fdt0ZDoxt9mftADQNB5G0wtUVJlEmfi6
- Z+QaZILz7FUBdPm5/S0ueC3t5XU9C8clqOQ8XO7rVPxBaqdjS9SsSuIZLyEmihLxPdA+hvmyyG9
- 7c2D9HXASmWBgWnu9n44Z2/kHbBwBd/8YkcO5lM+f85esyswD0cqaZyMGRAqGRxmC/bU18mOlUj
- SIoYcjEHKSQStxSLJyNpYnEJymn5MVg7G/gd5iVf9WsuA5S/AxJfggpKaxsqM5MOHZPxiO2inZv
- wc+qmq6Y6md2XSkXsTpFn21/XHTEHVcNSHq4bNNDrLKg==
-X-Zone-Loop: 19f4ffe29d3ecaa76122ea8ad0674f200984bfb22470
+ q=dns/txt; s=selector1; bh=jWFOJqqPCjREukVnDyipU3OF9NhHnXvLT6p6DJfsIlM=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
+ b=rVtMj6vElmwglzCJp4+/sgeyzwrStkFjOqi24ZxJFYs+RWAF0t3Rc+NJbFptiNhvq79smvf/J
+ uHz/MSuJ1FmeZ0X+HDeAIFDxH0KHMoAfzUfIyNw8WsfE7mf7sUY03FOPGK85u8pJZ3ovExlXxJX
+ AuQvAvqhKHQNHsBg31sMRMm38LUfCELEiQOM4DgA0rQum59yQT7cfu7/TNKAX3KNJXPajJQ9dnp
+ g/yESX5rTFM+FdGyzgENxkJZJmOgUAPXnRBfKqOdQW+/aNHF1O02lstemXI7v8MHVG9vQKzwfcU
+ 9BTIscaSZsZppzFwTo52T8SCKA7jkRSCMqydeWYrTraw==
+X-Zone-Loop: ad1acef07e43a2d096118073fd44fef62efc66233634
 x-campaign-type: default
-x-transaction-id: 8d7928d7-995e-4c28-afde-78a695a631ed
-x-swg-uid: 01-56e5dd60-ec3c-4786-8056-e6ea21756211
+x-transaction-id: c5608859-b8b1-4a67-b768-32186bc71170
+x-swg-uid: 01-5d17f0b9-a15a-4303-ba9c-e86223909b3d
 X-Mailer: Sweego
 Message-ID:
- <1796395965.8631fc262581453bbf619ec5b2062170.1a2418b1a65000feca@vates.tech>
-x-swg-bid: 1796395965.8631fc262581453bbf619ec5b2062170.1a2418b1a65000feca
+ <1796397425.8631fc262581453bbf619ec5b2062170.1a241a162f6000feca@vates.tech>
+x-swg-bid: 1796397425.8631fc262581453bbf619ec5b2062170.1a241a162f6000feca
 Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
 x-campaign-id: default
 x-client-id: 8631fc262581453bbf619ec5b2062170
-From: Julian Vetter <julian.vetter@vates.tech>
-To: xen-devel@lists.xenproject.org
-Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
-	Community Manager <community.manager@xenproject.org>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Michal Orzel <michal.orzel@amd.com>,
-	Jan Beulich <jbeulich@suse.com>,
-	Julien Grall <julien@xen.org>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Julian Vetter <julian.vetter@vates.tech>
-Subject: [PATCH] build: drop the top-level uninstall target
-Date: Fri,  4 Dec 2026 15:52:23 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.3e8.44b938b165c96e6a.1a2418b1766.4f51ecd747582216=-"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 09/42] xen/riscv: implement virtual APLIC MMIO
+ emulation
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: xen-devel@lists.xenproject.org, 
+ Romain Caritey <Romain.Caritey@microchip.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ Connor Davis <connojdavis@gmail.com>, 
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
+ Julien Grall <julien@xen.org>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+ Stefano Stabellini <sstabellini@kernel.org>
+In-Reply-To: <9e6fbb0f0b4f5584ba7c71f4a84b726749267041.1794562488.git.oleksii.kurochko@gmail.com>
+References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
+ <9e6fbb0f0b4f5584ba7c71f4a84b726749267041.1794562488.git.oleksii.kurochko@gmail.com>
+Date: Fri, 04 Dec 2026 16:17:02 +0100
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796397423; l=11800;
+ i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
+ bh=SjJGadDQ91/sU5iRp4XVLh8mnw1j8zTS42rLaj+lsjY=;
+ b=qTToZ4yZNM4xQKRrIt/2Y6K7aSjoFyenyoEjmbe0CD9WUk4wC5FB/aJt0AA8H4mmSyRy6WSjj
+ bUXDYIse6VqDjfBdnm26K2zf7dRC8sdrYL5fFsbCVDvstzNwpwXrRtY
+X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
+ pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
 X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796395964262
-X-purgate-ID: tlsNG-ebf023/1796395968-528C9B50-712877FE/0/0
+X-Bm-Transport-Timestamp: 1796397424610
+X-purgate-ID: tlsNG-33051d/1796397429-758824E9-536138A6/0/0
 X-purgate-type: clean
-X-purgate-size: 4750
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 11800
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.3e8.44b938b165c96e6a.1a2418b1766.4f51ecd747582216=-
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+> [ ... 242 lines skipped ... ]
+> +/*
+> + * v->processor can't be used here: during a migration it names the new pCPU
+> + * before the interrupt file is moved there. The caller has to hold
+> + * vsfile_lock until the result is written to the h/w.
+> + */
+I think this is a leftover from your reordering, as we don't have any
+migration yet. ...
+> +uint32_t aplic_msi_target_gen(const struct vcpu *v, uint32_t base_val)
+> +{
+> +    const struct vimsic_state *vimsic_state = v->arch.vimsic_state;
+> +    unsigned int guest_id = vcpu_guest_file_id(v);
+> +    unsigned long hart_index;
+> +
+> +    ASSERT(rw_is_locked(&vimsic_state->vsfile_lock));
+... same here.
+> +    ASSERT(vimsic_state->vsfile_cpu < NR_CPUS);
+What about having an inline helper for that, e.g. in asm/imsic.h next to
+vsfile_cpu:
 
-'make uninstall' recurses into hand-written uninstall rules in every
-subsystem=2E Nothing keeps them in sync with the install rules and nothing
-tests them automatically, so they keep breaking, e=2Eg=2E b26ac39144
-("tools/ocaml: Add an uninstall target to the bindings test")=2E
+static inline bool imsic_is_hw_vsfile(unsigned int vsfile_cpu)
+{
+    return vsfile_cpu < NR_CPUS;
+}
 
-Distributions package Xen from DESTDIR and remove it with their package
-manager, and the tree already has the debball and rpmball targets for the
-same purpose=2E So, make 'make uninstall' print a message pointing at them=
-,
-and fail=2E List debball and rpmball in 'make help' instead=2E
+By the end of the series, the same check is open-coded in several places.
+It would best come with "xen/riscv: introduce per-vCPU IMSIC state",
+which adds vsfile_cpu.
+> [ ... 9 lines skipped ... ]
+> +uint32_t aplic_hw_read_reg(unsigned int offset)
+> +{
+> +    unsigned long flags;
+> +    uint32_t val;
+> +
+> +    ASSERT((offset < aplic.size) && IS_ALIGNED(offset, sizeof(uint32_t)));
+Nit(style): the parentheses around offset < aplic.size aren't needed.
 
-The per-subsystem uninstall rules are no longer reachable from the
-top-level Makefile, and can be removed separately=2E
+> [ ... 7 lines skipped ... ]
+> +void aplic_hw_write_reg(unsigned int offset, uint32_t value)
+> +{
+> +    unsigned long flags;
+> +
+> +    ASSERT((offset < aplic.size) && IS_ALIGNED(offset, sizeof(uint32_t)));
+Nit(style): same here.
+> [ ... 148 lines skipped ... ]
+> +/*
+> + * Only a h/w source of a domain, one a h/w IRQ is routed to (see
+> + * vintc.hw_irqs), may be accessed in the h/w. A virtual source has nothing
+> + * there: until its state is emulated, it reads as zero and ignores writes,
+> + * like a source not assigned to the domain.
+> + */
+>
+Nit: I think this comment could be shorter and clearer. What about:
 
-Suggested-by: Andrew Cooper <andrew=2Ecooper3@citrix=2Ecom>
-Signed-off-by: Julian Vetter <julian=2Evetter@vates=2Etech>
----
-This follows a discussion with Andrew on the "tools/ocaml: Add an
-uninstall target to the bindings test" patch, where he suggested
-dropping the uninstall targets altogether, as they are in a perpetual
-state of broken=2E This patch only changes the top-level Makefile=2E The
-per-subsystem uninstall rules can then be removed in follow-up patches=2E
+/*
+ * Only sources with a h/w IRQ routed to the domain (see vintc.hw_irqs) are
+ * backed by the h/w. Virtual sources aren't emulated yet: they read as zero
+ * and ignore writes, like sources not assigned to the domain.
+ */
 
-If anyone has objections, or still relies on 'make uninstall', please shou=
-t
-and we can work out an alternative=2E
----
- CHANGELOG=2Emd |  2 ++
- Makefile     | 34 +++++++++-------------------------
- 2 files changed, 11 insertions(+), 25 deletions(-)
+> [ ... 9 lines skipped ... ]
+Nit: I think this comment could be clearer. What about:
 
-diff --git a/CHANGELOG=2Emd b/CHANGELOG=2Emd
-index 8776bed88b=2E=2Edb6774a14f 100644
---- a/CHANGELOG=2Emd
-+++ b/CHANGELOG=2Emd
-@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepac=
-hangelog=2Ecom/en/1=2E0=2E0/)
-    - R-Car Gen5 PCI host controller support=2E
-=20
- ### Removed
-+ - The top-level 'make uninstall' target, as it isn't tested automaticall=
-y
-+   and keeps breaking=2E  Use the debball or rpmball targets instead=2E
-  - On Arm:
-    - XEN_DOMCTL_CONFIG_GIC_NATIVE has been removed=2E Toolstacks must now
-      explicitly request GIC_V2 or GIC_V3 when creating a domain=2E
-diff --git a/Makefile b/Makefile
-index ea432e21b0=2E=2E0751d76c24 100644
---- a/Makefile
-+++ b/Makefile
-@@ -10,7 +10,6 @@ all: dist
- SUBSYSTEMS?=3Dxen tools stubdom docs
- TARGS_DIST=3D$(patsubst %, dist-%, $(SUBSYSTEMS))
- TARGS_INSTALL=3D$(patsubst %, install-%, $(SUBSYSTEMS))
--TARGS_UNINSTALL=3D$(patsubst %, uninstall-%, $(SUBSYSTEMS))
- TARGS_BUILD=3D$(patsubst %, build-%, $(SUBSYSTEMS))
- TARGS_CLEAN=3D$(patsubst %, clean-%, $(SUBSYSTEMS))
- TARGS_DISTCLEAN=3D$(patsubst %, distclean-%, $(SUBSYSTEMS))
-@@ -295,38 +294,23 @@ help:
- 	@echo '                          local downloaded files'
- 	@echo '  subtree-force-update  - Call *-force-update on all git subtrees=
- (qemu, seabios, ovmf)'
- 	@echo ''
--	@echo 'Miscellaneous targets:'
--	@echo '  uninstall             - attempt to remove installed Xen tools'
--	@echo '                          (use with extreme care!)'
--	@echo
- 	@echo 'Package targets:'
-+	@echo '  debball               - package a dist build as a =2Edeb, for e=
-asy removal'
-+	@echo '  rpmball               - package a dist build as a =2Erpm, for e=
-asy removal'
- 	@echo '  src-tarball-release   - make a source tarball with xen and qemu=
- tagged with a release'
- 	@echo '  src-tarball           - make a source tarball with xen and qemu=
- tagged with git describe'
- 	@echo
- 	@echo 'Environment:'
- 	@echo '  [ this documentation is sadly not complete ]'
-=20
--# Use this target with extreme care!
--
--=2EPHONY: uninstall-xen
--uninstall-xen:
--	$(MAKE) -C xen uninstall
--
--=2EPHONY: uninstall-tools
--uninstall-tools:
--	$(MAKE) -C tools uninstall
--
--=2EPHONY: uninstall-stubdom
--uninstall-stubdom:
--	$(MAKE) -C stubdom uninstall
--
--=2EPHONY: uninstall-docs
--uninstall-docs:
--	$(MAKE) -C docs uninstall
--
-+# 'make install' can't be reliably undone=2E Install from a package inste=
-ad,
-+# which the package manager can remove cleanly=2E
- =2EPHONY: uninstall
--uninstall: D=3D$(DESTDIR)
--uninstall: uninstall-tools-public-headers $(TARGS_UNINSTALL)
-+uninstall:
-+	@echo "'make uninstall' is not supported=2E To be able to remove Xen cle=
-anly,"
-+	@echo "install it from a package, e=2Eg=2E built with 'make debball' or"
-+	@echo "'make rpmball', and remove it with the package manager=2E"
-+	@exit 1
-=20
- =2EPHONY: xenversion
- xenversion:
---=20
-2=2E53=2E0
+/*
+ * Convert a byte offset within a register group to a 32-bit index, either:
+ * - the index of a register in a SETIP/CLRIP/SETIE/CLRIE group, each one
+ *   covering 32 interrupt sources;
+ * - the source number for SOURCECFG/TARGET.
+ */
 
+> +/*
+> + * Convert a byte offset (within a SETIP/CLRIP/SETIE/CLRIE register group) to
+> + * a 32-bit word index into the hw_irqs bitmap. Each word covers 32
+> + * interrupt sources. For SOURCECFG and TARGET groups the same division also
+> + * yields the interrupt number directly, because those arrays store one 32-bit
+> + * register per source.
+> + */
+> +#define regoffset_to_word_idx(reg_val) ((reg_val) / sizeof(uint32_t))
+Also, the argument is an offset, not a register value: s/reg_val/offset/?
+> [ ... 6 lines skipped ... ]
+> +static bool vaplic_source_is_active(unsigned int irqn)
+> +{
+I would add an ASSERT(irqn) here, because with irqn == 0 this would
+silently read domaincfg instead. It would also document the
+precondition.
 
+> [ ... 13 lines skipped ... ]
+To be consistent with vaplic_target_write() and to say why the read uses
+only the shadow, I'd add a small docstring. What about:
+
+/*
+ * Emulate a read of the shadowed target[@irqn], as the h/w register holds
+ * Xen's translated value and the guest shouldn't read it.
+ */
+
+...
+> +static uint32_t vaplic_target_read(const struct domain *d, unsigned int irqn)
+> +{
+> +    struct vaplic *vaplic = to_vaplic(d);
+vaplic is only used to reach sources, so it can be const:
+
+    const struct vaplic *vaplic = to_vaplic(d);
+> [ ... 26 lines skipped ... ]
+...
+/*
+ * Emulate a write of @value to the shadowed target[@irqn] and, for a h/w
+ * source, of its translated value to the h/w register.
+ */
+
+> +/* Emulate a write of @value to target[@irqn]. */
+> +static void vaplic_target_write(const struct domain *d, unsigned int irqn,
+> +                                uint32_t value)
+> +{
+> +    struct vaplic *vaplic = to_vaplic(d);
+Same here.
+> +    struct vimsic_state *vimsic_state;
+> +    const struct vcpu *target_vcpu;
+> +    struct vaplic_source *src;
+> +    unsigned long flags;
+> +
+vaplic_is_hw_source() already rejects irqn >= nr_virqs (and irqn == 0,
+as long as bit 0 of hw_irqs is never set), so this is fine as is. But
+_read() does the bounds check explicitly while _write() relies on the
+helper. Could both use the same pattern, so a reader doesn't have to
+check the helper to know an invalid irqn is handled?
+
+Moreover, I would add a comment here, e.g.:
+
+    /* Only a h/w source is emulated so far; otherwise, ignore the write. */
+> [ ... 48 lines skipped ... ]
+> +    if ( vimsic_state->vsfile_cpu != CPU_NONE )
+> +        aplic_hw_write_reg(offsetof(struct aplic_regs, target[irqn - 1]),
+> +                           aplic_msi_target_gen(target_vcpu, value));
+So as long as there is no h/w interrupt file, the h/w target[] is not
+updated: it keeps whatever it held. In that case, the guest is free to
+setie/setipnum the source and, per AIA, "If source i is changed from
+inactive to an active mode, ... the defined subfields of target[i] obtain
+UNSPECIFIED values". That's not a value Xen chose; in practice, it's what
+the previous owner left: Xen's own hart/EIID before route_irq_to_guest(),
+or another domain's hart + guest file.
+Couldn't this lead to unattended IRQs? If so, we might want to write the
+h/w target[] register to point to something harmless, like EIID 0.
+
+> [ ... 6 lines skipped ... ]
+> +static uint32_t generate_auth_mask(const struct domain *currd,
+> +                                   unsigned int word_idx)
+Nit: nothing here needs the domain to be current, and the other helpers
+(vaplic_is_hw_source(), vaplic_target_read/write()) take a plain d. In Xen,
+currd is for a local variable caching current->domain, so s/currd/d/ here?
+> +{
+> +    unsigned int nr_words = DIV_ROUND_UP(currd->arch.vintc->nr_virqs,
+> +                                         sizeof(uint32_t) * BITS_PER_BYTE);
+Nit: sizeof(uint32_t) * BITS_PER_BYTE is open-coded twice in this function, and
+a later patch of the series introduces IRQS_PER_WORD and vaplic_nr_words() for
+exactly this. Could they be introduced here instead, so this patch already uses
+them?
+> [ ... 9 lines skipped ... ]
+> +    first_bit = array_index_nospec(word_idx, nr_words) *
+> +                sizeof(uint32_t) * BITS_PER_BYTE;
+> +
+> +    return currd->arch.vintc->hw_irqs[first_bit / BITS_PER_LONG] >>
+> +           (first_bit % BITS_PER_LONG);
+When none of the 32 sources this register covers is a h/w source of the
+domain, generate_auth_mask() returns 0, and the h/w is still accessed. I
+know it's harmless, but couldn't the callers return early when the mask
+is 0, and skip the h/w access? ...
+> [ ... 21 lines skipped ... ]
+> +    case APLIC_SOURCECFG_BASE ... APLIC_SOURCECFG_LAST:
+> +        /*
+> +         * Look at vaplic_emulate_store() for explanation why APLIC_DOMAINCFG
+> +         * is subtracted.
+> +         */
+Nit: vaplic_emulate_store() has the same remarks, "look at
+vaplic_emulate_load()". For readability, it would be better to keep all
+of these explanations in one place.
+> [ ... 71 lines skipped ... ]
+> +    case APLIC_GENMSI:
+> +    default:
+> +        gdprintk(XENLOG_WARNING, "Unhandled APLIC read at offset %#x\n",
+> +                 offset);
+> +
+> +        return false;
+
+The region is APLIC_SIZE(0), and it has holes (e.g. 0x1000-0x1bbf,
+0x2008-0x2fff). Those are reserved, i.e. read-only zero per AIA, as your own
+comment above says, and on v3 you agreed to do "read-only zeros instead of
+default". Here they abort, and with patch 15 that is domain_crash() ->
+arch_domain_shutdown() -> BUG_ON("unimplemented"), i.e. a guest takes the host
+down. It would be better to read zero / ignore writes in default:, and the same
+for the store side.
+
+> +    }
+> +
+> +    *out = aplic_hw_read_reg(offset) & auth_mask;
+... like:
+        *out = auth_mask ? (aplic_hw_read_reg(offset) & auth_mask) : 0;
+
+> [ ... 3 lines skipped ... ]
+> +static bool vaplic_emulate_store(const struct vcpu *curr, paddr_t addr,
+> +                                 uint32_t value)
+> +{
+> +    const struct domain *currd = curr->domain;
+> +    struct vaplic *vaplic = to_vaplic(currd);
+> +    unsigned int offset = addr - vaplic->regs_start;
+> +
+> +    ASSERT(curr == current);
+Nit: vaplic_emulate_load() and vaplic_emulate_store() are static and only
+called from vaplic_mmio_read() and vaplic_mmio_write(), which already
+ASSERT(curr == current). Is the ASSERT() needed again here?
+
+> [ ... 58 lines skipped ... ]
+> +        if ( !vaplic_is_hw_source(currd,
+> +                                  regoffset_to_word_idx(offset -
+> +                                                        APLIC_DOMAINCFG)) )
+> +            /* Interrupt not enabled, ignore it */
+Nit: the comment is misleading, this checks whether the source is a h/w
+source of the domain, not whether it is enabled. E.g.:
+
+    /* Only a h/w source is emulated so far. */
+
+> [ ... 9 lines skipped ... ]
+> +        unsigned int word_idx =
+> +            regoffset_to_word_idx(offset & APLIC_SETCLR_OFFSET_MASK);
+>
+Nit: offset & APLIC_SETCLR_OFFSET_MASK isn't a bounds check: it gets the
+offset of the register within its group and relies on 128-byte aligned
+bases, which isn't obvious at the call sites. As the same expression is
+repeated five times in the aplic-imsic series, what about a helper,
+something like:
+
+/*
+ * SET* and CLR* groups are 32 registers (128 bytes) each and start at 128-byte
+ * aligned bases, so the low 7 bits of an offset are the byte offset within its
+ * group. Masking them (offset % 128) drops the group base and gives the offset
+ * of the register within its group, for any SET* or CLR* group.
+ */
+static inline unsigned int setclr_regoffset(unsigned int offset)
+{
+    return offset & APLIC_SETCLR_OFFSET_MASK;
+}
+
+Then the callers become:
+
+        i = regoffset_to_word_idx(setclr_regoffset(offset));
+> [ ... 57 lines skipped ... ]
+> +    aplic_hw_write_reg(offset, value);
+> +
+> +    return true;
+> +}
+
+For sourcecfg[], this activates the h/w source without touching target[],
+whose content is then UNSPECIFIED (see above), while src->target still
+holds the guest's old value and is what the guest reads back. Rewrite the
+h/w target[] (from src->target, or EIID 0 if there's no file) under
+src->lock when a h/w source becomes active. Patch 39 keeps the same hole.
+
+> +
+>  static int __init cf_check vaplic_make_domu_dt_node(struct kernel_info *kinfo)
+>  {
+> -    struct domain *d = kinfo->bd.d;
+>      int res;
+>      void *fdt = kinfo->fdt;
+>      unsigned int msi_parent_phandle;
+>      char vaplic_name[32];
+> -    unsigned int aplic_size = APLIC_SIZE(d->max_vcpus);
+>      const __be32 reg[] = {
+>          cpu_to_be32(GUEST_APLIC_S_BASE >> 32),
+>          cpu_to_be32(GUEST_APLIC_S_BASE),
+>          cpu_to_be32(0),
+> -        cpu_to_be32(aplic_size),
+> +        cpu_to_be32(APLIC_SIZE(0)),
+>      };
+>  
+> -    BUILD_BUG_ON(APLIC_SIZE(MAX_VIRT_CPUS) > UINT_MAX);
+> -
+This hunk isn't tied to the MMIO emulation: direct delivery mode was
+never supported, so the DT has always advertised IDC structures which
+don't exist. I would move it to a separate patch, fixing the size of
+the region advertised to the guest.
 
 -- 
-Julian Vetter | Vates Hypervisor & Kernel Developer
-
-XCP-ng & Xen Orch=
-estra - Vates solutions
-
-web: https://vates=2Etech
----=Part.3e8.44b938b165c96e6a.1a2418b1766.4f51ecd747582216=---
+Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
