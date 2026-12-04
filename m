@@ -2,49 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD5D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67B2606A32F
 	for <xen-devel@archiver.kernel.org>; Fri,  4 Dec 2026 14:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=NZkbZz3U
-Received: from list by lists.xenproject.org with outflank-mailman.1514408.1705495 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=X9gnJwlu
+Received: from list by lists.xenproject.org with outflank-mailman.1514406.1705476 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZTwA-0003yb-6Z; Fri, 04 Dec 2026 14:06:58 +0000
+	id 1xZTw8-0003Zt-PH; Fri, 04 Dec 2026 14:06:56 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1514408.1705495; Fri, 04 Dec 2026 14:06:58 +0000
+Received: by outflank-mailman (output) from mailman id 1514406.1705476; Fri, 04 Dec 2026 14:06:56 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZTwA-0003yS-2y; Fri, 04 Dec 2026 14:06:58 +0000
-Received: by outflank-mailman (input) for mailman id 1514408;
- Fri, 04 Dec 2026 14:06:56 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xZTw8-0003Zm-Mj; Fri, 04 Dec 2026 14:06:56 +0000
+Received: by outflank-mailman (input) for mailman id 1514406;
+ Fri, 04 Dec 2026 14:06:54 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a241611bbc000feca@swg.vates.tech>)
- id 1xZTw8-0003Zl-R6
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 14:06:56 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2416116b3000feca@swg.vates.tech>)
+ id 1xZTw6-0003ZZ-Nh
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 14:06:54 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZTw8-000CHl-7j
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 15:06:56 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xZTw5-007DSF-PI
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 15:06:53 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a241611bbc000feca@swg.vates.tech>)
- id 6b12c8fe-e002-0a2a0a5209dd-0a2a4506e9a4-6
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 15:06:56 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2416116b3000feca@swg.vates.tech>)
+ id 6b12c8fa-bab6-0a2a0a5309dd-0a2a4501ea1c-12
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 15:06:53 +0100
+Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a241611bbc000feca@swg.vates.tech>)
- id 6b12c8ff-195a-0a2a45060019-b9ff1c22addb-3
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 15:06:56 +0100
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2416116b3000feca@swg.vates.tech>)
+ id 6b12c8fd-5bcc-0a2a45010019-b9ff1c12b1b7-3
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 15:06:53 +0100
 Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a241611bbc000feca.004 for <xen-devel@lists.xenproject.org>
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a2416116b3000feca.004 for <xen-devel@lists.xenproject.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 04 Dec 2026 14:06:52 +0000
+ Fri, 04 Dec 2026 14:06:51 +0000
 Received: from julian.home (82-67-211-29.subs.proxad.net [82.67.211.29])
  (Authenticated sender: julian.vetter@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id 04ABD81F81;
- Fri,  4 Dec 2026 15:06:51 +0100 (CET)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 81EB981F81;
+ Fri,  4 Dec 2026 15:06:50 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -55,21 +55,21 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=ciRNInaPRjpoIg+bjGjPpDFkmd7yTfHcuPP6LpAXPBI=;
+ q=dns/txt; s=selector1; bh=u19cPvewkz3ETu5+sG5ardQOCIkzKsEEaamNFkBqxt0=;
  h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=NZkbZz3UblFdkruISzQAcmd0UP/qlKCkX599ywkIhRYH1q052FpmMBEb3HV/o3CSc1Y5gxWoG
- SnPiydrbB3GNE34FXuP+/OOZowUhGGrQGnIX351fodOAoJVP8lsjJ2xb6FdTEquffTKruipp+wY
- njVpCFZ1nJ5RneryZt5W5Hgtl/DlktVAe2+axokQLib96s562t/hK80mxFLa58h0QXk5Y1C0n2H
- huX/jumHKC/zYBENTQ1oZ1xTJ2ieWfjG9Jr9dLRqe9abUE5YPCBLKQ1y+kOSfBC/hxwZQtfjbp1
- U08jXcwLrqfaCem9XIJ2vKSLdPfcRBDygJqjEQPfqilA==
-X-Zone-Loop: 16a8ba4320de3369890aa8babe33a9a7b9ad39c5278f
+ b=X9gnJwlugSjn/sZHzsQ+mc6hxwCqp6h6ILrQEdp3NC5/mXDLWSyl3CbuqstwaCggxrUATOqyA
+ QtUUA254Tp33qL8Jaj4CNWN98pyf5CWVzFA3MqOcHvw+ua60zIyTLZ2d6cBtkxZMCxitjBX42MQ
+ xzIM2TrD1vynQzXkcAc9Npm4R6gkAquoPP0/fEJAgmOdRmBdXhl88yq2uwjvqqNjVdAJMiP7q2y
+ DpgsTM5gaoVnwOydOxq18WXKnJ4jKw4gRE3kYsqFR43MciaKsqrZIlF43QQUJZ45l60M8TpTkqc
+ TFjsw3TJeh7CQicMbJi3W9MCSPCiZXVFKI10Lk5m3S3Q==
+X-Zone-Loop: 7435bd47015433fbddfc0472f8d78e2c79b6cf4c69e9
 x-campaign-type: default
-x-transaction-id: 3ff64a1f-7bd2-480f-9298-db2c7fddedd2
-x-swg-uid: 01-921962fb-40f9-42fd-b4f2-54d45e985a0b
+x-transaction-id: d1a00763-6ab6-4a38-afeb-5c1cb73e02b2
+x-swg-uid: 01-af353359-97a4-4c94-970b-5db8727513af
 X-Mailer: Sweego
 Message-ID:
- <1796393212.8631fc262581453bbf619ec5b2062170.1a241611bbc000feca@vates.tech>
-x-swg-bid: 1796393212.8631fc262581453bbf619ec5b2062170.1a241611bbc000feca
+ <1796393211.8631fc262581453bbf619ec5b2062170.1a2416116b3000feca@vates.tech>
+x-swg-bid: 1796393211.8631fc262581453bbf619ec5b2062170.1a2416116b3000feca
 Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
 x-campaign-id: default
 x-client-id: 8631fc262581453bbf619ec5b2062170
@@ -82,19 +82,19 @@ Cc: Doug Goldstein <cardoe@cardoe.com>,
 	Guillaume Thouvenin <guillaume.thouvenin@vates.tech>,
 	Anthony PERARD <anthony.perard@vates.tech>,
 	Julian Vetter <julian.vetter@vates.tech>
-Subject: [PATCH v2 3/9] tools/ocaml: check domain_getinfolist in the bindings test
-Date: Fri,  4 Dec 2026 15:06:38 +0100
+Subject: [PATCH v2 1/9] tools/ocaml: add block checks to the bindings test
+Date: Fri,  4 Dec 2026 15:06:36 +0100
 In-Reply-To: <1796392818.8631fc262581453bbf619ec5b2062170.1a2415b17da000feca@vates.tech>
 References: <1796392818.8631fc262581453bbf619ec5b2062170.1a2415b17da000feca@vates.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.3db.197d86eaba635007.1a2416119f8.44da870e3b124168=-"
+Content-Type: multipart/alternative; boundary="-=Part.3d9.ada0a671189a9ed2.1a241611432.98dd1b4fb364eeb7=-"
 X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796393212408
-X-purgate-ID: tlsNG-16d1c6/1796393216-F460277B-70274F70/0/0
+X-Bm-Transport-Timestamp: 1796393210930
+X-purgate-ID: tlsNG-d62444/1796393213-4E9475FD-BDC55B7A/0/0
 X-purgate-type: clean
-X-purgate-size: 3834
+X-purgate-size: 3340
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -103,102 +103,100 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.3db.197d86eaba635007.1a2416119f8.44da870e3b124168=-
+---=Part.3d9.ada0a671189a9ed2.1a241611432.98dd1b4fb364eeb7=-
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Call domain_getinfolist() and check the domaininfo record of each
-domain, including the arch_config variant, i=2Ee=2E the
-xen_arm_arch_domainconfig record, or the xen_x86_arch_domainconfig
-record and its flag lists=2E Also print every field=2E
+The Xenctrl C stubs build OCaml values by hand, and nothing checks that
+the blocks they allocate match the types declared in xenctrl=2Emli=2E A
+mismatch, e=2Eg=2E a record or variant argument with a different number of
+fields, isn't caught at build time=2E
+
+So, add helpers to test-ocaml-bindings that check the tag and size of a
+block, and that a value is one of the constant constructors of a
+variant, and check the version record with them=2E Also, count the
+failures, report Xenctrl=2EError per test instead of aborting, and exit
+with an error if any check failed=2E
+
+OCaml values don't carry their type at run time, so the expected sizes
+are written down by hand and have to be updated together with
+xenctrl=2Emli=2E
 
 Signed-off-by: Julian Vetter <julian=2Evetter@vates=2Etech>
 ---
 Changes in v2:
-- New patch split out of the v1 patch
+- Split out of the v1 patch
+- Open Xenctrl, to remove the Xenctrl=2E prefixes
 ---
- tools/ocaml/tests/bindings/main=2Eml | 50 ++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ tools/ocaml/tests/bindings/main=2Eml | 41 +++++++++++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 3 deletions(-)
 
 diff --git a/tools/ocaml/tests/bindings/main=2Eml b/tools/ocaml/tests/bind=
 ings/main=2Eml
-index f4ebb2b1e2=2E=2E9c85829275 100644
+index 785837e270=2E=2E3302a7f054 100644
 --- a/tools/ocaml/tests/bindings/main=2Eml
 +++ b/tools/ocaml/tests/bindings/main=2Eml
-@@ -27,6 +27,12 @@ let check_enum name v ~nr =3D
-     fail "%s: not one of the %d constructors" name nr;
-   ok
+@@ -1,19 +1,54 @@
+ open Printf
++open Xenctrl
 =20
-+(* XEN_DOMCTL_CONFIG_GIC_* *)
-+let string_of_gic_version =3D function
-+  | 1 -> "GICv2"
-+  | 2 -> "GICv3"
-+  | v -> fail "unknown gic_version %d" v; "unknown"
+-let xch =3D Xenctrl=2Einterface_open ()
++let xch =3D interface_open ()
 +
- let string_of_cap_flag =3D function
-   | CAP_HVM -> "hvm"
-   | CAP_PV -> "pv"
-@@ -71,6 +77,49 @@ let test_physinfo () =3D
-     check_block "arch_capabilities" a ~tag:1 ~size:1;
-     printf "  x86: %d arch capability flags\n" (List=2Elength flags)
++let nr_failures =3D ref 0
++
++let fail fmt =3D
++  ksprintf (fun s -> incr nr_failures; printf "  Fail: %s\n%!" s) fmt
++
++(* Check that [v] is a block with the given tag and number of fields=2E *=
+)
++let check_block name v ~tag ~size =3D
++  let r =3D Obj=2Erepr v in
++  if Obj=2Eis_int r then
++    fail "%s: immediate value, expected a block" name
++  else if Obj=2Etag r <> tag || Obj=2Esize r <> size then
++    fail "%s: tag %d, size %d, expected tag %d, size %d"
++      name (Obj=2Etag r) (Obj=2Esize r) tag size
++
++let check_record name v ~size =3D check_block name v ~tag:0 ~size
++
++(* Check that [v] is one of the [nr] constant constructors of a variant=
+=2E *)
++let check_enum name v ~nr =3D
++  let r =3D Obj=2Erepr v in
++  let ok =3D Obj=2Eis_int r && (Obj=2Eobj r : int) >=3D 0 && (Obj=2Eobj r=
+ : int) < nr in
++  if not ok then
++    fail "%s: not one of the %d constructors" name nr;
++  ok
 =20
-+let test_domain_getinfolist () =3D
-+  printf "Test domain_getinfolist\n";
-+
-+  let doms =3D domain_getinfolist xch 0 in
-+  if doms =3D [] then fail "no domains, expected at least d0";
-+
-+  let check_dom (d : domaininfo) =3D
-+    let name =3D sprintf "d%d" d=2Edomid in
-+
-+    check_record name d ~size:17;
-+    if Array=2Elength d=2Ehandle <> 16 then
-+      fail "%s: handle has %d bytes, expected 16"
-+        name (Array=2Elength d=2Ehandle);
-+
-+    printf "  %s: dying %b, shutdown %b (code %d), paused %b, blocked %b,=
- running %b, hvm %b\n"
-+      name d=2Edying d=2Eshutdown d=2Eshutdown_code
-+      d=2Epaused d=2Eblocked d=2Erunning d=2Ehvm_guest;
-+    printf "  %s: pages %nd/%nd, shared_info_frame %Ld, cpu_time %Ld\n"
-+      name d=2Etotal_memory_pages d=2Emax_memory_pages
-+      d=2Eshared_info_frame d=2Ecpu_time;
-+    printf "  %s: vcpus %d (max id %d), ssidref %ld\n"
-+      name d=2Enr_online_vcpus d=2Emax_vcpu_id d=2Essidref;
-+
-+    match d=2Earch_config with
-+    | ARM arm as a ->
-+      check_block (name ^ " arch_config") a ~tag:0 ~size:1;
-+      check_record (name ^ " xen_arm_arch_domainconfig") arm ~size:2;
-+      printf "  %s: ARM %s, nr_spis %d\n" name
-+        (string_of_gic_version arm=2Egic_version) arm=2Enr_spis
-+    | X86 x86 as a ->
-+      check_block (name ^ " arch_config") a ~tag:1 ~size:1;
-+      check_record (name ^ " xen_x86_arch_domainconfig") x86 ~size:2;
-+      List=2Eiter (fun f -> ignore (check_enum (name ^ " emulation flag")=
- f ~nr:11))
-+        x86=2Eemulation_flags;
-+      List=2Eiter (fun f -> ignore (check_enum (name ^ " misc flag") f ~n=
-r:1))
-+        x86=2Emisc_flags;
-+      printf "  %s: x86, %d emulation flags, %d misc flags\n" name
-+        (List=2Elength x86=2Eemulation_flags)
-+        (List=2Elength x86=2Emisc_flags)
-+  in
-+
-+  List=2Eiter check_dom doms
-+
- let run name f =3D
-   try f () with
-   | Xenctrl=2EError e -> fail "%s: Xenctrl=2EError %s" name e
-@@ -81,6 +130,7 @@ let () =3D
+ let test_xenversion () =3D
+-  let ver =3D Xenctrl=2Eversion xch in
++  let ver =3D version xch in
++  check_record "version" ver ~size:3;
+   printf "Xen version: %d=2E%d%s\n" ver=2Emajor ver=2Eminor ver=2Eextra
 =20
-   run "version" test_xenversion;
-   run "physinfo" test_physinfo;
-+  run "domain_getinfolist" test_domain_getinfolist;
++let run name f =3D
++  try f () with
++  | Xenctrl=2EError e -> fail "%s: Xenctrl=2EError %s" name e
++
+=20
+ let () =3D
+   printf "Test Ocaml Bindings\n%!";
+=20
+-  test_xenversion ();
++  run "version" test_xenversion;
 =20
    printf "Starting GC=2Ecompact()\n%!";
    Gc=2Ecompact ();
+   printf "GC done\n";
+=20
++  if !nr_failures > 0 then begin
++    printf "%d failures\n" !nr_failures;
++    exit 1
++  end;
++
+   ()
 --=20
 2=2E53=2E0
 
@@ -211,5 +209,5 @@ XCP-ng & Xen Orch=
 estra - Vates solutions
 
 web: https://vates=2Etech
----=Part.3db.197d86eaba635007.1a2416119f8.44da870e3b124168=---
+---=Part.3d9.ada0a671189a9ed2.1a241611432.98dd1b4fb364eeb7=---
 
