@@ -2,49 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7502E606A322
-	for <xen-devel@archiver.kernel.org>; Fri,  4 Dec 2026 10:59:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9298F606A334
+	for <xen-devel@archiver.kernel.org>; Fri,  4 Dec 2026 11:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=ox5Ve6f5
-Received: from list by lists.xenproject.org with outflank-mailman.1514092.1705424 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=google header.b=O91pozH6
+Received: from list by lists.xenproject.org with outflank-mailman.1514112.1705431 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZR06-0005Wl-PU; Fri, 04 Dec 2026 10:58:50 +0000
+	id 1xZR3O-000765-57; Fri, 04 Dec 2026 11:02:14 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1514092.1705424; Fri, 04 Dec 2026 10:58:50 +0000
+Received: by outflank-mailman (output) from mailman id 1514112.1705431; Fri, 04 Dec 2026 11:02:14 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZR06-0005We-Lf; Fri, 04 Dec 2026 10:58:50 +0000
-Received: by outflank-mailman (input) for mailman id 1514092;
- Fri, 04 Dec 2026 10:58:49 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a240b4dc5a0003875@swg.vates.tech>)
- id 1xZR05-0005WY-43
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 10:58:49 +0000
+	id 1xZR3O-00075x-2L; Fri, 04 Dec 2026 11:02:14 +0000
+Received: by outflank-mailman (input) for mailman id 1514112;
+ Fri, 04 Dec 2026 11:02:12 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <andrew.cooper3@citrix.com>) id 1xZR3M-00075r-Ql
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 11:02:12 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZR04-000ERI-Gz
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 11:58:48 +0100
-Received: from [10.42.69.11] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a240b4dc5a0003875@swg.vates.tech>)
- id 6b129cdf-e002-0a2a0a5209dd-0a2a450b968a-18
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 11:58:48 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a240b4dc5a0003875@swg.vates.tech>)
- id 6b129ce8-b7e8-0a2a450b0019-b9ff1c228939-3
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 11:58:48 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a240b4dc5a0003875.001 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 04 Dec 2026 10:58:44 +0000
-Received: from [192.168.31.249] (213.40.31.93.rev.sfr.net [93.31.40.213])
- (Authenticated sender: baptiste.le-duc)
- by mail2.vates.fr (Postfix) with ESMTPSA id 9599882279
- for <xen-devel@lists.xenproject.org>; Fri,  4 Dec 2026 11:58:43 +0100 (CET)
+ id 1xZR3M-000SGS-2u
+ for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 12:02:12 +0100
+Received: from [10.42.69.7] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <andrew.cooper3@citrix.com>)
+ id 6b129db1-8faa-0a2a0a5109dd-0a2a4507947c-14
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 12:02:12 +0100
+Received: from [209.85.221.53] (helo=mail-wr1-f53.google.com)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <andrew.cooper3@citrix.com>)
+ id 6b129db3-b4ea-0a2a45070019-d155dd35c593-3
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 12:02:11 +0100
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4c8fef0a906so465718f8f.1
+ for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 03:02:11 -0800 (PST)
+Received: from localhost.localdomain (host-78-146-248-75.as13285.net.
+ [78.146.248.75]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d17302b0c9sm4625725f8f.28.2026.12.04.03.02.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 03:02:09 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,104 +50,139 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=bGU+Vj/38LboKADjE9mFCQlnHz7GB7QGb8VTMQnF/Vw=;
- h=from:subject:date:message-id:to:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
- b=ox5Ve6f5UTT85Lv/8Mzu4St7NevZezQU10wocRSVFxUfJ59WX7Nt6edkbG/BYXv3LUhtlZteW
- 0HZpvpooryKaQYMru8BbTsHpERvoBfS8P0i4ZK0Y2b/0Vzs1oeZGBgapyPE8TaMwCSbORFnWnHU
- lJFsApyMyYmY3QqXiSKV4Itl1XvQz6PxPwGmOF0B9Kn4acdF+oPQuOpxahEcV+eFxXZ0YxBfIAx
- LnUKkUpNzWHMVIgpYO52GOWt3COkeBu8KH3H4/+waLE7lR9kMwj60tcyK2cKic5yLw6zV8Qks2X
- T0YK0/e2EJTe5AAC91H76gFhGm2ocvYSV9cT3D22MxUA==
-X-Zone-Loop: dba5c63fa7641c8e53018a555f80c4e11ac15b8fc96f
-x-campaign-type: default
-x-transaction-id: 55e94690-d31c-4b95-82be-34bfe2e2997f
-x-swg-uid: 01-e74e033a-3c60-46df-8175-9691f83cfeb9
-X-Mailer: Sweego
-Message-ID:
- <1796381924.8631fc262581453bbf619ec5b2062170.1a240b4dc5a0003875@vates.tech>
-x-swg-bid: 1796381924.8631fc262581453bbf619ec5b2062170.1a240b4dc5a0003875
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Fri, 4 Dec 2026 11:58:43 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=citrix.com header.i="@citrix.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=citrix.com; s=google; t=1796382131; x=1796986931; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Erjd97wSE5zj2aIikBdrdyoplL5eY8eV9LlDFjX5Cvo=;
+        b=O91pozH6sSoZvLTgsvMSWS/PpHQUpKInDg+7lyijGb5Yr/TWPcj9SuZ4yL7PLxPYLI
+         K3HrQMECEVsEiqAoiT1m6yU3bJ+58s8gcEKtlEu6HurxDsMMsUc1gUlyKPgL1Cm6Vzy7
+         Sq8IcuL6R0X3l2bb+akza7oFMYh1F46IO8zpU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796382131; x=1796986931;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Erjd97wSE5zj2aIikBdrdyoplL5eY8eV9LlDFjX5Cvo=;
+        b=nTLdSlcmj+4RwzlHR4iA4A9HQ23IZS1/DJCs3HkG0ZTjeoDgLEyTBVxENGe8+9MGMY
+         nea8wf6yWaPHnpq9r+X57CtxGM+rmrmi6kDAC8w484eUBfUjgvZ69RiIs+TDy5Og9s4Y
+         AXiZZWg8bvZHAQgvbUKHFMzl3jVl0OfE+FK5d8I/Hq0YnDNXYbozwcJ7uN/IwTKcFzvm
+         qxQmS6bmP17MhNNOz8NF9aalD5XQGLBt09u0QC6Yg0R31BkX2IzesSEq6oKZqkKGh4Wi
+         9TA0UzfPB8veR8dcFcmR9zKKbqKbVxta9hXYpM7PONgVKehkUQdf3B4ecFJ1OFCqK38X
+         QghA==
+X-Gm-Message-State: APuU4Z9K4F3iWnuHoGwRFvVkymAzO9C0a9Su1YgLYxWXCXLmsB4EZIyl
+	EDDS1L8XSogrHT9ei+GqR4D05NrTDNamF2IYpQ1Le+MN/V3Bfjzt1OTY90lxL6irjN9glESsqwy
+	MMJNL
+X-Gm-Gg: AZFdTZfvlAytGElTgNC79JCbLu3QMAEwpCIrbMSLtPwu9Cc4+Oor77F+inCBDfRexor
+	XQ3BmFDXWOSZVTvfS7bivMQhWXOMiuX2GeYAW9LSToC+p7vUDIr4yV833b+0Pt/JPqcwyoJNHSa
+	62aP6LPZs57NueG1D6C/VMy/gIMCzE2sV3N1anQjroJeDtmIaweIUhV2TYn4Ix/1KU34a9fhBC5
+	7Ja2iik/rLm8qkUW9C/VNvNYJ5BiQJK7FF15jiz/l1p+YPgWdXXaTeZvWFo3PDU48gRPM75fVlp
+	3H1w5Ay8gWKzYgEOiVyqTman1vK5xaTLMvM6R51mkCdIZVecmgkrHJHC2FriubuhT40DIMWfX6Y
+	CAPapc7qOYRlU0381vEIlYkPpgWRDncnXV9M0aS3muNkBCBAP6T7yQcN9qTjwSglmXHu+ARrD5a
+	IObrLqM4UOh/usuEaC/9lNWQGpQBo7hjrBlLWAyMpgulnAH6GG3ryXalDKApzEurOFAa9S8DaXc
+	64L8jsXrD7sOjRYOk7VrduDVzoBBEbjmZtSilr367EYH3Cdp4dav8zt39UK1p16x8uLIrt0CuD5
+	R2nHvMV01fWU3SeqiQwRn8Pz//HdMD0eww8ibMPNuESRnF0jA23Vqr8Oi/RLbwGwljWHWymW5rD
+	8sh0=
+X-Received: by 2002:a05:6000:186e:b0:4a9:5848:3640 with SMTP id ffacd0b85a97d-4d1ebca1a1fmr2669861f8f.55.1796382130108;
+        Fri, 04 Dec 2026 03:02:10 -0800 (PST)
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+To: Xen-devel <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+	James Dingwall <james-xen@dingwall.me.uk>,
+	Teddy Astie <teddy.astie@vates.tech>,
+	Jan Beulich <jbeulich@suse.com>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>
+Subject: [PATCH] x86/altcall: Fix crash caused by code generation in alternative_callN()
+Date: Fri,  4 Dec 2026 11:02:07 +0000
+Message-Id: <20261204110207.1119348-1-andrew.cooper3@citrix.com>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: RISC-V bugs from scanning
-To: xen-devel@lists.xenproject.org
-References: <fcc19409-9a60-4ff9-b420-c90f3c117508@citrix.com>
- <1796379238.8631fc262581453bbf619ec5b2062170.1a2408bdf9b0003875@vates.tech>
- <1deb05d8-0fea-4bc2-b5c4-d4df7c030b73@citrix.com> <axKa2Eytrwn6HLq2@Mac.lan>
-From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Content-Language: en-US
-Autocrypt: addr=baptiste.le-duc@vates.tech; keydata=
- xsBNBGoPSX8BCADSuTikqW3FD4mscQugY1thRaKlIhcJ2G9YCWYXAlp+xosvTlzfIftOZZim
- 750MLvyKtLPkQzB6TZtFZBiexSraaF/MdDKRTT5DcVa3r7ZnHgqMclWlPa4ioysS4yFcJanL
- cyNOT7HUFvIdirMMqiViedfYtS0GORPBBPVISD6ClMz3ecHIxqllfq9CHYQn4amKEfHmh6tm
- Rufo4Gjl6x8cUFZZlRQf+aCmUzdSPA0P5u3sueYH1uEz4w/jbD53MlKqzCvxUeOsfS2swTQA
- 6mS9jIgOjNadpUTOzKfDHMgFirtG+HFpm45Nwp6KQizxgDVOfTnOfVHm5Gwqm3ETl9y5ABEB
- AAHNPEJhcHRpc3RlIExlIER1YyAoVmF0ZXMgWXViaWtleSkgPGJhcHRpc3RlLmxlLWR1Y0B2
- YXRlcy50ZWNoPsLAjgQTAQoAOBYhBGiSJ6HgW88MgT/gfu2Cu2XL9M6QBQJqD0l/AhsDBQsJ
- CAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEO2Cu2XL9M6QuMcH/ihiy/Nrxp919AmY0ENnc0NK
- r/2LDvW/hrX4FfbpxAmrGmQ7MU1aQTk0JDbfcsG8OYH6wO5sqnXb1gz50YrEdpfVSbHz5YTZ
- EhDIxE4g7NrvJZh3Qc0m0CAyjYTNHen7J6olVaCMjrOH7uRHUYZ7Pl3am9mZosfLmez/aWJO
- a6ihQxBXHI75brlk1teIURkep2kP7P0Flmfl4cA//saREoTF7GXCtjOSQk/xg8PP0Sswqp5G
- TdJptn3FQn6lAzfz0eFSYqkaoX2c2k1MDa7o+UX9cfGPL8ybMKnYkasLxck6eOWGJWf+YTrm
- ga/r0kBaftmqNDgt5nI2jNTDwZcT9g3OwE0Eag9JfwEIAM6IWbuBSvz+erv27oGDDpo8M6Fp
- dGUvft7v+WceHUfxiXpYFx9qgIU6XGy6y+3lJMAvNcltS8DuhioqMlfKRSYGKZlpliY65dNP
- 557IuM4ctVJ+I9CVclvv9eahARQKgF5auLJAAlvGSmU+ufNvlwTUmLIRcrPviTmB6X5jJYc+
- fiNeyI0HcsgcN21C0r62tUCypuZ+vgEJXw2bx1V8mVGZKxdGJPh58QF6kRK+xmd4kEComLGV
- BeM6BcVOtEjDcGNC0tLhXb0p9g1Ys55iA8sd6s4WacyolW2J6rwmcOkjiWexWw1caYgIWAV1
- 004M3gwUaOz0dGq2i7HQ0AiVfVkAEQEAAcLAdgQYAQoAIBYhBGiSJ6HgW88MgT/gfu2Cu2XL
- 9M6QBQJqD0l/AhsMAAoJEO2Cu2XL9M6QovYH/RjstyL5o/V5K74ylBtz0j5t3pLX5JKbwApi
- 656rGgDdqElImyvvZppNMl/mgHNzvxmfFAhJXnSX9f1fqVEQKOGEhLUastnl/ssBiE5x7btM
- V0GAffxXbXJZbVv4b/DI+gVrOPc2YXlVwruapvTZNtD3hqPrkjrmq5WTtGR2loIVSe62hmh0
- BGD2Fy79b/hYWyBqhayPBEjwGW75u4/yn+Yqy1PgG3hIcvg7GSuT3akhHZSB2Mbguzcoyf9Q
- DJl6t33JxPRkkNrEdkPPmRlQCTSiUkVjKqMDF3jlINWsJ5t4jKFsNF91ksdw7aQgiX+tQIpE
- ugMC1NuNi5dDGip66bw=
-In-Reply-To: <axKa2Eytrwn6HLq2@Mac.lan>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796381923662
-X-purgate-ID: tlsNG-42698a/1796381928-18ECE9EA-F5BC6353/0/0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-ef75cf/1796382131-37AD0AE4-479274B9/0/0
 X-purgate-type: clean
-X-purgate-size: 1083
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 3066
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The "g" constraint is not actually used by the asm() block.  It's there to
+communicate to the compiler that func() is referenced.
 
+Unfortuantely, "g" is permitted to be interpreted by the compiler as "irm",
+and both "r" and "m" are explicitly unsafe for certain altcalls.
 
->> To be clear, these were found by scanning the security team did.  None
->> of them are security issues, because RISC-V is still in development,
->> which is why they're fine to be out in public.
-> 
-> We have done no analysis of those.  Just from reading the title some
-> look like they might be security issues if RISC-V was security
-> supported, others would be plain bugs.
-> 
->> As they're suspected bugs in staging today, if fixes appear, they should
->> be at the top the upstreaming priority list.
->>
->> If it were me, I'd use an "UPSTREAM" label or similar.  I think it's a
->> better fit in this case.
-> 
-> Yeah, I would avoid using the SECURITY label for anything that's on a
-> public issue tracker: that gives the wrong impression that Xen handles
-> security issues in public.
+James reports that GCC 13 from Ubuntu 24.04 emitted the following code:
 
-Thanks, agreed on both points. I have dropped the SECURITY label from
-#67-#74 and labelled them UPSTREAM instead.
-https://gitlab.com/xen-project/people/olkur/xen/-/issues/?label_name%5B%5D=UPSTREAM
+  do_memory_op (inlined xsm_memory_adjust_reservation, common/memory.c:1577)
+    mov    0x2210c3(%rip),%rdx    # <xsm_ops+0xe0>
+    ...
+    call   *0x2210a9(%rip)        # <xsm_ops+0xe0> // Patched to direct call at boot
 
-Sorry for the confusing wording in my first mail.
+With CONFIG_XSM=y and CONFIG_LIVEPATCH=n, the xsm_ops structure is __initdata,
+causing the MOV to fault.
 
-Thanks,
-Baptiste
+Remove the constraint entirely.  Because [addr] "i" (&(func)) is a pointer
+capture, it ought to convey the same "func is referenced" information to the
+compiler.
+
+Fixes: 67d01cdb5518 ("x86: infrastructure to allow converting certain indirect calls to direct ones")
+Fixes: d6385ea15f70 ("xsm: Switch xsm_ops to __alt_call_maybe_initdata")
+Reported-by: James Dingwall <james-xen@dingwall.me.uk>
+Debugged-by: Teddy Astie <teddy.astie@vates.tech>
+Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
+Tested-by: James Dingwall <james-xen@dingwall.me.uk>
+---
+CC: Jan Beulich <jbeulich@suse.com>
+CC: Roger Pau Monné <roger@xenproject.org>
+CC: Teddy Astie <teddy.astie@vates.tech>
+
+Tracing the second fixes tag also identifies why this showed up in 4.22.  The
+bad code generation was latent before __alt_call_maybe_initdata.
+
+I don't have a compiler handy which generates the problem seqeunce for
+xsm_memory_adjust_reservation(), but the patch does have a reasonable change
+generally.  For the conditional altcalls, it changes from:
+
+  mov    0xf951(%rip),%rdx        # <hvm_funcs+0x228>
+  test   %rdx,%rdx
+  je     ...
+  call   *0xf946(%rip)            # <hvm_funcs+0x228>
+
+to the slightly shorter:
+
+  cmpq   $0x0,0x108d0(%rip)        # <hvm_funcs+0x228>
+  je     ...
+  call   *0x108c8(%rip)            # <hvm_funcs+0x228>
+
+and with a knock-on effect with register schedulling.
+---
+ xen/arch/x86/include/asm/alternative-call.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/xen/arch/x86/include/asm/alternative-call.h b/xen/arch/x86/include/asm/alternative-call.h
+index 809023bc4d87..c877998f8363 100644
+--- a/xen/arch/x86/include/asm/alternative-call.h
++++ b/xen/arch/x86/include/asm/alternative-call.h
+@@ -94,7 +94,7 @@ struct alt_call {
+                   ".popsection"                                    \
+                   : ALT_CALL ## n ## _OUT, "=a" (ret_),            \
+                     "=r" (r10_), "=r" (r11_) ASM_CALL_CONSTRAINT   \
+-                  : [addr] "i" (&(func)), "g" (func)               \
++                  : [addr] "i" (&(func))                           \
+                   : "memory" );                                    \
+     ret_;                                                          \
+ })
+
+base-commit: a1bb3efd35c2ea04c861f53df602795abb52038a
+-- 
+2.39.5
+
 
