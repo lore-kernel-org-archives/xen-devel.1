@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899D8606A31F
-	for <xen-devel@archiver.kernel.org>; Sun,  6 Dec 2026 21:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BF8606A321
+	for <xen-devel@archiver.kernel.org>; Sun,  6 Dec 2026 21:09:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=txj7H3v5
-Received: from list by lists.xenproject.org with outflank-mailman.1516914.1705807 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=GW+iTbV4
+Received: from list by lists.xenproject.org with outflank-mailman.1516916.1705824 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaJU7-00022x-0E; Sun, 06 Dec 2026 21:09:27 +0000
+	id 1xaJUC-0002Xu-Ki; Sun, 06 Dec 2026 21:09:32 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1516914.1705807; Sun, 06 Dec 2026 21:09:26 +0000
+Received: by outflank-mailman (output) from mailman id 1516916.1705824; Sun, 06 Dec 2026 21:09:32 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaJU6-00022q-Rw; Sun, 06 Dec 2026 21:09:26 +0000
-Received: by outflank-mailman (input) for mailman id 1516914;
- Sun, 06 Dec 2026 21:09:25 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xaJUC-0002Xn-HI; Sun, 06 Dec 2026 21:09:32 +0000
+Received: by outflank-mailman (input) for mailman id 1516916;
+ Sun, 06 Dec 2026 21:09:31 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xaJU4-0001i9-Pp
- for xen-devel@lists.xenproject.org; Sun, 06 Dec 2026 21:09:25 +0000
+ (envelope-from <taka@valinux.co.jp>) id 1xaJUB-0002Wu-Jn
+ for xen-devel@lists.xenproject.org; Sun, 06 Dec 2026 21:09:31 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xaJU4-005hnk-6r
- for xen-devel@lists.xenproject.org; Sun, 06 Dec 2026 22:09:24 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xaJUB-006dkR-0Y
+ for xen-devel@lists.xenproject.org; Sun, 06 Dec 2026 22:09:31 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b15cef8-bab6-0a2a0a5309dd-0a2a450795be-14
- for <xen-devel@lists.xenproject.org>; Sun, 06 Dec 2026 22:09:24 +0100
-Received: from [52.101.125.129]
- (helo=TYVP286CU001.outbound.protection.outlook.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b15ceb8-e002-0a2a0a5209dd-0a2a450a98a8-20
+ for <xen-devel@lists.xenproject.org>; Sun, 06 Dec 2026 22:09:31 +0100
+Received: from [40.107.74.75]
+ (helo=OS0P286CU010.outbound.protection.outlook.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b15cefd-b4ea-0a2a45070019-34657d8196ff-5
- for <xen-devel@lists.xenproject.org>; Sun, 06 Dec 2026 22:09:23 +0100
+ id 6b15cf08-f2d2-0a2a450a0019-286b4a4b4da0-3
+ for <xen-devel@lists.xenproject.org>; Sun, 06 Dec 2026 22:09:30 +0100
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
  by TYXP286MB5622.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:2a2::11)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 21:09:20 +0000
+ 2026 21:09:23 +0000
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
- 21:09:19 +0000
+ 21:09:23 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,20 +54,20 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TziypYmmAJSMRFfUNVB3awFD3cXNkqeKnq0TS4n8mzM9QFXP64p3f+8bG3YAUpsr694a9dyZipWoujvY/y7+hhUNUoSsIdsTD/i+c0BqQBqcWsFm4rRQVCM1L0sZGZS3pIf+WHkJRo/D6lqD4tCdSzgth56ngr6ufofLJ6IvaeSVGd4L78HK02TOogf/rGj1oLFWVIn+rIn7VsaAwhHoshK9V7E5Cw5upYIg0hP57OD7O6z9IiATV0EuGEmkYOIdvZjvVb4yK9oZVGUIrIHQzuwhIUux6ALmY37EzhLNfPfEnKp3DqozBtg+I7t2eRku2bdf7pI/d8WIcW32xbkkiA==
+ b=p9y2aai0svqNMoZldbHvtRXfb9O5cAWKVeo8MG9hBGWYRGkZ/hOQuFeu+z048OxSRhpt1wTEPoHFPkLcFTzYSNwFa/YSU8CohHrkFM7PznuEejknyTMnYUCaMs6IW1JQ/Du/00kacO64P+aoWF8/AVro0c7/Rsn9vnHrLQK2TkmZUJ5pM33MdoQXnXTJDlqRFE2QC3qs3waavOgtkkHD4uuNaa8v0riNvnFSJ5gnZcW/a0H+W6lHcTxZga0NgPMAswdb68pTobkMXEhalT7RdgHkAFL0iAmyDL/O+PDyrTQVl71IP3Nk4mzkYbGKvfUxTAN+bNpPUTa40NvKMgg4Bg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9jIYAlKN0BuuscnSfcEiS+PiXiQuA7j4sTLOnoMIk1w=;
- b=mlAcs7Bp8X0y1V0YTzvjqxe/5kDODIl+D622FTIe7YmdptvsHUGfgMKP3gXVvS4HPfUAYuVfKYTdG237Rb3wphvNVzfV3XB/mw7xYq3V0pjRlmJZ3vtC+yLog/JNCoCDf2rMVs+fJ4h7r3mN+8nLAJgkHjCM45WhaFPoVUjkoPAPSCZ1A3SQ/XTRFK2DBZlNxf62M/OYCp8+X6bQck+IpLcuIG1GpAwpLbrWBPJgDdCqjwk1dQVzqLnGt2+BN1ImSjgLrBanUv1NrHNMz5v6lTBfdpkVjbEOzy5HwX1FnWdqNh3u7nRt8KYOitZETaV1vwSqrEWpQhaChnYdomdXhA==
+ bh=npJ7NKi+WeUMefJowSiSlpMBm9zgxV9oz69jR6vsSSg=;
+ b=Z5hvWtyX4YpA3uBKgXagI4wI1VNObAOcWnMGyaWpI2uhkxIxhV3eXeXK1fSgLcvvVcoNnMKFE/oI34H3kQ45O2vr99UNfDVL/+vOIhOY+QwPPJrD0IUes+VsJokn8XZG0xAuc4I1d9HKIUm6/2MFQqNnWKJIoqj9fgwDOS/UHc7xpBt0zeUojKpeWWUKyR5dZZ+tW2AzSmAhUlx2xd0QcIKjTSgDfQfplgaJIErrmmxtLqQuZ80mUI6+MdaNpwJarcLr4hjcVgbeGXnUjs3U2UdChW3o9VW89ccUihnpRCQEFIJ4OPbBNAK8PGTY3pKm/AnYjW49RReFLE31Fk8/zA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
  header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9jIYAlKN0BuuscnSfcEiS+PiXiQuA7j4sTLOnoMIk1w=;
- b=txj7H3v5Uasr8bncszUwyK4ovHpprxvfiW7Aoaci63pUeAsI64iJ6A63fnk/XmKEFRkS+21wtWpVs3TgvtsnXIzpa57kgpWUAPzrTuOCWgRFJvdj+OcbvDXl2QWbShy3auId4axvTJwmNyIUF408IwePMeeDCmZtnTwFfvtvoVM=
+ bh=npJ7NKi+WeUMefJowSiSlpMBm9zgxV9oz69jR6vsSSg=;
+ b=GW+iTbV4pshdPK4FLHiIe+K6EXFgurlOZVKv4b1P1E8iZhpsxnwYCCkkt/kFCNDLWyGI1Ug3UKBDY8BdmptLLctMjUDLc7J+DoHG2N4Zs1wYHsdUa/tMHkiTyj4rIEOa4XvcTqQuWe/ywvG+AmxqdI4mo2t0kAVwASe36bEwkjc=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=valinux.co.jp;
 From: Hirokazu Takahashi <taka@valinux.co.jp>
@@ -75,7 +75,6 @@ To: xen-devel@lists.xenproject.org
 Cc: michal.orzel@amd.com,
 	jbeulich@suse.com,
 	Hirokazu Takahashi <taka@valinux.co.jp>,
-	Juergen Gross <jgross@suse.com>,
 	Stefano Stabellini <sstabellini@kernel.org>,
 	Julien Grall <julien@xen.org>,
 	Bertrand Marquis <bertrand.marquis@arm.com>,
@@ -83,84 +82,78 @@ Cc: michal.orzel@amd.com,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	Anthony PERARD <anthony.perard@vates.tech>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Timothy Pearson <tpearson@raptorengineering.com>,
-	Alistair Francis <alistair.francis@wdc.com>,
-	Baptiste Le Duc <baptiste.le-duc@vates.tech>,
-	Connor Davis <connojdavis@gmail.com>,
-	Oleksii Kurochko <oleksii.kurochko@gmail.com>,
-	Dario Faggioli <dfaggioli@suse.com>,
-	George Dunlap <gwd@xenproject.org>
-Subject: [PATCH v15 2/4] xen/sched: Link CPU topology to scheduler
-Date: Mon,  7 Dec 2026 06:09:00 +0900
-Message-ID: <20261206210902.275491-3-taka@valinux.co.jp>
+	Teddy Astie <teddy.astie@vates.tech>
+Subject: [PATCH v15 4/4] xen/acpi: Parse PPTT to initialize CPU topology
+Date: Mon,  7 Dec 2026 06:09:02 +0900
+Message-ID: <20261206210902.275491-5-taka@valinux.co.jp>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261206210902.275491-1-taka@valinux.co.jp>
 References: <20261206210902.275491-1-taka@valinux.co.jp>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TYCP286CA0062.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:31a::7) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
+X-ClientProxiedBy: TYCP286CA0075.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:31a::16) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  (2603:1096:604:458::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|TYXP286MB5622:EE_
-X-MS-Office365-Filtering-Correlation-Id: 59d84e9c-252d-45f2-7aa5-08df53dd31cd
+X-MS-Office365-Filtering-Correlation-Id: eced4efc-ef4c-4234-d098-08df53dd33e3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|376014|7416014|23010399003|366016|18002099003|22082099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261009223027099003|6133799003;
+	BCL:0;ARA:13230040|1800799024|10070799003|376014|7416014|23010399003|366016|18002099003|22082099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	sIEZs8UMNXpv4YfF/W5Mu1ftG4mCrmk9hpMpBAr0tpchF3XwARXy2gcZ1pVGt0DeHkSqnaEMsYnyUbj6BB/sFxlmRVPnDC4g6HK9ShOB8EvM/WAnGDr+uPvzqdluKoBPTX3XTbQcO4Fv5queqSv+W2Mv5McR/znU06R/FJjI9SzaHArkLldYijkBoXamJiQ4L9c2tNAbY5XMpdE1LmOzLTuOBhcD3B2Was4N5oCLMnpRXykid2TvQEtPdk0nYkw0WotlJNHhCkv1HyiOiU/V7iRE3fV4FbuQydoM05O1oL9rfzqUJqoA1Kd5T1WiR2cN2sWoy2k3/4R58CPBcp+cZHF74NPRbQ1sx+HL97zsrC/A+lC+xgwE9cD6ZmR6spm1RSgR2S9aPuQnCC8wthE0vLBcC/ybL8guj+RLko4cmDVXWPV+ceQDVC+sESfXdi1KkMX/JNwJupK9dTJqf9ty7mXGpuMNz2DFM8Kd8QO2rGlEx4o5BhlVILrEGYLfzwHo5HsOWFMZFZY4sdDqRIvapOgsFrmI2Q+81wsUb6IXIKQVCn+TZCOWRLfpKXs61fXyLxVBoddSSr/IT7qHYsqkS8LPN+lM2ZhwoJopYfYniIMIzIxLOTkLO55DeyRx6gOqhAt9YrOQO7PShpXHgUWjO1QVu2VVYMQDLQFPGZf4Iik=
+	HTymUd9SHcCGqeVnLczY0HTvS5g3lEt368F7y276xd4/hSTJZgKcyvp8De4j6rBjElR6+NAW52NxxZvhpaf+ebWLTCT0PMtjNo2gkH4wiEIluGa5MhArhdGiY+tEQxz1DX0IqEkJ5b/3lHQQniWC58HXdzZB/S+zmDKrTUEBwudyJY8+l0otun1mDMPhLpdTbxSjg3oSFyBoK/LbGfkLAq4zSW75VlZSKMB+zM2MFplsPJC3ejhWeIZCMmlwYal6OJHippldupxAN7QikXUhKcmYe6E2FW1kChjaeVR34jR9eFWrhXMkVBa1xcoEW8r7+Isg+AGPK2AUXn1rDoqdG6Q9j2Kv2mk9K7pONyfhqSMx7UmvRyqPmCup9fC8Yl6V5CUPqvQzWne3s/WMnZFGgGZ/o4h5Uz45V8C/6Sg7wvedlUBoR6XnNeuTa50BRc6V3KpVUnqj973mP7KAJDwJ6+Ecm1J2lPA/j6JvaRTcwb/Etd4/JYiJf+Y9FP33R/mlJPuPk7+7wKV8kqumZPbPPC2TicxC+Xk19PX4XM6s6o4OkWwaDnLmiBkLcroCg0lUw+kvwg3TAiGgQkoONZcvFtBZdHQtt98e4VZbmwNX8krZ67bpAsZ7MT9YKllYNPDfM3oEAGPKN/Lgy3FWvhdhiNevea9LU82w6nCNbUwzOcY=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(376014)(7416014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(376014)(7416014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?LsnrKB6o3Mh9pqkdWK1CMV+3i2Phh02C/760TMeHiqxPRugVOoXPCCnb1ok0?=
- =?us-ascii?Q?dFlAaPh6++wyvXs7zmTRWbi+prF4HIrIgIk+TOoOsmhbkgdJQ33Rez6eu641?=
- =?us-ascii?Q?Gy2mBEBQsDts6sGeCmogD3YUghzKnDxqU8QicP5ktXQcR0OwqDHgmaJHmmr0?=
- =?us-ascii?Q?XwD+TtmFFAIZ5wvD0cog+1xmFCeOTGPhqAKT0Y7dq8X4JPpHZZpPkBKAMexQ?=
- =?us-ascii?Q?YxWC5IKnMdM7zawKTBZRGaNInAuvWcH1ewNMPFS9HHl9fUxKwYEevYRaqhvL?=
- =?us-ascii?Q?qwzhmk0jMotLTkhAFTCDj8YWx5FcapAIstAJJNF5IKFJauYOBLl5Zd9PY9TQ?=
- =?us-ascii?Q?HqAuOzdCNgQPP9QBYuDsrkG+Rv3yfwI9enRoEgLyFPhtgH0EPQk0ed/XwFJy?=
- =?us-ascii?Q?zKHuxhJzms1YHuy0G3lfwrQCf5tRbWzKYkVe4d1//OZlUmQz4LUpMIOjccis?=
- =?us-ascii?Q?R8QE5QlOF5EPP+3cSYXdVqAj62QrEdw6S1UM1Rtw+eCdPf98kbnHvWGd+ONU?=
- =?us-ascii?Q?j9TUToH49Ruc+foX4yV/QVQwmrwU8AWtQ4rX9DVB+YdB5hTOcPNi9+nsA1Gc?=
- =?us-ascii?Q?rHqKGOczPkyTb/8y8MggcZltd31DB8+wQdBtLyauS/HHfGe/aihZgn2Ksz5k?=
- =?us-ascii?Q?gmafF55T5+OPwcWifDzN5hSSikUFYf36PBmm2jNxUMCeqFoSfX9quQ/Ewgie?=
- =?us-ascii?Q?alTCx8KvyJm22ZE69nRbGA2AZyOQzquCzVqXzgY2tSFFklZRcVaMTU+Id1xW?=
- =?us-ascii?Q?RJmo+vmb8tkGACmIWkz8/SAO0WHibDVJK6b4FZ/L+rDl95f0slKx/EUbuISd?=
- =?us-ascii?Q?AN9Bb85XQx2OI+v0lY4tZVIjEnhh0w/Vx/rzkB2Tw0pfKMcugbgnP4kGnaFI?=
- =?us-ascii?Q?ATSqIw9IHdBwBcLfM4RXRwFAF5FwtQKjEGsS35akGSr9bUyTY0Eu/rBuliWS?=
- =?us-ascii?Q?sZZ63jnnoZqFmFEHLz1dxxCK/ROeVQNR44mpkgcyabkUkJJX+WTig9zjKUzj?=
- =?us-ascii?Q?mrKnzxxZBzPa1w82ZGNqoEGikyLIwVrpheqhC8XNZ7+M8gWYgU/RtT8twQEY?=
- =?us-ascii?Q?Hbq2r0LqZai6uoNWkzC92LOFCc2E8qNSyMq/GRIIHggyLTzxwy5mmLofbQ4e?=
- =?us-ascii?Q?ER6folNnl9pWckIxRk3kHRI8AqRnPzZTLDdqjY3NJmM+4PXLv+Iv+pDRkZDX?=
- =?us-ascii?Q?tvifVpPeUfkEu+f++JUnUQ68gxnKinX32jH5zlgXwBByxzpM+jqvtAFwIk30?=
- =?us-ascii?Q?9GOvBG7cKitMaNL1TJwiIv/eKho0yr80H/jQymGBCrOUTsEU8SM8WYx4ZDvN?=
- =?us-ascii?Q?917z6hlxsTz9hDeLZ2AmkmtXgnsTLfy2eHB8kU4MoHGdbUZ6D4JBtauPBZwy?=
- =?us-ascii?Q?b3PvBYiUfUjpSMWIv+qTScAxQ62X/QCWCXUvYE4APS0vEzCeofe2eovE8Q15?=
- =?us-ascii?Q?hGvjmqfLhcO6FDB5jWNmmmM0AYDPqz6HkRE0ECLl9Q8hVVSafKzaZ0uejxiU?=
- =?us-ascii?Q?ZMw20u2uGF1rztJP1vq84qARpuyGTB1WnT/UXml+dR62TXvvhrcnTC4J2wtq?=
- =?us-ascii?Q?SfCqBLS1sPr9DsR9EdrRvM5EhfRE4tgEBZS+O5FJB4djnvCnqpmsOPDZYvyM?=
- =?us-ascii?Q?b5JJaw7bW0lvYwSN24nzJHLHYRhrTKI8VmrVSc5BgmuE3lhUoBLyCjZWlUDz?=
- =?us-ascii?Q?7BOMdyI9odJ7rSCMvxBH04Ha3gMQykq3Bmg8zl6pVgNhX2LM6ATIHSlpt25F?=
- =?us-ascii?Q?ZGbnuxI+9ZHr+N+TaBKi/TN5Qh6Zvj5S7jHGBZ8dMEK4vAjXtz00YLvmYFZF?=
-X-MS-Exchange-AntiSpam-MessageData-1: /fh5DNSCv5XPmg==
+	=?us-ascii?Q?mj2qqTSnr09Lc9ZhyFXOz1o4loyYW9qxDW1w71FKLt4VSyo+EFqUFw9fV1Vw?=
+ =?us-ascii?Q?EUPpfYiQ5pglt6cB21kBCEIejnAukLt5Xq03tYuYvHHJOZ6VV3upXYNTWmNQ?=
+ =?us-ascii?Q?f09VcMPnDlP3+rPoY5fLiYJt7Mfy8MBJ7cdKrQyGi+6/QOjsZQKmon7ZYGI4?=
+ =?us-ascii?Q?KkaHw5+7Cv/Tkjnfl5JCSLiZRYR+vW03U9MZBJ3YSIrqPBpc3pMVZDlhCsbL?=
+ =?us-ascii?Q?gq7qiC38lHAjvzBVsjsrSIJaF++wXKS4ww+C4TJVN9O+LAik+vsaqvo8KfPS?=
+ =?us-ascii?Q?w58NU2I4sD63gGhbrip243ioyCOi51axtUruZTRfshitdh/suaXvAX+MW9wa?=
+ =?us-ascii?Q?Oic8kenYRGAXHe3YHPC08bYlPgbdw6vU8n5TFfgvnmeYVIH+QfIkDPkm0QaJ?=
+ =?us-ascii?Q?ahnw0LQvgvQGTODawtsGZGe8UkfefVlqvu/AWUMfwZXdCM5jWLAMXrhWeIXn?=
+ =?us-ascii?Q?NIDTHOvkNdvxD9KHSSH1pR7BC2pKBoeg/eweVPvXDNSin8MwMbtVsr5GmA/7?=
+ =?us-ascii?Q?HIKXS1fbdkpNMh/6BPwlOAxlA0rwUK+l6Cq/beigFm+on6kQKC+QWXaD2SPH?=
+ =?us-ascii?Q?jqD5dq0a5ziyofbVws1LpnoTBpmAiakuXNEZ3Q+6+DMbRdLGI0OkAeSZocpm?=
+ =?us-ascii?Q?sP9sog/N/XSJy3IMokhj63MwIJxV348NH4BTm5JLuLe1fH3akfmhyZ8x3IVz?=
+ =?us-ascii?Q?af+5CW+k2Z+39CFo6SlO0A+vAzGujBywcdIpFLXHx0b8cVOOEwRNWUSK/iBD?=
+ =?us-ascii?Q?sFgSvHWF5d97e7mKcf+ZsxbUyb040VSfOOHkziUmFAEfsp09yvuS/5wHyodr?=
+ =?us-ascii?Q?8wOPC2iOcP2flMEQ9MHxtgm7qd41M1o4rzoIwX6c4gY2d8ZEy3phZRfgzqq4?=
+ =?us-ascii?Q?B1MHhumOz6u1uJvbJ23LuBvSn8rGNCy+xXXy2RpAksfPythweUjE60S+cJ0+?=
+ =?us-ascii?Q?Ga03CsuJWmLkyUPzOgk+wuY1dTXZj+I/T8bGO2nxc/8elUN5BA6F2L8buEyg?=
+ =?us-ascii?Q?SrUfJsFAnMVXGP5YOFIle/Gpxvg2lX0TaM0E8smCu7e8HJv7GQ6BNhDQ41cR?=
+ =?us-ascii?Q?jWrvpT6+bUJLluhgE66UIGKMMhV2FR8QOzTVss+MbmvT5XnwT1vqN5ZJR5ay?=
+ =?us-ascii?Q?PzVB+RHBEhPRX3FfqYIFpfo4TY26pBll5+uMv44EXJvaBGjK+cGhhH1LFcLv?=
+ =?us-ascii?Q?0bCN2K9wNgezog8Xhyu9R3Y1hMmdyn22KKj6yu0zfuzhdNlkSayReay2CqTe?=
+ =?us-ascii?Q?Bv/6SDZJk2yU0HSOZXiSlNLTXlQKKnfbQdJnt8D9UI7/7RXEJSQtKd+RQGIw?=
+ =?us-ascii?Q?yTFY52djJip4J9CGW8Cicb54sSAcXeoOIzNoUHOiau0ot5j/3cVFxRutYD/i?=
+ =?us-ascii?Q?WBc4wHa3yDJ5i+4Xon5bv78q0pfblH1/c3VSKoszpT4QzAYsPEPhnfdml/Ye?=
+ =?us-ascii?Q?1FCGDNWvYI2ZwP9U1QffWBFQywV3Av/glDVe7YkBfetvCueqFbWf8qdiiwkQ?=
+ =?us-ascii?Q?T4y5wTdtuzEVgGnENZoFQeJUKvqkiA8WrNB0U0lyMCr+0tMdMS43S8G675ed?=
+ =?us-ascii?Q?SIos7SFvFfRsvLCH6SdlI2qcucnWJdBZfUGMEi8ooA7rvzxmfq6kmPeB0EE6?=
+ =?us-ascii?Q?uZnkfkTibZfAmImIUGVV+mvNKyERQrAP29pDaSpsRXLfhlrxL+TebMwkf6FN?=
+ =?us-ascii?Q?wteVAidcHDZmxa00pVtUt01leQX2k1I63j1JY5zWqWcF4pxQWDFRskL00TGT?=
+ =?us-ascii?Q?oCJCGulaGjs96+y9uelzT+mHFmLpFXj9foSNINnGGAcPULTcyuQbKHGYpqxT?=
+X-MS-Exchange-AntiSpam-MessageData-1: vhoPPz+DB5+E7w==
 X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 59d84e9c-252d-45f2-7aa5-08df53dd31cd
+X-MS-Exchange-CrossTenant-Network-Message-Id: eced4efc-ef4c-4234-d098-08df53dd33e3
 X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 21:09:19.9147
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 21:09:23.4519
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UlVXmZcuATb7qD1yJ6o7NlQIhdxm6yHTVriEwFhrs+wDgOYM3KNqboReosRhMeQt+4MY9Y+64Bef+H9jk6Eh+Q==
+X-MS-Exchange-CrossTenant-UserPrincipalName: fgatm4aXpg40yRM8syownFQkMtg/dz0PYDQnBm+eaOXIVczlK+F6HE1xJw217GjF4uHPM3Y68SnDFkBg+WHOhA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYXP286MB5622
-X-purgate-ID: tlsNG-ef75cf/1796591364-362C4AE4-0DF45C44/0/0
+X-purgate-ID: tlsNG-4011c0/1796591370-4ABD8CFC-30141720/0/0
 X-purgate-type: clean
-X-purgate-size: 10199
+X-purgate-size: 14080
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -169,309 +162,431 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Make CPU topology information available to the Xen scheduler.
-Additionally, ensure that this topology information is displayed
-when executing the 'xl info -n' command.
+Parse the ACPI PPTT (Processor Properties Topology Table) to
+initialize the CPU topology.
+
+For ACPI 6.3 and later, the ACPI_PPTT_ACPI_PROCESSOR_IS_THREAD flag
+is checked to determine the presence of threading. For ACPI 6.2 and
+earlier, CPUs are assumed not to support threading.
 
 Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
 Acked-by: Jan Beulich <jbeulich@suse.com>
-Acked-by: Michal Orzel <michal.orzel@amd.com>
-Reviewed-by: Juergen Gross <jgross@suse.com> # scheduler part
 ---
-Changes in v15:
-- Move setup_cpu_topology_ids() back to patch 2 where it belongs.
+ xen/arch/arm/acpi/boot.c        |   2 +
+ xen/arch/x86/include/asm/acpi.h |   2 -
+ xen/drivers/acpi/cpu-topology.c | 323 ++++++++++++++++++++++++++++++--
+ xen/include/xen/acpi.h          |   4 +
+ 4 files changed, 316 insertions(+), 15 deletions(-)
 
- xen/arch/arm/include/asm/processor.h   |  4 --
- xen/arch/arm/smpboot.c                 | 39 +++++++++++++-------
- xen/arch/ppc/include/asm/processor.h   |  4 --
- xen/arch/riscv/include/asm/processor.h |  4 --
- xen/common/device-tree/cpu-topology.c  | 51 ++++++++++++++++++++++++++
- xen/common/sched/credit2.c             |  6 +++
- xen/common/sysctl.c                    |  1 +
- xen/drivers/acpi/cpu-topology.c        |  3 ++
- xen/include/xen/cpu-topology.h         | 24 +++++++++++-
- 9 files changed, 108 insertions(+), 28 deletions(-)
-
-diff --git a/xen/arch/arm/include/asm/processor.h b/xen/arch/arm/include/asm/processor.h
-index 8ee8f88fb4..fe4125cd75 100644
---- a/xen/arch/arm/include/asm/processor.h
-+++ b/xen/arch/arm/include/asm/processor.h
-@@ -614,10 +614,6 @@ void show_stack(const struct cpu_user_regs *regs);
+diff --git a/xen/arch/arm/acpi/boot.c b/xen/arch/arm/acpi/boot.c
+index 4ac0fd8f51..fc7ecb5749 100644
+--- a/xen/arch/arm/acpi/boot.c
++++ b/xen/arch/arm/acpi/boot.c
+@@ -85,6 +85,7 @@ acpi_map_gic_cpu_interface(struct acpi_madt_generic_interrupt *processor)
+             return;
+         }
+         bootcpu_valid = true;
++        acpi_map_cpu_acpiid(0, processor->uid);
+         return;
+     }
  
- #define cpu_relax() barrier() /* Could yield? */
+@@ -119,6 +120,7 @@ acpi_map_gic_cpu_interface(struct acpi_madt_generic_interrupt *processor)
  
--/* All a bit UP for the moment */
--#define cpu_to_core(_cpu)   (0)
--#define cpu_to_socket(_cpu) (0)
+     /* map the logical cpu id to cpu MPIDR */
+     cpu_logical_map(enabled_cpus) = mpidr;
++    acpi_map_cpu_acpiid(enabled_cpus, processor->uid);
+ 
+     enabled_cpus++;
+ }
+diff --git a/xen/arch/x86/include/asm/acpi.h b/xen/arch/x86/include/asm/acpi.h
+index 217819dd61..7a89baa143 100644
+--- a/xen/arch/x86/include/asm/acpi.h
++++ b/xen/arch/x86/include/asm/acpi.h
+@@ -132,8 +132,6 @@ struct acpi_sleep_info {
+ extern u32 x86_acpiid_to_apicid[];
+ #define MAX_LOCAL_APIC		MAX(256, 4 * NR_CPUS)
+ 
+-#define INVALID_ACPIID		(-1U)
 -
- struct vcpu;
- void vcpu_regs_hyp_to_user(const struct vcpu *vcpu,
-                            struct vcpu_guest_core_regs *regs);
-diff --git a/xen/arch/arm/smpboot.c b/xen/arch/arm/smpboot.c
-index 97e227cd92..baf1136fee 100644
---- a/xen/arch/arm/smpboot.c
-+++ b/xen/arch/arm/smpboot.c
-@@ -70,11 +70,6 @@ static bool cpu_is_dead;
+ extern u32 pmtmr_ioport;
+ extern unsigned int pmtmr_width;
  
- /* ID of the PCPU we're running on */
- DEFINE_PER_CPU(unsigned int, cpu_id);
--/*
-- * Although multithread is part of the Arm spec, there are not many
-- * processors supporting multithread and current Xen on Arm assumes there
-- * is no multithread.
-- */
- /* representing HT siblings of each logical CPU */
- DEFINE_PER_CPU_READ_MOSTLY(cpumask_var_t, cpu_sibling_mask);
- /* representing HT and core siblings of each logical CPU */
-@@ -103,17 +98,30 @@ static void set_cpu_sibling_map(unsigned int cpu)
-     BUG_ON(!per_cpu(cpu_sibling_mask, cpu));
-     BUG_ON(!per_cpu(cpu_core_mask, cpu));
+diff --git a/xen/drivers/acpi/cpu-topology.c b/xen/drivers/acpi/cpu-topology.c
+index 32f5b97c3e..d727e6f15e 100644
+--- a/xen/drivers/acpi/cpu-topology.c
++++ b/xen/drivers/acpi/cpu-topology.c
+@@ -4,35 +4,332 @@
+ #include <xen/cpu-topology.h>
+ #include <xen/cpumask.h>
+ #include <xen/init.h>
++#include <xen/xvmalloc.h>
++
++#define ACPI_PPTT_MAX_LEVELS 16
++
++static uint32_t __initdata map_cpu_acpiid[NR_CPUS] = {
++    [0 ... NR_CPUS - 1] = INVALID_ACPIID
++};
+ 
+ /*
+- * TODO: Populate the topology information by scanning the ACPI
+- *       PPTT (Processor Properties Topology Table).
++ * The first argument 'cpu' is the logical CPU ID assigned by Xen,
++ * and the second argument 'acpi_id' the 32-bit ACPI processor ID.
++ */
++void __init acpi_map_cpu_acpiid(unsigned int cpu, uint32_t acpi_id)
++{
++    map_cpu_acpiid[cpu] = acpi_id;
++}
++
++static unsigned int __init get_logical_id(unsigned int key,
++                                          unsigned int *map,
++                                          unsigned int *count)
++{
++    unsigned int id;
++
++    for ( id = 0; id < *count; id++ )
++        if ( map[id] == key )
++            return id;
++
++    map[*count] = key;
++
++    return (*count)++;
++}
++
++static bool __init verify_subtable(const struct acpi_subtable_header *entry,
++                                   const struct acpi_table_pptt *pptt)
++{
++    unsigned long table_end = (unsigned long)pptt + pptt->header.length;
++
++    if ( entry->length < sizeof(*entry) || (entry->length & 3) )
++    {
++        printk(XENLOG_ERR "ACPI: PPTT subtable length is invalid\n");
++        return false;
++    }
++
++    if ( (unsigned long)entry + entry->length > table_end )
++    {
++        printk(XENLOG_ERR "ACPI: PPTT subtable extends beyond table end\n");
++        return false;
++    }
++
++    return true;
++}
++
++static bool __init verify_proc(const struct acpi_pptt_processor *proc)
++{
++    unsigned long table_size;
++
++    if ( proc->header.length < sizeof(*proc) )
++    {
++        printk(XENLOG_ERR "ACPI: PPTT processor node length is too small\n");
++        return false;
++    }
++
++    /*
++     * Each private resource is represented by a 32-bit resource ID.
++     * Reject if the number of private resources exceeds what can fit in
++     * the 8-bit limit of proc->header.length.
++     */
++    if ( proc->number_of_priv_resources >
++         (UINT8_MAX - sizeof(*proc)) / sizeof(uint32_t) )
++    {
++        printk(XENLOG_ERR "ACPI: PPTT too many private resources\n");
++        return false;
++    }
++
++    /*
++     * Ensure the structure length accurately accounts for the trailing array.
++     */
++    table_size = sizeof(*proc) +
++                 proc->number_of_priv_resources * sizeof(uint32_t);
++
++    if ( proc->header.length < table_size )
++    {
++        printk(XENLOG_ERR "ACPI: PPTT processor node length invalid\n");
++        return false;
++    }
++
++    return true;
++}
++
++static const struct acpi_pptt_processor *__init find_pptt_node(
++    const struct acpi_table_pptt *pptt, uint32_t acpi_id)
++{
++    const struct acpi_subtable_header *entry;
++    unsigned long table_end = (unsigned long)pptt + pptt->header.length;
++    const void *ptr = pptt + 1;
++
++    while ( (unsigned long)ptr + sizeof(*entry) <= table_end )
++    {
++        entry = ptr;
++
++        if ( !verify_subtable(entry, pptt) )
++            break;
++
++        if ( entry->type == ACPI_PPTT_TYPE_PROCESSOR )
++        {
++            const struct acpi_pptt_processor *proc =
++                container_of(entry, const struct acpi_pptt_processor, header);
++
++            if ( !verify_proc(proc) )
++                break;
++
++            /*
++             * Leaf node verification is only required for ACPI 6.3
++             * (PPTT revision 2) or later.
++             */
++            if ( (proc->flags & ACPI_PPTT_ACPI_PROCESSOR_ID_VALID) &&
++                 proc->acpi_processor_id == acpi_id &&
++                 (pptt->header.revision < 2 ||
++                  (proc->flags & ACPI_PPTT_ACPI_LEAF_NODE)) )
++                return proc;
++        }
++
++        ptr += entry->length;
++    }
++
++    return NULL;
++}
++
++/*
++ * Populate the topology information by scanning the ACPI PPTT
++ * (Processor Properties Topology Table).
+  */
+ int __init acpi_init_cpu_topology(void)
+ {
++    struct acpi_table_header *table_header;
++    const struct acpi_table_pptt *pptt;
++    unsigned int num_sockets = 0;
++    unsigned int num_clusters = 0;
++    unsigned int num_cores = 0;
++    unsigned int *socket_map = xvzalloc_array(unsigned int, nr_cpu_ids);
++    unsigned int *cluster_map = xvzalloc_array(unsigned int, nr_cpu_ids);
++    unsigned int *core_map = xvzalloc_array(unsigned int, nr_cpu_ids);
+     unsigned int cpu;
++    int ret = 0;
++    acpi_status status = acpi_get_table(ACPI_SIG_PPTT, 0, &table_header);
+ 
+     ASSERT(cpu_topology);
  
 -    /*
--     * Currently we assume there is no multithread and NUMA, so
--     * a CPU is a sibling with itself, and the all online CPUs
--     * are supposed to belong to the same socket (NUMA node).
+-     * Generate temporary cpu topology information for now.
+-     * It assumes that the cpu doesn't have SMT and all CPUs
+-     * belong to the same socket.
 -     */
-+    if ( IS_ENABLED(CONFIG_GENERIC_CPU_TOPOLOGY) && cpu_topology )
++    if ( ACPI_FAILURE(status) )
 +    {
-+        cpumask_and(per_cpu(cpu_sibling_mask, cpu), &cpu_online_map,
-+                    cpu_topology[cpu].thread_sibling);
-+
-+        for_each_cpu(sibling, per_cpu(cpu_sibling_mask, cpu))
-+            cpumask_set_cpu(cpu, per_cpu(cpu_sibling_mask, sibling));
-+
-+        cpumask_and(per_cpu(cpu_core_mask, cpu), &cpu_online_map,
-+                    cpu_topology[cpu].core_sibling);
-+
-+        for_each_cpu(sibling, per_cpu(cpu_core_mask, cpu))
-+            cpumask_set_cpu(cpu, per_cpu(cpu_core_mask, sibling));
-+    }
-+    else
-+    {
-+        cpumask_copy(per_cpu(cpu_core_mask, cpu), &cpu_online_map);
-+
-+        for_each_online_cpu(sibling)
-+            cpumask_set_cpu(cpu, per_cpu(cpu_core_mask, sibling));
++        /* A missing PPTT is benign; fall back to the default topology. */
++        ret = -ENOENT;
++        goto out;
 +    }
 +
-     cpumask_set_cpu(cpu, per_cpu(cpu_sibling_mask, cpu));
--    cpumask_copy(per_cpu(cpu_core_mask, cpu), &cpu_online_map);
-     cpumask_set_cpu(cpu, per_cpu(cpu_core_mask, cpu));
--
--    for_each_online_cpu(sibling)
--        cpumask_set_cpu(cpu, per_cpu(cpu_core_mask, sibling));
- }
- 
- static void remove_siblinginfo(unsigned int cpu)
-@@ -123,6 +131,9 @@ static void remove_siblinginfo(unsigned int cpu)
-     for_each_cpu(sibling, per_cpu(cpu_core_mask, cpu))
-         cpumask_clear_cpu(cpu, per_cpu(cpu_core_mask, sibling));
- 
-+    for_each_cpu(sibling, per_cpu(cpu_sibling_mask, cpu))
-+        cpumask_clear_cpu(cpu, per_cpu(cpu_sibling_mask, sibling));
++    if ( !socket_map || !cluster_map || !core_map )
++    {
++        printk(XENLOG_ERR
++               "ACPI: Failed to allocate memory for topology parsing\n");
++        ret = -ENOMEM;
++        goto out;
++    }
 +
-     cpumask_clear(per_cpu(cpu_sibling_mask, cpu));
-     cpumask_clear(per_cpu(cpu_core_mask, cpu));
- }
-diff --git a/xen/arch/ppc/include/asm/processor.h b/xen/arch/ppc/include/asm/processor.h
-index 242346cab9..1bf6f6c66c 100644
---- a/xen/arch/ppc/include/asm/processor.h
-+++ b/xen/arch/ppc/include/asm/processor.h
-@@ -141,10 +141,6 @@
- /* Macro to adjust thread priority for hardware multithreading */
- #define HMT_very_low()  asm volatile ( "or %r31, %r31, %r31" )
- 
--/* TODO: This isn't correct */
--#define cpu_to_core(cpu)   (0)
--#define cpu_to_socket(cpu) (0)
--
- /*
-  * User-accessible registers: most of these need to be saved/restored
-  * for every nested Xen invocation.
-diff --git a/xen/arch/riscv/include/asm/processor.h b/xen/arch/riscv/include/asm/processor.h
-index 007c22d2e6..5a0d351974 100644
---- a/xen/arch/riscv/include/asm/processor.h
-+++ b/xen/arch/riscv/include/asm/processor.h
-@@ -52,10 +52,6 @@ struct cpu_user_regs
-     unsigned long hstatus;
- };
- 
--/* TODO: need to implement */
--#define cpu_to_core(cpu)   0
--#define cpu_to_socket(cpu) 0
--
- static inline void cpu_relax(void)
- {
- #ifdef __riscv_zihintpause
-diff --git a/xen/common/device-tree/cpu-topology.c b/xen/common/device-tree/cpu-topology.c
-index 0655cea018..41d77bd939 100644
---- a/xen/common/device-tree/cpu-topology.c
-+++ b/xen/common/device-tree/cpu-topology.c
-@@ -348,6 +348,55 @@ static int __init parse_dt_topology(void)
-     return parse_package(map);
- }
- 
-+static void __init setup_cpu_topology_ids(void)
-+{
-+    unsigned int cpu;
-+    unsigned int next_core_id = 0;
-+    unsigned int next_cluster_id = 0;
-+    unsigned int next_socket_id = 0;
++    pptt = container_of(table_header, const struct acpi_table_pptt, header);
 +
 +    for_each_possible_cpu(cpu)
 +    {
-+        unsigned int first_cpu;
++        uint32_t acpi_id = map_cpu_acpiid[cpu];
 +        struct cpu_topology *topo = &cpu_topology[cpu];
++        const struct acpi_pptt_processor *proc;
++        unsigned int level;
++        unsigned int core_group_key = 0;
++        unsigned int cluster_group_key = 0;
++        unsigned int socket_group_key = 0;
++        bool threading = false;
 +
-+        first_cpu = cpumask_first(topo->thread_sibling);
-+        ASSERT(first_cpu < nr_cpu_ids);
-+
-+        if ( first_cpu == cpu )
++        if ( acpi_id == INVALID_ACPIID )
 +        {
-+            topo->phys_core_id = next_core_id;
-+            next_core_id++;
++            printk(XENLOG_WARNING "ACPI: Invalid ACPI ID for CPU %u\n", cpu);
++            ret = -EINVAL;
++            goto out;
 +        }
-+        else
-+            topo->phys_core_id = cpu_topology[first_cpu].phys_core_id;
 +
-+        first_cpu = cpumask_first(topo->cluster_sibling);
-+        ASSERT(first_cpu < nr_cpu_ids);
-+
-+        if ( first_cpu == cpu )
++        proc = find_pptt_node(pptt, acpi_id);
++        if ( !proc )
 +        {
-+            topo->phys_cluster_id = next_cluster_id;
-+            next_cluster_id++;
++            printk(XENLOG_WARNING
++                   "ACPI: No PPTT leaf node for CPU %u (ACPI ID %#x)\n",
++                   cpu, acpi_id);
++            ret = -EINVAL;
++            goto out;
 +        }
-+        else
-+            topo->phys_cluster_id = cpu_topology[first_cpu].phys_cluster_id;
 +
-+        first_cpu = cpumask_first(topo->core_sibling);
-+        ASSERT(first_cpu < nr_cpu_ids);
-+
-+        if ( first_cpu == cpu )
++        /*
++         * Limit the maximum loop depth to prevent an infinite loop in case
++         * the PPTT is corrupted or contains cyclic references.
++         */
++        for ( level = 0; level < ACPI_PPTT_MAX_LEVELS; level++ )
 +        {
-+            topo->phys_socket_id = next_socket_id;
-+            next_socket_id++;
-+        }
-+        else
-+            topo->phys_socket_id = cpu_topology[first_cpu].phys_socket_id;
++            const unsigned int offset = (const void *)proc - (const void *)pptt;
 +
-+        topo->num_siblings = cpumask_weight(topo->thread_sibling);
++            /*
++             * If this proc has no parent node, it is the root node. Treat it
++             * as equivalent to an ACPI_PPTT_PHYSICAL_PACKAGE node.
++             */
++            if ( (proc->flags & ACPI_PPTT_PHYSICAL_PACKAGE) || !proc->parent )
++            {
++                socket_group_key = offset;
++
++                /*
++                 * If cluster/core info is absent upon reaching the physical
++                 * package, assume one cluster per socket and one core per
++                 * cluster.
++                 */
++                if ( cluster_group_key == 0 )
++                    cluster_group_key = socket_group_key;
++
++                if ( core_group_key == 0 )
++                    core_group_key = cluster_group_key;
++
++                break;
++            }
++            else if ( level == 0 )
++            {
++                /*
++                 * ACPI_PPTT_PROCESSOR_IS_THREAD is supported in PPTT
++                 * revision 2 and later. Assume no threading support when
++                 * PPTT revision is 1.
++                 */
++                if ( proc->flags & ACPI_PPTT_ACPI_PROCESSOR_IS_THREAD )
++                    threading = true;
++                else
++                    core_group_key = offset;
++            }
++            else if ( level == 1 )
++            {
++                if ( threading )
++                    core_group_key = offset;
++                else
++                    cluster_group_key = offset;
++            }
++            else if ( level == 2 && threading )
++                cluster_group_key = offset;
++
++            if ( (proc->parent & 3) ||
++                 proc->parent < sizeof(*pptt) ||
++                 proc->parent > pptt->header.length - sizeof(*proc) ||
++                 (proc->parent + sizeof(*proc) > offset &&
++                  proc->parent < offset + proc->header.length) )
++            {
++                printk(XENLOG_WARNING
++                       "ACPI: PPTT parent offset is invalid\n");
++                break;
++            }
++
++            proc = (const void *)pptt + proc->parent;
++
++            if ( proc->header.type != ACPI_PPTT_TYPE_PROCESSOR )
++            {
++                printk(XENLOG_WARNING
++                       "ACPI: PPTT parent node is not a processor structure\n");
++                break;
++            }
++
++            if ( !verify_subtable(&proc->header, pptt) ||
++                 !verify_proc(proc) )
++                break;
++        }
++
++        if ( socket_group_key == 0 )
++        {
++            printk(XENLOG_WARNING
++                   "ACPI: Could not reach the physical package node for CPU %u (ACPI ID %#x)\n",
++                   cpu, acpi_id);
++            ret = -EINVAL;
++            goto out;
++        }
++
++        topo->phys_socket_id =
++            get_logical_id(socket_group_key, socket_map, &num_sockets);
++        topo->phys_cluster_id =
++            get_logical_id(cluster_group_key, cluster_map, &num_clusters);
++        topo->phys_core_id =
++            get_logical_id(core_group_key, core_map, &num_cores);
 +    }
-+}
 +
- static int __init verify_cpu_maps(void)
- {
-     unsigned int cpu;
-@@ -381,6 +430,8 @@ int __init dt_init_cpu_topology(void)
      for_each_possible_cpu(cpu)
-         setup_siblings_masks(cpu);
- 
-+    setup_cpu_topology_ids();
-+
-     return 0;
- }
- 
-diff --git a/xen/common/sched/credit2.c b/xen/common/sched/credit2.c
-index 042168e531..be20ca316b 100644
---- a/xen/common/sched/credit2.c
-+++ b/xen/common/sched/credit2.c
-@@ -9,6 +9,7 @@
-  * Based on an earlier verson by Emmanuel Ackaouy.
-  */
- 
-+#include <xen/cpu-topology.h>
- #include <xen/errno.h>
- #include <xen/init.h>
- #include <xen/lib.h>
-@@ -35,6 +36,11 @@
-  */
- static unsigned int cpu_nr_siblings(unsigned int cpu)
- {
-+#ifdef CONFIG_GENERIC_CPU_TOPOLOGY
-+    if ( cpu_topology )
-+        return cpu_topology[cpu].num_siblings;
-+#endif
-+
- #ifdef CONFIG_X86
-     return cpu_data[cpu].x86_num_siblings;
- #else
-diff --git a/xen/common/sysctl.c b/xen/common/sysctl.c
-index dd21b6ff7e..2e36c1c76b 100644
---- a/xen/common/sysctl.c
-+++ b/xen/common/sysctl.c
-@@ -28,6 +28,7 @@
- #include <xen/pmstat.h>
- #include <xen/livepatch.h>
- #include <xen/coverage.h>
-+#include <xen/cpu-topology.h>
- 
- long do_sysctl(XEN_GUEST_HANDLE_PARAM(xen_sysctl_t) u_sysctl)
- {
-diff --git a/xen/drivers/acpi/cpu-topology.c b/xen/drivers/acpi/cpu-topology.c
-index f9836447b2..32f5b97c3e 100644
---- a/xen/drivers/acpi/cpu-topology.c
-+++ b/xen/drivers/acpi/cpu-topology.c
-@@ -24,6 +24,9 @@ int __init acpi_init_cpu_topology(void)
      {
          struct cpu_topology *topo = &cpu_topology[cpu];
++        unsigned int tcpu;
  
-+        topo->phys_core_id = cpu;
-+        topo->num_siblings = 1;
+-        topo->phys_core_id = cpu;
+-        topo->num_siblings = 1;
++        for_each_possible_cpu(tcpu)
++        {
++            struct cpu_topology *ttopo = &cpu_topology[tcpu];
+ 
+-        cpumask_set_cpu(cpu, topo->thread_sibling);
+-        cpumask_copy(topo->core_sibling, &cpu_possible_map);
+-        cpumask_copy(topo->cluster_sibling, &cpu_possible_map);
++            if ( cpu > tcpu )
++                continue;
 +
-         cpumask_set_cpu(cpu, topo->thread_sibling);
-         cpumask_copy(topo->core_sibling, &cpu_possible_map);
-         cpumask_copy(topo->cluster_sibling, &cpu_possible_map);
-diff --git a/xen/include/xen/cpu-topology.h b/xen/include/xen/cpu-topology.h
-index 27b9bd443e..e70d14b581 100644
---- a/xen/include/xen/cpu-topology.h
-+++ b/xen/include/xen/cpu-topology.h
-@@ -3,23 +3,43 @@
- #ifndef XEN_CPU_TOPOLOGY_H
- #define XEN_CPU_TOPOLOGY_H
- 
--#ifdef CONFIG_GENERIC_CPU_TOPOLOGY
--
- #include <xen/cpumask.h>
-+#include <xen/percpu.h>
++            if ( topo->phys_core_id == ttopo->phys_core_id )
++            {
++                cpumask_set_cpu(tcpu, topo->thread_sibling);
++                cpumask_set_cpu(cpu, ttopo->thread_sibling);
++            }
 +
-+#include <asm/processor.h>
-+#include <asm/smp.h>
- 
- struct cpu_topology {
-     cpumask_var_t thread_sibling;
-     cpumask_var_t core_sibling;
-     cpumask_var_t cluster_sibling;
-+    unsigned int phys_core_id;
-+    unsigned int phys_cluster_id;
-+    unsigned int phys_socket_id;
-+    unsigned int num_siblings;
- };
- 
- extern struct cpu_topology *cpu_topology;
++            if ( topo->phys_cluster_id == ttopo->phys_cluster_id )
++            {
++                cpumask_set_cpu(tcpu, topo->cluster_sibling);
++                cpumask_set_cpu(cpu, ttopo->cluster_sibling);
++            }
 +
-+#ifdef CONFIG_GENERIC_CPU_TOPOLOGY
++            if ( topo->phys_socket_id == ttopo->phys_socket_id )
++            {
++                cpumask_set_cpu(tcpu, topo->core_sibling);
++                cpumask_set_cpu(cpu, ttopo->core_sibling);
++            }
++        }
 +
- void init_cpu_topology(void);
++        topo->num_siblings = cpumask_weight(topo->thread_sibling);
+     }
  
-+#define cpu_to_core(cpu) (cpu_topology ? cpu_topology[cpu].phys_core_id : 0)
-+#define cpu_to_socket(cpu) (cpu_topology ? cpu_topology[cpu].phys_socket_id : 0)
+-    return 0;
++ out:
++    xvfree(socket_map);
++    xvfree(cluster_map);
++    xvfree(core_map);
 +
- #else /* CONFIG_GENERIC_CPU_TOPOLOGY */
++    return ret;
+ }
  
- static inline void init_cpu_topology(void) {}
+ /*
+diff --git a/xen/include/xen/acpi.h b/xen/include/xen/acpi.h
+index cbb02e0f35..9788586be4 100644
+--- a/xen/include/xen/acpi.h
++++ b/xen/include/xen/acpi.h
+@@ -52,6 +52,8 @@
+                 (!(entry)) || (unsigned long)(entry) + sizeof(*(entry)) > (end) ||  \
+                 (entry)->header.length < sizeof(*(entry)))
  
-+#ifndef cpu_to_core
-+#define cpu_to_core(cpu)   (0)
-+#endif
++#define INVALID_ACPIID		(-1U)
 +
-+#ifndef cpu_to_socket
-+#define cpu_to_socket(cpu) (0)
-+#endif
-+
- #endif /* CONFIG_GENERIC_CPU_TOPOLOGY */
+ #ifdef CONFIG_ACPI
  
- #endif /* XEN_CPU_TOPOLOGY_H */
+ #include <acpi/acpi.h>
+@@ -137,10 +139,12 @@ static inline int acpi_boot_table_init(void)
+ 
+ #ifdef CONFIG_ACPI_CPU_TOPOLOGY
+ 
++void acpi_map_cpu_acpiid(unsigned int cpu, uint32_t acpi_id);
+ int acpi_init_cpu_topology(void);
+ 
+ #else /* CONFIG_ACPI_CPU_TOPOLOGY */
+ 
++static inline void acpi_map_cpu_acpiid(unsigned int cpu, uint32_t acpi_id) {}
+ static inline int acpi_init_cpu_topology(void)
+ {
+     return -EOPNOTSUPP;
 -- 
 2.43.0
 
