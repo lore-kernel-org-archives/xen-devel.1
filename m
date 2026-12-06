@@ -2,46 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 404BB606A322
-	for <xen-devel@archiver.kernel.org>; Sat,  5 Dec 2026 06:01:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE46A606A31F
+	for <xen-devel@archiver.kernel.org>; Sun,  6 Dec 2026 08:32:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zw+yn3qj
-Received: from list by lists.xenproject.org with outflank-mailman.1514855.1705734 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UGf84jrT
+Received: from list by lists.xenproject.org with outflank-mailman.1516549.1705743 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZipk-0006Qt-5u; Sat, 05 Dec 2026 06:01:20 +0000
+	id 1xa7f4-0003W2-C2; Sun, 06 Dec 2026 08:31:58 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1514855.1705734; Sat, 05 Dec 2026 06:01:20 +0000
+Received: by outflank-mailman (output) from mailman id 1516549.1705743; Sun, 06 Dec 2026 08:31:58 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xZipk-0006Qg-0d; Sat, 05 Dec 2026 06:01:20 +0000
-Received: by outflank-mailman (input) for mailman id 1514855;
- Fri, 04 Dec 2026 18:51:49 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xa7f4-0003Vv-8c; Sun, 06 Dec 2026 08:31:58 +0000
+Received: by outflank-mailman (input) for mailman id 1516549;
+ Sun, 06 Dec 2026 08:14:59 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <praneethb2002@gmail.com>) id 1xZYNp-0004gq-5O
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 18:51:49 +0000
+ (envelope-from <zihengw03@163.com>) id 1xa7Od-0001FP-4U
+ for xen-devel@lists.xenproject.org; Sun, 06 Dec 2026 08:14:59 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xZYNo-008tA4-BW
- for xen-devel@lists.xenproject.org; Fri, 04 Dec 2026 19:51:48 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xa7Ob-00CDF5-4t
+ for xen-devel@lists.xenproject.org; Sun, 06 Dec 2026 09:14:57 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <praneethb2002@gmail.com>)
- id 6b130bc1-bab6-0a2a0a5309dd-0a2a450bb878-8
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 19:51:48 +0100
-Received: from [74.125.82.41] (helo=mail-dl1-f41.google.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <praneethb2002@gmail.com>)
- id 6b130bc2-b7e8-0a2a450b0019-4a7d5229d587-3
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 19:51:48 +0100
-Received: by mail-dl1-f41.google.com with SMTP id
- a92af1059eb24-1b5d5fdefe2so1484763c88.1
- for <xen-devel@lists.xenproject.org>; Fri, 04 Dec 2026 10:51:47 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875220c35asm10316734eec.22.2026.12.04.10.51.45
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 10:51:45 -0800 (PST)
+ (envelope-from <zihengw03@163.com>)
+ id 6b151975-bab6-0a2a0a5309dd-0a2a4501d8fe-6
+ for <xen-devel@lists.xenproject.org>; Sun, 06 Dec 2026 09:14:54 +0100
+Received: from [117.135.210.3] (helo=m16.mail.163.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <zihengw03@163.com>)
+ id 6b15197b-5bcc-0a2a45010019-7587d203be68-3
+ for <xen-devel@lists.xenproject.org>; Sun, 06 Dec 2026 09:14:53 +0100
+Received: from localhost.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDX_xBnGRVrwnfeNg--.709S2;
+ Sun, 06 Dec 2026 16:14:32 +0800 (CST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,63 +45,36 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410306; x=1797015106; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wqGn20kEpY32cVm3p+z1vA6qYZCfH8pQYTrNh/8+AKo=;
-        b=zw+yn3qj3TPcX/Yg2uf3MOwUu9D11RqcSvQT5Pv3SQv3CsJtC43YTxspu1Xm5J+vCv
-         KTli2pkCmXYJtPpzn7fplFkVvB1RFlmYvbOVFHOniGOIc1G9QpVJ94ZMS27NmGTKy/45
-         6lw2m5cw91u52U0PwEptzOrTmosnjuoSNa0Tfs9gRMrv/aSjW25A891O7QIGKFEKcvin
-         pnANPFjayxvdHsnFzH7TVCcJwjmLvrLEa30+rYY8OFapJKkK1dA2DdNRPmN7ukj19ZI5
-         9RgP9F1n8Rlf9ObcwwxeYRW6DXQsvU/IfMbfoDOh3V7Kznv/o5CD9A++xHj1RhgOnovR
-         I2tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410306; x=1797015106;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wqGn20kEpY32cVm3p+z1vA6qYZCfH8pQYTrNh/8+AKo=;
-        b=URJIUy1Slp7ZOrp/E0cgDH5WZ3dJwalwNZctnEcvFQYvA0Y4VkZGchqKYf0PWTJle4
-         Ez2SSCh2DbEyl9jAAib1BdQNGU3HcuOn+umDprUM2up2lh7qZhUjr2cj39QLIcYRzHlb
-         +PMbJod/SgVgKlW9BwOAr1nIb0zFXxCtMBLa6tSxHF2nfITx/nTxLh+iAoSdOlye1d6H
-         7JJdEegzSSvu7uXntyEbiBPCsbd5TfZOYdUFeJHgGGoADiO3ri9OhieDSZc3gjv1Zvug
-         i6IqTkE+aP8fOOGZSkYgxhhOLuJwlzrZuTeGkYGzwy/5peebmWhuL/OZ3FnCiHgZb+i8
-         QMaw==
-X-Forwarded-Encrypted: i=1; AL+hErHnACsNntVwK792URVU6OOX6gLap2fLv+XPjNUU2T9ZyrjX4xhl9FvgAQH30H9+HFmuXnSvbOzj4VY=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z9jXkk+MutArNLssPwdYpIsgMMMuCdzxsn4hmxOVfEMhZMxww5t
-	Kr33z5K9AMbxV2wxlPPUcBmxOft9uXzOvn16qVv4x2wj5T4W0Rfok7Bc
-X-Gm-Gg: AZFdTZfK2myD0P54WnuQsp2mhIK0XV9zKm0OJGvUj5ooQDFPeb5JUcWAP5NYss4X0rw
-	5o/+p9cbCAmPtF2t3yp0MTpbCvRVjaZLBewYtDolfwMyoecHG6xXl7seNIfW2Z8ChCA6nkr4JhI
-	EiG5hqxBsR/xDaV6QFy/nQMOAQCOoJ7rZ6TwHzrU8lXIR2NDHcxIwV2bYAkSGF3kpO3z3yVqrIe
-	eJPaJ/sFVz+6Alh+ubw7UIMlcGExo0XLrHwYG9PlMHyaUjL+Ak3nuxDpnwjai2EsJy4hLjibwnB
-	hdmioozcvGCUV3CvT+TMJo7fTWEXZuxnQqlgizKXxAdUyhbilYBaODsIcGFXzespH+k9jMDKqso
-	1qvE/RX3pW+GR5LIKnfI7ZXS47d65B/1qwkuEl3ZPGZeAOoTc0gLEj8YYQg9CFE50gRC3LgO3+Y
-	ohAsCfw6vtXlO2CrYlJbJlOGiP6sxSRXH838BIJx8qlf1q8lWefMVC5J7nWYRFZqkCesvfX+kjt
-	jKItOgBvHjZysHQZJwQ7ZuB8GDKlmdhLv9Dtf+4Ctn8a1ahZbTzj4HJRTbab7egvTmvXyqWr5sl
-	iTTkuhZFzXuOSbl2v5B6hXp5V57T4thCTIrkW4cpUtTmbzR/El3sSfS/k64+yFBVCrA=
-X-Received: by 2002:a05:7022:4583:b0:187:c940:21b9 with SMTP id a92af1059eb24-1b5d711570dmr3717302c88.30.1796410306088;
-        Fri, 04 Dec 2026 10:51:46 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=s110527 header.d=163.com header.i="@163.com" header.h="From:To:Subject:Date:Message-ID:MIME-Version"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=MM
+	nwJ5doivXHfX769/HrIXAk01fmHJZsZ7kUsSaNCdk=; b=UGf84jrTdLKnsgO1T+
+	Q4Vyh2UptwVrM+Vx+ZD/REcNaOz6DN0FP3bBWGPmYUX9z8LrfxRJesKzARIdiJOq
+	ElJRK0K92c10PrlYVAAlHyVHY40gkQiSGdEyzwuuFmg68Tpzu4p1rvRm1RZoNJKK
+	mvTiIaqO8BeC6RhRDXrXaEjzk=
+From: Ziheng Wei <zihengw03@163.com>
 To: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	xen-devel@lists.xenproject.org,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
+Cc: xen-devel@lists.xenproject.org,
 	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] xen-pciback: Hold the device lock when initializing seized devices late
-Date: Fri,  4 Dec 2026 10:51:43 -0800
-Message-Id: <20261204185143.1688493-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+Subject: [PATCH] xen/pvcalls: use free_page() for sring in pvcalls_front_remove()
+Date: Sun,  6 Dec 2026 16:14:31 +0800
+Message-ID: <20261206081431.97210-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-42698a/1796410308-AA0C59EA-F1D7F7D2/0/0
+X-CM-TRANSID:_____wDX_xBnGRVrwnfeNg--.709S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrtw1DtF4kArW8JrWUArWxtFb_yoW8Jryxpa
+	9rJF1F9ryUtw1SyFnrX3WjkFy5C3ZFq3srWFyxKanIvF1fAF1jyayxA3yFqryjkrW8GFn8
+	A3s7Xryfta9rAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZ9N-UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QiA0GsVGWgO7gAA3a
+X-purgate-ID: tlsNG-d62444/1796544894-BD0ED5FD-D2E49E9A/0/0
 X-purgate-type: clean
-X-purgate-size: 2698
+X-purgate-size: 1182
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -115,66 +83,39 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pcistub_init_device() resets the device through
-pcistub_reset_device_state(), which calls __pci_reset_function_locked().
-That function requires the device lock, and since commit f06e0ad226fd
-("PCI: Use device_lock_assert() to verify device lock is held") it
-asserts it.
+pvcalls_front_probe() allocates bedata->ring.sring with
+__get_free_page(), but pvcalls_front_remove() frees it with kfree(),
+causing a page-allocator vs slab-allocator mismatch on disconnect or
+probe error unwind.
 
-When the driver is probed for a device after initialization, as for a
-device bound through sysfs, pcistub_seize() runs pcistub_init_device()
-from ->probe(), so the driver core holds the lock. Devices that are
-seized while the driver registers, such as those listed in
-xen-pciback.hide=, are initialized later by pcistub_init_devices_late(),
-which does not take the lock. A dom0 kernel with lockdep warns once for
-each such device at boot, and the reset is not serialized against other
-users of the device lock.
+Use free_page((unsigned long)bedata->ring.sring) instead, matching
+pvcalls_front_free_map().
 
-Take the device lock around pcistub_init_device() in
-pcistub_init_devices_late(), so it runs in the same context as on the
-probe path.
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers. Compile tested only.
-
-Fixes: cd9db80e5257 ("xen/pciback: Support pci_reset_function, aka FLR or D3 support.")
+Fixes: aa7ba3767830 ("xen/pvcalls: implement frontend disconnect")
 Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
+ drivers/xen/pvcalls-front.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested, and I have not observed the race
-    myself.
+diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
+index 3e7aa807c..8f250c425 100644
+--- a/drivers/xen/pvcalls-front.c
++++ b/drivers/xen/pvcalls-front.c
+@@ -1200,7 +1200,7 @@ static void pvcalls_front_remove(struct xenbus_device *dev)
+ 	}
+ 	if (bedata->ref != -1)
+ 		gnttab_end_foreign_access(bedata->ref, NULL);
+-	kfree(bedata->ring.sring);
++	free_page((unsigned long)bedata->ring.sring);
+ 	kfree(bedata);
+ 	xenbus_switch_state(dev, XenbusStateClosed);
+ }
 
- drivers/xen/xen-pciback/pci_stub.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/xen/xen-pciback/pci_stub.c b/drivers/xen/xen-pciback/pci_stub.c
-index d1a335233aab..9eba7a982300 100644
---- a/drivers/xen/xen-pciback/pci_stub.c
-+++ b/drivers/xen/xen-pciback/pci_stub.c
-@@ -508,7 +508,9 @@ static int __init pcistub_init_devices_late(void)
- 
- 		spin_unlock_irqrestore(&pcistub_devices_lock, flags);
- 
-+		device_lock(&psdev->dev->dev);
- 		err = pcistub_init_device(psdev);
-+		device_unlock(&psdev->dev->dev);
- 		if (err) {
- 			dev_err(&psdev->dev->dev,
- 				"error %d initializing device\n", err);
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-2.25.1
+2.43.0
 
 
