@@ -2,55 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714C9606A681
-	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5B2606A326
+	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 15:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=U+6ELNKm;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=U+6ELNKm
-Received: from list by lists.xenproject.org with outflank-mailman.1517633.1706436 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=L66Dpzws
+Received: from list by lists.xenproject.org with outflank-mailman.1517641.1706446 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaaiv-00084a-MI; Mon, 07 Dec 2026 15:33:53 +0000
+	id 1xaanJ-0000RZ-7c; Mon, 07 Dec 2026 15:38:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1517633.1706436; Mon, 07 Dec 2026 15:33:53 +0000
+Received: by outflank-mailman (output) from mailman id 1517641.1706446; Mon, 07 Dec 2026 15:38:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaaiv-00084R-GO; Mon, 07 Dec 2026 15:33:53 +0000
-Received: by outflank-mailman (input) for mailman id 1517633;
- Mon, 07 Dec 2026 15:33:52 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xaanJ-0000RO-0p; Mon, 07 Dec 2026 15:38:25 +0000
+Received: by outflank-mailman (input) for mailman id 1517641;
+ Mon, 07 Dec 2026 15:38:24 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jgross@suse.com>) id 1xaaiu-00084I-LY
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 15:33:52 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xaanI-0000RF-8N
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 15:38:24 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xaaiu-009f6z-1g
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 16:33:52 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xaanH-00E1Yn-LI
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 16:38:23 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jgross@suse.com>)
- id 6b16d1d9-8faa-0a2a0a5109dd-0a2a450cab18-24
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 16:33:51 +0100
-Received: from [195.135.223.131] (helo=smtp-out2.suse.de)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jgross@suse.com>)
- id 6b16d1df-f479-0a2a450c0019-c387df83833e-3
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 16:33:51 +0100
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
- [IPv6:2a07:de40:b281:104:10:150:64:97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 866D61FE3B;
- Mon,  7 Dec 2026 15:33:51 +0000 (UTC)
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 30984137AC;
- Mon,  7 Dec 2026 15:33:51 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id rhlTAt/RFmtULAAAD6G6ig
- (envelope-from <jgross@suse.com>); Mon, 07 Dec 2026 15:33:51 +0000
+ (envelope-from <jbeulich@suse.com>)
+ id 6b16d2e8-bab6-0a2a0a5309dd-0a2a450ba2a6-22
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 16:38:23 +0100
+Received: from [209.85.221.42] (helo=mail-wr1-f42.google.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b16d2ef-b7e8-0a2a450b0019-d155dd2ae8cb-3
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 16:38:23 +0100
+Received: by mail-wr1-f42.google.com with SMTP id
+ ffacd0b85a97d-48e09aa5264so2191335f8f.2
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 07:38:23 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbf1679cc8sm161712255e9.0.2026.12.07.07.38.22
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 07 Dec 2026 07:38:22 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -59,193 +50,143 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Autocrypt"; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Autocrypt"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796657631; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=gCpyCCb3FNQrGD8+PmqLPmZ0LOnQSSqVg74KEavVrhY=;
-	b=U+6ELNKmsII0daEtWX8Xsz/lKs4iG3/Z/GQyPePnLH3qCR5zxxX0Cwke9bGRZLYSiXz5Ps
-	azBRGwTRXZ44IvHuoizm+T7HWRmG3DVSGPGcMJSXwiPu2Ci0+gbBnsLugLHGzrJ3GVuT3q
-	fZfUiHxlnvguOnpsbmKiRJqgsnKg11A=
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=U+6ELNKm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796657631; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=gCpyCCb3FNQrGD8+PmqLPmZ0LOnQSSqVg74KEavVrhY=;
-	b=U+6ELNKmsII0daEtWX8Xsz/lKs4iG3/Z/GQyPePnLH3qCR5zxxX0Cwke9bGRZLYSiXz5Ps
-	azBRGwTRXZ44IvHuoizm+T7HWRmG3DVSGPGcMJSXwiPu2Ci0+gbBnsLugLHGzrJ3GVuT3q
-	fZfUiHxlnvguOnpsbmKiRJqgsnKg11A=
-Message-ID: <73b81bb7-7ad1-4071-858c-c3fec3b85973@suse.com>
-Date: Mon, 7 Dec 2026 16:33:50 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:Autocrypt:Subject:From:Cc:To:Content-Language:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796657903; x=1797262703; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5Kvd+cgGYtwQzBirEH10KAqgC6HLVI8BlTxoGBT99QA=;
+        b=L66DpzwsljdnWYVmU5dVJDAJgmlFmQ3yZMfgyLFIiAO9uAv4QHG1BgBW9Tl00cBMvL
+         mO5Vcx3zdZl0m3Ik/l1tfBRvb8ZqhKmwJ7Z+U+XcOXJjY5ufRc1y9eKh2SGBeiJCu8KH
+         Z8jxdfCCcJCD3lN8umSVbB9eFC8P3+89ZZ5v+Ct31cuPlPeS8lRN3RgBw95zykoU76TD
+         m3DJsDJVP7AYlhz++k3PoKweu8d/crRCz8bjlMqWFVWJNBubiXxqxalGy+Pn8uOIpLUY
+         oN2nnUU5qR1rp2BnG3iOmP6PS1tgsz2UtSnd50FSZtPd1BtHZu+Lm46Lotg5KLqzAKvS
+         ulRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657903; x=1797262703;
+        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5Kvd+cgGYtwQzBirEH10KAqgC6HLVI8BlTxoGBT99QA=;
+        b=JwZhKt7DkZBZJ+vWzSmCLHEA00KILODKEt/0pkYq52/gDGA2kXo7V7h/2A//Xg1p6v
+         /9/OSTO+xS2zD/UlBfhxK7RaB48fxAcFLMVOC6iHczHJ4qPuJk+JrSQtghaA2mJnh/9n
+         KNhBKdm4qMRgBoEU6wFq1SSf3Li2K0P6AygEekJvrK3fP4RTTolCStNMq3UrJw7nMn2n
+         HYBZs1LdtmhB6sdK2NgAI2JQk8PCE7btdVXvrkozMvXYzIjGXZQbq0sSngHbk1ionft0
+         v/EmqkcolCsnIP0bUiKDolqU/556PrXupjH05MWHwSnEJbjIBGbSoovH5A7vSERZCZYC
+         1vbQ==
+X-Gm-Message-State: APuU4Z/s3Iq3N3ifhBjHL70PinQRzIjB3AvOJcLhscXt7W1XVzfHxBTD
+	C6yGjBBUrkWhdTap5G0GV4jQ4qXgNjPni34VE3xPIDKTFV4m1x28BfY781UN4y+Kxt7ecDvYO6y
+	jUHkQmQ==
+X-Gm-Gg: AZFdTZccvCZ4i3XQN5Uvc5A0rb6Am3hHyhsdza1jKx2oIjrTxoQusPHzIkQPFqLEA28
+	y5vxnfl7ckMD/hyaizKGLMdnAWCzuKE54A/Ho+1Clm4N5M2q2U6CsCUaQds68M481qw0lFViC5G
+	vRxWAfp2fUYMJYSSBE/sA8PnbpMMKK3FW7tB1Opd7TaM0XTQf11q59VAWuAWuKhUhdfYZfm+zCQ
+	y3qdnWh0fsj5xjZ9ZWP/6rKt2Wok836cTyepmCErNAxySK1PgJzvDXzYufhxdVn5VQcpBuuTf4n
+	efidEOAFpDHub0bf1EzbmVwqT5x/FS0pwtADTVh7EVMA0+81hO4wARQft3JGFZujhJ+bklnO1UT
+	43FLjiqkGr/nJq4KC/133V+6HBNqy0iuiTWjZ+1c5CRcrZAvwrqjeF/BKFvvgsnXkN1I3eeNhP9
+	hwGRKOyrOGg6tdLWASm+VMmMX/3xVX+KaGiHn6nNOTZX4QqAEKKw9Lmt7b+k8bTYMlt8BL0XXc1
+	FOA+P7/Jt9OVwKx0CoQnzp9L1jTMvP74ToXbr8DZkoMPnSBPkCzjV7lVgE+xq9f8jaE9iWp01GC
+	qrM8JUofKBP1kE0uRbuDl9dO9KaH5jej6wIOnuuF3bnnal6xvY1VUB8klIeoqqH4n0PsJzEcVHs
+	KcabKqZzsoV58FvvS
+X-Received: by 2002:a05:600c:83ce:b0:4a1:9663:7639 with SMTP id 5b1f17b1804b1-4bbeb9117e9mr204510735e9.34.1796657902976;
+        Mon, 07 Dec 2026 07:38:22 -0800 (PST)
+Message-ID: <3096eb45-48f8-4955-b772-8d4f0c8ab15c@suse.com>
+Date: Mon, 7 Dec 2026 16:38:24 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/pvcalls: use free_page() for sring in
- pvcalls_front_remove()
-To: Ziheng Wei <zihengw03@163.com>,
- Stefano Stabellini <sstabellini@kernel.org>,
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
-Cc: xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261206081431.97210-1-zihengw03@163.com>
 Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261206081431.97210-1-zihengw03@163.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------PQ7LoYoSj0s8IqKaAatUozkh"
-X-Rspamd-Queue-Id: 866D61FE3B
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [-12.92 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SIGNED_PGP(-2.00)[];
-	NEURAL_SPAM_LONG(1.58)[0.452];
-	MIME_BASE64_TEXT_BOGUS(1.00)[];
-	DWL_DNSWL_LOW(-1.00)[suse.com:dkim];
-	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_BASE64_TEXT(0.10)[];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	TO_DN_SOME(0.00)[];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FREEMAIL_TO(0.00)[163.com,kernel.org,epam.com];
-	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
-	FREEMAIL_ENVRCPT(0.00)[163.com];
-	RCPT_COUNT_FIVE(0.00)[6];
-	RCVD_COUNT_TWO(0.00)[2];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.com:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	HAS_ATTACHMENT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim,suse.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.92
-X-purgate-ID: tlsNG-d25034/1796657631-51B35A5B-83F46ED1/35/110847
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>
+From: Jan Beulich <jbeulich@suse.com>
+Subject: [PATCH] VMX: don't have TS set in HOST_CR0
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-42698a/1796657903-ABAD09EA-BCDE6D07/0/0
 X-purgate-type: clean
-X-purgate-size: 4407
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 2295
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------PQ7LoYoSj0s8IqKaAatUozkh
-Content-Type: multipart/mixed; boundary="------------9LENMvL9WE1QZkEOa6zBSNM9";
- protected-headers="v1"; hp="clear"
-Message-ID: <73b81bb7-7ad1-4071-858c-c3fec3b85973@suse.com>
-Date: Mon, 7 Dec 2026 16:33:50 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/pvcalls: use free_page() for sring in
- pvcalls_front_remove()
-To: Ziheng Wei <zihengw03@163.com>,
- Stefano Stabellini <sstabellini@kernel.org>,
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
-Cc: xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261206081431.97210-1-zihengw03@163.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261206081431.97210-1-zihengw03@163.com>
+Latching the current CR0 to set HOST_CR0 in a VMCS is not only wasteful,
+but problematic: The vCPU we're running on may, when it belongs to a PV
+domain, have CR0.TS set. Code elsewhere in Xen, in particular in the insn
+emulator, however expects to have CR0.TS clear except when running in the
+context of a (PV) vCPU where the guest wants the bit set. Use the value
+that trampoline_protmode_entry() and efi_arch_post_exit_boot() also use.
 
---------------9LENMvL9WE1QZkEOa6zBSNM9
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+While dealing with CR0.TS, also extend the check on the VMX_CR0_FIXED{0,1}
+value: We require CR0.TS to be a "flexible" bit - if not (anymore) for
+Xen itself (e.g. when PV=n), then for guests. Also adjust the comment
+there.
 
-T24gMDYuMTIuMjYgMDk6MTQsIFppaGVuZyBXZWkgd3JvdGU6DQo+IHB2Y2FsbHNfZnJvbnRf
-cHJvYmUoKSBhbGxvY2F0ZXMgYmVkYXRhLT5yaW5nLnNyaW5nIHdpdGgNCj4gX19nZXRfZnJl
-ZV9wYWdlKCksIGJ1dCBwdmNhbGxzX2Zyb250X3JlbW92ZSgpIGZyZWVzIGl0IHdpdGgga2Zy
-ZWUoKSwNCj4gY2F1c2luZyBhIHBhZ2UtYWxsb2NhdG9yIHZzIHNsYWItYWxsb2NhdG9yIG1p
-c21hdGNoIG9uIGRpc2Nvbm5lY3Qgb3INCj4gcHJvYmUgZXJyb3IgdW53aW5kLg0KPiANCj4g
-VXNlIGZyZWVfcGFnZSgodW5zaWduZWQgbG9uZyliZWRhdGEtPnJpbmcuc3JpbmcpIGluc3Rl
-YWQsIG1hdGNoaW5nDQo+IHB2Y2FsbHNfZnJvbnRfZnJlZV9tYXAoKS4NCj4gDQo+IEZvdW5k
-IGJ5IExMTS1hc3Npc3RlZCBzdGF0aWMgYW5hbHlzaXMuIENvbXBpbGUtdGVzdGVkIG9uIHg4
-Nl82NC4NCj4gDQo+IEZpeGVzOiBhYTdiYTM3Njc4MzAgKCJ4ZW4vcHZjYWxsczogaW1wbGVt
-ZW50IGZyb250ZW5kIGRpc2Nvbm5lY3QiKQ0KPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9y
-Zw0KPiBTaWduZWQtb2ZmLWJ5OiBaaWhlbmcgV2VpIDx6aWhlbmd3MDNAMTYzLmNvbT4NClJl
-dmlld2VkLWJ5OiBKdWVyZ2VuIEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+DQoNCg0KSnVlcmdl
-bg0K
+Fixes: 511ab162efe4 ("x86/vmx: Remove lazy FPU support")
+Reported-by: Roger Pau Monné <roger.pau@amd.com>
+Signed-off-by: Jan Beulich <jbeulich@suse.com>
+---
+"(anymore)" in the description because prior to the removal of lazy FPU
+mode we would ourselves have required the flexibility for HVM as well.
 
---------------9LENMvL9WE1QZkEOa6zBSNM9--
-
---------------PQ7LoYoSj0s8IqKaAatUozkh
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsW0d4FAwAAAAAACgkQsN6d1ii/Ey/O
-Cwf+MbZMqBeHZkV0yCYICl547wUhiit2oCFC+7sfMw5PRHQq/ANR+6yo7cTljNqTzQlTGIChEE3C
-5jn4vQHPNy9SrEISusqPe6kCTMyTEgrYIs032fCrdY96pKBB6zZ234NaDD/dRa9xVdO4SNZKiaFc
-Fu3ikS8VhrzixrSMUKEBHL3f7Rg98Por5p30ObONhTV3dzRmHrIxX+4C3FUdA17OsR2NpWaXxld7
-NkIN3BuQ0PFTOQgmqDo3KO5uT98CDCq/Mm4k3XwRg1ToEbM+W85XY8E7Iuwar52c2LRrtcI6YJ5h
-x8Oddci84JcKGVKMWoDRSPc+K1QdSw5BB5dB+hwSfg==
-=s3ie
------END PGP SIGNATURE-----
-
---------------PQ7LoYoSj0s8IqKaAatUozkh--
+--- a/xen/arch/x86/hvm/vmx/vmcs.c
++++ b/xen/arch/x86/hvm/vmx/vmcs.c
+@@ -723,13 +723,14 @@ static int _vmx_cpu_up(bool bsp)
+     BUG_ON(!(read_cr4() & X86_CR4_VMXE));
+ 
+     /* 
+-     * Ensure the current processor operating mode meets 
+-     * the requred CRO fixed bits in VMX operation. 
++     * Ensure the current processor operating mode meets
++     * the required CR0 fixed bits in VMX operation.
+      */
+     cr0 = read_cr0();
+     rdmsrl(MSR_IA32_VMX_CR0_FIXED0, vmx_cr0_fixed0);
+     rdmsrl(MSR_IA32_VMX_CR0_FIXED1, vmx_cr0_fixed1);
+-    if ( (~cr0 & vmx_cr0_fixed0) || (cr0 & ~vmx_cr0_fixed1) )
++    if ( ((~cr0 | X86_CR0_TS) &  vmx_cr0_fixed0) ||
++         (( cr0 | X86_CR0_TS) & ~vmx_cr0_fixed1) )
+     {
+         printk("CPU%d: some settings of host CR0 are " 
+                "not allowed in VMX operation.\n", cpu);
+@@ -1243,7 +1244,9 @@ static int construct_vmcs(struct vcpu *v
+     __vmwrite(HOST_TR_SELECTOR, TSS_SELECTOR);
+ 
+     /* Host control registers. */
+-    __vmwrite(HOST_CR0, read_cr0());
++    __vmwrite(HOST_CR0,
++              X86_CR0_PE | X86_CR0_MP | X86_CR0_ET | X86_CR0_NE | X86_CR0_WP |
++              X86_CR0_AM | X86_CR0_PG);
+     __vmwrite(HOST_CR4, mmu_cr4_features);
+     if ( cpu_has_vmx_efer )
+         __vmwrite(HOST_EFER, read_efer());
 
