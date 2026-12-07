@@ -2,46 +2,37 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5E3606A69F
-	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8904B606A32F
+	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a8U27mZl
-Received: from list by lists.xenproject.org with outflank-mailman.1517163.1705933 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=Z3U2/ouA
+Received: from list by lists.xenproject.org with outflank-mailman.1517176.1705940 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaWIn-00086H-9h; Mon, 07 Dec 2026 10:50:37 +0000
+	id 1xaWMZ-0000Q2-PW; Mon, 07 Dec 2026 10:54:31 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1517163.1705933; Mon, 07 Dec 2026 10:50:37 +0000
+Received: by outflank-mailman (output) from mailman id 1517176.1705940; Mon, 07 Dec 2026 10:54:31 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaWIn-00086A-59; Mon, 07 Dec 2026 10:50:37 +0000
-Received: by outflank-mailman (input) for mailman id 1517163;
- Mon, 07 Dec 2026 10:50:36 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xaWMZ-0000Pv-Ml; Mon, 07 Dec 2026 10:54:31 +0000
+Received: by outflank-mailman (input) for mailman id 1517176;
+ Mon, 07 Dec 2026 10:54:30 +0000
+Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xaWIm-00084a-AP
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:50:36 +0000
-Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xaWIl-00D8sZ-NF
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 11:50:35 +0100
-Received: from [10.42.69.5] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b168f73-8faa-0a2a0a5109dd-0a2a4505e630-20
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 11:50:35 +0100
-Received: from [209.85.128.47] (helo=mail-wm1-f47.google.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b168f7b-4cb1-0a2a45050019-d155802fc43d-3
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 11:50:35 +0100
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bb6adaf0f1so24431735e9.0
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 02:50:35 -0800 (PST)
-Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
- [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d16e1a604csm18605022f8f.4.2026.12.07.02.50.34
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 02:50:34 -0800 (PST)
+ (envelope-from <gwd@xenproject.org>) id 1xaWMY-0000Pp-1J
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:54:30 +0000
+Received: from xenbits.xenproject.org ([104.239.192.120])
+ by mail.xenproject.org with esmtp (Exim 4.98.2)
+ (envelope-from <gwd@xenproject.org>) id 1xaWMX-0000000GfOS-3zug
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:54:29 +0000
+Received: from mail-lj1-f174.google.com ([209.85.208.174])
+ by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
+ TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.98.2)
+ (envelope-from <gwd@xenproject.org>) id 1xaWMX-0000000GgiL-3kXX
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:54:29 +0000
+Received: by mail-lj1-f174.google.com with SMTP id
+ 38308e7fff4ca-3ae7d1ce1bfso26932211fa.1
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 02:54:29 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,172 +41,74 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796640635; x=1797245435; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7ZGVIfeslxiT8QsQjHRETotfoGqEh183OymDjRmLKxc=;
-        b=a8U27mZlDE/RxCkU4WZCPMC9HhORjD+NowwYjh3M2bWrFn4D4+la/Q6fzVk6lDEANL
-         vx/kWDWV7mvYVie++xA4iN56t4biReQi/9FKtFsOzOFQIkziFzg02xopltU2sRBnly1U
-         ZDUrqpY/cZI5ebtX9tIlqk5Jd2hnCBDbITn0IonPOkV6fARfucMI2TaskJmOvz+nrmNf
-         4NYCGIWdecd4vNiWlmJBuMhA6BLS+CCVRKJFNC1z2TIFOmcnIUmmIdt2o0d22C4EBdGd
-         g/LdGJVZoiAGC/BgMVL8Z5FQKawQFynF5ahwdPUb8YEEiuVQ7Ww/yTNO46i3Sur//E0W
-         ZY+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640635; x=1797245435;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7ZGVIfeslxiT8QsQjHRETotfoGqEh183OymDjRmLKxc=;
-        b=m/zCAbNMn8UauLu9UsmZLCCK7XAt/d2xwTdCMcw1JaXZT7Vi/qF7u8f8ti7kqjUFzy
-         RquKpmnhxSP8eMD/xyPEtvm6EvlJnWyi7cpnVjVZEP87noeooa4FtiMO+LtRmUwJFCJS
-         7PCaAgGE47iBYkIQl1z7grAqwwdH0CUbdbvQvoMh4l6hZ5Io6GjjR11RWyyLzEr0mrr1
-         86UHEJqSZ9wTaHGkXKI7FO7ClcqJzYam7yw5at5QcxXZ6PIrkfxpJDUQt6SsJISayD/K
-         2IlIsWO8qzRX/xNDV/pNpuEGB35oxbWMcS7RZYrknA581aSaLp0midcRkozJZwpTEik3
-         i29A==
-X-Forwarded-Encrypted: i=1; AL+hErELGsnS6zhzofj7184+Fy99CTyqio5Qlm64208nbo+3bGnDlJUQlF8Lk5UGRoefZF9RnzVyzRqpPp0=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z9OS9B1IGtoKRKVg9bD4RS/VzhqlF2hsn1KEGfWPgCU4TMPPSP8
-	asJc0wp+GT+SipNDuEg3M38qjiJ15XxixWFG654dNSNdswQTKrmPERi8ircFBy7ylA==
-X-Gm-Gg: AZFdTZfqDwHHi/JQDhhNbRVkw+22+8ZEktmBmCHD7STSZ/JkFOT414NW1Q5veekXtV/
-	4SUc9Cu+2N9r5Y4kq9Gjg2wgN1BgcjU1kGP1ngqSJb/zOlu4ZMxuv+akWdKtfwUTpcBNbwW34xf
-	qo19LkjrA1vrBNNZREs/aok6Lgsn0qDvmpJDo+yPtgCiduKsbzD8/Q2fpq52tZeWS2hXhGgIVtJ
-	c0nBH389+Pvafk7NsyfMoF9yiNsOWhqdA8USxiSohDcapul8y8IjNCeHBxJLDczPOvPnC2gBcyu
-	7DIAOWq5VVcF0FAXeyVB1290ATHqMgziQwcp3fEO5QSM06kip7+FzGlqmXfYjlmtlvfX4VMiAeZ
-	GHScNKHOu8EBvU+FhYTQZSYswMc6hEgjbra0NvbmauSvYSML3ZkL45uDzvdHXdP6LR/AinH3ivk
-	qQDiCa+FQC/8aJh6yCo8XqEM4DgoVqk4IGNgSi6KCWzQeCoaWhvfO/HjCF2MQ0znq8X1jI/BhuK
-	A+rNCwq8SW5hMJZuPDJMj8IOawHJld8t90SoDYqNmXtT0bHA0BbtmmY+zc21p85y6t8cZqqQbcE
-	UTE4qC7hYKZzY7mqkeVA3pLY1W0WsYSXEYXH0xkpytRyFRquTFY5Iu+AhrBuMtkiXzAaGUSVWTg
-	cC929piZW86exo3rIWhpiTXD20dv+KnQYUFdUfA==
-X-Received: by 2002:a05:600c:e551:b0:4bb:fb24:c507 with SMTP id 5b1f17b1804b1-4bbfb24c68cmr53684045e9.30.1796640635102;
-        Mon, 07 Dec 2026 02:50:35 -0800 (PST)
-Message-ID: <f98d43e9-905d-486a-9b69-b32a0f725da8@suse.com>
-Date: Mon, 7 Dec 2026 11:50:36 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:Content-Type:Cc
+	:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version;
+	bh=WdeyAZJZFlMvhKUz+OWwgQ8xBgCXEUPhx0a6tA7GM5g=; b=Z3U2/ouAD8ezM0DocTOHnCAFTN
+	U4nHdcWWiVxSMmO4ic5mF9kRaPWL6nQQnhp7tjnNrg2e4zNwqtAbXzC7Y4ejpAfC+Xu6iljD0LS/h
+	4q8FUzGWCQkHbSmhCDmEFfmwyttpdKrIYQRUvMpZ7+Tx5ikJHotpV2xEOUfoGafQ1uUw=;
+X-Forwarded-Encrypted: i=1; AL+hErEzWngKIyDg3dP+W4R+QjloiCHiZEEyVxudD8NOqEBFMAO9zsOhubWxsLhv105BEXDOSFyUykVcvF4=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uG5x0kVQDaGUEEuYyjBRS+7wWfwIt+M4kg8Vp3NdlV1CjrBRHB/
+	9T+vEEcvGV5zxRDOTPEMkcBM0hzcf2p3ZwUmkiJgIDcOb7su+PuBNlpv2V6JKLX0or9j5KCb9Nw
+	I9h6ICbV+vUZczEBALLNo7qdcM6sNFkY=
+X-Received: by 2002:a05:651c:32c6:b0:3b0:796:8d07 with SMTP id
+ 38308e7fff4ca-3b007968e4bmr17756301fa.14.1796640868827; Mon, 07 Dec 2026
+ 02:54:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 1/2] Do not attempt to workaround older binutils
-To: Frediano Ziglio <frediano.ziglio@gmail.com>
-Cc: Frediano Ziglio <frediano.ziglio@cloud.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>,
- Demi Marie Obenour <demiobenour@gmail.com>,
- =?UTF-8?Q?Marek_Marczykowski-G=C3=B3recki?=
- <marmarek@invisiblethingslab.com>,
- Stewart Hildebrand <stewart.hildebrand@amd.com>,
- Oleksii Kurochko <oleksii.kurochko@gmail.com>, xen-devel@lists.xenproject.org
-References: <20261207102135.30148-1-freddy77@gmail.com>
- <20261207102135.30148-2-freddy77@gmail.com>
- <7b9449bd-6ff8-4fab-81f1-4fd9fc33ffe9@suse.com>
- <CAHt6W4fBe1UKFN3m74AKmEDr1tW-r_ELhdBt-RyAHm1Ht+Uhqw@mail.gmail.com>
-Content-Language: en-US
-From: Jan Beulich <jbeulich@suse.com>
-Autocrypt: addr=jbeulich@suse.com; keydata=
- xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
- hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
- 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
- /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
- O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
- MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
- nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
- 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
- Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
- AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
- e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
- hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
- IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
- FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
- t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
- AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
- HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
- mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
- m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
- EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
- wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
- nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <CAHt6W4fBe1UKFN3m74AKmEDr1tW-r_ELhdBt-RyAHm1Ht+Uhqw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-c201ff/1796640635-722AB2A1-4F3C21E0/0/0
-X-purgate-type: clean
-X-purgate-size: 2925
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
+ <20261201-asi-hvm-v8-3-ccdab7ae3032@xenproject.org> <1ce4fc4a-0eed-47f1-804f-11034dc6ce08@suse.com>
+In-Reply-To: <1ce4fc4a-0eed-47f1-804f-11034dc6ce08@suse.com>
+From: George Dunlap <gwd@xenproject.org>
+Date: Mon, 7 Dec 2026 10:54:15 +0000
+X-Gmail-Original-Message-ID: <CAFLBxZZo92redOrj_n_oCrSvqoqwWg=3HCxL-E7Nu_deeRsw3Q@mail.gmail.com>
+X-Gm-Features: Aa3M54qLIRxKh4aN4KEvioW3uAxCxr3ixyUwvl8goeNJrNClr6pbeDm6BkNIsKc
+Message-ID: <CAFLBxZZo92redOrj_n_oCrSvqoqwWg=3HCxL-E7Nu_deeRsw3Q@mail.gmail.com>
+Subject: Re: [PATCH v8 03/65] x86/svm: restore guest debug registers in svm_do_resume()
+To: Jan Beulich <jbeulich@suse.com>
+Cc: Ross Lagerwall <ross.lagerwall@citrix.com>, Andrew Cooper <andrew.cooper3@citrix.com>, 
+	=?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+	Jason Andryuk <jason.andryuk@amd.com>, Teddy Astie <teddy.astie@vates.tech>, 
+	xen-devel@lists.xenproject.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 07.12.2026 11:39, Frediano Ziglio wrote:
-> On Mon, 7 Dec 2026 at 10:32, Jan Beulich <jbeulich@suse.com> wrote:
->>
->> On 07.12.2026 11:21, Frediano Ziglio wrote:
->>> From: Frediano Ziglio <frediano.ziglio@cloud.com>
->>>
->>> Older binutils versions do not handle correctly PE files.
->>> It looks like they could work if they don't produce debug information
->>> but they mess the PE file in other way like putting invalid
->>> flags in sections.
->>> For instance they set IMAGE_SCN_LNK_NRELOC_OVFL flag which should be
->>> set only if the number of relocations are more than 64K and not on
->>> executable (while xen.efi is an executable).
->>
->> I think this is a misleading description. Yes, that flag may end up
->> being set by older ld. But that wasn't intentional, it was the
->> alignment field spilling into the next bit(s). I think it also wants
->> describing this way then.
-> 
-> It looks like you understand the underlying reason better than me.
-> Can you suggest a better description?
+On Thu, Dec 3, 2026 at 4:47=E2=80=AFPM Jan Beulich <jbeulich@suse.com> wrot=
+e:
+>
+> On 02.12.2026 12:17, George Dunlap wrote:
+> > svm_ctxt_switch_to() restores the guest's debug registers when its DR7
+> > enables any of them, which also updates the VMCB.  Do it in
+> > svm_do_resume() instead, which follows it whenever the vCPU is
+> > scheduled in.
+> >
+> > svm_do_resume() also runs when a vCPU keeps running on its pCPU
+> > (continue_running()), without svm_ctxt_switch_to().  Where the guest's
+> > debug registers are already loaded, the restore does nothing:
+> > flag_dr_dirty records that they are, and only svm_save_dr() clears it,
+> > from svm_ctxt_switch_from().
+> >
+> > This prepares for moving VMCBs off the xenheap and behind the vCPU
+> > state window: svm_ctxt_switch_to() runs before write_ptbase(), where
+> > the incoming vCPU's VMCB need not be mapped.
+> >
+> > Not yet run with a guest using debug registers.
+>
+> Patch looks okay to me, but what is this doing in the commit message?
+> Aiui this is to indicate that the change wasn't actually tested with
+> debug registers used by a guest. That's okay as a post-commit-message
+> remark, but doesn't belong in the description imo. Hence I wonder
+> whether instead something else may have been meant here.
 
-"For instance they may end up setting the IMAGE_SCN_LNK_NRELOC_OVFL flag
- inadvertently for sections with big alignment. That flag as well as
- the alignment field should never be set on executables in the first
- place (while xen.efi is an executable)."
+No, alas, this was a Claudism that didn't get caught.  Sorry about
+that -- when you've got 65 patches you're posting, it's hard to give
+this level of detail on the commit message.  The best way to fix it
+would actually be to run some tests.  I'll see what I can do.
 
->> And then - how is that bug fix tied to the one addressing the relocs
->> issue? Did that happen to be in the same binutils release? If not,
->> you're now kind of inferring one from the other?
->>
-> 
-> This is addressing another issue, not related to the other series.
-> Yes, the IMAGE_SCN_LNK_NRELOC_OVFL is related to relocations, but
-> that's quite different.
-
-Yet your change mixes both, without even properly separating the two
-aspects in the description.
-
->>> --- a/xen/arch/x86/arch.mk
->>> +++ b/xen/arch/x86/arch.mk
->>> @@ -95,13 +95,6 @@ EFI_LDFLAGS := $(patsubst -m%,-mi386pep,$(LDFLAGS)) --subsystem=10 --enable-long
->>>  LD_PE_check_cmd = $(call ld-option,$(EFI_LDFLAGS) --image-base=0x100000000 -o $(efi-check).efi $(efi-check).o)
->>>  XEN_BUILD_PE := $(LD_PE_check_cmd)
->>>
->>> -# If the above failed, it may be merely because of the linker not dealing well
->>> -# with debug info. Try again with stripping it.
->>> -ifeq ($(CONFIG_DEBUG_INFO)-$(XEN_BUILD_PE),y-n)
->>> -EFI_LDFLAGS += --strip-debug
->>> -XEN_BUILD_PE := $(LD_PE_check_cmd)
->>> -endif
->>
->> Shouldn't this change be accompanied by an update to
->> docs/misc/efi.pandoc, to put down what the minimum binutils version
->> now is? And how would people using a version in [2.25, 2.xy) deal
->> with the resulting build problem? Are you meaning to have them turn
->> debug info off globally, i.e. also affecting xen-syms?
-> 
-> It's in the commit 2/2 which seems to be blocked as marked a SPAM.
-
-Patch 2 edits that file, but the binutils version number named there
-remains unadjusted.
-
-You also didn't answer my last question above at all.
-
-Jan
+ -George
 
