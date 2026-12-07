@@ -2,37 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F773606A31D
-	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48239606A31D
+	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:58:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=VSglPCsT
-Received: from list by lists.xenproject.org with outflank-mailman.1517183.1705950 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=JFl89Ypg
+Received: from list by lists.xenproject.org with outflank-mailman.1517192.1705960 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaWN7-0000qC-0Z; Mon, 07 Dec 2026 10:55:05 +0000
+	id 1xaWPx-0001UP-DD; Mon, 07 Dec 2026 10:58:01 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1517183.1705950; Mon, 07 Dec 2026 10:55:04 +0000
+Received: by outflank-mailman (output) from mailman id 1517192.1705960; Mon, 07 Dec 2026 10:58:01 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaWN6-0000q5-Tw; Mon, 07 Dec 2026 10:55:04 +0000
-Received: by outflank-mailman (input) for mailman id 1517183;
- Mon, 07 Dec 2026 10:55:03 +0000
-Received: from mail.xenproject.org ([104.130.215.37])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gwd@xenproject.org>) id 1xaWN5-0000pv-DJ
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:55:03 +0000
-Received: from xenbits.xenproject.org ([104.239.192.120])
- by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xaWN5-0000000GfPG-1aC0
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:55:03 +0000
-Received: from mail-lf1-f54.google.com ([209.85.167.54])
- by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
- TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.98.2)
- (envelope-from <gwd@xenproject.org>) id 1xaWN5-0000000GiM0-1Igl
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:55:03 +0000
-Received: by mail-lf1-f54.google.com with SMTP id
- 2adb3069b0e04-5be53e5fce1so3679362e87.1
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 02:55:03 -0800 (PST)
+	id 1xaWPx-0001UI-9j; Mon, 07 Dec 2026 10:58:01 +0000
+Received: by outflank-mailman (input) for mailman id 1517192;
+ Mon, 07 Dec 2026 10:58:00 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2502736e80009f0f@swg.vates.tech>)
+ id 1xaWPv-0001U8-7C
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:57:59 +0000
+Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
+ id 1xaWPu-00FKBf-C8
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 11:57:58 +0100
+Received: from [10.42.69.4] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2502736e80009f0f@swg.vates.tech>)
+ id 6b169132-8faa-0a2a0a5109dd-0a2a4504bc26-24
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 11:57:58 +0100
+Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2502736e80009f0f@swg.vates.tech>)
+ id 6b169136-b57f-0a2a45040019-b9ff1c228999-3
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 11:57:58 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a2502736e80009f0f.004 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 07 Dec 2026 10:57:56 +0000
+Received: from l14.home (areims-651-1-80-194.w90-18.abo.wanadoo.fr
+ [90.18.187.194]) (Authenticated sender: anthony.perard)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 207A4834AF;
+ Mon,  7 Dec 2026 11:57:56 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -41,94 +53,88 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=xenproject.org; s=20200302mail; h=Content-Transfer-Encoding:Content-Type:Cc
-	:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version;
-	bh=asyUHv+6cR/zsph4hkfPKEi/OFDnA/zDoSU95h7F1B8=; b=VSglPCsTCwJ6eQ0QvPVYGIzh4v
-	9igqkAAISf8IlqCrQcd+5w3Umdr5++xn1cMsqntQpM75p2TG7qvFrGYUcsienUCnb4NwVnRUzzszu
-	fxn45wyCd/SMzGOoOK/gwMNYgBuuyEpdncv/mjB2K7HQS08vdbK4H214UAvro/OvcZaM=;
-X-Forwarded-Encrypted: i=1; AL+hErEhVd9iW6VBY+boqEIOOR2xdYw/40SvckAtJrd/sYI/OnjBMRKZs60r9tT6B6Y1Zfg4JLcwl0J8Wuo=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uH3XBN/wb93xUGzD0GfjM8A9j/ZNFA7lMEvxWF5L2T8B96U2A77
-	GmqXnJcaNn4kfO4UFJXQAY2OQryMpuwxqIM0Sr+kYSsuBYvkPPTLtlyjJyU0Dy8lBmMj2RsmGjk
-	txuKxng3HF31Ktex9CHynEsiqFqeGhdc=
-X-Received: by 2002:a05:6512:2309:b0:5c3:a1c5:cec3 with SMTP id
- 2adb3069b0e04-5c3a1c5d04amr522623e87.10.1796640902203; Mon, 07 Dec 2026
- 02:55:02 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=Uc2vFsgof4Q5Mm6UpP9EgiByr+x1BsjiVL/pmoUTaEk=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:feedback-id;
+ b=JFl89Ypg6KYoz0vQ95paZG0GzZSjHTlVCcyWLWjTzXaIYU6uGlq8MO14RjHvD3QRBPj0knH5D
+ 11WfOe4oYbyd9fYHZx5l9G/lG33Ve6QpO04MTs7V8UF3HtzmfZVJzFrVrRXYYhBX7C6aF+/7pa9
+ q4Es9QpRpkq8ySDqVusnBr48kCpwIJvej096sD4jnd7cRXIEXPTOx744B4ap76puGDpXWk17Xnb
+ IqQ0V5o9D4BmzES2ldOoUI8qMGuktHoKSXljhWZBoyLfJGeJ5VGfNUfL9kTj7lW8IXFrkFA6H9w
+ 3/09GVmRRIBezUen9tVf0ROOySe/VmVWV1AVEf/OXDrQ==
+X-Zone-Loop: f30ab234ef6cbbfcd723f074a64377d02474b1af5efc
+x-campaign-type: default
+x-transaction-id: a077e803-4516-4e9a-81a8-8330b17199c2
+x-swg-uid: 01-790a54c7-db1e-4dd3-8cfa-a3fa608fd2bb
+X-Mailer: Sweego
+Message-ID:
+ <1796641077.8631fc262581453bbf619ec5b2062170.1a2502736e80009f0f@vates.tech>
+x-swg-bid: 1796641077.8631fc262581453bbf619ec5b2062170.1a2502736e80009f0f
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+From: Anthony PERARD <anthony.perard@vates.tech>
+To: xen-devel@lists.xenproject.org
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Doug Goldstein <cardoe@cardoe.com>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Subject: [XEN PATCH] CI: Update Arch Linux iasl dependency
+Date: Mon,  7 Dec 2026 11:57:35 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201-asi-hvm-v8-0-ccdab7ae3032@xenproject.org>
- <20261201-asi-hvm-v8-2-ccdab7ae3032@xenproject.org> <27b0b345-7f13-4cfc-87e6-0fc169f26ad3@suse.com>
-In-Reply-To: <27b0b345-7f13-4cfc-87e6-0fc169f26ad3@suse.com>
-From: George Dunlap <gwd@xenproject.org>
-Date: Mon, 7 Dec 2026 10:54:49 +0000
-X-Gmail-Original-Message-ID: <CAFLBxZaURk70e8eEAmNhD=Z7UGdvcYUK2y_pmbt4kRDggts=GA@mail.gmail.com>
-X-Gm-Features: Aa3M54rhh3mv91Lr2RkyARQxJu3LIK3XzCJbZrNX15DewYqNOKwadGTY9OL-A94
-Message-ID: <CAFLBxZaURk70e8eEAmNhD=Z7UGdvcYUK2y_pmbt4kRDggts=GA@mail.gmail.com>
-Subject: Re: [PATCH v8 02/65] x86/svm: introduce SVM_MAP_VMCB() and SVM_UNMAP_VMCB()
-To: Jan Beulich <jbeulich@suse.com>
-Cc: Ross Lagerwall <ross.lagerwall@citrix.com>, Andrew Cooper <andrew.cooper3@citrix.com>, 
-	=?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
-	Jason Andryuk <jason.andryuk@amd.com>, Teddy Astie <teddy.astie@vates.tech>, 
-	xen-devel@lists.xenproject.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-BM-Disclaimer: Yes
+Content-Type: multipart/alternative; boundary="-=Part.41d.b20d79938f0f00a3.1a250273435.3c93fbe1a83d25d6=-"
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1796641076278
+X-purgate-ID: tlsNG-ebf023/1796641078-C20D5B50-6E5DC74B/0/0
+X-purgate-type: clean
+X-purgate-size: 1197
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 4:24=E2=80=AFPM Jan Beulich <jbeulich@suse.com> wrot=
-e:
->
-> On 02.12.2026 12:17, George Dunlap wrote:
-> > Some accessors of a vCPU's VMCB can run with that vCPU paused, from
-> > another vCPU's context: context save/load, the segment and CPL getters,
-> > PAT/TSC/intercept updates reachable from toolstack operations, vm_event=
-,
-> > the 'v' debug key, and construct_vmcb() itself, which runs before the
-> > vCPU ever entered guest context.  svm_nested_features_on_efer_update()
-> > is among them: it is reachable remotely via hvm_load_cpu_ctxt() ->
-> > svm_update_guest_efer().
-> >
-> > Route them through the new SVM_MAP_VMCB() and SVM_UNMAP_VMCB();
-> > construct_vmcb() takes the VMCB from its caller.  svm_set_tsc_offset()
-> > needs both VMCBs rather than just the active one, so it maps them
-> > individually via SVM_MAP_VMCB_ONE().  A vCPU stays in nested guest mode
-> > across a deschedule or a pause, so this path can run remotely with the
-> > L2 VMCB active; guest mode does not imply v =3D=3D current.  Hot vmexit=
--path
-> > accesses all have v =3D=3D current and keep dereferencing svm->vmcb
-> > directly.
-> >
-> > SVM_MAP_VMCB(), SVM_MAP_VMCB_ONE() and SVM_UNMAP_VMCB() are macros over
-> > svm_vmcb_map(), svm_vmcb_map_one() and svm_vmcb_unmap(), so that
-> > SVM_UNMAP_VMCB() can clear the caller's pointer, as
-> > VCPU_UNMAP_XSAVE_AREA() does.
-> >
-> > No functional change: the helpers return the VMCB's existing address.
-> > They prepare for moving VMCBs off the xenheap, behind a mapping for use
-> > in their own vCPU's context only.
-> >
-> > Assisted-by: Claude Code:claude-fable-5, Claude Code:claude-opus-5-5
-> > Signed-off-by: George Dunlap <gwd@xenproject.org>
->
-> Reviewed-by: Jan Beulich <jbeulich@suse.com>
-> prefereably with ...
->
-> > @@ -492,7 +506,7 @@ static int cf_check svm_load_vmcb_ctxt(struct vcpu =
-*v, struct hvm_hw_cpu *ctxt)
-> >
-> >  static unsigned cf_check int svm_get_interrupt_shadow(struct vcpu *v)
-> >  {
-> > -    struct vmcb *vmcb =3D v->arch.hvm.svm.vmcb;
-> > +    struct vmcb *vmcb =3D SVM_MAP_VMCB(v);
->
-> ... const also added here (which I may do while committing).
+---=Part.41d.b20d79938f0f00a3.1a250273435.3c93fbe1a83d25d6=-
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-That sounds fine.  Go ahead if you end up doing a commit sweep before I re-=
-post.
+Installing 'iasl' used to install the 'acpica' package, but that's not
+the case anymore=2E (The "provides:iasl" have been removed=2E)
 
- -George
+Signed-off-by: Anthony PERARD <anthony=2Eperard@vates=2Etech>
+---
+ automation/build/archlinux/current-x86_64=2Edockerfile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/automation/build/archlinux/current-x86_64=2Edockerfile b/auto=
+mation/build/archlinux/current-x86_64=2Edockerfile
+index 4449cf952c4e=2E=2E944498bed157 100644
+--- a/automation/build/archlinux/current-x86_64=2Edockerfile
++++ b/automation/build/archlinux/current-x86_64=2Edockerfile
+@@ -18,7 +18,7 @@ RUN <<EOF
+         # libxenguest dombuilder
+         lzo
+         # libacpi
+-        iasl
++        acpica
+         # Python bindings
+         python-setuptools
+         # Golang bindings
+--=20
+Anthony PERARD
+
+
+
+-- 
+Anthony Perard | Vates XCP-ng Developer
+
+XCP-ng & Xen Orchestra - Vate=
+s solutions
+
+web: https://vates=2Etech
+---=Part.41d.b20d79938f0f00a3.1a250273435.3c93fbe1a83d25d6=---
 
