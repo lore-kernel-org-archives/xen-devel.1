@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB02606A31F
-	for <xen-devel@archiver.kernel.org>; Sun,  6 Dec 2026 21:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4854B606A31D
+	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 04:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=nhoH7cOR
-Received: from list by lists.xenproject.org with outflank-mailman.1516913.1705798 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=upZ2RSE6
+Received: from list by lists.xenproject.org with outflank-mailman.1517026.1705834 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaJU5-0001qE-Ky; Sun, 06 Dec 2026 21:09:25 +0000
+	id 1xaQA7-0004mg-6t; Mon, 07 Dec 2026 04:17:15 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1516913.1705798; Sun, 06 Dec 2026 21:09:25 +0000
+Received: by outflank-mailman (output) from mailman id 1517026.1705834; Mon, 07 Dec 2026 04:17:15 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaJU5-0001q7-Gw; Sun, 06 Dec 2026 21:09:25 +0000
-Received: by outflank-mailman (input) for mailman id 1516913;
- Sun, 06 Dec 2026 21:09:24 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xaQA7-0004mU-1t; Mon, 07 Dec 2026 04:17:15 +0000
+Received: by outflank-mailman (input) for mailman id 1517026;
+ Mon, 07 Dec 2026 04:17:13 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xaJU3-0001dk-Pv
- for xen-devel@lists.xenproject.org; Sun, 06 Dec 2026 21:09:24 +0000
+ (envelope-from <chunjie.zhu@citrix.com>) id 1xaQA5-0004mN-En
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 04:17:13 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xaJU3-005hnk-6q
- for xen-devel@lists.xenproject.org; Sun, 06 Dec 2026 22:09:23 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xaQA4-008nKy-CQ
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 05:17:12 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b15cef8-bab6-0a2a0a5309dd-0a2a450795be-10
- for <xen-devel@lists.xenproject.org>; Sun, 06 Dec 2026 22:09:22 +0100
-Received: from [52.101.125.129]
- (helo=TYVP286CU001.outbound.protection.outlook.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b15cefd-b4ea-0a2a45070019-34657d8196ff-4
- for <xen-devel@lists.xenproject.org>; Sun, 06 Dec 2026 22:09:22 +0100
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
- by TYXP286MB5622.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:2a2::11)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 21:09:17 +0000
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
- 21:09:17 +0000
+ (envelope-from <chunjie.zhu@citrix.com>)
+ id 6b16330a-8faa-0a2a0a5109dd-0a2a4502916c-40
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 05:17:12 +0100
+Received: from [40.93.198.53]
+ (helo=CY7PR03CU001.outbound.protection.outlook.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <chunjie.zhu@citrix.com>)
+ id 6b163346-4900-0a2a45020019-285dc635958f-3
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 05:17:12 +0100
+Received: from LVXPR03MB989161.namprd03.prod.outlook.com
+ (2603:10b6:408:37e::6) by EA8PPF220AB47C9.namprd03.prod.outlook.com
+ (2603:10b6:30f:fff5::846) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Mon, 7 Dec
+ 2026 04:17:08 +0000
+Received: from LVXPR03MB989161.namprd03.prod.outlook.com
+ ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
+ ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 04:17:08 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,966 +52,145 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iPbfw7EO4XfOTCwvqDzoxBTPw13loYtewRD9aUpzhLjd0oO7zPsdiUmc72nDeuSIaIv1+rGMjGQN6IIvREmZzwKYQh0iZzq39asQ/ZdK3PrtqBxkCMSULw7Md0e8DAhRRMNbTDvzj5/gX0UhMVxKaqvgrxlMfERW3nHXqA3O5e+7shOVkzr1YivKsfFRry9OBOx6WU2JdWfwqJuuPjYjDlD8Mz8wY7yVrDCXE+UFBVIbWONwK/AVNgtHLxKEX4oEfpZ4VsoHDvFf600T0ghID9CFQv/7CuJGqUum66ekTRberpnBQrgBywfGyenq5JjRAbFzhWHcTML8KmbtYyI9HA==
+ b=Jvlvd96IUJ/EgXuk+XXplmiAErAibrAcYRXuLkLVhfTjzHc31AvkJRpv1J7mVtGrDyQBE+wHKNwRDKNSY7Ssgm0c53X3c1d5Aeetj/Rfw4vAX/VvzoB0d2e5eaKcSedNWBb9RRdKxBtHFI/06R+wTlgGO5hUclkecFZD+8GsPYO2vi9UV1fWYt48P416IOMbNUjdsgj3B6SzfJJ/l93XNAtK58yfAwxEPqYJq+XqiDhNPWaBTOGHhpQjxlbuOdJPM39ph9I6ZLl9hKBQbjLMcb0XwW3DcKof9McgDGA5vEFmqfW3bGfygwQwvo1JWxzAHPplyyS/OpOT/DEoLBJ4VQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mSK0NsV2hllUF6OVi40plo3HlWt16CMKjdajZGGtJhg=;
- b=RMKWsjF7OqEj7g1mg5OCoQgQXDXpsVIarDmApWX4+sfJk6vE+CIxGAmr9tednMAyDXniXpRFf2QUT6t0C6jeP5+wEcuaD3EVZ1kAISuKDIGhK0zUrv0qtDK5t7nuFl499+mZhWbyj8JRdqZCt/AgBuGosV/j9EfnUcp5mzHdk+vwgpHA4EAv0+xAnir8UDTTsUeKnP01AX9dKkE51O0/L3skZAm1W+5lLp6WsgfsXN4gx8UPlE2v7oGX0R+Y2etJsE6682SWaWQqGDspmvnEEIK19ZngvIVcYjgYxo+Rrd9UBnX6nfUvAtkHeSaI4wpd/7AeuypQs+TlxsNHnd1TEw==
+ bh=qYkn3OD5AnhKnWg+teDz01hagyNqmlQOSIR5ughESa0=;
+ b=xP/D59Dgi4o9LZ6e7daHTtqTnO/j5neiL/fBS6T4vQkNiniUmqCFaymFyIrbc31YEJACtSfkQnZcNvvcF8nB2vvSZ5QtZB4K60SzPKbc+VFSVo7lp4Vp8We7txxhPPxExirmSLM4id3DX4/dRw3Ho4PMbGzGmw/dvtkerKM+riYCEqrfSYUANPNRPkPIg8aXYXqs7/51PmLrNv5DQaxliZN3prtv43Ht5jiO2UY3hG5qkywdWBXbZvIqaxk/tc4BmdcQWrZ8ou7fvPRdfDqdA6rO28sJsnMbY/SWzGFk4mL7XRKmVDzqsggMKhPNEx83+DcuypObtuUfA/u0i0IpLg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
+ dkim=pass header.d=citrix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mSK0NsV2hllUF6OVi40plo3HlWt16CMKjdajZGGtJhg=;
- b=nhoH7cOR4x45VZiVR2XW52UZB7g6Qx00YTm8AQWD0xdVUIaeYBUzCLkCXCjlQ2vTUzR7jJMG5bgpUUxuj5aRXwuHAyw5T2C4FLitMFykBzOZRBb35IMTUYAhb/sxNoNtlruinowatzcqNXhcgmmJmeKMta6Cimz6idxG6CAIMmg=
+ bh=qYkn3OD5AnhKnWg+teDz01hagyNqmlQOSIR5ughESa0=;
+ b=upZ2RSE6W0DHiQ3RcaTWYqS+vFYAJAm5+cbWjHoFEeK3PsGvI8PiJLK2+R2aom57T9bBqTlfossMcEqrZgbeAx/UspN8SFyTl7zNPpn38OG2TVpFBWp3bQ/lb+zy3m2UNWFMpH2jE3U2z7hjyQRg1z523mdEkeEgpBLhTG55eeE=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-From: Hirokazu Takahashi <taka@valinux.co.jp>
-To: xen-devel@lists.xenproject.org
-Cc: michal.orzel@amd.com,
-	jbeulich@suse.com,
-	Hirokazu Takahashi <taka@valinux.co.jp>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Julien Grall <julien@xen.org>,
-	Bertrand Marquis <bertrand.marquis@arm.com>,
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>
-Subject: [PATCH v15 1/4] xen/device-tree: Add Device Tree based CPU topology support
-Date: Mon,  7 Dec 2026 06:08:59 +0900
-Message-ID: <20261206210902.275491-2-taka@valinux.co.jp>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261206210902.275491-1-taka@valinux.co.jp>
-References: <20261206210902.275491-1-taka@valinux.co.jp>
-Content-Transfer-Encoding: 8bit
+ header.d=none;dmarc=none action=none header.from=citrix.com;
+From: chunjie.zhu@citrix.com
+To: jbeulich@suse.com
+Cc: andrew.cooper3@citrix.com,
+	chunjie.zhu@citrix.com,
+	paul@xen.org,
+	roger@xenproject.org,
+	teddy.astie@vates.tech,
+	xen-devel@lists.xenproject.org
+Subject: Re: [PATCH] x86/nested-vmx: Report capabilities required by Hyper-V as L1
+Date: Mon,  7 Dec 2026 12:16:57 +0800
+Message-Id: <20261207041657.320276-1-chunjie.zhu@citrix.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <97b8a006-e5b0-4b4b-9cbc-b806132cc6e6@suse.com>
+References: <20261130083556.25391-1-chunjie.zhu@citrix.com> <97b8a006-e5b0-4b4b-9cbc-b806132cc6e6@suse.com>
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
-X-ClientProxiedBy: TYCP286CA0065.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:31a::6) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:458::18)
+X-ClientProxiedBy: SI2PR04CA0014.apcprd04.prod.outlook.com
+ (2603:1096:4:197::18) To LVXPR03MB989161.namprd03.prod.outlook.com
+ (2603:10b6:408:37e::6)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|TYXP286MB5622:EE_
-X-MS-Office365-Filtering-Correlation-Id: aab709e9-3e75-453e-8ca0-08df53dd3045
+X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|EA8PPF220AB47C9:EE_
+X-MS-Office365-Filtering-Correlation-Id: 730afbe5-2c1a-442e-afc8-08df5418f514
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|376014|7416014|23010399003|366016|18002099003|22082099003|10067099003|261102123227099003|56012099006|260925021311599003|260925021911599003|260925022911599003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261009223027099003|6133799003;
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|22082099003|18002099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261021123027099003|261026121527099003|261022105027099003|261026140227099003|261021121427099003|10067099003|261009223027099003|4143699003|5023799004|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	vQPkwSfwEFSfAw3DxT0ZIPRLR00sgq+WBT0IhPYJBd8B/s+7p8nOhpAwIm4myWhTTY6dPW11eDOk8KNFUB7q9DxKGSGIt/rDvX+OLswyybEFATWAHe2zoKVrRF8oVZNrBKJL2A5AKlyHsZYWm+8MV7HLWNJ1MSq/XmcWRgQxBGW3GCKdDlAcCeM7FHwhQtB8o+fhJ1y+EoDxfwEw8DdQ4FsszK1Kk9WFtxYjSWfLkb8MCtwxWhOJhum8RS4eOhgKBuj2Tz11kSKwDoplSCKLTNkY7L/WDerQQCx0ijrlYxL5ndCK4BgWRvY1u0ygeISBPpSC965uDyk3dW6AqGO7okJjLZFoElAEiMlTWqnNBbxre/v5Ya1L9MW0IhyRSSY0zlmrjzJQpmEPGIFShxoZn2waarWUIaR5yf3OagaTnM63qFWUHNBCVyodjr+uCFRNX4VQFvLi8TIm/WXGaDF7CHNVPBB3La1NrW9IvwtNbFtfmzOIWr2BoW1xQRlVqLkA15n7+oZcMIAf3IvVBdwbRDc2vQ6Z5UpfduYyiDFHUzs0hgNAwq6bt4TrLGgiuTtpIrhZvxzPvKP7gFJ4K9oCrL2yTkzHrwwudKhvrfholZMpvOh4hAZdu35jxXlY1Urfgd691uQ+q5RQwgL43VPQ8UCmSY4mIJg7J37zxMDqvzg=
+	TRsxdYec8V8SC2PSgmi0UygBPAwTZQQ+BkuNJk98CQ46K+jaEu1nvN75T5A1ybAxMFv0hTIpbDQWe7QcxNO8Al6gQqTqrgd650CoJa7a3SdsRf94cMcWW07qbVyPHoBzRGyu0kylN+Kb/SyMBnQoQIYxJGJ2cjh5AAobYpF33qFJWg9LI1wV33OO/5tSOQi0508H0CXGTZ+9oKrA+bPyJxeP+G7EslK9EPshYeTNQkIo4Z620CLdp8SR+ZGZjNexg+Wr5EtEy17cIT6o7fFEqm02m1YH1rizAJPJjQqSihZ3CVRURDScRVlw4f5u8/4VqyYGmObr6gn6+/h5sB758pVpuXheG0tQzKWhJcBx6KgIjqzq/Lju2dua7KQ+C5Ucm3SSGsJlpDB9eEbR2SccJ4gTKWe06CLBQMnEuWQa9QIMqniisO9A/aAEsvMGiIyGSjNgVwXJeUZFk/zF+qrYkzAk9C06OLsiEaqEPZjEKPlWYKpI9tMdOO4bCrDNlI7b16sqLAO7uSLXZRVOTiNEC0oRPL3ZD06V/J9NZKsyWLA9hEFerXk7v5tiAn29QiKuQ1EJnjkxRS7kebeOSEQT4Yo3h2a0hxlsfTItmPGOpUkVQ0IdFDt5WpY05EnI9TJF5b82GYLumdv3Kt92neR/N5yAZ9C0qqXA67KKjZyhrvM=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(376014)(7416014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(260925021311599003)(260925021911599003)(260925022911599003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(22082099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261021123027099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021121427099003)(10067099003)(261009223027099003)(4143699003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6cxnfk+pzk7qYbtWLFwyKfMKBioQJzlgvLH1Ch0q+ilTPCeNRUBUNcDp3pMq?=
- =?us-ascii?Q?o77YombLKBZP9p21Y9cNrpmuHELkK3swUXDyerlDZtQ42vxJ/JHduU24+xjZ?=
- =?us-ascii?Q?f2X6CKdFwvvjeD1bpIViSujW/K0OWu9mQ68SJ0pRZCp8y/wYe7GhtibUpIhM?=
- =?us-ascii?Q?o0yyfd1YZO2yg+nMBFddWlEb79GRRzQK2c453qlOHuIQCVtlxdlVV5VIKnXr?=
- =?us-ascii?Q?r1aS6wBmZRNK6J9UHvEwY4XQbH2umgKRz+pBgyzrJfrO1AZXqpciZ9F9Eu56?=
- =?us-ascii?Q?PytzBiioD7D8N4iARwDAHGfxCU5Xyf3jHM0Fz01tiG7Wc4pRNQCUQsmWLGR+?=
- =?us-ascii?Q?yJYCb3Dhjb7ZSg/yrHUvOKa0+WUVgf4hkgB5Efmutgf09Fiy0wIiGVFVknIT?=
- =?us-ascii?Q?zHqgAJ1mQ49DOm+JPQfl0My7qJyA/R5o9xBrIE86dl/cmoD6tlNToh13hKQm?=
- =?us-ascii?Q?qCcybXNtp33FCKDZtKlVYlzUq1Ju0DZFXjDopYI9vTtFfXH51Vhmw0eN9D1L?=
- =?us-ascii?Q?af45zt7ttpBsv54oX8bOuLQRKJ0pr3P/77q7ERQeYiaqCGnxqYb5aURTI6ZL?=
- =?us-ascii?Q?j20xGKuA2xMeOpqFxTAe53n2PFVWmiy7aPJksXGXGTW2slYKqfPyoAYJ65MJ?=
- =?us-ascii?Q?MfpSHhT/4b0RHscKqsUZvko8RAWckvlqrGh4SQiIpkJme51pX6d/9uG/GLeg?=
- =?us-ascii?Q?a37tszpn72ipB32j8ZXuQfZy0GZBlHEtyOQ2s+UX7dLNoHcc4chlwUpp7qj3?=
- =?us-ascii?Q?GvqnbC//nJmNONVGqTBX745PmcBdbrhj+Gr5tVuxOTwaqq79dpbMVwRtR/Xx?=
- =?us-ascii?Q?1tPdbWITGq20nUNFIetzwW0YNBYbb5FuwWYb2ynAN8L3nOzIe7bJs4Evrrwi?=
- =?us-ascii?Q?X7yiExVzBTr3WH0Vti8ryRo/6dcaaCulmoX/LphHdObvMrxM75ywVvhDFvP5?=
- =?us-ascii?Q?FV25JBOOBEgzFxBtu0MpN1QaYVm776bir+a30wghrQmgBNPdQ4OkaB5Agb50?=
- =?us-ascii?Q?w+W1qeZ+hUq8KjOy2RNUtM9KkpVtuSQCzt/e4IOs0gTHxnHWxcW5PAJb7RNH?=
- =?us-ascii?Q?M2ftwdhJJ4ZaDcDjfsg0IGcJp063Fh7No5seRSLFGP+aK66qvPUcQWiYCuz/?=
- =?us-ascii?Q?uKqymddhcrVQCh5AgWBruNIpBvoeI8MwRx4kFrGJRd/pJ2cgwoTTCZ2myxUg?=
- =?us-ascii?Q?C2Cu7ZjXRZ6g9NtoCruDnLDBnGB2Rb5IYBoAagCUgJv3oUefzQA0v5MZ+dPa?=
- =?us-ascii?Q?mE6nAw/POqgefG1YcuYx/Ym0cr5pREdaFpvKfzMAjx6+WGlNZiqd/0NoRyWo?=
- =?us-ascii?Q?G3l4DtE/VH+u5lacoPPDedTohCCcyCQEsHKqB/NEgVgDb8FcKp7rpUAHmsrp?=
- =?us-ascii?Q?aYkZq8TRUk20Q2iY0KaeAohtYHrBb0IvIaMsFJu4pmLwO3DYZzXw6CTTxDVf?=
- =?us-ascii?Q?DFT+ydCc+kIDCRph9zQQo16jKwHvIE/JmY/wcA/uP44+h8R2cEx8oyUdTcfm?=
- =?us-ascii?Q?EP6XmgEeIj+eL9MOipkCLPjsycuLLFN3HxbjMQtRa5tu41kfNY3SJEihKhH8?=
- =?us-ascii?Q?SIwvQFCZKEbhol8OmX5WBnychKIOiwWtmaFlbLIM5QecZfpq9SA7nu2D1ss3?=
- =?us-ascii?Q?tOJkH8tboVKyKd9vjJbwfvPb5zx6rLA8mfu9fRMyGkUvgacRIvM4KbNwjAv8?=
- =?us-ascii?Q?a0niiPs7TPVujR70XFZJV9kORBXBIV6VWS2MAJdTtraOWw2Cc480LctXxQI8?=
- =?us-ascii?Q?HFoUv5j4NkS/JKYyN9UDFJBUztAnDt3DJEEHy8d3hUOxDvHqa2DytFbf17CI?=
-X-MS-Exchange-AntiSpam-MessageData-1: YGIsnEKdrIQKww==
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: aab709e9-3e75-453e-8ca0-08df53dd3045
-X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
+	=?us-ascii?Q?Wm/t+p1hPT84itCpe5KesU3P/tK/4Q+YmXum1nste2sZ132mmEFLkGnravQH?=
+ =?us-ascii?Q?2h2OAkTpms6rLIjkHKv5j001hzTqTqzs9apB4++/dPtHDcq9W/a3f89napVJ?=
+ =?us-ascii?Q?Xym7eNfeae/+g+WzUL678RPSDMacVWoNbrHH1r4AG/LSEKVyWu8A9f2wdmkU?=
+ =?us-ascii?Q?iHE0GgFO4s5GpKz+lN47kXthRFo8L1uWKZwHE8N3xOa0ZEFm//ORnDNH5taA?=
+ =?us-ascii?Q?fOO9S3KW0bOh8ghQBjVk7v5WMMH5twf3La9ze2OY4iCAA4F4cisTeUPAcEht?=
+ =?us-ascii?Q?f0Tp7GuRhpsLDCC9U9WKOuFpNaLNP4rbLn0VTqF0v0xp8VcutSv2KPuQrjgh?=
+ =?us-ascii?Q?4v9zYOkSpyBr/MXTy/AQxBZOhYynz3vqqOuF/hQE9rZYoI3JKN2di2WdKdTO?=
+ =?us-ascii?Q?1iXN1dyWqgi/DZiNrVHkbou4+KMtOxFU0wiRMVihcMt4Z3hzi9ATu6Z9LL8J?=
+ =?us-ascii?Q?qD1XCdB+tOA9Syz0AuDETRXNawf6Ht6GVFn73b+wvNKCxJlnr57sYNr5tg3H?=
+ =?us-ascii?Q?It34WEKUsSrvLFDmqETH0O5Z2RycyK8uk0Nfk8G1rtBPqilkSgqb11QD0ss7?=
+ =?us-ascii?Q?cxN3vFLulC07GeiaOZRBV1Safy12JNa0EFuRCbAZ6qhaHvvDj7BYpzun77C/?=
+ =?us-ascii?Q?no25JlUiU0JTOHnbVtGKU6ntx92K49u90kgfHdBsX8FOVfoRc7fnljMwzCpa?=
+ =?us-ascii?Q?hIBWxw6OGKeBObWDDecdoNlh612QrhY3eKiU0yANyKZ32Zz3/+W2RAJrgRlf?=
+ =?us-ascii?Q?Tjuv/9jT/Dm0ouwWSEk7GLBby3768XUoedtm15WseU/Vbhi3uo3WE2JzKODr?=
+ =?us-ascii?Q?pqNVNBBAUzqscihFpViLZ0QeVFNg8tLOP89KJs1hU4TcFggKQOCGSa/PXo6o?=
+ =?us-ascii?Q?1IU/IO0h8IMYqqBW5C0D+1buTDITJMxRIYNcAFH7e2BffW7EfFfhmMkA6l75?=
+ =?us-ascii?Q?ivQmjL/GHcESKkKC+TFVqY6Zj3mgd3J27sZLHmsj2L1cd5m8BsfAaDe1T8FH?=
+ =?us-ascii?Q?Mxc18BUjPWuxetVSd4rvFjbV3b2cBOD/2htZLMebOZve3hNcgbbWffV3O9GA?=
+ =?us-ascii?Q?w4iUAFeWX5tytkidjSp3QQKjNPOFqXu1AzmV01WQDOQcGCs5B8VXAQB1qYWt?=
+ =?us-ascii?Q?9JPD3U+lajhWFXgInKOOcRSCYh/81UO1gW4WYNfl+afexfAinr3MLPzbudkn?=
+ =?us-ascii?Q?+XIBLWPLjHuPQngSf3pIRrLY28MnpDRSFJ2FPAe1t1wBjuHemKZAZAT1UyBL?=
+ =?us-ascii?Q?iao+SHuM0cZpxdxtcfiY7iKlGs5O89aKwnesVkuPImKu1+nC3QKNmLKZjnMk?=
+ =?us-ascii?Q?4m0KK7PuhdM58yBVluZVB6hM6HLI5ajG5T+A0/YjSsrjNe6saJLFobyOY/Sm?=
+ =?us-ascii?Q?6c91Rlr+TD+mmq8rsBX3pZLZ6zz91f5NdUDkIIx7XkQFY6mdDg64/HuDfwHJ?=
+ =?us-ascii?Q?rHyjD8BV1KzLATiVmYILQq28+5BvHZFNHR9+7yzhVR2ULR7Ieq2EgPIgjO+U?=
+ =?us-ascii?Q?1KnI3RVdNNWU/2C5fmqy5KvtMxn+TpwxRYIQ/xLpwgzGgXEIuJPOuE3EqzZB?=
+ =?us-ascii?Q?uV/RoSHGoIlxxlLVATilVD6NvqsB/rd2qGP/KVKn2mur7Z/ygdy2mxe/6eup?=
+ =?us-ascii?Q?/xmc7vXTmLTChCh5rJnT/x0izqzKKDIdF0Crivcdzun2Lgt786RPJUnW0Rjj?=
+ =?us-ascii?Q?it8U+vvOO2AlwtIPnM6wX/SvrDvaJSa4ZYw0hz0PVn+wvHOOIG1wbCvSlt4h?=
+ =?us-ascii?Q?9OyJi39Htg=3D=3D?=
+X-OriginatorOrg: citrix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 730afbe5-2c1a-442e-afc8-08df5418f514
+X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 21:09:17.3677
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:17:08.0857
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yXWszOffJIMImfMpoE3aqS3FKNmK3ZIGMUqg0RMM9RUVX832Z0MfFfP2/ZY36+EiUekcO2++YEIcjj5hbcIw9g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYXP286MB5622
-X-purgate-ID: tlsNG-ef75cf/1796591362-378D1AE4-BB1D5802/0/0
+X-MS-Exchange-CrossTenant-UserPrincipalName: qXjGv0iXEGlYzUfHUwd+F+fyev9Av/qv2Inir6JnVusZ2Qv756HMZF2GeGSWL1A6tqJTwTGDe/ji+h6O8Rnaug==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EA8PPF220AB47C9
+X-purgate-ID: tlsNG-720697/1796617032-F359C6C6-FC3BDF5E/0/0
 X-purgate-type: clean
-X-purgate-size: 24283
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-purgate-size: 1481
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently, Xen on Arm lacks support for parsing CPU topology information
-from the Device Tree, treating all CPUs as flat siblings within a single
-socket. On modern multi-core, multi-cluster, or SMT Arm systems, this
-prevents the scheduler from making topology-aware placement decisions.
+From: Chunjie Zhu <chunjie.zhu@citrix.com>=0D
 
-Introduce a generic CPU topology framework along with Device Tree parsing
-support, which is derived from the Linux kernel's arch_topology
-implementation.
-
-- Allocate per-CPU topology structures in common code via
-  init_cpu_topology().
-- Map logical Xen CPUs to their corresponding DT CPU nodes during
-  dt_smp_init_cpus().
-- Parse the '/cpus/cpu-map' hierarchy (socket, cluster, core, and thread
-  nodes) in dt_init_cpu_topology() to populate each CPU's topology
-  information and build the respective sibling masks.
-- If 'cpu-map' is absent or incomplete, abort topology initialization
-  and clean up the allocated structures.
-
-Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
-Reviewed-by: Michal Orzel <michal.orzel@amd.com>
----
-Changes in v15:
-- Remove leftover rebase conflict markers in
-  xen/common/device-tree/cpu-topology.c.
-- Move setup_cpu_topology_ids() back to patch 2 where it belongs.
-
- xen/arch/arm/Kconfig                  |   1 +
- xen/arch/arm/setup.c                  |   3 +
- xen/arch/arm/smpboot.c                |  10 +
- xen/common/Kconfig                    |  22 ++
- xen/common/Makefile                   |   1 +
- xen/common/cpu-topology.c             |  78 +++++
- xen/common/cpu.c                      |   5 +
- xen/common/device-tree/Makefile       |   1 +
- xen/common/device-tree/cpu-topology.c | 395 ++++++++++++++++++++++++++
- xen/drivers/acpi/Makefile             |   1 +
- xen/drivers/acpi/cpu-topology.c       |  43 +++
- xen/include/xen/acpi.h                |  13 +
- xen/include/xen/cpu-topology.h        |  34 +++
- xen/include/xen/dt-cpu-topology.h     |  35 +++
- 14 files changed, 642 insertions(+)
- create mode 100644 xen/common/cpu-topology.c
- create mode 100644 xen/common/device-tree/cpu-topology.c
- create mode 100644 xen/drivers/acpi/cpu-topology.c
- create mode 100644 xen/include/xen/cpu-topology.h
- create mode 100644 xen/include/xen/dt-cpu-topology.h
-
-diff --git a/xen/arch/arm/Kconfig b/xen/arch/arm/Kconfig
-index 4569c76615..677d12c774 100644
---- a/xen/arch/arm/Kconfig
-+++ b/xen/arch/arm/Kconfig
-@@ -20,6 +20,7 @@ config ARM
- 	select HAS_ALTERNATIVE if HAS_VMAP
- 	select HAS_DEVICE_TREE_DISCOVERY
- 	select HAS_DOM0LESS
-+	select HAS_GENERIC_CPU_TOPOLOGY
- 	select HAS_GRANT_CACHE_FLUSH if GRANT_TABLE
- 	select HAS_SHARED_INFO
- 	select HAS_STACK_PROTECTOR
-diff --git a/xen/arch/arm/setup.c b/xen/arch/arm/setup.c
-index 2cd1c021b5..c1aa06bd31 100644
---- a/xen/arch/arm/setup.c
-+++ b/xen/arch/arm/setup.c
-@@ -10,6 +10,7 @@
- 
- #include <xen/bootinfo.h>
- #include <xen/compile.h>
-+#include <xen/cpu-topology.h>
- #include <xen/device_tree.h>
- #include <xen/dom0less-build.h>
- #include <xen/domain_page.h>
-@@ -375,6 +376,8 @@ void asmlinkage __init noreturn start_xen(unsigned long fdt_paddr)
-     nr_cpu_ids = smp_get_max_cpus();
-     printk(XENLOG_INFO "SMP: Allowing %u CPUs\n", nr_cpu_ids);
- 
-+    init_cpu_topology();
-+
-     /*
-      * Some errata relies on SMCCC version which is detected by psci_init()
-      * (called from smp_init_cpus()).
-diff --git a/xen/arch/arm/smpboot.c b/xen/arch/arm/smpboot.c
-index 2fc6c36ca1..97e227cd92 100644
---- a/xen/arch/arm/smpboot.c
-+++ b/xen/arch/arm/smpboot.c
-@@ -9,10 +9,12 @@
- 
- #include <xen/acpi.h>
- #include <xen/cpu.h>
-+#include <xen/cpu-topology.h>
- #include <xen/cpumask.h>
- #include <xen/delay.h>
- #include <xen/device_tree.h>
- #include <xen/domain_page.h>
-+#include <xen/dt-cpu-topology.h>
- #include <xen/errno.h>
- #include <xen/init.h>
- #include <xen/mm.h>
-@@ -268,6 +270,14 @@ static void __init dt_smp_init_cpus(void)
-         }
-         else
-             tmp_map[i] = hwid;
-+
-+        /*
-+         * Because the boot CPU (i == 0) is already running, treat it as valid
-+         * even if arch_cpu_init() fails (e.g. due to a missing enable-method).
-+         */
-+        if ( (rc >= 0) || (i == 0) )
-+            /* Pass the info to dt_init_cpu_topology() */
-+            map_cpu_to_dt_node(i, cpu);
-     }
- 
-     if ( !bootcpu_valid )
-diff --git a/xen/common/Kconfig b/xen/common/Kconfig
-index b203a4f12a..ee742c8c1d 100644
---- a/xen/common/Kconfig
-+++ b/xen/common/Kconfig
-@@ -146,6 +146,9 @@ config HAS_EX_TABLE
- config HAS_FAST_MULTIPLY
- 	bool
- 
-+config HAS_GENERIC_CPU_TOPOLOGY
-+	bool
-+
- config HAS_IOPORTS
- 	bool
- 
-@@ -200,6 +203,25 @@ config VM_EVENT
- config NEEDS_LIBELF
- 	bool
- 
-+config GENERIC_CPU_TOPOLOGY
-+	bool
-+
-+config DT_CPU_TOPOLOGY
-+	bool "Device tree based CPU topology support"
-+	depends on HAS_GENERIC_CPU_TOPOLOGY && DEVICE_TREE_PARSE
-+	select GENERIC_CPU_TOPOLOGY
-+	help
-+	  Retrieve CPU topology information from the device tree to optimize
-+	  vCPU scheduling.
-+
-+config ACPI_CPU_TOPOLOGY
-+	bool "ACPI based CPU topology support"
-+	depends on HAS_GENERIC_CPU_TOPOLOGY && ACPI
-+	select GENERIC_CPU_TOPOLOGY
-+	help
-+	  Retrieve CPU topology information from the ACPI PPTT to optimize
-+	  vCPU scheduling.
-+
- config NUMA
- 	bool
- 
-diff --git a/xen/common/Makefile b/xen/common/Makefile
-index cbabaf1e2b..25a9feef10 100644
---- a/xen/common/Makefile
-+++ b/xen/common/Makefile
-@@ -6,6 +6,7 @@ obj-$(CONFIG_GENERIC_BUG_FRAME) += bug.o
- obj-$(CONFIG_HYPFS_CONFIG) += config_data.o
- obj-$(CONFIG_CORE_PARKING) += core_parking.o
- obj-y += cpu.o
-+obj-$(CONFIG_GENERIC_CPU_TOPOLOGY) += cpu-topology.init.o
- obj-$(CONFIG_DEBUG_TRACE) += debugtrace.o
- obj-$(CONFIG_HAS_DEVICE_TREE_DISCOVERY) += device.o
- obj-$(filter-out $(CONFIG_X86),$(CONFIG_ACPI)) += device.o
-diff --git a/xen/common/cpu-topology.c b/xen/common/cpu-topology.c
-new file mode 100644
-index 0000000000..30f6db8146
---- /dev/null
-+++ b/xen/common/cpu-topology.c
-@@ -0,0 +1,78 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#include <xen/acpi.h>
-+#include <xen/cpu-topology.h>
-+#include <xen/cpumask.h>
-+#include <xen/dt-cpu-topology.h>
-+#include <xen/init.h>
-+#include <xen/xvmalloc.h>
-+
-+static void __init free_topology_table(void)
-+{
-+    unsigned int cpu;
-+
-+    for ( cpu = 0; cpu < nr_cpu_ids; cpu++ )
-+    {
-+        free_cpumask_var(cpu_topology[cpu].thread_sibling);
-+        free_cpumask_var(cpu_topology[cpu].core_sibling);
-+        free_cpumask_var(cpu_topology[cpu].cluster_sibling);
-+    }
-+
-+    XVFREE(cpu_topology);
-+}
-+
-+void __init init_cpu_topology(void)
-+{
-+    unsigned int cpu;
-+    int ret;
-+
-+    if ( num_possible_cpus() == 1 )
-+        return;
-+
-+    cpu_topology = xvzalloc_array(struct cpu_topology, nr_cpu_ids);
-+
-+    if ( cpu_topology )
-+    {
-+        for ( cpu = 0; cpu < nr_cpu_ids; cpu++ )
-+        {
-+            if ( !zalloc_cpumask_var(&cpu_topology[cpu].thread_sibling) ||
-+                 !zalloc_cpumask_var(&cpu_topology[cpu].core_sibling) ||
-+                 !zalloc_cpumask_var(&cpu_topology[cpu].cluster_sibling) )
-+            {
-+                free_topology_table();
-+                break;
-+            }
-+        }
-+    }
-+
-+    if ( !cpu_topology )
-+    {
-+        printk(XENLOG_WARNING "CPU topology table allocation failed\n");
-+        return;
-+    }
-+
-+    if ( acpi_disabled )
-+        ret = dt_init_cpu_topology();
-+    else
-+        ret = acpi_init_cpu_topology();
-+
-+    /* Free the CPU topology table if initialization fails. */
-+    if ( ret != 0 )
-+    {
-+        free_topology_table();
-+
-+        if ( (ret != -ENOENT) && (ret != -EOPNOTSUPP) )
-+            printk(XENLOG_WARNING
-+                   "Failed to initialize cpu topology (error %d)\n", ret);
-+    }
-+}
-+
-+/*
-+ * Local variables:
-+ * mode: C
-+ * c-file-style: "BSD"
-+ * c-basic-offset: 4
-+ * tab-width: 4
-+ * indent-tabs-mode: nil
-+ * End:
-+ */
-diff --git a/xen/common/cpu.c b/xen/common/cpu.c
-index f09af0444b..9591ada60a 100644
---- a/xen/common/cpu.c
-+++ b/xen/common/cpu.c
-@@ -1,5 +1,6 @@
- #include <xen/cpumask.h>
- #include <xen/cpu.h>
-+#include <xen/cpu-topology.h>
- #include <xen/event.h>
- #include <xen/init.h>
- #include <xen/sched.h>
-@@ -46,6 +47,10 @@ const unsigned long cpu_bit_bitmap[BITS_PER_LONG+1][BITS_TO_LONGS(NR_CPUS)] = {
- #undef MASK_DECLARE_2
- #undef MASK_DECLARE_1
- 
-+#ifdef CONFIG_GENERIC_CPU_TOPOLOGY
-+struct cpu_topology *__ro_after_init cpu_topology;
-+#endif /* CONFIG_GENERIC_CPU_TOPOLOGY */
-+
- static DEFINE_RWLOCK(cpu_add_remove_lock);
- 
- bool get_cpu_maps(void)
-diff --git a/xen/common/device-tree/Makefile b/xen/common/device-tree/Makefile
-index 730d202349..b15b3382d2 100644
---- a/xen/common/device-tree/Makefile
-+++ b/xen/common/device-tree/Makefile
-@@ -1,6 +1,7 @@
- obj-y += bootfdt.init.o
- obj-$(CONFIG_HAS_DEVICE_TREE_DISCOVERY) += bootinfo-fdt.init.o
- obj-$(CONFIG_HAS_DEVICE_TREE_DISCOVERY) += bootinfo.init.o
-+obj-$(CONFIG_DT_CPU_TOPOLOGY) += cpu-topology.init.o
- obj-y += device-tree.o
- obj-$(CONFIG_DOMAIN_BUILD_HELPERS) += domain-build.init.o
- obj-$(filter $(CONFIG_DOM0LESS_BOOT),$(CONFIG_HAS_DEVICE_TREE_DISCOVERY)) += dom0less-build.init.o
-diff --git a/xen/common/device-tree/cpu-topology.c b/xen/common/device-tree/cpu-topology.c
-new file mode 100644
-index 0000000000..0655cea018
---- /dev/null
-+++ b/xen/common/device-tree/cpu-topology.c
-@@ -0,0 +1,395 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Derived from Linux kernel 7.0's $drivers/base/arch_topology.c
-+ * Parse cpu topology information.
-+ */
-+
-+#include <xen/cpu-topology.h>
-+#include <xen/cpumask.h>
-+#include <xen/device_tree.h>
-+#include <xen/dt-cpu-topology.h>
-+#include <xen/errno.h>
-+#include <xen/init.h>
-+
-+#define INVALID_TOPO_ID (~0U)
-+
-+struct cpu_map {
-+    unsigned int thread_id;
-+    unsigned int core_id;
-+    unsigned int cluster_id;
-+    unsigned int socket_id;
-+};
-+
-+static struct cpu_map __initdata cpu_map[NR_CPUS] = {
-+    [0 ... NR_CPUS - 1] = {
-+        .thread_id = INVALID_TOPO_ID,
-+        .core_id = INVALID_TOPO_ID,
-+        .cluster_id = INVALID_TOPO_ID,
-+        .socket_id = INVALID_TOPO_ID,
-+    },
-+};
-+static struct dt_device_node *__initdata dt_cpu_table[NR_CPUS];
-+
-+static void __init setup_siblings_masks(unsigned int target_cpu)
-+{
-+    struct cpu_topology *target_topo = &cpu_topology[target_cpu];
-+    const struct cpu_map *target_map = &cpu_map[target_cpu];
-+    unsigned int cpu;
-+
-+    /* Update cluster, core and thread sibling masks */
-+    for_each_possible_cpu(cpu)
-+    {
-+        struct cpu_topology *cpu_topo = &cpu_topology[cpu];
-+        const struct cpu_map *map = &cpu_map[cpu];
-+
-+        if ( target_cpu > cpu )
-+            continue;
-+
-+        if ( target_map->socket_id != map->socket_id )
-+            continue;
-+
-+        cpumask_set_cpu(target_cpu, cpu_topo->core_sibling);
-+        cpumask_set_cpu(cpu, target_topo->core_sibling);
-+
-+        if ( target_map->cluster_id != map->cluster_id )
-+            continue;
-+
-+        cpumask_set_cpu(target_cpu, cpu_topo->cluster_sibling);
-+        cpumask_set_cpu(cpu, target_topo->cluster_sibling);
-+
-+        if ( target_map->core_id != map->core_id )
-+            continue;
-+
-+        cpumask_set_cpu(target_cpu, cpu_topo->thread_sibling);
-+        cpumask_set_cpu(cpu, target_topo->thread_sibling);
-+    }
-+}
-+
-+static const struct dt_device_node *__init dt_find_child_node_by_name(
-+    const struct dt_device_node *dt,
-+    const char *name)
-+{
-+    const struct dt_device_node *np;
-+
-+    dt_for_each_child_node(dt, np)
-+        if ( np->name && dt_node_name_is_equal(np, name) )
-+            return np;
-+
-+    return NULL;
-+}
-+
-+void __init map_cpu_to_dt_node(unsigned int cpu,
-+                               struct dt_device_node *cpu_node)
-+{
-+    if ( cpu < ARRAY_SIZE(dt_cpu_table) )
-+        dt_cpu_table[cpu] = cpu_node;
-+    else
-+        printk(XENLOG_WARNING
-+               "cpu %u exceeds the max cpus %zu\n",
-+               cpu, ARRAY_SIZE(dt_cpu_table));
-+}
-+
-+static unsigned int __init cpu_node_to_id(
-+    const struct dt_device_node *cpu_node)
-+{
-+    unsigned int cpu;
-+
-+    for_each_possible_cpu(cpu)
-+        if ( cpu_node == dt_cpu_table[cpu] )
-+            return cpu;
-+
-+    return INVALID_TOPO_ID;
-+}
-+
-+/*
-+ * This function returns the Xen cpu number of the DT node.
-+ */
-+static int __init get_cpu_for_node(
-+    const struct dt_device_node *dt_node, unsigned int *cpu)
-+{
-+    const struct dt_device_node *cpu_node =
-+        dt_parse_phandle(dt_node, "cpu", 0);
-+
-+    if ( !cpu_node || !dt_device_type_is_equal(cpu_node, "cpu") )
-+    {
-+        *cpu = INVALID_TOPO_ID;
-+        return -EINVAL;
-+    }
-+
-+    *cpu = cpu_node_to_id(cpu_node);
-+
-+    return 0;
-+}
-+
-+static bool __init is_cpu_map_empty(unsigned int cpu)
-+{
-+    return (cpu_map[cpu].socket_id == INVALID_TOPO_ID) &&
-+           (cpu_map[cpu].cluster_id == INVALID_TOPO_ID) &&
-+           (cpu_map[cpu].core_id == INVALID_TOPO_ID) &&
-+           (cpu_map[cpu].thread_id == INVALID_TOPO_ID);
-+}
-+
-+static int __init parse_core(const struct dt_device_node *core,
-+                             unsigned int socket_id,
-+                             unsigned int cluster_id,
-+                             unsigned int core_id)
-+{
-+    bool leaf = true;
-+    unsigned int thread_id;
-+    unsigned int cpu;
-+    int ret;
-+
-+    for ( thread_id = 0; ; thread_id++ )
-+    {
-+        const struct dt_device_node *thread;
-+        char name[20];
-+
-+        snprintf(name, sizeof(name), "thread%u", thread_id);
-+        thread = dt_find_child_node_by_name(core, name);
-+
-+        if ( !thread )
-+            break;
-+
-+        leaf = false;
-+        ret = get_cpu_for_node(thread, &cpu);
-+        if ( ret )
-+        {
-+            printk(XENLOG_ERR
-+                   "%s: No CPU found for thread\n", dt_node_full_name(thread));
-+            return ret;
-+        }
-+
-+        if ( cpu == INVALID_TOPO_ID )
-+        {
-+            /*
-+             * Ignore this CPU node definition as the corresponding physical
-+             * CPU is unavailable.
-+             */
-+            printk(XENLOG_INFO
-+                   "%s: CPU for thread is unavailable\n",
-+                   dt_node_full_name(thread));
-+            continue;
-+        }
-+
-+        if ( !is_cpu_map_empty(cpu) )
-+        {
-+            printk(XENLOG_ERR
-+                   "Duplicate CPU definition for CPU%u\n", cpu);
-+            return -EINVAL;
-+        }
-+
-+        cpu_map[cpu].socket_id = socket_id;
-+        cpu_map[cpu].cluster_id = cluster_id;
-+        cpu_map[cpu].core_id = core_id;
-+        cpu_map[cpu].thread_id = thread_id;
-+    }
-+
-+    ret = get_cpu_for_node(core, &cpu);
-+
-+    if ( cpu != INVALID_TOPO_ID )
-+    {
-+        if ( !leaf )
-+        {
-+            printk(XENLOG_ERR "%s: Core has both threads and CPU\n",
-+                   dt_node_full_name(core));
-+            return -EINVAL;
-+        }
-+
-+        if ( !is_cpu_map_empty(cpu) )
-+        {
-+            printk(XENLOG_ERR "Duplicate CPU definition for CPU%u\n", cpu);
-+            return -EINVAL;
-+        }
-+
-+        cpu_map[cpu].socket_id = socket_id;
-+        cpu_map[cpu].cluster_id = cluster_id;
-+        cpu_map[cpu].core_id = core_id;
-+        cpu_map[cpu].thread_id = 0;
-+    }
-+    else if ( leaf )
-+    {
-+        if ( ret )
-+        {
-+            printk(XENLOG_ERR
-+                   "%s: No CPU found for leaf core\n",
-+                   dt_node_full_name(core));
-+            return ret;
-+        }
-+
-+        /*
-+         * Ignore this CPU node definition as the corresponding physical
-+         * CPU is unavailable.
-+         */
-+        printk(XENLOG_INFO
-+               "%s: CPU for leaf core is unavailable\n",
-+               dt_node_full_name(core));
-+    }
-+
-+    return 0;
-+}
-+
-+static int __init parse_cluster(const struct dt_device_node *cluster,
-+                                unsigned int socket_id,
-+                                unsigned int cluster_id)
-+{
-+    bool has_cores = false;
-+    int ret = 0;
-+
-+    if ( dt_find_child_node_by_name(cluster, "cluster0") )
-+    {
-+        printk(XENLOG_ERR
-+               "Topology for clusters of clusters not yet supported\n");
-+        return -EINVAL;
-+    }
-+
-+    for ( unsigned int core_id = 0; ; core_id++ )
-+    {
-+        const struct dt_device_node *core;
-+        char name[20];
-+
-+        snprintf(name, sizeof(name), "core%u", core_id);
-+        core = dt_find_child_node_by_name(cluster, name);
-+
-+        if ( !core )
-+            break;
-+
-+        has_cores = true;
-+
-+        ret = parse_core(core, socket_id, cluster_id, core_id);
-+        if ( ret != 0 )
-+            return ret;
-+    }
-+
-+    if ( !has_cores )
-+        printk(XENLOG_WARNING "%s: empty cluster\n",
-+               dt_node_full_name(cluster));
-+
-+    return ret;
-+}
-+
-+static int __init parse_socket(const struct dt_device_node *socket,
-+                               unsigned int socket_id)
-+{
-+    bool has_cluster = false;
-+    int ret = 0;
-+
-+    for ( unsigned int cluster_id = 0; ; cluster_id++ )
-+    {
-+        const struct dt_device_node *cluster;
-+        char name[20];
-+
-+        snprintf(name, sizeof(name), "cluster%u", cluster_id);
-+        cluster = dt_find_child_node_by_name(socket, name);
-+
-+        if ( !cluster )
-+            break;
-+
-+        has_cluster = true;
-+        ret = parse_cluster(cluster, socket_id, cluster_id);
-+        if ( ret != 0 )
-+            return ret;
-+    }
-+
-+    /*
-+     * If no cluster node is defined, assume the socket has
-+     * a single cluster.
-+     */
-+    if ( !has_cluster )
-+        ret = parse_cluster(socket, socket_id, 0);
-+
-+    return ret;
-+}
-+
-+static int __init parse_package(const struct dt_device_node *package)
-+{
-+    bool has_socket = false;
-+    int ret = 0;
-+
-+    for ( unsigned int socket_id = 0; ; socket_id++ )
-+    {
-+        const struct dt_device_node *socket;
-+        char name[20];
-+
-+        snprintf(name, sizeof(name), "socket%u", socket_id);
-+        socket = dt_find_child_node_by_name(package, name);
-+
-+        if ( !socket )
-+            break;
-+
-+        has_socket = true;
-+        ret = parse_socket(socket, socket_id);
-+        if ( ret != 0 )
-+            return ret;
-+    }
-+
-+    /*
-+     * If no socket node is defined, assume all clusters reside under
-+     * a single socket.
-+     */
-+    if ( !has_socket )
-+        ret = parse_socket(package, 0);
-+
-+    return ret;
-+}
-+
-+static int __init parse_dt_topology(void)
-+{
-+    const struct dt_device_node *cpus;
-+    const struct dt_device_node *map;
-+
-+    cpus = dt_find_node_by_path("/cpus");
-+    if ( !cpus )
-+        return -ENOENT;
-+
-+    map = dt_find_child_node_by_name(cpus, "cpu-map");
-+    if ( !map )
-+        return -ENOENT;
-+
-+    return parse_package(map);
-+}
-+
-+static int __init verify_cpu_maps(void)
-+{
-+    unsigned int cpu;
-+
-+    for_each_possible_cpu(cpu)
-+        if ( is_cpu_map_empty(cpu) )
-+        {
-+            printk(XENLOG_WARNING
-+                   "CPU%u is missing from DT cpu-map topology\n", cpu);
-+            return -EINVAL;
-+        }
-+
-+    return 0;
-+}
-+
-+int __init dt_init_cpu_topology(void)
-+{
-+    unsigned int cpu;
-+    int ret;
-+
-+    ASSERT(cpu_topology);
-+
-+    ret = parse_dt_topology();
-+    if ( ret != 0 )
-+        return ret;
-+
-+    ret = verify_cpu_maps();
-+    if ( ret != 0 )
-+        return ret;
-+
-+    for_each_possible_cpu(cpu)
-+        setup_siblings_masks(cpu);
-+
-+    return 0;
-+}
-+
-+/*
-+ * Local variables:
-+ * mode: C
-+ * c-file-style: "BSD"
-+ * c-basic-offset: 4
-+ * tab-width: 4
-+ * indent-tabs-mode: nil
-+ * End:
-+ */
-diff --git a/xen/drivers/acpi/Makefile b/xen/drivers/acpi/Makefile
-index 477408afbe..8337f4cc8b 100644
---- a/xen/drivers/acpi/Makefile
-+++ b/xen/drivers/acpi/Makefile
-@@ -7,6 +7,7 @@ obj-$(CONFIG_ACPI_NUMA) += numa.o
- obj-y += osl.o
- obj-$(CONFIG_PM_STATS) += pmstat.o
- obj-$(CONFIG_PM_OP) += pm-op.o
-+obj-$(CONFIG_ACPI_CPU_TOPOLOGY) += cpu-topology.init.o
- 
- obj-$(CONFIG_X86) += hwregs.o
- obj-$(CONFIG_X86) += reboot.o
-diff --git a/xen/drivers/acpi/cpu-topology.c b/xen/drivers/acpi/cpu-topology.c
-new file mode 100644
-index 0000000000..f9836447b2
---- /dev/null
-+++ b/xen/drivers/acpi/cpu-topology.c
-@@ -0,0 +1,43 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#include <xen/acpi.h>
-+#include <xen/cpu-topology.h>
-+#include <xen/cpumask.h>
-+#include <xen/init.h>
-+
-+/*
-+ * TODO: Populate the topology information by scanning the ACPI
-+ *       PPTT (Processor Properties Topology Table).
-+ */
-+int __init acpi_init_cpu_topology(void)
-+{
-+    unsigned int cpu;
-+
-+    ASSERT(cpu_topology);
-+
-+    /*
-+     * Generate temporary cpu topology information for now.
-+     * It assumes that the cpu doesn't have SMT and all CPUs
-+     * belong to the same socket.
-+     */
-+    for_each_possible_cpu(cpu)
-+    {
-+        struct cpu_topology *topo = &cpu_topology[cpu];
-+
-+        cpumask_set_cpu(cpu, topo->thread_sibling);
-+        cpumask_copy(topo->core_sibling, &cpu_possible_map);
-+        cpumask_copy(topo->cluster_sibling, &cpu_possible_map);
-+    }
-+
-+    return 0;
-+}
-+
-+/*
-+ * Local variables:
-+ * mode: C
-+ * c-file-style: "BSD"
-+ * c-basic-offset: 4
-+ * tab-width: 4
-+ * indent-tabs-mode: nil
-+ * End:
-+ */
-diff --git a/xen/include/xen/acpi.h b/xen/include/xen/acpi.h
-index 2fdf38cf74..cbb02e0f35 100644
---- a/xen/include/xen/acpi.h
-+++ b/xen/include/xen/acpi.h
-@@ -135,6 +135,19 @@ static inline int acpi_boot_table_init(void)
- 
- #endif 	/*!CONFIG_ACPI*/
- 
-+#ifdef CONFIG_ACPI_CPU_TOPOLOGY
-+
-+int acpi_init_cpu_topology(void);
-+
-+#else /* CONFIG_ACPI_CPU_TOPOLOGY */
-+
-+static inline int acpi_init_cpu_topology(void)
-+{
-+    return -EOPNOTSUPP;
-+}
-+
-+#endif /* CONFIG_ACPI_CPU_TOPOLOGY */
-+
- int get_cpu_id(u32 acpi_id);
- 
- unsigned int acpi_register_gsi (u32 gsi, int edge_level, int active_high_low);
-diff --git a/xen/include/xen/cpu-topology.h b/xen/include/xen/cpu-topology.h
-new file mode 100644
-index 0000000000..27b9bd443e
---- /dev/null
-+++ b/xen/include/xen/cpu-topology.h
-@@ -0,0 +1,34 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#ifndef XEN_CPU_TOPOLOGY_H
-+#define XEN_CPU_TOPOLOGY_H
-+
-+#ifdef CONFIG_GENERIC_CPU_TOPOLOGY
-+
-+#include <xen/cpumask.h>
-+
-+struct cpu_topology {
-+    cpumask_var_t thread_sibling;
-+    cpumask_var_t core_sibling;
-+    cpumask_var_t cluster_sibling;
-+};
-+
-+extern struct cpu_topology *cpu_topology;
-+void init_cpu_topology(void);
-+
-+#else /* CONFIG_GENERIC_CPU_TOPOLOGY */
-+
-+static inline void init_cpu_topology(void) {}
-+
-+#endif /* CONFIG_GENERIC_CPU_TOPOLOGY */
-+
-+#endif /* XEN_CPU_TOPOLOGY_H */
-+
-+/*
-+ * Local variables:
-+ * mode: C
-+ * c-file-style: "BSD"
-+ * c-basic-offset: 4
-+ * indent-tabs-mode: nil
-+ * End:
-+ */
-diff --git a/xen/include/xen/dt-cpu-topology.h b/xen/include/xen/dt-cpu-topology.h
-new file mode 100644
-index 0000000000..43f7b31bf6
---- /dev/null
-+++ b/xen/include/xen/dt-cpu-topology.h
-@@ -0,0 +1,35 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#ifndef XEN_DT_CPU_TOPOLOGY_H
-+#define XEN_DT_CPU_TOPOLOGY_H
-+
-+struct dt_device_node;
-+
-+#ifdef CONFIG_DT_CPU_TOPOLOGY
-+
-+void map_cpu_to_dt_node(unsigned int cpu, struct dt_device_node *cpu_node);
-+int dt_init_cpu_topology(void);
-+
-+#else /* CONFIG_DT_CPU_TOPOLOGY */
-+
-+#include <xen/errno.h>
-+
-+static inline void map_cpu_to_dt_node(unsigned int cpu,
-+                                      struct dt_device_node *cpu_node) {}
-+static inline int dt_init_cpu_topology(void)
-+{
-+    return -EOPNOTSUPP;
-+}
-+
-+#endif /* CONFIG_DT_CPU_TOPOLOGY */
-+
-+#endif /* XEN_DT_CPU_TOPOLOGY_H */
-+
-+/*
-+ * Local variables:
-+ * mode: C
-+ * c-file-style: "BSD"
-+ * c-basic-offset: 4
-+ * indent-tabs-mode: nil
-+ * End:
-+ */
--- 
-2.43.0
-
+On 30.11.2026 09:46, Jan Beulich wrote:=0D
+>>     * CPUID: report ARAT in leaf 6.=0D
+>>     * MCG_CAP: report MCG_CTL_P and MCG_SER_P to nested VMX guests.=0D
+>=0D
+> At least for these two, I don't see why exposure should be tied to having=
+=0D
+> nested enabled. Either we can support the features for guest, or we can't=
+.=0D
+=0D
+I only tied them to nested to keep the change from affecting guests that=0D
+don't need it, which is not a good reason.=0D
+=0D
+For ARAT I will try to expose it as a normal part of the guest CPUID policy=
+.=0D
+=0D
+For MCG_CAP I will rework it so that it is no longer conditional on nested.=
+=0D
+=0D
+>>     * Viridian: do not offer APIC register virtualisation or APIC=0D
+>>       virtualisation to a nested VMX guest.=0D
+>=0D
+> Why would this be?=0D
+=0D
+nvmx and viridian give L1 inconsistent information.=0D
+=0D
+nvmx_msr_read_intercept() does not offer APIC_REGISTER_VIRT or=0D
+VIRTUAL_INTR_DELIVERY to L1, see secondary controls 1-settings, in=0D
+nvmx_update_secondary_exec_control and nvmx_msr_read_intercept.=0D
+=0D
+But the Viridian leaves are computed from the host's=0D
+cpu_has_vmx_apic_reg_virt, so on APICv capable hardware we would tell=0D
+Hyper-V that it doesn't need MSR based APIC access, and that=0D
+APIC overlay is in use, when the virtual VMX it sees has no such=0D
+support.  The patch makes the leaves match what nested VMX really=0D
+provides.=0D
+=0D
 
