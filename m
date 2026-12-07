@@ -2,41 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3714606A326
-	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5E3606A69F
+	for <xen-devel@archiver.kernel.org>; Mon,  7 Dec 2026 10:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7MdqdEe
-Received: from list by lists.xenproject.org with outflank-mailman.1517160.1705922 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a8U27mZl
+Received: from list by lists.xenproject.org with outflank-mailman.1517163.1705933 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaWIT-0007mF-1Q; Mon, 07 Dec 2026 10:50:17 +0000
+	id 1xaWIn-00086H-9h; Mon, 07 Dec 2026 10:50:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1517160.1705922; Mon, 07 Dec 2026 10:50:17 +0000
+Received: by outflank-mailman (output) from mailman id 1517163.1705933; Mon, 07 Dec 2026 10:50:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xaWIS-0007m8-V5; Mon, 07 Dec 2026 10:50:16 +0000
-Received: by outflank-mailman (input) for mailman id 1517160;
- Mon, 07 Dec 2026 10:50:15 +0000
+	id 1xaWIn-00086A-59; Mon, 07 Dec 2026 10:50:37 +0000
+Received: by outflank-mailman (input) for mailman id 1517163;
+ Mon, 07 Dec 2026 10:50:36 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xaWIR-0007m2-KH
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:50:15 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xaWIm-00084a-AP
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 10:50:36 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xaWIQ-00A8kN-PP
- for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 11:50:14 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xaWIl-00D8sZ-NF
+ for xen-devel@lists.xenproject.org; Mon, 07 Dec 2026 11:50:35 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b168f5c-e002-0a2a0a5209dd-0a2a450ac2c4-46
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 11:50:14 +0100
-Received: from [209.85.167.49] (helo=mail-lf1-f49.google.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b168f66-f2d2-0a2a450a0019-d155a731e58f-3
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 11:50:14 +0100
-Received: by mail-lf1-f49.google.com with SMTP id
- 2adb3069b0e04-5bccecba199so2946479e87.1
- for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 02:50:14 -0800 (PST)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b168f73-8faa-0a2a0a5109dd-0a2a4505e630-20
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 11:50:35 +0100
+Received: from [209.85.128.47] (helo=mail-wm1-f47.google.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b168f7b-4cb1-0a2a45050019-d155802fc43d-3
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 11:50:35 +0100
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-4bb6adaf0f1so24431735e9.0
+ for <xen-devel@lists.xenproject.org>; Mon, 07 Dec 2026 02:50:35 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d16e1a604csm18605022f8f.4.2026.12.07.02.50.34
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 07 Dec 2026 02:50:34 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,174 +50,172 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1796640614; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pQYLKKtcWA/n1mkLB5vp7Ifzn+hWQydYyf3Yt6UjHy9IZMM7+I9KTUv2xIy05hZl3I
-         jOUGT/ETITV94VqzD6d+sDOIawaEnWh2d94pap0JVQ+kN6/Kqe1MpWjcnQ746AsVLQI7
-         6Y6MwHvSlYgIWGUGQqTy/I8WYzRP/hOGRFD+6rysrNP0dTj9dyYQkSv4HoVNT1tZTZjv
-         BI1cwji/QaxuGzt2hKsX26G+a52pAOFVLmicaxXcDfqQGZJuLIZPJV9VrQ/CSziXC219
-         DBJemLJSAACr+vm5W0ZhgBhFfRAS1mWyj705hQ/Ce7+mo6RFDQQxh81tKBgpElDOk3db
-         HxxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TBKpqaL43cJnc5KN6IUwx9d+BfY0wJfdkcWNHzZq4P8=;
-        fh=VHq6Wm2B/qspyNANs5HNVcQeCGjjvGEFTLpNnTZ06ac=;
-        b=qflVeesNy5qWdNQdPk+on2Etyk4h34pNFLOK6F4psFtUwMWZDCaH7OYMKXu2k5Xstw
-         ft6nuRbXdTa5Atkt3m6rFtambtTo1tiHNTjzoyVMlLnIHcXKOF+6QsVdfeaL/TB+FMI7
-         sbEcty+WPwZZ6cJLK/csvcn+p0ZViYSigv9FjDDd4rP0b/nmJxOctSfTwIBHRTMfmMN1
-         VrwbftDhQM7zujS+TS/+3pHrBF6V3siRk/hq91ERWA3vcYhC/S2OBEcJjAZ63XpW1E++
-         /6ZcqrTJvEEoGEVeW/hLMoc/2gjMDrebjfTNuZE77ASxvJ/BUqWuTZ93f8RGugf0/2Fn
-         tB5g==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796640614; x=1797245414; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TBKpqaL43cJnc5KN6IUwx9d+BfY0wJfdkcWNHzZq4P8=;
-        b=z7MdqdEeFuDfHVmQgeVjLzXzA0I+MkcAeMg5YJGTdslOFmvms7LvGWrpvhbyXxqruf
-         D+4XpBcZ9+WFrvAvxSpNzG1Wl65nG703o4RIc2PnJQcHo9D8mZpomMaWrT8KZdQ3R9UA
-         YvBlnwVH1aUeQ0eUVU37EOepunF2n7dIOsoouKGln7Y2Rp4c+LdP6Tw0ZNJXBC9pneJp
-         fTKofgmP7OKRk5cOSRQZIw3Hl+ybKnqpCornMXBvviY5TavLjLfmcIiGs7I4HtOLqgbD
-         AgnKDiwN0uhvZq4vgv6yC3SnvEbn16cO8lvd6Re86jbOnAIPCsO1Zk9GQ5x962V3Vlpo
-         vsLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640614; x=1797245414;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1796640635; x=1797245435; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TBKpqaL43cJnc5KN6IUwx9d+BfY0wJfdkcWNHzZq4P8=;
-        b=kfSY8ts36idITBZeuPPJyDNm6/qEUiz/KcydRFxNj847ENY7K0mgOUuuNZJ9NcSduW
-         dXC88JeqF1+tBi9t/qa0k3mnADFfq8IVcxtMo672WW2T5yDtS1DyIiusjN1XQKozke2h
-         ZPBfiyV2DUusSZk0qZMBGLu27iG6URcsL46Fnqct0l+WoWeWp6BRVcDY7cXVNn2N6QSn
-         yvktQrXeeBICy+mAg0YSsSTH5WmKK0sTlKrZuQKx7YAzD3/14ieqhEyR2Lemq5b7N5Wv
-         ZYT7QJTg/rdGjHxYbMn0agMdW1ECWbm882u/cvPhHzKmq72DT7KRZb3qnhqQ8BgJ3+Ho
-         Fnog==
-X-Forwarded-Encrypted: i=1; AL+hErHIeTajdS4LZ5C+9l0O22aFGTnPkDMWPHWQCCL03K2VJqB7J0KvtxxJ/MIRL2F27r/oeOU6bNrdpug=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uFhilMsOzpqFafNsZHwKNd/4W+DEhSGqzvYfVEH/GonI74AetLk
-	mpDsTFOiAhsR0pnzhqu3wui4YpoD3ZJcrjWR2YSAerPpv+hNIxzIYBIYApYnlgtXCsXXZBrhJPH
-	iD9zOeaiMACpJlbFl67gtZKnw/Xd2/Iw=
-X-Gm-Gg: AZFdTZedbvhlYAg4UOddXzbKzY2oZtnj7zSuArGAokEvwUiyZwm9RSemJ3HhaEKsllO
-	m2PMmcK7JRbFGWQ/La4GHyWOHjjgIavxXl5/KtxV1YoYbbrK+jnVAXIrz8XFGaUaLD0BhdWQRgZ
-	JNCBeYbKesuWYGL1eFg33rvfNIQm0sVTLJxoupoWYvKeUB8IYs3wdh4ZjzFMsTZfLgkTILHuZvC
-	kZJEoBfqx8bozLEaEsF1Zb4MhxbrbQvt7Lobp68CWexzibXCczwmm/2Je8iXP5vwSq5aFmTMlDd
-	qrvn2F9SPHU457EUnPs7ripZ+P87vttWztMVRZSOvIzWA1HQm+Es3VUPREhWxBj8ogtlv4rH41t
-	dQAcxCnOApXonET9QwPzMKVtVRCItlPrd//QugQ==
-X-Received: by 2002:a05:6512:ac1:b0:5c3:a778:9d06 with SMTP id
- 2adb3069b0e04-5c3a7789ee2mr11418e87.64.1796640613810; Mon, 07 Dec 2026
- 02:50:13 -0800 (PST)
+        bh=7ZGVIfeslxiT8QsQjHRETotfoGqEh183OymDjRmLKxc=;
+        b=a8U27mZlDE/RxCkU4WZCPMC9HhORjD+NowwYjh3M2bWrFn4D4+la/Q6fzVk6lDEANL
+         vx/kWDWV7mvYVie++xA4iN56t4biReQi/9FKtFsOzOFQIkziFzg02xopltU2sRBnly1U
+         ZDUrqpY/cZI5ebtX9tIlqk5Jd2hnCBDbITn0IonPOkV6fARfucMI2TaskJmOvz+nrmNf
+         4NYCGIWdecd4vNiWlmJBuMhA6BLS+CCVRKJFNC1z2TIFOmcnIUmmIdt2o0d22C4EBdGd
+         g/LdGJVZoiAGC/BgMVL8Z5FQKawQFynF5ahwdPUb8YEEiuVQ7Ww/yTNO46i3Sur//E0W
+         ZY+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796640635; x=1797245435;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7ZGVIfeslxiT8QsQjHRETotfoGqEh183OymDjRmLKxc=;
+        b=m/zCAbNMn8UauLu9UsmZLCCK7XAt/d2xwTdCMcw1JaXZT7Vi/qF7u8f8ti7kqjUFzy
+         RquKpmnhxSP8eMD/xyPEtvm6EvlJnWyi7cpnVjVZEP87noeooa4FtiMO+LtRmUwJFCJS
+         7PCaAgGE47iBYkIQl1z7grAqwwdH0CUbdbvQvoMh4l6hZ5Io6GjjR11RWyyLzEr0mrr1
+         86UHEJqSZ9wTaHGkXKI7FO7ClcqJzYam7yw5at5QcxXZ6PIrkfxpJDUQt6SsJISayD/K
+         2IlIsWO8qzRX/xNDV/pNpuEGB35oxbWMcS7RZYrknA581aSaLp0midcRkozJZwpTEik3
+         i29A==
+X-Forwarded-Encrypted: i=1; AL+hErELGsnS6zhzofj7184+Fy99CTyqio5Qlm64208nbo+3bGnDlJUQlF8Lk5UGRoefZF9RnzVyzRqpPp0=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z9OS9B1IGtoKRKVg9bD4RS/VzhqlF2hsn1KEGfWPgCU4TMPPSP8
+	asJc0wp+GT+SipNDuEg3M38qjiJ15XxixWFG654dNSNdswQTKrmPERi8ircFBy7ylA==
+X-Gm-Gg: AZFdTZfqDwHHi/JQDhhNbRVkw+22+8ZEktmBmCHD7STSZ/JkFOT414NW1Q5veekXtV/
+	4SUc9Cu+2N9r5Y4kq9Gjg2wgN1BgcjU1kGP1ngqSJb/zOlu4ZMxuv+akWdKtfwUTpcBNbwW34xf
+	qo19LkjrA1vrBNNZREs/aok6Lgsn0qDvmpJDo+yPtgCiduKsbzD8/Q2fpq52tZeWS2hXhGgIVtJ
+	c0nBH389+Pvafk7NsyfMoF9yiNsOWhqdA8USxiSohDcapul8y8IjNCeHBxJLDczPOvPnC2gBcyu
+	7DIAOWq5VVcF0FAXeyVB1290ATHqMgziQwcp3fEO5QSM06kip7+FzGlqmXfYjlmtlvfX4VMiAeZ
+	GHScNKHOu8EBvU+FhYTQZSYswMc6hEgjbra0NvbmauSvYSML3ZkL45uDzvdHXdP6LR/AinH3ivk
+	qQDiCa+FQC/8aJh6yCo8XqEM4DgoVqk4IGNgSi6KCWzQeCoaWhvfO/HjCF2MQ0znq8X1jI/BhuK
+	A+rNCwq8SW5hMJZuPDJMj8IOawHJld8t90SoDYqNmXtT0bHA0BbtmmY+zc21p85y6t8cZqqQbcE
+	UTE4qC7hYKZzY7mqkeVA3pLY1W0WsYSXEYXH0xkpytRyFRquTFY5Iu+AhrBuMtkiXzAaGUSVWTg
+	cC929piZW86exo3rIWhpiTXD20dv+KnQYUFdUfA==
+X-Received: by 2002:a05:600c:e551:b0:4bb:fb24:c507 with SMTP id 5b1f17b1804b1-4bbfb24c68cmr53684045e9.30.1796640635102;
+        Mon, 07 Dec 2026 02:50:35 -0800 (PST)
+Message-ID: <f98d43e9-905d-486a-9b69-b32a0f725da8@suse.com>
+Date: Mon, 7 Dec 2026 11:50:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204001627.193748-1-mykola_kvach@epam.com> <037689dd-c4d6-471e-a78a-aa76b23b6755@amd.com>
-In-Reply-To: <037689dd-c4d6-471e-a78a-aa76b23b6755@amd.com>
-From: Mykola Kvach <xakep.amatop@gmail.com>
-Date: Mon, 7 Dec 2026 12:50:02 +0200
-X-Gm-Features: Aa3M54rpP5QXgosd1vIh1wLJAi3WX6FOnlsuCIQM2rfqehtpZFm-GQcqxlOfHQo
-Message-ID: <CAGeoDV_CChDZTvX-D4VBm853jOvCjWac+tjMqNgShohyJbzbGQ@mail.gmail.com>
-Subject: Re: [PATCH] xen/arm: vgic: ignore SGI bits in GICv2 pending-register writes
-To: "Orzel, Michal" <michal.orzel@amd.com>
-Cc: Mykola Kvach <Mykola_Kvach@epam.com>, 
-	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
-	Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>, 
-	Bertrand Marquis <bertrand.marquis@arm.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-4011c0/1796640614-4BED2CFC-734B3F24/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 1/2] Do not attempt to workaround older binutils
+To: Frediano Ziglio <frediano.ziglio@gmail.com>
+Cc: Frediano Ziglio <frediano.ziglio@cloud.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+ Stefano Stabellini <sstabellini@kernel.org>,
+ Demi Marie Obenour <demiobenour@gmail.com>,
+ =?UTF-8?Q?Marek_Marczykowski-G=C3=B3recki?=
+ <marmarek@invisiblethingslab.com>,
+ Stewart Hildebrand <stewart.hildebrand@amd.com>,
+ Oleksii Kurochko <oleksii.kurochko@gmail.com>, xen-devel@lists.xenproject.org
+References: <20261207102135.30148-1-freddy77@gmail.com>
+ <20261207102135.30148-2-freddy77@gmail.com>
+ <7b9449bd-6ff8-4fab-81f1-4fd9fc33ffe9@suse.com>
+ <CAHt6W4fBe1UKFN3m74AKmEDr1tW-r_ELhdBt-RyAHm1Ht+Uhqw@mail.gmail.com>
+Content-Language: en-US
+From: Jan Beulich <jbeulich@suse.com>
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+In-Reply-To: <CAHt6W4fBe1UKFN3m74AKmEDr1tW-r_ELhdBt-RyAHm1Ht+Uhqw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-c201ff/1796640635-722AB2A1-4F3C21E0/0/0
 X-purgate-type: clean
-X-purgate-size: 2865
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 2925
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Michal,
+On 07.12.2026 11:39, Frediano Ziglio wrote:
+> On Mon, 7 Dec 2026 at 10:32, Jan Beulich <jbeulich@suse.com> wrote:
+>>
+>> On 07.12.2026 11:21, Frediano Ziglio wrote:
+>>> From: Frediano Ziglio <frediano.ziglio@cloud.com>
+>>>
+>>> Older binutils versions do not handle correctly PE files.
+>>> It looks like they could work if they don't produce debug information
+>>> but they mess the PE file in other way like putting invalid
+>>> flags in sections.
+>>> For instance they set IMAGE_SCN_LNK_NRELOC_OVFL flag which should be
+>>> set only if the number of relocations are more than 64K and not on
+>>> executable (while xen.efi is an executable).
+>>
+>> I think this is a misleading description. Yes, that flag may end up
+>> being set by older ld. But that wasn't intentional, it was the
+>> alignment field spilling into the next bit(s). I think it also wants
+>> describing this way then.
+> 
+> It looks like you understand the underlying reason better than me.
+> Can you suggest a better description?
 
-On Fri, Dec 4, 2026 at 9:46=E2=80=AFAM Orzel, Michal <michal.orzel@amd.com>=
- wrote:
->
->
->
-> On 04-Dec-26 01:16, Mykola Kvach wrote:
-> > GICv2 tracks pending SGIs per sender. Arm IHI 0048B.b sections 4.3.7
-> > and 4.3.8 (see also section 2.3.8) specify that writes to the SGI bits
-> > in GICD_ISPENDR0 and GICD_ICPENDR0 are ignored.
-> >
-> > Updating irq->pending_latch there leaves it inconsistent with the SGI
-> > source mask: setting an SGI bit in GICD_ISPENDR0 queues the SGI with
-> > irq->source =3D=3D 0, triggering BUG_ON(!src) in vgic_v2_populate_lr() =
-and
-> > crashing the hypervisor, while clearing an SGI bit in GICD_ICPENDR0
-> > drops pending_latch while leaving irq->source non-zero.
-> >
-> > Mask the SGI bits of the first register before updating pending state.
-> > PPI bits in the same access and SPI accesses retain their behaviour.
-> >
-> > Fixes: 4feaf88d32b8 ("ARM: new VGIC: Add PENDING registers handlers")
-> > Assisted-by: Codex:gpt-6.2-astra
-> > Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
-> > ---
-> >  xen/arch/arm/vgic/vgic-mmio.c | 14 ++++++++++++++
-> >  1 file changed, 14 insertions(+)
-> >
-> > diff --git a/xen/arch/arm/vgic/vgic-mmio.c b/xen/arch/arm/vgic/vgic-mmi=
-o.c
-> > index d2bcb32cd7..86658a5e77 100644
-> > --- a/xen/arch/arm/vgic/vgic-mmio.c
-> > +++ b/xen/arch/arm/vgic/vgic-mmio.c
-> > @@ -185,6 +185,13 @@ void vgic_mmio_write_spending(struct vcpu *vcpu,
-> >      unsigned long flags;
-> >      irq_desc_t *desc;
-> >
-> > +    /*
-> > +     * In GICv2, writes to SGI bits in GICD_ISPENDR0 are ignored (Arm =
-IHI
-> > +     * 0048B.b, 4.3.7); use GICD_SGIR or GICD_SPENDSGIRn instead.
-> Here and ...
->
-> > +     */
-> > +    if ( !intid && vcpu->domain->arch.vgic.version =3D=3D GIC_V2 )
-> > +        val &=3D ~GENMASK(VGIC_NR_SGIS - 1, 0);
-> > +
-> >      for_each_set_bit ( i, val )
-> >      {
-> >          struct vgic_irq *irq =3D vgic_get_irq(vcpu->domain, vcpu, inti=
-d + i);
-> > @@ -232,6 +239,13 @@ void vgic_mmio_write_cpending(struct vcpu *vcpu,
-> >      unsigned long flags;
-> >      irq_desc_t *desc;
-> >
-> > +    /*
-> > +     * In GICv2, writes to SGI bits in GICD_ICPENDR0 are ignored (Arm =
-IHI
-> > +     * 0048B.b, 4.3.8); use GICD_CPENDSGIRn instead.
-> ... here: "use XXX instead" is advice to the guest, not something that he=
-lps
-> reading the emulation code. These parts can be dropped on commit, so:
-> Reviewed-by: Michal Orzel <michal.orzel@amd.com>
+"For instance they may end up setting the IMAGE_SCN_LNK_NRELOC_OVFL flag
+ inadvertently for sections with big alignment. That flag as well as
+ the alignment field should never be set on executables in the first
+ place (while xen.efi is an executable)."
 
-Sounds good to me, thanks for the review!
+>> And then - how is that bug fix tied to the one addressing the relocs
+>> issue? Did that happen to be in the same binutils release? If not,
+>> you're now kind of inferring one from the other?
+>>
+> 
+> This is addressing another issue, not related to the other series.
+> Yes, the IMAGE_SCN_LNK_NRELOC_OVFL is related to relocations, but
+> that's quite different.
 
-Best regards,
-Mykola
+Yet your change mixes both, without even properly separating the two
+aspects in the description.
 
->
-> ~Michal
->
-> > +     */
-> > +    if ( !intid && vcpu->domain->arch.vgic.version =3D=3D GIC_V2 )
-> > +        val &=3D ~GENMASK(VGIC_NR_SGIS - 1, 0);
-> > +
-> >      for_each_set_bit ( i, val )
-> >      {
-> >          struct vgic_irq *irq =3D vgic_get_irq(vcpu->domain, vcpu, inti=
-d + i);
->
->
+>>> --- a/xen/arch/x86/arch.mk
+>>> +++ b/xen/arch/x86/arch.mk
+>>> @@ -95,13 +95,6 @@ EFI_LDFLAGS := $(patsubst -m%,-mi386pep,$(LDFLAGS)) --subsystem=10 --enable-long
+>>>  LD_PE_check_cmd = $(call ld-option,$(EFI_LDFLAGS) --image-base=0x100000000 -o $(efi-check).efi $(efi-check).o)
+>>>  XEN_BUILD_PE := $(LD_PE_check_cmd)
+>>>
+>>> -# If the above failed, it may be merely because of the linker not dealing well
+>>> -# with debug info. Try again with stripping it.
+>>> -ifeq ($(CONFIG_DEBUG_INFO)-$(XEN_BUILD_PE),y-n)
+>>> -EFI_LDFLAGS += --strip-debug
+>>> -XEN_BUILD_PE := $(LD_PE_check_cmd)
+>>> -endif
+>>
+>> Shouldn't this change be accompanied by an update to
+>> docs/misc/efi.pandoc, to put down what the minimum binutils version
+>> now is? And how would people using a version in [2.25, 2.xy) deal
+>> with the resulting build problem? Are you meaning to have them turn
+>> debug info off globally, i.e. also affecting xen-syms?
+> 
+> It's in the commit 2/2 which seems to be blocked as marked a SPAM.
+
+Patch 2 edits that file, but the binutils version number named there
+remains unadjusted.
+
+You also didn't answer my last question above at all.
+
+Jan
 
