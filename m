@@ -2,52 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E486606A31D
-	for <xen-devel@archiver.kernel.org>; Tue,  8 Dec 2026 10:25:18 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1518206.1707053 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7C8606A31D
+	for <xen-devel@archiver.kernel.org>; Tue,  8 Dec 2026 10:31:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Osk3IHEh
+Received: from list by lists.xenproject.org with outflank-mailman.1518217.1707069 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xasNH-0005RA-7p; Tue, 08 Dec 2026 10:24:43 +0000
+	id 1xasTh-0007BA-31; Tue, 08 Dec 2026 10:31:21 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1518206.1707053; Tue, 08 Dec 2026 10:24:43 +0000
+Received: by outflank-mailman (output) from mailman id 1518217.1707069; Tue, 08 Dec 2026 10:31:21 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xasNH-0005R3-51; Tue, 08 Dec 2026 10:24:43 +0000
-Received: by outflank-mailman (input) for mailman id 1518206;
- Tue, 08 Dec 2026 10:24:41 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <james@dingwall.me.uk>) id 1xasNF-0005Qw-B0
- for xen-devel@lists.xen.org; Tue, 08 Dec 2026 10:24:41 +0000
+	id 1xasTg-0007B3-Vt; Tue, 08 Dec 2026 10:31:20 +0000
+Received: by outflank-mailman (input) for mailman id 1518217;
+ Tue, 08 Dec 2026 10:31:20 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
+ by lists.xenproject.org with esmtp (Exim 4.92) id 1xasTf-0007Ax-SX
+ for xen-devel@lists.xenproject.org; Tue, 08 Dec 2026 10:31:19 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xasNC-00DPiK-Pm
- for xen-devel@lists.xen.org; Tue, 08 Dec 2026 11:24:38 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xasTf-00DDqO-5V
+ for xen-devel@lists.xenproject.org; Tue, 08 Dec 2026 11:31:19 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <james@dingwall.me.uk>)
- id 6b17dad4-8faa-0a2a0a5109dd-0a2a450bd798-20
- for <xen-devel@lists.xen.org>; Tue, 08 Dec 2026 11:24:38 +0100
-Received: from [212.23.1.21] (helo=smarthost01b.ixn.mail.zen.net.uk)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <james@dingwall.me.uk>)
- id 6b17dae6-b7e8-0a2a450b0019-d4170115d46e-3
- for <xen-devel@lists.xen.org>; Tue, 08 Dec 2026 11:24:38 +0100
-Received: from [217.155.64.189] (helo=mail0.xen.dingwall.me.uk)
- by smarthost01b.ixn.mail.zen.net.uk with esmtpsa (TLS1.3) tls
- TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.97)
- (envelope-from <james@dingwall.me.uk>) id 1xasNB-0000000D95w-3MyQ;
- Tue, 08 Dec 2026 10:24:37 +0000
-Received: from localhost (localhost [IPv6:::1])
- by mail0.xen.dingwall.me.uk (Postfix) with ESMTP id 69774FB2702;
- Tue,  8 Dec 2026 10:24:37 +0000 (GMT)
-Received: from mail0.xen.dingwall.me.uk ([127.0.0.1])
- by localhost (mail0.xen.dingwall.me.uk [127.0.0.1]) (amavis, port 10024)
- with ESMTP id 29wqyru9oPnb; Tue,  8 Dec 2026 10:24:37 +0000 (GMT)
-Received: from ghoul.dingwall.me.uk (ghoul.dingwall.me.uk [192.168.1.200])
- by dingwall.me.uk (Postfix) with ESMTPS id 10486FB26FC;
- Tue,  8 Dec 2026 10:24:37 +0000 (GMT)
-Received: by ghoul.dingwall.me.uk (Postfix, from userid 1000)
- id C3D7F17A; Tue,  8 Dec 2026 10:24:36 +0000 (GMT)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b17dc6c-2eae-0a2a0a5409dd-0a2a4509ce0a-40
+ for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 11:31:18 +0100
+Received: from [209.85.128.44] (helo=mail-wm1-f44.google.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b17dc76-be1a-0a2a45090019-d155802cd430-3
+ for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 11:31:18 +0100
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4b467581b98so33382415e9.0
+ for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 02:31:18 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc088759bfsm50459275e9.12.2026.12.08.02.31.17
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 08 Dec 2026 02:31:17 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -56,238 +49,142 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; none
-X-Virus-Scanned: Debian amavis at dingwall.me.uk
-Date: Tue, 8 Dec 2026 10:24:36 +0000
-From: James Dingwall <james-xen@dingwall.me.uk>
-To: xen-devel@lists.xen.org
-Cc: Jan Beulich <jbeulich@suse.com>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	Roger Pau =?iso-8859-1?Q?Monn=E9?= <roger.pau@citrix.com>
-Subject: guest clock drift with viridian and hap=1
-Message-ID: <axfa5Pag_BRrTiMq@dingwall.me.uk>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796725878; x=1797330678; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sOM5tHJH2LZtpk5o7f8WztjGgwdlapBTejLJRcK0iak=;
+        b=Osk3IHEhEtwj5ZmEh4zGnk9SEJNZyGrQ6Qp+B4s8A7+6cQfMFqav9RMfLNBHkkQvVY
+         qf4JnpFN6zwv/kdHKyUo4KX8eGxaepplmMBfQ/ToLgMP1JRfdf3ELDrK2W/1DiU8/Mpr
+         JN5Kh8FjZ00ogBrWWQELAL4RhYt4ZfjPWwvAsOkkS4COtBD1+LJrnbjhjIN6Da1t9G1l
+         Ati1/TA9PKzv/t2GF5ciKv3KD2B8VWegKkKFpc960Z8o5tUm/hUM2Iuk0H7BXF+Bw5QD
+         uHF+rQresOqnUUAcxIgQ26Njw3sjMPhspTOSLyEh9yuvbW593S9JM3Nb/+9CrbBNYmSw
+         ovjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796725878; x=1797330678;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sOM5tHJH2LZtpk5o7f8WztjGgwdlapBTejLJRcK0iak=;
+        b=cZCBh7zN/e8MJY9bzeYwJgsXRTwq9DghW9QQdWi2y10dwR7Wix4+Bdgwd7CZYMT8xO
+         Gt79rfK7PDEQQ9UkuBUv9AjI13dT1m96W3bUy1tYa1P26Yhx26jpTG6OSbJSnkoNOlQk
+         yMC8MDlkfykjHO0Y2PMtoeulv80076lGtBWpG5Rq9OX7U5bxPAa1pLV5VStz6XKt3705
+         eHJjPmJEuOy2orcpSr/u7Tj9Y4ERGYcUyE3Fi7B5dmQyIFWOCrfZUl7i9HBSy3buVQXR
+         WgqmjKOv2lIB75Uz95DAGIHM0ExZOEd4fr8Rl2yDjfuIumKWQ6Dp9LbDlJwtgPYw4heA
+         g2eQ==
+X-Gm-Message-State: APuU4Z/nsj3XFZY8HE04TPRdDF2Wdv26ECLTmJQ5B5TwVyykiRwrBa8Q
+	ZJmau1u+h7MmEZ5HEGfAWmUjwXAyz7VVGZ69GH/fvp/WgKJS/ow/8+L2Ss7R5v3mIg==
+X-Gm-Gg: AZFdTZdJWdVbld7TjfjzwF4YBV+I5NIWR42Rj76YkCQ1NVQ1Z8nU0Ohl7yNchTyOm40
+	VdXp8QsYa9aSTTEJZe6kiQKO+t88XAm6OTZY0U1WnwZx8H/rD/c6q4Da6Qw6pvsenSyNRGfLRg+
+	MKkf+5SxSjB4SvbyxRN7fv6v3NjPeOZeUP3RffmCxKDpZd2HP+nK+8M3WQQg2uCuijATXNE/QtV
+	engH1RyrT1onMVzkES0/tElDh/P/xHVTUc6Lr3D750vIfnIwWZ3hjzx149mBkyMn/jp/jzvebXM
+	Pc1oSZr1x/3fNcpkrFMfs65kfMJa4t3WqxPV0N0MXnoWZaqw4cHmUsJq+Eiw/fwFQsqc5I1hcw2
+	rkgacg8QNs7zKQcQ+/ZBK6EFlOblQ9Cot8vFhmosXa3plrJsxReLLfu6l8XuntUFYs6yso+VxO0
+	JBuP2MBvs4LS7e2XQVuxOJF3jPVue2ByNGxcyBOAwj0rgb156wFc7x2oMCYnQyFWrogrTvw9M3z
+	C4151g6Q3HOxXEg/6bTlv76NQljYLbIQOaZaNWW6Aqf2QCF70/MsmUoWJlinUKmDbsRC1jHQebH
+	s5NXDEnC0KvmpMuJDQmBvKmI6dqVCMeyul1XF+f2T8X8eKBbSLI08eayV+j0ht0SI5l2xh0Hw0f
+	OcqrtrhjHcSSSRhaZ
+X-Received: by 2002:a05:600c:a55:b0:4ba:7e6:53d6 with SMTP id 5b1f17b1804b1-4bbeb91331emr269398225e9.33.1796725878315;
+        Tue, 08 Dec 2026 02:31:18 -0800 (PST)
+Message-ID: <5f342177-0059-487f-aadb-cfc197b3aa62@suse.com>
+Date: Tue, 8 Dec 2026 11:31:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-X-Originating-smarthost01b-IP: [217.155.64.189]
-Feedback-ID: 217.155.64.189
-X-purgate-ID: tlsNG-42698a/1796725478-198C19EA-9CD1D232/0/0
-X-purgate-type: clean
-X-purgate-size: 7452
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen/riscv: look up exception table entries by faulting
+ address
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Cc: xen-devel@lists.xenproject.org, Bruno Verachten <gounthar@gmail.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Connor Davis <connojdavis@gmail.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+ Stefano Stabellini <sstabellini@kernel.org>
+References: <20261203165520.163545-1-oleksii.kurochko@gmail.com>
+ <1796381323.8631fc262581453bbf619ec5b2062170.1a240abaf230003875@vates.tech>
+ <66ec9720-8959-44ec-98b7-4f1d644ff560@gmail.com>
+Content-Language: en-US
+From: Jan Beulich <jbeulich@suse.com>
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+In-Reply-To: <66ec9720-8959-44ec-98b7-4f1d644ff560@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-bad1c0/1796725878-BF2DC034-400707C3/10/73395122804
+X-purgate-type: spam
+X-purgate-size: 1896
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On 08.12.2026 09:28, Oleksii Kurochko wrote:
+> On 12/4/26 11:48 AM, Baptiste Le Duc wrote:
+>>> fixup_exception() searched the exception table with a key built on its
+>>> own stack: key.insn = pc - &key.insn, the distance from the key.insn
+>>> field to pc. key.insn is an int32_t, so this only works while the stack
+>>> is within 2 GiB of Xen's text. Today that holds, as Xen runs on
+>>> cpu0_boot_stack, which is part of the Xen image, and the existing users
+>>> (csr_read_safe() and the A/D update probe) run at boot.
+>>>
+>>> It stops holding once Xen runs on vCPU stacks: these are allocated with
+>>> vzalloc() in arch_vcpu_create() and sit in the VMAP area, far more than
+>>> 2 GiB away from Xen's text. The distance is then truncated, the address
+>>> the key decodes to lands next to the stack rather than in Xen's text,
+>>> and bsearch() misses the entry, so a fault that is meant to be recovered
+>>> from reaches the BUG_ON() or do_unexpected_trap() in do_trap() and stops
+>>> Xen.
+>>>
+>>> Pass the faulting address itself as the key, with a comparator that
+>>> takes it as such. The entries keep their relative encoding.
+>>>
+>>> Fixes: a651dabf873d ("xen/riscv: add exception table support")
+>>> Assisted-by: Claude:claude-opus-5-5
+>>> Signed-off-by: Bruno Verachten <gounthar@gmail.com>
+>>> Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+>> I think you are more like a Co-developer of this patches rather than a
+>> submitter based on our internal review. A Co-developer trailer + your
+>> Signed-off-by would fit better imo.
+> 
+> I will add:
+>   Co-authored-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+> 
+> after Bruno's Signed-off-by then.
 
-This is a follow up on an issue originally raised here:
+I don't understand this: What else does your Signed-off-by: indicate? We
+have the situation of patches going through multiple hands elsewhere, and
+those patches only accumulate S-o-b.
 
-https://lists.xen.org/archives/html/xen-devel/2025-05/msg01201.html
-
-
-Since then we've be updating guest VMs to Windows 11 which suffers
-significantly more when the viridian timer enlightenments are not enabled.
-We have found that changing the guest `hap` option influences the clock
-drift when viridian is set as:
-
-viridian = ['base', 'freq', 'time_ref_count', 'apic_assist', 'crash_ctl', 'no_vp_limit', 'cpu_hotplug', 'reference_tsc', 'synic', 'stimer']
-
-Two independent AI models have landed on the same conclusion that the timer
-freeze/thaw in hap_track_dirty_vram() could be the cause:
-
-  1. When spice = 1 is active, QEMU's SPICE display listener
-     (ui/spice-display.c) polls graphic_hw_update() ->
-     xc_hvm_track_dirty_vram() continuously.
-
-  2. When hap = 1 is active, xc_hvm_track_dirty_vram() enters Xen's HAP
-     log-dirty path (hap_track_dirty_vram() in xen/arch/x86/mm/hap/hap.c),
-     which repeatedly calls domain_pause() / vcpu_pause() and EPT TLB
-     shootdowns to read and reset EPT dirty bits.
-
-  3. Every vcpu_pause() / vcpu_unpause() cycle triggers pt_freeze_time()
-     / pt_thaw_time() in Xen's Virtual Platform Timer code
-     (xen/arch/x86/hvm/vpt.c), which accelerates periodic timer delivery
-     (HPET by +1.2%, PIT by +2.4%) when called hundreds of times per second.
-
-  4. With hap = 0, Xen uses shadow paging dirty tracking instead of
-     hap_track_dirty_vram() domain_pause() cycles—so vpt.c periodic timers
-     are never repeatedly frozen/thawed, and the Windows clock stays
-     completely steady (-0.185s flat across every sample).
-
-Using spice=1 accelerates the drift because the frequency this code path
-is called is significantly higher.
-
-One of the models has generated a patch which prevents the timer freeze/thaw
-through hap_track_dirty_vram.  Feeding this in to the other suggested there
-are some edge cases and generated a modified version (added arch_pause_count
-reference counting) which is below.  With this applied the guest clock is
-steady.
-
-While the explanation seems reasonable to me and the patch fixes the observed
-issue in limited testing, whether it is the correct diagnosis and if the
-proposed resolution is appropriate isn't something I can answer.
-
-Thanks,
-James
-
-
-On top of 4.22.1:
-
-diff --git a/xen/arch/x86/mm/hap/hap.c b/xen/arch/x86/mm/hap/hap.c
-index 5ccb80bda5d..3a2fa590b92 100644
---- a/xen/arch/x86/mm/hap/hap.c
-+++ b/xen/arch/x86/mm/hap/hap.c
-@@ -49,6 +49,9 @@ struct hap_dirty_vram {
-  * Collect the guest_dirty bitmask, a bit mask of the dirty vram pages, by
-  * calling p2m_log_dirty_range(), which interrogates each vram
-  * page's p2m type looking for pages that have been made writable.
-+ *
-+ * Keep guest time running across these transient display-bookkeeping pauses
-+ * so that repeated refreshes do not accumulate reference-time drift.
-  */
- 
- int hap_track_dirty_vram(struct domain *d,
-@@ -95,9 +98,9 @@ int hap_track_dirty_vram(struct domain *d,
- 
-             paging_unlock(d);
- 
--            domain_pause(d);
-+            domain_pause_noarch(d);
-             p2m_enable_hardware_log_dirty(d);
--            domain_unpause(d);
-+            domain_unpause_noarch(d);
- 
-             if ( oend > ostart )
-                 p2m_change_type_range(d, ostart, oend,
-@@ -118,7 +121,7 @@ int hap_track_dirty_vram(struct domain *d,
-         {
-             paging_unlock(d);
- 
--            domain_pause(d);
-+            domain_pause_noarch(d);
- 
-             /* Flush dirty GFNs potentially cached by hardware. */
-             p2m_flush_hardware_cached_dirty(d);
-@@ -126,7 +129,7 @@ int hap_track_dirty_vram(struct domain *d,
-             /* get the bitmap */
-             p2m_log_dirty_range(d, begin_pfn, nr_frames, dirty_bitmap);
- 
--            domain_unpause(d);
-+            domain_unpause_noarch(d);
-         }
- 
-         rc = -EFAULT;
-diff --git a/xen/common/domain.c b/xen/common/domain.c
-index 7d26f101426..70bd3955f97 100644
---- a/xen/common/domain.c
-+++ b/xen/common/domain.c
-@@ -1621,7 +1621,7 @@ int vcpu_unpause_by_systemcontroller(struct vcpu *v)
-     return 0;
- }
- 
--static void _domain_pause(struct domain *d, bool sync)
-+static void _domain_pause(struct domain *d, bool sync, bool notify_arch)
- {
-     struct vcpu *v;
-     bool was_paused = atomic_inc_return(&d->pause_count) - 1;
-@@ -1633,33 +1633,52 @@ static void _domain_pause(struct domain *d, bool sync)
-         for_each_vcpu ( d, v )
-             vcpu_sleep_nosync(v);
- 
--    if ( !was_paused )
--        arch_domain_pause(d);
-+    if ( !was_paused ) {
-+        if ( notify_arch && atomic_inc_return(&d->arch_pause_count) == 1 )
-+            arch_domain_pause(d);
-+    }
- }
- 
- void domain_pause(struct domain *d)
- {
-     ASSERT(d != current->domain);
--    _domain_pause(d, true /* sync */);
-+    _domain_pause(d, true /* sync */, true /* notify_arch */);
-+}
-+
-+void domain_pause_noarch(struct domain *d)
-+{
-+    ASSERT(d != current->domain);
-+    _domain_pause(d, true /* sync */, false /* notify_arch */);
- }
- 
- void domain_pause_nosync(struct domain *d)
- {
--    _domain_pause(d, false /* nosync */);
-+    _domain_pause(d, false /* nosync */, true /* notify_arch */);
- }
- 
--void domain_unpause(struct domain *d)
-+static void _domain_unpause(struct domain *d, bool notify_arch)
- {
-     struct vcpu *v;
- 
-     if ( atomic_dec_and_test(&d->pause_count) )
-     {
--        arch_domain_unpause(d);
-+        if ( notify_arch && atomic_dec_and_test(&d->arch_pause_count) )
-+            arch_domain_unpause(d);
-         for_each_vcpu( d, v )
-             vcpu_wake(v);
-     }
- }
- 
-+void domain_unpause(struct domain *d)
-+{
-+    _domain_unpause(d, true /* notify_arch */);
-+}
-+
-+void domain_unpause_noarch(struct domain *d)
-+{
-+    _domain_unpause(d, false /* notify_arch */);
-+}
-+
- static int _domain_pause_by_systemcontroller(struct domain *d, bool sync)
- {
-     int old, new, prev = d->controller_pause_count;
-@@ -1679,7 +1698,7 @@ static int _domain_pause_by_systemcontroller(struct domain *d, bool sync)
-         prev = cmpxchg(&d->controller_pause_count, old, new);
-     } while ( prev != old );
- 
--    _domain_pause(d, sync);
-+    _domain_pause(d, sync, true /* notify_arch */);
- 
-     return 0;
- }
-diff --git a/xen/include/xen/sched.h b/xen/include/xen/sched.h
-index df9a8b2ae46..a92d3d5f4ed 100644
---- a/xen/include/xen/sched.h
-+++ b/xen/include/xen/sched.h
-@@ -567,6 +567,7 @@ struct domain
-     evtchn_port_t    suspend_evtchn;
- 
-     atomic_t         pause_count;
-+    atomic_t         arch_pause_count;
-     atomic_t         refcnt;
- 
-     unsigned long    vm_assist;
-@@ -1063,6 +1064,14 @@ void domain_pause(struct domain *d);
- void domain_pause_nosync(struct domain *d);
- void domain_unpause(struct domain *d);
- 
-+/*
-+ * Synchronously stop vCPUs without architecture pause/unpause notifications.
-+ * For temporary internal quiescing only, not suspend or save/restore.
-+ * Each domain_pause_noarch() must be paired with domain_unpause_noarch().
-+ */
-+void domain_pause_noarch(struct domain *d);
-+void domain_unpause_noarch(struct domain *d);
-+
- int domain_pause_by_systemcontroller(struct domain *d);
- int domain_pause_by_systemcontroller_nosync(struct domain *d);
- int domain_unpause_by_systemcontroller(struct domain *d);
+Jan
 
