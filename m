@@ -2,54 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BD5606A32D
-	for <xen-devel@archiver.kernel.org>; Tue,  8 Dec 2026 09:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C7B606A31D
+	for <xen-devel@archiver.kernel.org>; Tue,  8 Dec 2026 09:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qITAq+sD;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=hWjqh1X4
-Received: from list by lists.xenproject.org with outflank-mailman.1518103.1706954 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AopahFmH
+Received: from list by lists.xenproject.org with outflank-mailman.1518080.1706964 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xar7Q-0005ot-Ar; Tue, 08 Dec 2026 09:04:16 +0000
+	id 1xar7q-0006z1-K8; Tue, 08 Dec 2026 09:04:42 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1518103.1706954; Tue, 08 Dec 2026 09:04:16 +0000
+Received: by outflank-mailman (output) from mailman id 1518080.1706964; Tue, 08 Dec 2026 09:04:42 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xar7Q-0005om-7h; Tue, 08 Dec 2026 09:04:16 +0000
-Received: by outflank-mailman (input) for mailman id 1518103;
- Tue, 08 Dec 2026 09:04:15 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xar7q-0006yu-H2; Tue, 08 Dec 2026 09:04:42 +0000
+Received: by outflank-mailman (input) for mailman id 1518080;
+ Tue, 08 Dec 2026 08:46:42 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jgross@suse.com>) id 1xar7O-0005mm-Ua
- for xen-devel@lists.xenproject.org; Tue, 08 Dec 2026 09:04:15 +0000
+ (envelope-from <azpijr@gmail.com>) id 1xaqqQ-00024M-L1
+ for xen-devel@lists.xenproject.org; Tue, 08 Dec 2026 08:46:42 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xar7O-00BldK-Ag
- for xen-devel@lists.xenproject.org; Tue, 08 Dec 2026 10:04:14 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xaqqP-00D3dc-UA
+ for xen-devel@lists.xenproject.org; Tue, 08 Dec 2026 09:46:41 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jgross@suse.com>)
- id 6b17c809-8faa-0a2a0a5109dd-0a2a4502df7a-34
- for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 10:04:14 +0100
-Received: from [195.135.223.130] (helo=smtp-out1.suse.de)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jgross@suse.com>)
- id 6b17c80e-4900-0a2a45020019-c387df82aba2-3
- for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 10:04:14 +0100
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id AF54B33A61;
- Tue,  8 Dec 2026 09:04:12 +0000 (UTC)
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 283711339F;
- Tue,  8 Dec 2026 09:04:12 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id BoL9AAzIF2uwSQAAD6G6ig
- (envelope-from <jgross@suse.com>); Tue, 08 Dec 2026 09:04:12 +0000
+ (envelope-from <azpijr@gmail.com>)
+ id 6b17c3ef-e002-0a2a0a5209dd-0a2a4503928a-12
+ for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 09:46:41 +0100
+Received: from [209.85.128.52] (helo=mail-wm1-f52.google.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <azpijr@gmail.com>)
+ id 6b17c3f1-fae8-0a2a45030019-d1558034bc26-3
+ for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 09:46:41 +0100
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bb70074ab2so33391075e9.0
+ for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 00:46:41 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc08e0c76esm34055845e9.2.2026.12.08.00.46.39
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 08 Dec 2026 00:46:40 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -58,212 +49,101 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Transfer-Encoding:In-Reply-To:References"; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Transfer-Encoding:In-Reply-To:References"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796720653; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3KyknR6h3BX4XNFJbTsSRqq1qihey0Xh9Vfn/xdkEU4=;
-	b=qITAq+sDIrGE7rzahD04e+NbbREm6vSib42cgQTAjwPiGJA3cEAaFeAvwua0mSBsmffQe1
-	+XgU9r/mBo6yG2b/b7F6laAy97AVZVMTk46LpvgFDHyPc19VNLhBl3o6ZprLrsduNNmXfK
-	l9i9UJ+XGytF5wCrMtRNqPL+gCQC1es=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796720652; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3KyknR6h3BX4XNFJbTsSRqq1qihey0Xh9Vfn/xdkEU4=;
-	b=hWjqh1X4/twQwOUKR5JuC6RD+I2aww5alyuvh4QnuzN791QKaIFq/gpITa4/QqJkB6V4ae
-	hwiXY3z6PEEfUKKi1EdIaLJSF/NvBQl86YO2SYWTBsuV0lnlLbqvRtOrSaru4zQbso4QBb
-	xx/9MMNBBOjf96xEJHzfT93W6ssbohQ=
-From: Juergen Gross <jgross@suse.com>
-To: linux-kernel@vger.kernel.org,
-	x86@kernel.org,
-	virtualization@lists.linux.dev
-Cc: m.v.b@runbox.com,
-	Juergen Gross <jgross@suse.com>,
-	Ajay Kaher <ajay.kaher@broadcom.com>,
-	Alexey Makhalov <alexey.makhalov@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	xen-devel@lists.xenproject.org
-Subject: [PATCH 1/2] x86/mm: Introduce arch_lazy_mmu_mode_init_tsk()
-Date: Tue,  8 Dec 2026 10:03:41 +0100
-Message-ID: <20261208090342.2546852-2-jgross@suse.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261208090342.2546852-1-jgross@suse.com>
-References: <20261208090342.2546852-1-jgross@suse.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796719601; x=1797324401; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OJEt8Blw2f+OPVWoiCoucHTI/OANLNDSgqmnZjTI5AA=;
+        b=AopahFmHNKl06JiXfMFUG1I3S+4SYaOb4P/1PUOffP4wJBQRw8HqNNllXLtqna+uI1
+         sLymf2Vbxe40Bq72vXQcWpIl9JUOu+0p3JYoVGPizSP9o0cCb8CjbtMf4eq8Ao25vK3v
+         QDzQk6/qZWW0kZG/O6VdjTCXffp9RMMa7P9cpcxULPYl9MUPQk39eJ6q86xrLeNxQ31k
+         KuawIzNF4WmsjFRvglKaQwR3gXb2L3Kk5dahW0k+auq2VexPqvTvTh7x4S+gGxxGqjyz
+         0Qbasy+8n5YyABCwX9sBX8EapoAudtuOA8KzSIot9ZhXiCVPTFeRruTqPt1wuuCZOqAx
+         pkFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796719601; x=1797324401;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OJEt8Blw2f+OPVWoiCoucHTI/OANLNDSgqmnZjTI5AA=;
+        b=mpOtDju78XJRB/BwyipaYeNLlZcSR1EvfNAqFtHMDSdVBkGMwop2/+IkSlt5Rt7Ts0
+         xv/2tWCgSFiZ5nwSBG8IW5ov5sVAIVdYcETMLOLqVAiHQnKKq2juMz4AMKjJwK0+lOnv
+         +e5YOjAlRh3m3T7Fw26WLMrrAQtMdDGx8+RsqC0xwlMK9zVK7GRJc94PL89vQsfFaYFo
+         ODeKrx6uct6SMJOxW7+lxz+LPFmO5Bek/nWdAM0R+Cce4QLZTSS8Ml4ZavYN/nwOXbD3
+         FoY4kXzZHw4+oi6ZmVzNa3PGP4GtVRQSmo5m5ir3FQGCcXB11FsieVs1FoNJ6K8b1eat
+         5zcQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRVd26DYm1169sumkkz8urPaK1sfCwMG2/M8bDHDbv1nr+VwQ9t4G5Yb1oeYyxHRWZS6P/u+vAnfY=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z/Q3UnnrqxoG3Obdb3LIkMxC0u7EJGbH78D0pEaCgp/vq52Y3Ck
+	lLzi8K6P9nWp2x+yLaTex9DAC+7/S6MApUh7yip/6VQCUq4ko272B3YK
+X-Gm-Gg: AZFdTZdDWlvYThsV5QsIcbw55IxJH3gIDG92vonbhEROPyIwmmq+i8s+ZmDf7kH7U2E
+	KscoUoZg8CkaH5uPx2KV9CfPRV7eddrYUNIehCJ68UdoLJ9xdspUJ61RIqdcDKDFNTmbM8U4rEs
+	xbwSFXPFQgHc2cce6susL1NRCSe9+3D+T0iiiCq13VgauDgDlGLi6dfl+DAF+tcX6TqBS1Ah6al
+	slS51Qr56qLYsKHF8mvX9EnJLLW4e5wyqhJww/PjYMbqeHWMeuLvmf+F+0sKVRbMQ5b6Z+f5eMt
+	+ddEOMT1vfz9I8gmV8L0NTaTQPF1ej4jVMunj7/XlRoaOPMyz4Fhfb78gxSfe6tO7cS5PXi5hJ4
+	IIfnHB+tUY0ehPjAli65HfpXgxw86I87tE5wncobv7eEpmWi2F+T0AVgi5jWc5AIFZt93uHMwpT
+	6sHZrcTx4ZGqigvDNnhv1TIHhzqj/bsQP7HlDZpZ/6oy+VqbOzuLkCbGTkI8Jdyd9fVxvS3nuIB
+	p34zgwpKimJe7oxIMctMGQI/iU+1+Gu0PobxWbHDiMvDIth39DQCIwVtAmGjgoUtGTsMs7QT9iH
+	KvHF2/RhuprBSAwvOdVkJWe8sTPx8xlfUNuKIZ9MZTHe5a7oXh5hLdw=
+X-Received: by 2002:a05:600c:8b10:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bbeb8bd9famr274148125e9.8.1796719601172;
+        Tue, 08 Dec 2026 00:46:41 -0800 (PST)
+Message-ID: <502a663b-8a25-406d-b643-a37cddefdf11@gmail.com>
+Date: Tue, 8 Dec 2026 09:46:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Level: 
-X-Spamd-Result: default: False [-15.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	REPLY(-4.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[15];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,runbox.com:email,suse.com:email];
-	FREEMAIL_CC(0.00)[runbox.com,suse.com,broadcom.com,kernel.org,redhat.com,alien8.de,linux.intel.com,zytor.com,oracle.com,lists.xenproject.org];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_HAS_DN(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	R_RATELIMIT(0.00)[to_ip_from(RLfdszjqhz8kzzb9uwpzdm8png)];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	FREEMAIL_ENVRCPT(0.00)[runbox.com]
-X-Spam-Score: -15.80
-X-purgate-ID: tlsNG-720697/1796720654-F1F896C6-20914B85/35/110847
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/4] mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
+To: Muchun Song <songmuchun@bytedance.com>, Oscar Salvador
+ <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>, "Liam R . Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Lance Yang <lance.yang@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org,
+ Juergen Gross <jgross@suse.com>, Stefano Stabellini
+ <sstabellini@kernel.org>,
+ Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ xen-devel@lists.xenproject.org
+References: <20261208034431.2106799-1-songmuchun@bytedance.com>
+ <20261208034431.2106799-2-songmuchun@bytedance.com>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261208034431.2106799-2-songmuchun@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-33051d/1796719601-76CF84E9-13C03146/0/0
 X-purgate-type: clean
-X-purgate-size: 4731
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-purgate-size: 776
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-New struct task_struct instances with the exception of the first one
-are always initialized by dup_task_struct() using the task_struct of
-the new process' parent, which is copied by arch_dup_task_struct().
+On 12/8/26 4:44 AM, Muchun Song wrote:
+> Mask-encoded compound_info requires every folio's struct page array to be
+> naturally aligned to the folio size.  Move MAX_FOLIO_VMEMMAP_ALIGN next to
+> MAX_FOLIO_NR_PAGES in mmzone.h and gate it on compound_info_has_mask() to
+> express this requirement directly.
+> 
+> LoongArch and RISC-V include vmemmap-optimization.h only for this macro.
+> Drop those now-unneeded includes.  This allows vmemmap-optimization.h to
+> include linux/mm.h in the next patch without creating a circular include on
+> LoongArch.
+> 
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
-When running as a Xen PV guest this creates a problem: the copied data
-includes the lazy MMU mode data at the time of the copy_process()
-call using the current process as the source. The new process,
-however, is left in a state where it will be activated via a context
-switch. The lazy MMU data in a Xen PV guest is differing between those
-two states, as lazy MMU mode is always paused during a context switch.
-With the mere copying of the data the new process won't have the lazy
-MMU mode paused indicator set.
+LGTM:
 
-This will result in an underflow of the lazy MMU mode pause counter
-as soon as the new process is being activated, leading to lazy MMU
-mode basically never being active.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Introduce a new function arch_lazy_mmu_mode_init_tsk() being called
-by arch_dup_task_struct() in order to set the lazy MMU mode paused
-indicator in the new struct task_struct when running as a Xen PV guest.
-
-The mode specific handling (Xen PV or not) is being selected by a
-static_call(), defaulting to a nop function.
-
-Reported-by: M. Vefa Bicakci <m.v.b@runbox.com>
-Fixes: bec6f41a6fe5 ("x86/xen: Get rid of last XEN_LAZY_MMU uses")
-Signed-off-by: Juergen Gross <jgross@suse.com>
----
- arch/x86/include/asm/paravirt.h | 10 ++++++++++
- arch/x86/include/asm/pgtable.h  |  1 +
- arch/x86/kernel/paravirt.c      |  2 ++
- arch/x86/kernel/process.c       |  2 ++
- arch/x86/xen/mmu_pv.c           | 10 ++++++++++
- 5 files changed, 25 insertions(+)
-
-diff --git a/arch/x86/include/asm/paravirt.h b/arch/x86/include/asm/paravirt.h
-index 0591aa38fd85..88d4af7a01e8 100644
---- a/arch/x86/include/asm/paravirt.h
-+++ b/arch/x86/include/asm/paravirt.h
-@@ -481,6 +481,16 @@ static inline void arch_end_context_switch(struct task_struct *next)
- 	PVOP_VCALL1(pv_ops, cpu.end_context_switch, next);
- }
- 
-+/* Dummy function for static_call() type. */
-+void lazy_mmu_mode_init_tsk_func(struct task_struct *tsk);
-+
-+DECLARE_STATIC_CALL(lazy_mmu_mode_init_tsk, lazy_mmu_mode_init_tsk_func);
-+
-+static inline void arch_lazy_mmu_mode_init_tsk(struct task_struct *tsk)
-+{
-+	static_call(lazy_mmu_mode_init_tsk)(tsk);
-+}
-+
- static inline void arch_enter_lazy_mmu_mode(void)
- {
- }
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index 000fc6c1ca37..256d8c97456a 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -114,6 +114,7 @@ do {					\
- #define __pte(x)	native_make_pte(x)
- 
- #define arch_end_context_switch(prev)	do {} while(0)
-+#define arch_lazy_mmu_mode_init_tsk(tsk)	do {} while(0)
- static inline void arch_flush_lazy_mmu_mode(void) {}
- #endif	/* CONFIG_PARAVIRT_XXL */
- 
-diff --git a/arch/x86/kernel/paravirt.c b/arch/x86/kernel/paravirt.c
-index 00b59d774389..1d02eda9ff39 100644
---- a/arch/x86/kernel/paravirt.c
-+++ b/arch/x86/kernel/paravirt.c
-@@ -56,6 +56,8 @@ DEFINE_ASM_FUNC(pv_native_save_fl, "pushf; pop %rax", .noinstr.text);
- DEFINE_ASM_FUNC(pv_native_irq_disable, "cli", .noinstr.text);
- DEFINE_ASM_FUNC(pv_native_irq_enable, "sti", .noinstr.text);
- DEFINE_ASM_FUNC(pv_native_read_cr2, "mov %cr2, %rax", .noinstr.text);
-+
-+DEFINE_STATIC_CALL_NULL(lazy_mmu_mode_init_tsk, lazy_mmu_mode_init_tsk_func);
- #endif
- 
- static noinstr void pv_native_safe_halt(void)
-diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index 346c438ac880..fe00a8949f25 100644
---- a/arch/x86/kernel/process.c
-+++ b/arch/x86/kernel/process.c
-@@ -111,6 +111,8 @@ int arch_dup_task_struct(struct task_struct *dst, struct task_struct *src)
- 	dst->thread.vm86 = NULL;
- #endif
- 
-+	arch_lazy_mmu_mode_init_tsk(dst);
-+
- 	return 0;
- }
- 
-diff --git a/arch/x86/xen/mmu_pv.c b/arch/x86/xen/mmu_pv.c
-index 377c3c0d9f20..5477fb57f58b 100644
---- a/arch/x86/xen/mmu_pv.c
-+++ b/arch/x86/xen/mmu_pv.c
-@@ -2158,6 +2158,14 @@ static void xen_flush_lazy_mmu(void)
- 	preempt_enable();
- }
- 
-+/* A new task is always created with lazy_mmu_state paused. */
-+static void xen_lazy_mmu_mode_init_tsk(struct task_struct *tsk)
-+{
-+	struct lazy_mmu_state *state = &tsk->lazy_mmu_state;
-+
-+	state->pause_count = 1;
-+}
-+
- static void __init xen_post_allocator_init(void)
- {
- 	pv_ops.mmu.set_pte = xen_set_pte;
-@@ -2176,6 +2184,8 @@ static void __init xen_post_allocator_init(void)
- 	pv_ops.mmu.make_pte = PV_CALLEE_SAVE(xen_make_pte);
- 
- 	pv_ops.mmu.write_cr3 = &xen_write_cr3;
-+
-+	static_call_update(lazy_mmu_mode_init_tsk, xen_lazy_mmu_mode_init_tsk);
- }
- 
- void __init xen_init_mmu_ops(void)
 -- 
-2.56.0
-
+cheers,
+jose a. p-a
 
