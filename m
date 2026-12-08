@@ -2,49 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4141606B4D6
-	for <xen-devel@archiver.kernel.org>; Tue,  8 Dec 2026 19:06:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C6F9606A31D
+	for <xen-devel@archiver.kernel.org>; Tue,  8 Dec 2026 23:30:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=g6Nw6ED9
-Received: from list by lists.xenproject.org with outflank-mailman.1518684.1707391 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAllJc1M
+Received: from list by lists.xenproject.org with outflank-mailman.1518750.1707399 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xb0Vx-0001Uj-IA; Tue, 08 Dec 2026 19:06:13 +0000
+	id 1xb4dX-0000dw-VZ; Tue, 08 Dec 2026 23:30:19 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1518684.1707391; Tue, 08 Dec 2026 19:06:13 +0000
+Received: by outflank-mailman (output) from mailman id 1518750.1707399; Tue, 08 Dec 2026 23:30:19 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xb0Vx-0001Uc-FQ; Tue, 08 Dec 2026 19:06:13 +0000
-Received: by outflank-mailman (input) for mailman id 1518684;
- Tue, 08 Dec 2026 19:06:12 +0000
+	id 1xb4dX-0000dp-T2; Tue, 08 Dec 2026 23:30:19 +0000
+Received: by outflank-mailman (input) for mailman id 1518750;
+ Tue, 08 Dec 2026 23:30:18 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2570c85e6000b28c@swg.vates.tech>)
- id 1xb0Vw-0001UW-2y
- for xen-devel@lists.xen.org; Tue, 08 Dec 2026 19:06:12 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <sstabellini@kernel.org>) id 1xb4dW-0000dj-Nm
+ for xen-devel@lists.xenproject.org; Tue, 08 Dec 2026 23:30:18 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xb0Vu-002Z8I-QZ
- for xen-devel@lists.xen.org; Tue, 08 Dec 2026 20:06:10 +0100
-Received: from [10.42.69.9] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2570c85e6000b28c@swg.vates.tech>)
- id 6b1854ff-8faa-0a2a0a5109dd-0a2a4509d110-44
- for <xen-devel@lists.xen.org>; Tue, 08 Dec 2026 20:06:10 +0100
-Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2570c85e6000b28c@swg.vates.tech>)
- id 6b185522-be1a-0a2a45090019-b9ff1c23aa8f-3
- for <xen-devel@lists.xen.org>; Tue, 08 Dec 2026 20:06:10 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a2570c85e6000b28c.004 for <xen-devel@lists.xen.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 08 Dec 2026 19:06:08 +0000
-Received: from [192.168.1.61] (142.220.66.37.rev.sfr.net [37.66.220.142])
- (Authenticated sender: ngoc-tu.dinh@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id 60B5782329;
- Tue,  8 Dec 2026 20:06:07 +0100 (CET)
+ id 1xb4dV-00FFG1-1a
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 00:30:17 +0100
+Received: from [10.42.69.2] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b1892c4-bab6-0a2a0a5309dd-0a2a4502ea54-36
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 00:30:16 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b189307-4900-0a2a45020019-aceafc1fe836-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 00:30:16 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9981E4035E;
+ Tue,  8 Dec 2026 23:30:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24EE1F0092B;
+ Tue,  8 Dec 2026 23:30:12 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,187 +47,195 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=VcNmwA3N2e9I3Qw4Ifk5PLzS8VE258Xj2LtkLG6Fh3c=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=g6Nw6ED9bZP7ob8Nj0Nrw+jBh8Je8H0XPrvdjezVayZ3sBD8NObJt2FY4kKIrCCAhvW1nrkMd
- sk/Zj+8Iu5bcj3VyiG50odaIuAiIEaq0/f+boeC2m7Ot/XdKPySFlQ73mBasUQNWzoy40cr0gyj
- LSKyDtEK5BC3P5Fn2Zz6liaD4AtsqXK/jNoFlJz9fFYlSK6Ri2CXSgW+yRahFeiyG7POww2kLDD
- Mo41ccMiwnHzGRvIJLEnh/VF4e1YE+7omp0GVb+u+6xs1RoVwdLhLPcdGHRVCDmybTmFoOug3jU
- t7ySQXc0YBOsJHs8a8nA7DiszqyD4I5kJ8mTGc3/A+Dw==
-X-Zone-Loop: a85b58a82e0b4076e94c86576f084106890882bc061b
-x-campaign-type: default
-x-transaction-id: 70ab5e69-88ba-4e89-8b34-e03dfa05dd1f
-x-swg-uid: 01-9ba4b3f7-4410-4518-ab8a-c40640992480
-X-Mailer: Sweego
-Message-ID:
- <1796756768.8631fc262581453bbf619ec5b2062170.1a2570c85e6000b28c@vates.tech>
-x-swg-bid: 1796756768.8631fc262581453bbf619ec5b2062170.1a2570c85e6000b28c
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Tue, 8 Dec 2026 20:06:07 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796772614;
+	bh=pLqKUaw8y8QTHSnQUshKjH7+ABd8C1b+C8EqA5n5NpQ=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=JAllJc1M+nNV9Wfr4zV3Zx2wJCLtcnqsuOrPkI5LtJaFVM1sdQzk9mUeW79/KnWI8
+	 8iqW/+peFc3CNuPLlHQMck7xUsOaLn3/4FqcQj8PLsg2eboj+4TZ6HSBbbrpYIvK4x
+	 xhAmSzhM4ka6QESE2g/BRV1FBSy3D2Ym0mnjo44g/zlLIOnxHPlmTqTImhN+vtpOsY
+	 oGqKuwOqLltFz9+h2Onjn1xeNOH42S3P75Lwkd/Yp5ZbbTd9IjI7v96IBUssajgC/c
+	 4oW/RrJIVATppAJCo/JdSx6MI0FYm7rC4bFYJ2ECEhnBkIq3XQlKnowjSMaR7LQdbo
+	 KRHuKYnaYSoXA==
+Date: Tue, 8 Dec 2026 15:30:11 -0800 (PST)
+From: Stefano Stabellini <sstabellini@kernel.org>
+To: Oleksandr Tyshchenko <olekstysh@gmail.com>
+cc: Mykyta Poturai <Mykyta_Poturai@epam.com>, 
+    "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
+    Andrew Cooper <andrew.cooper3@citrix.com>, 
+    Anthony PERARD <anthony.perard@vates.tech>, 
+    "michal.orzel | Guest" <michal.orzel@amd.com>, 
+    Jan Beulich <jbeulich@suse.com>, Julien Grall <julien@xen.org>, 
+    =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+    Stefano Stabellini <sstabellini@kernel.org>, 
+    Bertrand Marquis <bertrand.marquis@arm.com>, 
+    Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
+    "stewart.hildebrand | Guest" <stewart.hildebrand@amd.com>
+Subject: Re: [PATCH v2] arm/pci-designware: Make config space iATU index
+ configurable
+In-Reply-To: <b28015bd-ae2e-4f7c-a563-d90a7f65c4fc@gmail.com>
+Message-ID: <c572223c-bdce-6f06-7a7e-dba7187e4abd@kernel.org>
+References: <20261208-pci-dw-cfg-atu-v2-1-03bbfa729b25@epam.com> <b28015bd-ae2e-4f7c-a563-d90a7f65c4fc@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: guest clock drift with viridian and hap=1
-Content-Language: en-US
-To: James Dingwall <james-xen@dingwall.me.uk>, xen-devel@lists.xen.org
-Cc: Jan Beulich <jbeulich@suse.com>, Andrew Cooper
- <andrew.cooper3@citrix.com>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger.pau@citrix.com>
-References: <axfa5Pag_BRrTiMq@dingwall.me.uk>
-From: Tu Dinh <ngoc-tu.dinh@vates.tech>
-In-Reply-To: <axfa5Pag_BRrTiMq@dingwall.me.uk>
-X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.4c0.606eb0176dcf57c9.1a2570c8301.225c66deccbcc186=-"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796756767490
-X-purgate-ID: tlsNG-bad1c0/1796756770-BDAC0034-C5F4C7FB/0/0
+Content-Type: multipart/mixed; boundary="8323329-767236007-1796772614=:156362"
+X-purgate-ID: tlsNG-720697/1796772616-F33936C6-FD34C20B/0/0
 X-purgate-type: clean
-X-purgate-size: 5174
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 6277
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.4c0.606eb0176dcf57c9.1a2570c8301.225c66deccbcc186=-
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On 08/12/2026 11:27, James Dingwall wrote:
-> Hi,
->=20
-> This is a follow up on an issue originally raised here:
->=20
-> https://lists=2Exen=2Eorg/archives/html/xen-devel/2025-05/msg01201=2Ehtm=
-l
->=20
->=20
-> Since then we've be updating guest VMs to Windows 11 which suffers
-> significantly more when the viridian timer enlightenments are not enable=
-d=2E
-> We have found that changing the guest `hap` option influences the clock
-> drift when viridian is set as:
->=20
-> viridian =3D ['base', 'freq', 'time_ref_count', 'apic_assist', 'crash_ct=
-l', 'no_vp_limit', 'cpu_hotplug', 'reference_tsc', 'synic', 'stimer']
->=20
-> Two independent AI models have landed on the same conclusion that the ti=
-mer
-> freeze/thaw in hap_track_dirty_vram() could be the cause:
->=20
->    1=2E When spice =3D 1 is active, QEMU's SPICE display listener
->       (ui/spice-display=2Ec) polls graphic_hw_update() ->
->       xc_hvm_track_dirty_vram() continuously=2E
->=20
->    2=2E When hap =3D 1 is active, xc_hvm_track_dirty_vram() enters Xen's=
- HAP
->       log-dirty path (hap_track_dirty_vram() in xen/arch/x86/mm/hap/hap=
-=2Ec),
->       which repeatedly calls domain_pause() / vcpu_pause() and EPT TLB
->       shootdowns to read and reset EPT dirty bits=2E
->=20
->    3=2E Every vcpu_pause() / vcpu_unpause() cycle triggers pt_freeze_tim=
-e()
->       / pt_thaw_time() in Xen's Virtual Platform Timer code
->       (xen/arch/x86/hvm/vpt=2Ec), which accelerates periodic timer deliv=
-ery
->       (HPET by +1=2E2%, PIT by +2=2E4%) when called hundreds of times pe=
-r second=2E
->=20
->    4=2E With hap =3D 0, Xen uses shadow paging dirty tracking instead of
->       hap_track_dirty_vram() domain_pause() cycles=E2=80=94so vpt=2Ec pe=
-riodic timers
->       are never repeatedly frozen/thawed, and the Windows clock stays
->       completely steady (-0=2E185s flat across every sample)=2E
->=20
-> Using spice=3D1 accelerates the drift because the frequency this code pa=
-th
-> is called is significantly higher=2E
->=20
-> One of the models has generated a patch which prevents the timer freeze/=
-thaw
-> through hap_track_dirty_vram=2E  Feeding this in to the other suggested =
-there
-> are some edge cases and generated a modified version (added arch_pause_c=
-ount
-> reference counting) which is below=2E  With this applied the guest clock=
- is
-> steady=2E
->=20
-> While the explanation seems reasonable to me and the patch fixes the obs=
-erved
-> issue in limited testing, whether it is the correct diagnosis and if the
-> proposed resolution is appropriate isn't something I can answer=2E
->=20
-> Thanks,
-> James
->=20
+--8323329-767236007-1796772614=:156362
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8BIT
 
-It seems that the problem is that domain_pause() is pausing guest time=20
-while emulating, whereas guest time (Viridian etc) should not be paused=20
-in such cases=2E
+On Tue, 8 Dec 2026, Oleksandr Tyshchenko wrote:
+> 
+> 08.12.2026 15:17, Mykyta Poturai пишет:
+> 
+> Hello Mykyta
+> 
+> > Xen programs outbound iATU window 1 for child bus config space
+> > accesses, following the pre-5.11 Linux layout. Since Linux commit
+> > 9f9e59a48095 ("PCI: dwc: Support multiple ATU memory regions") the
+> > hardware domain uses window 0 for config space and windows 1 and up
+> > for MEM ranges, so every config access from Xen overwrites the first
+> > MEM window.
+> > 
+> > Use window 0 by default to match current Linux, and add the
+> > "pci-dw-legacy-cfg-atu" boolean option to go back to window 1 for
+> > hardware domain kernels older than 5.11.
+> > 
+> > Signed-off-by: Mykyta Poturai <mykyta_poturai@epam.com>
+> > ---
+> > v1->v2
+> > * replace the integer "pci-dw-cfg-atu" option with the boolean
+> >    "pci-dw-legacy-cfg-atu"
+> > ---
+> >   docs/misc/xen-command-line.pandoc | 10 ++++++++++
+> >   xen/arch/arm/pci/pci-designware.c | 16 +++++++++++++---
+> >   xen/arch/arm/pci/pci-designware.h |  1 +
+> >   3 files changed, 24 insertions(+), 3 deletions(-)
+> > 
+> > diff --git a/docs/misc/xen-command-line.pandoc
+> > b/docs/misc/xen-command-line.pandoc
+> > index a6f08463d1..f14a989fe8 100644
+> > --- a/docs/misc/xen-command-line.pandoc
+> > +++ b/docs/misc/xen-command-line.pandoc
+> > @@ -2077,6 +2077,16 @@ behavior.**
+> >     In its negative form, allows to suppress certain quirk workarounds, in
+> > case
+> >     they cause issues.
+> >   +### pci-dw-legacy-cfg-atu (arm)
+> > +> `= <boolean>`
+> > +
+> > +> Default: `false`
+> > +
+> > +Use outbound iATU window 1 instead of window 0 for config space accesses by
+> > +Xen on DesignWare PCIe host bridges.  The window must not clash with the
+> > +windows programmed by the hardware domain.  Linux 5.11 and later use window
+> > 0
+> > +for config space, older versions use window 1 and need this option.
+> > +
+> >   ### pci-phantom
+> >   > `=[<seg>:]<bus>:<device>,<stride>`
+> >   diff --git a/xen/arch/arm/pci/pci-designware.c
+> > b/xen/arch/arm/pci/pci-designware.c
+> > index 902da19e8c..26ceb5ebeb 100644
+> > --- a/xen/arch/arm/pci/pci-designware.c
+> > +++ b/xen/arch/arm/pci/pci-designware.c
+> > @@ -8,6 +8,7 @@
+> >    */
+> >     #include <xen/delay.h>
+> > +#include <xen/param.h>
+> >   #include <asm/io.h>
+> >     #include "pci-designware.h"
+> > @@ -27,6 +28,15 @@
+> >    */
+> >   #define lower_32_bits(n) ((uint32_t)((n) & 0xffffffffU))
+> >   +/* Linux >= 5.11 uses outbound window 0 for config space, older ones use
+> > 1. */
+> > +static bool __ro_after_init legacy_cfg_atu;
+> > +boolean_param("pci-dw-legacy-cfg-atu", legacy_cfg_atu);
+> > +
+> > +static unsigned int cfg_atu_index(void)
+> > +{
+> > +    return legacy_cfg_atu ? PCIE_ATU_REGION_INDEX1 :
+> > PCIE_ATU_REGION_INDEX0;
+> > +}
+> > +
+> >   static int dw_pcie_read(void __iomem *addr, unsigned int len, uint32_t
+> > *val)
+> >   {
+> >       if ( !IS_ALIGNED((uintptr_t)addr, len) )
+> > @@ -282,7 +292,7 @@ void __iomem *dw_pcie_child_map_bus(struct
+> > pci_host_bridge *bridge,
+> >                PCIE_ATU_FUNC(PCI_FUNC(sbdf.devfn));
+> >         /* FIXME: Parent is the root bus, so use PCIE_ATU_TYPE_CFG0. */
+> > -    ret = dw_pcie_prog_outbound_atu(bridge, PCIE_ATU_REGION_INDEX1,
+> > +    ret = dw_pcie_prog_outbound_atu(bridge, cfg_atu_index(),
+> >                                       PCIE_ATU_TYPE_CFG0,
+> >                                       bridge->child_cfg->phys_addr, busdev,
+> >                                       bridge->child_cfg->size);
+> > @@ -313,7 +323,7 @@ int dw_pcie_child_config_read(struct pci_host_bridge
+> > *bridge, pci_sbdf_t sbdf,
+> >         ret = pci_generic_config_read(bridge, sbdf, reg, len, value);
+> >       if ( !ret && (priv->num_viewport <= 2) )
+> > -        ret = dw_pcie_prog_outbound_atu(bridge, PCIE_ATU_REGION_INDEX1,
+> > +        ret = dw_pcie_prog_outbound_atu(bridge, cfg_atu_index(),
+> >                                           PCIE_ATU_TYPE_IO,
+> >                                           bridge->child_cfg->phys_addr, 0,
+> >                                           bridge->child_cfg->size);
+> > @@ -329,7 +339,7 @@ int dw_pcie_child_config_write(struct pci_host_bridge
+> > *bridge, pci_sbdf_t sbdf,
+> >         ret = pci_generic_config_write(bridge, sbdf, reg, len, value);
+> >       if ( !ret && (priv->num_viewport <= 2) )
+> > -        ret = dw_pcie_prog_outbound_atu(bridge, PCIE_ATU_REGION_INDEX1,
+> > +        ret = dw_pcie_prog_outbound_atu(bridge, cfg_atu_index(),
+> >                                           PCIE_ATU_TYPE_IO,
+> >                                           bridge->child_cfg->phys_addr, 0,
+> >                                           bridge->child_cfg->size);
+> 
+> It looks good to me. All three uses of window 1 are converted consistently and
+> legacy option is expained clearly in the commit message and doc.
+> 
+> The default moves from window 1 to window 0. Setups with a hardware domain
+> kernel older than 5.11 will break unless they add pci-dw-legacy-cfg-atu,
+> please consider adding CHANGELOG.md entry.
 
-Note the TLFS specification: "The reference counter continues to count=20
-up as long as at least one virtual processor is not **explicitly**=20
-suspended" (as opposed to "intercept suspend" caused by emulation)=2E The=
-=20
-implication is that emulation should keep the Viridian timer running=2E
-
-On 08/12/2026 16:32, Jan Beulich wrote:
- > On 08=2E12=2E2026 12:14, Teddy Astie wrote:
- >> Le 08/12/2026 =C3=A0 11:27, James Dingwall a =C3=A9crit :
- >>> @@ -1063,6 +1064,14 @@ void domain_pause(struct domain *d);
- >>>    void domain_pause_nosync(struct domain *d);
- >>>    void domain_unpause(struct domain *d);
- >>>
- >>> +/*
- >>> + * Synchronously stop vCPUs without architecture pause/unpause=20
-notifications=2E
- >>> + * For temporary internal quiescing only, not suspend or save/restor=
-e=2E
- >>> + * Each domain_pause_noarch() must be paired with=20
-domain_unpause_noarch()=2E
- >>> + */
- >>> +void domain_pause_noarch(struct domain *d);
- >>> +void domain_unpause_noarch(struct domain *d);
- >>> +
- >>>    int domain_pause_by_systemcontroller(struct domain *d);
- >>>    int domain_pause_by_systemcontroller_nosync(struct domain *d);
- >>>    int domain_unpause_by_systemcontroller(struct domain *d);
- >>
- >> I think that only works as we only have viridian logic in
- >> arch_domain_pause(), but I'm not sure this is a acceptable solution in
- >> case we add something else to that list=2E
- >
- > Indeed, we may need a domain_{,un}pause_ext() taking a flags=20
-argument, where
- > the suppression of freeze/thaw would be one of the flags=2E
- >
- > Jan
- >
-
-What about adding a pair of=20
-arch_domain_freeze_time/arch_domain_thaw_time functions and moving the=20
-Viridian logic there? domain_pause_ext/domain_unpause_ext can be added=20
-to use these functions depending on the flags, and then=20
-hap_track_dirty_vram (plus any other places where time freeze is not=20
-desired) can use these pause calls instead, one by one=2E I have a series=
-=20
-that I can post later=2E
+I did it on commit
 
 
--- 
-Ngoc Tu Dinh | Vates XCP-ng Developer
+> Reviewed-by: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
 
-XCP-ng & Xen Orchestra - Vates =
-solutions
-
-web: https://vates=2Etech
----=Part.4c0.606eb0176dcf57c9.1a2570c8301.225c66deccbcc186=---
+Acked-by: Stefano Stabellini <sstabellini@kernel.org>
+ 
+ 
+> > diff --git a/xen/arch/arm/pci/pci-designware.h
+> > b/xen/arch/arm/pci/pci-designware.h
+> > index bd93dab6f2..f9849d13dc 100644
+> > --- a/xen/arch/arm/pci/pci-designware.h
+> > +++ b/xen/arch/arm/pci/pci-designware.h
+> > @@ -25,6 +25,7 @@
+> >   #define PCIE_ATU_UPPER_TARGET           0x91C
+> >   #define PCIE_ATU_UPPER_LIMIT            0x924
+> >   +#define PCIE_ATU_REGION_INDEX0  0x0
+> >   #define PCIE_ATU_REGION_INDEX1  0x1
+> >   #define PCIE_ATU_TYPE_IO        0x2
+> >   #define PCIE_ATU_TYPE_CFG0      0x4
+> > 
+> > ---
+> > base-commit: abc47aca98fa87e9fdebd0e9f7fbbbaa482056fb
+> > change-id: 20261202-pci-dw-cfg-atu-0117d18b4630
+> 
+--8323329-767236007-1796772614=:156362--
 
