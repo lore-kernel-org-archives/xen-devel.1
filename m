@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A2C606A31D
-	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF4B606A31D
+	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EZMkLgDk
-Received: from list by lists.xenproject.org with outflank-mailman.1519497.1707863 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dNRnlOxa
+Received: from list by lists.xenproject.org with outflank-mailman.1519514.1707873 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbIEI-0001qV-4W; Wed, 09 Dec 2026 14:01:10 +0000
+	id 1xbINR-0003b9-1k; Wed, 09 Dec 2026 14:10:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1519497.1707863; Wed, 09 Dec 2026 14:01:10 +0000
+Received: by outflank-mailman (output) from mailman id 1519514.1707873; Wed, 09 Dec 2026 14:10:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbIEI-0001qO-1P; Wed, 09 Dec 2026 14:01:10 +0000
-Received: by outflank-mailman (input) for mailman id 1519497;
- Wed, 09 Dec 2026 14:01:09 +0000
+	id 1xbINQ-0003b2-Uo; Wed, 09 Dec 2026 14:10:36 +0000
+Received: by outflank-mailman (input) for mailman id 1519514;
+ Wed, 09 Dec 2026 14:10:35 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xbIEH-0001qI-7S
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 14:01:09 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xbINP-0003aw-6j
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 14:10:35 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbIEG-009LbS-1o
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 15:01:08 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xbINO-00FlL7-Jr
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 15:10:34 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b195f1d-bab6-0a2a0a5309dd-0a2a450ce81e-26
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 15:01:07 +0100
-Received: from [209.85.128.50] (helo=mail-wm1-f50.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b196151-8faa-0a2a0a5109dd-0a2a4509b34c-32
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 15:10:34 +0100
+Received: from [209.85.221.41] (helo=mail-wr1-f41.google.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b195f21-f479-0a2a450c0019-d1558032ad42-3
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 15:01:05 +0100
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4b79502c27aso9549855e9.1
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 06:01:05 -0800 (PST)
+ id 6b19615a-be1a-0a2a45090019-d155dd29b87b-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 15:10:34 +0100
+Received: by mail-wr1-f41.google.com with SMTP id
+ ffacd0b85a97d-4a42b34e930so936667f8f.2
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 06:10:34 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc11d3ee92sm41135475e9.1.2026.12.09.06.01.03
+ ffacd0b85a97d-4e16a450786sm991552f8f.32.2026.12.09.06.10.33
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 06:01:03 -0800 (PST)
+ Wed, 09 Dec 2026 06:10:33 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,65 +52,66 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796824865; x=1797429665; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796825434; x=1797430234; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rNBpQyIp3T1QsP7Nv6/1gCBjUej6xu+PYciZ4k39Wvs=;
-        b=EZMkLgDkPYcMUn4CBOtukW1cVebSCK8awOkx6+zCuapvdV0OPLqhxn+NRunAcrpFRO
-         bUcJqST3OqyLuZfNHIhbybMRALjyY/fmj+RQ3hVrfsYuMjVvs2nWcLhFtEDGrx7RHafS
-         hafVGO8aflmEA49H1MO+6oTue2QbE1Tj7LFlMpVYk1IrPwOdqLK5NFf79f9Q7dTtv2ml
-         Bvu9I+YE6Mp4+tokXOTZ65FtywJgbvaV9a3/b6/BGQ3H6Fb+FpN9iZtsKzXsv6WegpNP
-         zoBnQMJqUKI29wId4AAFBS3zbIP6a+N3/6ArSZZrf1veTQ2jm4U9VmTKBaqOP3A8vk2B
-         6X9g==
+        bh=HM6JaL8vkU/9LPgBHZLdB266DgSm3cNcES+NKkKywPM=;
+        b=dNRnlOxatZqgn4zdR/EkjRk4PHnRDcmxKh42GYuBLXBRhm4cCQLKy+3mDG9pqfe3QH
+         WhcWFx10H0tUYubzqtzF1sZFsZTDPsnbjCG4fAaobtP85YKXiOh96q6kIhkwtAoTaQEE
+         bi2pCYTeFzVPOm1vDSfYbATumaKmj/NaxM9YmHUZNyCKjwKlOyFNZykVG+L3cZ5RtxxN
+         IyYulxBa5djd6+Imy0MFAlQBVwEnm9xNatFq9tXYtmAbuK3Rhyyz9s494ABisTmWZeDm
+         zv7taGq9o/+rC/3LOaEj/p+OaZjYBVLRBFMtCNrU9v5NIezYW5hsgpMg5PPkbw2nMIMC
+         nnLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796824865; x=1797429665;
+        d=1e100.net; s=20260707; t=1796825434; x=1797430234;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rNBpQyIp3T1QsP7Nv6/1gCBjUej6xu+PYciZ4k39Wvs=;
-        b=1mDCaFODbW9WjfhXmdCHQfETY5O9g16knsab8AHo7BUBebA5s0xqhcC3jDHnOYVpd8
-         baCxvar5NsOkAklqJ+blbIMozQmM7h7LUxTD4O49zmPB/uuQ+PjWGDbX75kBsah/Caya
-         CRpwxTuKP2y2OmFWaXMMihJyp9Q/3zjLwcFur28QS1dbwNhMlCuHyNPShX/oaWWVOwZ+
-         CjCQjN3B5+WZTGtwy34q4yR+lu/bZsA0+MVHi+RDJZ3LvHa2uhwaIgD94Fjo9Rni1umD
-         S4X8xN6YU5GOFVBNoM3wQPxTHjnmmICslNX5kKVct79GLfTw+P7fB2fUKs2z2R5vP8ZH
-         y8dw==
-X-Forwarded-Encrypted: i=1; AL+hErF8/msQ9FU2zmocjs+tDA8KEzbCjTasAi9bKDa6Hx7UxYD+WB9KeyTE52PFpJsaDYP3ipfOVp7eVPY=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z+w1JF5JALCBDLY6+4AMFVFUtQeN/AhhVzPLsU/9NqUsEx3mJzh
-	1YK8o7btbzrO60BqSyRS7gHU5SORacQOHpjmn3HuT4jNCiD/01asXcBac73SqT3M3w==
-X-Gm-Gg: AZFdTZcfwDXpznOFuPlWLtG2OZU+8Dgu8cG32B03I/UYDmu0NVw/eCyrob/r30N/aaF
-	BH/EjmW/zLzQgaEd4zsetzI8nMs8cAvcUkdlYNnf/+4XIyDbXaCxIlLSLqHUtqLLXvPS7Pv1YRo
-	YBL3B65CDuwx3pkwMqe1l4MF0Gj66vQxN+PgaM9aleSK/Me6wQ+nj/Uho7yPEokUW4vZ7VTf0b5
-	RRP1RVWPXKu/c+xQsamzrnZmF00To78Poj69eFU0KHwUQyaNmwXW1RHulmKobYl4EGH5u6I5rnF
-	yUnS1Hfm99siVNmVSzx4fRzpTIN5yjQPBAm9oOT7vges/byvny4mFvLux2wh5XJUziroqwLULe1
-	DsE+fo8CQEDJipyuVlxRZBp1LIYqO5SUAIkscrEedXeMP2xPpBgaFwWreARY5c6vMfclMPjVNjP
-	k9HKcqZS1ocl4em5IIzzaVIwMJM9CC+xHYKu5SV5VMEs+BK4pTNUjuw59XcNx63o3GNUxsubG2w
-	/xz26pvUnGBf4wq/2qCWz7+7OuKkvUur1hWWA3HWTeyGpetCv8K3ygzdc+0IivMD0GCbpwLNFfJ
-	AWQ4w0HjLKDc2KqKNNLusTkPzoXwP1f97+E9Mbv70IzPOnmAsQO5tSkbKclUc0NxupDxqXu3gf9
-	u/l4CdkzDnovmnkA=
-X-Received: by 2002:a05:600c:c4a4:b0:4bb:e306:b046 with SMTP id 5b1f17b1804b1-4bc0ed28519mr59781215e9.27.1796824863837;
-        Wed, 09 Dec 2026 06:01:03 -0800 (PST)
-Message-ID: <6358f2db-c4fe-4e51-870e-564cba770127@suse.com>
-Date: Wed, 9 Dec 2026 15:01:01 +0100
+        bh=HM6JaL8vkU/9LPgBHZLdB266DgSm3cNcES+NKkKywPM=;
+        b=yOq8n+obbeO2zlQgbK10sD22VHgT4B12uPb9wCgBFgqNzcUhraEjFIllzetNP9Xget
+         DRuuhcSESmm23bmikcMQxf2x+EuHSXg+8FJhJWrGTXaydZyjFSPvmNBW1HpUX0nNazNn
+         thXgoACaps907ZBwtyC8EAteiIOgb9uwmH2Z6sHbZ9ssSeM8yEqQIrnnTqXSsMeUooz0
+         BFkAoXckxB4lLF6i2x2eilFV0Ywz2VY95Ri3e843y6dnCZwq3hbQP0fsmWYMN/8uHyoU
+         /kzORwqzHuafJKtIiiBplDKrCtGPUoKSOVbH5vNs/+So4IF0OWCWwCwPAIAKglUBw3LK
+         qstQ==
+X-Forwarded-Encrypted: i=1; AL+hErE+FNTj0iDv4S7P+1Wq4k23xjSWGXZHFkKRLL6Vf2wwGdRb0/4rCpcVK4GqokVN9CyS/q7FfTR5IoQ=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uGj78ZDh0kCA/hTa5fVTrB+NcEcU/8zNjukvv4TXC3gHW4GEDki
+	uRd7kQwUezUH4qyxqFRAdScUR1PN6Z5WhgglzuBnk53i+knliIyNW5k518gDyym4Bg==
+X-Gm-Gg: AZFdTZfwmc2aDZhqijIGg/5uJw34/My4Z+qFr99OAV5uTJTjqlThnfn+YHK8jG7+ioa
+	h5n8oTWixnmn1XiWK0b07uPskp+8V9844M8HKIh5GXz3EE/iCv9VrCzj9Ua9ingyyTnTaPUgyyP
+	imr+2ZTzTlc5H2VuZryFV2QmmRvwkeHejwVtvbrtmZJSPoEf6UbIGBH/YDrq+yhXlQj+6y8BBP2
+	rC37wKPXXg/ML9rqrMem9iI6ZHD9ldZ6HBDLbhfLsg2hXy8CzxF28MTWWBJ0Qq09SeHnDmrqmqd
+	c0p0OSHY8pAA/ZK8oyXplWidT1MDJvdCd3H/DOgHrTb2HwBfVyv4m34T1/GNT3FSkLpRGUyS1ul
+	ILTtsrpEfysNBDd+LYPRH3N4XhrHygAHngzuflO95iohd2y75PxKsn+dcktcnh/Fvi0i6VEuyw5
+	iRLjiIr+X8fvhhTKCKdpK//CwHMvO+OR1tGJFh4FMwmrGzRdxr5APcNyLDnje1c2bXKIjGuWaHr
+	IHsMGKGgA8TPIodjleW2yk7NzF3SBgdx4rF57biFDmEdG+4wobVdhft/vfYzNKimAwJgw7qOI5C
+	hELct+bf14i6Dexu13mMEGZsWE/WVAHfx7AyNhzcd6vLskduO3YoT8FQPeO399h7STbXSr0+43X
+	yNwE/6PmZHVCrVZS91Jl7guTI2zg5SkZU3GCN1A==
+X-Received: by 2002:a05:6000:2c04:b0:48d:ed0a:e064 with SMTP id ffacd0b85a97d-4e04b781d3amr5424766f8f.24.1796825433920;
+        Wed, 09 Dec 2026 06:10:33 -0800 (PST)
+Message-ID: <9fceecce-16a7-43e6-b51e-649e3a5b10d5@suse.com>
+Date: Wed, 9 Dec 2026 15:10:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] xen/domain: make domain pause_count a plain
- unsigned int
-To: Juergen Gross <jgross@suse.com>
-Cc: Tamas K Lengyel <tamas@tklengyel.com>,
- Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
- Bertrand Marquis <bertrand.marquis@arm.com>,
- Michal Orzel <michal.orzel@amd.com>,
- Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
+Subject: Re: [PATCH v3 1/3] xen/riscv: implement udelay()
+To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+Cc: Alistair Francis <alistair.francis@wdc.com>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+ Connor Davis <connojdavis@gmail.com>,
+ Oleksii Kurochko <oleksii.kurochko@gmail.com>,
+ "andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
  Anthony PERARD <anthony.perard@vates.tech>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Teddy Astie <teddy.astie@vates.tech>, xen-devel@lists.xenproject.org
-References: <20261204071523.369318-1-jgross@suse.com>
- <20261204071523.369318-3-jgross@suse.com>
+ Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+ "roger@xenproject.org" <roger@xenproject.org>,
+ Stefano Stabellini <sstabellini@kernel.org>,
+ Doug Goldstein <cardoe@cardoe.com>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+References: <MA0PR01MB9217AE7681AC2277736451B9FD4A2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+ <MA0PR01MB9217BEF7A8E1E5A23E75DA76FD4A2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -136,12 +137,12 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <20261204071523.369318-3-jgross@suse.com>
+In-Reply-To: <MA0PR01MB9217BEF7A8E1E5A23E75DA76FD4A2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-d25034/1796824865-02EDAA5B-35CCADB0/0/0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-bad1c0/1796825434-3ACDF034-03EDE56A/0/0
 X-purgate-type: clean
-X-purgate-size: 912
+X-purgate-size: 2979
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -150,29 +151,96 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 04.12.2026 08:15, Juergen Gross wrote:
-> Now that the domain's pause count is modified only under lock, there
-> is no need to use atomic updates on it.
+On 04.12.2026 04:03, Anandu Padinhare wrote:
+> udelay() is still a stub that hits BUG_ON(), so mdelay() can't be used
+> on RISC-V, for example to honour the delay in machine_restart().
 > 
-> Make it a plain unsigned int.
+> Implement udelay() by busy-waiting on the time CSR, as Linux's RISC-V
+> __delay() does. Convert the delay to timer ticks once, multiplying
+> before dividing and rounding up so that short delays aren't cut to zero
+> ticks, then spin until that many ticks have passed.
 > 
-> Signed-off-by: Juergen Gross <jgross@suse.com>
-
-I think a little more needs saying. The atomic accesses also provided e.g.
-ordering guarantees. Taking ...
-
-> @@ -1054,7 +1055,7 @@ static inline bool vcpu_runnable(const struct vcpu *v)
->  {
->      return !(v->pause_flags |
->               atomic_read(&v->pause_count) |
-> -             atomic_read(&v->domain->pause_count));
-> +             v->domain->pause_count);
+> cpu_khz is only set by preinit_xen_time(). Before that it is 0, and
+> udelay() returns without waiting.
+> 
+> Assisted-by: Claude
+> Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+> ---
+> Changes in v3:
+> - Move udelay() into time.c (Baptiste).
+> 
+> Changes in v2:
+> - Reword the commit message and return early when cpu_khz is
+>   0 (Baptiste).
+> 
+>  xen/arch/riscv/stubs.c |  7 -------
+>  xen/arch/riscv/time.c  | 16 ++++++++++++++++
+>  2 files changed, 16 insertions(+), 7 deletions(-)
+> 
+> diff --git a/xen/arch/riscv/stubs.c b/xen/arch/riscv/stubs.c
+> index 3a7953593d..98231e39cc 100644
+> --- a/xen/arch/riscv/stubs.c
+> +++ b/xen/arch/riscv/stubs.c
+> @@ -240,13 +240,6 @@ int guest_physmap_remove_page(struct domain *d, gfn_t gfn, mfn_t mfn,
+>      BUG_ON("unimplemented");
 >  }
+>  
+> -/* delay.c */
+> -
+> -void udelay(unsigned long usecs)
+> -{
+> -    BUG_ON("unimplemented");
+> -}
+> -
+>  /* guest_access.h */
+>  
+>  static inline unsigned long raw_clear_guest(void *to, unsigned int len)
+> diff --git a/xen/arch/riscv/time.c b/xen/arch/riscv/time.c
+> index 97ebe402ae..252371ab8f 100644
+> --- a/xen/arch/riscv/time.c
+> +++ b/xen/arch/riscv/time.c
+> @@ -1,5 +1,6 @@
+>  /* SPDX-License-Identifier: GPL-2.0-only */
+>  #include <xen/acpi.h>
+> +#include <xen/delay.h>
+>  #include <xen/device_tree.h>
+>  #include <xen/init.h>
+>  #include <xen/lib.h>
+> @@ -9,6 +10,7 @@
+>  
+>  #include <asm/cpufeature.h>
+>  #include <asm/csr.h>
+> +#include <asm/processor.h>
+>  
+>  unsigned long __ro_after_init cpu_khz; /* CPU clock frequency in kHz. */
+>  uint64_t __ro_after_init boot_clock_cycles;
+> @@ -29,6 +31,20 @@ s_time_t get_s_time(void)
+>      return ticks_to_ns(ticks);
+>  }
+>  
+> +void udelay(unsigned long usecs)
+> +{
+> +    cycles_t ticks, start;
+> +
+> +    if ( !cpu_khz )
+> +        return;
+> +
+> +    ticks = DIV_ROUND_UP((cycles_t)usecs * cpu_khz, 1000);
 
-... this example: If there wasn't the other atomic_read() here, the whole
-function would become a possible subject to CSE or alike. Which may not be
-what callers intend. I think the ACCESS_ONCE() need retaining; only the
-atomic_t wrapping can (validly) be dropped.
+4 billion μs are just over an hour, and how far up cpu_khz can go (perhaps
+in the future) isn't known. Hence the multiplication may not fit in a 64-bit
+result. x86 does the same without risking overflow, at the expense of a bit
+of a loss of precision. (Plus it may also be worthwhile to use DIV_ROUND_UP()
+there.)
+
+> +    start = get_cycles();
+> +
+> +    while ( get_cycles() - start < ticks )
+> +        cpu_relax();
+> +}
+
+Imo this would better be do/while, again like x86 has it. That way you have
+cpu_relax() between any two get_cycles().
 
 Jan
 
