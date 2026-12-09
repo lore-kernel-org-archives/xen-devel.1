@@ -2,41 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E6C606A31D
-	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 05:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC03606A686
+	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 05:59:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PuuRxgWv
-Received: from list by lists.xenproject.org with outflank-mailman.1518873.1707472 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=VhzEfmkq
+Received: from list by lists.xenproject.org with outflank-mailman.1518943.1707479 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbAAn-000526-1F; Wed, 09 Dec 2026 05:25:01 +0000
+	id 1xbAhO-0000jV-Bh; Wed, 09 Dec 2026 05:58:42 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1518873.1707472; Wed, 09 Dec 2026 05:25:01 +0000
+Received: by outflank-mailman (output) from mailman id 1518943.1707479; Wed, 09 Dec 2026 05:58:42 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbAAm-00051x-Tn; Wed, 09 Dec 2026 05:25:00 +0000
-Received: by outflank-mailman (input) for mailman id 1518873;
- Wed, 09 Dec 2026 03:58:12 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xbAhO-0000jO-92; Wed, 09 Dec 2026 05:58:42 +0000
+Received: by outflank-mailman (input) for mailman id 1518943;
+ Wed, 09 Dec 2026 05:58:41 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <magnus.sandin@gmail.com>) id 1xb8om-0001RD-DN
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 03:58:12 +0000
+ (envelope-from <Changlei.Li@citrix.com>) id 1xbAhN-0000jI-1U
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 05:58:41 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xb8oj-00E0F2-9W
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 04:58:09 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xbAhL-00FbXd-Pq
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 06:58:39 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <magnus.sandin@gmail.com>)
- id 6b18d177-e002-0a2a0a5209dd-0a2a450ca12a-44
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 04:58:09 +0100
-Received: from [209.85.222.54] (helo=mail-ua1-f54.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <magnus.sandin@gmail.com>)
- id 6b18d1d0-f479-0a2a450c0019-d155de36e50f-3
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 04:58:08 +0100
-Received: by mail-ua1-f54.google.com with SMTP id
- a1e0cc1a2514c-9a0f2916d29so134714241.1
- for <xen-devel@lists.xenproject.org>; Tue, 08 Dec 2026 19:58:08 -0800 (PST)
+ (envelope-from <Changlei.Li@citrix.com>)
+ id 6b18eddb-e002-0a2a0a5209dd-0a2a4503b968-36
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 06:58:39 +0100
+Received: from [40.107.209.16]
+ (helo=PH8PR06CU001.outbound.protection.outlook.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Changlei.Li@citrix.com>)
+ id 6b18ee0e-fae8-0a2a45030019-286bd1108a63-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 06:58:39 +0100
+Received: from EA8PPF610E1C9D5.namprd03.prod.outlook.com
+ (2603:10b6:30f:fff5::84e) by SJ0PR03MB998616.namprd03.prod.outlook.com
+ (2603:10b6:a03:404::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 05:58:35 +0000
+Received: from EA8PPF610E1C9D5.namprd03.prod.outlook.com
+ ([fe80::aa6f:b0ba:8f43:223a]) by EA8PPF610E1C9D5.namprd03.prod.outlook.com
+ ([fe80::aa6f:b0ba:8f43:223a%4]) with mapi id 15.21.0688.009; Wed, 9 Dec 2026
+ 05:58:35 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,255 +52,160 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Type:Cc:To:Subject:Message-ID:Date:From:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1796788687; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pAa/79bYgac+1cZL8xLoby9JJDJqRtRcYJPHqNgEYKZTi0hFS2GZzylcGn/Kdf0LXE
-         xAHYTKfO2X8FkIDKyM2orkxAd5jOVHYhT9ApwuYVV/7AalsCsqwAeV4JFo+gFxkBNT0H
-         EaIgG4TMNzELPeB0PmtEV8QWvw9qPH/NsDgMsxenXFEsZuH7JN8N/TnwOuEz6BI5MUTM
-         ErWQDBazduTCeu8qTykdkEaKG7cYsr9Vttn0XRsZDLXFx9uSy6mkm/ygzqz11DO3wk5O
-         3o/+wdeh+uG8ERoFnzp8fnIkyN9scl5oGBXRF+SmbY//drAe9SWRpVOnFI/iFVjEh6WN
-         Kzbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=w0cYQDe2fzvXiAkA4bgZcU9aHl7GtaF3V/8kZturA+g=;
-        fh=hCWCT35+O/jMcbnBQtSz3dZUp44nEhH9wV/2mHPBsog=;
-        b=nSnNeMNXwzkhEq7+jMcB7bVuJ/RDL6aAmP0fpNPxCLo1N1AfzWH3fQuepfeuc8sZ1i
-         n28dDEJVbAE2uehJSEkj8jmwXC8qP6FyxneEsQh5KshsZr0Yjya+apwaJEnIxl+B21V5
-         LPZ32+RLk8xXCdL4clWy0oEyp11z97qHoHIaqPzek/vtNLPpak0gnMRxEAUlxeyjZXnt
-         RdV9si5tp0mef1hw7HliPCZ900EGjuY/q+Bk390ZMD53YizedbzJ9NwW+cNDKE5dj0jM
-         q388sGERL1mlzyvvyYJ6uJKzYtBG4x2pI4QqH562XB+lBypBQHTgVS91Fecj4yaaslVo
-         AMyQ==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796788687; x=1797393487; darn=lists.xenproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w0cYQDe2fzvXiAkA4bgZcU9aHl7GtaF3V/8kZturA+g=;
-        b=PuuRxgWvvsWjUhF2cQZJzhdBjybSQcGLC4vS0cfSiYAmZ2Y9D2AyOJjLHY5f/FbrAV
-         OSonpfsZqCdhX1BekwqpIhggNORGhH5McKm/OYqEa8QiJK6mQXqHNTp5bDU+LH/p07hx
-         OvTqHgLeKhzQP1Bk7hO2m6FNVdoRXqCGHCVdJal3vuc8f6R9G+wHjw4bVm/g7yh0w00p
-         vtyfel66gp2RpgD8j4ZKQTzWrI/jrGn0JRlc1mh8vu2/WqvlUp5MAY5WVp+aTOiiIO/E
-         EdI4wlK58wKFKpLrnmYA1iLEFFx66Bz7vSNi4KKDIWDUjTqRAZ252m8efFImVH/iX+Gz
-         e8rQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788687; x=1797393487;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=w0cYQDe2fzvXiAkA4bgZcU9aHl7GtaF3V/8kZturA+g=;
-        b=eP8gBpTxMi1+/Du977w9DIohh7IsLZgCpvc6HHLl75CkSUvsv9xxqD+sr54siy1ky5
-         dDrZxoYvU6ukcf1/wLtmYhP04udf0Zos+lnd4Q9ThtMaDuA1SSv+kyd0yrj+kwOR64GV
-         8juqm5EczRvm2X6yqg/UU0xs91CxAXhFXtwFfhCo/aEfQJcByTr9Jk6sPKxigTma4zAu
-         TEGXXOC7fvV9SZV9t5Q/yEoqHeI6rV7C2p3xESKv/kMozth7uEAkWde/CfkGhZfGywNR
-         v/DeH/nn1KbIrM8IxxsqZ/+1V0zU9JK/4DFc7aWG8h4ut1omQoRkVLuCSEVMNhjDzLQ4
-         SoDg==
-X-Gm-Message-State: AB4q+uHIadw7inHvWe6vwI0AP1/yI82J3yUxNBqpNab+eZG5Qpqo66n8
-	FgXrtLlE/9lkcqjXgd9LaCoAvwP2nZH2rHO7lmhBsWmgZGzzLcFdIbNXmpvLLr7jtnhhaqe7H5H
-	pHcwZ7opyoMhGGpTPzEfmnv52nwtxK2pqxTzCayV/dQ==
-X-Gm-Gg: AZFdTZfHbnB4X3z11FW1tU8sNw1noTKZDQ67NVZQDd/DPy5VB5XJz0uK45nCfU6qTi5
-	emeoyxeIDhUhZTRWzmz0A186oAyiiAK9ozkueXrK7E2LbzEhJQqy1Kcf73hdPBa6Mec7qsL1OtA
-	OhNgHg9uClaKL5Zeip8VirqyzKjjir7c+hckMy5XuREOkuwvj8JLZ0KABZjG+e0ViKAXZqp6I4s
-	2g5qhx88oV4cfOrbcn0FB2eNTX97kZ0lxoafkS+5ifbRpl07mJhqw88gEC4AThPzdVqP2gAAzWR
-	lmANmpYcYqmhDjKqDqHbA08XjBqGj5uzIe68393iquDIff0uQhUCCBUm0x8qyU09/5rkBcUtboZ
-	tiWuyE156ok4XILc+yS5IlUWEYtspWyXhnl41
-X-Received: by 2002:a05:6102:6042:b0:7cc:2cef:b341 with SMTP id
- ada2fe7eead31-7db48ae3101mr514798137.4.1796788687316; Tue, 08 Dec 2026
- 19:58:07 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l6dNeStIlIhUZPxl9pXInUg4FG1CL/6c/SGwIEHRdeXwOF5pNf3mQN4SGWlBjtZZaMN1X/6z1gr7PEvgk1spBhMsKWea2IjaMMpKNNso1e/QJQV/jcLfbdbCotOaAc0i4sDR2xksNY+lwzMDJqMrLXMHe/+k5KUvGw9VpEGKshGdfmgTvow2/EDh3QpUWVZONXTV/GnLhhchSnH8Gvg/7tngBWfON81n84bD7vEHGZjT/dAlr8at/zBISf7Oe+I1BCNU2lwPp+mdxo1sCvVImz6C4A6O9D3wyaqHJr0WQ+GHBFXPRnE/JFBjyHf2HZGa/F1/eJpgMCvoHCE2NeDVGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MSlNdxeP5egQ8WJMO1S97xPbZitFZ5X1weBDZgauZzI=;
+ b=jbZ2iShRCAWTTU/nbJMQ19/wIomMeF4D4qyT0uI6ofgrY2TKzGbQfeaeNz4aDc7h7oj7GZ9nTFWElyYeBcqtalKMLnpyxD3EYz6BiqHKaHnth88Zrk4kpOlziVqe/tLK+35n6oS8AKvTXiJ1zFm8AT4IgWRRO7MpYvfae3G8CyKVYXCsvwnduiXNOBRKzvbB4Y+MA9l4fSHAYCInTrrpi50WWsqthSfjUOmOvybDfjb5YyeoOD+cx06eMOJk7nbhoaGROJodvwz24YTQGlnE4qktX0EGi74ClWb4hlGM0NZxss3+M8l5lVO7WDWBmKAgHKxjoHOFJFA6Xmmu9/jO4A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
+ dkim=pass header.d=citrix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MSlNdxeP5egQ8WJMO1S97xPbZitFZ5X1weBDZgauZzI=;
+ b=VhzEfmkqg66QLD2KOOhRSe3E6zpePQVr/H4b4obEmfixe+5Vh+/cVx5YkztXAAlBVQFJFxGOWGPnLJoFOm3r7pRZybBSIkY2eW0IGHCzdkvICr06FEI93kXguVaGjrRnzzN7wNzssaEXgPwguRNd3mKwQMzWJ9dECZxQDwdAfYU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=citrix.com;
+From: Changlei Li <changlei.li@citrix.com>
+To: chunjie.zhu@citrix.com,
+	xen-devel@lists.xenproject.org
+Cc: anthony.perard@vates.tech,
+	andrew.cooper3@citrix.com,
+	ross.lagerwall@citrix.com,
+	oleksii.kurochko@gmail.com,
+	community.manager@xenproject.org,
+	stephen.cheng@citrix.com,
+	lin.liu01@citrix.com
+Subject: Re: [XEN PATCH] tools/xenconsoled: add --syslog option
+Date: Wed,  9 Dec 2026 13:57:39 +0800
+Message-ID: <20261209055739.176762-1-changlei.li@citrix.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261209041110.412202-1-chunjie.zhu@citrix.com>
+References: <20261209041110.412202-1-chunjie.zhu@citrix.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MI1PEPF000015DA.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::613) To EA8PPF610E1C9D5.namprd03.prod.outlook.com
+ (2603:10b6:30f:fff5::84e)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Magnus Sandin <magnus.sandin@gmail.com>
-Date: Wed, 9 Dec 2026 10:57:56 +0700
-X-Gm-Features: Aa3M54qhDRLizvQTCDpIPAr6okFYgFHWnkP9UiTjdGFaehY1nPC9Qid4sbEG5v0
-Message-ID: <CAP1LPR6VwGfpbbd72FFG2k8p5zxGJXQNMGt2TR-GBfaa9QEr0Q@mail.gmail.com>
-Subject: xen/xenbus: PV frontend lost at boot by a false "state reset
- occurred" (pcifront)
-To: xen-devel@lists.xenproject.org
-Cc: jgross@suse.com, marmarek@invisiblethingslab.com
-Content-Type: multipart/alternative; boundary="00000000000071ae1706622b778c"
-X-purgate-ID: tlsNG-d25034/1796788689-51339A5B-739421E7/0/0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: EA8PPF610E1C9D5:EE_|SJ0PR03MB998616:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8efb40de-2869-4b0e-4b78-08df55b9761f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261021121427099003|261026140227099003|261022105027099003|261026121527099003|261102123227099003|261028144727099003|11063799006|56012099006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	HshVwu39zSEVB14tYvN+J0Ss87CazORN6CzfhkVPHLxefm0DWRHlvVDQBriBXCC9I9o7HTbaPHOK8+ThvbcgSYWclHKik8BeSmH6Qf8gUqp4exkoEgifPL+pzAUXKGMEd2Y1kko6KPCDNh/hivfZ5zr9Q/tYxPKY3q3kZvHMnXbC1+7h8betbkKLINP5oSj1C797Rwn+xeM3W5Hu9nMLWhg3N+KbkmFXbGqkuO/crq6xgNNzkJuWyd5jbMTnkBLw4aBRPAGtiwt9JeYgAnoqxHDL1bi7eK/OGHTiNPa5t0Zq3k2sXF1jjLiTvHKDVfP/ROGmYPJh1Vhi5eOiD5W5WFqaQZj1LDBh1bBf/Yed6b40IjXXzJoPDXpxLiUYEBc7zU1Ib1QJEYglGIhnh7YS4hwQaEfkXsEdeLf6SilBThewMo0o3uEm1yuuZY4UXZCNi21OrZM5zEmz8TC4VYtRl56UjNFjXE2vV4kGgBNGey7oRbNhrKlvLCL/T6A1sZA4aL8KGP2PgHRYHSrLUBsGpL7ddDeUuBREuoRwwohEdOs7qNp94DPrI+RNQFBB/cPNXuDOMNaQVeGTnsxTpkPQ753jOGxVgYT9mKgQDJNUqZezK8k7RxVMae1t5RMoLZtEtEc9XjhmUT8Qe6/P+wq7MJbkghSmCRorlylnaXvlRtA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EA8PPF610E1C9D5.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261026140227099003)(261022105027099003)(261026121527099003)(261102123227099003)(261028144727099003)(11063799006)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?h3hZsI4TpHtkTdxyGXwmfeVNM9KGbOzy2fWP5LKh6KsXAfLzoBjZmleB6Gdn?=
+ =?us-ascii?Q?JGVR7atSSZA13sRJByvLQ8kRbLgipiAYO6Cl6nCO/qlI6nQP4bPIVnzSQeMk?=
+ =?us-ascii?Q?L5mAqEzU0VmDI7serCi9dHKVVpGJjQt7T+VtQJw/uEiwECJ9QH5E78z0Z8q1?=
+ =?us-ascii?Q?8Znat2Y2obb0oMXLYbeKllgZhft+JryO4bpxeIxjzuBp6tQ+6xOz57aSQeXV?=
+ =?us-ascii?Q?R0/qag+yAsvm+fgxTxugOveDiBS6sRktdAHZ/w2oA7a21Dg/6IyEp2QXp2MS?=
+ =?us-ascii?Q?vFNP1H03x9G2YDwaLlReK678sMwR4K6LteMFWZgq+5BQEXYQqKwLDXHz+o/M?=
+ =?us-ascii?Q?G4w7hcQ1xlndUAK/7839jgSRc9R+ShJl6FEvEx7miPQP9/fPUusW0TDiXzi3?=
+ =?us-ascii?Q?P/76ta25kZBt7+mYLCRdDNi1Mekg62bK3ZZR101FrtWnJH0VG2S4G++Uiz54?=
+ =?us-ascii?Q?yPR8RsbJYDWRW3vpz5AP/pf3BABuvKSsdI01N/9H0YieGJ/ucZjV1nd+WbNL?=
+ =?us-ascii?Q?K63vJN7mZxQOk5DQrhOlwZJEZYqocUfnQM8KlTGSwmL6GAtWyzRAPnAGwpez?=
+ =?us-ascii?Q?pnjUhfE9fPXKwQikbSAFTEw3PrOwqhgg2iitzzYynWGSTuFf19eanO5y/RUZ?=
+ =?us-ascii?Q?ZIpWUmdpf+6Qy1TNbfwOx/wIAHslFi+thiQdqK07Q9Wnm3ikmJsQrW41Zlsm?=
+ =?us-ascii?Q?t2aPEZytH2NrMcPZhTuA7NNWYlDqj09uAnJX6Jp0eNUbGzR4xj30VkXKomEE?=
+ =?us-ascii?Q?/z7WGiimO7VlaadDljsFb+NJ0Xu9cJw6gEav6QV4EngVQoeQ4x+gZNynUAOr?=
+ =?us-ascii?Q?z9WZtzv3t/xZpCUpBPsqYwrBwsfrdXCw++cLDfX6SPjmjZKY/Jp8u0upDhD2?=
+ =?us-ascii?Q?QF9+8mb0HQTH85k5/PyBF0VT8ex1BIXS3R6WU72TaWyvpBaesqQ1VZxDBFCe?=
+ =?us-ascii?Q?QN3oNCSJutcyRKU15fpYPYaar9Mk29nm5i7cl8pkxQevOih/Qovqa9wBk/91?=
+ =?us-ascii?Q?utVOK2jfAlcoJ5Yh2Htho4J0NpeMbjsMBLtjyXfgO2Xw6ReODFLruCFE66Ym?=
+ =?us-ascii?Q?xIiRJyeU4i+6v4mw8EGXgIb4Zus/UpJ34JQbPd3owRKo89LKPIQtAYybBFrl?=
+ =?us-ascii?Q?Gop9/ccMLlJU/auq6Ym12bM6X4vC3KWjZzna92WPrK9WdcdNrTEXGl/fCQaU?=
+ =?us-ascii?Q?WFc61fKmFOzCX4JLMl2VAd80ACsKPl/wn2hQzPt4QN2wDjt4iqe86dV+zIux?=
+ =?us-ascii?Q?jGyjDsTeZMjiuCdC38vjVWx5b7eZSDn3f8ZgKp28lc559ZJf/ohdESNg+NIT?=
+ =?us-ascii?Q?D85xV1kFzoX++jAzcpRpTWNTzV/MRgsN0b3Ogm+edZFcPfQCy2DNnw1gfb0r?=
+ =?us-ascii?Q?MG1XxrIs/zkEt9VdszC9X89KSJTPXG5qw2mgPLYDSkk2NZlSXzv8vGOlC+R4?=
+ =?us-ascii?Q?x3UizF3mvgiZvA1h7rAStm7LIF52lTvQMT/8Ew/uhxHzAMPeyud+PtaZOJ//?=
+ =?us-ascii?Q?hxY6xXt2EMGEAG6IRwRdL5xaNnZzUOGPYnNIfi90fKosAlU2N5wdFKemiFgx?=
+ =?us-ascii?Q?ZGps2x86F/YRBfvt7nQ1JqeQIQGCU2oInVFEnrJXodAFwJ2QRixPsebMVBZx?=
+ =?us-ascii?Q?86P0NL9+kF0VNwLoSly/NKlbX85xFk+Zwpd+GAZaH/j735EeBN+AJVOPHO33?=
+ =?us-ascii?Q?xIVzu3GH0L9kBaBRn9iI1z7RmD/b9tYCb26RMVTvNUVRpvv+95I/AUpbu+8p?=
+ =?us-ascii?Q?k/39p0mYHg=3D=3D?=
+X-OriginatorOrg: citrix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8efb40de-2869-4b0e-4b78-08df55b9761f
+X-MS-Exchange-CrossTenant-AuthSource: EA8PPF610E1C9D5.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:58:35.1467
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kde1n7OWNrIhobffVF126gBGeKRUiYIF4Ob4vCIH1nPq39mjGZ+upr7kEX+rN/rgmSIoB+4WVncyMldiV4oSNQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR03MB998616
+X-purgate-ID: tlsNG-33051d/1796795919-6DED24E9-00B6FC6F/0/0
 X-purgate-type: clean
-X-purgate-size: 8916
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=no
-	autolearn_force=no version=4.0.1
+X-purgate-size: 2307
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---00000000000071ae1706622b778c
-Content-Type: text/plain; charset="UTF-8"
+Hi Chunjie,
 
-Hello,
+On Wed, Dec 09, 2026 at 12:11:10PM +0800, Chunjie Zhu wrote:
+> > +       syslog(LOG_INFO, "%.*s", (int)line->len, line->data);
+>
+> 1. The data comes from the guest and may contain NUL bytes.  With
+>    "%.*s" the message is cut at the first NUL, so a guest printing
+>    "a\0b\n" gives only "a" in syslog, while the log file keeps all of
+>    it.  Avoiding the cut here does not fully help either, because
+>    different syslog servers treat a NUL in a message differently
+>    (truncate it, drop it, or escape it), so what ends up in the logs
+>    would depend on the server.  Please replace NUL (and ideally other
+>    control characters, as --replace-escape does for ESC) with a
+>    printable character before calling syslog(), so that the result is
+>    the same everywhere, and say so in the commit message.
 
-a PV domU with a PCI device passed through (xen-pciback in dom0,
-xen-pcifront in the guest) loses the device at some boots. The guest
-logs:
+Agreed for NUL. v2 will always replace NUL with '.' before calling
+syslog(), and the commit message will say so.
 
-  pcifront pci-0: xenbus: state reset occurred (xenstore state 1, local
-state 3, xenstore backend 0, local backend 0), reconnecting
-  pcifront pci-0: 22 freeing event channel 17
+I would keep the other control characters unchanged, as --log does
+when it writes the log file. How to show them is a choice of the
+syslog daemon, for example rsyslog escapes them by default.
+--replace-escape still covers ESC.
 
-After that the guest has no PCI device (lspci is empty) and pcifront
-is not probed again. "xl pci-list" in dom0 still lists the device. The
-same guest with the same config boots fine at other times.
+> > +       if (!line->len)
+> > +               return;
+>
+> 2. Empty lines are dropped, so blank lines in the console output show
+>    up in the log file but not in syslog.  That may well be what you
+>    want, but the commit message does not mention it.
 
-Setup:
+Yes, this is intended. In syslog each line is a separate record, so a
+blank line does not separate anything and the record would have no
+text. v2 will mention it in the commit message.
 
-- dom0: Alpine Linux 3.25, Xen 4.22.1, kernel 7.3.8-0-lts
-- guest: PV, Alpine Linux 3.25, kernels 7.3.7-1-lts and 7.3.8-0-lts,
-  used as a network driver domain
-- pci = [ '06:00.0,permissive=1' ]  (Intel I225-V)
-- The message has the format of b143433180ad ("xen/xenbus: log more
-  information when device state got reset"). That commit and
-  c76cbf348c7 from the same series are both in v7.3.
+> > +       line = calloc(1, sizeof(*line));
+> > +       if (line == NULL) {
+> > +               dolog(LOG_ERR, "Memory allocation failed");
+> > +               exit(ENOMEM);
+> > +       }
+>
+> 3. Stopping the whole daemon because the optional syslog buffer could
+>    not be allocated seems too harsh.  Returning NULL (no syslog for
+>    this console) would be safer.  If there is no system-level watchdog
+>    to wake it up and restart it, there will be a risk of log loss.
 
-What I think happens:
+Agreed. v2 will log the error and return NULL. The console is then
+not sent to syslog, the same as when the guest name cannot be read.
 
-This is from reading the code at v7.4-rc6, not from a test.
-xenbus_probe.c and xenbus_client.c are identical in v7.3. No reset by
-the tools is involved. It looks like a race between the driver's probe
-and xenwatch, which has been there since e2dcf9065536 ("xen/xenbus:
-better handle backend crash", v7.0):
-
-1. pcifront_publish_info() commits its transaction (pci-op-ref,
-   event-channel, magic) under device/pci/0. That fires the frontend
-   watch on "device", and xenwatch calls xenbus_dev_changed().
-
-2. xenbus_dev_changed() reads the state from xenstore which is still 1.
-
-3. It then reads backend-id (xenbus_read_unsigned(), one more
-   xenstore round trip).
-
-4. Meanwhile the probing thread runs
-   xenbus_switch_state(XenbusStateInitialised):
-   __xenbus_switch_state() commits state 3 and after that sets
-   dev->state = 3.
-
-5. xenwatch now evaluates
-
-       state == XenbusStateInitialising &&
-       (state != dev->state || ...)
-
-   with state = 1 from step 2 and dev->state = 3 from step 4. It
-   prints "state reset occurred", sets dev->vanished and calls
-   device_unregister().
-
-6. xenbus_probe_node() reads the state again, finds 3 and returns
-   ("Device is not new, so ignore it"). With vanished set nothing
-   writes the state any more, so the frontend stays at 3 in xenstore
-   and the device never comes back.
-
-The values in the message fit this: xenstore state 1, local state 3,
-and both backend ids equal, so it is not the otherend_id case that
-c76cbf348c7 fixed.
-
-talk_to_blkback() in blkfront has the same order (transaction, then
-xenbus_switch_state(XenbusStateInitialised)), so I don't think this
-is specific to pcifront. However, I have only seen it there.
-
-The same two lines, with no PCI device afterwards, are in Marek's mail
-to xen-devel of 4 May 2026, the cover letter of "[PATCH v4 00/13]
-Changes for several CI improvements" (test
-kbl-pci-pv-x86_64-gcc-debug on linux-next 20260504).
-
-An idea, untested:
-
-Read dev->state before the state from xenstore in
-xenbus_dev_changed(). dev->state only changes after the commit, so a
-local state other than Initialising together with a later xenstore
-state Initialising would then mean a real reset. I may be missing
-cases, for example a frontend that switches back to Initialising
-itself (netfront).
-
-A side note:
-
-"22 freeing event channel 17" looks like a double close in
-free_pdev(): unbind_from_irqhandler() closes the event channel, and
-xenbus_free_evtchn() on the same port then returns -EINVAL.
-
-My workaround for now:
-
-In dom0, with the guest running:
-
-  xl pci-detach GUEST 06:00.0     (fails: "Backend ... not ready")
-  xenstore-rm /local/domain/0/backend/pci/DOMID
-  xenstore-rm /local/domain/DOMID/device/pci
-  xl pci-attach GUEST '06:00.0,permissive=1'
-
-The device then appears in the guest. Without the two xenstore-rm,
-both the detach and the attach fail with "not ready".
-
-Regards,
-Magnus Sandin
-
---00000000000071ae1706622b778c
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hello,<br><br>a PV domU with a PCI device passed through (=
-xen-pciback in dom0,<br>xen-pcifront in the guest) loses the device at some=
- boots. The guest<br>logs:<br><br>=C2=A0 pcifront pci-0: xenbus: state rese=
-t occurred (xenstore state 1, local state 3, xenstore backend 0, local back=
-end 0), reconnecting<br>=C2=A0 pcifront pci-0: 22 freeing event channel 17<=
-br><br>After that the guest has no PCI device (lspci is empty) and pcifront=
-<br>is not probed again. &quot;xl pci-list&quot; in dom0 still lists the de=
-vice. The<br>same guest with the same config boots fine at other times.<br>=
-<br>Setup:<br><br>- dom0: Alpine Linux 3.25, Xen 4.22.1, kernel 7.3.8-0-lts=
-<br>- guest: PV, Alpine Linux 3.25, kernels 7.3.7-1-lts and 7.3.8-0-lts,<br=
->=C2=A0 used as a network driver domain<br>- pci =3D [ &#39;06:00.0,permiss=
-ive=3D1&#39; ] =C2=A0(Intel I225-V)<br>- The message has the format of b143=
-433180ad (&quot;xen/xenbus: log more<br>=C2=A0 information when device stat=
-e got reset&quot;). That commit and<br>=C2=A0 c76cbf348c7 from the same ser=
-ies are both in v7.3.<br><br>What I think happens:<br><br>This is from read=
-ing the code at v7.4-rc6, not from a test.<br>xenbus_probe.c and xenbus_cli=
-ent.c are identical in v7.3. No reset by<br>the tools is involved. It looks=
- like a race between the driver&#39;s probe<br>and xenwatch, which has been=
- there since e2dcf9065536 (&quot;xen/xenbus:<br>better handle backend crash=
-&quot;, v7.0):<br><br>1. pcifront_publish_info() commits its transaction (p=
-ci-op-ref,<br>=C2=A0 =C2=A0event-channel, magic) under device/pci/0. That f=
-ires the frontend<br>=C2=A0 =C2=A0watch on &quot;device&quot;, and xenwatch=
- calls xenbus_dev_changed().<br><br>2. xenbus_dev_changed() reads the state=
- from xenstore which is still 1.<br><br>3. It then reads backend-id (xenbus=
-_read_unsigned(), one more<br>=C2=A0 =C2=A0xenstore round trip).<br><br>4. =
-Meanwhile the probing thread runs<br>=C2=A0 =C2=A0xenbus_switch_state(Xenbu=
-sStateInitialised):<br>=C2=A0 =C2=A0__xenbus_switch_state() commits state 3=
- and after that sets<br>=C2=A0 =C2=A0dev-&gt;state =3D 3.<br><br>5. xenwatc=
-h now evaluates<br><br>=C2=A0 =C2=A0 =C2=A0 =C2=A0state =3D=3D XenbusStateI=
-nitialising &amp;&amp;<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0(state !=3D dev-&gt;st=
-ate || ...)<br><br>=C2=A0 =C2=A0with state =3D 1 from step 2 and dev-&gt;st=
-ate =3D 3 from step 4. It<br>=C2=A0 =C2=A0prints &quot;state reset occurred=
-&quot;, sets dev-&gt;vanished and calls<br>=C2=A0 =C2=A0device_unregister()=
-.<br><br>6. xenbus_probe_node() reads the state again, finds 3 and returns<=
-br>=C2=A0 =C2=A0(&quot;Device is not new, so ignore it&quot;). With vanishe=
-d set nothing<br>=C2=A0 =C2=A0writes the state any more, so the frontend st=
-ays at 3 in xenstore<br>=C2=A0 =C2=A0and the device never comes back.<br><b=
-r>The values in the message fit this: xenstore state 1, local state 3,<br>a=
-nd both backend ids equal, so it is not the otherend_id case that<br>c76cbf=
-348c7 fixed.<br><br>talk_to_blkback() in blkfront has the same order (trans=
-action, then<br>xenbus_switch_state(XenbusStateInitialised)), so I don&#39;=
-t think this<br>is specific to pcifront. However, I have only seen it there=
-.<br><br>The same two lines, with no PCI device afterwards, are in Marek&#3=
-9;s mail<br>to xen-devel of 4 May 2026, the cover letter of &quot;[PATCH v4=
- 00/13]<br>Changes for several CI improvements&quot; (test<br>kbl-pci-pv-x8=
-6_64-gcc-debug on linux-next 20260504).<br><br>An idea, untested:<br><br>Re=
-ad dev-&gt;state before the state from xenstore in<br>xenbus_dev_changed().=
- dev-&gt;state only changes after the commit, so a<br>local state other tha=
-n Initialising together with a later xenstore<br>state Initialising would t=
-hen mean a real reset. I may be missing<br>cases, for example a frontend th=
-at switches back to Initialising<br>itself (netfront).<br><br>A side note:<=
-br><br>&quot;22 freeing event channel 17&quot; looks like a double close in=
-<br>free_pdev(): unbind_from_irqhandler() closes the event channel, and<br>=
-xenbus_free_evtchn() on the same port then returns -EINVAL.<br><br>My worka=
-round for now:<br><br>In dom0, with the guest running:<br><br>=C2=A0 xl pci=
--detach GUEST 06:00.0 =C2=A0 =C2=A0 (fails: &quot;Backend ... not ready&quo=
-t;)<br>=C2=A0 xenstore-rm /local/domain/0/backend/pci/DOMID<br>=C2=A0 xenst=
-ore-rm /local/domain/DOMID/device/pci<br>=C2=A0 xl pci-attach GUEST &#39;06=
-:00.0,permissive=3D1&#39;<br><br>The device then appears in the guest. With=
-out the two xenstore-rm,<br>both the detach and the attach fail with &quot;=
-not ready&quot;.<br><br>Regards,<br>Magnus Sandin</div>
-
---00000000000071ae1706622b778c--
+Thanks for the review,
+Changlei
 
