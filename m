@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF4B606A31D
-	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94321606A6A9
+	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 14:13:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dNRnlOxa
-Received: from list by lists.xenproject.org with outflank-mailman.1519514.1707873 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Prjx3G3D
+Received: from list by lists.xenproject.org with outflank-mailman.1519521.1707882 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbINR-0003b9-1k; Wed, 09 Dec 2026 14:10:37 +0000
+	id 1xbIPX-00044Z-Dm; Wed, 09 Dec 2026 14:12:47 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1519514.1707873; Wed, 09 Dec 2026 14:10:37 +0000
+Received: by outflank-mailman (output) from mailman id 1519521.1707882; Wed, 09 Dec 2026 14:12:47 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbINQ-0003b2-Uo; Wed, 09 Dec 2026 14:10:36 +0000
-Received: by outflank-mailman (input) for mailman id 1519514;
- Wed, 09 Dec 2026 14:10:35 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xbIPX-00044S-Ap; Wed, 09 Dec 2026 14:12:47 +0000
+Received: by outflank-mailman (input) for mailman id 1519521;
+ Wed, 09 Dec 2026 14:12:46 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xbINP-0003aw-6j
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 14:10:35 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xbIPW-00044H-0F
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 14:12:46 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbINO-00FlL7-Jr
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 15:10:34 +0100
-Received: from [10.42.69.9] (helo=localhost)
+ id 1xbIPV-00HTwv-2R
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 15:12:45 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b196151-8faa-0a2a0a5109dd-0a2a4509b34c-32
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 15:10:34 +0100
-Received: from [209.85.221.41] (helo=mail-wr1-f41.google.com)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1961d0-e002-0a2a0a5209dd-0a2a4502c6e6-18
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 15:12:45 +0100
+Received: from [209.85.128.44] (helo=mail-wm1-f44.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b19615a-be1a-0a2a45090019-d155dd29b87b-3
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 15:10:34 +0100
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4a42b34e930so936667f8f.2
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 06:10:34 -0800 (PST)
+ id 6b1961dc-4900-0a2a45020019-d155802cf0ee-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 15:12:44 +0100
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so7646355e9.2
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 06:12:44 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e16a450786sm991552f8f.32.2026.12.09.06.10.33
+ 5b1f17b1804b1-4bc11cea80fsm34241835e9.7.2026.12.09.06.12.43
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 06:10:33 -0800 (PST)
+ Wed, 09 Dec 2026 06:12:44 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,66 +52,65 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796825434; x=1797430234; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796825564; x=1797430364; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HM6JaL8vkU/9LPgBHZLdB266DgSm3cNcES+NKkKywPM=;
-        b=dNRnlOxatZqgn4zdR/EkjRk4PHnRDcmxKh42GYuBLXBRhm4cCQLKy+3mDG9pqfe3QH
-         WhcWFx10H0tUYubzqtzF1sZFsZTDPsnbjCG4fAaobtP85YKXiOh96q6kIhkwtAoTaQEE
-         bi2pCYTeFzVPOm1vDSfYbATumaKmj/NaxM9YmHUZNyCKjwKlOyFNZykVG+L3cZ5RtxxN
-         IyYulxBa5djd6+Imy0MFAlQBVwEnm9xNatFq9tXYtmAbuK3Rhyyz9s494ABisTmWZeDm
-         zv7taGq9o/+rC/3LOaEj/p+OaZjYBVLRBFMtCNrU9v5NIezYW5hsgpMg5PPkbw2nMIMC
-         nnLA==
+        bh=fMQLmudzqyMyXnLyEW73sdqNHsqBqk8SkBX86EvdzpU=;
+        b=Prjx3G3D6oNlPdnazDq2ZBbX1rs+5qUJS7r/GJNXn2/Y1sYucBxicL5kDaP/1ui+jn
+         KbUhV+Xk/B5dA8zPnFkxDiVcyDB9JG4nnJvzu1s9HnRFrGxLBfL9a5ZB/m1tEL/iTh9g
+         VnCXoFpLuo6KKEe3DQM+zDt83iJG69KE6+CrPfpOM2+tDH2QesH+iM2sMRtsFdR9wjhU
+         R/FvdkyPuhv7WZ11t0rPpHDs2604m7fGajkPbWDbZqYh9kvKeMbgTRFpudNBjRkGwFMP
+         x2t6AX3R1BG7WdeMW8EMIB37bZ5boM5VbSuW95lq5Eh8Z4EnLY81mX6UeN6JqKFidKmp
+         VfQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825434; x=1797430234;
+        d=1e100.net; s=20260707; t=1796825564; x=1797430364;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HM6JaL8vkU/9LPgBHZLdB266DgSm3cNcES+NKkKywPM=;
-        b=yOq8n+obbeO2zlQgbK10sD22VHgT4B12uPb9wCgBFgqNzcUhraEjFIllzetNP9Xget
-         DRuuhcSESmm23bmikcMQxf2x+EuHSXg+8FJhJWrGTXaydZyjFSPvmNBW1HpUX0nNazNn
-         thXgoACaps907ZBwtyC8EAteiIOgb9uwmH2Z6sHbZ9ssSeM8yEqQIrnnTqXSsMeUooz0
-         BFkAoXckxB4lLF6i2x2eilFV0Ywz2VY95Ri3e843y6dnCZwq3hbQP0fsmWYMN/8uHyoU
-         /kzORwqzHuafJKtIiiBplDKrCtGPUoKSOVbH5vNs/+So4IF0OWCWwCwPAIAKglUBw3LK
-         qstQ==
-X-Forwarded-Encrypted: i=1; AL+hErE+FNTj0iDv4S7P+1Wq4k23xjSWGXZHFkKRLL6Vf2wwGdRb0/4rCpcVK4GqokVN9CyS/q7FfTR5IoQ=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uGj78ZDh0kCA/hTa5fVTrB+NcEcU/8zNjukvv4TXC3gHW4GEDki
-	uRd7kQwUezUH4qyxqFRAdScUR1PN6Z5WhgglzuBnk53i+knliIyNW5k518gDyym4Bg==
-X-Gm-Gg: AZFdTZfwmc2aDZhqijIGg/5uJw34/My4Z+qFr99OAV5uTJTjqlThnfn+YHK8jG7+ioa
-	h5n8oTWixnmn1XiWK0b07uPskp+8V9844M8HKIh5GXz3EE/iCv9VrCzj9Ua9ingyyTnTaPUgyyP
-	imr+2ZTzTlc5H2VuZryFV2QmmRvwkeHejwVtvbrtmZJSPoEf6UbIGBH/YDrq+yhXlQj+6y8BBP2
-	rC37wKPXXg/ML9rqrMem9iI6ZHD9ldZ6HBDLbhfLsg2hXy8CzxF28MTWWBJ0Qq09SeHnDmrqmqd
-	c0p0OSHY8pAA/ZK8oyXplWidT1MDJvdCd3H/DOgHrTb2HwBfVyv4m34T1/GNT3FSkLpRGUyS1ul
-	ILTtsrpEfysNBDd+LYPRH3N4XhrHygAHngzuflO95iohd2y75PxKsn+dcktcnh/Fvi0i6VEuyw5
-	iRLjiIr+X8fvhhTKCKdpK//CwHMvO+OR1tGJFh4FMwmrGzRdxr5APcNyLDnje1c2bXKIjGuWaHr
-	IHsMGKGgA8TPIodjleW2yk7NzF3SBgdx4rF57biFDmEdG+4wobVdhft/vfYzNKimAwJgw7qOI5C
-	hELct+bf14i6Dexu13mMEGZsWE/WVAHfx7AyNhzcd6vLskduO3YoT8FQPeO399h7STbXSr0+43X
-	yNwE/6PmZHVCrVZS91Jl7guTI2zg5SkZU3GCN1A==
-X-Received: by 2002:a05:6000:2c04:b0:48d:ed0a:e064 with SMTP id ffacd0b85a97d-4e04b781d3amr5424766f8f.24.1796825433920;
-        Wed, 09 Dec 2026 06:10:33 -0800 (PST)
-Message-ID: <9fceecce-16a7-43e6-b51e-649e3a5b10d5@suse.com>
-Date: Wed, 9 Dec 2026 15:10:32 +0100
+        bh=fMQLmudzqyMyXnLyEW73sdqNHsqBqk8SkBX86EvdzpU=;
+        b=H+LViqxrM0QUQOhpj2RGb6B8Zx4Cf9dI7K4QbtXEPP+tXwbyUrh4YA0PAX9F92StxY
+         /8peLxvBTDhWAl7kBsbiZw+qaDWR2DCoCt60q55xX0RorUiQs7H8zO70VqPA4HAasEGZ
+         vhIw4EAxHDCESyTn7A1wxSHa+76uikfYT+D9o14lrZVtA+Y8dCpczUB37n0QtGH1by2D
+         ZOAhaZCqrueYadg4Ib6U25dW91ZQTpbseKOrGf4nuYkiMejfbdeYn4mkQ2F4MaWspDj8
+         BqwbADU2IdAHE0Jhvw3gF7BKyb9xxtLTYOhn7e1i/TejqS6cywWU7ejQM9j6U66yumeu
+         SKZA==
+X-Gm-Message-State: APuU4Z+CYTYQ/6S81l+bNq1lzUFxJSpdk2msmgRStTpaRJYC1fG/ldEG
+	L+pO4kfazDxdPUxMBP319f9XPWZwoLodQU8ob0JZFOZ9MwXAt/N6XEKDxuwQdGDF3Q==
+X-Gm-Gg: AZFdTZe+qajq1NZDjIrZveao4BnHlwLx5wZoasF5Wc8P2IcP/igprghcG+89JlZPTAg
+	yhiI9zrEsGpUAx8mGYagx65W4FDsnvCyKG+41atq3fKoJ62MmrkEgFm98ZgR6UPrQSoFIC9RP71
+	aLJ94vuRcpX+lqJJgP7qCsJNDXy6ypPkJYwQL4LNy32lZ3hyBEDAUzrxot5LOHlQfsr1CvYkyN6
+	lW2+3nXbxn1QciH4MstPG7lTRbGAN9MabOuZ5DVH74ePwvFqlQ2ixRDvgF59NXPC+K9CB48Am3Y
+	9PPEZtGgwEDnTPfdjk4ENo6JFVMnIu83zXPKHvLg6HCsbpIKsKKCOyvAzlDelBiRq0G5ZK/6aGl
+	Em4KzTsVAX+FBG2ebEUJO6UcVvb/W72mnPGTU0w4CdZbcnCmsmLdsieuqLCel4KG/WJzFDlVmTa
+	FJWXhAVa53p1ty9AjhgnjdqDMhM1Pu5Em9hX5zbR24XtAdaGm7T0g0I7zw6Mn6/TtrBSswfQEoj
+	68OHHIgvKhIOQPO2toPUcoMkYMDHGlGbDTaC7jDFAQYR/GiTg4AXxoOFnnTpdzY5XJ3br+PZTZ9
+	D5Xod+XkTuR6ASTzUa17taiDgZSIC32o/1mdew60PEC6+B3vN2ieTGqCgWCyjDK3gxvMlqDfVI5
+	D7+6UF1OMBSPgiHc=
+X-Received: by 2002:a05:600c:e546:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc0ed409edmr43366905e9.19.1796825564378;
+        Wed, 09 Dec 2026 06:12:44 -0800 (PST)
+Message-ID: <05b0348e-094d-4004-b283-0337cede0c2d@suse.com>
+Date: Wed, 9 Dec 2026 15:12:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] xen/riscv: implement udelay()
+Subject: Re: [PATCH v3 2/3] xen/riscv: use the SBI SRST extension to reboot in
+ machine_restart()
 To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+Cc: xen-devel@lists.xenproject.org,
+ Alistair Francis <alistair.francis@wdc.com>,
  Connor Davis <connojdavis@gmail.com>,
- Oleksii Kurochko <oleksii.kurochko@gmail.com>,
- "andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
+ Oleksii Kurochko <oleksii.kurochko@gmail.com>, andrew.cooper3@citrix.com,
  Anthony PERARD <anthony.perard@vates.tech>,
  Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- "roger@xenproject.org" <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>,
+ roger@xenproject.org, Stefano Stabellini <sstabellini@kernel.org>,
  Doug Goldstein <cardoe@cardoe.com>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>
 References: <MA0PR01MB9217AE7681AC2277736451B9FD4A2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <MA0PR01MB9217BEF7A8E1E5A23E75DA76FD4A2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+ <MA0PR01MB9217181D1C694FCEFEBF3793FD4A2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+ <1796380798.8631fc262581453bbf619ec5b2062170.1a240a3acad0003875@vates.tech>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -137,110 +136,50 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <MA0PR01MB9217BEF7A8E1E5A23E75DA76FD4A2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+In-Reply-To: <1796380798.8631fc262581453bbf619ec5b2062170.1a240a3acad0003875@vates.tech>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-bad1c0/1796825434-3ACDF034-03EDE56A/0/0
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-720697/1796825565-F31926C6-AAED0270/0/0
 X-purgate-type: clean
-X-purgate-size: 2979
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1501
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 04.12.2026 04:03, Anandu Padinhare wrote:
-> udelay() is still a stub that hits BUG_ON(), so mdelay() can't be used
-> on RISC-V, for example to honour the delay in machine_restart().
+On 04.12.2026 11:39, Baptiste Le Duc wrote:
+>> machine_restart() just calls machine_halt(), which uses the legacy SBI
+>> v0.1 SHUTDOWN call, so every reboot request, including the one after a
+>> panic ("Reboot in five seconds..."), powers the system off instead of
+>> rebooting it. Commit 6471badeeec9 ("RISCV/shutdown: Implement
+>> machine_{halt,restart}()") left SRST support for later.
+>>
+>> Probe for the SBI System Reset (SRST) extension in sbi_init() and add
+>> sbi_system_reset(). Use it in machine_restart() to request a cold
+>> reboot. If SRST isn't available or the call returns, fall back to
+>> machine_halt() as before. A failed reset request is logged.
+>>
+>> Now that udelay() exists, also honour delay_millisecs before resetting
+>> or falling back.
+>>
+>> As Arm and x86 do, call console_start_sync() first, so that pending
+>> console output is flushed before the reset. panic() already does this,
+>> but other callers, such as the 'R' debug key, don't.
+>>
+>> A panic after sbi_init() but before preinit_xen_time() gets no delay,
+>> so it now reboots straight away, and one that happens on every boot
+>> becomes a reboot loop. With "noreboot", Xen powers off at the panic,
+>> as before.
+>>
+>> Assisted-by: Claude
+>> Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+> I think my reviewed-by from v2 could have been kept. But anyway:
 > 
-> Implement udelay() by busy-waiting on the time CSR, as Linux's RISC-V
-> __delay() does. Convert the delay to timer ticks once, multiplying
-> before dividing and rounding up so that short delays aren't cut to zero
-> ticks, then spin until that many ticks have passed.
-> 
-> cpu_khz is only set by preinit_xen_time(). Before that it is 0, and
-> udelay() returns without waiting.
-> 
-> Assisted-by: Claude
-> Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-> ---
-> Changes in v3:
-> - Move udelay() into time.c (Baptiste).
-> 
-> Changes in v2:
-> - Reword the commit message and return early when cpu_khz is
->   0 (Baptiste).
-> 
->  xen/arch/riscv/stubs.c |  7 -------
->  xen/arch/riscv/time.c  | 16 ++++++++++++++++
->  2 files changed, 16 insertions(+), 7 deletions(-)
-> 
-> diff --git a/xen/arch/riscv/stubs.c b/xen/arch/riscv/stubs.c
-> index 3a7953593d..98231e39cc 100644
-> --- a/xen/arch/riscv/stubs.c
-> +++ b/xen/arch/riscv/stubs.c
-> @@ -240,13 +240,6 @@ int guest_physmap_remove_page(struct domain *d, gfn_t gfn, mfn_t mfn,
->      BUG_ON("unimplemented");
->  }
->  
-> -/* delay.c */
-> -
-> -void udelay(unsigned long usecs)
-> -{
-> -    BUG_ON("unimplemented");
-> -}
-> -
->  /* guest_access.h */
->  
->  static inline unsigned long raw_clear_guest(void *to, unsigned int len)
-> diff --git a/xen/arch/riscv/time.c b/xen/arch/riscv/time.c
-> index 97ebe402ae..252371ab8f 100644
-> --- a/xen/arch/riscv/time.c
-> +++ b/xen/arch/riscv/time.c
-> @@ -1,5 +1,6 @@
->  /* SPDX-License-Identifier: GPL-2.0-only */
->  #include <xen/acpi.h>
-> +#include <xen/delay.h>
->  #include <xen/device_tree.h>
->  #include <xen/init.h>
->  #include <xen/lib.h>
-> @@ -9,6 +10,7 @@
->  
->  #include <asm/cpufeature.h>
->  #include <asm/csr.h>
-> +#include <asm/processor.h>
->  
->  unsigned long __ro_after_init cpu_khz; /* CPU clock frequency in kHz. */
->  uint64_t __ro_after_init boot_clock_cycles;
-> @@ -29,6 +31,20 @@ s_time_t get_s_time(void)
->      return ticks_to_ns(ticks);
->  }
->  
-> +void udelay(unsigned long usecs)
-> +{
-> +    cycles_t ticks, start;
-> +
-> +    if ( !cpu_khz )
-> +        return;
-> +
-> +    ticks = DIV_ROUND_UP((cycles_t)usecs * cpu_khz, 1000);
+> Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
-4 billion μs are just over an hour, and how far up cpu_khz can go (perhaps
-in the future) isn't known. Hence the multiplication may not fit in a 64-bit
-result. x86 does the same without risking overflow, at the expense of a bit
-of a loss of precision. (Plus it may also be worthwhile to use DIV_ROUND_UP()
-there.)
+Acked-by: Jan Beulich <jbeulich@suse.com>
 
-> +    start = get_cycles();
-> +
-> +    while ( get_cycles() - start < ticks )
-> +        cpu_relax();
-> +}
-
-Imo this would better be do/while, again like x86 has it. That way you have
-cpu_relax() between any two get_cycles().
-
-Jan
 
