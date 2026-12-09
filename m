@@ -2,49 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD81606A684
-	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 10:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FAA606A32D
+	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 10:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=QGpRmr/E
-Received: from list by lists.xenproject.org with outflank-mailman.1519236.1707670 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=U6kWCC7j
+Received: from list by lists.xenproject.org with outflank-mailman.1519244.1707680 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbFKF-0002t2-LZ; Wed, 09 Dec 2026 10:55:07 +0000
+	id 1xbFMM-0003LS-22; Wed, 09 Dec 2026 10:57:18 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1519236.1707670; Wed, 09 Dec 2026 10:55:07 +0000
+Received: by outflank-mailman (output) from mailman id 1519244.1707680; Wed, 09 Dec 2026 10:57:18 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbFKF-0002sv-Io; Wed, 09 Dec 2026 10:55:07 +0000
-Received: by outflank-mailman (input) for mailman id 1519236;
- Wed, 09 Dec 2026 10:55:06 +0000
+	id 1xbFML-0003LL-Tw; Wed, 09 Dec 2026 10:57:17 +0000
+Received: by outflank-mailman (input) for mailman id 1519244;
+ Wed, 09 Dec 2026 10:57:16 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a25a713d60000b8db@swg.vates.tech>)
- id 1xbFKE-0002so-RI
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 10:55:06 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <jbeulich@suse.com>) id 1xbFMK-0003LD-Cs
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 10:57:16 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbFKD-00GZnP-SO
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 11:55:05 +0100
-Received: from [10.42.69.7] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a25a713d60000b8db@swg.vates.tech>)
- id 6b193389-8faa-0a2a0a5109dd-0a2a45078df4-0
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 11:55:05 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a25a713d60000b8db@swg.vates.tech>)
- id 6b193389-b4ea-0a2a45070019-b9ff1c229d49-3
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 11:55:05 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a25a713d60000b8db.003 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Wed, 09 Dec 2026 10:55:00 +0000
-Received: from [192.168.1.18] (88-188-240-210.subs.proxad.net [88.188.240.210])
- (Authenticated sender: teddy.astie)
- by mail2.vates.fr (Postfix) with ESMTPSA id 95BC18282D;
- Wed,  9 Dec 2026 11:54:59 +0100 (CET)
+ id 1xbFMJ-00Ga3J-PZ
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 11:57:15 +0100
+Received: from [10.42.69.3] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b193402-bab6-0a2a0a5309dd-0a2a4503e28a-40
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 11:57:15 +0100
+Received: from [209.85.128.49] (helo=mail-wm1-f49.google.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b19340b-fae8-0a2a45030019-d1558031a582-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 11:57:15 +0100
+Received: by mail-wm1-f49.google.com with SMTP id
+ 5b1f17b1804b1-4a9a8d6cea8so7510115e9.1
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 02:57:15 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e029006aa2sm5856283f8f.37.2026.12.09.02.57.14
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 09 Dec 2026 02:57:14 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,192 +50,246 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=2mxQqjwMsY+XCTF9XAiFF4eh/VtqvXbu2GDymVTlbvc=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=QGpRmr/EDmmWotsewycleC2lbQZZ10HgHlcOX6jhO5DNSSKX5UCbwTeBbjbJjL/pKd7GSeWN/
- 3vF53OoCygJlGBPqXcQJpECCe7Ar2rBAS4kaXOdRNh0xGN/x2WGDdipnje2PpjI+ELMrjfSCmkg
- rDf37gpevtwTf66wIEjyr0aJ5kG06YrxLxkzJxDHmYFcW3T11wvkbKp0A+DJOhMkFcA+kfV/sRc
- C05+Tmf5RR/fgFUp6DZlibGSP+9HtoazQ+48Yn+VF/hHMe2phJePwYq61+wdAAYhtTPBVylGm5c
- ATQI2clY1O01FrKDqvupojIcJmT04qi99D6m7E43kAsw==
-X-Zone-Loop: 77d96ad96e6834d56571d82b5e5137b0c45112ef526e
-x-campaign-type: default
-x-transaction-id: 3b11abab-f739-410c-8746-5c19f8fff7f1
-x-swg-uid: 01-73b2cdbf-4cc8-49c6-a0a2-134d7d5c9676
-X-Mailer: Sweego
-Message-ID:
- <1796813700.8631fc262581453bbf619ec5b2062170.1a25a713d60000b8db@vates.tech>
-x-swg-bid: 1796813700.8631fc262581453bbf619ec5b2062170.1a25a713d60000b8db
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Wed, 9 Dec 2026 11:54:59 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:Autocrypt:Subject:From:Cc:To:Content-Language:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796813835; x=1797418635; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qM/uDEN7bVZ7GmoCX8KKDFp8LLy4r995Qd5zuDyQmVk=;
+        b=U6kWCC7j5nJLxpsVeLYAsA6V1pkyE1tKEbAUM79dxLIHdJwlmMyb0iyKW5t4GDmyVL
+         K2dTyduTFOGHLQL0XtLjAzr2uqdXWzfbjvWwEjvYR/5J03T7Pf1rTeWO9n7oi2pjKQ6G
+         whxSVoRPx14bWPbjz0In5rcLHKWpZ8GDafxFy7DcwWJ+X1+xD8sOcDwblIbPV0Sa6cZ0
+         4XpNBI2PqOiAE9B5LRgJey67CJkf9HXyLRYIFoHLbtB+T9DFqi+J8XHaZTb0j0V5vnfM
+         UcRO68JwryBPPLHGGKpryl/BegRxq0cct31hLomNlzM2lzdirMjEIxDUYSUnNUQDwSow
+         Uf5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796813835; x=1797418635;
+        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qM/uDEN7bVZ7GmoCX8KKDFp8LLy4r995Qd5zuDyQmVk=;
+        b=Hjbm3BCwTN0hM8s9CmS56LH/FU6egWRcIQ9YqKwzODmwGP7d3Kk6lyQR7LoQAn7Ypi
+         KFON7Q4llJmaljTuvRxrFUaj1w3wrFIWtFn2GTFQTOU6M50xg9IJNWJOYuphMsafeDXZ
+         vf8mhQzswSPLrd6gxbdBhlgGfFob3dQsvHtYqqnxc9UN3PDqclHPn3GVeYXU6p20FJQZ
+         GtU7E18gUTNZeUQbDKQ0NLz22aMn1eSobYudoY20484SaxGXYqHG7hJjy6cGFxkwz37z
+         O1YXqoF17HFEWbjc0RxQM5hBuMJRc/mV3CooKelx6qpN0e0faOJnTQphqU5j8XJmRTbv
+         NDLQ==
+X-Gm-Message-State: APuU4Z9Upl03++52J/A4i2nEccRqexVjBL50V275H1vaMulXZXYc9RUg
+	JuaXmDNyZFg5YCydcIENJ2dVw1rN0OUQNtVGTIw/5OzNCa3GUISpg6QjLIytXzKXLlUHjN8bRGV
+	S3peWsA==
+X-Gm-Gg: AZFdTZebB26MtXO9lmNkyIJ6AxdYThJe9rNCP47IuYoNqNxXGRaHEc3O1BqA61evL2e
+	Rb7+tPOPeifuOvZnUagc8jrJM/7k6dXeGN+a36VewKBZ9wHzJJ1KEtwxHDnnzy0vV0lk2k5JOmb
+	dr/Xo+9U3usXgrXdfYbaSMyp2hHQngrLfjorjDGpb+m0cAWuBS8CdqXWBXWY5c3CJJDOr6NfzDo
+	ZhpQVKuC72Q5s4hpnrtrj6dX2cKc9ktZSS/iOm+wGM2G1nv0aCFm2iOjMvVXYHYHHSPX1yubsxz
+	ueKHYmVD5CbQYU1voqg4MaZ37yfQcj7/gWIy5V2SVcYYmpYcisnq4+sovy0O9Jquy9bQyN1ricn
+	grEdHDbjz8LummVNr84eHqQ76vOh/ZMZK+BrXDQmWBwK5v01iUPPTc10MUfXz4Y4yRylCHUah+S
+	IzCsRvFgzh6RudFfNjIjHaiBiN783izxqUBFVO7qhTotpgESWVfwt0Y64QZFdLtCAeUCoRcX2S1
+	pFlBpZVAgu8HDFxPn/DxqxkkjGo5b38gYDAMIqLMhAhtP0hk/Sn/YG7P/ptc5CTJJ4QgKT+3ayh
+	rsvLfjtgvaMsBV2RnkzY/oYUsHG97b2j/9/FoHCz24FHFmli6N95d9zIHKHrOV0K1VqpG20cmbR
+	zPPWgTpf3C/GCtlc=
+X-Received: by 2002:a05:600c:5253:b0:4bb:5e8a:7c9c with SMTP id 5b1f17b1804b1-4bc06c688d3mr128282915e9.7.1796813835124;
+        Wed, 09 Dec 2026 02:57:15 -0800 (PST)
+Message-ID: <507bde1d-bd68-43d0-bd08-dc0c987ef9f6@suse.com>
+Date: Wed, 9 Dec 2026 11:57:14 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86emul: make RDRAND/RDSEED actually write their
- destination
-To: Jan Beulich <jbeulich@suse.com>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
-References: <e8e80d3c-add0-4d94-bb09-e7238842b76f@suse.com>
 Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- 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
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <e8e80d3c-add0-4d94-bb09-e7238842b76f@suse.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------z50ft8bd6CdDpoQaCfWAgThi"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1796813699706
-X-purgate-ID: tlsNG-ef75cf/1796813705-A5EC6AE4-61596E4F/0/0
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>
+From: Jan Beulich <jbeulich@suse.com>
+Subject: [PATCH] x86emul: correct CRC32 with byte/word source operand
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-33051d/1796813835-6F6C64E9-45E90901/0/0
 X-purgate-type: clean
-X-purgate-size: 6306
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 6269
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------z50ft8bd6CdDpoQaCfWAgThi
-Content-Type: multipart/mixed; boundary="------------nmqt0H5Nn5MZnYfApRQYs2qs";
- protected-headers="v1"; hp="clear"
-Message-ID: <d9fbbd37-88f7-4109-b047-22a80350447a@vates.tech>
-Date: Wed, 9 Dec 2026 11:54:59 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86emul: make RDRAND/RDSEED actually write their
- destination
-To: Jan Beulich <jbeulich@suse.com>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
-References: <e8e80d3c-add0-4d94-bb09-e7238842b76f@suse.com>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- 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
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <e8e80d3c-add0-4d94-bb09-e7238842b76f@suse.com>
+Irrespective of the (nominal in the encoding) source operand being
+byte/word, the other operand - acting as both source and destination - is
+a 32- or 64-bit one (depending on REX.W).
 
---------------nmqt0H5Nn5MZnYfApRQYs2qs
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Like VEX/XOP/EVEX-encoded insns, legacy encoded ones using 66/F3/F2
+prefixes to distinguish different insns never have 8-bit destination
+registers (nor 16-bit ones, but that doesn't matter here). Therefore
+adjust common DstReg handling rather than adding a custom further
+invocation of decode_gpr().
 
-TGUgMDkvMTIvMjAyNiDDoCAwODoxOSwgSmFuIEJldWxpY2ggYSDDqWNyaXTCoDoNCj4gV2l0
-aCB0aGUgZGVjb2RlX3R3b2J5dGVbXSBlbnRyeSBoYXZpbmcgSW1wbGljaXRPcHMsIHMtPmVh
-LmJ5dGVzIHdpbGwNCj4gcmVtYWluIHplcm8uIEZpbGwgZHN0LmJ5dGVzIGZyb20gcy0+b3Bf
-Ynl0ZXMuDQo+IA0KPiBGaXhlczogYThmZTRlYzUzMiAoIng4NmVtdWw6IHN1cHBvcnQgUkRS
-QU5EL1JEU0VFRCIpDQo+IFJlcG9ydGVkLWJ5OiBSb2dlciBQYXUgTW9ubsOpIDxyb2dlci5w
-YXVAYW1kLmNvbT4NCj4gT1NTLVNjYW5uZXItSUQ6IEFOVC0yMDI2LVRLVEVaWjlGDQo+IFNp
-Z25lZC1vZmYtYnk6IEphbiBCZXVsaWNoIDxqYmV1bGljaEBzdXNlLmNvbT4NCj4gDQo+IC0t
-LSBhL3hlbi9hcmNoL3g4Ni94ODZfZW11bGF0ZS8wZmM3LmMNCj4gKysrIGIveGVuL2FyY2gv
-eDg2L3g4Nl9lbXVsYXRlLzBmYzcuYw0KPiBAQCAtMzUsNyArMzUsNyBAQCBpbnQgeDg2ZW11
-bF8wZmM3KHN0cnVjdCB4ODZfZW11bGF0ZV9zdGF0DQo+ICAgICAgICAgICAgICAgZ2VuZXJh
-dGVfZXhjZXB0aW9uX2lmKHMtPnZleC5wZnggPj0gdmV4X2YzLCBYODZfRVhDX1VEKTsNCj4g
-ICAgICAgICAgICAgICB2Y3B1X211c3RfaGF2ZShyZHJhbmQpOw0KPiAgICAgICAgICAgICAg
-ICpkc3QgPSBzLT5lYTsNCj4gLSAgICAgICAgICAgIHN3aXRjaCAoIHMtPm9wX2J5dGVzICkN
-Cj4gKyAgICAgICAgICAgIHN3aXRjaCAoIGRzdC0+Ynl0ZXMgPSBzLT5vcF9ieXRlcyApDQo+
-ICAgICAgICAgICAgICAgew0KPiAgICAgICAgICAgICAgIGNhc2UgMjoNCj4gICAgICAgICAg
-ICAgICAgICAgYXNtICggInJkcmFuZCAldzAiIEFTTV9GTEFHX09VVCgsICI7IHNldGMgJTEi
-KQ0KPiBAQCAtNzcsNyArNzcsNyBAQCBpbnQgeDg2ZW11bF8wZmM3KHN0cnVjdCB4ODZfZW11
-bGF0ZV9zdGF0DQo+ICAgICAgICAgICAgICAgZ2VuZXJhdGVfZXhjZXB0aW9uX2lmKHMtPnZl
-eC5wZnggPj0gdmV4X2YzLCBYODZfRVhDX1VEKTsNCj4gICAgICAgICAgICAgICB2Y3B1X211
-c3RfaGF2ZShyZHNlZWQpOw0KPiAgICAgICAgICAgICAgICpkc3QgPSBzLT5lYTsNCj4gLSAg
-ICAgICAgICAgIHN3aXRjaCAoIHMtPm9wX2J5dGVzICkNCj4gKyAgICAgICAgICAgIHN3aXRj
-aCAoIGRzdC0+Ynl0ZXMgPSBzLT5vcF9ieXRlcyApDQo+ICAgICAgICAgICAgICAgew0KPiAg
-ICAgICAgICAgICAgIGNhc2UgMjoNCj4gICAgICAgICAgICAgICAgICAgYXNtICggInJkc2Vl
-ZCAldzAiIEFTTV9GTEFHX09VVCgsICI7IHNldGMgJTEiKQ0KDQpSZXZpZXdlZC1ieTogVGVk
-ZHkgQXN0aWUgPHRlZGR5LmFzdGllQHZhdGVzLnRlY2g+DQoNClRlZGR5DQo=
+Then re-read the register value, as too narrow a value would have been
+read by common DstReg handling for byte/word forms.
 
---------------nmqt0H5Nn5MZnYfApRQYs2qs--
+Further op_bytes cannot be used in the switch() there, as it never
+reflects ByteOp.
 
---------------z50ft8bd6CdDpoQaCfWAgThi
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Also correct decode_0f38(): ORing in Mov is pointless for MOVBE, as its
+ext0f38_table[] entries have .two_byte set, and TwoByte aliases Mov. It is
+also wrong (or at least misleading) to leave Mov set for CRC32. With that
+done, code handling major opcodes F0 and F1 there can then be folded.
 
------BEGIN PGP SIGNATURE-----
+Fixes: b45a4f1ed6 ("x86emul: support MOVBE and CRC32")
+OSS-Scanner-ID: ANT-2026-LUI4EHDC
+Signed-off-by: Jan Beulich <jbeulich@suse.com>
+---
+The test harness addition is taken (slightly adjusted) from Anthropic's
+report. I have no idea how to indicate such by whatever tag.
 
-wsD5BAABCAAjFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmsZM4MFAwAAAAAACgkQZg+p0QLLz9By
-+wv9ElECmqkj9OpbVzeIM9JgugWAXgikn8RJL4a6wqE5ToTzcHUrlmABmHQp2jkBPmC6yGXrSKD2
-IfMO1XLIjDPzE1cPQ220h15tqqpu4sDLIkxrEBudcReJq1nvuxgvvAbCfWaZDFpR1nyZaFzuyU20
-MdpiDR6ZhfTR4K5xXCKdUvMD/W4zb6Vq/i1GM9m77Gi+3XyblwjEtxYHt05yD9j4lTBvF1iIA9+/
-4dYrRWWFUx59bGTyxgKuul1Tphx+UUO3vO8VT4FmF4TxuNJgemYY6tb4j5UBx4mBsbSumTR8m164
-IWVMdh80MmhKwt9nf9k3KdXMHE3WrhlFv9E6oUWUHOBGNrdzuw3k2luXl51QCc5vh4GfzEwKUIsD
-HMQV5Hc9rDkAQc2yGIfhqwjBJcys2poDhSON1QA6vkZMJElLZAWfF3EiOwrazISeUMMtbz7iVLzJ
-KxQnMH4rg8loDj4z7+TBZXgR3lr9UXGylcMzdJyxxHIfbYLoz8pxm5AlCTVJ
-=W1l4
------END PGP SIGNATURE-----
-
---------------z50ft8bd6CdDpoQaCfWAgThi--
+--- a/tools/tests/x86_emulator/test_x86_emulator.c
++++ b/tools/tests/x86_emulator/test_x86_emulator.c
+@@ -1847,6 +1847,78 @@ int main(int argc, char **argv)
+     else
+         printf("skipped\n");
+ 
++    printf("%-40s", "Testing crc32w (%ecx),%esi...");
++    if ( cpu_has_sse4_2 )
++    {
++        instr[0] = 0x66; instr[1] = 0xf2; instr[2] = 0x0f;
++        instr[3] = 0x38; instr[4] = 0xf1; instr[5] = 0x31;
++
++        res[0]      = 0xfedcba98;
++        res[1]      = 0x12345678;
++        regs.ecx    = (unsigned long)res;
++        regs.esi    = 0x12345678;
++        regs.eflags = EFLAGS_MASK;
++        regs.eip    = (unsigned long)&instr[0];
++        rc = x86_emulate(&ctxt, &emulops);
++        if ( (rc != X86EMUL_OKAY) || regs.esi != 0xd52caa01 ||
++             res[0] != 0xfedcba98 || regs.eflags != EFLAGS_MASK ||
++             (regs.eip != (unsigned long)&instr[6]) )
++            goto fail;
++        printf("okay\n");
++
++        printf("%-40s", "Testing crc32l (%ecx),%esi...");
++        regs.esi    = 0x12345678;
++        regs.eip    = (unsigned long)&instr[1];
++        rc = x86_emulate(&ctxt, &emulops);
++        if ( (rc != X86EMUL_OKAY) || regs.esi != 0x6d926f8f ||
++             res[0] != 0xfedcba98 || regs.eflags != EFLAGS_MASK ||
++             (regs.eip != (unsigned long)&instr[6]) )
++            goto fail;
++        printf("okay\n");
++
++        printf("%-40s", "Testing crc32b (%ecx),%esi...");
++        instr[4]    = 0xf0;
++        /* Without REX, ModRM.reg == 6 must not be taken to mean %dh. */
++        regs.edx    = 0x11111111;
++        regs.esi    = 0x12345678;
++        regs.eip    = (unsigned long)&instr[1];
++        rc = x86_emulate(&ctxt, &emulops);
++        if ( (rc != X86EMUL_OKAY) || regs.esi != 0xe3229c4c ||
++             regs.edx != 0x11111111 ||
++             res[0] != 0xfedcba98 || regs.eflags != EFLAGS_MASK ||
++             (regs.eip != (unsigned long)&instr[6]) )
++            goto fail;
++        printf("okay\n");
++
++#ifdef __x86_64__
++        printf("%-40s", "Testing crc32b (%rcx),%rsi...");
++        instr[0]    = 0xf2;
++        instr[1]    = 0x48;
++        regs.rsi    = 0x8888777712345678UL;
++        regs.eip    = (unsigned long)&instr[0];
++        rc = x86_emulate(&ctxt, &emulops);
++        if ( (rc != X86EMUL_OKAY) || regs.rsi != 0xe3229c4c ||
++             res[0] != 0xfedcba98 || regs.eflags != EFLAGS_MASK ||
++             (regs.eip != (unsigned long)&instr[6]) )
++            goto fail;
++        printf("okay\n");
++
++        printf("%-40s", "Testing crc32q (%rcx),%rsi...");
++        instr[4]    = 0xf1;
++        regs.rsi    = 0x8888777712345678UL;
++        regs.eip    = (unsigned long)&instr[0];
++        rc = x86_emulate(&ctxt, &emulops);
++        if ( (rc != X86EMUL_OKAY) || regs.rsi != 0x10bd8161 ||
++             res[0] != 0xfedcba98 || res[1] != 0x12345678 ||
++             regs.eflags != EFLAGS_MASK ||
++             (regs.eip != (unsigned long)&instr[6]) )
++            goto fail;
++        printf("okay\n");
++#endif
++    }
++    else
++        printf("skipped\n");
++
+     printf("%-40s", "Testing lar (null selector)...");
+     instr[0] = 0x0f; instr[1] = 0x02; instr[2] = 0xc1;
+     regs.eflags = 0x240;
+--- a/xen/arch/x86/x86_emulate/decode.c
++++ b/xen/arch/x86/x86_emulate/decode.c
+@@ -946,14 +946,12 @@ decode_0f38(struct x86_emulate_state *s,
+         break;
+ 
+     case 0xf0: /* movbe / crc32 */
+-        s->desc |= s->vex.pfx == vex_f2 ? ByteOp : Mov;
+-        if ( s->vex.pfx >= vex_f3 )
+-            ctxt->opcode |= MASK_INSR(s->vex.pfx, X86EMUL_OPC_PFX_MASK);
+-        break;
+-
++        if ( s->vex.pfx == vex_f2 )
++            s->desc = ByteOp;
++        fallthrough;
+     case 0xf1: /* movbe / crc32 */
+         if ( s->vex.pfx == vex_f2 )
+-            s->desc = DstReg | SrcMem;
++            s->desc = (s->desc & ByteOp) | DstReg | SrcMem;
+         if ( s->vex.pfx >= vex_f3 )
+             ctxt->opcode |= MASK_INSR(s->vex.pfx, X86EMUL_OPC_PFX_MASK);
+         break;
+--- a/xen/arch/x86/x86_emulate/x86_emulate.c
++++ b/xen/arch/x86/x86_emulate/x86_emulate.c
+@@ -1443,7 +1443,9 @@ x86_emulate(
+         dst.type = OP_REG;
+         if ( d & ByteOp )
+         {
+-            dst.reg = _decode_gpr(&_regs, modrm_reg, !rex_prefix && !vex.opcx);
++            dst.reg = _decode_gpr(&_regs, modrm_reg,
++                                  (!rex_prefix && !vex.opcx &&
++                                   !(ctxt->opcode & X86EMUL_OPC_PFX_MASK)));
+             dst.val = *(uint8_t *)dst.reg;
+             dst.bytes = 1;
+         }
+@@ -6880,7 +6882,8 @@ x86_emulate(
+     case X86EMUL_OPC_F2(0x0f38, 0xf1): /* crc32 r/m{16,32,64}, r{32,64} */
+         vcpu_must_have(sse4_2);
+         dst.bytes = rex_prefix & REX_W ? 8 : 4;
+-        switch ( op_bytes )
++        dst.val = *dst.reg;
++        switch ( src.bytes )
+         {
+         case 1:
+             asm ( "crc32b %1,%k0" : "+r" (dst.val)
 
