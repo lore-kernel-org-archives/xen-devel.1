@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBEE606A32D
-	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 13:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11861606A31D
+	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 13:20:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=e4n6YMDm
-Received: from list by lists.xenproject.org with outflank-mailman.1519455.1707828 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=W1WlgoB8
+Received: from list by lists.xenproject.org with outflank-mailman.1519467.1707837 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbHYX-000266-EK; Wed, 09 Dec 2026 13:18:01 +0000
+	id 1xbHb9-0003fi-T5; Wed, 09 Dec 2026 13:20:43 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1519455.1707828; Wed, 09 Dec 2026 13:18:01 +0000
+Received: by outflank-mailman (output) from mailman id 1519467.1707837; Wed, 09 Dec 2026 13:20:43 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbHYX-00025z-BV; Wed, 09 Dec 2026 13:18:01 +0000
-Received: by outflank-mailman (input) for mailman id 1519455;
- Wed, 09 Dec 2026 13:17:59 +0000
+	id 1xbHb9-0003fb-Pt; Wed, 09 Dec 2026 13:20:43 +0000
+Received: by outflank-mailman (input) for mailman id 1519467;
+ Wed, 09 Dec 2026 13:20:42 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xbHYV-00024h-O9
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 13:17:59 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xbHb8-0003fV-L0
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 13:20:42 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbHYV-00HHYH-08
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 14:17:59 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xbHb8-00HI8b-1i
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 14:20:42 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b195505-8faa-0a2a0a5109dd-0a2a450c8ffc-4
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 14:17:58 +0100
-Received: from [209.85.221.41] (helo=mail-wr1-f41.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1955a0-e002-0a2a0a5209dd-0a2a450ba784-16
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 14:20:41 +0100
+Received: from [209.85.221.47] (helo=mail-wr1-f47.google.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b195506-f479-0a2a450c0019-d155dd29e8f1-3
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 14:17:58 +0100
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-48e09aa5264so586055f8f.2
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 05:17:58 -0800 (PST)
+ id 6b1955a9-b7e8-0a2a450b0019-d155dd2fc551-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 14:20:41 +0100
+Received: by mail-wr1-f47.google.com with SMTP id
+ ffacd0b85a97d-4c8fef0a906so683533f8f.1
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 05:20:41 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e0298ad849sm6213508f8f.49.2026.12.09.05.17.57
+ ffacd0b85a97d-4e02df9eb39sm6135520f8f.36.2026.12.09.05.20.39
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 05:17:58 -0800 (PST)
+ Wed, 09 Dec 2026 05:20:40 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,52 +52,53 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796822278; x=1797427078; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796822441; x=1797427241; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=n+3jLFW2FaohsPTzs3/njGOfZEJfU+O0v6u6mFvBIeM=;
-        b=e4n6YMDmlwRpDKy2SzvK5Q7BnDuG1lE1nkNoKRWMlqVIvt6wqz8Ic9GHP9U1MYmkaS
-         dwjpvyzWuznhAYP7oEITkU8c7tyExQ7Epfk4ij1Z0INpKkPOpiIdbUmjAmF0ByyNfj0q
-         +HT5tf5WtJDHM4kqg4t+MrLmAlV9eJuxruM5RHDO8vVKzyHf3mToGvyEhfXg7zeqmcH2
-         WZ0msqmqqIPMH7z6aJgI1EQhblmv2CVbDhD4HqhDkWHfGrrzmJGighwS6JfMK6CWsYd6
-         r/USz2uM0BoztqyR0XqQpLC+SoJK8u1W9Y8iWr127rz9jHaUHwAYWfkrES8f3R66zvpi
-         veCQ==
+        bh=kqoEKg910roW32an+OmWHtBG8jAow4LsoBBrqC/raD8=;
+        b=W1WlgoB8fFqBttA1vb8m5ICaWVxDDdKUNWrqsk6BUtybfE7OzBJro7MAFsXWZfNBLa
+         Hd4pCBqA6h5n3gJ/miGoOc3SEZtjFJM8Aey5Xit2x36XUnJqKm69mmH7tjdbg2JVORFR
+         CDYKTgWFdfjkx/1pcSkV6iFTc1uSsRZ7fpDkONh5/M66YS10XkP73vlgStHQypHlxe8Y
+         f0PwDatJjgS7I/98mWTzv6AQcJeWbTxA+kJ5kZ4mFoaDn5NnRnZrPb2LwF/F4Dz3ME8Y
+         8ORWY4PynyrGhscCQ7EVck4Ypkjk7NMT6UPcmsQL0FElF3R5geJl1BemE6Lg6MoKeTgA
+         wPvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822278; x=1797427078;
+        d=1e100.net; s=20260707; t=1796822441; x=1797427241;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n+3jLFW2FaohsPTzs3/njGOfZEJfU+O0v6u6mFvBIeM=;
-        b=ni3lb8TULuPgLmBOWaZpHo6DJuwsjLcZHp35noHzgat9LEfVD2teumUhJo96mOcMaV
-         BpAjqJM9r+jQ1+m+QfpATiee8b+XzYlKTlV7XFgHgfszf/p7rcyybyZnyBkujTZJkydB
-         k2Tw0UzKitzNYCKsCd4Qct734dh0hN8vYiCv6t5sVEsJTPbR0Ly4IfAv5V6f4yneB0hm
-         348447gpgZ2mMYiWcegxGJs4LsBYoAZDNc7oooxk1JXd2IFFnetM60rBM26IljQzqAZG
-         FbbtMqa8CAi7ZPuYOaMHFiLx0c4h/n9s9KAWjFIIgkxo6wcXFX4/D9RVegoHv5rON74f
-         AtTQ==
-X-Forwarded-Encrypted: i=1; AL+hErEmTc2W72Gb4Aec+DzLDGcm+zQXAvDzdsfu0CiTJhX2hrfKIj8DSyWURxlcWX2Q4VULLhjYmQVzT0s=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uFPf2Zs1h4Nt1GcNo5M2+RLA8GTdeVypfbZC42gvaU5kZIlVdqs
-	y8euuTkYrTU/CR96Dv3GF40ibKQa6WJXsumnlKf4TgXwZj5SHmkMKsrNFDfQSUiQkQ==
-X-Gm-Gg: AZFdTZfBCN+fklmS+xUy/Oxslaz3l7d9GwMqJKyFKI91JFPXeqZGK7tgt+LydvtYAgz
-	1csd7buQKHnDQBdntRKVeApUCrMR1hR1WaKrDd1IKUDR0iMqbSuotUOm98ViYo12LO7/06PQHuY
-	kLwf0+hTRzHQh7zxbNA7+ZKV8h4+u4vwVwk10ZJJT5Q8SHPeOwo3FOpyhDgVSJMLozO+aMXsEFb
-	zRIJa4+yYrfhG4BWrt/TmOrosP7xrF/kRbwbIbz/CPb+SSC67016LFKE1SrGBFTCjf01tmq1s1I
-	ysrp5bA5nT59NbzDujdCuSzY7sFk5d4aEy/oHUiPMAvDqe1832O2Rcs8KYXczjpS0o0g70BulFY
-	phnsTINg3EzslhqkjcbEgZkKJ9M773Jp1RaokjqtJSxfGt2sCBN2xxFIzvoJPwBGAdICb1VAWSF
-	S2kHyH6NPMPIVwEzdjksvGczuYi6kXMSQi+z8zKF6BNZ6fE2ojYO52lT1GJEMa86WmIYQEDbI5K
-	dunSDWA8nTeUgQ6vtipBGwyt4sbewJW8qA88rSA29ZwIyOwi5f0AHcaOsz5i/Qs3kFQATcNrpbC
-	gHVaDh103YTORcD5ESh1seSotwRh85JAcOoqKrNLYqQ08rC2QtmXvOhQ7Cle5IBMH/aqB3VNPC1
-	gfmVTyQ5kCfpnDPtz
-X-Received: by 2002:a5d:5888:0:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4e047286791mr5276506f8f.31.1796822278420;
-        Wed, 09 Dec 2026 05:17:58 -0800 (PST)
-Message-ID: <97dd947b-a3c8-4be8-8e78-97da95f1aa0e@suse.com>
-Date: Wed, 9 Dec 2026 14:17:57 +0100
+        bh=kqoEKg910roW32an+OmWHtBG8jAow4LsoBBrqC/raD8=;
+        b=OIjPTdWQXu1ZpKiyI+d/KM5Eu3XyE64XzYHnwhsEbjGM/vQpQArcxyteQbTQ7om8HK
+         FPJhLFtQEe525/JkYZXrgaTxM94wPyXpHfqV0xzTDSREso+7LfhpwIY1PvD4KH9EbFJr
+         GcvzBye+3WKKDhytZynw2QrKfp+qx/0t1+9DLuMcLwccw/tI7hFd+ZpvbBjFxq9VZTku
+         UNrj2+ODrUI1T6Iec8028oTSPH7gkUlr8vwBzKutC8Eg3s3kKQn1W1tbjeCH4t7Lx0jL
+         LQoL9v+uHllmPCN75QWftu3gSEwVPjT2bIDZkvJRgQRLHy5SZTZIePYuf9QQQbse6TQT
+         O3hg==
+X-Forwarded-Encrypted: i=1; AL+hErF8eI97h2HGerFy//ktlVW6e0dNHbY2VH7a5YxmbUFBEwJzuqZUzm8w5FsLV1/9TTJtDoXj4Z2XVvs=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uEpgMO2Nk63QDQuAzSQA6l2oY6ThRmfhpZF9E+sdeERNcoqRj0p
+	/nBSiGVXdCrCLU+DdeVBBoncmSXYwVNOzbYMcNitTlQYHSlxjIrqpJiXHwDOhydBfc6DaMf363G
+	T3PuYOg==
+X-Gm-Gg: AZFdTZcN8rmR8/nz0zegL4mmN+Fv1TiydhM3yODBgo0hmpjtQjHobEpxStNrDRgafEb
+	5ZjVV4UfUUTxiWM/LIXe/cZ7ZmcJRw5ja9W0xKIyjvTSLrL54s3Sw/IDyyygVytmZsZjXcbOVDV
+	XFQjcckeRsSAdmBPsX/+fW/91hl3SU5+DT767qPmP2tRjN9d0dQ1UtbeCQKhdec02PmboFP2NcP
+	3zsEv8/G8hyWgEQyYhgHcZSpMKJkCwpdh4B/esYg++M8hhDtc3l+3545KOoAeBMFbWgHXu7bWyY
+	3hnNvDjjSl4dBSmiASRSQ2bMoRFMYSBbSguNAHyqeAXeSs4ZPAgNekOQRxcEIOhGsMiQa/7W3yR
+	1u4LPWRzSgH45iG2hBQT3HaDnP6XvPccJtV004uxGlDI2laybkQQnycQYWTO9tGonbEDWbedjIK
+	cUXZ76DZCmUcQDE0yZm0CXaQ0WL/XvOynrIr6zDsRQVsXD9OSsET7JGCmcnt0E70D2angHWf49A
+	p8T3THwv/RKDA0re7Z6nEGKEBpL61tX6uO52iLlE27MNYNAn10KNsWaEFyRkXFRvmqeK3NlIgCH
+	tSVpKJySusIMsKyeCKyVzglcJolHGeQ6XEsTtzXBGzujVmNhCecA8R4UrUwBTgup7cQVqmDwOU7
+	PKjxD6VqUIIN1ZkQ=
+X-Received: by 2002:a05:6000:4310:b0:4a6:bc53:2466 with SMTP id ffacd0b85a97d-4e0487985demr4717661f8f.16.1796822440537;
+        Wed, 09 Dec 2026 05:20:40 -0800 (PST)
+Message-ID: <152bc344-8db1-4ee2-a603-70235df2abf7@suse.com>
+Date: Wed, 9 Dec 2026 14:20:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] vpci/msix: move helpers to common
+Subject: Re: [PATCH v2 2/3] vpci/msix: move msix region removal to msix.c
 To: Mykyta Poturai <Mykyta_Poturai@epam.com>
 Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
@@ -107,10 +108,9 @@ Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
  <julien@xen.org>, Stefano Stabellini <sstabellini@kernel.org>,
  Jason Andryuk <jason.andryuk@amd.com>,
  "stewart.hildebrand | Guest" <stewart.hildebrand@amd.com>,
- Rahul Singh <rahul.singh@arm.com>,
  "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
 References: <20261208-b4-vpci-msix-common-v2-0-1521b1c28756@epam.com>
- <20261208-b4-vpci-msix-common-v2-1-1521b1c28756@epam.com>
+ <20261208-b4-vpci-msix-common-v2-2-1521b1c28756@epam.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -136,29 +136,72 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <20261208-b4-vpci-msix-common-v2-1-1521b1c28756@epam.com>
+In-Reply-To: <20261208-b4-vpci-msix-common-v2-2-1521b1c28756@epam.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-d25034/1796822278-5073FA5B-DFC75A7D/0/0
+X-purgate-ID: tlsNG-42698a/1796822441-A9CC79EA-2F4CFDC5/0/0
 X-purgate-type: clean
-X-purgate-size: 389
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1811
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 08.12.2026 09:20, Mykyta Poturai wrote:
-> From: Rahul Singh <rahul.singh@arm.com>
+> From: Stewart Hildebrand <stewart.hildebrand@amd.com>
 > 
-> vPCI MSI-X helpers to be used on Arm are moved to a common header.
+> This code won't be used on Arm.
 > 
-> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
 > Signed-off-by: Stewart Hildebrand <stewart.hildebrand@amd.com>
 > Signed-off-by: Mykyta Poturai <mykyta_poturai@epam.com>
 
-Acked-by: Jan Beulich <jbeulich@suse.com>
+Just two nits; Roger will need to judge anyway:
 
+> --- a/xen/drivers/vpci/msix.c
+> +++ b/xen/drivers/vpci/msix.c
+> @@ -590,6 +590,41 @@ static const struct hvm_mmio_ops vpci_msix_table_ops = {
+>      .write = msix_write,
+>  };
+>  
+> +int vpci_remove_msix_regions(const struct pci_dev *pdev)
+> +{
+> +    const struct vpci_msix *msix = pdev->vpci->msix;
+> +    struct vpci_header *header = &pdev->vpci->header;
+> +    unsigned int i, j;
+
+These might be nice to move into their loop headers, and ...
+
+> +    int rc;
+
+... this could move ...
+
+> +    /* Remove any MSIX regions if present. */
+> +    for ( i = 0; msix && i < ARRAY_SIZE(msix->tables); i++ )
+> +    {
+> +        unsigned long start = PFN_DOWN(vmsix_table_addr(pdev->vpci, i));
+> +        unsigned long end = PFN_DOWN(vmsix_table_addr(pdev->vpci, i) +
+> +                                     vmsix_table_size(pdev->vpci, i) - 1);
+> +
+> +        for ( j = 0; j < ARRAY_SIZE(header->bars); j++ )
+> +        {
+> +            const struct vpci_bar *bar = &header->bars[j];
+> +
+> +            if ( rangeset_is_empty(bar->mem) )
+> +                continue;
+> +
+> +            rc = rangeset_remove_range(bar->mem, start, end);
+> +            if ( rc )
+> +            {
+> +                gprintk(XENLOG_WARNING,
+> +                       "%pp: failed to remove MSIX table [%lx, %lx]: %d\n",
+> +                        &pdev->sbdf, start, end, rc);
+> +                return rc;
+> +            }
+
+... into the sole inner scope using it.
+
+Jan
 
