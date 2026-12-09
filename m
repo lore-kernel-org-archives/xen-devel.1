@@ -2,42 +2,60 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4070C606A31A
-	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:43:15 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1520265.1708133 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6049606A32D
+	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 19:55:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C49a6cte
+Received: from list by lists.xenproject.org with outflank-mailman.1520383.1708178 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbNZ1-0007KW-Kw; Wed, 09 Dec 2026 19:42:55 +0000
+	id 1xbNlG-0002Sl-AC; Wed, 09 Dec 2026 19:55:34 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1520265.1708133; Wed, 09 Dec 2026 19:42:55 +0000
+Received: by outflank-mailman (output) from mailman id 1520383.1708178; Wed, 09 Dec 2026 19:55:34 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbNZ1-0007Je-GC; Wed, 09 Dec 2026 19:42:55 +0000
-Received: by outflank-mailman (input) for mailman id 1520265;
- Wed, 09 Dec 2026 19:42:54 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xbNlG-0002Se-7b; Wed, 09 Dec 2026 19:55:34 +0000
+Received: by outflank-mailman (input) for mailman id 1520383;
+ Wed, 09 Dec 2026 19:55:33 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xbNZ0-0007En-Gj; Wed, 09 Dec 2026 19:42:54 +0000
+ (envelope-from <Jason.Andryuk@amd.com>) id 1xbNlF-0002RQ-9B
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 19:55:33 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbNYz-006ENL-Te; Wed, 09 Dec 2026 20:42:53 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xbNlE-003O5r-Ed
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 20:55:32 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 6b19af25-e002-0a2a0a5209dd-0a2a4508c3b4-24
- for <multiple-recipients>; Wed, 09 Dec 2026 20:42:53 +0100
-Received: from [104.130.215.37] (helo=mail.xenproject.org)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 6b19af3c-f659-0a2a45080019-6882d72595ac-3
- for <multiple-recipients>; Wed, 09 Dec 2026 20:42:53 +0100
-Received: from xenbits.xenproject.org ([104.239.192.120])
- by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xbNYv-00000003ScT-0s1a; Wed, 09 Dec 2026 19:42:49 +0000
-Received: from andrewcoop by xenbits.xenproject.org with local (Exim 4.98.2)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xbNYv-00000005ktm-0aD7; Wed, 09 Dec 2026 19:42:49 +0000
+ (envelope-from <Jason.Andryuk@amd.com>)
+ id 6b19b1fe-2eae-0a2a0a5409dd-0a2a4503a3a2-38
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 20:55:32 +0100
+Received: from [40.93.196.69]
+ (helo=SA9PR02CU001.outbound.protection.outlook.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Jason.Andryuk@amd.com>)
+ id 6b19b232-fae8-0a2a45030019-285dc4451f91-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 20:55:31 +0100
+Received: from MW4PR04CA0366.namprd04.prod.outlook.com (2603:10b6:303:81::11)
+ by IA0PR12MB8748.namprd12.prod.outlook.com (2603:10b6:208:482::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Wed, 9 Dec
+ 2026 19:55:23 +0000
+Received: from MW1PEPF00018893.namprd03.prod.outlook.com
+ (2603:10b6:303:81:cafe::1a) by MW4PR04CA0366.outlook.office365.com
+ (2603:10b6:303:81::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 19:55:22 +0000
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ MW1PEPF00018893.mail.protection.outlook.com (10.167.249.170) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:55:22 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 13:55:19 -0600
+Received: from amd-BIRMANPLUS.mshome.net (10.180.168.240) by
+ satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57
+ via Frontend Transport; Wed, 9 Dec 2026 13:55:18 -0600
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -46,171 +64,204 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; none
-Content-Type: multipart/mixed; boundary="=separator"; charset="utf-8"
-Content-Transfer-Encoding: binary
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=O9me26ljcBI3Nm4XXVeglGBebzyHg3jh7aBHU/xN5hRqwtLYpUIJhc82eLZdigkRpMpDLpgLQ6gy60t2DCAJ7q+lsE1XcriZJbaP577Px0a1Pbk2BlixfaAjwFv4UhmEOl/k64BMIhdsUvYS2wmRdGF3FhKNvyaiwlzKso8ElPlfJ2uv9yYz9k1/im3T//d1xsvH1mMouYiNowtp09N7ed9TlcOI9UQjGdGKEDocJrprQenzJ7JNkWf3DeRGBikXuZnTu5I1/2AH6YzHbGozD+o4GU33JG9mp+gFcAijjcpS/OTcTiKIC4fk2Y1KIb8xDV1Ffg6TVsnVi6zZMf2WUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=L8B6w8Qz+jyvgaoEPch4McwGLgg1F9a+SBuavd6f5t0=;
+ b=P1nx06U4V3t2AwZ9EM+qUpf487vu/HXScxWMyXtqTEWsOLjMZ8ZDKvIylYdPZs9VKjKRIZCQkafoXcDdVOvL4Y6uS/7cAGoZM34t7crR5JZpyewMkIGl9niO32lBxkFEloe2o+uhJKkhoYQro5PS+4s4yuFK/oHHAzyaGDdXxFALmrUobHVp39NVFPoB4UGLEDkH611uqTG773LQ06UlU3p8Z+KnANUe/u2Isr9/+zT6PAcLmjpgRScmHHJJNHB1lunBIQJcZyQORHaCV+v/n4K8hfrLbjR78R+dZYV1x4BU81zdnZjuhxHukfWids625vfhXo+kR+DzQZnY80fVQw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.xenproject.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=L8B6w8Qz+jyvgaoEPch4McwGLgg1F9a+SBuavd6f5t0=;
+ b=C49a6cteY28dq/lVih5z8gi53BOJGg4BzQyiJvW5yb1LizUgQ1UxpbBxbeVNsBtAbgn3dmzdRdUI0rRGe1Dk4NhNZkC31MzOgQfs6o/RB5x39+0uvhOVe5TYE+vJSWeK6A+ZR9c9sWVrdFxyir14hjhx5hxLLxlmK1Yy33o6Thk=
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+From: Jason Andryuk <jason.andryuk@amd.com>
+To: <xen-devel@lists.xenproject.org>
+CC: Jason Andryuk <jason.andryuk@amd.com>, Stefano Stabellini
+	<sstabellini@kernel.org>, Julien Grall <julien@xen.org>, Bertrand Marquis
+	<bertrand.marquis@arm.com>, Michal Orzel <michal.orzel@amd.com>, "Volodymyr
+ Babchuk" <Volodymyr_Babchuk@epam.com>, "Daniel P. Smith"
+	<dpsmith@apertussolutions.com>, =?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?=
+	<marmarek@invisiblethingslab.com>, Jan Beulich <jbeulich@suse.com>, "Andrew
+ Cooper" <andrew.cooper3@citrix.com>, =?UTF-8?q?Roger=20Pau=20Monn=C3=A9?=
+	<roger@xenproject.org>, Teddy Astie <teddy.astie@vates.tech>
+Subject: [PATCH v3] xen/efi: Handle efi_memmap with Xen relocating itself
+Date: Wed, 9 Dec 2026 14:55:09 -0500
+Message-ID: <20261209195509.25125-1-jason.andryuk@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: MIME-tools 5.515 (Entity 5.515)
-To: xen-announce@lists.xen.org, xen-devel@lists.xen.org,
- xen-users@lists.xen.org, oss-security@lists.openwall.com
-From: Xen.org security team <security@xen.org>
-CC: Xen.org security team <security-team-members@xen.org>
-Subject: Xen Security Advisory 548 v1 (CVE-2026-142565) - x86: shared info
- page reference underflow on soft reset
-Message-Id: <E1xbNYv-00000005ktm-0aD7@xenbits.xenproject.org>
-Date: Wed, 09 Dec 2026 19:42:49 +0000
-X-purgate-ID: tlsNG-c1860d/1796845373-CCD7087B-E3815480/0/0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW1PEPF00018893:EE_|IA0PR12MB8748:EE_
+X-MS-Office365-Filtering-Correlation-Id: dd39d443-0670-488c-75c8-08df562e5c1b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|7416014|82310400026|376014|18002099003|56012099006|261026121527099003|261102123227099003|261028144727099003|261022075727099003|261026140227099003|261021121427099003|261022115727099003|261021123027099003|10067099003|261022105027099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	ReIdc/bq66YqhwXdU+aQHbGHzz3QXZbEympVMnxksjmRp0PG7Pag65qjjHFW7gsY4S6S7J0Jlc1YQ+Rja9azjuR+vBy8Z5CqIxcOf091OqJ1PYaK1Tkrbsg2bvFlDN5bVne/8L5TErWKKPT0zJ7eHy4QN24sHvEN17PDtd7MDYyoGCcboOnRXrwhbPOHB/vxVWLFqmw2K1UNsLC5g/2lZDSQkD0F+lIxWdZ+SV0e3CVbQMOuq8sVadjh+5glnsPAcQFjzSW7NY6E191D8Y4GsGl3B1vNe8vAfbbVWs1CvnpJ2je1MKFaymw6kjh3EeMit2/uE0knMbBtCQbGpburjH8+sMRiPEiE77vaVmPnPf9v2wF0LSDQpy3ygSYtgSQ3hiRBDeUWwTfc1TYjSUoZdOpPB8ioG/3tYbaiIQOmZb3Zu7a6vlawUG2WGkk0sYwFdfwRa63CP1Einxhs0tetNaZuixVX4Q1HWmeYEZxSS1ERJ2+XGwpxvyfg2hiZnn0Zkek4T2Up6XUL3Tery3ENwGII9GePZiFHArBLurugbi8iqtQJ7Lhp/FBMumzI6en3JbDiPp8Tkg3yIHX2c81oK9CXBmkZUYudy48cCkOUTCz7xuagbiVVnphW1rYYHeVYwLoY/vQEExvD7blRamgOidahTUaYzKUnTBwPi326svr/6tFGFscJXgVIJY5SZbTWlQIhjIjGrkpmg8bCKjFD6A==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(7416014)(82310400026)(376014)(18002099003)(56012099006)(261026121527099003)(261102123227099003)(261028144727099003)(261022075727099003)(261026140227099003)(261021121427099003)(261022115727099003)(261021123027099003)(10067099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	AaIhJEZXC78RBDh1Yr3ifEMoAKsXrHnkXQevJyCRPGwBn7nga29m2ISwC86fgqReM65o2GfoxE2qZyx8SV5/exvHFcu3esCe7m7gM3scIrGFk74VVnUs3Xu949uThXLlzg4g85Cw6Zt2SR1pHJDN6yv2T0TebadczfMMj53Xnl8C/WUDfEzC/yJ49ZojNn4XHNKrUdLgPeMfsLPH6DeCoqtbbjNFdV2BPshGRAcAwNS0ofB8XyYFhtYcGqqS5VXPmKT7GytBSeyzqznd8aSO6xR9Xyo+uS5b1r20a6j3sOlPx9DjWbWLc5SW2624kmOnZJa410mrN0il7DE6NT3EnU7d+9tL1zYL5RXxrzOES3Jc66gF5a7Yaftg9Fjwunt4MuDURIzYSsKnrYMHHD6+GdMUKA/JUQP7cjoc4A096l4K192eKCvGPCic/OAZexmp
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:55:22.2335
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: dd39d443-0670-488c-75c8-08df562e5c1b
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MW1PEPF00018893.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8748
+X-purgate-ID: tlsNG-33051d/1796846132-764FC4E9-9B2D1343/0/0
 X-purgate-type: clean
-X-purgate-size: 6611
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
-	version=4.0.1
+X-purgate-size: 4377
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=separator
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
+With Xen booting via Multiboot2/GRUB on an EFI platform, and modified to
+use MULTIBOOT2_LOAD_PREFERENCE_LOW, Xen relocates itself with
+move_xen().
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA256
+However a PVH dom0 shows:
+kernel: Failed to lookup header 0x77ffd000 in Xen memory map: error -3
+kernel: ACPI=0x77ffd000
 
-           Xen Security Advisory CVE-2026-142565 / XSA-548
+... for all the Xen efi memory map lookups.  Dumping the memory map at
+runtime showed it was scrubbed.  Because Xen relocated itself, the
+original physical address referenced through a directmap address goes
+stale.
 
-      x86: shared info page reference underflow on soft reset
+Add efi_arch_mmap_buffer_virt() to convert from the initial value to an
+appropriate runtime value.  ARM uses Boot Services AllocatePool(), so it
+must continue to use DIRECTMAP_VIRT_START.
 
-ISSUE DESCRIPTION
-=================
+For x86, we use an offset into the loaded Xen binary at the time of the
+call and add the to XEN_VIRT_START.  ebmalloc() allocates from the Xen
+image memory, so it moves during relocation.  xen_phys_start is set for
+xen.efi in efi_exit_boot(), but not for xen.gz, so it cannot be used.
 
-The shared info page of a domain belongs to Xen, and is only freed on
-domain destruction.  An HVM or PVH guest can map the page into its physical
-address space and then release it again using XENMEM_decrease_reservation.
-This drops the only reference held on the page, while Xen keeps using it.
+Add a generic helper to convert the 1:1 physical mapping to a Xen
+virtual addresss.  It relies on Xen compiling with -fpic so variables
+like _start and _end are rip-relative.  The offset from the runtime
+_start is the same offset in the Xen virtual address space from
+XEN_VIRT_START + XEN_IMG_OFFSET.  The ASSERT()s ensure conversion is
+only performed within Xen's image.  Use the generic helper to implement
+efi_arch_mmap_buffer_virt().
 
-When a soft reset is then performed on the domain, Xen attempts to take
-a temporary reference on the shared info page.  It fails to notice that
-no reference could be obtained, and drops one regardless.  The reference
-count underflows, corrupting the state recorded for the page, and Xen
-hits a BUG() check when the page is freed as part of destroying the
-domain.
+Fixes: c5b9805bc1f7 ("efi: create new early memory allocator")
+Signed-off-by: Jason Andryuk <jason.andryuk@amd.com>
+---
+I think it could be seen without MULTIBOOT2_LOAD_PREFERENCE_LOW if xen
+chose to relocate itself.  But since grub usually loads xen high, it
+doesn't relocate itself.
 
-IMPACT
-======
+v3:
+Rely on -fpic for RIP-relative _start and _end
+Use _start/_end for range ASSERT
+Calculate with unsigned longs to avoid casts and mismatched pointer
+types (MISRA)
+Only _p() cast at the end to avoid pointer arithmetic (MISRA)
 
-A malicious or buggy HVM or PVH guest kernel can crash the host, leading
-to a Denial of Service (DoS) affecting the entire system.
+v2:
+Use common helper
+Add ASSERT()s
+---
+ xen/arch/arm/efi/efi-boot.h |  5 +++++
+ xen/arch/x86/efi/efi-boot.h | 21 +++++++++++++++++++++
+ xen/common/efi/boot.c       |  2 +-
+ 3 files changed, 27 insertions(+), 1 deletion(-)
 
-VULNERABLE SYSTEMS
-==================
+diff --git a/xen/arch/arm/efi/efi-boot.h b/xen/arch/arm/efi/efi-boot.h
+index 069cc68b0a..717bd8d607 100644
+--- a/xen/arch/arm/efi/efi-boot.h
++++ b/xen/arch/arm/efi/efi-boot.h
+@@ -449,6 +449,11 @@ static void *__init efi_arch_allocate_mmap_buffer(UINTN map_size)
+     return ptr;
+ }
+ 
++static void *__init efi_arch_mmap_buffer_virt(void *ptr)
++{
++    return ptr + DIRECTMAP_VIRT_START;
++}
++
+ static void __init efi_arch_edd(void)
+ {
+ }
+diff --git a/xen/arch/x86/efi/efi-boot.h b/xen/arch/x86/efi/efi-boot.h
+index 65eb240a8c..b8470a334c 100644
+--- a/xen/arch/x86/efi/efi-boot.h
++++ b/xen/arch/x86/efi/efi-boot.h
+@@ -232,11 +232,32 @@ static void __init efi_arch_process_memory_map(EFI_SYSTEM_TABLE *SystemTable,
+ 
+ }
+ 
++/*
++ * Convert a runtime 1:1 physical address within the
++ * Xen image to a Xen virtual address.
++ */
++static void *__init efi_arch_image_phys_to_virt(void *ptr)
++{
++    unsigned long addr = (unsigned long)ptr;
++    unsigned long phys_start = (unsigned long)_start;
++    unsigned long virt_start = XEN_VIRT_START + XEN_IMG_OFFSET;
++
++    ASSERT(addr >= phys_start);
++    ASSERT(addr < (unsigned long)_end);
++
++    return _p(addr - phys_start + virt_start);
++}
++
+ static void *__init efi_arch_allocate_mmap_buffer(UINTN map_size)
+ {
+     return ebmalloc(map_size);
+ }
+ 
++static void *__init efi_arch_mmap_buffer_virt(void *ptr)
++{
++    return efi_arch_image_phys_to_virt(ptr);
++}
++
+ static void __init efi_arch_pre_exit_boot(void)
+ {
+     if ( !trampoline_phys )
+diff --git a/xen/common/efi/boot.c b/xen/common/efi/boot.c
+index 345dcc0bd4..76d757ba88 100644
+--- a/xen/common/efi/boot.c
++++ b/xen/common/efi/boot.c
+@@ -1436,8 +1436,8 @@ static void __init efi_exit_boot(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *Syste
+     /* Adjust pointers into EFI. */
+     efi_ct = (const void *)efi_ct + DIRECTMAP_VIRT_START;
+     efi_rs = (const void *)efi_rs + DIRECTMAP_VIRT_START;
+-    efi_memmap = (void *)efi_memmap + DIRECTMAP_VIRT_START;
+     efi_fw_vendor = (const void *)efi_fw_vendor + DIRECTMAP_VIRT_START;
++    efi_memmap = efi_arch_mmap_buffer_virt(efi_memmap);
+ }
+ 
+ /* SAF-1-safe */
+-- 
+2.34.1
 
-Xen versions 4.7 and onwards are vulnerable.  Xen versions 4.6 and
-older are not vulnerable.
-
-Only x86 systems are vulnerable.  Arm systems are not vulnerable.
-
-Only HVM and PVH guests can leverage the vulnerability, and only when
-the toolstack performs a soft reset at the request of the guest.  The
-xl toolstack does so by default, for HVM guests only.
-
-MITIGATION
-==========
-
-Not performing soft resets avoids the issue.
-
-With xl, soft resets can be avoided by changing the
-on_soft_reset= action to anything other than "soft-reset" in the
-guest configuration file, for example on_soft_reset="restart".
-Guests which rely on soft reset, for example to kexec, will then be
-restarted instead.
-
-CREDITS
-=======
-
-This issue was discovered by an automated scan run by AMD.  It was
-subsequently reported by Anthropic's OSS-Scanner service.
-
-RESOLUTION
-==========
-
-Applying the attached patch resolves this issue.
-
-Note that patches for released versions are generally prepared to
-apply to the stable branches, and may not apply cleanly to the most
-recent release tarball.  Downstreams are encouraged to update to the
-tip of the stable branch before applying these patches.
-
-xsa548.patch           xen-unstable - Xen 4.17.x
-
-$ sha256sum xsa548*
-fbbd9810fd197b0f292e48cd692348e8c7fd3403e2e36b72bdd1e9d5a1eb7ff5  xsa548.patch
-$
-
-NOTE REGARDING LACK OF EMBARGO
-==============================
-
-The issue was (also) reported in public.
------BEGIN PGP SIGNATURE-----
-
-iQFABAEBCAAqFiEEI+MiLBRfRHX6gGCng/4UyVfoK9kFAmsZrygMHHBncEB4ZW4u
-b3JnAAoJEIP+FMlX6CvZjvcH/34m/IQlztn7g/yHBowH3NHveeyuoishUfq8yLHI
-qDK+LDqDoKO9V6mpmt83ku1udr5Y4H/+y6peADNP/+v2wlofV4OCsTfGX+snB/3m
-QQpgT4PhXTqK8IySKybRcXWG9VFO5RhdFY5nXM6es5nNM+IdXxqMOGdzNRXvk51/
-HNWJbtSnEJVedv90c/CLSzYLzvZ1W2w1ufcB8Ps10IcQUi499WEUoUfV8SGzVz1r
-mr6d3pdWofrTvJ8klvcKjtNEasFucTu1vj7YkZ680XRKtNImKkgQyBHD6WmfdDyt
-jI/2sWEKtcaAN4XT+QJTo1So4P7iz2OBfrskgXUv+lmWSQw=
-=OIeY
------END PGP SIGNATURE-----
-
---=separator
-Content-Type: application/octet-stream; name="xsa548.patch"
-Content-Disposition: attachment; filename="xsa548.patch"
-Content-Transfer-Encoding: base64
-
-RnJvbTogUm9nZXIgUGF1IE1vbm5lIDxyb2dlckB4ZW5wcm9qZWN0Lm9yZz4KRGF0ZTogRnJpLCA0
-IERlYyAyMDI2IDE1OjI0OjAyICswMTAwClN1YmplY3Q6IFtQQVRDSF0geDg2L2h2bTogZml4IHBv
-c3NpYmxlIHNoYXJlZF9pbmZvIHBhZ2UgcmVmZXJlbmNlIGltYmFsYW5jZSBvbgogc29mdC1yZXNl
-dApNSU1FLVZlcnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRG
-LTgKQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdAoKYXJjaF9kb21haW5fc29mdF9yZXNl
-dCgpIGF0dGVtcHRzIHRvIHRha2UgYSBwYWdlIHJlZmVyZW5jZSBvbiB0aGUKc2hhcmVkX2luZm8g
-cGFnZSwgYnV0IGZhaWxzIHRvIGNoZWNrIGZvciBzdWNjZXNzLiAgSXQgcHJvY2VlZHMgYW5kCnVu
-Y29uZGl0aW9uYWxseSBwdXRzIGEgcmVmZXJlbmNlIGxhdGVyLgoKV2hpbGUgaXQncyBub3QgbmVj
-ZXNzYXJ5IHRvIHRha2UgYSBzaGFyZWRfaW5mbyBwYWdlIHJlZmVyZW5jZQooZC0+c2hhcmVkX2lu
-Zm8ncyBsaWZldGltZSBpcyB0aGUgc2FtZSBhcyB0aGUgZG9tYWluLCBhbmQgY2Fubm90IGJlIGZy
-ZWVkCmVhcmxpZXIpLCBkbyBzbyB0byBlbnN1cmUgdGhlIHBhZ2Ugc3RhdGUgaXMgYXMgaW50ZW5k
-ZWQsIGFuZCBkcm9wIGl0CmFmdGVyd2FyZHMuICBJZiBhIHJlZmVyZW5jZSBjYW5ub3QgYmUgdGFr
-ZW4sIG9yIHRoZSBwYWdlIG93bmVyIGRvZXNuJ3QKbWF0Y2ggdGhlIGRvbWFpbiByZWZ1c2UgdG8g
-ZG8gdGhlIHNvZnQgcmVzZXQuCgpUaGlzIGlzIFhTQS01NDggLyBDVkUtMjAyNi0xNDI1NjUuCgpG
-aXhlczogMzIzNWNiZmU4MDMwICgiYXJjaC1zcGVjaWZpYyBob29rcyBmb3IgZG9tYWluX3NvZnRf
-cmVzZXQoKSIpCk9TUy1TY2FubmVyLUlEOiBBTlQtMjAyNi1OSkZUMVdGRwpTaWduZWQtb2ZmLWJ5
-OiBSb2dlciBQYXUgTW9ubsOpIDxyb2dlckB4ZW5wcm9qZWN0Lm9yZz4KUmV2aWV3ZWQtYnk6IEph
-biBCZXVsaWNoIDxqYmV1bGljaEBzdXNlLmNvbT4KLS0tCiB4ZW4vYXJjaC94ODYvZG9tYWluLmMg
-fCAxMiArKysrKysrLS0tLS0KIDEgZmlsZSBjaGFuZ2VkLCA3IGluc2VydGlvbnMoKyksIDUgZGVs
-ZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEveGVuL2FyY2gveDg2L2RvbWFpbi5jIGIveGVuL2FyY2gv
-eDg2L2RvbWFpbi5jCmluZGV4IDk3NjI5ZjczNDA4OS4uZjcyZTQzNWQ1MzVjIDEwMDY0NAotLS0g
-YS94ZW4vYXJjaC94ODYvZG9tYWluLmMKKysrIGIveGVuL2FyY2gveDg2L2RvbWFpbi5jCkBAIC0x
-MDQ3LDExICsxMDQ3LDE1IEBAIGludCBhcmNoX2RvbWFpbl9zb2Z0X3Jlc2V0KHN0cnVjdCBkb21h
-aW4gKmQpCiAKICAgICAvKgogICAgICAqIFRoZSBzaGFyZWRfaW5mbyBwYWdlIG5lZWRzIHRvIGJl
-IHJlcGxhY2VkIHdpdGggYSBuZXcgcGFnZSwgb3RoZXJ3aXNlIHdlCi0gICAgICogd2lsbCBnZXQg
-YSBob2xlIGlmIHRoZSBkb21haW4gZG9lcyBYRU5NQVBTUEFDRV9zaGFyZWRfaW5mby4KKyAgICAg
-KiB3aWxsIGdldCBhIGhvbGUgaWYgdGhlIGRvbWFpbiBkb2VzIFhFTk1BUFNQQUNFX3NoYXJlZF9p
-bmZvLiAgVGFrZSBhCisgICAgICogdHJhbnNpZW50IHJlZmVyZW5jZSBqdXN0IHRvIGVuc3VyZSB0
-aGUgcGFnZSBzdGF0ZSBpcyBhcyBleHBlY3RlZC4KICAgICAgKi8KIAogICAgIG93bmVyID0gcGFn
-ZV9nZXRfb3duZXJfYW5kX3JlZmVyZW5jZShwYWdlKTsKLSAgICBBU1NFUlQoIG93bmVyID09IGQg
-KTsKKyAgICBpZiAoIG93bmVyICkKKyAgICAgICAgcHV0X3BhZ2UocGFnZSk7CisgICAgaWYgKCBv
-d25lciAhPSBkICkKKyAgICAgICAgcmV0dXJuIC1FSUxTRVE7CiAKICAgICBtZm4gPSBwYWdlX3Rv
-X21mbihwYWdlKTsKICAgICBnZm4gPSBtZm5fdG9fZ2ZuKGQsIG1mbik7CkBAIC0xMDYxLDcgKzEw
-NjUsNyBAQCBpbnQgYXJjaF9kb21haW5fc29mdF9yZXNldChzdHJ1Y3QgZG9tYWluICpkKQogICAg
-ICAqIHRvIHRoZSBkb21haW4ncyBhZGRyZXNzIHNwYWNlIGFuZCB0aGVyZSBpcyBub3RoaW5nIHRv
-IHJlcGxhY2UuCiAgICAgICovCiAgICAgaWYgKCBnZm5fZXEoZ2ZuLCBJTlZBTElEX0dGTikgKQot
-ICAgICAgICBnb3RvIGV4aXRfcHV0X3BhZ2U7CisgICAgICAgIHJldHVybiAwOwogCiAgICAgaWYg
-KCAhbWZuX2VxKGdldF9nZm5fcXVlcnkoZCwgZ2ZuX3goZ2ZuKSwgJnAybXQpLCBtZm4pICkKICAg
-ICB7CkBAIC0xMTExLDggKzExMTUsNiBAQCBpbnQgYXJjaF9kb21haW5fc29mdF9yZXNldChzdHJ1
-Y3QgZG9tYWluICpkKQogCiAgZXhpdF9wdXRfZ2ZuOgogICAgIHB1dF9nZm4oZCwgZ2ZuX3goZ2Zu
-KSk7Ci0gZXhpdF9wdXRfcGFnZToKLSAgICBwdXRfcGFnZShwYWdlKTsKIAogICAgIHJldHVybiBy
-ZXQ7CiB9Ci0tIAoyLjU1LjAKCg==
-
---=separator--
 
