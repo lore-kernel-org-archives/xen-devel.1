@@ -2,48 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4409C606A32D
-	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 10:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4BA606A31D
+	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 10:47:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=Ng3GEz16
-Received: from list by lists.xenproject.org with outflank-mailman.1519212.1707644 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=ccHPlde8
+Received: from list by lists.xenproject.org with outflank-mailman.1519215.1707652 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbFCa-0000Hd-Db; Wed, 09 Dec 2026 10:47:12 +0000
+	id 1xbFCu-0000Za-Ka; Wed, 09 Dec 2026 10:47:32 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1519212.1707644; Wed, 09 Dec 2026 10:47:12 +0000
+Received: by outflank-mailman (output) from mailman id 1519215.1707652; Wed, 09 Dec 2026 10:47:32 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbFCa-0000HV-9w; Wed, 09 Dec 2026 10:47:12 +0000
-Received: by outflank-mailman (input) for mailman id 1519212;
- Wed, 09 Dec 2026 10:47:11 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <stephen.cheng@citrix.com>) id 1xbFCY-0000HJ-UD
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 10:47:11 +0000
+	id 1xbFCu-0000ZT-HB; Wed, 09 Dec 2026 10:47:32 +0000
+Received: by outflank-mailman (input) for mailman id 1519215;
+ Wed, 09 Dec 2026 10:47:30 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a25a6a5570000b8db@swg.vates.tech>)
+ id 1xbFCs-0000Yt-OU
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 10:47:30 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbFCX-004Uny-EO
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 11:47:09 +0100
-Received: from [10.42.69.8] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <stephen.cheng@citrix.com>)
- id 6b1931ab-8faa-0a2a0a5109dd-0a2a4508a376-4
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 11:47:08 +0100
-Received: from [52.101.61.6]
- (helo=DM1PR04CU001.outbound.protection.outlook.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <stephen.cheng@citrix.com>)
- id 6b1931ab-f659-0a2a45080019-34653d06a83d-3
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 11:47:08 +0100
-Received: from CO1PR03MB7889.namprd03.prod.outlook.com (2603:10b6:303:275::14)
- by MN6PR03MB7672.namprd03.prod.outlook.com (2603:10b6:208:4f3::11)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
- 2026 10:47:05 +0000
-Received: from CO1PR03MB7889.namprd03.prod.outlook.com
- ([fe80::2d02:5605:87a2:6767]) by CO1PR03MB7889.namprd03.prod.outlook.com
- ([fe80::2d02:5605:87a2:6767%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 10:47:05 +0000
+ id 1xbFCs-00GrWz-4z
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 11:47:30 +0100
+Received: from [10.42.69.5] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a25a6a5570000b8db@swg.vates.tech>)
+ id 6b1931ad-2eae-0a2a0a5409dd-0a2a45058038-48
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 11:47:30 +0100
+Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a25a6a5570000b8db@swg.vates.tech>)
+ id 6b1931c1-4cb1-0a2a45050019-b9ff1c12a28f-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 11:47:30 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a25a6a5570000b8db.003 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Wed, 09 Dec 2026 10:47:27 +0000
+Received: from [192.168.1.18] (88-188-240-210.subs.proxad.net [88.188.240.210])
+ (Authenticated sender: teddy.astie)
+ by mail2.vates.fr (Postfix) with ESMTPSA id D11CC81F4D;
+ Wed,  9 Dec 2026 11:47:26 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,155 +53,207 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wPDeWoNxLUipILsetPqZe0gQh9kj8UfVYuNzjZcWcWY41ZpoVp9BNZO4AiMpaKYR5NlcyxIw1ximG6R9b6k3ByuxxKlKRPHvi/pBmXrjmChsBvWBOdEmipja+c7LYmwsRE1qg06f03eFy7xh/UB82GpvqWUoBXPNHYvZhDdc/vw3xXuSUwMFf42gIWBwRWVqoa+B+TEJIzz9DOIz+IwwtZLvpWGSX0WnrUeRvxQgDx/Xyjtn2+gg3eb5bSrk3R8yO4cKzsmgetm/FUhT81wExNtg1whgTCHelIMc8VNCfxDSszE/l0o/ln7uOotxm64OS/t80EM6LiIh3Q1ZdhgkKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r8WTkj1ZKgK4HanvbkAjXqXPWtcBH5Tm3C3nWKch24o=;
- b=jglR0GgC9Tf23V9VtIiPVZksI45T26k5XfcnHy82nzBvlRDfNMkkKuYt+3ojloObT8504A4PtN0yrvDc6A22HZGV734iLOmaURriKwOyrAzrQd/ZAQqbGalhC4sQBdMT7GHzqNkMzK8v9bAJYNn6JghkgyLcCzA5FHpkRd8md1V5H9249vo0leoBQPDU2o0hSvKl6KwBfWfT8cc7SmOycSq6UOymp956fWeUwUW+oUkY3kp4BxbmOeQVF9RUvNht/tbM+phmofmfHibq2xmVpOcnCqSe2Mk+XkacYWDQ4Og+D6H4lfgsI4/K1i9x/46bqcoiVPw8yUDUaY5wEW5QUQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r8WTkj1ZKgK4HanvbkAjXqXPWtcBH5Tm3C3nWKch24o=;
- b=Ng3GEz16NvUjNbLGUCmUL8usgw/Jf2F+++FR0cpeY/XrFHKxAi7f//Hx3WbAg706gSCjvLzhdKovQRRqRN/86NdftcTLea4IVW7cl1pLiuK/gZNuzL4gvo/Tf3jhv8ZU2tInGGURpSwS3m8BVQyiD10CAMT3ZUees91xgUluF+0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-From: Stephen Cheng <stephen.cheng@citrix.com>
-To: changlei.li@citrix.com
-Cc: andrew.cooper@citrix.com,
-	anthony.perard@vates.tech,
-	chunjie.zhu@citrix.com,
-	community.manager@xenproject.org,
-	lin.liu01@citrix.com,
-	oleksii.kurochko@gmail.com,
-	ross.lagerwall@citrix.com,
-	stephen.cheng@citrix.com,
-	xen-devel@lists.xenproject.org
-Subject: Re: [XEN PATCH] tools/xenconsoled: add --syslog option
-Date: Wed,  9 Dec 2026 18:46:54 +0800
-Message-ID: <20261209104654.19065-1-stephen.cheng@citrix.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <0242bd9b817ac4d56f68bf6381167d1e6410b1ff.1795681198.git.changlei.li@citrix.com>
-References: <0242bd9b817ac4d56f68bf6381167d1e6410b1ff.1795681198.git.changlei.li@citrix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI1PR02CA0036.apcprd02.prod.outlook.com
- (2603:1096:4:1f6::20) To CO1PR03MB7889.namprd03.prod.outlook.com
- (2603:10b6:303:275::14)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=nbs57DzY4vABTFYp/bHKEk4MRPxxMNzu4vBVoOAEQ/8=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
+ b=ccHPlde8rshrSGFzY5AiIqe6B3wsfON7gMjujkt6M2sZvAPyQkmza261uHjpZN7Ib6JJUwtjv
+ +F+pqUboKLeCyreqPS9HDxpUeYMtr4919EIzyYsdDfem6Pz/mphUeGI2g51T+LrFWHdDEbRUyLz
+ THfujVIHLZ6z1X70+kROjgR8IVAGKAbENG33kI1b400xs99/PtX5UiPRfs0UrFFR3WWDAzM1fxI
+ rfb2jKUrzQFv3rZTroXs6/uEstBBoJCsaSGAEDVl1i5O7B/51UoPSInBTtg60+Mg6NVBdoCs623
+ I4g6EdCi5aTgE/hLlrZERY2cNVRAXU9/kZrbCM7AMacA==
+X-Zone-Loop: ea746eac52f2b004799f60e8cce2cfde1b620004d6ba
+x-campaign-type: default
+x-transaction-id: 5feb082a-2e94-4609-9d09-64ecfa8e42bc
+x-swg-uid: 01-e98100a6-6cf1-4dff-be2f-dca49326b8da
+X-Mailer: Sweego
+Message-ID:
+ <1796813247.8631fc262581453bbf619ec5b2062170.1a25a6a5570000b8db@vates.tech>
+x-swg-bid: 1796813247.8631fc262581453bbf619ec5b2062170.1a25a6a5570000b8db
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+Date: Wed, 9 Dec 2026 11:47:26 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR03MB7889:EE_|MN6PR03MB7672:EE_
-X-MS-Office365-Filtering-Correlation-Id: 74bcc6ac-442f-4f33-e1f6-08df55e1c3c8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|56012099006|18002099003|22082099003|10067099003|261028144727099003|261022105027099003|261026121527099003|261022075727099003|261021121427099003|261102123227099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	duHACLvWPDFa94k4blSNMQkAWtvKhvofr5OGjVY3tMQczgsSqOdVDFUoPJbouyuTH0Nnc1SLxP3E8837wkF5bfJs5m6QiIwyc+IrR9lOrAW7HaqeYv4vZjOuE/uVGU38gmhH3O/JIjNOVO0t5rmrY5OR+Mcn7uuP0OzKIbPGgg0ZfM2MA8/x9N34YybHBFDe41XSD3L5lPX27Vc1EHXORcj+N0kMCBtOmT/i9Jq/x3RAWZHNt/xASbf+Ijd+FuuOlj4qQ1wU0uN49lr031PlODkH6ZIGC7dFkHAOlrc8nr80PZXCpApPLFIBCF9YegCPW1AILm4id9kR9WySpYy8yXCrErKhERthi5E4021z8SG9iQpWSLMx1TA59jp/r+4b9PWsUNNijGE2CGOF+tAh3+yNqyOvAnIRNEmYU3/F4njLYWsMPVQMkLGqSCy2nY5OOr+F4c+4FMYcpOYBq3dvztBKLKeiTI94quq6QDoKJki3o2p2Fns+yg1WbNcdp+mY1pjf2nzHJ+mYLfiHV2TRPAh6BUmcevhiSA2ShF0Hpe8Su9ecZjZaEMGK6RAN7vMTVJ34sRmazd/pjbXVEflNwfiA1YSwj5wRBUF04bCkxUj9a7Sc30p1hUSYWO1RAuFShpsTAeIJOokQOOfJPy+UXhsHiT+2Mx+f26/Oq5xbUpU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR03MB7889.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(56012099006)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261026121527099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?N3laLzFURGJ0UTd3Y0FCTzVFL3ZUTEdaY0hHM3BHQ0JYSUxxRmUrZjg2QVlh?=
- =?utf-8?B?T2JVampVcmFweTdydFFoSE1qSHJkeU9ZQk1yNVYxWTFEckEzNW93MUczSXg2?=
- =?utf-8?B?aUZEaGwyaENaZTBFVFBMUTJUK0s5WHNid0VxL2xNemlyT1NIRUZMNFRGM0Vp?=
- =?utf-8?B?OHoxcHpZYjNzYzAveUpkUGdkRGl6ZXd5cG9aMHMzYVd5UlMwSUM4M3dSSUN3?=
- =?utf-8?B?TVRCdlhFdkRGOTFseDlheHVHZzNSZDJtYWJJOEVGR01mM0pBbUZjQ296bTA2?=
- =?utf-8?B?TlpiVTZQNWp3Zm4vTGtFeTRjbDdmWURZdW81Tmtpclp1Wkg5UFNsbWViaExY?=
- =?utf-8?B?aS9lL0lMNnludGFHNmU4ZXVKMTg1anBXVTIva3NhVDRUZ29sa2JNN1VaNE84?=
- =?utf-8?B?WHltbE9sQ2tnOU9IS0p6dmhwNmQveTF0VWc4d2VIN2pIblVaY1ZRdWFyUmNK?=
- =?utf-8?B?ekJ2elV3VGJVMHg4V2M1N3p6cTFFNlY2THJPOHdIeXI5elU0QmlwZDNucHVW?=
- =?utf-8?B?cEVkMG9zenYxSWhla1BDVDgzeTR6eDJvTWE3eURvQS96bHpmckoxdTNEeUhU?=
- =?utf-8?B?bktDakl3UlQ2eGFFR1hMZGM4eElhejR0UUVoUlNNWGVWdVRJUTZxeVBmWm1v?=
- =?utf-8?B?d3RkUDFzY2JKM1BXQ3FnV3VZVTEwRXNrZXQzYTNyUmVoQ0NMbTRIZ29FcDNB?=
- =?utf-8?B?K3NUaDBBOW1yaWhtSVRxZXBYZUlKOTFQbTVuTStoVHI4WUt6a3h4M3NwVlVx?=
- =?utf-8?B?TUNndk45TWwwYU5IMWdyWENzMUtIeHlUQ3BWVXVtRi9ISlZvTG5yMDRMMFYz?=
- =?utf-8?B?aFdGcWovZjZOMHpnZWcweDU2b01pdU5NeEpickFIR1RWYWo3d095WW9kWExE?=
- =?utf-8?B?aFU4R0l3Ulp5bG1YVjRnZGhiQzVkcEZZK3RteENLRHF1bklNMjkwRzVQQkJN?=
- =?utf-8?B?a2IrQ0o2azNUVXRXcHFwQTJ1dnJacExXUVhSNnBUSy9sUFNZZ2VCUDZJT1gr?=
- =?utf-8?B?VE5NNDhsalZOV1dBSStzVGtUN0E2K2RDRFkwbHlhWlAxcmwzOWdnQ2d5dmhL?=
- =?utf-8?B?SGYvZ09za2FXZ1c4cEpjc0g3VFpseFRFQllkenRzcTl3THB4UXhCRXdkMEpq?=
- =?utf-8?B?dHB0VDZxRWxJSEtqQzU1SFFVZHpDOWRhdmo4QUg5V2p0MkxZTlZCSUJKbm5V?=
- =?utf-8?B?RW93Znh4L1JudlFEOXVEYmtOTlpHbEg4L0N6alVoZGtBR25rcm43NFhYRTk1?=
- =?utf-8?B?Znd6VjZDcGZzaElPaE5BdFNLcldaWkRxMGlyWkNjbmQ1Ry9zbDMxMnlsUnVQ?=
- =?utf-8?B?VUMwWG5RbCsyL2lRM3dJRmtiTTdEbzdtREVnRmc4WWlsZ3V0YU1ldHh4SEJh?=
- =?utf-8?B?T3ZqOHd4UnZWaVN2a2hUdjlpcE93U3BRM09rSDFsZlREYythUk82ZTZSRGhm?=
- =?utf-8?B?OGhPN0N6ZnBKMXphK3AwTmw5RkNsa1V5YW8vNFVqS2cxNDdZM1NqcnFKUTkw?=
- =?utf-8?B?QVlaaUN1djhWcWVJK1oxTHdYRnhoWDY2MkJnVjd2VkMybVBVUXpJMGpGVmU4?=
- =?utf-8?B?T0UrUzczc1JRWTFDOGt4b1lHeGtUeGp2bVo0aGI1KzFQVGhzeE9yL1BMYldp?=
- =?utf-8?B?ZWNQZGVHQkY3R0ZQOWJDcFhaTStuVEFGSmdNS1VtUG5iMUI0bEJMb1NOOERJ?=
- =?utf-8?B?dWVuSDNYaUwvdnpDOU5OWXA1eG9LblJ3elA0am4ydDdzZHhZMG45QTJiZERm?=
- =?utf-8?B?anBlSmpHMXNMbHM1SitqVndnb1RlckVxNHRPRDRjb1VXTXI3bDQ4Y3FIREFh?=
- =?utf-8?B?bnRvODZ5b21IdXdyU0tqQk1OTWtoWSt5MjIrVHJCOHo1LzF1dE9HTGwyMkZC?=
- =?utf-8?B?bFRJMXRHRk94ZEhXQ05XYzBqM2Z4eU1YS3BhVDhpZEhwQnI1Nmw1aE4xZmxz?=
- =?utf-8?B?ZFZvT3pLNUJQSjZ6UENaZk82TVYrY2NrVUhVY3RuTFVJSmlRUkx5YnFaM0xR?=
- =?utf-8?B?UVUxTUhYcU4zbjRhL0NEN1c0VEdBak5WbE4zdC9sYkMvMklOSU00c2xYY3ZJ?=
- =?utf-8?B?U2IveC9mMW5yQWh6SDFLOVNPZ3RhbGhKNTF2MC9XeE1LTEwxbm9pT0lSODdl?=
- =?utf-8?B?N0dUSWtwV2EwR0ZqcUNQU1ZvL1RFSWxWY0haVm9ReGRZaHI1dUtWN1JKK1JD?=
- =?utf-8?B?WEtablJQdFlzRnB1citsa0JXeCsxOUVIL01uMytSQTZGZE1UaHNrQWttanZU?=
- =?utf-8?B?aW9Veno1SDFQMStuK3pPZURGUkJsRnl5bGpqa3hzeW5RRUhQOGV2QzQ2YS9F?=
- =?utf-8?B?MjJwNVVrOFJCWGZ0ODM5SU9FR1M0VTRSbGlGcDNOS1VDSC9KaWNBZz09?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 74bcc6ac-442f-4f33-e1f6-08df55e1c3c8
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR03MB7889.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 10:47:05.3650
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ujfhnEnbFKTNqBpS8ZVF65GhHJ0sYd57Rm+sTPWLuVCSGCFGp7ysAybxPTPvwUjhqNE9RyLu4mgdI+1ZrguLZA9V/9MJeLUxfgw7y3yQowc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR03MB7672
-X-purgate-ID: tlsNG-c1860d/1796813228-CD34D87B-FF4DB794/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] x86emul: correct FNSTSW %ax
+To: Jan Beulich <jbeulich@suse.com>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
+References: <86d84e99-fd5d-4210-b2e1-832ff63da612@suse.com>
+Content-Language: en-US
+From: Teddy Astie <teddy.astie@vates.tech>
+Autocrypt: addr=teddy.astie@vates.tech; keydata=
+ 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
+ x9fhaZEsniw8/bYgC3igkk5YJiOa
+In-Reply-To: <86d84e99-fd5d-4210-b2e1-832ff63da612@suse.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------p0Qlwgpgtl9PD64BwoNJbgMv"
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1796813246957
+X-purgate-ID: tlsNG-c201ff/1796813250-F78BE2A1-5425DDCA/0/0
 X-purgate-type: clean
-X-purgate-size: 1383
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-purgate-size: 7537
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Changlei,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------p0Qlwgpgtl9PD64BwoNJbgMv
+Content-Type: multipart/mixed; boundary="------------cgpu5Ac0aqj5ArQ730ky68Fp";
+ protected-headers="v1"; hp="clear"
+Message-ID: <4858865c-4c9b-4db9-8ade-d87733e4f6e0@vates.tech>
+Date: Wed, 9 Dec 2026 11:47:26 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] x86emul: correct FNSTSW %ax
+To: Jan Beulich <jbeulich@suse.com>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
+References: <86d84e99-fd5d-4210-b2e1-832ff63da612@suse.com>
+Content-Language: en-US
+From: Teddy Astie <teddy.astie@vates.tech>
+Autocrypt: addr=teddy.astie@vates.tech; keydata=
+ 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
+ x9fhaZEsniw8/bYgC3igkk5YJiOa
+In-Reply-To: <86d84e99-fd5d-4210-b2e1-832ff63da612@suse.com>
 
-Apart from Chunjie's comments, the patch looks good to me. I have just
-a small nit on the commit message and one comment.
+--------------cgpu5Ac0aqj5ArQ730ky68Fp
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-On Thu, Nov 26, 2026 at 04:27:27PM +0800, Changlei Li wrote:
-> syslog(3) keeps one ident, option set and log mask per process. For
-> each console line, the ident, options and mask are switched and then
-> restored, so xenconsoled's own logging is unchanged. xenconsoled is
-> single-threaded, so no other message can be logged in between.
+TGUgMDkvMTIvMjAyNiDDoCAxMDowMCwgSmFuIEJldWxpY2ggYSDDqWNyaXTCoDoNCj4gSXRz
+IG1lbW9yeSBmb3JtLCB3aGljaCB3ZSB1c2UgaGVyZSwgaGFzIGJvdGggYSBkaWZmZXJlbnQg
+bWFqb3Igb3Bjb2RlIGFuZA0KPiBhIGRpZmZlcmVudCBNb2RSL00ucmVnLg0KPiANCj4gRml4
+ZXM6IDNmOWIwMWQ2NTEgKCJ4ODZlbXVsOiBtYWtlIGFsbCBGUFUgZW11bGF0aW9uIHVzZSB0
+aGUgc3R1YiIpDQo+IE9TUy1TY2FubmVyLUlEOiBBTlQtMjAyNi1VNEkxNklGRA0KPiBTaWdu
+ZWQtb2ZmLWJ5OiBKYW4gQmV1bGljaCA8amJldWxpY2hAc3VzZS5jb20+DQo+IC0tLQ0KPiBU
+aGUgdGVzdCBoYXJuZXNzIGFkZGl0aW9uIGlzIHRha2VuIChzbGlnaHRseSBzaW1wbGlmaWVk
+KSBmcm9tIEFudGhyb3BpYydzDQo+IHJlcG9ydC4gSSBoYXZlIG5vIGlkZWEgaG93IHRvIGlu
+ZGljYXRlIHN1Y2ggYnkgd2hhdGV2ZXIgdGFnLg0KPiANCj4gLS0tIGEvdG9vbHMvdGVzdHMv
+eDg2X2VtdWxhdG9yL3Rlc3RfeDg2X2VtdWxhdG9yLmMNCj4gKysrIGIvdG9vbHMvdGVzdHMv
+eDg2X2VtdWxhdG9yL3Rlc3RfeDg2X2VtdWxhdG9yLmMNCj4gQEAgLTI3MTYsNiArMjcxNiwz
+MCBAQCBpbnQgbWFpbihpbnQgYXJnYywgY2hhciAqKmFyZ3YpDQo+ICAgICAgIGVsc2UNCj4g
+ICAgICAgICAgIHByaW50Zigic2tpcHBlZFxuIik7DQo+ICAgDQo+ICsgICAgcHJpbnRmKCIl
+LTQwcyIsICJUZXN0aW5nIGZuc3RzdyAlYXguLi4iKTsNCj4gKyAgICBpZiAoIHN0YWNrX2V4
+ZWMgJiYgY3B1X2hhc19mcHUgKQ0KPiArICAgIHsNCj4gKyAgICAgICAgdWludDE2X3QgZnN3
+WzJdOw0KPiArDQo+ICsgICAgICAgIGFzbSB2b2xhdGlsZSAoICJmbmluaXRcblx0Ig0KPiAr
+ICAgICAgICAgICAgICAgICAgICAgICAiZmxkelxuXHQiDQo+ICsgICAgICAgICAgICAgICAg
+ICAgICAgICJmbnN0c3cgJTAiDQo+ICsgICAgICAgICAgICAgICAgICAgICAgIDogIj1tIiAo
+ZnN3WzBdKSApOw0KPiArICAgICAgICBpbnN0clswXSA9IDB4ZGY7IGluc3RyWzFdID0gMHhl
+MDsNCj4gKyAgICAgICAgcmVncy5laXAgPSAodW5zaWduZWQgbG9uZykmaW5zdHJbMF07DQo+
+ICsgICAgICAgIHJlZ3MuZWF4ID0gMHgxMjM0NTY3ODsNCj4gKyAgICAgICAgcmMgPSB4ODZf
+ZW11bGF0ZSgmY3R4dCwgJmVtdWxvcHMpOw0KPiArICAgICAgICBhc20gdm9sYXRpbGUgKCAi
+Zm5zdHN3ICUwIiA6ICI9bSIgKGZzd1sxXSkgKTsNCj4gKyAgICAgICAgaWYgKCByYyAhPSBY
+ODZFTVVMX09LQVkgfHwNCj4gKyAgICAgICAgICAgICBmc3dbMV0gIT0gZnN3WzBdIHx8DQo+
+ICsgICAgICAgICAgICAgcmVncy5lYXggIT0gKDB4MTIzNDAwMDAgfCBmc3dbMF0pIHx8DQo+
+ICsgICAgICAgICAgICAgcmVncy5laXAgIT0gKHVuc2lnbmVkIGxvbmcpJmluc3RyWzJdICkN
+Cj4gKyAgICAgICAgICAgIGdvdG8gZmFpbDsNCj4gKyAgICAgICAgcHJpbnRmKCJva2F5XG4i
+KTsNCj4gKyAgICB9DQo+ICsgICAgZWxzZQ0KPiArICAgICAgICBwcmludGYoInNraXBwZWRc
+biIpOw0KPiArDQo+ICAgICAgIHByaW50ZigiJS00MHMiLCAiVGVzdGluZyBmbnN0ZW52IDQo
+JWVjeCkuLi4iKTsNCj4gICAgICAgaWYgKCBzdGFja19leGVjICYmIGNwdV9oYXNfZnB1ICkN
+Cj4gICAgICAgew0KPiAtLS0gYS94ZW4vYXJjaC94ODYveDg2X2VtdWxhdGUvZnB1LmMNCj4g
+KysrIGIveGVuL2FyY2gveDg2L3g4Nl9lbXVsYXRlL2ZwdS5jDQo+IEBAIC00MzAsNyArNDMw
+LDggQEAgaW50IHg4NmVtdWxfZnB1KHN0cnVjdCB4ODZfZW11bGF0ZV9zdGF0ZQ0KPiAgICAg
+ICAgICAgICAgIGRzdC0+Ynl0ZXMgPSAyOw0KPiAgICAgICAgICAgICAgIGRzdC0+dHlwZSA9
+IE9QX1JFRzsNCj4gICAgICAgICAgICAgICBkc3QtPnJlZyA9ICh2b2lkICopJnJlZ3MtPmF4
+Ow0KPiAtICAgICAgICAgICAgZW11bGF0ZV9mcHVfaW5zbl9tZW1kc3QoYiwgcy0+bW9kcm1f
+cmVnICYgNywgZHN0LT52YWwpOw0KPiArICAgICAgICAgICAgLyogTWVtb3J5IGZvcm0gaXMg
+b3Bjb2RlIERELzcuICovDQo+ICsgICAgICAgICAgICBlbXVsYXRlX2ZwdV9pbnNuX21lbWRz
+dCgweGRkLCA3LCBkc3QtPnZhbCk7DQo+ICAgICAgICAgICAgICAgYnJlYWs7DQo+ICAgICAg
+ICAgICBjYXNlIDB4ZTggLi4uIDB4ZWY6IC8qIGZ1Y29taXAgJXN0TiAqLw0KPiAgICAgICAg
+ICAgY2FzZSAweGYwIC4uLiAweGY3OiAvKiBmY29taXAgJXN0TiAqLw0KDQpSZXZpZXdlZC1i
+eTogVGVkZHkgQXN0aWUgPHRlZGR5LmFzdGllQHZhdGVzLnRlY2g+DQoNClRlZGR5DQo=
 
-Correct me if I'm wrong, but from reading the code, xenconsoled is not
-fully single-threaded: libxenstore starts a reader thread when
-xs_watch() is called. On a running host I also see two threads:
+--------------cgpu5Ac0aqj5ArQ730ky68Fp--
 
-  # ls /proc/$(pidof xenconsoled)/task | wc -l
-  2
+--------------p0Qlwgpgtl9PD64BwoNJbgMv
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-The switch is still safe, as that thread does not log and all syslog()
-calls come from the main loop. Maybe say this instead, for example:
+-----BEGIN PGP SIGNATURE-----
 
-  Only the main thread calls syslog(), so no other message can be
-  logged in between.
+wsD5BAABCAAjFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmsZMb4FAwAAAAAACgkQZg+p0QLLz9AF
+9wv+JHTnxudKJfmd7pYOe5r6dJbVIcO3ERGegrAkQYkVEMjAvios04LSZW6hfTnUw91CIZORQN1N
+diit263IAtQ2Za7ubfkkYt3UoYetq8rIOx2mFmdHmWmpMf5HZXpF1y/1RzanvVXKaAlHgw020lEz
+BWB9LbS0It0r9LRQ+z13U7Vc0uInMFLpvGw8Tu9IcrJHMX0wOPieReHua2wlhr28im+ok+/Cnpxo
+9JGMWYkjQUQ7ujj244oEDMI2jxlJyO+GH2lqIatu5AT6JUMNjxt6PigbVQZLf6Q0ErQWNc4zFEVt
+IVf/lsLLpGteVPQ1CRT1XvSpeNCtbIh4wrhqJYcP55XywcdKzUq4FdyPzDpwh+8cZwOZlLcHvqXz
+uTlHOrJKN+D/A1zWMHSpn3RS0kRFDeBhJrzajlYHQcQG6o0eVI56wIgOMKXtLii8+WRaYw91RqBY
+pt2ILSSuAOYE5L2fBmUFasdr7kPFJ+Dn1cvG4uR9/DfD4qYggSGREqm4WZ5n
+=wcyP
+-----END PGP SIGNATURE-----
 
-Otherwise someone may later add logging in another thread and think
-it is fine because of this sentence.
-
-> +	/*
-> +	 * Own tag, no flags and own mask, restored afterwards; safe as we are
-> +	 * single-threaded. No LOG_CONS/LOG_PERROR: the line must not loop
-> +	 * back into the console ring or be duplicated on stderr.
-> +	 */
-
-Same here, maybe "safe as only the main thread logs".
-
-Stephen
+--------------p0Qlwgpgtl9PD64BwoNJbgMv--
 
