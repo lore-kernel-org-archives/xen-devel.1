@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957BB606A334
-	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8556606A32F
+	for <xen-devel@archiver.kernel.org>; Wed,  9 Dec 2026 15:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VV49VY68
-Received: from list by lists.xenproject.org with outflank-mailman.1519591.1707917 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=cWBXvXhc
+Received: from list by lists.xenproject.org with outflank-mailman.1519598.1707927 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbJAm-0003eU-IL; Wed, 09 Dec 2026 15:01:36 +0000
+	id 1xbJBP-00045G-Qb; Wed, 09 Dec 2026 15:02:15 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1519591.1707917; Wed, 09 Dec 2026 15:01:36 +0000
+Received: by outflank-mailman (output) from mailman id 1519598.1707927; Wed, 09 Dec 2026 15:02:15 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbJAm-0003eN-FZ; Wed, 09 Dec 2026 15:01:36 +0000
-Received: by outflank-mailman (input) for mailman id 1519591;
- Wed, 09 Dec 2026 15:01:35 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xbJBP-000459-Nn; Wed, 09 Dec 2026 15:02:15 +0000
+Received: by outflank-mailman (input) for mailman id 1519598;
+ Wed, 09 Dec 2026 15:02:14 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jgross@suse.com>) id 1xbJAk-0003eF-Ux
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 15:01:35 +0000
+ (envelope-from <jgross@suse.com>) id 1xbJBO-00043n-DW
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 15:02:14 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbJAk-000EHf-4V
- for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 16:01:34 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xbJBN-00EvcW-QN
+ for xen-devel@lists.xenproject.org; Wed, 09 Dec 2026 16:02:13 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jgross@suse.com>)
- id 6b196d41-2eae-0a2a0a5409dd-0a2a450aa718-36
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 16:01:34 +0100
-Received: from [209.85.218.45] (helo=mail-ej1-f45.google.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b196d67-e002-0a2a0a5209dd-0a2a450b92e4-36
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 16:02:13 +0100
+Received: from [209.85.208.43] (helo=mail-ed1-f43.google.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jgross@suse.com>)
- id 6b196d4d-f2d2-0a2a450a0019-d155da2de0f8-3
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 16:01:33 +0100
-Received: by mail-ej1-f45.google.com with SMTP id
- a640c23a62f3a-c559930c761so127971566b.2
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 07:01:33 -0800 (PST)
+ id 6b196d75-b7e8-0a2a450b0019-d155d02ba97b-3
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 16:02:13 +0100
+Received: by mail-ed1-f43.google.com with SMTP id
+ 4fb4d7f45d1cf-6bc48670261so3596932a12.1
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 07:02:13 -0800 (PST)
 Received: from ?IPV6:2a00:12d0:afa3:c01:92cc:e257:77ba:97a1?
  (2a00-12d0-afa3-c01-92cc-e257-77ba-97a1.ip.tng.de.
  [2a00:12d0:afa3:c01:92cc:e257:77ba:97a1])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5597bf8153sm87210766b.35.2026.12.09.07.01.31
+ a640c23a62f3a-c5597c4d539sm87560466b.59.2026.12.09.07.02.12
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 07:01:31 -0800 (PST)
+ Wed, 09 Dec 2026 07:02:12 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,61 +54,65 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796828493; x=1797433293; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796828533; x=1797433333; darn=lists.xenproject.org;
         h=content-type:in-reply-to:autocrypt:from:content-language:references
          :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=9iwR2jrY05fSYZSN16slPEyjhJF2pijhDVcCs4j11Ls=;
-        b=VV49VY68WvlvQNGc8bQKHiD1/JCnNol3/ZeDZ9/hr1Rev+Gt/TFppwfYd43s1ZNx3g
-         1VXvzIdoonL8Zk7AKlX72zSeHmi1d6hhiCNMlY59yMkjsJjb/OW6DmEPwJPkO1gPAgLA
-         5xTwoy012GSFgMhJepjK033U60u4ro3RHOVFrNN3c3VMgsZ6ZRUqTl1aZievKL4Umxxe
-         7NZharZzq9F7iJgKjpljCQSodMT4uIK+8RNs5AUClfbq43y2keZOWx+dAgOPwUsTBzQO
-         /e6ABGcE2ROVbYoIKdrdGzRiTXE04xV5G1A3MgtjK6uptMVHedWUJNIdk2eMjUDUA4/J
-         zltg==
+        bh=LC890meBR+sq6h2bhz3+X7wmGbIywYp2/JSEb+KhIS4=;
+        b=cWBXvXhctcv1g+q/3Gvq1qe2u+czYVUNR5Gj9o/sWu8D2gCOn6XkxB1Wggr8jjdVpP
+         KuWbtrEIY+iAaHZr4CoBkAdbYn5L2xb0UOTO/PwWbya4IvrUe2BoA8hBnVfykw0xIamt
+         iJTE5CGTWbBLWFu19ouvvN8T91h6VpdvFr5ttbFvs1ehT55rrklNUDLo3SEmrfeg2lB3
+         Dkn4hc/XN6/0MoT3oc+LReAct57NOKlrbLAAMTs8Gkn3DahkUOaT3o25qef+x2lci33N
+         +u65Wv5eP9B58F+9z0884N/US59oIk7PT5cP5QZxS/teWIQ7dltfsAsZi8/NlXMnqKU1
+         Ki1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828493; x=1797433293;
+        d=1e100.net; s=20260707; t=1796828533; x=1797433333;
         h=content-type:in-reply-to:autocrypt:from:content-language:references
          :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9iwR2jrY05fSYZSN16slPEyjhJF2pijhDVcCs4j11Ls=;
-        b=sjZSeqdi5jrQzMD32kzJIol5Cfrf22TwsSlQIYd+o6gwBreWquba+Fbsy++P7O9ghc
-         ylT3rppejHiXafyp68ieNqaAfP5j1c+0RlZps7yrXS33SRAwWJj1E7zS8n/z8HGYPJ+t
-         w1qA+EM5G5FxP+8XRpwSSPeYHrDQy9+ENK1VFsKP2nombQL6+rdx0W2/S/tZOqt4Mf70
-         CgV2jre3bVJWSoU8f2Ff0TWDeDIMlvADl7hk2RtGn26RtmhH1DW3qrAN+mW74tHQ4gM0
-         0iRK2KNTG4itourLr9aZMnw7/nfcYkAhQj97uyoABaBNY36rzS3bJIOTYuz28GZ2g9r4
-         Fmwg==
-X-Forwarded-Encrypted: i=1; AL+hErFp4bwMnSr2c5WYihcbGNMRdMXrKCzKoiRc1wSCqkS7dOqBqoj+G19pxMwD5k4okwxNVkB9wtzc1AY=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uHzXOHKUFm+bLLorRXs1Yu9fBM9H1ifw6CAjiL1RVgIm+nB2sdU
-	cu812oonE9PakwcDgeMbVtMt6nRfpFV2srdil5G/iy6JgkA8v5sDMBQhaoQvUYwrD3Y=
-X-Gm-Gg: AZFdTZdMujGYIqLyN4QzSJ38gnF4TyePlKko4SqMAt/8ZfYDG5nS9o8sLe88Wpf3rA0
-	tUlFPLqLciK46kCw5hgKlkuOHlzqASIKU++i5XpMWcOnrFqqfAXt1PLzJjqev/ZYFokm8jUB5QL
-	JUAwPgSSHNIbjXA5sHcRNOk4uo2bDiQuEm6m3HCKDQ+ehQx+KdzCJ3sTZXbs3aBwEBwP5xZ4Zfv
-	NZAWUwjFWyYdpt2RyxNbq2D4fTuuBsmvkRpT5r2TTm61dbbKNb1fOYxlTlqXqbn/jgnqU3e35pd
-	E5BBJEJgtyhzeJu9HB2whJ+ygtNsBWOqR8lbOc0gMgh2kOxC3m8FPkgZzxrQyIAVm3t6Z99S6QN
-	dQu687+L+xk7GhZ0A7DcyPJFOt6NNS6zo4hbfH/AN+G8UeqSFKCUx6Oykt8+n+pg0wkrobOqpdc
-	EGeFGt5PsJlFfJyHajHWNQByh1nMXWhZ1S9hNpjB9MobHwEIOh1aviSzrXOGT+IpuVhtSLqZQQI
-	BPwzbfm6DsUJuYzTRqw8Zpt8rxpI3P76Q793sgV/QwzFRrhPwg7o+qobAfXAyrS+OnVY4vLf2xh
-	hxpyeDJiwjmZN1YVmO3l8STrmePf7/BRIYRViTt2sebmGbzGFp+9Qvhe4ZlZlzwq/8Cv7US26XM
-	z1X7s9PhMF7hvMx/fWONwHYfba9VMi/tttn9itSzzIelGmGeuz5w=
-X-Received: by 2002:a17:907:7b8f:b0:c55:a0c8:f8fa with SMTP id a640c23a62f3a-c55a0c8fa4dmr134032166b.44.1796828492245;
-        Wed, 09 Dec 2026 07:01:32 -0800 (PST)
-Message-ID: <4df77025-33df-4dfa-bc1a-90d28b4525dd@suse.com>
-Date: Wed, 9 Dec 2026 16:01:29 +0100
+        bh=LC890meBR+sq6h2bhz3+X7wmGbIywYp2/JSEb+KhIS4=;
+        b=GwPZ+650OMllYEQmshU5nwI9BG20vJrKXV0oIw/g7tYf/a9xi0Ui/+VeLq63W4coQt
+         7b4mKWjYrJWObmWTUlgebRKffGQB94PmydVHqZuRS3ytt9HAcPVLVQ02TN5P6aDW0V8p
+         EnJTTPXBd3h3YzqOsK3yHeuukUB9/XgGm1qoevKtjodb9CXuIcyOTw2w654WdZX1I1fg
+         h7cQ5gvtlRq3f1CTL/eNsT+SLzRIqZnqD7TcDNdRpKrCo1PwdZE5zFq3r3Tqi5tXnkWf
+         e1CdzSQU24U4+kNMsmWLb8RKvDXO0vuOfzMqr01b/Ucb2BWy9aLjMwX63N15A9kSB8hy
+         C+yg==
+X-Forwarded-Encrypted: i=1; AL+hErGXvXqTcg5lPqxpAxWmHYCZUVGmJBYOgNs08F+4tqQe2MS3ZnVdjE3NieY2YTfk+dkI86cnIX8eeJ4=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uESOKqVKAwoYor2sS6earOrdFZTeEz1uBegnPDMiAENMXQK8ITv
+	tw++fTtYQcX70RGgsNdWeANfwU4x+dh++e2zn0f10LF066gMuE6tFwLjiXDVAbYjlPY=
+X-Gm-Gg: AZFdTZeL1UI/qf2AYb2US2OABZasuf5kI25U394WlNr77laW4rCUPbDYVrmulZ9hItl
+	6jnW6a7/t1liE1vUBUMfgIVKikjVhIMPGlIBkz6Ujvdg7C68p3vv7jFmcCiCstM7iNVuZwI/fiu
+	gbDrUU6Pr2GRjMT2EbSeLUIoB48P/PtOTgyLsQMlM2R4b16NUbqKWuD+ai152q/xF37s+oVh8UT
+	e0DzYVtXuCPyv+yDlEUSJx0LtboWjs44JgWUoUv7JKJ+HfosEFPb7ZxlJvXVanSSQQFV4smqhhy
+	pz9GRFK0ge0Tvl0lcUZ4DkK4ivG1iO6glZ6of1YKfj8aMLYIx3Ir4ZwBd9x0SSDYf3SPtgnDoSV
+	4IaNEk0lM/xAUq6S6pJ5ad1a656NuKQH1Te+3Of2ZGzBWFRYiSWFvbHtgtfQwWRe7hnLIizZeWA
+	4tniHT2+LKJcfX3Q/LxX0XIWdAuBbhvgZdlWZnVS6gWP19dferChW+hHZld3gELWHwDuuprbUHb
+	5FTn9ao3h7gAq8wSYNLALMb/PcoW6Wc/ii13QS07f+U1Em4S50V/cIbkL6TEjZGkgKMSQbe5LVU
+	oxWc1hmGpzg3i47quGrlvmbdDAHbSU9RkiOFg1gNCPKGSOq8xnqhznJiCPRBI1t6YBopJ199HGZ
+	H8llAByd2xfixj7391LRd+8JDdzlVEPWBnif5OjhjOL36X6dXLQ==
+X-Received: by 2002:a17:906:b7d9:b0:c4c:c62a:b9b3 with SMTP id a640c23a62f3a-c559615c14emr186222266b.22.1796828533163;
+        Wed, 09 Dec 2026 07:02:13 -0800 (PST)
+Message-ID: <bc5398ae-d978-4d8f-9b32-dac6d0e039dd@suse.com>
+Date: Wed, 9 Dec 2026 16:02:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] xen/domain: fix domain_pause() and
- domain_unpause()
+Subject: Re: [PATCH v3 2/2] xen/domain: make domain pause_count a plain
+ unsigned int
 To: Jan Beulich <jbeulich@suse.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+Cc: Tamas K Lengyel <tamas@tklengyel.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
+ Bertrand Marquis <bertrand.marquis@arm.com>,
+ Michal Orzel <michal.orzel@amd.com>,
+ Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
  Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
+ Teddy Astie <teddy.astie@vates.tech>, xen-devel@lists.xenproject.org
 References: <20261204071523.369318-1-jgross@suse.com>
- <20261204071523.369318-2-jgross@suse.com>
- <01fdc31a-81ca-4746-9aa9-a82f3d19768c@suse.com>
+ <20261204071523.369318-3-jgross@suse.com>
+ <6358f2db-c4fe-4e51-870e-564cba770127@suse.com>
 Content-Language: en-US
 From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
 Autocrypt: addr=jgross@suse.com; keydata=
@@ -134,39 +138,44 @@ Autocrypt: addr=jgross@suse.com; keydata=
  HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
  QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
  ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <01fdc31a-81ca-4746-9aa9-a82f3d19768c@suse.com>
+In-Reply-To: <6358f2db-c4fe-4e51-870e-564cba770127@suse.com>
 Content-Type: multipart/signed; micalg=pgp-sha256;
  protocol="application/pgp-signature";
- boundary="------------WPqWjbhny6Sfkify4LwArHAO"
-X-purgate-ID: tlsNG-4011c0/1796828494-585CBCFC-8F189DE1/35/110847
+ boundary="------------00inG80xH5HdMrD6v4d1d8KY"
+X-purgate-ID: tlsNG-42698a/1796828533-A92CC9EA-57B8D2DD/35/110847
 X-purgate-type: clean
-X-purgate-size: 8653
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 5296
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------WPqWjbhny6Sfkify4LwArHAO
-Content-Type: multipart/mixed; boundary="------------r107mYnKONUTEaYZOKU906cS";
+--------------00inG80xH5HdMrD6v4d1d8KY
+Content-Type: multipart/mixed; boundary="------------fg5I510EGCSSx9I00HGcMoGj";
  protected-headers="v1"; hp="clear"
-Message-ID: <4df77025-33df-4dfa-bc1a-90d28b4525dd@suse.com>
-Date: Wed, 9 Dec 2026 16:01:29 +0100
+Message-ID: <bc5398ae-d978-4d8f-9b32-dac6d0e039dd@suse.com>
+Date: Wed, 9 Dec 2026 16:02:12 +0100
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] xen/domain: fix domain_pause() and
- domain_unpause()
+Subject: Re: [PATCH v3 2/2] xen/domain: make domain pause_count a plain
+ unsigned int
 To: Jan Beulich <jbeulich@suse.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+Cc: Tamas K Lengyel <tamas@tklengyel.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
+ Bertrand Marquis <bertrand.marquis@arm.com>,
+ Michal Orzel <michal.orzel@amd.com>,
+ Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
  Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
+ Teddy Astie <teddy.astie@vates.tech>, xen-devel@lists.xenproject.org
 References: <20261204071523.369318-1-jgross@suse.com>
- <20261204071523.369318-2-jgross@suse.com>
- <01fdc31a-81ca-4746-9aa9-a82f3d19768c@suse.com>
+ <20261204071523.369318-3-jgross@suse.com>
+ <6358f2db-c4fe-4e51-870e-564cba770127@suse.com>
 Content-Language: en-US
 From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
 Autocrypt: addr=jgross@suse.com; keydata=
@@ -192,97 +201,49 @@ Autocrypt: addr=jgross@suse.com; keydata=
  HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
  QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
  ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <01fdc31a-81ca-4746-9aa9-a82f3d19768c@suse.com>
+In-Reply-To: <6358f2db-c4fe-4e51-870e-564cba770127@suse.com>
 
---------------r107mYnKONUTEaYZOKU906cS
+--------------fg5I510EGCSSx9I00HGcMoGj
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: base64
 
-T24gMDkuMTIuMjYgMTQ6NTAsIEphbiBCZXVsaWNoIHdyb3RlOg0KPiBPbiAwNC4xMi4yMDI2
-IDA4OjE1LCBKdWVyZ2VuIEdyb3NzIHdyb3RlOg0KPj4gQ2FsbHMgb2YgZG9tYWluX3BhdXNl
-KCkgY2FuIGJlIG5lc3RlZC4gU28gdGhlcmUgc2hvdWxkIGJlIG5vIGFjdGlvbg0KPj4gb3Ro
-ZXIgdGhhbiBoYW5kbGluZyB0aGUgcGF1c2VkIGNvdW50ZXIgaWYgYSBuZXN0ZWQgY2FsbCBp
-cyBkZXRlY3RlZC4NCj4+DQo+PiBFc3BlY2lhbGx5IGNhbGxpbmcgYXJjaF9kb21haW5fdW5w
-YXVzZSgpIHVuY29uZGl0aW9uYWxseSBpbg0KPj4gZG9tYWluX3VucGF1c2UoKSBpcyB3cm9u
-ZywgYnV0IHRoZSBhcmNoX2RvbWFpbl9wYXVzZSgpIGNhbGwgaW4NCj4+IGRvbWFpbl9wYXVz
-ZSgpIGNhbiBiZSBza2lwcGVkLCB0b28sIGlmIHRoZSBkb21haW4gd2FzIHBhdXNlZCBhbHJl
-YWR5Lg0KPj4NCj4+IFRoaXMgcmVxdWlyZXMgdG8gZHJvcCB0aGUgc2NoZW1lIG9mIHRoZSBw
-YXVzZSBjb3VudGVyIGJlaW5nIG1vZGlmaWVkDQo+PiBqdXN0IHZpYSBhdG9taWMgdXBkYXRl
-cywgYXMgdGhlIGNhbGxpbmcgb2YgdGhlIGFyY2hfZG9tYWluX1t1bl1wYXVzZSgpDQo+PiBm
-dW5jdGlvbnMgbmVlZHMgdG8gYmUgZ3VhcmRlZCBhZ2FpbnN0IHJhY2VzLCB0b28uDQo+Pg0K
-Pj4gSW50cm9kdWNlIGEgcGF1c2VfbG9jayBpbnN0ZWFkLCB3aGljaCBpcyBiZWluZyBoZWxk
-IGFjcm9zcyB0aGUgdXBkYXRlDQo+PiBvZiB0aGUgcGF1c2UgY291bnRlciBBTkQgdGhlIHBv
-dGVudGlhbCBjYWxsIG9mIGFyY2hfZG9tYWluX1t1bl1wYXVzZSgpLg0KPj4gV2hpbGUgdGhl
-cmUgbWlnaHQgc3RpbGwgYmUgcmFjZXMgd2l0aCBjb25jdXJyZW50IHBhdXNlL3VucGF1c2Ug
-Y2FsbHMsDQo+PiB0aGUgdmNwdV9zbGVlcCgpIGFuZCB2Y3B1X3dha2UoKSBjYWxscyBjYW4g
-aGFwcGVuIG91dHNpZGUgdGhlIGxvY2ssIGFzDQo+PiBlc3BlY2lhbGx5IHZjcHVfd2FrZSgp
-IGlzIGxvb2tpbmcgYXQgdGhlIHBhdXNlIGNvdW50LCB0b28uDQo+IA0KPiBJJ20gc3RydWdn
-bGluZyB3aXRoIHRoaXMgbGFzdCBzZW50ZW5jZSwgbm90IHRoZSBsZWFzdCBiZWNhdXNlIEkg
-Y2FuJ3QNCj4gc3BvdCBhbnkgdXNlIG9mIC0+cGF1c2VfY291bnQgaW4gdmNwdV93YWtlKCku
-DQoNCmlmICggbGlrZWx5KHZjcHVfcnVubmFibGUodikpICkNCg0KPiANCj4+IEBAIC0xNjI0
-LDE3ICsxNjI1LDI1IEBAIGludCB2Y3B1X3VucGF1c2VfYnlfc3lzdGVtY29udHJvbGxlcihz
-dHJ1Y3QgdmNwdSAqdikNCj4+ICAgc3RhdGljIHZvaWQgX2RvbWFpbl9wYXVzZShzdHJ1Y3Qg
-ZG9tYWluICpkLCBib29sIHN5bmMpDQo+PiAgIHsNCj4+ICAgICAgIHN0cnVjdCB2Y3B1ICp2
-Ow0KPj4gKyAgICBib29sIHBhdXNlOw0KPj4gICANCj4+ICsgICAgc3Bpbl9sb2NrKCZkLT5w
-YXVzZV9sb2NrKTsNCj4+ICsNCj4+ICsgICAgcGF1c2UgPSAhYXRvbWljX3JlYWQoJmQtPnBh
-dXNlX2NvdW50KTsNCj4+ICAgICAgIGF0b21pY19pbmMoJmQtPnBhdXNlX2NvdW50KTsNCj4+
-ICsgICAgaWYgKCBwYXVzZSApDQo+PiArICAgICAgICBhcmNoX2RvbWFpbl9wYXVzZShkKTsN
-Cj4gDQo+IFdoeSAvIGhvdyBpcyBpdCBzYWZlIHRvIHB1bGwgdGhpcyBjYWxsIGFoZWFkIG9m
-IHRoZSBwYXVzaW5nIG9mIHRoZSB2Q1BVLXM/DQo+IFRoZSBmcmVlemluZyBkb25lIGluIFZp
-cmlkaWFuIGNvZGUgbmVlZHMgdG8gaGFwcGVuIGFmdGVyIHZDUFUtcyB3ZXJlIHBhdXNlZCwN
-Cj4gYWl1aS4NCg0KVGhpcyB3b3VsZCBtZWFuIHRoYXQgdG9kYXkncyB1c2UgY2FzZXMgb2Yg
-ZG9tYWluX3BhdXNlX25vc3luYyBhcmUgd3JvbmcuDQoNClRoaXMgaXNuJ3QgaW1wb3NzaWJs
-ZSwgdGhvdWdoLiBEb2luZyB0aGUgY2FsbCBhZnRlciBhIHBvc3NpYmxlIHN5bmMgd291bGQN
-CmJlIGRvYWJsZSwgYnV0IHRoYXQgd291bGQgbmVlZCBzb21lIGFkZGl0aW9uYWwgc3RhdGUg
-KGFzc3VtaW5nIHdlIGRvbid0IHdhbnQNCnRoZSBzeW5jaHJvbm91cyBwYXVzaW5nIG9mIHRo
-ZSB2Y3B1cyBpbnNpZGUgdGhlIGxvY2spLg0KDQo+IA0KPj4gLSAgICBmb3JfZWFjaF92Y3B1
-ICggZCwgdiApDQo+PiAtICAgICAgICB2Y3B1X3NsZWVwX25vc3luYyh2KTsNCj4+ICsgICAg
-c3Bpbl91bmxvY2soJmQtPnBhdXNlX2xvY2spOw0KPj4gKw0KPj4gKyAgICBpZiAoIHBhdXNl
-ICkNCj4+ICsgICAgICAgIGZvcl9lYWNoX3ZjcHUgKCBkLCB2ICkNCj4+ICsgICAgICAgICAg
-ICB2Y3B1X3NsZWVwX25vc3luYyh2KTsNCj4+ICAgDQo+PiArICAgIC8qIFdhaXQgbWlnaHQg
-YmUgbmVlZGVkIGV2ZW4gaWYgYWxyZWFkeSBwYXVzZWQsIGNvdWxkIGhhdmUgYmVlbiBub3N5
-bmMuICovDQo+PiAgICAgICBpZiAoIHN5bmMgKQ0KPj4gICAgICAgICAgIGZvcl9lYWNoX3Zj
-cHUgKCBkLCB2ICkNCj4+ICAgICAgICAgICAgICAgdmNwdV93YWl0X3NsZWVwKHYpOw0KPiAN
-Cj4gQSBiYWRseSBiZWhhdmluZyB0b29sc3RhY2sgY2FuIHRyeSB0byByYWNlIGFuIHVucGF1
-c2Ugd2l0aCBhIHBhdXNlIGl0IGRpZA0KPiBhbHNvIGlzc3VlLiBTaW5jZSBib3RoIF9kb21h
-aW5fcGF1c2VfYnlfc3lzdGVtY29udHJvbGxlcigpIGFuZA0KPiBkb21haW5fdW5wYXVzZV9i
-eV9zeXN0ZW1jb250cm9sbGVyKCkgaGFuZGxlIC0+Y29udHJvbGxlcl9wYXVzZV9jb3VudCBh
-aGVhZA0KPiBvZiB0aGVpciBjYWxscyB0byBfZG9tYWluX3BhdXNlKCkgLyBkb21haW5fdW5w
-YXVzZSgpLCB0aGF0IGFsc28gaXNuJ3QNCj4gcHJldmVudGVkIHRoZXJlLiBIZW5jZSBJJ20g
-bm90IHF1aXRlIHN1cmUgaWYgZHJvcHBpbmcgdGhlIGxvY2sgZWFybHkgaXMNCj4gYWN0dWFs
-bHkgY29ycmVjdC4NCg0KRG8gd2UgcmVhbGx5IG5lZWQgdG8gZXhwZWN0IGEgYmFkIHRvb2xz
-dGFjaz8NCg0KQW55d2F5IEkgZmFpbCB0byBzZWUgd2hhdCBiYWQgY291bGQgaGFwcGVuIGhl
-cmUuIEFuIHVucGF1c2Ugd2FraW5nIHVwIHRoZQ0KdmNwdXMgYW5kIGEgc3VjY2Vzc2l2ZSBj
-b25jdXJyZW50IHBhdXNlIGFyZSBub3QgZGVzdHJ1Y3RpdmUgaGVyZSwgYXMgdGhlDQp2Y3B1
-X3dha2UoKSBmcm9tIHRoZSB1bnBhdXNlIHdpbGwgTk9UIHdha2V1cCB0aGUgdmNwdSBpZiB0
-aGUgcGF1c2UgaGFzDQppbmNyZW1lbnRlZCB0byB1bnBhdXNlIGFscmVhZHkgKHNlZSBhYm92
-ZSkuDQoNCj4gDQo+PiBAQCAtMTY1MSwxMCArMTY2MCwxOSBAQCB2b2lkIGRvbWFpbl9wYXVz
-ZV9ub3N5bmMoc3RydWN0IGRvbWFpbiAqZCkNCj4+ICAgdm9pZCBkb21haW5fdW5wYXVzZShz
-dHJ1Y3QgZG9tYWluICpkKQ0KPj4gICB7DQo+PiAgICAgICBzdHJ1Y3QgdmNwdSAqdjsNCj4+
-ICsgICAgYm9vbCB1bnBhdXNlOw0KPj4gKw0KPj4gKyAgICBzcGluX2xvY2soJmQtPnBhdXNl
-X2xvY2spOw0KPj4gKw0KPj4gKyAgICBBU1NFUlQoYXRvbWljX3JlYWQoJmQtPnBhdXNlX2Nv
-dW50KSk7DQo+PiArICAgIGF0b21pY19kZWMoJmQtPnBhdXNlX2NvdW50KTsNCj4+ICsgICAg
-dW5wYXVzZSA9ICFhdG9taWNfcmVhZCgmZC0+cGF1c2VfY291bnQpOw0KPiANCj4gVXNlIGF0
-b21pY19kZWNfcmV0dXJuKCk/DQpSZWdhcmRpbmcgdGhlIG5leHQgcGF0Y2ggSSBkaWRuJ3Qg
-Ym90aGVyLiA6LSkNCg0KDQpKdWVyZ2VuDQo=
+T24gMDkuMTIuMjYgMTU6MDEsIEphbiBCZXVsaWNoIHdyb3RlOg0KPiBPbiAwNC4xMi4yMDI2
+IDA4OjE1LCBKdWVyZ2VuIEdyb3NzIHdyb3RlOg0KPj4gTm93IHRoYXQgdGhlIGRvbWFpbidz
+IHBhdXNlIGNvdW50IGlzIG1vZGlmaWVkIG9ubHkgdW5kZXIgbG9jaywgdGhlcmUNCj4+IGlz
+IG5vIG5lZWQgdG8gdXNlIGF0b21pYyB1cGRhdGVzIG9uIGl0Lg0KPj4NCj4+IE1ha2UgaXQg
+YSBwbGFpbiB1bnNpZ25lZCBpbnQuDQo+Pg0KPj4gU2lnbmVkLW9mZi1ieTogSnVlcmdlbiBH
+cm9zcyA8amdyb3NzQHN1c2UuY29tPg0KPiANCj4gSSB0aGluayBhIGxpdHRsZSBtb3JlIG5l
+ZWRzIHNheWluZy4gVGhlIGF0b21pYyBhY2Nlc3NlcyBhbHNvIHByb3ZpZGVkIGUuZy4NCj4g
+b3JkZXJpbmcgZ3VhcmFudGVlcy4gVGFraW5nIC4uLg0KPiANCj4+IEBAIC0xMDU0LDcgKzEw
+NTUsNyBAQCBzdGF0aWMgaW5saW5lIGJvb2wgdmNwdV9ydW5uYWJsZShjb25zdCBzdHJ1Y3Qg
+dmNwdSAqdikNCj4+ICAgew0KPj4gICAgICAgcmV0dXJuICEodi0+cGF1c2VfZmxhZ3MgfA0K
+Pj4gICAgICAgICAgICAgICAgYXRvbWljX3JlYWQoJnYtPnBhdXNlX2NvdW50KSB8DQo+PiAt
+ICAgICAgICAgICAgIGF0b21pY19yZWFkKCZ2LT5kb21haW4tPnBhdXNlX2NvdW50KSk7DQo+
+PiArICAgICAgICAgICAgIHYtPmRvbWFpbi0+cGF1c2VfY291bnQpOw0KPj4gICB9DQo+IA0K
+PiAuLi4gdGhpcyBleGFtcGxlOiBJZiB0aGVyZSB3YXNuJ3QgdGhlIG90aGVyIGF0b21pY19y
+ZWFkKCkgaGVyZSwgdGhlIHdob2xlDQo+IGZ1bmN0aW9uIHdvdWxkIGJlY29tZSBhIHBvc3Np
+YmxlIHN1YmplY3QgdG8gQ1NFIG9yIGFsaWtlLiBXaGljaCBtYXkgbm90IGJlDQo+IHdoYXQg
+Y2FsbGVycyBpbnRlbmQuIEkgdGhpbmsgdGhlIEFDQ0VTU19PTkNFKCkgbmVlZCByZXRhaW5p
+bmc7IG9ubHkgdGhlDQo+IGF0b21pY190IHdyYXBwaW5nIGNhbiAodmFsaWRseSkgYmUgZHJv
+cHBlZC4NCkZpbmUgd2l0aCBtZS4NCg0KDQpKdWVyZ2VuDQo=
 
---------------r107mYnKONUTEaYZOKU906cS--
+--------------fg5I510EGCSSx9I00HGcMoGj--
 
---------------WPqWjbhny6Sfkify4LwArHAO
+--------------00inG80xH5HdMrD6v4d1d8KY
 Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsZbUkFAwAAAAAACgkQsN6d1ii/Ey9d
-4Qf/TckBjf6H4C9Y3hebA6pAm2fj9saDVqHuSG+M5PRoCdWFASjV9YPHM/t0vzK3ReZQfLBWmRWh
-z64/Z8M89qdsfNUUToCFwpB5veDNemMXpktFScavPWEJpGI5E44njneGffbjfihy660pSsuGLyDC
-8piEoJFd62yWVLvli6JqPB8gfKg1v5TUG6MIs6YKmxaoPdBM+AoDeOQtSbviqXTksQXbYFzBc6w0
-noeNUzJ6VGULMQDt2bHKCGs15PqZprpwqIvyYsireJoJPuY8vt1eDucQ3KpJOlkq1l/414rNuAdj
-P9WVAttUUvLUFjfpREd5j1ap15M/BCVLU5lyN3lDlg==
-=RX7y
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsZbXQFAwAAAAAACgkQsN6d1ii/Ey81
+AAgAhUygOs9R2VK7WfA1fkBg8tnPE/NJrD8GhG8UEXn2ny81hDIptIda2grnFWnflPE6IxBtBNrm
+HIzUU4mt5M8xIkRr7E+wtSQc0N5DhLmWMrtjFL2iyWTv3P1BnGyGAs5HJ62feRhFFbjC2LbWyhB0
+s+BCLMRv1GLnHibVzCGza1PVwvkWwQ0lXOOoK2aAG8+sGRn6718xBfAaHwI5vMgBjq0YJ9hSC9vY
+545YkJQGfUOSPyGu6fMhZnlmCbCelV7EdjdTBXPsgbxbP1l2YC9151uhv1nNke6zDno5iSrenqnK
+6ai5lHsppGxZsrqvD7K87KQ1BiPSddNvMeW1ITjLsA==
+=z8/b
 -----END PGP SIGNATURE-----
 
---------------WPqWjbhny6Sfkify4LwArHAO--
+--------------00inG80xH5HdMrD6v4d1d8KY--
 
