@@ -2,48 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC06606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671FD606A335
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=eUnMXmIL
-Received: from list by lists.xenproject.org with outflank-mailman.1521853.1709383 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=pzel/La7
+Received: from list by lists.xenproject.org with outflank-mailman.1521885.1709407 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbglf-00043v-7H; Thu, 10 Dec 2026 16:13:15 +0000
+	id 1xbgqI-000586-DO; Thu, 10 Dec 2026 16:18:02 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1521853.1709383; Thu, 10 Dec 2026 16:13:15 +0000
+Received: by outflank-mailman (output) from mailman id 1521885.1709407; Thu, 10 Dec 2026 16:18:02 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbglf-00043o-4D; Thu, 10 Dec 2026 16:13:15 +0000
-Received: by outflank-mailman (input) for mailman id 1521853;
- Thu, 10 Dec 2026 16:13:13 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xbgqI-00057R-7V; Thu, 10 Dec 2026 16:18:02 +0000
+Received: by outflank-mailman (input) for mailman id 1521885;
+ Thu, 10 Dec 2026 16:18:01 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <andrew.cooper@citrix.com>) id 1xbglc-000437-UO
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:13:13 +0000
+ (envelope-from <Oleksii_Moisieiev@epam.com>) id 1xbgqG-0004tf-UI
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:18:01 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbglb-003soh-Vq
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 17:13:11 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xbgqG-0024zG-Al
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 17:18:00 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <andrew.cooper@citrix.com>)
- id 6b1acf94-e002-0a2a0a5209dd-0a2a450b93b0-12
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:13:11 +0100
-Received: from [52.101.48.1]
- (helo=MW6PR02CU001.outbound.protection.outlook.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <andrew.cooper@citrix.com>)
- id 6b1acf95-b7e8-0a2a450b0019-346530016f5f-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:13:11 +0100
-Received: from CH8PR03MB8275.namprd03.prod.outlook.com (2603:10b6:610:2b9::7)
- by LY0PR03MB558401.namprd03.prod.outlook.com (2603:10b6:404:229::24)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 16:13:07 +0000
-Received: from CH8PR03MB8275.namprd03.prod.outlook.com
- ([fe80::a70d:dc32:bba8:ce37]) by CH8PR03MB8275.namprd03.prod.outlook.com
- ([fe80::a70d:dc32:bba8:ce37%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 16:13:07 +0000
+ (envelope-from <Oleksii_Moisieiev@epam.com>)
+ id 6b1ad0b1-8faa-0a2a0a5109dd-0a2a4503ea8e-30
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:18:00 +0100
+Received: from [40.107.130.81]
+ (helo=MRWPR03CU001.outbound.protection.outlook.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Oleksii_Moisieiev@epam.com>)
+ id 6b1ad0b7-fae8-0a2a45030019-286b8251fd08-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:18:00 +0100
+Received: from GVXPR03MB11113.eurprd03.prod.outlook.com
+ (2603:10a6:150:2a9::22) by VI1PR0301MB6654.eurprd03.prod.outlook.com with
+ HTTP via P2P; Thu, 10 Dec 2026 16:17:57 +0000
+Received: from GVXPR03MB11113.eurprd03.prod.outlook.com
+ ([fe80::13a1:97f6:9d2b:f8cf]) by GVXPR03MB11113.eurprd03.prod.outlook.com
+ ([fe80::13a1:97f6:9d2b:f8cf%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 16:17:57 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,165 +50,407 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t0HYGp5rC3M1FoHI1rvNGtkuRyh/pGL7MLp4BgaaQJ3yWtVJ3/Vcx3AJ7v9iySSxmfQOU3lXJY+PjMhCLnDlgz5h3tQp/CQsvb5uWwj7gcEx+rwBFdFbGUR3fsYr2iXe3d4t35tU1+iq/6TZ6+KLH3V2zGvh4YQILLU0zpftl78/sdRAbaGt53Tozp3TwYqv8dgRRavHTJQA9WoDriMeieIdLa9HFV1EXfiyMcKVCeQHFvVT5vE5M+J2niJTHmvI9wa9//cQ+9EC44ZilyY1k7/eWDvnGfIY6qalqk+tEczxHVxh7oxXGgfSDDJ8sH3A8M0y1ttP3do9ybvA5md/zw==
+ b=v9eOlpv+2Nyb7X/p4JybNvOPWxneLyrefdTnyVHFC64Ewfn0vdXiRzqkUSI+rdPyYNz3YTJHgcex7w8So7s9L1ipTGp5mbeiDDqr/TS7nMFSIgp0hgao/oKGEa80e5VxNmbYKItgbU4CU5KMjc+gGicRgZwVI79GW1z9on4bTkyIOg278bvcP84NBr8RH6ekNf7qK2LprD8GEGooMJ1JQR4vTA+0Seemzx6e7QkYY9tZyk45VUD0z7ABYWnhtjw8LtbgeuPmBllPwB8u4ZQPmEgqTOSF15SbzCUwBNcbZDdYt6P2EsXEsWUDAwXF07dkiot29yYisFMzWDog33FkSQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RIBBhXwOmBpjd0oESGnVNdXwUuumQRPltVptFmQgpgM=;
- b=jGJWpnG7tCveeuQTlX0TAL44GmDoTcPT7EZ9Z+Fg1Skv/uuB2C8yN0fmL4Oa+NBRiHGr1J6tYScHBb5zG3IMDcmIADnL5ghKh6yeMQvxrbZE1b8MxDUv6f9gq/jlVJBfYfUbcI/xYibj5Dw1GElH+TaH2CVsRFN3g+3ih0WKmbfR85uM1i95E3uJmuVHvDfB+Xsxqbpjs32KjHR5UfuIxt+snkIYajNEsoDW1jYqAfNqu0qDSgMamTEjR3ydH1HATOCPRj/Ju3aAeXB5W9J8hXBi6ONeT0S/QNShE57Wq6lQ6Oz1GIhGeEaUaZiObPO9s/WnUSsIkn/CkT1DwXu+eA==
+ bh=Fgg9cHMriHhGOg+Y24vzMOHf2dI+HJEpVRu9jm6g36M=;
+ b=YuxE/S/qfknDaPPUeMcKFGDodVIOCh+DpLVY7+gOVCqVfS3qpSt6KB/8JFDRDu0d3jv350KAxxVHMbEmKkNed8TreU+NaIt8yJUetHcjcqwF/RtmJBc45T1vJZeRowCk/eWwDDeMBoUVKwin9Cbxvvp1sTX/7G8K6+eK4ipYJPiuNZG+I2BEl5bvWSI6ffIcR6u6yau1e+XFpoUM+kNFDB2tQJFHb3yXmetec8bG6BsM1xGDrJIsU1sy1sJIh8MOneu3SEsTZ5CwcWqbkNaJ/UnXOq8BzdPufmnO7RmBcVsR3BnIGbVpIYrW2NBw/iLUToHoBjNHQx64AOWUYrK0qg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
+ smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
+ dkim=pass header.d=epam.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RIBBhXwOmBpjd0oESGnVNdXwUuumQRPltVptFmQgpgM=;
- b=eUnMXmILPLxCkxsRXG/5rsAE/af6KPDDH4yP6pEJRKAnXfATkPAviAvsyglAYy0pojcOByo4Ebm3QwveSYY+kV26zNSPTSeHxE0d0uNlgC9weGiO6P9IgQxOcKyxKCsYPB779tMkUlru9fOetLplkL/i6g+/AxFVjKdG5gT2NDc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-Message-ID: <528573a9-cae8-47f9-8d10-bd81d0b520bd@citrix.com>
-Date: Thu, 10 Dec 2026 16:13:03 +0000
-User-Agent: Mozilla Thunderbird
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger.pau@amd.com>
-Subject: Re: [PATCH] x86emul: add feature check to RDTSCP emulation
-To: Jan Beulich <jbeulich@suse.com>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-References: <51badc64-cee5-49a7-b0dc-bccd06dee594@suse.com>
-Content-Language: en-GB
-From: Andrew Cooper <andrew.cooper3@citrix.com>
-Autocrypt: addr=andrew.cooper3@citrix.com; keydata=
- xsFNBFLhNn8BEADVhE+Hb8i0GV6mihnnr/uiQQdPF8kUoFzCOPXkf7jQ5sLYeJa0cQi6Penp
- VtiFYznTairnVsN5J+ujSTIb+OlMSJUWV4opS7WVNnxHbFTPYZVQ3erv7NKc2iVizCRZ2Kxn
- srM1oPXWRic8BIAdYOKOloF2300SL/bIpeD+x7h3w9B/qez7nOin5NzkxgFoaUeIal12pXSR
- Q354FKFoy6Vh96gc4VRqte3jw8mPuJQpfws+Pb+swvSf/i1q1+1I4jsRQQh2m6OTADHIqg2E
- ofTYAEh7R5HfPx0EXoEDMdRjOeKn8+vvkAwhviWXTHlG3R1QkbE5M/oywnZ83udJmi+lxjJ5
- YhQ5IzomvJ16H0Bq+TLyVLO/VRksp1VR9HxCzItLNCS8PdpYYz5TC204ViycobYU65WMpzWe
- LFAGn8jSS25XIpqv0Y9k87dLbctKKA14Ifw2kq5OIVu2FuX+3i446JOa2vpCI9GcjCzi3oHV
- e00bzYiHMIl0FICrNJU0Kjho8pdo0m2uxkn6SYEpogAy9pnatUlO+erL4LqFUO7GXSdBRbw5
- gNt25XTLdSFuZtMxkY3tq8MFss5QnjhehCVPEpE6y9ZjI4XB8ad1G4oBHVGK5LMsvg22PfMJ
- ISWFSHoF/B5+lHkCKWkFxZ0gZn33ju5n6/FOdEx4B8cMJt+cWwARAQABzSlBbmRyZXcgQ29v
- cGVyIDxhbmRyZXcuY29vcGVyM0BjaXRyaXguY29tPsLBegQTAQgAJAIbAwULCQgHAwUVCgkI
- CwUWAgMBAAIeAQIXgAUCWKD95wIZAQAKCRBlw/kGpdefoHbdD/9AIoR3k6fKl+RFiFpyAhvO
- 59ttDFI7nIAnlYngev2XUR3acFElJATHSDO0ju+hqWqAb8kVijXLops0gOfqt3VPZq9cuHlh
- IMDquatGLzAadfFx2eQYIYT+FYuMoPZy/aTUazmJIDVxP7L383grjIkn+7tAv+qeDfE+txL4
- SAm1UHNvmdfgL2/lcmL3xRh7sub3nJilM93RWX1Pe5LBSDXO45uzCGEdst6uSlzYR/MEr+5Z
- JQQ32JV64zwvf/aKaagSQSQMYNX9JFgfZ3TKWC1KJQbX5ssoX/5hNLqxMcZV3TN7kU8I3kjK
- mPec9+1nECOjjJSO/h4P0sBZyIUGfguwzhEeGf4sMCuSEM4xjCnwiBwftR17sr0spYcOpqET
- ZGcAmyYcNjy6CYadNCnfR40vhhWuCfNCBzWnUW0lFoo12wb0YnzoOLjvfD6OL3JjIUJNOmJy
- RCsJ5IA/Iz33RhSVRmROu+TztwuThClw63g7+hoyewv7BemKyuU6FTVhjjW+XUWmS/FzknSi
- dAG+insr0746cTPpSkGl3KAXeWDGJzve7/SBBfyznWCMGaf8E2P1oOdIZRxHgWj0zNr1+ooF
- /PzgLPiCI4OMUttTlEKChgbUTQ+5o0P080JojqfXwbPAyumbaYcQNiH1/xYbJdOFSiBv9rpt
- TQTBLzDKXok86M7BTQRS4TZ/ARAAkgqudHsp+hd82UVkvgnlqZjzz2vyrYfz7bkPtXaGb9H4
- Rfo7mQsEQavEBdWWjbga6eMnDqtu+FC+qeTGYebToxEyp2lKDSoAsvt8w82tIlP/EbmRbDVn
- 7bhjBlfRcFjVYw8uVDPptT0TV47vpoCVkTwcyb6OltJrvg/QzV9f07DJswuda1JH3/qvYu0p
- vjPnYvCq4NsqY2XSdAJ02HrdYPFtNyPEntu1n1KK+gJrstjtw7KsZ4ygXYrsm/oCBiVW/OgU
- g/XIlGErkrxe4vQvJyVwg6YH653YTX5hLLUEL1NS4TCo47RP+wi6y+TnuAL36UtK/uFyEuPy
- wwrDVcC4cIFhYSfsO0BumEI65yu7a8aHbGfq2lW251UcoU48Z27ZUUZd2Dr6O/n8poQHbaTd
- 6bJJSjzGGHZVbRP9UQ3lkmkmc0+XCHmj5WhwNNYjgbbmML7y0fsJT5RgvefAIFfHBg7fTY/i
- kBEimoUsTEQz+N4hbKwo1hULfVxDJStE4sbPhjbsPCrlXf6W9CxSyQ0qmZ2bXsLQYRj2xqd1
- bpA+1o1j2N4/au1R/uSiUFjewJdT/LX1EklKDcQwpk06Af/N7VZtSfEJeRV04unbsKVXWZAk
- uAJyDDKN99ziC0Wz5kcPyVD1HNf8bgaqGDzrv3TfYjwqayRFcMf7xJaL9xXedMcAEQEAAcLB
- XwQYAQgACQUCUuE2fwIbDAAKCRBlw/kGpdefoG4XEACD1Qf/er8EA7g23HMxYWd3FXHThrVQ
- HgiGdk5Yh632vjOm9L4sd/GCEACVQKjsu98e8o3ysitFlznEns5EAAXEbITrgKWXDDUWGYxd
- pnjj2u+GkVdsOAGk0kxczX6s+VRBhpbBI2PWnOsRJgU2n10PZ3mZD4Xu9kU2IXYmuW+e5KCA
- vTArRUdCrAtIa1k01sPipPPw6dfxx2e5asy21YOytzxuWFfJTGnVxZZSCyLUO83sh6OZhJkk
- b9rxL9wPmpN/t2IPaEKoAc0FTQZS36wAMOXkBh24PQ9gaLJvfPKpNzGD8XWR5HHF0NLIJhgg
- 4ZlEXQ2fVp3XrtocHqhu4UZR4koCijgB8sB7Tb0GCpwK+C4UePdFLfhKyRdSXuvY3AHJd4CP
- 4JzW0Bzq/WXY3XMOzUTYApGQpnUpdOmuQSfpV9MQO+/jo7r6yPbxT7CwRS5dcQPzUiuHLK9i
- nvjREdh84qycnx0/6dDroYhp0DFv4udxuAvt1h4wGwTPRQZerSm4xaYegEFusyhbZrI0U9tJ
- B8WrhBLXDiYlyJT6zOV2yZFuW47VrLsjYnHwn27hmxTC/7tvG3euCklmkn9Sl9IAKFu29RSo
- d5bD8kMSCYsTqtTfT6W4A3qHGvIDta3ptLYpIAOD2sY3GYq2nf3Bbzx81wZK14JdDDHUX2Rs
- 6+ahAA==
-In-Reply-To: <51badc64-cee5-49a7-b0dc-bccd06dee594@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: PA7P264CA0286.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:102:370::13) To CH8PR03MB8275.namprd03.prod.outlook.com
- (2603:10b6:610:2b9::7)
+ bh=Fgg9cHMriHhGOg+Y24vzMOHf2dI+HJEpVRu9jm6g36M=;
+ b=pzel/La7WXLjwwuLc3pw/2KQY5difJ7lJ3CvyPS8oELosZILa8HSF3W6VDrVECKZPn/72k3UGZ7e2tRGLIM5Je7Epngom6/W9JiFFFx76KT6CX0pwBO9WtQZpi4rRxMjLTdJ7CwKAnQcVeAXqkl5L/Rc/RlGvqesLk4pYnD8j9DZPY10uDbx+BQjTC7NzIH/hSY4GUKPT1i/w5jPfLwuB5Pl5QODu9YgqkQ75M26eB7vSrZK6z72irPBY/VLdjAjjHHGPym9Qf/37rU3Y45UUh6jEqgrG90oxhqroMfEwkMM9aOBHFYQH28oq64vIyOkfMKTPDZMfOfS2zobsdB7fA==
+From: Oleksii Moisieiev <Oleksii_Moisieiev@epam.com>
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+CC: Andrew Cooper <andrew.cooper3@citrix.com>, Anthony PERARD
+	<anthony.perard@vates.tech>, Bertrand Marquis <bertrand.marquis@arm.com>,
+	George Dunlap <gwd@xenproject.org>, Jan Beulich <jbeulich@suse.com>, Juergen
+ Gross <jgross@suse.com>, Julien Grall <julien@xen.org>, "michal.orzel |
+ Guest" <michal.orzel@amd.com>, Nick Rosbrook <enr0n@ubuntu.com>, Oleksii
+ Moisieiev <Oleksii_Moisieiev@epam.com>, =?iso-8859-1?Q?Roger_Pau_Monn=E9?=
+	<roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>,
+	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Subject: [PATCH v17 3/6] lib/arm: Add I/O memory copy helpers
+Thread-Topic: [PATCH v17 3/6] lib/arm: Add I/O memory copy helpers
+Thread-Index: AQHdiMIEMN9q4nPr3EaPUTtnBO1/JA==
+Date: Thu, 10 Dec 2026 16:17:57 +0000
+Message-ID:
+ <7b11ad82040116985f170fbe8bf2132263a25a81.1796919361.git.oleksii_moisieiev@epam.com>
+References: <cover.1796919361.git.oleksii_moisieiev@epam.com>
+In-Reply-To: <cover.1796919361.git.oleksii_moisieiev@epam.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=epam.com;
+x-ms-traffictypediagnostic: GVXPR03MB11113:EE_|VI1PR0301MB6654:EE_
+x-ms-publictraffictype: Email
+client-request-id: 5b239d67-aa57-43b2-ad0b-b820f13cd820
+request-id: 1e5cabcb-6783-489b-0c5f-08df56d92703
+x-ms-office365-filtering-correlation-id: 1e5cabcb-6783-489b-0c5f-08df56d92703
+x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|376014|7416014|1800799024|23010399003|18002099003|22082099003|38070700021|260925022911599003|10067099003|260925021311599003|260925021911599003|261022115727099003|261022075727099003|261022113327099003|261021133027099003|261022105027099003|261021135927099003|261009223027099003|261021130227099003|261102123227099003|261021121427099003|261021123027099003|261026121527099003|261026135527099003|261026140227099003|261026130827099003|261028144727099003|11063799006|56012099006|3023799007;
+x-microsoft-antispam-message-info:
+ vgIClVKoQYVctin9cHL8ub7X86P47/6WT044b6+3X8NBWtw1zkXmmVg63tQM4vcKEC7g5iBRb2QMkXRJHWX6hYxtd11UZJ3sOW7NIL8wJuM2zz775t4ZnfraL0Bdem19bTcclOJKtjqflznS27kSS5hqRhnCqre0uKMB6AfS4Gp9Hd8BtD4xdg7BNIPX26W/Wl9/JM69yI58ia4d8nWylvJ2VQM06HZWMQIDZ+mk5rK35a53IwI1C6M6WhxPSrcLaqLCvZVNZe6MAD0+39agsvV7t7oH1spTx8w5b6AWitJPAppU+Ac447PzE8eLDKXTa8JE5T8mntBAfCahOVwYiAtKtEowgPUCqYo76KJOjb6Wt6Q9kYZReGnyylD9pS01FuSKeVB9hEDd1jVYbDBjvv3cUG6CZrxlYGNq4gg4xXDkrU+JbmNjkpQn4bNy7/E/0E8kT9xp0UYwr0VmWNRd6j094hvVrPymo5Y5S1SPBo/amZfOkUwrEwiMe0w9HHONeBViNG/AZPYxx5ph8UJMx173ZTbdDmY/gDRG0bq9vr+7I47TsPzDHAepUjhercRVfDaL81xBqSbyCKVmgBkYVbSBKGi3WV+O9PWUpOedjRP22p5kKy+I+PYNB9xHivCtzVPR+eGaPnJ+oTA4tFpri6GUeW9+CnH8w4zDC2zTCrq13R4cdz7LUv6uifFHRK/CKH6n58zrKBqoEHL1wsH/QP2t5Q1MiNJ7h6+WFEa3Wkg=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(1800799024)(23010399003)(18002099003)(22082099003)(38070700021)(260925022911599003)(10067099003)(260925021311599003)(260925021911599003)(261022115727099003)(261022075727099003)(261022113327099003)(261021133027099003)(261022105027099003)(261021135927099003)(261009223027099003)(261021130227099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026135527099003)(261026140227099003)(261026130827099003)(261028144727099003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?FB+BRlOWHdMqI0uYUhbTJMq7cF6iy+a6QlP2cX2RR/xdJ11AQZfT6A1gAI?=
+ =?iso-8859-1?Q?j1xvbhe7TMGoMmyxDQz+ajBrwUqHlLaqPc04rMuCmo/kL0WnvToMA4MbuS?=
+ =?iso-8859-1?Q?BZD37oGFm3/NWT8JS8eSMyQVlNEutmZoKljY5fvsDszg1gfISSAYx/aH0X?=
+ =?iso-8859-1?Q?C8nvcSYba5an0gB6bFY+jHlO3cB2UECaIIbnBE2SMBcrydINGU3Fd5Ckuk?=
+ =?iso-8859-1?Q?BOhF34+imA7hO2xO9etAT9Qbt6qZS2j7LWYOGGAudljt3dYK8rKSAnDud6?=
+ =?iso-8859-1?Q?n6gqLJL9x2h8RyyRwGdgLRjJrttDanUSbTr0ghOKHP1XqeLYhJgr42u/2h?=
+ =?iso-8859-1?Q?rFT2ClA/mwYHJnlqa65hCJNONuTtHMyCMPbaSG0G4H65Jx6E2pUFCWto0S?=
+ =?iso-8859-1?Q?T0s7FBhkvbUfREbuZ3JcCKAhmdJBttZYL6HNg4KBqjdJ+qHQblUOJxXlV+?=
+ =?iso-8859-1?Q?Gbq84HPYw8FTK3c2tPJMjR1Qp8MKnuU1bhmkPQJSkNkwIfHutgkIC4WipI?=
+ =?iso-8859-1?Q?FKWJTQz7d/2MAyC/eha4iYdGpJL4Ul7pN5x4X27+ziUatDECuHQgDe/wIl?=
+ =?iso-8859-1?Q?5bP2aeeKCO2U6Vo1jn97xFwL1xeM4rsey7uxsecBQCc4yIvazI8R/24DTh?=
+ =?iso-8859-1?Q?NBYRDtRrjgd+HF18CScC3sjZRtBQgOQO2Gy/mH4KZwKdqxtzOQCviPaO1Y?=
+ =?iso-8859-1?Q?DmX001p0MEGJom6+g1v6DUV5dRrZUEe9GM1yUETBzmfV7R1bmzkFylNXz3?=
+ =?iso-8859-1?Q?LeCaCrqw6q3LUB6Ed9SGUoYHpXjfjiU3vjCMDat3bhZBpQEjYUfezc72eO?=
+ =?iso-8859-1?Q?krvAySiAhIW9rqZceYhBd0AVlcJ3e7/QfRqQNweGnsS0oCrYFt3Pf/nfm5?=
+ =?iso-8859-1?Q?lR+Yc841KRDq6izaWeVxGUUeZrQw/p/uLgSkYeDZHyNuxLnp3m6mMzUd10?=
+ =?iso-8859-1?Q?+raxeazHXZfj8YU6O8r/b7k8TO9hGiu8/v0VnwSdkJ5zV/v19p/PxLzb0Y?=
+ =?iso-8859-1?Q?7vypBj/U/9lw0ln+h4GhXOvHsiWAluKNIm8nTNasSYVaV/sNALPJrPX2e2?=
+ =?iso-8859-1?Q?qxXzudj4AwBlz+FRkkc3KFvvQXGeRzVmLRnthwuBoFI9PD7seylRarcZeX?=
+ =?iso-8859-1?Q?Vntf9g+r99zAZSBxJbSo6BheTHC23/JHuZ472d8GJg/nN34vTNfavYhTQf?=
+ =?iso-8859-1?Q?Vf+qWu958b0Y9QoPYkofksF/A+eKB0esoIL+tnlvp8SNAyGa/RP5YVfF95?=
+ =?iso-8859-1?Q?nFpg5zhh+cGCUdQf6KelovzFCF/PW/tzpi0Yh8bGLB1n5EVTQJSe7MvMYo?=
+ =?iso-8859-1?Q?Pp0hjX0HvEYarey/3mPQx8ZVgVeydqiaQ2my1GhWa8Utr0RAgkyh7NIkOo?=
+ =?iso-8859-1?Q?aNgK0WZuIGw8Hsw10xV+akvWoc/wj5ojnIquNDid6+70jkWRXkiESlIeRZ?=
+ =?iso-8859-1?Q?sQ3kSxOvYaFg/s31GLnSjhz3zfS4rb+nuqXe9BvhGXuhxf+6irNr0Ay4T6?=
+ =?iso-8859-1?Q?KUXlylrB5u+037r9uxz+9Ek0Bm9mDS3w/mNBoTT9BF3kQ9KQLcCiX/yAGT?=
+ =?iso-8859-1?Q?LbwcCoyoCP/iVGiisOejRomuL8f8AR1BCM91agC1GosYSOHrs0tHaIY6US?=
+ =?iso-8859-1?Q?maaK6gJP2wvsdQbvS/W+SyxJK77APnt6phkVDfuCENSCgpwo1vaZ/Mlfuk?=
+ =?iso-8859-1?Q?Ag8pplTqdJMaKKkt16TvedDnZh1hNvSOJh5XWnYhtHwPaf4gVZjVXet9C4?=
+ =?iso-8859-1?Q?0P+UevNkcP9/FZ0YavKwLEdrWF0+2Ko3MN5WVR7S9EEDs8N3YuUrBzAwyk?=
+ =?iso-8859-1?Q?H5vdVgZEQ4fSI7cUnw2yt8+U9+VBTus=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH8PR03MB8275:EE_|LY0PR03MB558401:EE_
-X-MS-Office365-Filtering-Correlation-Id: cd81efb8-da55-4a9e-10a9-08df56d87a58
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|22082099003|18002099003|3023799007|10067099003|56012099006|261022075727099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	4DeGjGOa8AFVIzAInFJIpQFWuzChf3d7IgnW9JKruYc8NDSjBfmHTHlJVOpfwR3FKPsLg1hVExFzxBkTnHwDBg9UI9l0ikoUtudyYzZhZvZQgKOWd3Mt7W/LTmPyfUbhTL5b8dmWD14AiW/O60D02d6asYnxqPXC49VsaURCExM/9bxlwQARrzG6Ob/yl7wFilWnw9LVDbwAKJeoFfqhP0HUYeiSryx9dn4j1ygVBHqfTZ0B8/JrmPJ+wzquMn+4cbJsP4UDIOdpqdeJuihIiawe4i+y9bytl0YKOx0NtFU2Wgn2uWrTUCoyGq7XrDiwCb8L41ApQpTMEr6fB7jfuURK6SVtJvWO7o7GWWGOjQLQ9trZFu7QE01PyQ1hgmb/MiW0JQHzjPRYFRChzkfgd4/bubicPzQmYbV0NUXLdVjlYDHR/16rJZugyMO1IwObT5vNVkWhIXF/dZ6OXeTrm4ROus3GPqPxQ6cM3XDHZmHp8CXwtwDTThfV3Uhn93fm6lwk13PJI1y8z/T1FdSAqrrw9kD4vKH2gUnK5/1RTj4VV82y6Z5RMsxvBCAtmeOjJ7aA3ie5LbhBrYD03rJqMK12mm16d9/rDnYvxuGCzheKK1lz6Q5hYkOqGW38RlobtrnC37OjZ4ih5StQ89UJ1jvjyy3ltO+NjRpbZlKZ5wE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR03MB8275.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UW9IdEFuVkhkZWtNTGFmMFhyR2pSZ1NiY1ZHb0FTd09MWVhSVWdWYjVSOGhK?=
- =?utf-8?B?S0FkRGZBMXJCYXdta0RsRjc5bG02WDU1dXA3K2FOZUZRTWZIaWF5YU5JbHBn?=
- =?utf-8?B?ZTh1ZW1sMndGMGVBR3Q5SGJyYTRvM1BsWDUyVDB1TjNHd1o0WHlydW02dnRi?=
- =?utf-8?B?ckVGUS9hWjZLVDdPd21XUzd2ZW5ncWFad3llUHozM3lpM2hWNE5UZHNvZjFm?=
- =?utf-8?B?Rm9aWkY3a0tOV05JNVAyVFdiQWdzQjJYdGNFNkVvd1Q2bTc4MEREOUU1cVI0?=
- =?utf-8?B?Zk9SeERZQnpvVFJmNEh5OS96MFdKWDhsM0ZnM09CNTM3cUlWQWVoWk1VZjRN?=
- =?utf-8?B?S1dlSFZOeldEek5leSt3QngzLzFRemVkNGcxekZlb2wyM0R3RzFpQ0xJZlR4?=
- =?utf-8?B?ZkZiaDNCMDErUXNMcnBMSnhVbTErOUxLWnloRUc3L2lzdFBKRmp4Q1FEcEtn?=
- =?utf-8?B?cmFjZGZ5YlgzVnIrbkwvaEZMMUlIV013VzFvWWpSR2dJYjJpcmZZQUdUZ2N5?=
- =?utf-8?B?SUtwRXRwZG1EQlhHUkoxL1FxbWdiaG1hZFduNmRPcloyL0I3cURTejFtOXpj?=
- =?utf-8?B?a1oxRFF5bzFNbE53TWpVU0VPWVFYTGZtUksyQ0RNdXd1eVd2RWhJQVhFOXE3?=
- =?utf-8?B?KzdzSmdZczhIakMzRnFCN0NIT1RTcnFLeUwvMWw1MGYxVVoyRnBjVXhqZVdM?=
- =?utf-8?B?UVBBeGg5blNNV3dzczBuSHdneGQyNkp5cXRqMjkwejhyUk9BK2wrUGdpVTdN?=
- =?utf-8?B?a3lLZVlqdGVQZXBHSExTQ3U1cnplTjJTR0daQWVhUFE5dGVHditVUFdZRXAx?=
- =?utf-8?B?eldrQlM5MGJVS1N5ZkxTVm5hc0o3QjZCMk56V3ErUjlQK1FrSmFwZVVvM1ZY?=
- =?utf-8?B?RUZEb3BGclp2bGtndUJodTFJY2E2VjQrdExiWWZ0eVF6ZG91N1hKcnVrOUVs?=
- =?utf-8?B?RFovcnYwWE1xMU9JTWNJNFZEbEdWbUc4R2ZiYURuSFFmcVNhNHpTS3IrcGVI?=
- =?utf-8?B?SjZsSEdPSmwrNVUvK0RnbVN5NmcrNzZHM0F3K2tQY3hRVjZGTVJ5SVptd2s2?=
- =?utf-8?B?b1ExUTlEM0lyUUo4dHUzQkVPeGw5cXRJaGJQR2EwcHlhdlhTeFAyaDkxVk5I?=
- =?utf-8?B?T25TU0VQNEJoeHIydENvZFlMNnNDTlNrNy8rMXRyK0hsSlNSSmhhREF4TEV0?=
- =?utf-8?B?SWRlL2JVdVlaMFl4UVJDSWxzYXkvWnlHWVFQalpDaTVPYVdVVHQ2ajhEdWIw?=
- =?utf-8?B?ZDllaEI2RXk4Q3NtU3NWa1drYk5OTjkvMmhIRG9Zd0Z3L1IwLytyOFVkMVdm?=
- =?utf-8?B?VXQzN1YxZjNNVWlMZkNwc25BbUUvRHBwZnNoQnVsTWROVS9IVmxQT1NwWG9Q?=
- =?utf-8?B?enF1WmF3Z2NEYTl4UytaUTlZOC96RDQ4SFdWRDFvQkp5T0Z2eXRBaDVJa0Jn?=
- =?utf-8?B?TW1BYkNiOElMdjhuay9GRlR1eU1yT2JIKzVRSFgyS0RMd0ZTa0I2ZFZaTFBD?=
- =?utf-8?B?NW9QdUhTYzQydXRuQmNydnFhQzRqbkhqcVJHUS9tSjRZa2NqSVhIaGEwcU0r?=
- =?utf-8?B?UFJ3TVJYMFVSRG95b2dXNzJwM2RKQmJmOGZCMlRNS29HT1NydGF0dEExS0pZ?=
- =?utf-8?B?d1JZb3grVC80TmRQdCsxdC85Nk9MM2tHV0FTWEpYbUJONjQyVzhZZno2WVNQ?=
- =?utf-8?B?SWd6QWlFUWVIUXdwRjdCVytQZ1V4MTZKdzBxNHJmZUNiVXZnNytyaXY5UWJG?=
- =?utf-8?B?VUpYRHcyR3V0M1JYZytNNW5mV21oZUdVb0JxY1ZyYTdweURrZGgxOVRhdlpp?=
- =?utf-8?B?NlF5MmVjenpBQ1pqbEIxTjR1OXFISDdlQTdBQmhTUkl6a0tHK0F5eVpoTVB2?=
- =?utf-8?B?RzZkYXhROFpNOTlMcW9IYmdUY2Z5WlpYOVJLMGZMTldCUHQ4eVpuWWZNUnNX?=
- =?utf-8?B?eVR0QWUyV3J3STNSUjREZ3pESE03dUY1SnZQUUFjMjhwQ3Evak5GZlR2QUZr?=
- =?utf-8?B?dlF5bTRLUjBDUEoyeG1DOERmaVNiUXdhUEhGRlRwVC8vczRKTDNoeDFOa2F6?=
- =?utf-8?B?Sjl4d2g5NWpqYVFtUURpd080SHlBQ1NFMnRkalBkb1hTaytXZE1hOGdpMXF2?=
- =?utf-8?B?NitsbEpvYUFBOXl5bG9sem5RRDFzMllHazE5Ni9FM2YzcVlGT2hSYkhwbmE4?=
- =?utf-8?B?K3Q4Qm9mRmJ5WUhoVGRJOExtcGNxUDlyVTFDZ3kwbVd5YSsrcE42cXhsaXBs?=
- =?utf-8?B?cHdRcWw3cjg0bnNqTG9XeWROdjdvb0FEeHk3SmxQeVZGZ1prSHhOb0xZdy9J?=
- =?utf-8?B?MjcwemxwSm9Lc0IvYW1HK2NKU3ZxRW45aEtvQ3l2TElxTnFRSlFldz09?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cd81efb8-da55-4a9e-10a9-08df56d87a58
-X-MS-Exchange-CrossTenant-AuthSource: CH8PR03MB8275.namprd03.prod.outlook.com
+X-OriginatorOrg: epam.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:13:07.6229
+X-MS-Exchange-CrossTenant-AuthSource: GVXPR03MB11113.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e5cabcb-6783-489b-0c5f-08df56d92703
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 16:17:57.1755
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aR8gdzAtMksn9y9QR4SZe6F/WsTlhAcFvf9h9P3RmvIkJrtlkTwAc5gITH91kx6U57xujU5/XopXgHoFrZC4X2PTOMlzFZwphjE5+wKeh1g=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR03MB558401
-X-purgate-ID: tlsNG-42698a/1796919191-182F49EA-61D95F79/0/0
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: aKfn4bmEixW7B9kXDBuofq+47Hk0V8ggb59qT/q+87FjFNjg31cx6uq3jyRBpx68KAm81rNnHV0M4fgqLbWevfj5Ifs3IhyEKA86djNKfSU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR0301MB6654
+X-purgate-ID: tlsNG-33051d/1796919480-76AF94E9-E33E66E0/0/0
 X-purgate-type: clean
-X-purgate-size: 268
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-purgate-size: 10172
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/12/2026 1:59 pm, Jan Beulich wrote:
-> Fixes: ea817bcbf516 ("x86_emulate: Emulate RDTSCP instruction")
-> Reported-by: Roger Pau Monné <roger.pau@amd.com>
-> Signed-off-by: Jan Beulich <jbeulich@suse.com>
+Introduce memcpy_fromio() and memcpy_toio() helpers to copy between
+regular memory and a memory-like I/O region on Arm. The generic
+prototypes live in io.h so other architectures can provide their own
+implementations.
 
-Acked-by: Andrew Cooper <andrew.cooper3@citrix.com>
+The helpers copy a byte sequence: byte accesses are used until the I/O
+pointer is 32-bit aligned and for the trailing count % 4 bytes, the
+aligned bulk uses 32-bit accesses. Only the I/O pointer is aligned, the
+regular memory side is accessed through get_unaligned_le32() /
+put_unaligned_le32(), so the access widths issued on the I/O side do not
+depend on the alignment of the memory buffer. These _le32 helpers pair
+with readl()/writel(), which are little endian accessors, hence the byte
+sequence is preserved on either CPU endianness.
+
+The constraints on the I/O region are documented next to the
+declarations in xen/io.h, the arch-specific access pattern next to the
+implementation.
+
+Signed-off-by: Oleksii Moisieiev <oleksii_moisieiev@epam.com>
+Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+---
+
+(no changes since v13)
+
+Changes in v13:
+- memcpy_{from,to}io(): align only the I/O pointer and access the
+  regular memory side through get_unaligned_le32()/put_unaligned_le32().
+- document the contract of the helpers in xen/io.h
+- reword the Arm implementation notes to state the concrete access
+  pattern
+- drop the incorrect claim about avoiding endianness conversion from the
+  commit message; note instead that the _le32 helpers pair with
+  readl()/writel() so the byte sequence is preserved on either endianness
+
+Changes in v12:
+- Add missed R-B
+- correct the Emacs footer of both files, which asked for 8 column
+tab indentation while the code is in 4 column Xen style
+
+Changes in v10:
+- removed extra include in memcpy-{to/from}io.c files
+
+Changes in v9:
+- reword commit description to refer to memcpy_fromio and memcpy_toio
+- ordering obj-y in Makefile
+- rename ALL_LIBS to ARCH_LIBS
+- drop io.h and move definitions to the common header, fix comments to
+be arch neutral
+- update comments for memcpy_{from/to}io implementation
+
+Changes in v8:
+- switched to ordered accessors to address the ordering and barrier
+concerns.
+- updated the documentation to match the implementation and explicitly
+state the supported access sizes and granularity.
+- rename memcpy_* implementation files to memcpu-* to follow naming
+convension
+- fix indentation to match Xen style
+- fix intendation to match Xen style
+- move memcpy-{from/to}io to more convenient library place
+
+Changes in v7:
+- x86 guidance: removed the speculative note; header now just says
+  each arch supplies its own implementation or macro.
+- name spacing: dropped the double-underscore; the helpers are now
+  memcpy_fromio / memcpy_toio. The header also explicitly allows an
+  arch to define these as macros before including it.
+- updated io.c to keep 32-bit transfers safe on arm32
+- moved to __raw_read*/__raw_write* accessors to avoid endianness conversio=
+n.
+- split the helpers into separate compilation units
+
+Changes in v6:
+- sorted objs in Makefile alhabetically
+- added newline at the end of Makefile
+- used uint{N}_t intead of u{N}
+- add comment about why 32 bit IO operations were used
+- updated cast opertaions to avoid dropping constness which is wrong
+- move function definitions to generic place so the could be reused by
+other arch
+- add SPDX tag to io.c
+
+Changes in v5:
+- move memcpy_toio/fromio to the generic place
+
+ xen/arch/arm/Makefile            |  1 +
+ xen/arch/arm/arch.mk             |  1 +
+ xen/arch/arm/lib/Makefile        |  2 ++
+ xen/arch/arm/lib/memcpy-fromio.c | 56 ++++++++++++++++++++++++++++++++
+ xen/arch/arm/lib/memcpy-toio.c   | 56 ++++++++++++++++++++++++++++++++
+ xen/include/xen/io.h             | 25 ++++++++++++++
+ 6 files changed, 141 insertions(+)
+ create mode 100644 xen/arch/arm/lib/Makefile
+ create mode 100644 xen/arch/arm/lib/memcpy-fromio.c
+ create mode 100644 xen/arch/arm/lib/memcpy-toio.c
+
+diff --git a/xen/arch/arm/Makefile b/xen/arch/arm/Makefile
+index cdcec8cd03..ba61f9e5fd 100644
+--- a/xen/arch/arm/Makefile
++++ b/xen/arch/arm/Makefile
+@@ -8,6 +8,7 @@ ifneq ($(CONFIG_NO_PLAT),y)
+ obj-y +=3D platforms/
+ endif
+ obj-y +=3D firmware/
++obj-y +=3D lib/
+ obj-$(CONFIG_TEE) +=3D tee/
+ obj-$(CONFIG_HAS_VPCI) +=3D vpci.o
+=20
+diff --git a/xen/arch/arm/arch.mk b/xen/arch/arm/arch.mk
+index dea8dbd18a..009bb22c45 100644
+--- a/xen/arch/arm/arch.mk
++++ b/xen/arch/arm/arch.mk
+@@ -2,6 +2,7 @@
+ # arm-specific definitions
+=20
+ ARCH_LIBS-y +=3D arch/arm/$(ARCH)/lib/lib.a
++ARCH_LIBS-y +=3D arch/arm/lib/lib.a
+=20
+ $(call cc-options-add,CFLAGS,CC,$(EMBEDDED_EXTRA_CFLAGS))
+ $(call cc-option-add,CFLAGS,CC,-Wnested-externs)
+diff --git a/xen/arch/arm/lib/Makefile b/xen/arch/arm/lib/Makefile
+new file mode 100644
+index 0000000000..07a0d9186c
+--- /dev/null
++++ b/xen/arch/arm/lib/Makefile
+@@ -0,0 +1,2 @@
++lib-y +=3D memcpy-fromio.o
++lib-y +=3D memcpy-toio.o
+diff --git a/xen/arch/arm/lib/memcpy-fromio.c b/xen/arch/arm/lib/memcpy-fro=
+mio.c
+new file mode 100644
+index 0000000000..98339a5cfa
+--- /dev/null
++++ b/xen/arch/arm/lib/memcpy-fromio.c
+@@ -0,0 +1,56 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++#include <xen/io.h>
++#include <xen/unaligned.h>
++
++/*
++ * Arm implementation notes:
++ * - Byte accesses are issued until the I/O pointer is 32-bit aligned and
++ *   for the trailing count % 4 bytes; the aligned bulk uses 32-bit
++ *   accesses. No wider accesses are issued.
++ * - The access widths on the I/O side depend only on the alignment of the
++ *   I/O pointer and on count. The regular memory side is accessed through
++ *   put_unaligned_le32(), so its alignment has no influence on them.
++ * - put_unaligned_le32() pairs with readl(), which is a little endian
++ *   accessor, so the byte sequence is preserved on either CPU endianness.
++ * - The I/O region must be mapped with device attributes; ordering is
++ *   provided by the accessors themselves, no extra barriers are added.
++ */
++
++void memcpy_fromio(void *to, const volatile void __iomem *from,
++                   size_t count)
++{
++    while ( count && !IS_ALIGNED((unsigned long)from, 4) )
++    {
++        *(uint8_t *)to =3D readb(from);
++        from++;
++        to++;
++        count--;
++    }
++
++    while ( count >=3D 4 )
++    {
++        put_unaligned_le32(readl(from), to);
++        from +=3D 4;
++        to +=3D 4;
++        count -=3D 4;
++    }
++
++    while ( count )
++    {
++        *(uint8_t *)to =3D readb(from);
++        from++;
++        to++;
++        count--;
++    }
++}
++
++/*
++ * Local variables:
++ * mode: C
++ * c-file-style: "BSD"
++ * c-basic-offset: 4
++ * tab-width: 4
++ * indent-tabs-mode: nil
++ * End:
++ */
+diff --git a/xen/arch/arm/lib/memcpy-toio.c b/xen/arch/arm/lib/memcpy-toio.=
+c
+new file mode 100644
+index 0000000000..c0be79586d
+--- /dev/null
++++ b/xen/arch/arm/lib/memcpy-toio.c
+@@ -0,0 +1,56 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++
++#include <xen/io.h>
++#include <xen/unaligned.h>
++
++/*
++ * Arm implementation notes:
++ * - Byte accesses are issued until the I/O pointer is 32-bit aligned and
++ *   for the trailing count % 4 bytes; the aligned bulk uses 32-bit
++ *   accesses. No wider accesses are issued.
++ * - The access widths on the I/O side depend only on the alignment of the
++ *   I/O pointer and on count. The regular memory side is accessed through
++ *   get_unaligned_le32(), so its alignment has no influence on them.
++ * - get_unaligned_le32() pairs with writel(), which is a little endian
++ *   accessor, so the byte sequence is preserved on either CPU endianness.
++ * - The I/O region must be mapped with device attributes; ordering is
++ *   provided by the accessors themselves, no extra barriers are added.
++ */
++
++void memcpy_toio(volatile void __iomem *to, const void *from,
++                 size_t count)
++{
++    while ( count && !IS_ALIGNED((unsigned long)to, 4) )
++    {
++        writeb(*(const uint8_t *)from, to);
++        from++;
++        to++;
++        count--;
++    }
++
++    while ( count >=3D 4 )
++    {
++        writel(get_unaligned_le32(from), to);
++        from +=3D 4;
++        to +=3D 4;
++        count -=3D 4;
++    }
++
++    while ( count )
++    {
++        writeb(*(const uint8_t *)from, to);
++        from++;
++        to++;
++        count--;
++    }
++}
++
++/*
++ * Local variables:
++ * mode: C
++ * c-file-style: "BSD"
++ * c-basic-offset: 4
++ * tab-width: 4
++ * indent-tabs-mode: nil
++ * End:
++ */
+diff --git a/xen/include/xen/io.h b/xen/include/xen/io.h
+index 164a20c5d7..0b60be27c1 100644
+--- a/xen/include/xen/io.h
++++ b/xen/include/xen/io.h
+@@ -67,4 +67,29 @@ static inline bool write_mmio(volatile void __iomem *mem=
+, unsigned long data,
+     return true;
+ }
+=20
++/*
++ * Copy a sequence of bytes between regular memory and a memory-like I/O
++ * region, e.g. shared memory placed in RAM or SRAM mapped with device
++ * attributes.
++ *
++ * The I/O region must behave like byte-addressable storage: it has to
++ * accept 8-bit accesses at any byte address and naturally aligned 32-bit
++ * accesses, with plain byte-storage semantics in both cases (no side
++ * effects, no dependency on the access width). An implementation may use
++ * any of these widths, but never wider ones. The helpers are therefore
++ * not suitable for device registers with access-width requirements.
++ *
++ * Neither pointer needs to be aligned. The access widths issued on the
++ * I/O side depend only on the alignment of the I/O pointer and on count,
++ * never on the alignment of the regular memory pointer.
++ *
++ * Implementations are architecture-specific and may impose further
++ * constraints; see the respective arch/<arch>/lib/memcpy-{from,to}io.c
++ * for the exact access pattern.
++ */
++void memcpy_fromio(void *to, const volatile void __iomem *from,
++                   size_t count);
++void memcpy_toio(volatile void __iomem *to, const void *from,
++                 size_t count);
++
+ #endif /* XEN_IO_H */
+--=20
+2.43.0
 
