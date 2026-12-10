@@ -2,48 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C0A606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 03:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB72C606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 07:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=sTs+6Otk
-Received: from list by lists.xenproject.org with outflank-mailman.1520707.1708351 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XmD2Ttef
+Received: from list by lists.xenproject.org with outflank-mailman.1520810.1708360 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbVCe-0008SO-UE; Thu, 10 Dec 2026 03:52:20 +0000
+	id 1xbYQw-0007v0-Nh; Thu, 10 Dec 2026 07:19:18 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1520707.1708351; Thu, 10 Dec 2026 03:52:20 +0000
+Received: by outflank-mailman (output) from mailman id 1520810.1708360; Thu, 10 Dec 2026 07:19:18 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbVCe-0008SH-Qr; Thu, 10 Dec 2026 03:52:20 +0000
-Received: by outflank-mailman (input) for mailman id 1520707;
- Thu, 10 Dec 2026 03:52:19 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xbYQw-0007ut-L9; Thu, 10 Dec 2026 07:19:18 +0000
+Received: by outflank-mailman (input) for mailman id 1520810;
+ Thu, 10 Dec 2026 07:19:17 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <chunjie.zhu@citrix.com>) id 1xbVCd-0008SB-IS
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 03:52:19 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xbYQv-0007un-KC
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 07:19:17 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbVCc-001vor-0A
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 04:52:18 +0100
-Received: from [10.42.69.9] (helo=localhost)
+ id 1xbYQu-001yn6-Tc
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 08:19:16 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <chunjie.zhu@citrix.com>)
- id 6b1a21e4-2eae-0a2a0a5409dd-0a2a4509e442-8
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 04:52:17 +0100
-Received: from [52.101.46.65]
- (helo=CO1PR03CU002.outbound.protection.outlook.com)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <chunjie.zhu@citrix.com>)
- id 6b1a21f0-be1a-0a2a45090019-34652e410d6b-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 04:52:17 +0100
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6) by DS0PR03MB7725.namprd03.prod.outlook.com
- (2603:10b6:8:1f5::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
- 2026 03:52:13 +0000
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 03:52:13 +0000
+ (envelope-from <jbeulich@suse.com>)
+ id 6b1a5266-bab6-0a2a0a5309dd-0a2a4501c86a-40
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 08:19:16 +0100
+Received: from [209.85.128.43] (helo=mail-wm1-f43.google.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b1a5274-5bcc-0a2a45010019-d155802ba59e-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 08:19:16 +0100
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4a9a8d6cea8so5316025e9.1
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 23:19:16 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc20ff327fsm10972075e9.0.2026.12.09.23.19.15
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 09 Dec 2026 23:19:15 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,119 +50,125 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qg+kfNTjdt59/2gTxKVtOVKnSlvsDzpRY1UB29pV9WbIZEVK4oeDkdOWccu+YIhYAGj4MO2EknXqzPaTiYqas5SliWrlTDVJPqTqcKQaim2fSgCRhLCUwwwzCIIgbVQxig17GGNH3+RBuQKHMOSBaZwiCuOcdVqMsr1zSRu8GO8rtm/gKbdYIMPx3LFn1U9rXBhcC5r5Q3i5u3G/R/qmIWme6Su1lOPAv+Wg+3M6as1WnisqRbuZtwNN9Dx4zLoreoUfNbfQLNJg0VY6mVcUfCEXGcMQdqHe7tk7oerImbsLAdm9xRdnqQLq3ORY1Qvavu+kxQPJlbZKDX+2jfeyNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jTT1yr2JNi9UGJvfuNiRQJkHEE+Ee0wI8LtjFnMdNBE=;
- b=RqB0hMa7EA98SsBVagMrF+iOOH3mKFawYIH2FVRiaUWK1e439Sy7ycagVkySnuKb0HbZP/FVjMOkHT3MflsMMoORksmF2pLvsAQpgCY2GAhrhT/IcO0QyNKQAU0s+3DYPWP4YOZ3MBV4uhPIS8RdBohl6O148fsJut6SUydh90JbNONKsfVNadBBNN20R5ap4qnwRz3pHevSIj52hgyZfG0JDbk2q6sXZdVyoBJj42nMRvhOMHT6PQoL5yH787G/XUqgLG69Um0XZHLEUE3NMpPh4jmwfc05OKM7xyAkOlQHepagsFWi1hDaZJA0R1qXq0NySQSROxdFaAOPzgOXRw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jTT1yr2JNi9UGJvfuNiRQJkHEE+Ee0wI8LtjFnMdNBE=;
- b=sTs+6OtkHAXb27rvzYskTLumgYBqvoLI1fev4pLsrD1EcnaQRZxx6HMIklNnxex7cbjZcb4t9ZyiwdTo/4yVSK9M+C4LXIxRKI6Dd5on1PBUQZvMWyAM4Aws73xIZnon+szAFw6IauiQiDpwColB9CnkwZY5hAKm17HC8q6mANA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-From: chunjie.zhu@citrix.com
-To: xen-devel@lists.xenproject.org,
-	Andrew Cooper <andrew.cooper3@citrix.com>
-Cc: teddy.astie@vates.tec,
-	chunjie.zhu@citrix.com,
-	jbeulich@suse.com,
-	roger@xenproject.org,
-	Teddy Astie <teddy.astie@vates.tech>
-Subject: Re: [PATCH] x86/vvmx: Advertise virtual NMI support to L1
-Date: Thu, 10 Dec 2026 11:52:03 +0800
-Message-Id: <20261210035203.466847-1-chunjie.zhu@citrix.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <1796116987.8631fc262581453bbf619ec5b2062170.1a230ea3e5f0004629@vates.tech>
-References: <20261130041047.17741-1-chunjie.zhu@citrix.com> <1796116987.8631fc262581453bbf619ec5b2062170.1a230ea3e5f0004629@vates.tech>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: KL1P15301CA0049.APCP153.PROD.OUTLOOK.COM
- (2603:1096:820:3d::6) To LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796887156; x=1797491956; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i7H4hPFZAn+Pt5xkCghm6DqsKXZqahmSPgryv3GAEPk=;
+        b=XmD2TtefL7aGM2bC+riW+K20drmlOVdIg5WPkFZDxAK3exRoogq5keqHPM3cA8+bwK
+         pCtyztqwFuke/F8foJI/y2llJf4oaMAZQYEGekhqXIpefdhXWXtB32wjWOEuFYpzmFL8
+         mwYJkMHcEdOCMsYVPDrgReia7vXNbmYnOUwmslpnGpWh50PNf9onDZkaHpsV/2k+qLu9
+         Oe8IWKOfoLh7lZLEK2wOce9LO4wbjdn3UjIbVUGNXippXw0r7HPqplDxsRCLgF80RISS
+         0dVZDagygqB7TFZo/TXuu25V7mY81gwIOTM/d2dLt2Y6caYTa1gkRzmrm+e2OWDxMKOi
+         /ILw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796887156; x=1797491956;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i7H4hPFZAn+Pt5xkCghm6DqsKXZqahmSPgryv3GAEPk=;
+        b=eCr70gkqternpTUaHeb7GFspdipqvp/Bsi+IbqMaaz/UsUscKsFXdMjFVGJ3iDe5KE
+         g9/OBa15EnZ19CXRB7pB6dwFQI35inNlzK7niDp7yTHC8nz5jgN6GuMs8xsDmT88zOvO
+         BjmFvKCgfQZ9l79qB5h+/gtBIuUm0Ba3A043RRgfUm+SGM1I3tbSqXu3mmRZh+mT2yRJ
+         SNoT6+PJJJMB1RP82xCTxoVQtd4NBdpUagqxe6McP0230QQxnpe+F+0fUDCBscH41Cho
+         5Whot6BHLuP41LlAhpL2w7ggvpoN9CdKmSSu5TGAnzkwNXx+1oEYVtOckZxQBXto9FCA
+         y0Hg==
+X-Gm-Message-State: APuU4Z/1pr8hCFFcH5m9Ek6+cxG7cNoFfWp1pmg4Tho7Wp1WJlmLGcnN
+	GoCYOcAMUhPYPDaIB1vxUzBwj5DbYnNE2X0g6fLUMRS5L85q3AQ5bsAlJ8kIKogKtg==
+X-Gm-Gg: AZFdTZel95NXOxk6Sb1/CaNDLtGpqC3XLMqyTbQUeVdeQHXZFS1JAifuxGLCJB8tm+t
+	iTYB/zGpwUdXNckKX1NZFlDKANPDhDT3ncYE9o9fkVPGf+We9Eh0G1srXDu8ELgiT3vbUyka4Jd
+	QS7Hk5PH3tFaSiVA4AhtQOOkgfMKuTQmhUFNIT3Uxg5bZaLaDbVaDoVlU40yX/UecMrJVjZPVYz
+	N0EmUgNIMzQseJFV3LwGSfBW3XB/La2leSiEoASkkv75u0w9uo/9awRreyLPhjtwzV6U9XjSDst
+	fEMjAQU7Llpro7YS7qh1kKnmOwk04wxOMvwHaOvauHp0JEUNcoJUYgql3zC+Xdmpkj+P9QUOg3O
+	VtkaXAd5QE45kLusc+xiQWHPaRBxiC/Er1DFjTzNjz7/73D4S6+bO/MNwLo2OI164rwVBzRauGf
+	x8cqvgd+oGsaXpJUDkWPDE9Cfw7ajmDkp7O1vb1eaLZcbdl4m0TCTqgaefJQDfoQPx2pfrKUBGl
+	ETnbZSL61Qd7wAnzO1Jj9W9ZAo/U8pFi3kXIhJsDYJxXGd8is7yUC5ALP51JTS0j2q+dIRhVIl5
+	Xg2g3SgQBbysG+ADvoUvi8KJV5+lrMdvM6kEUYFS1dmBUqD2GYq5O0tn+dRaDrvTLDzxLO7cIlL
+	BC2Jm6U03irkZcfEpEccRmerwrakprCXG9oXYNA==
+X-Received: by 2002:a05:600c:c0d6:b0:4bc:78e:3a81 with SMTP id 5b1f17b1804b1-4bc19d5a37emr25931285e9.3.1796887156085;
+        Wed, 09 Dec 2026 23:19:16 -0800 (PST)
+Message-ID: <1df20d91-2d9b-4e9a-bdc2-2e38ef4cf8e0@suse.com>
+Date: Thu, 10 Dec 2026 08:19:15 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|DS0PR03MB7725:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8f78272f-0301-45d4-e5e4-08df5670f996
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|56012099006|4143699003|11063799006|18002099003|22082099003|10067099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	zkJ/9bL6treX8os1r3RVw0bKEL/dnSrJAEv3Q56zp6f3MjYtIZXWm9W/It6I9Rz5iSvAxCRaYgWMU7xBhdq/KoYkR77/VspsGR6Oo1yhD0/2qw0E253brHzOBJ8GYJAS/SCAx1NqEHidNUBs6eXlH++SA6ZAqYGWCybauuJqgWxB7eb3p6eaEuv2aJtiy8BltLrHs1HHFS9McXzymUyKOf+U9qdJVRphxl4qlEzvhPk/pCAGR1VqmmioL92mzd3Ir+aY+v5wmUU/1wLZLZ0apRy7eqnzNdXGtVQ4OXYQCAntZkdA02QZUFZ3jgzE10D+a1QVkKizdqlvI6+11y4P1JhvnIEuRw5gSZ382DA2npN4TyN12tjoTkfrkF3EGG073vzFYeYflavF4rh2hBKr714X1PCpiow89dgYgBWfxV0KQ1EJy2qTsttE0oEmk9g3G45NFQWiE1TomX4a1go7tXZ539r6j4aBA6+UUWD2Dtb5VPIDbwtRRzUsCEYdAD0DwzMAwVaUBaclD349PEjhx5FvjQ22AyHNVikGwfUK5MCcsvdn5HeIjcTpXlhNKvr71iS/Na5HhSnl5nGoz6LOYGUbhyltSZA5ChlVXIiCTMUonB9c58IZQKsUNSGHf4CTP+GpZSwDNth3rQ3MZNtMFCUH1kA2CPUT1bJJB5oTz9c=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?/SZHPYhUxOkOFmE7MEvme27025JeID9nVrdXfZaORJQfal6rkHL2vGwRoolx?=
- =?us-ascii?Q?GYdR/Hlqc0fM0ihUgriVKnxOrmtLbYVCzMGe2nZAVnWJ2bhBiPlGgwZ5iV9v?=
- =?us-ascii?Q?0oBtVW27CNyFJU+2g8PrIN+DfejKBUu9lakSSDesW/jxt6XmywoO6oFBYvOJ?=
- =?us-ascii?Q?1tPXNATO+Kt8803RPho0Hy7QjYx7gFe6Ml3Df/6z/StSqABEBbgEU+UH3jTE?=
- =?us-ascii?Q?oIL5TTYdJv8yHhJOKjawaoqL9h0QHj8z3GW0gTRfflucdSLkhOonI/r9Dg1l?=
- =?us-ascii?Q?jzOgkAHKrwQIFu3Kmzle+sXh8PoEQuSQpXFqoV4HQS99N8z0E9d6lcPiMNxJ?=
- =?us-ascii?Q?1jxfdqUpJt1HgIM40a79o+p2z2Gkc2flTOH8lgbLumQNGnUUWP5teLw7AD6+?=
- =?us-ascii?Q?NidAGW70R9Kr/3OwBWQn6mMrcT0X5cp4nxWlLrmMN3PrYACi2dZQiIVQVMvY?=
- =?us-ascii?Q?6loQKs9nSxAQ3n16EGEwYOoMf+MwG0DBth1u4U7TDtIdZ/my76PNeCJG/Cnz?=
- =?us-ascii?Q?YMRkUnOseuBhJ6rX1K+uT1y7KI/T74B5Gix64Z4FSr/wyGMEeTy6Qu8+JGaw?=
- =?us-ascii?Q?drfAIc1FtGL+rryAMWULkehN45uJVPBSRfrYiQ+B9A9/aIT7zASWqMMzUb5o?=
- =?us-ascii?Q?XGviiO9WuqqJ9hW/bkMc6EIQWdSBl+V1VZ5dg8FEMcXkL5CcMUIF6HKkyZZ+?=
- =?us-ascii?Q?6JE8wiOVuHfyjPrNd1jlweb/U9UgzfaKZCFr2hKZHxstEm8FJgYnc385Xx+L?=
- =?us-ascii?Q?w2oTkmRRVpQxdR5O33FcO4KzWA2kYdKv1WmmcH8YEOnTQDp0KSTcwU2jpV3u?=
- =?us-ascii?Q?bYvrjqGKbk4WoNb1tOUYjhgC2Au59x+s6zCBRvsOBWsb0yMUyYNwbH4oQTtR?=
- =?us-ascii?Q?QwgBtEwzSDv7Sd9/Khkahv3jcIs9f5MZokoDWtpKpT9j6vb3btkew6ijlzzZ?=
- =?us-ascii?Q?jYm0siWA46z5LoG0SQ6MAVG2POEQP6INE+U4JFgQu2tCEdVoM668K/JKGOHN?=
- =?us-ascii?Q?vO6o1OIjqvifjxcgxLkdWjK1OfjFkfrlEc1zYYVjTjU3o3AXOnpLtL7gOd/2?=
- =?us-ascii?Q?PLv9IBN7K1KryoBitzApaa9CrKr0WrgCsuPAxY+ooXuO6wwV6HKOEFM5/LhX?=
- =?us-ascii?Q?JbrD0VF9sLLLKjXZThawRjAQKfkV7uKFpd++NqFAhjCvW7Y0N6dM0OM1cWxz?=
- =?us-ascii?Q?kWmFgdSjMNHtPgnI/5Wzp8Kg7+7NdLHq+xdZ8FkgHJ1dysm0qgmdAAPS8aIT?=
- =?us-ascii?Q?2kdA6l5zhTo+4RQ3X1BlH/GhM7pd4q3wMEEBfO4dTzURADKZK2dYGxoGZwRo?=
- =?us-ascii?Q?+LGCPCM50AbBL/EviCxIMRSssXLnzWrWUoqnTle9/6doYIRcCof6x7iU7xlU?=
- =?us-ascii?Q?3OetCnLpgbNmzToYz9No2Kcv+xXNyv5JbhCixy5QGtGkWeC9xDetz2PgL1qp?=
- =?us-ascii?Q?oNJ+eGbVLRvQcozqCZ7LiS978bwYDDxNhE0LX1Fw3BaCS+mrjR0paqhY1mcr?=
- =?us-ascii?Q?I4kVrPugCxpE0trkwg6FC9dlbqD9Sa32hie1evkuc+qV/Babz4fxOXachPVU?=
- =?us-ascii?Q?MDsxcWkojvKafau1Klb1RkBECran5iv5V7S4z4vj0d1ASu6jUYzUws1IaGVL?=
- =?us-ascii?Q?/A6JXxTZb10sHoOklDQjT96LajveQTmLxY9qw92qQUV7ZNX99KsuXHlhUwCQ?=
- =?us-ascii?Q?VWA3weosMdPWQIwUXbBl/gD+O9xygHiYwJtBntWLeFlbIkrNxGdMpcEbppDx?=
- =?us-ascii?Q?mO/su9iZ2g=3D=3D?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8f78272f-0301-45d4-e5e4-08df5670f996
-X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 03:52:13.4463
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: D4HNvQtgfSclwZColl9P57A0GCXvJuAP/st0MgTVik0PCMLYjbwOCdonSAB+oEixXyUVGCT46X2tTPk5a4ySlA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR03MB7725
-X-purgate-ID: tlsNG-bad1c0/1796874737-BD8C1034-32E602B5/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] MAINTAINERS: add myself as reviewer for Arm system
+ suspend
+To: Stefano Stabellini <sstabellini@kernel.org>,
+ Mykola Kvach <Mykola_Kvach@epam.com>
+Cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ "michal.orzel | Guest" <michal.orzel@amd.com>, Julien Grall
+ <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>
+References: <cover.1796719824.git.mykola_kvach@epam.com>
+ <a97bd99556695bda273f6b8d6d1ab516d896dd2e.1796719824.git.mykola_kvach@epam.com>
+ <6c6fcb03-0337-e921-cd9a-4804cc527fba@kernel.org>
+Content-Language: en-US
+From: Jan Beulich <jbeulich@suse.com>
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+In-Reply-To: <6c6fcb03-0337-e921-cd9a-4804cc527fba@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-d62444/1796887156-4CB565FD-2FA0E894/0/0
 X-purgate-type: clean
-X-purgate-size: 418
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-purgate-size: 872
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chunjie Zhu <chunjie.zhu@citrix.com>=0D
+On 10.12.2026 01:43, Stefano Stabellini wrote:
+> On Tue, 8 Dec 2026, Mykola Kvach wrote:
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -291,6 +291,16 @@ M:	Rahul Singh <rahul.singh@arm.com>
+>>  S:	Supported
+>>  F:	xen/drivers/passthrough/arm/smmu-v3.c
+>>  
+>> +ARM SYSTEM SUSPEND
+>> +R:	Mykola Kvach <mykola_kvach@epam.com>
+>> +F:	xen/arch/arm/include/asm/suspend.h
+>> +F:	xen/arch/arm/suspend.c
+>> +K:	(host|psci)_system_suspend|HAS_HWDOM_SYSTEM_SUSPEND
+>> +K:	\b(prepare_resume_ctx|hyp_resume|mmu_resumed)\b
+>> +K:	\b(resume_cpu_context|RESUME_CTX_\w+)\b
+>> +K:	\b(gic(v[23](_its)?)?|arm_smmu|ipmmu|scif_uart)_(suspend|resume)
+>> +K:	\b_?ns16550(_delayed)?_(suspend|resume)\b
+> 
+> 
+> I don't mind but this is a bit overengineered :-)
 
-Ping.=0D
-=0D
-This has a Reviewed-by from Teddy.  Could one of the x86 maintainers=0D
-have a look, please?=0D
-=0D
-Andrew, the code is yours, and the commit message still carries a=0D
-placeholder for your Signed-off-by.  Could you confirm that I may use=0D
-it?  Once you do, I'll send a v2 with the placeholder replaced and=0D
-Teddy's Reviewed-by added.=0D
-=0D
+Imo all the K: should really go away, especially if the plan / hope is to
+eventually promote R: to M:.
+
+Jan
 
