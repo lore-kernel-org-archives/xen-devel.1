@@ -2,46 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C00606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 19:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3139B606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 20:55:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=QL6rGKmO
-Received: from list by lists.xenproject.org with outflank-mailman.1522735.1709801 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGLBBlPI
+Received: from list by lists.xenproject.org with outflank-mailman.1522800.1709810 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbjwH-0003t2-GL; Thu, 10 Dec 2026 19:36:25 +0000
+	id 1xblAf-0006j2-UB; Thu, 10 Dec 2026 20:55:21 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1522735.1709801; Thu, 10 Dec 2026 19:36:25 +0000
+Received: by outflank-mailman (output) from mailman id 1522800.1709810; Thu, 10 Dec 2026 20:55:21 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbjwH-0003sv-DQ; Thu, 10 Dec 2026 19:36:25 +0000
-Received: by outflank-mailman (input) for mailman id 1522735;
- Thu, 10 Dec 2026 19:36:24 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xblAf-0006iv-RH; Thu, 10 Dec 2026 20:55:21 +0000
+Received: by outflank-mailman (input) for mailman id 1522800;
+ Thu, 10 Dec 2026 20:55:20 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Mykola_Kvach@epam.com>) id 1xbjwF-0003so-U7
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 19:36:24 +0000
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 1xblAe-0006ip-H6
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 20:55:20 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbjwF-004L84-AM
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 20:36:23 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xblAd-004Lo6-NH
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 21:55:19 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Mykola_Kvach@epam.com>)
- id 6b1aff2f-8faa-0a2a0a5109dd-0a2a450cd1f8-20
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 20:36:23 +0100
-Received: from [40.107.159.120]
- (helo=OSPPR02CU001.outbound.protection.outlook.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Mykola_Kvach@epam.com>)
- id 6b1aff36-f479-0a2a450c0019-286b9f78caef-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 20:36:23 +0100
-Received: from DB3PR0302MB9208.eurprd03.prod.outlook.com
- (2603:10a6:10:430::13) by DU4PR03MB11486.eurprd03.prod.outlook.com with HTTP
- via P2P; Thu, 10 Dec 2026 19:36:20 +0000
-Received: from DB3PR0302MB9208.eurprd03.prod.outlook.com
- ([fe80::f257:38e:c0af:df28]) by DB3PR0302MB9208.eurprd03.prod.outlook.com
- ([fe80::f257:38e:c0af:df28%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 19:36:20 +0000
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 6b1b119c-e002-0a2a0a5209dd-0a2a45069e36-18
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 21:55:19 +0100
+Received: from [209.85.128.51] (helo=mail-wm1-f51.google.com)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 6b1b11b7-195a-0a2a45060019-d1558033a45a-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 21:55:19 +0100
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bc08ef4666so205085e9.0
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 12:55:19 -0800 (PST)
+Received: from bala-Latitude-5580.. ([102.245.4.79])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc28897d95sm6526445e9.9.2026.12.10.12.55.17
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 12:55:18 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,157 +51,126 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OTK7cZc/KIT0bEW7m/gkE4o0nyIHTp+Bgq8Kjg5k8zQtNFZkaJJryTVrZefNXEQqg34MlgI2Umh3qTLyHYDg40YBXfz7LeH9WaO/ytr9ZJBE0g24ZUllaUEZ8C+CX1odtzVbqjJ+1BTq2enfw9jQCOrbofpqH9+bctUh1dvDgog+M7FvVtklvJrm3d6nOqMPqEO2DF/QB4kVTQUYoX6059ujE0xAbnCYUUA0Kjw0z2cRILKqj0PP94Z/gnYZeTQYMs3l46k0f6ofgat1vLIjyM88X8esd42d7TnXgfg33uso61Zh5TkWxrsVqP2c5X4TQ8BgyViO/GgvEe+z1Rr3lw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6CX7774Xoz0PKlfDsm382osC90TV5lo3zD6cl0Yx9yI=;
- b=KlHSXrrY66ohV0I0+2XhfDtpXWBj27m6iATTw5Gfx353nQSVH+4uohFY/chDq/6j3ca7k492G5A33ExCqBFM8/sR/njG4PDFhyHbHJHOjlKlfmUfEwvB0r4j5Gje99BZ+tgP+uHcjhyxoPHnnQSCGtUvvQZsXaeHVWdmQWWYeghb2xO+dx6mR7vEPzlBiW3Efs8EI/QTp73YDlYlK3hJjyOOkem1MQLxFNKEbLPNSf7eRWXEgqpLkc+C/mLjUdlEbXJNnOnPRiTROjTxaDIrFPaFsuHwjfru5+eJ1Nh5GpEwccZZBJr+ekodi4h2+quGnqFjK94FpcKa8yKs6VfaYA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
- dkim=pass header.d=epam.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6CX7774Xoz0PKlfDsm382osC90TV5lo3zD6cl0Yx9yI=;
- b=QL6rGKmO4sx+59suWPTxVu3W/+aXqZHnj1mh0UvObqYxzrFM/EUQoQLW3vteh9HNdqYbNLRg6SgFtnxbgHvnUSR5qdt7kYO2TITrngH8ThzrV/IYTyQk34dPQcukcMGAH/iJkBeWlHblQa0F8UWSSiRk2XCfF7EeLJJUE7ZZlfkjwgSRuxLFfiUAMmscX1jL7W5UPkAtiHL3cQQaFPxxWOvl2irotZy7tk4IPI1bs3eqZBuy/cQRu2v3RQl4DPEktWmpW9CX8PmgU75LLNp4dYYPjpwfnVvWxCxpYGOozC/tcnDz4zQoHoC6Hal4wv1uY6DrC338sauPiZ2NNlb0Tg==
-From: Mykola Kvach <Mykola_Kvach@epam.com>
-To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
-	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, "michal.orzel
- | Guest" <michal.orzel@amd.com>, Volodymyr Babchuk
-	<Volodymyr_Babchuk@epam.com>
-Subject: [PATCH] xen/arm: its: avoid truncating BASER table sizes
-Thread-Topic: [PATCH] xen/arm: its: avoid truncating BASER table sizes
-Thread-Index: AQHdiN270QWn4FPt7kqs2BGStgN1ZA==
-Date: Thu, 10 Dec 2026 19:36:20 +0000
-Message-ID: <20261210193613.410986-1-mykola_kvach@epam.com>
-Accept-Language: en-US, uk-UA
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=epam.com;
-x-ms-traffictypediagnostic: DB3PR0302MB9208:EE_|DU4PR03MB11486:EE_
-x-ms-publictraffictype: Email
-client-request-id: d191be9d-0cf4-4272-bf96-9f439a0c92b9
-request-id: 2868f801-28a6-4f58-01a9-08df56f4de02
-x-ms-office365-filtering-correlation-id: 2868f801-28a6-4f58-01a9-08df56f4de02
-x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|18002099003|38070700021|261021121427099003|261021123027099003|261009223027099003|261022075727099003|10067099003|261102123227099003|261026121527099003|56012099006|11063799006;
-x-microsoft-antispam-message-info:
- w7WSenZA9PBQI08YkYyACGnVeCCvB5NiuiBhoD2QVuKklAX8LU5h/7ldse9FFgSpqxMkXsE4IR0Jsehc6dj/6ydK+e8onZaOjOJb2sVCFlFRwhrnvq7lPoL1n0p6vAuVts0xfmlEktUDZeRVV6/cpZy6niphNHzL4+c5h5b3wIoBY9nOyhTcQ8QXnERB2EHQZvjA8dBl9VyXXpDerqC2Ll9h1Qpp6uJFsVZn8ZGN6SxbEb0SnYd2TAk9tTc8bVSc35Tdcfg5skYjEcj3uAQiAKOcturVtJub3ZN+I+p3jTAG8Mt2nkJD9zXNrkMV9wkb5w4dJv7v4VbZ1hZFW4V8md24vG9Tg3a30DT/499gUXxDqK6JH8YxEOFsngV9otLlf7e2xp17wIjpzP72CQa+ghQxYKzC+agSqBkcSb+/5MsBO24ej0zDIHcA9HeHBsOUZ019f/++GK3oqQbibqtYN2zsuElua7dI/IR1ajsWniC+k+/t8laqmEKogeSTOHQbYN7l755HULFdyv/qDkYBRJJh/uPaTrZcXtJzrjMlTpr54JczAoNrruwDpHhNH0m9qaXQW7nzk39JDEXZZGcAwcMBct7Cv9SrNxdmuTNm9gI2qECTCNbjnjCw5JBnAE/29JVDj4egdf66HHku8vFYuKKss9H2RfIm8gcKvriRYmRYnNBPLA8050E5yDGZj+/1D1zRhdi9jkUWfWKjo6OtLKxEFP6F2jzDCJfc+abnFqc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(18002099003)(38070700021)(261021121427099003)(261021123027099003)(261009223027099003)(261022075727099003)(10067099003)(261102123227099003)(261026121527099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?STBwQVJIOEZkTEIyTUpnLzd5MWJtN3E5MTdjcE1FbDZUTDAvaEdyYjg2MFdj?=
- =?utf-8?B?RTJyVXZ0dGxQcDhDd0N1VFVKVXNtNm1NT0hZZXg4Q1VwbUFaV0wvTFp5Wk92?=
- =?utf-8?B?RDQ0eTVqOHVwVjFTNGZEcnBiY2lsUWpGaU1yM3V3cWFFRlI3OTg1eXIwVm92?=
- =?utf-8?B?OWxmN3dubkNZY0Q4am5sUk1nTzdzbWY4cEFQT3EvbmlIaXJ4djY1aFhjWkQz?=
- =?utf-8?B?RW9oSGlsZjNWN25IWjhLRW9IMGlvZnJXcW9hekhpdGRZV0FSRVQxYXRiMXBw?=
- =?utf-8?B?dlNYenJWeS9HQWprNFRVU3RPQ3JOb0lobUVaSTIySE80N21rYUovSTBZZlZB?=
- =?utf-8?B?d0ZWd0VweUtWMDl2UktxcjhzTXkwaVlZOVdoNDMycE4vS3RvNy9FeVdUZ2ZD?=
- =?utf-8?B?eG04OHVYMW5Sa3hLandGQUpnUnBuaXBSUy9aVFFDemE1WEFxcVJkYjlPOHBh?=
- =?utf-8?B?dTlaWTFUcHZNOVBFdnZjbDN0TEh6VFF4cEZTMFUxaTRJUTVNeHE5RkgvbWRV?=
- =?utf-8?B?ZTBCNlpsS1BFY01vaTgrTmV5aC9IaEI2c0VMVFZYU0ZkV3JUL1pRVjBKTklR?=
- =?utf-8?B?SzVvZE5aZFVtMFphbCtLb3g0U2ZRRmFQcUpCQ1BQc0REVnlRc2o4OWUyWW1N?=
- =?utf-8?B?U01mZVBYMnNNd0drcGdlWFVXbGJQNHRQOE1SaWhPcUZaT1hTWmdkcjNWR3RL?=
- =?utf-8?B?Y2t1czgvdDhmZnlhaHFjL0VNdjdHKy9FRFVxSzhscC9WWU96Zm1kMzFWcWd5?=
- =?utf-8?B?M3grUFNGTWpSN050THJvL1dXUVhSQm5WYzV1bTNFMmtma2VUeFNzbzREVEJn?=
- =?utf-8?B?T0FiblJsbkx5M1NlMzhJK0JYbkN1MWo2cENUd3UrU25GTFgxclA1T1Y2Mndo?=
- =?utf-8?B?NDhETUN2Z3NRaitDRXEzOWNUMlppN0lHMEwyajZsU2dqMVdOUFNUMUlXRWpo?=
- =?utf-8?B?SnBGYUhXTCtvMU1SM3ZuMkg3VXlQcXRFRXFFU1puejZ0dE9Qb1pldjlVNnNx?=
- =?utf-8?B?MHhwclhuWFVSN1c2bVQzdkUvb0Y0NlZjTVNyOG1sQmRZR2Q4eXVDZUxleDBr?=
- =?utf-8?B?NHl4cTBhUlRNUDI4K0Jpd1hXbUo3cHowd0w3YjNqNTdZS3lYcVN4SHlHL0I3?=
- =?utf-8?B?eGJmUVJIMHhHUWgzR3hmTE1iV2JlWVVQZ0xDVGZac2ZhZ3QwakZxa2FIZG5q?=
- =?utf-8?B?Q29VaFFPalRsWDZDL0cvUTAzTWRrbDZWMktsOXNHSER5dXBxbkRmMGNnUzVI?=
- =?utf-8?B?SEhuLytWTG9TQU41elVMV1pvaEdSYmlGa0xjeC93WmxSKzRTbjhiMFQ2UnFr?=
- =?utf-8?B?YWRPeXRnSzk3UHVSNzlpeVp1OWs3a0tzUFZ3L3ZVMEpCWjY1dEY0MUlQZElO?=
- =?utf-8?B?TzR4SFViMnd2YVdCUjgxRUMvZmFOMnI4Sm5FMmVFUmkvbU5wbXFqTHJ0aDlw?=
- =?utf-8?B?YkFaL2JvMERjU3U1SllGZWtRNFV1bm93NDI2SktWbnNKUmpxM28rYzgxSEtB?=
- =?utf-8?B?UFdGSWdyUm5LeGJBajVsL3M2OTAxZjZtQUpCSmRiNDFMQkl4eGgraXlNbHky?=
- =?utf-8?B?RWFTVnJ5SHV3NHBsZnJXbUlLMzhFbkVFM2xiSTVBT3FzZFp3WnJPSnRhTmIz?=
- =?utf-8?B?aEhTc05IWmZaN2NLOEF6dTR6b0VFR0ZPOWdXZDVFUVdKQ2RYYjVwUUl2SXlH?=
- =?utf-8?B?bzJoaXVkME1qbU4yQWg1WERLeC9uZU54QVR1em5UbmVjVHd1T1N4aE9Mdysx?=
- =?utf-8?B?a09ZYXNKWXEvQi92d2EwSCs0VGJSSmtOOGRHVmhqWnJ6aHJDSVRoNlZ2Wkdh?=
- =?utf-8?B?NjE5SFNxQW1IZ0Ftb2NyOGZJam5LeUZOd25jSlpsWXlwRUhTK2syZUQ2c3Fs?=
- =?utf-8?B?Sm1TdVBsUFpSSEZmYXozd2s4M3J6YzdnTi9tcVdVaDN4V1F4TkoxNjNoaU5K?=
- =?utf-8?B?emZNQ0VkK1FSSW5WYWZnRmNvQUw1TkNjUWt4eTE4Y2hoSVF5aFFqWW5CV1Nt?=
- =?utf-8?B?WnNnaWNWQ2VZRUtqdmF5dk9Gd2R5MG0xM1dwQjFjSkcxVlY2RGhudy9NRGF6?=
- =?utf-8?B?TFNlRHpXbmtINUZJWHlQaXpDMnJTSmJxSVJlbjlmb3hZZ1ExaEJ1Ky8yNmhG?=
- =?utf-8?B?NEJqcHRhUmlPOXJVcVlZeWM2dEFQMUp3ajJLZHVmM2NrSlFxVUxNSE96aDNv?=
- =?utf-8?B?ZjF4QWNYcmtPWEFLL3prcmlSMnZObk5hbDBYbmFrWU45eGxJNS9RNUJja25a?=
- =?utf-8?B?SnpDUHQ3YU1ueVJSSkhXcXFWcG5LMzVvUjdBUUxRZlNiRWJGa0MzZUZtb3Ay?=
- =?utf-8?B?b1ZFWEpxRHJsL3JxeXZHTzJFNjZINWY2Rk5CRnIrQ1g3U2d5RWVmdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796936119; x=1797540919; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ir5ig8Ss9YHmcIjmgOuvMLvdy2BDV5ei5gvmv7Ri7Jg=;
+        b=yGLBBlPII+HVN8Ch0pJMitSS2ilt66Bq/qVPRpTiz30+JQJX8wKYpOr1q8TV1WNk6r
+         4SM2eo4+pmUB1GJvx8+Ad8hXNMq4qno+v1DfcJ6QCXW1SpxV1LtbNmxsaoGmed9eOqF4
+         NUISo+AOyGaDcdcFBq4y46/UyI1NFyE3xiHfvZITkCwmLzNACG/D3INJ72FkX1Vqekva
+         wiI+lf3NzPftiFb2YSeA2mILZzNGmRCOIDENBB/jfRapIGCHAdvxvdVEO663k5o9sanI
+         f4Bo0vp9j6B7XPhjbvhw9NZO/n+71XbtPgOQUFJla9bLQsrvoK2jqPabQL02TM5MlJIf
+         HAuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796936119; x=1797540919;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ir5ig8Ss9YHmcIjmgOuvMLvdy2BDV5ei5gvmv7Ri7Jg=;
+        b=cpqc5YElqDxC0gbR4ahko6M3cXw5Klwj7421asqkpEQiBSV2ZSy7Hd2JGAcElXWx0Q
+         XQrVLqrHcnkDq6E2lrO3MZOQFghH2uv7DFTNxb1dLxUqp9Bn+muyo6vYO3SZ1lgij/w2
+         jMgHHKc+a1vTruOD3ogDmZIWGe5VJB9XX2zzflAnwAP4XUEHlgv6FS1OvvG3xuoqSyIs
+         6P29ZIv30ipvBy8jGHrxqCBlKnN3rXfCeqSbIc04yPjrgJeewUckZlhVlAdSTjX9AXh2
+         4iu7INR80/VkEukTR6ilQXAeWhmyE0jcsx1B11WGhlYAUFzIRpGiVQvA10sOmATQlJqT
+         XO2w==
+X-Gm-Message-State: APuU4Z/NUJRJSqh6cZPALh9eOawb2uHqJwTf8i5GGYrgM6lHaoksdnAU
+	oxHSROLAwZtjlvRNc2rLCK8fbSir4s7Vrn2G68zhq95b0FyJsiyea+jHmzeHJA==
+X-Gm-Gg: AZFdTZd6cQrxn0xfy4BGu7oa4GtUp+q82lzJiNc+cvkuyXhiSYl9kSXVLSfuL4chOhi
+	Ly7mNhsOD8kjlKUWpy8WPiE55PwxlvRFo4bxsvCIIY+lUGhrGc819iyHqP3Ig01yQnoNimvy0kr
+	P5dVXbjbBekqSL052eBtZYVGnvX37A0XCUWxQCLoLxhPypronRFGxRb4o6/KYozxlQAPDJvvhor
+	hfG9RUT9kVzdwBwl3PXoch0UgFePtllNt6EgkUYSkc55eqil8a61fDlFVqf6heIcbSGpecxseUi
+	YNLDFM7Nv3sdQ7qQlpSW6WsUdu7DTTOaWC/VE9tj1K/0m1VMtjMiHX/rXpQcbCUWcujHaAgQj/0
+	wrrRjIL+fBEY6TYK3cv2eocuzXr97hQqwqd9hu67eCqbDCX08eyqDK+NKjM6d3fgGlGrWXyxN+R
+	ZQQCJJBooUlHPvc13uRgR0A5mw/04ZIQ93BM92lG9uh8kE0xe0CwTlaqT7ExgSjQWDjKcjcbJ1V
+	KVi4Nn47Rvg6wwN2zxUaQLaf+5UDZOTn85tCB6M+T5cK46pbNCfdTxt6KYXn+R11fzM1G6MvuZK
+	G0D/IHoG4/YAX9LzmqKeyqOErUUEcH+CTQUzYiU8V8Sp8c/yrQj6If1dmDQ=
+X-Received: by 2002:a05:600c:630f:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bc286e088fmr4930595e9.15.1796936118902;
+        Thu, 10 Dec 2026 12:55:18 -0800 (PST)
+From: =?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: Juergen Gross <jgross@suse.com>,
+	Anthony PERARD <anthony.perard@vates.tech>
+Subject: [PATCH] tools/9pfsd: fix crash on stat of the share root
+Date: Thu, 10 Dec 2026 21:54:04 +0100
+Message-Id: <20261210205404.1656164-1-balaandeguefrancoislionnel@gmail.com>
+X-Mailer: git-send-email 2.39.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: epam.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DB3PR0302MB9208.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2868f801-28a6-4f58-01a9-08df56f4de02
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 19:36:20.6020
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: zXEkaZSG18so3zgDJ6gJF0mxlsZUKgxKiL7S9wbbJ/xmTyfF893o2tLGnLCayXQKa71XAajTkuB1zHi2CaPkpg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR03MB11486
-X-purgate-ID: tlsNG-d25034/1796931383-768DDA5B-B94735B4/0/0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-16d1c6/1796936119-F4C0777B-6BDEA7CB/0/0
 X-purgate-type: clean
-X-purgate-size: 3100
+X-purgate-size: 2401
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QW4gSVRTIGNhbiBhZHZlcnRpc2UgdXAgdG8gMzIgRGV2aWNlSUQgYml0cyBhbmQgZW50cnkgc2l6
-ZXMgdXAgdG8gMzINCmJ5dGVzLiBTdG9yaW5nIHRoZSBlbnRyeSBjb3VudCBhbmQgYnl0ZSBzaXpl
-IGluIHVuc2lnbmVkIGludCBjYW4NCm92ZXJmbG93IGJlZm9yZSB0aGUgMjU2LXBhZ2UgR0lUU19C
-QVNFUjxuPiBjYXAgaXMgYXBwbGllZC4NCg0KV2hlbiB0aGUgdHJ1bmNhdGVkIHRhYmxlX3NpemUg
-d3JhcHMgdG8gMCwgb25seSBvbmUgcGFnZSBpcyBhbGxvY2F0ZWQsDQpidXQgKHRhYmxlX3NpemUg
-Pj4gQkFTRVJfUEFHRV9CSVRTKHBhZ2VzeikpIC0gMSBldmFsdWF0ZXMgdG8gMHhmZmZmZmZmZlUN
-CmFuZCBzZXRzIGJpdHMgWzMxOjBdIG9mIEdJVFNfQkFTRVI8bj4sIGNvcnJ1cHRpbmcgU2l6ZSwg
-UGFnZV9TaXplLA0KU2hhcmVhYmlsaXR5LCBhbmQgUGh5c2ljYWxfQWRkcmVzc1szMToxMl0uDQoN
-ClVzZSB1bnNpZ25lZCBsb25nIGZvciBucl9pdGVtcyBhbmQgdGFibGVfc2l6ZSAoYW5kIG1hdGNo
-aW5nIFVMIGNvbnN0YW50cw0KaW4gbWluL21heCkuIFRoZSBBcm02NC1vbmx5IElUUyBkcml2ZXIg
-Y2FuIHRoZW4gcmVwcmVzZW50IHVwIHRvIDJeMzINCmVudHJpZXMgb2YgMzIgYnl0ZXMgYW5kIHJv
-dW5kIHRoZSBzaXplIHVwIHRvIGFuIElUUyBwYWdlIGJlZm9yZSBjYXBwaW5nDQppdCBhdCAyNTYg
-cGFnZXMuDQoNCkZpeGVzOiAwNTIzODAxMmI4NmQgKCJBUk06IEdJQ3YzIElUUzogYWxsb2NhdGUg
-ZGV2aWNlIGFuZCBjb2xsZWN0aW9uIHRhYmxlIikNClNpZ25lZC1vZmYtYnk6IE15a29sYSBLdmFj
-aCA8bXlrb2xhX2t2YWNoQGVwYW0uY29tPg0KLS0tDQogeGVuL2FyY2gvYXJtL2dpYy12My1pdHMu
-YyB8IDkgKysrKystLS0tDQogMSBmaWxlIGNoYW5nZWQsIDUgaW5zZXJ0aW9ucygrKSwgNCBkZWxl
-dGlvbnMoLSkNCg0KZGlmZiAtLWdpdCBhL3hlbi9hcmNoL2FybS9naWMtdjMtaXRzLmMgYi94ZW4v
-YXJjaC9hcm0vZ2ljLXYzLWl0cy5jDQppbmRleCA5NjM2NDc1MDllLi42ZjFiYTJlYjc0IDEwMDY0
-NA0KLS0tIGEveGVuL2FyY2gvYXJtL2dpYy12My1pdHMuYw0KKysrIGIveGVuL2FyY2gvYXJtL2dp
-Yy12My1pdHMuYw0KQEAgLTQ5NCw4ICs0OTQsOCBAQCBzdGF0aWMgaW50IGl0c19tYXBfYmFzZXIo
-Y29uc3Qgc3RydWN0IGhvc3RfaXRzICppdHMsIHZvaWQgX19pb21lbSAqYmFzZXJlZywNCiAgICAg
-dWludDY0X3QgYXR0ciwgcmVnOw0KICAgICB1bnNpZ25lZCBpbnQgZW50cnlfc2l6ZSA9IEdJVFNf
-QkFTRVJfRU5UUllfU0laRShyZWdjKTsNCiAgICAgdW5zaWduZWQgaW50IHBhZ2VzeiA9IDI7ICAg
-IC8qIHRyeSA2NEsgcGFnZXMgZmlyc3QsIHRoZW4gZ28gZG93bi4gKi8NCi0gICAgdW5zaWduZWQg
-aW50IG5yX2l0ZW1zOw0KLSAgICB1bnNpZ25lZCBpbnQgdGFibGVfc2l6ZTsNCisgICAgdW5zaWdu
-ZWQgbG9uZyBucl9pdGVtczsNCisgICAgdW5zaWduZWQgbG9uZyB0YWJsZV9zaXplOw0KICAgICB1
-bnNpZ25lZCBpbnQgb3JkZXI7DQogICAgIHZvaWQgKmJ1ZmZlcjsNCiAgICAgdWludDY0X3QgY2Fj
-aGVhYmlsaXR5ID0gZ2ljdjNfbWVtX2dldF9jYWNoZWFiaWxpdHkoaXRzLT5xdWlya19mbGFncyk7
-DQpAQCAtNTMzLDkgKzUzMywxMCBAQCByZXRyeToNCiAgICAgdGFibGVfc2l6ZSA9IFJPVU5EVVAo
-bnJfaXRlbXMgKiBlbnRyeV9zaXplLA0KICAgICAgICAgICAgICAgICAgICAgICAgICBCSVQoQkFT
-RVJfUEFHRV9CSVRTKHBhZ2VzeiksIFVMKSk7DQogICAgIC8qIFRoZSBCQVNFIHJlZ2lzdGVycyBz
-dXBwb3J0IGF0IG1vc3QgMjU2IHBhZ2VzLiAqLw0KLSAgICB0YWJsZV9zaXplID0gbWluKHRhYmxl
-X3NpemUsIDI1NlUgPDwgQkFTRVJfUEFHRV9CSVRTKHBhZ2VzeikpOw0KKyAgICB0YWJsZV9zaXpl
-ID0gbWluKHRhYmxlX3NpemUsIDI1NlVMIDw8IEJBU0VSX1BBR0VfQklUUyhwYWdlc3opKTsNCiAN
-Ci0gICAgb3JkZXIgPSBnZXRfb3JkZXJfZnJvbV9ieXRlcyhtYXgodGFibGVfc2l6ZSwgQklUKEJB
-U0VSX1BBR0VfQklUUyhwYWdlc3opLCBVKSkpOw0KKyAgICBvcmRlciA9IGdldF9vcmRlcl9mcm9t
-X2J5dGVzKG1heCh0YWJsZV9zaXplLA0KKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICBCSVQoQkFTRVJfUEFHRV9CSVRTKHBhZ2VzeiksIFVMKSkpOw0KICAgICBidWZmZXIgPSBh
-bGxvY194ZW5oZWFwX3BhZ2VzKG9yZGVyLCBtZW1mbGFncyk7DQogICAgIGlmICggIWJ1ZmZlciAp
-DQogICAgICAgICByZXR1cm4gLUVOT01FTTsNCi0tIA0KMi41My4wDQo=
+The path of the root fid is ".", which contains no '/'. strrchr()
+therefore returns NULL, and NULL + 1 (i.e. the address 0x1) is
+passed to fill_p9_stat() as the file name. Reading a string at that
+address makes xen-9pfsd crash, so any guest that requests stat on
+the root of its share kills the daemon running in dom0.
+
+Use "/" as the name when the path contains no '/', as required by
+stat(5): the name "must be / if the file is the root directory of
+the server". No other fid is affected: p9_walk() and p9_create()
+build every other path by appending '/' and a name, and name_ok()
+rejects empty names, "." and "..".
+
+Fixes: 01c569f3fca5 ("tools/xen-9pfsd: add 9pfs stat request support")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Bala Andegue François Lionnel <balaandeguefrancoislionnel@gmail.com>
+---
+
+Notes:
+    Tested as a Xen PV guest on x86_64 (Xen 4.23-unstable built from
+    staging, nested under QEMU/KVM), with a Unikraft guest mounting a
+    9pfs share from dom0 (backend xen-9pfsd, version=9P2000.u).
+    
+    Without the patch, the first stat of the share root segfaults
+    xen-9pfsd; the crash was located with an AddressSanitizer build in
+    p9_stat(). With the patch, stat on the root returns normally, the
+    daemon keeps running, and reading and writing files over 9pfs still
+    work.
+    
+    xen-9pfsd is "Experimental" in SUPPORT.md, so it is not security
+    supported, and I am sending this fix publicly.
+
+ tools/9pfsd/io.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/tools/9pfsd/io.c b/tools/9pfsd/io.c
+index 14cfcaf568f7..cd5c5c983916 100644
+--- a/tools/9pfsd/io.c
++++ b/tools/9pfsd/io.c
+@@ -1240,6 +1240,7 @@ static void p9_stat(struct ring *ring, struct p9_header *hdr)
+     struct p9_fid *fidp;
+     struct p9_stat p9s;
+     struct stat st;
++    const char *name;
+     int ret;
+ 
+     ret = fill_data(ring, "U", &fid);
+@@ -1261,7 +1262,8 @@ static void p9_stat(struct ring *ring, struct p9_header *hdr)
+         p9_error(ring, hdr->tag, errno);
+         goto out;
+     }
+-    fill_p9_stat(device, &p9s, &st, strrchr(fidp->path, '/') + 1);
++    name = strrchr(fidp->path, '/');
++    fill_p9_stat(device, &p9s, &st, name ? name + 1 : "/");
+ 
+     fill_buffer(ring, hdr->cmd + 1, hdr->tag, "s", &p9s);
+ 
+
+base-commit: 2bf7118ea80ad18452a3d56dec2a12204eedb98c
+-- 
+2.39.2
+
 
