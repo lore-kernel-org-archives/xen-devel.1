@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A45606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:18:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B4D606A33A
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=GlFI4QJE
-Received: from list by lists.xenproject.org with outflank-mailman.1521887.1709423 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=AjBVmlZ1
+Received: from list by lists.xenproject.org with outflank-mailman.1521883.1709392 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbgqL-0005Zt-4F; Thu, 10 Dec 2026 16:18:05 +0000
+	id 1xbgqG-0004tY-PN; Thu, 10 Dec 2026 16:18:00 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1521887.1709423; Thu, 10 Dec 2026 16:18:05 +0000
+Received: by outflank-mailman (output) from mailman id 1521883.1709392; Thu, 10 Dec 2026 16:18:00 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbgqK-0005ZF-WB; Thu, 10 Dec 2026 16:18:05 +0000
-Received: by outflank-mailman (input) for mailman id 1521887;
- Thu, 10 Dec 2026 16:18:03 +0000
+	id 1xbgqG-0004tQ-LI; Thu, 10 Dec 2026 16:18:00 +0000
+Received: by outflank-mailman (input) for mailman id 1521883;
+ Thu, 10 Dec 2026 16:18:00 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Oleksii_Moisieiev@epam.com>) id 1xbgqJ-0005Oq-BM
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:18:03 +0000
+ (envelope-from <Oleksii_Moisieiev@epam.com>) id 1xbgqF-0004tF-Py
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:18:00 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbgqI-0024zG-Nd
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 17:18:02 +0100
+ id 1xbgqF-0024zG-6B
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 17:17:59 +0100
 Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <Oleksii_Moisieiev@epam.com>)
- id 6b1ad0b1-8faa-0a2a0a5109dd-0a2a4503ea8e-34
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:18:02 +0100
-Received: from [52.101.83.107]
- (helo=GVXPR05CU001.outbound.protection.outlook.com)
+ id 6b1ad0b1-8faa-0a2a0a5109dd-0a2a4503ea8e-20
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:17:59 +0100
+Received: from [52.101.70.121]
+ (helo=AS8PR04CU009.outbound.protection.outlook.com)
  by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <Oleksii_Moisieiev@epam.com>)
- id 6b1ad0b9-fae8-0a2a45030019-3465536b3d37-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:18:02 +0100
+ id 6b1ad0b6-fae8-0a2a45030019-3465467984e3-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:17:58 +0100
 Received: from GVXPR03MB11113.eurprd03.prod.outlook.com
- (2603:10a6:150:2a9::22) by AM9PR03MB7993.eurprd03.prod.outlook.com with HTTP
- via P2P; Thu, 10 Dec 2026 16:17:59 +0000
+ (2603:10a6:150:2a9::22) by DB9PR03MB9875.eurprd03.prod.outlook.com with HTTP
+ via P2P; Thu, 10 Dec 2026 16:17:55 +0000
 Received: from GVXPR03MB11113.eurprd03.prod.outlook.com
  ([fe80::13a1:97f6:9d2b:f8cf]) by GVXPR03MB11113.eurprd03.prod.outlook.com
  ([fe80::13a1:97f6:9d2b:f8cf%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 16:17:59 +0000
+ 16:17:54 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,19 +52,19 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rl9RQKiTQnM4mtZYTNC0u4pfbwxRmk4JP+eBpc4+PFvB2VrQrH2jqSeA2HVtaJOA4GINO+5b4EE/oYh8UZLKtKKY9gm1Q9Eei/hrM66MpwpGBfh4H4P2nxpyIIqBTu6c6IqoXUUHgdV0jxd05XpSUJam7SeSN79VoGB2NHKuoGQxT/PlTrLDOsuPsblLI+2U+HNj0vfUtKmpz1ncUTlP3Mr8PDUQ8whbrrrT6MpN+7Hfb3rHQfbpLQqV4vJ4xZ/mPBQZNUD2R1nd3Uy1mgYEzaNkoeX5j0mnLJoM3tEE9NLGNr2PpKVhR714kOy8PGEbohoLBCpgo261BEMlKTJGNg==
+ b=fNEQny4S7u2t4xu4n0zjGp7/G+O0RrEx3rW4yT0AN7SzRcwLBuFPsZV7/1w1BBwbYJP/2WxFhKRVLFNVV4wHs/ehuTtd1L03IAzYbo0IV1NAtaNAJcDAL5AeTAccizVzUJWoKVKv00kuDqFIYACtTnl+JNr3xQAVzfi2LX+dXSH8IMc2DDjvAMfNXBDTmvfG9SUl0twLItBrHyrZSwRb6/TeCStWZWK0UJlu5EODnbEnPu3a6k7bI+ymDO0/pWivzbAxh6Zbr9NDFlaanMGneYpucUyw+4tRI0ybzDQ2xTprRvR2Q4R1jiKTCy5uo4VAVFFEJLaL6wqdcjKzejoT3g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WzdoocXbVTqpVIj/NbgE6vQcu/ZKDJ8NEwcs2Tr7KDQ=;
- b=zKdV+EcvadsCXyvvIQYEi40VZt21SylcEMLS8PjLq+pqX7wuA20A/gvoz82XBMi0FN/eAjB/U063tEm9VTQOh78WRYKX3TdV78Qv6pZf1LFm1W2er1uyZWBL6ZBW/hmab20IBnCpBnkixvTyArumN/louLzCER1roJ3JXcFJmOeR/Xnb8Nw+Rj6BOTCAKu3LlSmvXaO7DavKzL8MQrGvSn9HevOuEHJfSSR8g7WNbGOrlQZe+/1GfzkHPbK1EBi34itwHHcTBhfIVI00gGHTMKUPe5L4nReh4njoWHIplk0grRlYP1V3NnPisWoZgXPWx0fqL/3zgVIEFoQFnbW5uw==
+ bh=UupPRJ61BOL8J7mN9MMPZT5cwFwkC0EEJnj5gClRlB0=;
+ b=iybE4VT6l4IAsssKNDcmX6BEiC3DfMYc6P969aAeLtb8xEL+OTbqxBD6L1U/zcVNOlK0qgXHYpWNoG+8GIsn1y2h+3iG8W6a/OWJj7IcORbtQGr5/qgNxEpRXNWUg2dB6jrmSIsZNpNz3be9Mk2NJsJw0gVz7wVCqbHyCLN9ITr1AW8Du8mkSHGoWYn66iMk2mkP5AHBMsmL61zALHw8B6DK8FtNkFd5lji59jZvRYeqyAfG5lL3E7yb8OFK59Eq99iMI2YkgzwUAgpob9p/a89aVTwhhIkdr0uNsnB+5dsbXQG5wodnPJZ7P8NBMRJLNdzmFtlBWWe3qMqTszz6bg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
  dkim=pass header.d=epam.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WzdoocXbVTqpVIj/NbgE6vQcu/ZKDJ8NEwcs2Tr7KDQ=;
- b=GlFI4QJEtSIi7pYoXio4wWp5OIjQjqQSz1QHuntJcJtHL9Gr+TQ3hngbprBuUFIfoiqZC1cleh8DOKkbXt/XAmh6lsrxSekBLpmZWGozSsvNkywDPFKEL6h6ktXga8tVLOJMeZBf1sVoQJnBYGnk3wAhr/m74FKO3wg2yikQc2k1YZKP68Kz5ZeOpSf9QTaw4O4t8ySzw7leDRDndaCt4geSglbGXGl2qYb3/16Q6v4BWq67TBPkf4oVoxwX33FBvjSEUw+pB4igpKVMc3WYUDqSpjBRqhWSVc+zUKVH4dV0iCBHaiU99jI7WFSEVs0mpkpxwfRmYynkAccDGoK7mA==
+ bh=UupPRJ61BOL8J7mN9MMPZT5cwFwkC0EEJnj5gClRlB0=;
+ b=AjBVmlZ1l7s9jrLNicCprRJyWGjH6IY0IrO9GbfXLShNdZ/yi32xs4T8GZfwxZiZ2Ky+cvRBSLvvwgTDQ4GSk/ZPopzBpxPFI/D621Sheef4qAIs94Hfg9SycwzKHm5ogNMKHB6jpZdZBEytpomInN1AZTTPL5OmIyruXTeLGGq8iebTqA/7Aq3B/jNh5vgpArI3kH1K48QeGeXGJSpN9r0K8OnMtJa5aePHOGjOqRKBsMJ56HuqewV08qCxb2TF85Yl++OGJwvPpb11stw5JoBLeizW/ooXFMcexGm4rs2PRKWI06Sbt8Y4va3ChEzleKpVewwvgJyjvl8hFkfMJw==
 From: Oleksii Moisieiev <Oleksii_Moisieiev@epam.com>
 To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
 CC: Andrew Cooper <andrew.cooper3@citrix.com>, Anthony PERARD
@@ -72,658 +72,553 @@ CC: Andrew Cooper <andrew.cooper3@citrix.com>, Anthony PERARD
 	George Dunlap <gwd@xenproject.org>, Jan Beulich <jbeulich@suse.com>, Juergen
  Gross <jgross@suse.com>, Julien Grall <julien@xen.org>, "michal.orzel |
  Guest" <michal.orzel@amd.com>, Nick Rosbrook <enr0n@ubuntu.com>, Oleksii
- Moisieiev <Oleksii_Moisieiev@epam.com>, =?iso-8859-1?Q?Roger_Pau_Monn=E9?=
+ Moisieiev <Oleksii_Moisieiev@epam.com>, =?utf-8?B?Um9nZXIgUGF1IE1vbm7DqQ==?=
 	<roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>,
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, Grygorii Strashko
-	<grygorii_strashko@epam.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: [PATCH v17 6/6] docs: arm: add SCI SCMI SMC multi-agent driver docs
-Thread-Topic: [PATCH v17 6/6] docs: arm: add SCI SCMI SMC multi-agent driver
- docs
-Thread-Index: AQHdiMIFz1dcETBAJkGrXKPbsyT9kw==
-Date: Thu, 10 Dec 2026 16:17:59 +0000
-Message-ID:
- <9f862e49224e0580cd13b74be1f4cb5f94e226e4.1796919361.git.oleksii_moisieiev@epam.com>
-References: <cover.1796919361.git.oleksii_moisieiev@epam.com>
-In-Reply-To: <cover.1796919361.git.oleksii_moisieiev@epam.com>
+	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Subject: [PATCH v17 0/6] xen/arm: scmi: introduce SCI SCMI SMC multi-agent
+ support
+Thread-Topic: [PATCH v17 0/6] xen/arm: scmi: introduce SCI SCMI SMC
+ multi-agent support
+Thread-Index: AQHdiMIDJUKimlHncE+81GC7Hxb6XQ==
+Date: Thu, 10 Dec 2026 16:17:54 +0000
+Message-ID: <cover.1796919361.git.oleksii_moisieiev@epam.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=epam.com;
-x-ms-traffictypediagnostic: GVXPR03MB11113:EE_|AM9PR03MB7993:EE_
+x-ms-traffictypediagnostic: GVXPR03MB11113:EE_|DB9PR03MB9875:EE_
 x-ms-publictraffictype: Email
-client-request-id: 6a4c1b29-66c3-49d8-a5cc-1327a31d0924
-request-id: 5f633a3b-e437-45f4-c428-08df56d9286a
-x-ms-office365-filtering-correlation-id: 5f633a3b-e437-45f4-c428-08df56d9286a
+client-request-id: 3f3fac69-fd32-45de-8414-6f005bcbd0f2
+request-id: 190385b0-5a49-410b-2bd3-08df56d92592
+x-ms-office365-filtering-correlation-id: 190385b0-5a49-410b-2bd3-08df56d92592
 x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|7416014|376014|366016|18002099003|22082099003|261028144727099003|38070700021|10067099003|261021121427099003|261021135927099003|261009223027099003|261022105027099003|261022075727099003|261102123227099003|261026121527099003|261026140227099003|56012099006|5023799004|11063799006|6133799003|3023799007;
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|56012099006|11063799006|18002099003|6133799003|3023799007|38070700021|261021121427099003|261022113327099003|261022105027099003|261026121527099003|261022075727099003|260925021311599003|261022115727099003|260925022911599003|260925021911599003|261026130827099003|261026135527099003|261026140227099003|10067099003|261021123027099003|261021130227099003|261028144727099003|261009223027099003|261021135927099003|261102123227099003|261021133027099003;
 x-microsoft-antispam-message-info:
- 5g/y7zQiKg3SChBju/MJecfZ8UvbSiWW6DZuH6pbPL8ZEBL59EW1lxddJVcZRX6dcEgDm8VULUcpih2tr73ircfBuyIrQizEhwpXUCEFH47OhUJnlwf5C6+BXb0Ia+o/qqrJitNHRAlTtpgG6r1aDOkIGLHmgcc3DJ0oVrb/6P0Q39C6aq713oh7Z64gnzcAvjHHX6YjbKZ1LHbIKzSBIJ8uRXgAbNWgnWlONaJYXkLTkHdD2fJd/07tMwo+eM57U0jxWBnbBKopHMfNSWYONFjk3rUOu2md00+IfmbnlUh74IMaLpi0XV4jK+XKeptdWc1rpvViEkdVDlj7pI+6n82kyc8M/FAw5xDxs7P/hWpkSFhjJSN2pCniAjsRz7o27GxN1gxayN/SKYtQI26go2iz+Bdx99R/e+YFumIXFLrPmcGjV5re8YNox0zH6shcZw5IN7+xiL0RVvfGvEfxkscCiPEW/29+mGKdZNRJCEsJ6EFrTf5VfbQ/+4xPGek8pPmvp7f62GRYinLz99rp5GvHCTuABRGdwX/mVIUd60TVY8/GwEqQn1fleeDMoAWV0za7NPh71LYFcFZ5rl1frxbjoprks9hCbcOw5k9KlWiSDl6GdABdq62NxdwRITIKImYZKI1yTmETlaOogJAQYZ8yRd4IE+8co70tqIN9IpY=
+ rmULTh02zhixuBbSjbb/SpFKll8khw5tyEZyTyf7Phde+3FSIRYZO4HJkU90nuosexPRNHicuapcTzGJiD5e3nUd16tUY/yl8mIcwhq/iuMJTbSoafYY9n4xH68Wk4pn8qZNHGCQwBLMVyZP59SAmlQs35X87vC6XzkxJWnnLqPAyUPv7VMp695uuS6Vtp7dhxws5VX1P2zsvoYraz1xe9mKE7osQnCLmYTQRs45Y1GfxDCuuxTBCF9G9PMbF0NxOI+GuMwfkwnX/ewdErnH52GBUtS7gfLpPU/kD2m1RvidKLrvO96cxQAYmuci2Ymwnq8nrK1v9E/sho//SDXkmb8g7iyXT+r48kpsbozHX5eKQU0k8C1MSkwuPEOKDwqLyGKs80V2uVbwdtQN/xljpnPkM+RvfiR9eLsKajTKGDviFV+mzXtQtOoFgUhw0O3/PPRb3PfPNo5Atqd1Xq62IcBrMwqehDSHIkHs+HBlFFAovHjk24cn4r8K4SkxvXXJNZbOap/Sk1Pm99zDg+T2BFR03jcnXXnOnC/7vEUNgeoQ5trfH84tqKMUbfDV2zFeHDQoKiO6NSQCh/HKa4OdN79sk4esFi1jCPQgxu7pjBireuxIwzB7E8M/3qhRKYnV3zifRbQTxPVMMaP4D9WAhj9IbgFFiVlPvyBAnTQ8lkw=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(376014)(366016)(18002099003)(22082099003)(261028144727099003)(38070700021)(10067099003)(261021121427099003)(261021135927099003)(261009223027099003)(261022105027099003)(261022075727099003)(261102123227099003)(261026121527099003)(261026140227099003)(56012099006)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(56012099006)(11063799006)(18002099003)(6133799003)(3023799007)(38070700021)(261021121427099003)(261022113327099003)(261022105027099003)(261026121527099003)(261022075727099003)(260925021311599003)(261022115727099003)(260925022911599003)(260925021911599003)(261026130827099003)(261026135527099003)(261026140227099003)(10067099003)(261021123027099003)(261021130227099003)(261028144727099003)(261009223027099003)(261021135927099003)(261102123227099003)(261021133027099003);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?6RP9U9u1JKht/a4M0v5wK6NN9L7McEkz3th2uC/QtnEvtLo6iY4FJUTNWH?=
- =?iso-8859-1?Q?3hK0mVforVYBZkzO1RzBVEvV6xyIBwZDw8skOA1xrCe2Qt6RnzkVQVMWjO?=
- =?iso-8859-1?Q?kJhrrRAZxRs0ADO1dCruHmabOtftd/b9YaqkvgXc3NZFb0MY+e8TgFjiIF?=
- =?iso-8859-1?Q?uN40wBY82ZOUBfvchWnmX4jvK0oaGx2kbdbOjos/BxewssJzgLTtTLp65w?=
- =?iso-8859-1?Q?JNC77fNlhXIiXUNIEOpN4Pg35xx8GyfBsxdlh8h1K5bpNRAGn9g+8/wm8s?=
- =?iso-8859-1?Q?0hlAC4wiWTVmSi0tAXUNTwD7HW+8OjSiCON4xzIg3vcv82zuZeg6ZHNO+1?=
- =?iso-8859-1?Q?thHP9bCIyr0l7XcDZApbSz6JbppQsA2lPbiLfF2w/J6Owic92ZSU7pmnHg?=
- =?iso-8859-1?Q?iAi1z36PgQ5FzoX3jI/Z29zVFRbe1j/HcsZ4VmBf5ZiYmgft6ri3rosLnC?=
- =?iso-8859-1?Q?I3gpl3sJeK2EtMDMFoVSCbaBuXVG8EZfgmQu4EYZPIAovMROc0XKFYO5XV?=
- =?iso-8859-1?Q?VYfeKjiq7iSW0UxKDz/eypQilLKLgtLK8Zv4tcxYxk5iNjICGI9n7t7qyl?=
- =?iso-8859-1?Q?lLbVcAp1dkJAgnFpAwzBXjs57oV2c/gH87WDKmyMtrL2fUNKJkBVvzcGUt?=
- =?iso-8859-1?Q?bsPRe/kuWwZNWpH2iM5uXnT0CjJT0oNpr5w7TuKmfMEJkcxz8UeS0qJLJb?=
- =?iso-8859-1?Q?Jb/01FOAS4pWqaNtvQ8KSJBDgJwubctuwgjV1bo4zepju2CCq3l1uX+n5U?=
- =?iso-8859-1?Q?NpvNDASQPKzhGl5NWA7iLhBQwFQbIQ2RFyI5y0uotrOmlCBK9U6a13v1kD?=
- =?iso-8859-1?Q?nnJoGRhREJJ8jtIMgTfiUPHFw2JDsqvUtOT/BlmUNPgADuKxlfty4hZIUa?=
- =?iso-8859-1?Q?6RB8L6pjyaMG85f8ZwETyBYAyMKAoyETfxiCNzHaR4jf6Z59GIdkFtqqGh?=
- =?iso-8859-1?Q?6s2ZkEEkGaBN4dcPWUtE2Sc3mcXKrB0IIbPJZTGBkb8ZNs8f3R+KuE7ZbB?=
- =?iso-8859-1?Q?gOFnyarQpHHf2mcSVCDoEhh3QKD+dqPDGr1goxMuohvRlU4JQVd1MnvBLX?=
- =?iso-8859-1?Q?Q93phaMG0Ta6g4SmJ1t6BVPUqtqx2F6WfG5133UDLf0hgWLBz4fbBn4Xbo?=
- =?iso-8859-1?Q?03irsq20pncNLNFdQwTg8TX8nibSk7yH4LcIH0i4sPOJ8GEaLSLdFxhOt1?=
- =?iso-8859-1?Q?QWezUGBRDw0ts52zT1usSwoeleD23N/wwYq0j8qoNA2ax6z+n5jQQOnly0?=
- =?iso-8859-1?Q?uUMQLr5i8RdE9VvqGj23h9sJs8SJ318RJnSrGZkEOKO4d74iBPNt1xjaPH?=
- =?iso-8859-1?Q?WWHPRk82Wdzm3G5QiLksHUwz2/aQEfabeK3hg2kZaOWwsbYpjmlF+SQwoI?=
- =?iso-8859-1?Q?Fbn3KOPuoAParARIXnvT5+QKqiVo+UfpuFIq8ejR3RHRYRyTH6H8q/QDzU?=
- =?iso-8859-1?Q?RTf3tVQsqI0oLExnUg3iJDTyz4619a1huULy7O64CFJFNhpldgJ3TJoB0i?=
- =?iso-8859-1?Q?KZt6AbnMP4FhsOjzlztDJZawvMGXytUd70Fg2IqOEIUNEHVtWt/J8kXymQ?=
- =?iso-8859-1?Q?Cbn37PxtZjGD0Q5zRXqigiurUsgBSsWeJs9a+1pNR/iTc2jQ3e1+Ih3ffE?=
- =?iso-8859-1?Q?dSEziUBMADL8oCefy49UcdhvE/BJQSMo4RXsTGSNZ60olUzc9yZl0D6CaZ?=
- =?iso-8859-1?Q?Zc9GbzFFlNz34WCYpWhtzHO2OH7eOuDaL1NgU0GC/rrLSVBW8pqZNgNPgL?=
- =?iso-8859-1?Q?Iqr30R5VIcKz2SvcC9tcgkbZmihP8GO0tM8uDpmMgHEg129lJ9N6Ts4SEz?=
- =?iso-8859-1?Q?XfBKWoZrB+ObQwG7/+7VDSeuw7Ipy5Q=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+ =?utf-8?B?Qnk4RkxpT3plVWlPSDNMOWVLUGxzVU9iYUVUU25FV3NhNFQyT1hDUHRNZHM1?=
+ =?utf-8?B?RGUvNzNweXgzaWlNUXRFbDk5ZlhyMnlicnJZYnBXeUJEdlo2MmhOUWYyYUpM?=
+ =?utf-8?B?Q29Fd1NMSGRoZ3IyMHFXeU0zdDdUemFBclJjS1Zuajg3dTNhSi8vaGRaWUIw?=
+ =?utf-8?B?YUtERVFPQVNVd1hjS3NQVVNzN25BSUMrM1crSTVLQjl3eTRxb3M5Q2VHczJK?=
+ =?utf-8?B?TG1xblp6R2FpT25jKzRsK2RsZWgrN3pxVjllWmVDdDNsQVEvdDBGMVU2dWRu?=
+ =?utf-8?B?N0g3Tk42b25BaUt6TC9iTlJkLytEU3J5ZUlTZ281eXVkWWdGWnFvV3dhNFM0?=
+ =?utf-8?B?ZWRERGU3dEVIU0RrVVhtbXBVTHRzK1IzMms0UUxaK21sbk1XSWN1ZXhsVFlT?=
+ =?utf-8?B?NFpGUHBJUlpPUitnc3pCdE4rYzB3c1FWU2FsTGVmbEJETlpxMDFDYk5XTzNJ?=
+ =?utf-8?B?NVUxM0xFcTVKa2dpTmtUUDVJVkNhRVJCWHlQTUpVeWZnTE5aYWI2OUpONDg2?=
+ =?utf-8?B?TmVxUFYxVU5PUmYyQmlZRk1mS2MxaU1ISXV4NEd2RkhubFFIYXJla3RocEc5?=
+ =?utf-8?B?UE4xVkFMVHFuS3NKK3BCdFpDV0NWSThEYzV2UXp3MEZud2dQTnZxa1dmOE5o?=
+ =?utf-8?B?WDM2S2NFVkpUUGc4RUh2WU1UNWhiYjJPYUJVZzJVWkt0ekh5UEZIUm85WWFp?=
+ =?utf-8?B?MnRJb0tlanI5TmM4QURrVVVqbWdpK2xHRWtzYUpNeGJFemUxMjlKS2xTcGlh?=
+ =?utf-8?B?V2ptY0dobEo0SUoyYzF2QmdYN3orMDNnV2JrVG5mSTZkdmNzS2MrRmhlVEVW?=
+ =?utf-8?B?SWlBNXhrTkZwVjBJYlkySE50ekxzeDEwTndPa1ZDd2RaMUtKZ2xaamxZTUpj?=
+ =?utf-8?B?WEdnSDlxUmxjMEpjWXRzRWZzTlM2YmR4OXhpbU9LcHdrSTNzbjRPby9UQnd2?=
+ =?utf-8?B?WEtwWmNPN3oyMmVqc1RoZVlhVWMvd3d4MkQxS2dyNjN0WFpHWlU3bmQ1Ly9z?=
+ =?utf-8?B?MmtBNlQxSU9JUzdMMlJ6OFJEL2FhUjU2ZWVqSDhVSlVXWVB0M2RvQkpTU1Vr?=
+ =?utf-8?B?T0o0MjhEVkJsUTY1OTZTRmhOdFhHSzlFb2NtdTBCMFM3T0hRQUp1SDhZa1hF?=
+ =?utf-8?B?UmN3SlkzV3pIYzl1dXhtMlVoUWM3cG8xRlVPdnYzOHNvMGxodU5qY0JDanov?=
+ =?utf-8?B?MWEvb3F4amk2eFBBektiL2c4aXUrdXdzTFJVQ3hpcEd5S3VmK1F5NWpvOGY5?=
+ =?utf-8?B?cnE0Ulc3eDY0OFhzS1FWTnlFdlZYSE1FYjJmRksydFViclgwVWV6RktGbS9h?=
+ =?utf-8?B?SnFUay9hdUV3cWh0Z0h5UzJZY2EvSkNhVWN1aFlwK2ZGVzVTeDRCWHFERTM0?=
+ =?utf-8?B?bm5XUHUybmV3b2pqby9vRllhV0tldUw5YWJvbE9XM3N4dXJyL3V6elpDbUxD?=
+ =?utf-8?B?QnI0TktFQzBuVVcxVnhnczVkNWFWTnltZ2REREtKbE90V3FBaUFKRkpXY093?=
+ =?utf-8?B?TWd1Q3ovTC9kRGNTUmsyMlFCdkgrQmFxT01OaXJDZDhzeGRSRXNUZVNoeG5B?=
+ =?utf-8?B?bTRjemJCako2MUROTkpwVXpnbnFDNFJZT3ZsUlBQWnFQV0M3VXBCYVJXWHhJ?=
+ =?utf-8?B?ZjJwTFhhL1VSeVE1MStxczBWVHMzV0N1YUhGbE1VY2c4RG9mb3RYSnhCU1NO?=
+ =?utf-8?B?VlpkRGsyRHowRHF3Vy96cXE5TGlMSlJHcWZtMlVsamMzMEZtY1JDZ1d4M2ZD?=
+ =?utf-8?B?bWhMSmhpNWd4eU9qd29pRVRCZE4zMTJkaVIrUHFpU3V2MnZleVR2VHVrd1JZ?=
+ =?utf-8?B?TUpjWS9mY3FDeGJsNk9vY1pzUUF2OC82OHVHTGdJTWRVRGc3S0JpejRudzM5?=
+ =?utf-8?B?QkVRWXc4VGU0TWs3VDZwckhrSUVWRk40VnZlaXdKTTFGdHpMTzNhdVd2Tkh3?=
+ =?utf-8?B?TUxydjNUR0dxb1ZjbUNUVnhkZGMwSFJaTG8zeG9GR2lsdU1SQ3h1azlKL0VV?=
+ =?utf-8?B?SWxhMjFaNi9TMlVlNjVwbFpUNWVmWnE1M29pWTRDZ293amkrbWpxaWZQMmN3?=
+ =?utf-8?B?WjhQNEpBSC9ORTZvTjFlV1lYbGx2ODdieW5MT0pkK2gwVnY4MEJzVEVzRnJp?=
+ =?utf-8?B?T1ZtWWc1TGRpWDlIeDFCdVpIbGVlK3NjTG5pR0VuMC84TGRJNmRMOVVWSElQ?=
+ =?utf-8?B?UFRSVzByZmt2ZUE4M0tzMGduaVNzbHp1UGRrSGZwUGlSUldsV1hNb2x4dEVK?=
+ =?utf-8?B?UTJrS0xQVGZDdUNOLzRWYmlxUzZZRnRaMWNiT0VTOFF6d2RERFJXOWFIOFdR?=
+ =?utf-8?B?Z1BPdjFFRXc2S3htYVNGL3NGUHNMclljNWpPN2xwTkdOMHVBTElWcktBYkhj?=
+ =?utf-8?Q?eYsdQfDERpKEczbc=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <3749388F099FED47B47A0AB692D5385C@eurprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-OriginatorOrg: epam.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: GVXPR03MB11113.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5f633a3b-e437-45f4-c428-08df56d9286a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 16:17:59.5518
+X-MS-Exchange-CrossTenant-Network-Message-Id: 190385b0-5a49-410b-2bd3-08df56d92592
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 16:17:54.7395
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: CTcclWCskdx1A3k/CDxU7cw2Bo98FueoWfrppl1fWF62kJQZQ77jkVC/AKATIzsyUuY/J4dQOmD+hO2f0MudF1GbP+gXETvjrIsxh8bXdeM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR03MB7993
-X-purgate-ID: tlsNG-33051d/1796919482-774F44E9-03F34D7E/0/0
+X-MS-Exchange-CrossTenant-userprincipalname: osoqihN8ExRkl22LzlqE+51wbQkPWpSaHRDw+/UUk5hbUQrvahkGMOKgzzJVj6H+g7NuQuKqYDjmY2sbkXu2F4OtmbRz1Pa9IZkyynzmg2E=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR03MB9875
+X-purgate-ID: tlsNG-33051d/1796919479-6C8DD4E9-C7769C52/0/0
 X-purgate-type: clean
-X-purgate-size: 21363
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 35114
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Grygorii Strashko <grygorii_strashko@epam.com>
-
-Add SCI SCMI SMC multi-agent driver documentation.
-It includes a detailed description of the SCMI multi-agent driver.
-This document explains the driver's functionality, configuration,
-and the compilation process. The Xen SCMI multi-agent driver is
-designed to provide SCMI access to system resources from different
-domains.
-
-Signed-off-by: Grygorii Strashko <grygorii_strashko@epam.com>
-Signed-off-by: Oleksii Moisieiev <oleksii_moisieiev@epam.com>
-Reviewed-by: Volodymyr Babchuk <volodymyr_babchuk@epam.com>
-Acked-by: Stefano Stabellini <sstabellini@kernel.org>
----
-
-Changes in v17:
-- document that a failing agent reset only warns and never blocks domain
-  destruction
-- document that SCMI access is revoked if the IOMMU assignment of a dtdev
-  device fails
-- add Volodymyr's R-b and Stefano's Ack
-
-Changes in v16:
-- label Xen in the architecture diagram
-- document BASE_SET_DEVICE_PERMISSIONS as mandatory and explain the
-  warning and persistent-state implications when agent reset is unavailable
-- use xen,dom0-sci-agent and xen,sci-agent phandles with DT labels in Dom0
-  and dom0less examples; retain optional reg in agent nodes and distinguish
-  explicit-ID unit addresses from discovery node names
-- explain that phandle selection also works with firmware-discovered IDs
-  by resolving the ID collected during probe, and that toolstack
-  configuration continues to use numeric agent_id
-- correct the access-controller example to reference Xen's management
-  node; fix DTS syntax, section headings and partial-DT examples
-
-Changes in v14:
-- describe secondary agents as xen,scmi-agent nodes under agents
-- update host, discovery and dom0less examples for the child-node format
-- clarify shared-memory placement and platform RAM reservations
-
-Changes in v10:
-- rephrase section about /firmware/scmi. Mentioned that this node is
-taken from Host DT and copied unmodified.
-- fix xen,reg address for secondary domains for Dom0less configuration
-
-Changes in v8:
-- update documentation to match the last DT format
-- fixed RST: "... code-block:: dts" -> ".. code-block:: dts"
-- update documentation with dom0less configuration example
-- update documentation with new param xen,dom0-sci-agent-id
-instead of the command line parameter
-
-Changes in v7:
-- update documentation in section of the xen_scmi configuration which
-is matched by "xen,sci" compatible instead of the direct path.
-
-Changes in v6:
-- remove all HVC mentions from the multi-agent doc
-- update sci-agent-id parameter description in the documentation
-- add missing Sign-of
-- minor fixes across the document
-
-Changes in v5:
-- rework multi-agent driver to leave Host Device-tree unmodified
-
- .../arm/firmware/arm-scmi.rst                 | 439 ++++++++++++++++++
- 1 file changed, 439 insertions(+)
-
-diff --git a/docs/hypervisor-guide/arm/firmware/arm-scmi.rst b/docs/hypervi=
-sor-guide/arm/firmware/arm-scmi.rst
-index d9698f4e4b..fd9a301027 100644
---- a/docs/hypervisor-guide/arm/firmware/arm-scmi.rst
-+++ b/docs/hypervisor-guide/arm/firmware/arm-scmi.rst
-@@ -36,6 +36,8 @@ The below sections describe SCMI support options availabl=
-e for Xen.
-=20
- | [1] `Arm SCMI <https://developer.arm.com/documentation/den0056/latest/>`=
-_
- | [2] `System Control and Management Interface (SCMI) bindings <https://we=
-b.git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documenta=
-tion/devicetree/bindings/firmware/arm,scmi.yaml>`_
-+| [3] `Generic Domain Access Controllers bindings <https://web.git.kernel.=
-org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/devicetr=
-ee/bindings/access-controllers/access-controllers.yaml>`_
-+
-=20
- Simple SCMI over SMC calls forwarding driver (EL3)
- ------------------------------------------------------
-@@ -189,3 +191,440 @@ except explicitly enabling SCMI with "arm_sci" xl.cfg=
- option.
-     ->        xen,reg =3D <0x0 0x47ff0000 0x0 0x1000 0x0 0x22001000>;
-     ->        xen,force-assign-without-iommu;
-       };
-+
-+SCMI SMC multi-agent driver (EL3)
-+---------------------------------
-+
-+The SCMI SMC multi-agent driver supports Arm EL3 firmware, such as Trusted
-+Firmware-A (TF-A), that provides a separate SCMI transport channel for eac=
-h
-+agent, as shown below.
-+
-+::
-+
-+      +-----------------------------------------+
-+      |                                         |
-+      | EL3 TF-A SCMI                           |
-+      +-------+--+-------+--+-------+--+-------++
-+      |shmem1 |  |shmem0 |  |shmem2 |  |shmemX |
-+      +-----+-+  +---+---+  +--+----+  +---+---+
-+    smc-id1 |        |         |           |
-+    agent1  |        |         |           |
-+      +-----v--------+---------+-----------+----+
-+      |              |         |           |    |
-+      |              |   Xen   |           |    |
-+      +--------------+---------+-----------+----+
-+             smc-id0 |  smc-id2|    smc-idX|
-+             agent0  |  agent2 |    agentX |
-+                     |         |           |
-+                +----v---+  +--v-----+  +--v-----+
-+                |        |  |        |  |        |
-+                | Dom0   |  | Dom1   |  | DomX   |
-+                |        |  |        |  |        |
-+                |        |  |        |  |        |
-+                +--------+  +--------+  +--------+
-+
-+The EL3 firmware must provide an SCMI SMC shared-memory transport channel
-+for each agent. Each channel consists of:
-+
-+- ``arm,smc-id``: the SMC function ID used as a doorbell.
-+- ``shmem``: the shared-memory buffer used to transfer messages. Its addre=
-ss
-+  and size must be **Xen page aligned**. Xen maps the buffer as Device mem=
-ory
-+  using ``MT_DEVICE_nGnRE`` and ``_PAGE_DEVICE``.
-+
-+The firmware must provide the following agents:
-+
-+- Xen management agent: a trusted agent that has access to Base protocol
-+  commands to configure agent-specific permissions.
-+- OSPM VM agents: untrusted agents, one for each guest domain that needs
-+  SCMI access. At least one is required, even if only the hardware domain
-+  uses SCMI.
-+
-+The firmware must implement these Base protocol messages:
-+
-+- ``BASE_DISCOVER_AGENT``: required for Xen and for secondary agents whose
-+  ``reg`` property is omitted.
-+- ``BASE_SET_DEVICE_PERMISSIONS``: required. Xen checks support through
-+  ``PROTOCOL_MESSAGE_ATTRIBUTES`` during initialization and fails to
-+  initialize the mediator if the command is unavailable. Firmware must
-+  enforce the permissions configured by Xen and prevent untrusted agents
-+  from changing other agents' permissions. For firmware without this
-+  command, use the single-agent driver for the hardware domain.
-+
-+``BASE_RESET_AGENT_CONFIGURATION`` is optional. Xen requests a reset when
-+relinquishing a domain's resources. If the command is unsupported or fails=
-,
-+Xen prints a warning and continues teardown, so a reset failure cannot
-+block domain destruction. Device state and agent permissions may persist,
-+so platform software must ensure that reusing the agent is safe.
-+
-+The number of agents and the transport channels available depend on the
-+firmware implementation.
-+
-+Compiling with multi-agent support
-+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+To build the SCMI SMC multi-agent driver, enable the Kconfig option:
-+
-+::
-+
-+    CONFIG_SCMI_SMC_MA
-+
-+
-+Driver functionality
-+^^^^^^^^^^^^^^^^^^^^
-+
-+The SCI SCMI SMC multi-agent driver implements the following functionality=
-:
-+
-+- The driver is initialized from the Xen SCMI node ``xen_scmi_config``
-+  under ``/chosen/xen`` (for example ``/chosen/xen/xen_scmi_config/scmi``)=
-.
-+  Only one SCMI interface is supported. The SCMI configuration must live u=
-nder
-+  a node compatible with ``xen,sci`` beneath ``/chosen``.
-+  The Xen SCMI mediator will bind only to the "arm,scmi-smc" node that is =
-a child of
-+  this "xen,sci" node; any other "arm,scmi-smc" nodes (for example under
-+  "/firmware") are ignored to avoid stealing the host's SCMI OSPM instance=
-.
-+
-+.. code-block:: dts
-+
-+        scmi_shm_1: sram@47ff1000 {
-+            compatible =3D "arm,scmi-shmem";
-+            reg =3D <0x0 0x47ff1000 0x0 0x1000>;
-+        };
-+        scmi_xen: scmi {
-+          compatible =3D "arm,scmi-smc";
-+          arm,smc-id =3D <0x82000003>; /* Xen management agent */
-+          #address-cells =3D < 1>;
-+          #size-cells =3D < 0>;
-+          #access-controller-cells =3D < 1>;
-+          shmem =3D <&scmi_shm_1>; /* Xen management shared memory */
-+        };
-+
-+.. note::
-+   This layout keeps the Host DT unchanged for Dom0 and baremetal Linux by
-+   using func_id 0x82000002 / shmem 0x47ff0000 for Dom0, while Xen uses a
-+   separate privileged channel func_id 0x82000003 / shmem 0x47ff1000. EL3
-+   firmware enforces permissions per agent_id, so there is no conflict bet=
-ween
-+   Dom0 and Xen channels.
-+
-+- The driver reads secondary agents from an ``agents`` child node of the
-+  ``xen,sci`` node. The ``agents`` node uses ``#address-cells =3D <1>`` an=
-d
-+  ``#size-cells =3D <0>``. Each enabled ``xen,scmi-agent`` child node spec=
-ifies its
-+  doorbell in ``arm,smc-id`` and a single shared-memory phandle in ``shmem=
-``.
-+  The optional single-cell ``reg`` property supplies the SCMI
-+  agent ID (0..254). IDs must be unique and distinct from Xen's management
-+  agent.
-+  At least one enabled secondary agent is required.
-+  With an explicit ID, use a unit address matching ``reg``, such as
-+  ``scmi_agent_domu: agent@2``. For discovery, omit ``reg`` and use a node
-+  name without a unit address, retaining the label for phandle references.
-+
-+  Place the SCMI-specific shared-memory nodes under ``xen_scmi_config``.
-+  Keep the host OSPM shared-memory node and ``/firmware/scmi`` in the plat=
-form DT.
-+  A shared-memory node describes a channel location and does not reserve R=
-AM.
-+  If buffers occupy system RAM, the platform must reserve the entire
-+  firmware-owned range in ``/reserved-memory`` before Xen boots. A single
-+  reservation may cover multiple channels, including unused ones. SRAM
-+  outside system RAM does not require a RAM reservation. The channel nodes
-+  do not have to be moved into ``/reserved-memory``.
-+
-+.. code-block:: dts
-+
-+    / {
-+        #address-cells =3D <2>;
-+        #size-cells =3D <2>;
-+
-+        scmi_shm_0: sram@47ff0000 {
-+            compatible =3D "arm,scmi-shmem";
-+            reg =3D <0x0 0x47ff0000 0x0 0x1000>;
-+        };
-+
-+        firmware {
-+            scmi: scmi {
-+                compatible =3D "arm,scmi-smc";
-+                arm,smc-id =3D <0x82000002>; /* Host OSPM agent smc-id */
-+                #address-cells =3D <1>;
-+                #size-cells =3D <0>;
-+                shmem =3D <&scmi_shm_0>; /* Host OSPM agent shmem */
-+            };
-+        };
-+
-+        chosen {
-+            #address-cells =3D <2>;
-+            #size-cells =3D <2>;
-+            ranges;
-+
-+            xen {
-+                #address-cells =3D <2>;
-+                #size-cells =3D <2>;
-+                ranges;
-+
-+                xen_scmi_config {
-+                    compatible =3D "xen,sci";
-+                    #address-cells =3D <2>;
-+                    #size-cells =3D <2>;
-+                    ranges;
-+                    xen,dom0-sci-agent =3D <&scmi_agent_dom0>;
-+
-+                    /* Xen management channel */
-+                    scmi_shm_1: sram@47ff1000 {
-+                        compatible =3D "arm,scmi-shmem";
-+                        reg =3D <0x0 0x47ff1000 0x0 0x1000>;
-+                    };
-+
-+                    scmi_shm_2: sram@47ff2000 {
-+                        compatible =3D "arm,scmi-shmem";
-+                        reg =3D <0x0 0x47ff2000 0x0 0x1000>;
-+                    };
-+
-+                    scmi_shm_3: sram@47ff3000 {
-+                        compatible =3D "arm,scmi-shmem";
-+                        reg =3D <0x0 0x47ff3000 0x0 0x1000>;
-+                    };
-+
-+                    scmi_xen: scmi {
-+                        compatible =3D "arm,scmi-smc";
-+                        arm,smc-id =3D <0x82000003>; /* Xen management smc=
--id */
-+                        #address-cells =3D <1>;
-+                        #size-cells =3D <0>;
-+                        #access-controller-cells =3D <1>;
-+                        shmem =3D <&scmi_shm_1>; /* Xen management agent s=
-hmem */
-+                    };
-+
-+                    agents {
-+                        #address-cells =3D <1>;
-+                        #size-cells =3D <0>;
-+
-+                        scmi_agent_dom0: agent@0 {
-+                            compatible =3D "xen,scmi-agent";
-+                            reg =3D <0>;
-+                            arm,smc-id =3D <0x82000002>;
-+                            shmem =3D <&scmi_shm_0>;
-+                        };
-+
-+                        scmi_agent_domu: agent@2 {
-+                            compatible =3D "xen,scmi-agent";
-+                            reg =3D <2>;
-+                            arm,smc-id =3D <0x82000004>;
-+                            shmem =3D <&scmi_shm_2>;
-+                        };
-+
-+                        scmi_agent_domu3: agent@3 {
-+                            compatible =3D "xen,scmi-agent";
-+                            reg =3D <3>;
-+                            arm,smc-id =3D <0x82000005>;
-+                            shmem =3D <&scmi_shm_3>;
-+                        };
-+                    };
-+                };
-+            };
-+        };
-+    };
-+
-+The ``xen,sci`` subtree is omitted from Dom0's DT. The host OSPM channel i=
-s
-+copied to Dom0 when SCMI is enabled for it. Xen uses its separate privileg=
-ed
-+management channel to configure the other agents.
-+
-+To discover a secondary agent ID through ``BASE_DISCOVER_AGENT``, omit
-+``reg`` and the node's unit address. Keep the label so domain references
-+still resolve. For example, replace only ``scmi_agent_domu: agent@2`` abov=
-e with:
-+
-+.. code-block:: dts
-+
-+    scmi_agent_domu: agent-domu {
-+        compatible =3D "xen,scmi-agent";
-+        arm,smc-id =3D <0x82000004>;
-+        shmem =3D <&scmi_shm_2>;
-+    };
-+
-+Providing ``reg`` skips mapping and probing that secondary
-+channel during initialization. A malformed property is rejected. Xen alway=
-s
-+discovers its own management agent ID. Thus ``BASE_DISCOVER_AGENT`` is
-+mandatory for the management channel and for secondary channels whose
-+``reg`` is omitted. Use node labels, such as
-+``scmi_agent_domu``, in phandle references; node names, such as
-+``agent-domu``, are not labels.
-+
-+Neither ``xen,dom0-sci-agent`` nor ``xen,sci-agent`` contains an agent ID.
-+If the referenced agent node has no ``reg``, Xen sends
-+``BASE_DISCOVER_AGENT`` through that node's ``arm,smc-id`` and ``shmem``
-+channel during mediator initialization. Xen saves the returned ID with the
-+agent node, then resolves either domain's phandle to that ID when building
-+the domain. Discovery failure aborts mediator initialization; Xen does not
-+derive an ID from the node name, phandle value or SMC function ID.
-+
-+.. note::
-+
-+    Only Xen needs to know about the multi-agent configuration. Each guest
-+    uses its assigned channel as an ordinary SCMI transport.
-+
-+- The driver implements the SCI subsystem interface to configure SCMI for
-+  Dom0 and guest domains. Each domain must use a unique agent ID and the
-+  corresponding SCMI SMC transport channel ``[arm,smc-id, shmem]``.
-+
-+- Once a domain is configured, it can communicate with the EL3 firmware:
-+
-+  - zero-copy: the guest writes and reads SCMI messages to/from shared mem=
-ory;
-+  - the guest issues an SMC using its agent's ``arm,smc-id`` as a doorbell=
-;
-+  - Xen checks the SMC function ID and synchronously forwards the call to =
-EL3.
-+
-+- During domain teardown, Xen sends ``BASE_RESET_AGENT_CONFIGURATION``
-+  through the management channel to reset the agent's configuration. If
-+  reset is unsupported or fails, Xen warns about the persistent state as
-+  described above.
-+
-+
-+Configuring SCMI for Dom0
-+^^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+Add ``xen,dom0-sci-agent`` to the ``xen,sci`` node under ``/chosen``.
-+Its value is a single phandle to an enabled secondary agent node. Xen
-+resolves that node to its configured or discovered agent ID. If the
-+property is absent or invalid, SCMI stays disabled for Dom0 and the SCMI
-+nodes are removed from Dom0's DT. An invalid reference produces a warning.
-+
-+.. code-block:: dts
-+
-+  chosen {
-+    xen {
-+      ranges;
-+      xen_scmi_config {
-+        compatible =3D "xen,sci";
-+        xen,dom0-sci-agent =3D <&scmi_agent_dom0>;
-+        /* agents, shared memory and scmi_xen as shown above */
-+      };
-+    };
-+  };
-+
-+When SCMI is enabled for Dom0, Xen copies the host's ``/firmware/scmi`` no=
-de
-+to Dom0's DT unmodified. This node must be present and enabled for Dom0's
-+SCMI driver to use the channel. Xen selects the agent using the ``agents``
-+child node and ``xen,dom0-sci-agent`` property under ``xen,sci``.
-+
-+.. note::
-+
-+  The selected agent's ``arm,smc-id`` and ``shmem`` must match the channel
-+  described by the host's ``/firmware/scmi`` node and provided by EL3 for =
-Dom0.
-+
-+Configuring SCMI for a guest domain with the toolstack
-+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+* Add the ``arm_sci`` option to the domain's xl.cfg file:
-+
-+::
-+
-+    arm_sci =3D "type=3Dscmi_smc_multiagent,agent_id=3D2"
-+
-+* Use ``iomem`` to map the shared-memory channel associated with the domai=
-n's
-+  ``agent_id``:
-+
-+::
-+
-+    iomem =3D [
-+        "47ff2,1@22001",
-+    ]
-+
-+.. note:: The user selects the guest IPA used to map SCMI shared memory.
-+
-+* Add SCMI nodes to the guest's partial device tree. ``arm,smc-id`` must
-+  match the channel associated with the assigned ``agent_id``:
-+
-+.. code-block:: dts
-+
-+    passthrough {
-+       #address-cells =3D <2>;
-+       #size-cells =3D <2>;
-+
-+       scmi_shm_0: sram@22001000 {
-+           compatible =3D "arm,scmi-shmem";
-+           reg =3D <0x0 0x22001000 0x0 0x1000>;
-+       };
-+
-+       firmware {
-+           scmi: scmi {
-+               compatible =3D "arm,scmi-smc";
-+               arm,smc-id =3D <0x82000004>; /* channel for agent_id=3D2 */
-+               shmem =3D <&scmi_shm_0>;
-+           };
-+       };
-+    };
-+
-+**Device specific access control**
-+
-+The Xen SCMI SMC multi-agent driver acts as an access-controller provider.
-+It uses the required ``BASE_SET_DEVICE_PERMISSIONS`` command to configure
-+the devices each agent can access. The Xen management SCMI node must have
-+``#access-controller-cells =3D <1>``. Bind devices to that node using the
-+Access Controllers bindings [3].
-+
-+For example:
-+
-+.. code-block:: dts
-+
-+    &i2c1 {
-+        access-controllers =3D <&scmi_xen 0>;
-+    };
-+
-+Use ``dtdev`` in the domain's xl.cfg file to assign SCMI-managed devices:
-+
-+::
-+
-+    dtdev =3D [
-+        "/soc/i2c@e6508000",
-+    ]
-+
-+.. note::
-+
-+    ``dtdev`` needs to contain all SCMI-managed devices passed through to
-+    the guest, including devices without IOMMU protection. Xen grants SCMI
-+    access first and revokes it if the IOMMU assignment of the device
-+    fails.
-+
-+Configuring SCMI for predefined domains (dom0less)
-+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+* Add ``xen,sci_type`` and ``xen,sci-agent`` to the guest's ``xen,domain``
-+  node. The phandle selects an enabled secondary agent, including one whos=
-e
-+  ID is discovered from firmware:
-+
-+::
-+
-+    xen,sci_type =3D "scmi_smc_multiagent";
-+    xen,sci-agent =3D <&scmi_agent_domu>;
-+
-+* Add SCMI nodes to the guest's partial device tree as in the toolstack
-+  example, and map the shared memory according to the dom0less documentati=
-on:
-+
-+.. code-block:: dts
-+
-+      scmi_shm_0: sram@22001000 {
-+            compatible =3D "arm,scmi-shmem";
-+            reg =3D <0x00 0x22001000 0x00 0x1000>;
-+            xen,reg =3D <0x0 0x47ff2000 0x0 0x1000 0x0 0x22001000>;
-+            xen,force-assign-without-iommu;
-+      };
-+
-+* Configure SCMI-managed passthrough devices in the guest's partial DT
-+  according to the dom0less documentation. Set ``xen,path`` to each device=
-'s
-+  host DT path so Xen can find its ``access-controllers`` property.
-+
-+Use the complete Xen SCMI configuration above. Remove
-+``xen,dom0-sci-agent`` if Dom0 does not use SCMI. The guest selects the
-+secondary channel labelled ``scmi_agent_domu``:
-+
-+.. code-block:: dts
-+
-+    chosen {
-+        domU1 {
-+            compatible =3D "xen,domain";
-+            xen,sci_type =3D "scmi_smc_multiagent";
-+            xen,sci-agent =3D <&scmi_agent_domu>;
-+            /* other domain properties here */
-+        };
-+    };
-+
-+.. code-block:: dts
-+
-+    i2c@e6508000 {
-+        reg =3D <0x00 0xe6508000 0x00 0x1000>;
-+        xen,path =3D "/soc/i2c@e6508000";
-+        xen,reg =3D <0x0 0xe6508000 0x0 0x1000 0x0 0xe6508000>;
-+        xen,force-assign-without-iommu;
-+    };
---=20
-2.43.0
+SW5yb2R1Y2luZyBwYXRjaCBzZXJpZXMgd2hpY2ggaW5jbHVkZXMgaW1wbGVtZW50YXRpb24gb2Yg
+dGhlIFNDSSBTQ01JDQpTTUMgbXVsdGktYWdlbnQgc3VwcG9ydC4NClRoaXMgcGF0Y2ggc2VyaWVz
+IGZvbGxvd3MgUkZDIHY1IFszXSBzZXJpZXMgd2hpY2ggd2FzIGludHJvZHVjaW5nIGJvdGgNClND
+TUkgc2luZ2xlLWFnZW50IGFuZCBtdWx0aS1hZ2VudCBzdXBwb3J0LiBBZnRlciB0aGUgZGlzY3Vz
+c2lvbiBpdCB3YXMNCmRlY2lkZWQgdG8gc3BsaXQgZmVhdHVyZXMgYW5kIHVwc3RyZWFtIHNpbmdl
+LWFnZW50IHN1cHBvcnQgZmlyc3QuIFRoaXMNCmZlYXR1cmUgaXMgbWVyZ2VkIGZvciBub3cgdG8g
+djQuMjEtcmMyLg0KSSdtIHN0YXJ0aW5nIHRoaXMgcGF0Y2ggc2VyaWVzIGZyb20gdjYgdG8gc2F2
+ZSB0aGUgZGlzY3Vzc2lvbiBoaXN0b3J5DQphbmQgZG9uJ3QgYnJlYWsgY2hhbmdlcyBsb2cuDQoN
+ClBhdGNoIC0geGVuL2RvbWN0bDogZXh0ZW5kIFhFTl9ET01DVExfYXNzaWduX2RldmljZSB0byBo
+YW5kbGUgbm90DQpvbmx5IGlvbW11DQotIGFkZCBjaGFpbmdlZCBoYW5kbGluZyBvZiBhc3NpZ25l
+ZCBEVCBkZXZpY2VzIHRvIHN1cHBvcnQNCmFjY2Vzcy1jb250cm9sbGVyIGZ1bmN0aW9uYWxpdHkg
+dGhyb3VnaCBTQ0kgZnJhbWV3b3JrLg0KQ2hhbmdlIHdhcyBkb25lIGluIHR3byBwYXJ0czoNCiAt
+IGNhbGwgdG8gc2NpX2RvX2RvbWN0bCgpIHRvIGRvX2RvbWN0bCgpDQogLSB1cGRhdGUgaW9tbXVf
+ZG9fZHRfZG9tY3RsKCkgdG8gY2hlY2sgZm9yIGR0X2RldmljZV9pc19wcm90ZWN0ZWQoKQ0KIGFu
+ZCBub3QgZmFpbCBpZiBEVCBkZXZpY2UgaXMgbm90IHByb3RlY3RlZCBieSBJT01NVQ0KDQpQYXRj
+aCAtIHhlbi9hcm06IHNjbWk6IGludHJvZHVjZSBTQ0kgU0NNSSBTTUMgbXVsdGktYWdlbnQgZHJp
+dmVyDQotIGFkZCBYZW4tc3BlY2lmaWMgU0NNSSBjb250YWluZXIgY29tcGF0aWJsZSBgeGVuLHNj
+aWANCiAgdW5kZXIgYC9jaG9zZW4veGVuYDsgWGVuIGJpbmRzIG9ubHkgdG8gdGhlIGBhcm0sc2Nt
+aS1zbWNgIGluc2lkZSBpdCBhbmQNCiAgaWdub3JlcyBvdGhlciBTQ01JIG5vZGVzIChlLmcuIHVu
+ZGVyIGAvZmlybXdhcmVgKS4NCi0gZGVzY3JpYmUgc2Vjb25kYXJ5IGFnZW50cyBhcyBgeGVuLHNj
+bWktYWdlbnRgIGNoaWxkcmVuIG9mIGFuIGBhZ2VudHNgDQogIG5vZGUsIHdpdGggYGFybSxzbWMt
+aWRgLCBgc2htZW1gIGFuZCBvcHRpb25hbCBgcmVnYCBmb3IgdGhlIGFnZW50IElELg0KICBEaXNj
+b3ZlciB0aGUgSUQgdGhyb3VnaCBCQVNFX0RJU0NPVkVSX0FHRU5UIHdoZW4gYHJlZ2AgaXMgYWJz
+ZW50Lg0KLSBrZWVwIHNoYXJlZC1tZW1vcnkgbm9kZXMgdW5kZXIgYHhlbl9zY21pX2NvbmZpZ2A7
+IHBsYXRmb3JtIFJBTQ0KICByZXNlcnZhdGlvbnMgYXJlIGRlc2NyaWJlZCBzZXBhcmF0ZWx5IGlu
+IGAvcmVzZXJ2ZWQtbWVtb3J5YC4NCi0gZWFjaCBndWVzdCB1c2luZyBTQ01JIHN1cHBsaWVzIGl0
+cyBhZ2VudF9pZCAoZG9tMCB2aWENCiAgYHhlbixkb20wLXNjaS1hZ2VudC1pZGAgcHJvcGVydHkg
+aW4geGVuLHNjaSBjb21wYXRpYmxlIG5vZGUsDQogIHRvb2xzdGFjayB2aWEgYGFybV9zY2kgPSAi
+dHlwZT1zY21pX3NtY19tdWx0aWFnZW50LGFnZW50X2lkPS4uLiJgLCBkb20wbGVzcw0KICB2aWEg
+YHhlbixzY2lfdHlwZWAgKyBgeGVuLHNjaS1hZ2VudC1pZGAgaW4gYHhlbixkb21haW5gKS4NCi0g
+ZmFjdG9yIG91dCBTQ01JIGdlbmVyaWMgZGVmaW5pdGlvbnMgYW5kIHNobWVtIGNvZGUuDQotIHBh
+c3N0aHJvdWdoIGNvbmZpZ3VyYXRpb24gZm9yIFNDTUkgZ3Vlc3RzIG1pcnJvcnMgb3RoZXIgSFcg
+cGFzc3Rocm91Z2guDQoNClBhdGNoIC0gZG9jczogYXJtOiBhZGQgU0NJIFNDTUkgU01DIG11bHRp
+LWFnZW50IGRyaXZlciBkb2NzDQotIGRvY3VtZW50IHRoZSBYZW4gU0NNSSBjb250YWluZXIgdW5k
+ZXIgYC9jaG9zZW4veGVuL3hlbl9zY21pX2NvbmZpZ2AgYW5kIHRoZQ0KICBtZWRpYXRvcuKAmXMg
+YmluZGluZyBydWxlczsgdXBkYXRlIGV4YW1wbGVzIGFjY29yZGluZ2x5Lg0KDQpBbGwgWGVuLXNw
+ZWNpZmljIFNDTUkgY29uZmlndXJhdGlvbiBub3cgbGl2ZXMgdW5kZXIgYC9jaG9zZW4vYA0KdG8g
+a2VlcCBob3N0IERUIGNoYW5nZXMgaXNvbGF0ZWQgd2hpbGUgbGVhdmluZyB0aGUgaG9zdCBgL2Zp
+cm13YXJlL3NjbWlgDQp1bnRvdWNoZWQgZm9yIERvbTAgY29uc3VtcHRpb24uDQoNCkNvZGUgY2Fu
+IGJlIGZvdW5kIGF0Og0KaHR0cHM6Ly9naXRodWIuY29tL29sZWtzaWltb2lzaWVpZXYveGVuL3Ry
+ZWUvc2NtaV9tYV91cHN0cnY2DQoNClsxXSBSRkMgdjI6DQpodHRwOi8vcGF0Y2h3b3JrLmtlcm5l
+bC5vcmcvcHJvamVjdC94ZW4tZGV2ZWwvY292ZXIvY292ZXIuMTY0NDM0MTYzNS5naXQub2xla3Np
+aV9tb2lzaWVpZXZAZXBhbS5jb20vDQpbMl0gUkZDIHYzOg0KaHR0cHM6Ly9wYXRjaHdvcmsua2Vy
+bmVsLm9yZy9wcm9qZWN0L3hlbi1kZXZlbC9wYXRjaC8yMDI1MDMxMTExMTYxOC4xODUwOTI3LTEt
+Z3J5Z29yaWlfc3RyYXNoa29AZXBhbS5jb20NClszXSBSRkMgdjU6DQpodHRwczovL2xvcmUua2Vy
+bmVsLm9yZy94ZW4tZGV2ZWwvY292ZXIuMTc1MzE4NDQ4Ny5naXQub2xla3NpaV9tb2lzaWVpZXZA
+ZXBhbS5jb20vDQpbNF0gU0NNSSBzaW5nbGUtYWdlbnQ6DQpodHRwczovL2xvcmUua2VybmVsLm9y
+Zy94ZW4tZGV2ZWwvY292ZXIuMTc1Njk5NTU5NS5naXQub2xla3NpaV9tb2lzaWVpZXZAZXBhbS5j
+b20vDQpTQ01JIHNwZWM6DQpodHRwczovL2RldmVsb3Blci5hcm0uY29tL2RvY3VtZW50YXRpb24v
+ZGVuMDA1Ni9lLz9sYW5nPWVuDQoNClNDTUkgYmluZGluZ3M6DQpodHRwczovL3dlYi5naXQua2Vy
+bmVsLm9yZy9wdWIvc2NtL2xpbnV4L2tlcm5lbC9naXQvdG9ydmFsZHMvbGludXguZ2l0L3RyZWUv
+RG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2Zpcm13YXJlL2FybSxzY21pLnlhbWwN
+Cmh0dHBzOi8vd2ViLmdpdC5rZXJuZWwub3JnL3B1Yi9zY20vbGludXgva2VybmVsL2dpdC90b3J2
+YWxkcy9saW51eC5naXQvdHJlZS9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvYWNj
+ZXNzLWNvbnRyb2xsZXJzL2FjY2Vzcy1jb250cm9sbGVycy55YW1sDQoNClJlZmVyZW5jZSBFTDMg
+Rlc6DQpSUEk1OiBodHRwczovL2dpdGh1Yi5jb20veGVuLXRyb29wcy9hcm0tdHJ1c3RlZC1maXJt
+d2FyZS9jb21taXRzL3JwaTVfZGV2Lw0KUmVuZXNhcyB2NGg6DQpodHRwczovL2dpdGh1Yi5jb20v
+R3J5Z2lyaWlTL2FybS10cnVzdGVkLWZpcm13YXJlL2NvbW1pdHMvcmNhcl9nZW40X3YyLjdfdjR4
+LXNjbWlfdXBkLw0KDQpiYXNlLWNvbW1pdDogZGJlNjBmMjQ0YyAoVXBkYXRlIFhlbiB0byA0LjIx
+LCAyMDI1LTAyLTIxKQ0KDQpDaGFuZ2VzIGluIHYxNzoNCi0gbG9vayB0aGUgZGV2aWNlIHVwIHVu
+ZGVyIGR0X2hvc3RfbG9jayBhbmQgYXBwbHkgdGhlIGlzX2R5aW5nIGFuZCBmbGFncw0KICBjaGVj
+a3MgZG9uZSBieSBpb21tdV9kb19kdF9kb21jdGwoKQ0KLSBhZGQgdGhlIGRlYXNzaWduX2R0X2Rl
+dmljZSBtZWRpYXRvciBjYWxsYmFjayBhbmQgc2NpX3JldmVydF9kb21jdGwoKToNCiAgcmV2b2tl
+IHRoZSBTQ0kgZ3JhbnQgd2hlbiB0aGUgSU9NTVUgcGF0aCBmYWlscywgYW5kIHJldm9rZSBhbHJl
+YWR5DQogIGdyYW50ZWQgZW50cmllcyB3aGVuIGEgbGF0ZXIgYWNjZXNzLWNvbnRyb2xsZXJzIGVu
+dHJ5IGZhaWxzDQotIHJlcXVpcmUgZGVhc3NpZ25fZHRfZGV2aWNlIHdoZW4gYXNzaWduX2R0X2Rl
+dmljZSBpcyBwcm92aWRlZA0KLSBzY2lfcmV2ZXJ0X2RvbWN0bCgpIHJldHVybnMgZWFybHkgdW5s
+ZXNzIHRoZSBtZWRpYXRvciBwcm92aWRlcyBib3RoDQogIGFzc2lnbl9kdF9kZXZpY2UgYW5kIGRl
+YXNzaWduX2R0X2RldmljZQ0KLSBzY2lfZGVhc3NpZ25fZHRfZGV2aWNlKCkgY2hlY2tzIGZvciB0
+aGUgbWVkaWF0b3IgYW5kIGl0cw0KICBkZWFzc2lnbl9kdF9kZXZpY2UgY2FsbGJhY2ssIGFzIHNj
+aV9hc3NpZ25fZHRfZGV2aWNlKCkgZG9lcyBmb3INCiAgYXNzaWduX2R0X2RldmljZSwgYW5kIHJl
+dHVybnMgdGhlIGZpcnN0IGVycm9yDQotIGhhbmRsZSBYRU5fRE9NQ1RMX2RlYXNzaWduX2Rldmlj
+ZTogcmV2b2tlIHRoZSBTQ0kgYWNjZXNzIHRvIHRoZSBkZXZpY2UNCiAgYmVmb3JlIHRoZSBJT01N
+VSBwYXRoLCBzbyBmaXJtd2FyZSByZXNvdXJjZXMgYXJlIGZyZWVkOyBhIGZhaWxpbmcgSU9NTVUN
+CiAgZGVhc3NpZ25tZW50IGxlYXZlcyB0aGUgYWNjZXNzIHJldm9rZWQNCi0gbGV0IGlvbW11X2Rv
+X2R0X2RvbWN0bCgpIGRlYXNzaWduIGEgRFQgZGV2aWNlIHdoaWNoIGlzIG5vdCBwcm90ZWN0ZWQg
+YnkNCiAgYW4gSU9NTVUsIGFzIGl0IGFscmVhZHkgZG9lcyBvbiBhc3NpZ24NCi0gZHJvcCBTdGVm
+YW5vJ3MgUi1iIGFuZCBKYW4ncyBBY2ssIGFzIHRoZSBwYXRjaCBsb2dpYyBjaGFuZ2VkDQotIGZy
+ZWUgdGhlIGNoYW5uZWwgd2hlbiB0aGUgU01DIGl0c2VsZiBmYWlscyBhZnRlciB0aGUgbWVzc2Fn
+ZSB3YXMgcHV0DQogIGludG8gc2hhcmVkIG1lbW9yeSwgc28gbGF0ZXIgY2FsbHMgZG8gbm90IGZh
+aWwgd2l0aCAtRUJVU1kNCi0gY2hlY2sgdGhhdCBhbiBhY2Nlc3MtY29udHJvbGxlcnMgZW50cnkg
+Zm9yIHRoZSBTQ01JIG5vZGUgaGFzIGV4YWN0bHkNCiAgb25lIGNlbGwgYmVmb3JlIHVzaW5nIGl0
+DQotIHJlamVjdCBzZWNvbmRhcnkgYWdlbnRzIHNoYXJpbmcgYSBkb29yYmVsbCBvciBzaGFyZWQg
+bWVtb3J5IHdpdGggdGhlDQogIG1hbmFnZW1lbnQgY2hhbm5lbCBvciBhbm90aGVyIGFnZW50LCBj
+aGVja2VkIGJlZm9yZSBkaXNjb3Zlcnkgc2VuZHMgYW4NCiAgU01DIG9uIHRoYXQgY2hhbm5lbCwg
+YW5kIGRvY3VtZW50IGl0IGluIHRoZSBiaW5kaW5nDQotIHByaW50IGFuIGVycm9yIG5hbWluZyB0
+aGUgbm9kZSB3aGVuIGEgc2Vjb25kYXJ5IGFnZW50IElEIGlzIG91dCBvZiByYW5nZQ0KLSBrZWVw
+IGFjY2VwdGluZyBhZ2VudCBJRCAwIGFuZCBleHBsYWluIHdoeSBuZXh0IHRvIHRoZSBjaGVjayBh
+bmQgaW4gdGhlDQogIGJpbmRpbmc6IFNDTUkgcmVzZXJ2ZXMgaXQgZm9yIHRoZSBwbGF0Zm9ybSwg
+YnV0IHRoZSBURi1BIHNjbWktbXNnDQogIHNlcnZlciBudW1iZXJzIGFnZW50cyBieSBjaGFubmVs
+IGZyb20gMCBhbmQgZ2l2ZXMgSUQgMCB0byBhbiBPU1BNDQogIGNoYW5uZWwsIGUuZy4gdGhlIERv
+bTAgY2hhbm5lbCBvbiBSLUNhciBHZW40DQotIHJldm9rZSB0aGUgaGFyZHdhcmUgZG9tYWluJ3Mg
+YWNjZXNzIHRvIGEgZ3Vlc3QgY2hhbm5lbCdzIHNoYXJlZCBtZW1vcnkNCiAgd2hlbiB0aGUgZ3Vl
+c3QgaXMgZGVzdHJveWVkLCBvbmx5IGlmIFhlbiBncmFudGVkIGl0DQotIG1ha2Ugc2NtaV9kb21h
+aW5fc2FuaXRpc2VfY29uZmlnKCkgc3RhdGljDQotIG5ldmVyIGZhaWwgc2NtaV9yZWxpbnF1aXNo
+X3Jlc291cmNlcygpOiB3YXJuIG9uIGFueSByZXNldCBlcnJvciwNCiAgaW5jbHVkaW5nIGEgbWlz
+c2luZyBtYW5hZ2VtZW50IGNoYW5uZWwsIGFzIGRvbWFpbl9raWxsKCkgd291bGQNCiAgb3RoZXJ3
+aXNlIHJldHJ5IGZvcmV2ZXIsIGFuZCB1cGRhdGUgdGhlIGJpbmRpbmcgdGV4dA0KLSBpbXBsZW1l
+bnQgdGhlIG5ldyBkZWFzc2lnbl9kdF9kZXZpY2UgY2FsbGJhY2ssIHdoaWNoIGRlbmllcyBhY2Nl
+c3Mgd2l0aA0KICBCQVNFX1NFVF9ERVZJQ0VfUEVSTUlTU0lPTlMsIHNvIFNDSSBjYW4gcmV2b2tl
+IGEgZ3JhbnQgd2hlbiBhIERUIGRldmljZQ0KICBpcyBkZWFzc2lnbmVkIG9yIHRoZSBJT01NVSBw
+YXJ0IG9mIGl0cyBhc3NpZ25tZW50IGZhaWxzDQotIGFkZCB0aGUgbWlzc2luZyBuZXdsaW5lIHRv
+IHRoZSBkZXZpY2UgYXNzaWdubWVudCBlcnJvciBtZXNzYWdlDQotIFZvbG9keW15cidzIFItYiBm
+b3IgdjE2IG5vdCBhZGRlZCwgYXMgdGhlIGNoYW5nZXMgYWJvdmUgbmVlZCByZXZpZXcNCi0gZml4
+ICJTZXJpZXMtY2hhbmdlcyAxMjoiIHRvICJTZXJpZXMtY2hhbmdlczogMTIiIHNvIGl0IGlzIHBh
+cnNlZCBhcyBjaGFuZ2VzDQogIGFuZCBrZXB0IG91dCBvZiB0aGUgY29tbWl0IG1lc3NhZ2UNCi0g
+ZHJvcCB0aGUgc3BhY2VzIGluc2lkZSB0aGUgcGFyZW50aGVzZXMgb2YgdGhlIGFnZW50X2lkIHJh
+bmdlIGNoZWNrDQotIHJlZ2VuZXJhdGUgdGhlIEdvIGJpbmRpbmdzIGZvciB0aGUgSURMIGNoYW5n
+ZQ0KLSBhZGQgQW50aG9ueSdzIFItYg0KLSBkb2N1bWVudCB0aGF0IGEgZmFpbGluZyBhZ2VudCBy
+ZXNldCBvbmx5IHdhcm5zIGFuZCBuZXZlciBibG9ja3MgZG9tYWluDQogIGRlc3RydWN0aW9uDQot
+IGRvY3VtZW50IHRoYXQgU0NNSSBhY2Nlc3MgaXMgcmV2b2tlZCBpZiB0aGUgSU9NTVUgYXNzaWdu
+bWVudCBvZiBhIGR0ZGV2DQogIGRldmljZSBmYWlscw0KLSBhZGQgVm9sb2R5bXlyJ3MgUi1iIGFu
+ZCBTdGVmYW5vJ3MgQWNrDQoNCkNoYW5nZXMgaW4gdjE2Og0KLSBkaWRuJ3QgYWRkIFItQiBmcm9t
+IFZvbG9keW15ciBzaW5jZSBjaGFuZ2VzIHRvIGNvbW1pdCB3ZXJlIG1hZGUNCiAgd2hpY2ggcmVx
+dWlyZXMgYWRkaXRpb25hbCByZXZpZXcNCi0gcmVxdWlyZSBCQVNFX1NFVF9ERVZJQ0VfUEVSTUlT
+U0lPTlMgc3VwcG9ydDsgcXVlcnkgaXQgdGhyb3VnaA0KICBQUk9UT0NPTF9NRVNTQUdFX0FUVFJJ
+QlVURVMgb24gdGhlIG1hbmFnZW1lbnQgY2hhbm5lbCBhbmQgZmFpbCBwcm9iZQ0KICBiZWZvcmUg
+cmVnaXN0ZXJpbmcgdGhlIG1lZGlhdG9yIGlmIHRoZSBjb21tYW5kIGlzIHVuYXZhaWxhYmxlDQot
+IHdhcm4gd2hlbiBCQVNFX1JFU0VUX0FHRU5UX0NPTkZJR1VSQVRJT04gZmFpbHMsIGV4cGxhaW5p
+bmcgdGhhdCBkZXZpY2UNCiAgc3RhdGUgYW5kIHBlcm1pc3Npb25zIG1heSBwZXJzaXN0IGFuZCBh
+Z2VudCByZXVzZSBtYXkgYmUgdW5zYWZlOyBrZWVwDQogIHVuc3VwcG9ydGVkIHJlc2V0IG5vbi1m
+YXRhbCBhbmQgcHJvcGFnYXRlIG90aGVyIHJlc2V0IGVycm9ycw0KLSByZXBsYWNlIG51bWVyaWMg
+RG9tMC9kb20wbGVzcyBhZ2VudCBzZWxlY3Rpb24gd2l0aCB4ZW4sZG9tMC1zY2ktYWdlbnQNCiAg
+YW5kIHhlbixzY2ktYWdlbnQgcGhhbmRsZXMgdG8gZW5hYmxlZCBzZWNvbmRhcnkgYWdlbnQgbm9k
+ZXMNCi0gcmVzb2x2ZSBhZ2VudCBwaGFuZGxlcyB0aHJvdWdoIHRoZSByZWdpc3RlcmVkIGNoYW5u
+ZWxzIHNvIGJvdGggZXhwbGljaXQNCiAgYW5kIGZpcm13YXJlLWRpc2NvdmVyZWQgSURzIHdvcms7
+IHJlamVjdCBtYWxmb3JtZWQgcmVmZXJlbmNlcyBhbmQgbm9kZXMNCiAgdGhhdCB3ZXJlIG5vdCBy
+ZWdpc3RlcmVkIGFzIHNlY29uZGFyeSBhZ2VudHMNCi0gYWRkIHRoZSBvcHRpb25hbCBTQ0kgZ2V0
+X2FnZW50X2lkIGNhbGxiYWNrIGFuZCBkaXNwYXRjaCBib3RoIGJvb3QtZG9tYWluDQogIHNlbGVj
+dG9ycyB0aHJvdWdoIHNjaV9nZXRfYWdlbnRfaWQoKSwga2VlcGluZyBkb21haW4gY29uc3RydWN0
+aW9uDQogIGluZGVwZW5kZW50IG9mIHRoZSBTQ01JIGRyaXZlcidzIHByaXZhdGUgaW1wbGVtZW50
+YXRpb24NCi0gd2hlbiByZWcgaXMgYWJzZW50LCBkaXNjb3ZlciBhbmQgc2F2ZSB0aGUgY2hhbm5l
+bCBJRCBkdXJpbmcgcHJvYmU7DQogIHJlc29sdmUgZWl0aGVyIGRvbWFpbiBwaGFuZGxlIHRvIHRo
+YXQgc2F2ZWQgSUQgd2l0aG91dCBhbm90aGVyIFNNQw0KLSByZXRhaW4gc2Vjb25kYXJ5IGFnZW50
+cycgb3B0aW9uYWwgcmVnIHByb3BlcnR5IGFuZCB0aGUgYWdlbnRzIG5vZGUncw0KICBhZGRyZXNz
+L3NpemUtY2VsbCByZXF1aXJlbWVudHM7IGFkZCBsYWJlbHMgZm9yIGRvbWFpbiBwaGFuZGxlIHJl
+ZmVyZW5jZXMNCiAgd2l0aCBleHBsaWNpdCBvciBkaXNjb3ZlcmVkIElEcw0KLSB1cGRhdGUgdGhl
+IGJvb3QgRFQgYmluZGluZyBhbmQgZXhhbXBsZXMgZm9yIHRoZSBwaGFuZGxlLWJhc2VkIHNlbGVj
+dGlvbg0KICBhbmQgdGhlIHJlcXVpcmVkIHBlcm1pc3Npb24gY29tbWFuZA0KLSBsYWJlbCBYZW4g
+aW4gdGhlIGFyY2hpdGVjdHVyZSBkaWFncmFtDQotIGRvY3VtZW50IEJBU0VfU0VUX0RFVklDRV9Q
+RVJNSVNTSU9OUyBhcyBtYW5kYXRvcnkgYW5kIGV4cGxhaW4gdGhlDQogIHdhcm5pbmcgYW5kIHBl
+cnNpc3RlbnQtc3RhdGUgaW1wbGljYXRpb25zIHdoZW4gYWdlbnQgcmVzZXQgaXMgdW5hdmFpbGFi
+bGUNCi0gdXNlIHhlbixkb20wLXNjaS1hZ2VudCBhbmQgeGVuLHNjaS1hZ2VudCBwaGFuZGxlcyB3
+aXRoIERUIGxhYmVscyBpbiBEb20wDQogIGFuZCBkb20wbGVzcyBleGFtcGxlczsgcmV0YWluIG9w
+dGlvbmFsIHJlZyBpbiBhZ2VudCBub2RlcyBhbmQgZGlzdGluZ3Vpc2gNCiAgZXhwbGljaXQtSUQg
+dW5pdCBhZGRyZXNzZXMgZnJvbSBkaXNjb3Zlcnkgbm9kZSBuYW1lcw0KLSBleHBsYWluIHRoYXQg
+cGhhbmRsZSBzZWxlY3Rpb24gYWxzbyB3b3JrcyB3aXRoIGZpcm13YXJlLWRpc2NvdmVyZWQgSURz
+DQogIGJ5IHJlc29sdmluZyB0aGUgSUQgY29sbGVjdGVkIGR1cmluZyBwcm9iZSwgYW5kIHRoYXQg
+dG9vbHN0YWNrDQogIGNvbmZpZ3VyYXRpb24gY29udGludWVzIHRvIHVzZSBudW1lcmljIGFnZW50
+X2lkDQotIGNvcnJlY3QgdGhlIGFjY2Vzcy1jb250cm9sbGVyIGV4YW1wbGUgdG8gcmVmZXJlbmNl
+IFhlbidzIG1hbmFnZW1lbnQNCiAgbm9kZTsgZml4IERUUyBzeW50YXgsIHNlY3Rpb24gaGVhZGlu
+Z3MgYW5kIHBhcnRpYWwtRFQgZXhhbXBsZXMNCg0KQ2hhbmdlcyBpbiB2MTU6DQotIHJlbmFtZSB0
+aGUgc2hhcmVkLW1lbW9yeSBoZWxwZXJzIHRvIHNjbWlfcHV0X21lc3NhZ2UoKSBhbmQNCiAgc2Nt
+aV9nZXRfbWVzc2FnZSgpLCBhbmQgcmVtb3ZlIHJlZHVuZGFudCB2b2xhdGlsZSBwYXJhbWV0ZXIg
+cXVhbGlmaWVycw0KLSB1c2Ugd3JpdGVsX3JlbGF4ZWQoKSBjb25zaXN0ZW50bHkgZm9yIHRoZSBy
+ZXF1ZXN0IGNvbnRyb2wgZmllbGRzIGFuZA0KICBleHBsYWluIHRoZWlyIERldmljZS1tZW1vcnkg
+b3JkZXJpbmcNCi0gcmV0YWluIHRoZSBuYXR1cmFsbHkgYWxpZ25lZCBzaGFyZWQtbWVtb3J5IHN0
+cnVjdHVyZSBhbmQgdmVyaWZ5IGl0cw0KICB0cmFuc3BvcnQgZmllbGQgb2Zmc2V0cyBhdCBjb21w
+aWxlIHRpbWUgaW5zdGVhZCBvZiBhZGRpbmcgX19wYWNrZWQNCi0gY29ycmVjdCB0aGUgU01DIGRp
+YWdub3N0aWMgd29yZGluZyBhbmQgd3JhcCBsb25nIGxpbmVzLCByZXRhaW5pbmcgdGhlDQogIHNp
+emUtZXJyb3IgZGlhZ25vc3RpY3MgYXMgYWdyZWVkIGR1cmluZyByZXZpZXcNCi0gZG9jdW1lbnQg
+dGhlIGxpbWl0IGRlcml2ZWQgZnJvbSB0aGUgQmFzZSBwcm90b2NvbCdzIGVpZ2h0LWJpdCBhZ2Vu
+dA0KICBjb3VudDogcGxhdGZvcm0gSUQgMCBpcyBzZXBhcmF0ZSwgc28gMjU1IGFnZW50cyBwbHVz
+IHRoZSBwbGF0Zm9ybSBvY2N1cHkNCiAgSURzIDAuLjI1NSBhbmQgZml0IGluIHRoZSBlaWdodC1i
+aXQgZG9tYWluIGNvbmZpZ3VyYXRpb24gZmllbGQNCi0gdXNlIHBhZGRyX3QgZm9yIGNoYW5uZWwg
+cGh5c2ljYWwgYWRkcmVzc2VzLCBQUklwYWRkciBmb3IgdGhlaXINCiAgZGlhZ25vc3RpY3MsIGFu
+ZCB1aW50NjRfdCBmb3IgRFQgYWRkcmVzcyBhbmQgc2l6ZSBkZWNvZGluZw0KLSBpbml0aWFsaXpl
+IGNoYW5uZWwgc3RhdHVzIHRocm91Z2ggYW4gTU1JTyBhY2Nlc3Nvcg0KLSBtYXJrIGZyZWVfY2hh
+bm5lbF9saXN0KCkgYW5kIHRoZSBEb20wIERUIGNhbGxiYWNrIGFzIF9faW5pdA0KLSBtb3ZlIHRo
+ZSByZXNwb25zZSB0cmFjZSBiZWZvcmUgdGhlIGNsZWFudXAgbGFiZWwsIHNraXAgaXQgb24gc2Vu
+ZA0KICBmYWlsdXJlLCBhbmQgcmVuYW1lIHRoZSBsYWJlbCB0byBjbGVhbnVwDQotIHVzZSAlcGQg
+Zm9yIGRvbWFpbiBkaWFnbm9zdGljcw0KDQpDaGFuZ2VzIGluIHYxNDoNCi0gcmVwbGFjZSB0aGUg
+ZmxhdCBzZWNvbmRhcnktYWdlbnQgbGlzdCBhbmQgaXRzIGNlbGwtY291bnQgcHJvcGVydHkgd2l0
+aA0KICB4ZW4sc2NtaS1hZ2VudCBjaGlsZCBub2RlcyB1bmRlciBhZ2VudHMsIHVzaW5nIHJlZyBm
+b3IgYW4gb3B0aW9uYWwgSUQNCi0gc2NvcGUgc2Vjb25kYXJ5LWFnZW50IHBhcnNpbmcgdG8gdGhl
+IG1hbmFnZW1lbnQgY2hhbm5lbCdzIHhlbixzY2kgY29udGFpbmVyDQotIHJlc29sdmUgZGlzY292
+ZXJlZCBJRHMgYmVmb3JlIGluc2VydGlvbiBhbmQgcmVqZWN0IGR1cGxpY2F0ZSBvciBpbnZhbGlk
+IElEcw0KLSB2YWxpZGF0ZSBzaGFyZWQtbWVtb3J5IHBoYW5kbGVzLCBhZGRyZXNzZXMgYW5kIG5v
+bnplcm8gcGFnZS1hbGlnbmVkIHNpemVzDQotIHJldGFpbiBzaGFyZWQtbWVtb3J5IG5vZGVzIHVu
+ZGVyIHhlbl9zY21pX2NvbmZpZyBhbmQgZG9jdW1lbnQgcGxhdGZvcm0NCiAgcmVzZXJ2YXRpb25z
+IHNlcGFyYXRlbHksIGZvbGxvd2luZyB0aGUgcmV2aWV3IGRpc2N1c3Npb24NCi0gdXBkYXRlIGJp
+bmRpbmcgZXhhbXBsZXMgYW5kIGNvbW1pdCBkZXNjcmlwdGlvbiBmb3IgdGhlIGNoaWxkLW5vZGUg
+Zm9ybWF0DQotIG1hdGNoIHRoZSBjb25zdC1xdWFsaWZpZWQgU0NJIGRvbWFpbl9zYW5pdGlzZV9j
+b25maWcgY2FsbGJhY2sgaW50ZXJmYWNlDQotIGRlc2NyaWJlIHNlY29uZGFyeSBhZ2VudHMgYXMg
+eGVuLHNjbWktYWdlbnQgbm9kZXMgdW5kZXIgYWdlbnRzDQotIHVwZGF0ZSBob3N0LCBkaXNjb3Zl
+cnkgYW5kIGRvbTBsZXNzIGV4YW1wbGVzIGZvciB0aGUgY2hpbGQtbm9kZSBmb3JtYXQNCi0gY2xh
+cmlmeSBzaGFyZWQtbWVtb3J5IHBsYWNlbWVudCBhbmQgcGxhdGZvcm0gUkFNIHJlc2VydmF0aW9u
+cw0KDQpDaGFuZ2VzIGluIHYxMzoNCi0gbWVtY3B5X3tmcm9tLHRvfWlvKCk6IGFsaWduIG9ubHkg
+dGhlIEkvTyBwb2ludGVyIGFuZCBhY2Nlc3MgdGhlDQogIHJlZ3VsYXIgbWVtb3J5IHNpZGUgdGhy
+b3VnaCBnZXRfdW5hbGlnbmVkX2xlMzIoKS9wdXRfdW5hbGlnbmVkX2xlMzIoKS4NCi0gZG9jdW1l
+bnQgdGhlIGNvbnRyYWN0IG9mIHRoZSBoZWxwZXJzIGluIHhlbi9pby5oDQotIHJld29yZCB0aGUg
+QXJtIGltcGxlbWVudGF0aW9uIG5vdGVzIHRvIHN0YXRlIHRoZSBjb25jcmV0ZSBhY2Nlc3MNCiAg
+cGF0dGVybg0KLSBkcm9wIHRoZSBpbmNvcnJlY3QgY2xhaW0gYWJvdXQgYXZvaWRpbmcgZW5kaWFu
+bmVzcyBjb252ZXJzaW9uIGZyb20gdGhlDQogIGNvbW1pdCBtZXNzYWdlOyBub3RlIGluc3RlYWQg
+dGhhdCB0aGUgX2xlMzIgaGVscGVycyBwYWlyIHdpdGgNCiAgcmVhZGwoKS93cml0ZWwoKSBzbyB0
+aGUgYnl0ZSBzZXF1ZW5jZSBpcyBwcmVzZXJ2ZWQgb24gZWl0aGVyIGVuZGlhbm5lc3MNCi0gZml4
+IHR5cG8gaW4gY29tbWl0IGRlc2NyaXB0aW9uDQoNCkNoYW5nZXMgaW4gdjEyOg0KLSByZWJhc2Ug
+dG8gdGhlIGxhdGVzdCBzdGFnaW5nDQotIGFkZCBSLUJzIGZyb20gU3RlZmFubyBhbmQgQWNrIGZy
+b20gSmFuDQotIGFkZCBtaXNzZWQgQWNrLg0KLSBBZGQgbWlzc2VkIFItQg0KLSBjb3JyZWN0IHRo
+ZSBFbWFjcyBmb290ZXIgb2YgYm90aCBmaWxlcywgd2hpY2ggYXNrZWQgZm9yIDggY29sdW1uDQp0
+YWIgaW5kZW50YXRpb24gd2hpbGUgdGhlIGNvZGUgaXMgaW4gNCBjb2x1bW4gWGVuIHN0eWxlDQot
+IHJlYmFzZSB0byB0aGUgbGF0ZXN0IHN0YWdpbmcNCi0gcmV0dXJuIEVJTlZBTCBpZiB4ZW4sc2Np
+X3R5cGU9c2NtaV9zbWNfbXVsdGlhZ2VudCB3YXMgc2V0IGJ1dA0KQ09ORklHX1NDTUlfU01DX01B
+IG5vdCBzZXQNCi0gcHV0IGFybV9zY2lfYWdlbnRfaWQgYWZ0ZXIgdjhyX2VsMV9tc2EgYW5kIGJl
+Zm9yZSBwYWQgdG8gcHJlc2VydmUNCm9yZGVyLiBSZWR1Y2VkIHBhZCBmcm9tIHVpbnQxNl90IHRv
+IHVpbnQ4X3QgdG8gZmlsbCB0aGUgZ2FwICh3YXMgMg0KYnl0ZXMgYmVmb3JlIGFkZGluZyBhcm1f
+c2NpX2FnZW50X2lkIGFuZCBsZWZ0IG9ubHkgMSwgc28gdXNlZCB1aW50OF90DQp0byBwcmVzZXJ2
+ZSBzdHJ1Y3R1cmUgc2l6ZSkNCi0gZml4IHNjbWlfaGFuZGxlX2NhbGwgdG8gdXNlIGFybV9zbWNj
+Y19ndWVzdF9zbWMgaGVscGVyIGZ1bmN0aW9uDQotIHVwZGF0ZSBzZW5kX3NtY19tZXNzYWdlIGZ1
+bmN0aW9uIHRvIHVzZSBuZXcgZm9ybWF0IG9mDQphcm1fc21jY2NfMV8xX3NtYw0KLSBndWFyZCB0
+aGUgRG9tMCBTQ01JIGFnZW50IGlkIHNldHVwIGluIGNyZWF0ZV9kb20wKCkgYW5kIE1BIHJlbGF0
+ZWQNCmZ1bmNpdG9ucyB3aXRoIENPTkZJR19TQ01JX1NNQ19NQQ0KLSBmaXggdGhlIHhlbl9zY21p
+X2NvbmZpZyBleGFtcGxlIGluIGJvb3RpbmcudHh0LCB3aGljaCBwbGFjZWQgcHJvcGVydGllcw0K
+YWZ0ZXIgc3Vibm9kZXMgYW5kIHdhcyByZWplY3RlZCBieSBkdGMgd2l0aCAiUHJvcGVydGllcyBt
+dXN0IHByZWNlZGUNCnN1Ym5vZGVzIg0KLSByZWplY3QgYWdlbnRfaWQgaW4geGwuY2ZnIHdoZW4g
+dGhlIEFSTV9TQ0kgdHlwZSBpcyBub3QNCiAgc2NtaV9zbWNfbXVsdGlhZ2VudCwgaW5zdGVhZCBv
+ZiBwYXJzaW5nIGl0IGFuZCBkaXNjYXJkaW5nIGl0DQotIHBlcmZvcm0gdGhlIGNoZWNrIGFmdGVy
+IHRoZSBvcHRpb24gbG9vcCwgYXMgdHlwZSBhbmQgYWdlbnRfaWQgbWF5IGJlDQogIGdpdmVuIGlu
+IGVpdGhlciBvcmRlcg0KDQpDaGFuZ2VzIGluIHYxMToNCi0gRml4IGFnZW50X2lkIGRvY3VtZW50
+YXRpb246IGNsYXJpZnkgaXQgYXBwbGllcyB0byBTQ01JIFNNQw0KbXVsdGktYWdlbnQgc3VwcG9y
+dCBvbmx5LCBub3QgcGxhaW4gU0NNSSBTTUMgKHJldmlld2VyIGZlZWRiYWNrKQ0KLSBSZW1vdmUg
+Im5vbi16ZXJvIiBmcm9tIGFnZW50X2lkIGRlc2NyaXB0aW9uIHRvIG1hdGNoIGFjY2VwdGVkDQpy
+YW5nZSBbMC4uMjU0XQ0KLSBSZW1vdmUgIlVJTlQ4X01BWCAoMjU1KSBpcyB0cmVhdGVkIGFzIGlu
+dmFsaWQiIGZyb20gdXNlcg0KZG9jdW1lbnRhdGlvbiBhcyB1bm5lY2Vzc2FyeSBpbXBsZW1lbnRh
+dGlvbiBkZXRhaWwNCi0gQWRkIExJQlhMX0hBVkVfU0NNSV9TTUNfTVVMVElBR0VOVCBmZWF0dXJl
+IG1hY3JvIGluIGxpYnhsLmggdG8NCmFkdmVydGlzZSB0aGUgbmV3IHNjbWlfc21jX211bHRpYWdl
+bnQgdHlwZSBhbmQgYWdlbnRfaWQgZmllbGQNCi0gQWRkIGFnZW50X2lkIHZhbGlkYXRpb24gaW4N
+CmxpYnhsX19hcmNoX2RvbWFpbl9idWlsZF9pbmZvX3NldGRlZmF1bHQoKSB0byByZWplY3QgaW52
+YWxpZCB2YWx1ZXMgYXQNCnRoZSBsaWJ4bCBsZXZlbCwgbm90IG9ubHkgaW4geGwNCg0KQ2hhbmdl
+cyBpbiB2MTA6DQotIHJlbW92ZSB1bnVzZWQgc2NpX2RvX2RvbWN0bCBzdHViIGZyb20gc2NpLmgN
+Ci0gcmVtb3ZlZCBleHRyYSBpbmNsdWRlIGluIG1lbWNweS17dG8vZnJvbX1pby5jIGZpbGVzDQot
+IEZpeCB0YWJzIGluIE1BSU5UQUlORVJTIGZpbGUNCi0gcmVtb3ZlIGR1cGxpY2F0ZSBTUERYIHRh
+ZyBmcm9tIHNjbWktc2htZW0uYw0KLSBhZGQgY2FzdCB0byBBUk1fU01DQ0NfSU5WQUxJRF9QQVJB
+TUVURVIgdG8gc2V0dGxlIHRoZSBzaWduIHNpbmNlDQpBUk1fU01DQ0NfSU5WQUxJRF9QQVJBTUVU
+RVIgaXMgLTMgd2hpY2ggaXMgcGFydCBvZiB0aGUgc3BlYyBhbmQgcmVzcA0KaXMgdGhlIGRlZmF1
+bHQgc21jY2MgY2FsbCBzdHJ1Y3R1cmUuDQotIHVwZGF0ZSBmcmVlX2NoYW5uZWxfbGlzdC4gQWRk
+IHNwaW5sb2NrIHRvIGF2b2lkIHJhY2UgY29uZGl0aW9uIGFuZA0KYSBjb21tZW50IHdpdGggYSBk
+ZXNjcmlwdGlvbiBvZiB0aGUgZnVuY3Rpb24gd29yaw0KLSBwcmVzZXJ2ZSBlcnJvciBvZiBzbWNf
+Y3JlYXRlX2NoYW5uZWwgaW4gc2NtaV9wcm9iZQ0KLSBjaGVjayBzY21pIHNobWVtIGFkZHJlc3Mg
+YWxpZ25tZW50IGFzIHdlbCBhcyBpdCBpcyBkb25lIGZvciBzaXplDQotIGNoZWNrIGZvciBkLT5h
+cmNoLnNjaV9kYXRhICE9IE5VTEwgaW4gc2NtaV9oYW5kbGVfY2FsbA0KLSB1c2UgU0NNSV9TSE1F
+TV9NQVBQRUQgc2l6ZSBmb3IgaW9tZW1fcGVybWl0X2FjY2Vzcw0KLSBjaGFuZ2UgbGVuIHR5cGUg
+dG8gdW5zaWduZWQgaW4gc2htZW1fe2dldHxwdXR9X21lc3NhZ2UNCi0gcmVuYW1lIHNobWVtX2No
+YW5uZWxfaXNfZnJlZSB0byBzaG1lbV9jaGFubmVsX3N0YXR1cw0KLSBhZGQgY29tbWVudCBhYm91
+dCBza2lwcGluZyBtZXNzYWdlIHN0YXR1cyB3aGVuIGdldHRpbmcgbWVzc2FnZSByZXNwb25zZQ0K
+LSBTZXQgY29ycmVjdCBhZ2VudF9pZCByYW5nZXMgZm9yIGRvbTBsZXNzIGFuZCBhIHRvb2xzdGFj
+ay4gQWdlbnRfaWQgMA0KaXMgbm90IGJpbmRlZCBmb3IgZG9tMCBzbyBjYW4gYmUgcmV1c2VkLiBB
+bHNvIG1lbnRpb25lZCB0aGF0DQpVSU5UOF9NQVggKDI1NSkgaXMgdHJlYXRlZCBhcyBpbnZhbGlk
+IGFnZW50X2lkLg0KLSBTcGxpdCBoeXBlcnZpc29yIGFuZCB0b29sc3RhY2sgY2hhbmdlcyBpbnRv
+IHNlcGFyYXRlIGNvbW1pdHMNCi0gbW92ZSBpbml0IGxpc3QgYW5kIHNwaW4gaW5pdCBhZnRlciBp
+bml0aWFsIGNoZWNrcyBpbiBwcm9iZSBjYWxsDQotIGZpeCB0eXBvIGluIGNvbW1lbnRzDQotIGNs
+ZWFuIHJlc291cmNlcyB3aGVuIHNjaV9yZWdpc3RlciByZXR1cm5zIGFuIGVycm9yLg0KLSBTcGxp
+dCBoeXBlcnZpc29yIGFuZCB0b29sc3RhY2sgY2hhbmdlcyBpbnRvIHNlcGFyYXRlIGNvbW1pdHMN
+Ci0gcmVwaHJhc2Ugc2VjdGlvbiBhYm91dCAvZmlybXdhcmUvc2NtaS4gTWVudGlvbmVkIHRoYXQg
+dGhpcyBub2RlIGlzDQp0YWtlbiBmcm9tIEhvc3QgRFQgYW5kIGNvcGllZCB1bm1vZGlmaWVkLg0K
+LSBmaXggeGVuLHJlZyBhZGRyZXNzIGZvciBzZWNvbmRhcnkgZG9tYWlucyBmb3IgRG9tMGxlc3Mg
+Y29uZmlndXJhdGlvbg0KDQpDaGFuZ2VzIGluIHY5Og0KLSB0cmVhdCBTQ0kgYXMgYSBnYXRlIGZv
+ciBYRU5fRE9NQ1RMXyphc3NpZ25fZGV2aWNlOiBhYm9ydCBiZWZvcmUNCklPTU1VIGlmIHNjaV9k
+b19kb21jdGwoKSByZXR1cm5zIGFuIGVycm9yIG90aGVyIHRoYW4gLUVOWElPLCBpbnN0ZWFkDQpv
+ZiB0cnlpbmcgdG8gcHJvcGFnYXRlIFNDSSBlcnJvcnMgYWZ0ZXIgYSBzdWNjZXNzZnVsIElPTU1V
+DQpvcGVyYXRpb24uIFRoaXMgYXZvaWRzIHBhcnRpYWwgc3VjY2VzcyBhbmQgdGhlIG5lZWQgZm9y
+IElPTU1VIHJvbGxiYWNrLg0KLSByZW1vdmUgZWFybHkgcmV0dXJuIGZyb20gZG9fZG9tY3RsKCkg
+aW4gdGhlIGFzc2lnbl9kZXZpY2UNCnBhdGggdG8ga2VlcCBSQ1UgaGFuZGxpbmcgaW50YWN0Lg0K
+LSBjaGFuZ2UgSVNfRU5BQkxFRCgqKSB0byAjaWZkZWYgaW4gc2NpX2RvX2RvbWN0bCBxdWFyZA0K
+LSByZXdvcmQgY29tbWl0IGRlc2NyaXB0aW9uIHRvIHJlZmVyIHRvIG1lbWNweV9mcm9taW8gYW5k
+IG1lbWNweV90b2lvDQotIG9yZGVyaW5nIG9iai15IGluIE1ha2VmaWxlDQotIHJlbmFtZSBBTExf
+TElCUyB0byBBUkNIX0xJQlMNCi0gZHJvcCBpby5oIGFuZCBtb3ZlIGRlZmluaXRpb25zIHRvIHRo
+ZSBjb21tb24gaGVhZGVyLCBmaXggY29tbWVudHMgdG8NCmJlIGFyY2ggbmV1dHJhbA0KLSB1cGRh
+dGUgY29tbWVudHMgZm9yIG1lbWNweV97ZnJvbS90b31pbyBpbXBsZW1lbnRhdGlvbg0KLSBzb3J0
+IGFuZCByZWZhY3RvciBNQUlOVEFJTkVSUyBlbnRpZXMNCi0gcmVtb3ZlIFNwdXJpb3VzIGNoYW5n
+ZXMNCi0gYWRkIGV4dHJhIGNoZWNrIHRvIGF2b2lkIEFTU0VSVCB3aGVuIGNhbGxpbmcgdW5tYXBf
+Y2hhbm5lbF9tZW1vcnkNCmZyb20gYXNzaWduIGRldmljZSBtZXRob2QNCi0gc2V0IGNvcnJlY3Qg
+dHggZmxhZyB0byBTQ01JX0JBU0VfQUdFTlRfUEVSTUlTU0lPTlNfUkVTRVQgd2hlbg0KZnJlZWlu
+ZyByZXNvdXJjZXMuIEZsYWcgc2hvdWxkIGJlIHNldCB0byAxIGFjY29yZGluZyB0byB0aGUNCnNl
+Y3Rpb24gNC4yLjIuMTIgWzBdLg0KLSBmaXggZHQgbm9kZSBjb3BtYXJpbmcNCi0gbW92ZWQgY2hh
+bm5lbC0+c2htZW0gY2hlY2sgZnJvbSBBU1NFUlQgaW4gdW5tYXBfbWVtb3J5X2NoYW5uZWwgdG8N
+CiJpZiIgc3RhdGVtZW50LiBUaGlzIHdpbGwgcHJldmVudCBmaXJpbmcgQVNTRVJUIGlmDQp1bm1h
+cF9jaGFubmVsX21lbW9yeSB3YXMgY2FsbGVkIHR3aWNlIG9uIHRoZSBzYW1lIGNoYW5uZWwuDQoN
+CkNoYW5nZXMgaW4gdjg6DQotIGNoZWNrIGZvciBDT05GSUdfQVJNX1NDSSB0byBiZSBlYmFibGVk
+IGluc3RlYWQgb2YgQ09NRklHX0FSTSBiZWZvcmUNCmNhbGxpbmcgc2NpX2RvX2RvbWN0bA0KLSBy
+ZXdvcmsgc2NpX2RvX2RvbWN0bCBjYWxsIHRvIGF2b2lkIGV4dHJhIGNoZWNrcywgaW1wcm92ZWQg
+ZXJyb3INCmhhbmRsaW5nLg0KLSBkbyBub3QgcHJvcGFnYXRlIHJldDEgaWYgc2NpX2RvX2RvbWN0
+bCByZXR1cm5lZCBwb3NpdGl2ZSByZXQNCi0gdXBkYXRlZCBjb21tZW50IGluIGRvbWN0bC5jIGNv
+ZGUNCi0gc3dpdGNoZWQgdG8gb3JkZXJlZCBhY2Nlc3NvcnMgdG8gYWRkcmVzcyB0aGUgb3JkZXJp
+bmcgYW5kIGJhcnJpZXINCmNvbmNlcm5zLg0KLSB1cGRhdGVkIHRoZSBkb2N1bWVudGF0aW9uIHRv
+IG1hdGNoIHRoZSBpbXBsZW1lbnRhdGlvbiBhbmQgZXhwbGljaXRseQ0Kc3RhdGUgdGhlIHN1cHBv
+cnRlZCBhY2Nlc3Mgc2l6ZXMgYW5kIGdyYW51bGFyaXR5Lg0KLSByZW5hbWUgbWVtY3B5XyogaW1w
+bGVtZW50YXRpb24gZmlsZXMgdG8gbWVtY3B1LSogdG8gZm9sbG93IG5hbWluZw0KY29udmVuc2lv
+bg0KLSBmaXggaW5kZW50YXRpb24gdG8gbWF0Y2ggWGVuIHN0eWxlDQotIGZpeCBpbnRlbmRhdGlv
+biB0byBtYXRjaCBYZW4gc3R5bGUNCi0gbW92ZSBtZW1jcHkte2Zyb20vdG99aW8gdG8gbW9yZSBj
+b252ZW5pZW50IGxpYnJhcnkgcGxhY2UNCi0gdXBkYXRlIHhlbl9zY21pIGZ1bmNfaWQgaW4gY29t
+bWl0IGRlc2NyaXB0aW9uDQotIHVwZGF0ZWQgZG9jdW1lbnRhdGlvbiB3aXRoIHRoZSBuZXcgRFQg
+Zm9ybWF0DQotIHVwZGF0ZWQgb3B0X2RvbTBfc2NtaV9hZ2VudF9pZCBzZXR0aW5nIHRvIGF2b2lk
+IGl0IHRvIGJlIGVxdWFsDQpTQ01JX0FHRU5UX0lEX0lOVkFMSUQuDQotIGNoYW5nZWQgU0NNSV9B
+R0VOVF9JRF9JTlZBTElEIGZyb20gMHhmZiB0byBVSU5UOF9NQVggd2hpY2ggbWFrZXMNCmNvZGUg
+bW9yZSBjbGVhciBzaG93aW5nIHRoYXQgVUlOVDhfTUFYIGlzIHRoZWF0ZWQgbGlrZSBpbnZhbGlk
+DQphZ2VudF9pZCBhbmQgY291bGRuJ3QgYmUgdXNlZC4gQWxzbyBleGNsdWRlZCBTQ01JX0FHRU5U
+X0lEX0lOVkFMSUQNCmZyb20gYWNjZXB0YWJsZSB2YWx1ZSByYW5nZQ0KLSByZW1vdmUgb3V0ZGF0
+ZWQgeGVuLGNvbmZpZyBwcm9wZXJ0eSBpZ25vcmUsIGFkZGVkIHhlbixzY2kgY29tcGF0aWJsZQ0K
+dG8gc2tpcF9tYXRjaGVzIGluIGhhbmRsZV9ub2RlDQotIGFkZCBkb2N1bWVudGF0aW9uIGZvciBw
+cmUtZXhpc3Rpbmcgc2NtaS1zbWMtcGFzc3Rocm91Z2ggY29tbWFuZCBsaW5lDQpvcHRpb24gaW4g
+YWxwaGFiZXRpY2FsbHkgY29ycmVjdCBsb2NhdGlvbiAoaW4gJ3MnIHNlY3Rpb24pDQotIGFkZCBu
+b3RlIHRvIGNvbW1pdCBkZXNjcmlwdGlvbiBhYm91dCBkb2N1bWVudGF0aW9uIGZvciBwcmV2aW91
+c2x5DQp1bmRvY3VtZW50ZWQgc2NtaS1zbWMtcGFzc3Rocm91Z2gNCi0gRml4IFNNQyBJRHMgaW4g
+RFQgZXhhbXBsZXMgKFhlbiBtYW5hZ2VtZW50IHVzZXMgMHg4MjAwMDAwMywgRG9tMCB1c2VzIDB4
+ODIwMDAwMDIpDQotIEFkZCBleHBsaWNpdCBub3RlIGV4cGxhaW5pbmcgd2h5IERvbTAgYW5kIFhl
+biBjaGFubmVscyBkbyBub3QgY29uZmxpY3QNCi0gRG9jdW1lbnQgZG9tMGxlc3MgbXVsdGktYWdl
+bnQgY29uZmlndXJhdGlvbiBleGFtcGxlICh4ZW4sc2NpX3R5cGUgLyB4ZW4sc2NpLWFnZW50LWlk
+KQ0KLSBBZGQgc2NtaV94ZW4gbm9kZSB0byBhZ2VudC1kaXNjb3ZlcnkgZXhhbXBsZSB3aXRoICNz
+Y21pLXNlY29uZGFyeS1hZ2VudHMtY2VsbHMgPSAyDQotIERyb3AgZG9tMD1zY2ktYWdlbnQtaWQg
+Y29tbWFuZCBsaW5lIGhhbmRsaW5nOyBEb20wIFNDTUkgaXMgbm93IGVuYWJsZWQgdmlhDQogIHhl
+bixkb20wLXNjaS1hZ2VudC1pZCBpbiB0aGUgeGVuLHNjaSBEVCBjb250YWluZXINCi0gUmVmcmVz
+aCBkb2NzIGFuZCBleGFtcGxlcyB0byBtZW50aW9uIHRoZSBEVCBwcm9wZXJ0eSBpbnN0ZWFkIG9m
+IHRoZSBjbWRsaW5lIG9wdGlvbg0KLSB1cGRhdGUgZG9jdW1lbnRhdGlvbiB0byBtYXRjaCB0aGUg
+bGFzdCBEVCBmb3JtYXQNCi0gZml4ZWQgUlNUOiAiLi4uIGNvZGUtYmxvY2s6OiBkdHMiIC0+ICIu
+LiBjb2RlLWJsb2NrOjogZHRzIg0KLSB1cGRhdGUgZG9jdW1lbnRhdGlvbiB3aXRoIGRvbTBsZXNz
+IGNvbmZpZ3VyYXRpb24gZXhhbXBsZQ0KLSB1cGRhdGUgZG9jdW1lbnRhdGlvbiB3aXRoIG5ldyBw
+YXJhbSB4ZW4sZG9tMC1zY2ktYWdlbnQtaWQNCmluc3RlYWQgb2YgdGhlIGNvbW1hbmQgbGluZSBw
+YXJhbWV0ZXINCg0KQ2hhbmdlcyBpbiB2NzoNCi0gdXBkYXRlIGRvbWN0bCB0byBidWlsZCBvbiBi
+b3RoIEFybSBhbmQgeDg2IHBsYXRmb3Jtcw0KLSBtb3ZlIHJldDEgZGVjbGFyYXRpb24gdG8gdGhl
+IHRvcCBvZiB0aGUgZnVuY3Rpb24gYXMgcmVxdWlyZWQgYnkgY29kZQ0Kc3R5bGUNCi0geDg2IGd1
+aWRhbmNlOiByZW1vdmVkIHRoZSBzcGVjdWxhdGl2ZSBub3RlOyBoZWFkZXIgbm93IGp1c3Qgc2F5
+cw0KICBlYWNoIGFyY2ggc3VwcGxpZXMgaXRzIG93biBpbXBsZW1lbnRhdGlvbiBvciBtYWNyby4N
+Ci0gbmFtZSBzcGFjaW5nOiBkcm9wcGVkIHRoZSBkb3VibGUtdW5kZXJzY29yZTsgdGhlIGhlbHBl
+cnMgYXJlIG5vdw0KICBtZW1jcHlfZnJvbWlvIC8gbWVtY3B5X3RvaW8uIFRoZSBoZWFkZXIgYWxz
+byBleHBsaWNpdGx5IGFsbG93cyBhbg0KICBhcmNoIHRvIGRlZmluZSB0aGVzZSBhcyBtYWNyb3Mg
+YmVmb3JlIGluY2x1ZGluZyBpdC4NCi0gdXBkYXRlZCBpby5jIHRvIGtlZXAgMzItYml0IHRyYW5z
+ZmVycyBzYWZlIG9uIGFybTMyDQotIG1vdmVkIHRvIF9fcmF3X3JlYWQqL19fcmF3X3dyaXRlKiBh
+Y2Nlc3NvcnMgdG8gYXZvaWQgZW5kaWFubmVzcyBjb252ZXJzaW9uLg0KLSBzcGxpdCB0aGUgaGVs
+cGVycyBpbnRvIHNlcGFyYXRlIGNvbXBpbGF0aW9uIHVuaXRzDQotIHJld29yayBzY21pIG5vZGVz
+IGZvciB4ZW4gdG8gbWF0Y2ggb24gY29tcGF0aWJsZSBzdHJpbmcgaW5zdGVhZCBvZg0KdGhlIGRp
+cmVjdCBwYXRoDQotIHVwZGF0ZSBkb2N1bWVudGF0aW9uIGluIHNlY3Rpb24gb2YgdGhlIHhlbl9z
+Y21pIGNvbmZpZ3VyYXRpb24gd2hpY2gNCmlzIG1hdGNoZWQgYnkgInhlbixzY2kiIGNvbXBhdGli
+bGUgaW5zdGVhZCBvZiB0aGUgZGlyZWN0IHBhdGguDQoNCkNoYW5nZXMgaW4gdjY6DQotIGNoYW5n
+ZSBpb21tdV9kb19kb21jdGwgYW5kIHNjaV9kb19kb21jdGwgY29tbWFuZCBvcmRlciBhbmQNCmNh
+bGwgc2NpX2RvX2RvbWN0bCBmaXJzdCB3aGljaCB3aWxsIHByb2R1Y2UgY2xlYW5lciBjb2RlIHBh
+dGguDQpBbHNvIGRyb3BwZWQgY2hhbmdpbmcgcmV0dXJuIGNvZGUgd2hlbiBpb21tdSB3YXMgZGlz
+YWJsZWQgaW4NCmlvbW11X2RvX2RvbWN0bC4NCi0gc29ydGVkIG9ianMgaW4gTWFrZWZpbGUgYWxo
+YWJldGljYWxseQ0KLSBhZGRlZCBuZXdsaW5lIGF0IHRoZSBlbmQgb2YgTWFrZWZpbGUNCi0gdXNl
+ZCB1aW50e059X3QgaW50ZWFkIG9mIHV7Tn0NCi0gYWRkIGNvbW1lbnQgYWJvdXQgd2h5IDMyIGJp
+dCBJTyBvcGVyYXRpb25zIHdlcmUgdXNlZA0KLSB1cGRhdGVkIGNhc3Qgb3BlcnRhaW9ucyB0byBh
+dm9pZCBkcm9wcGluZyBjb25zdG5lc3Mgd2hpY2ggaXMgd3JvbmcNCi0gbW92ZSBmdW5jdGlvbiBk
+ZWZpbml0aW9ucyB0byBnZW5lcmljIHBsYWNlIHNvIHRoZSBjb3VsZCBiZSByZXVzZWQgYnkNCm90
+aGVyIGFyY2gNCi0gYWRkIFNQRFggdGFnIHRvIGlvLmMNCi0gdXBkYXRlZCBzY21pLXNobWVtIHRv
+IHVzZSBpby5oIGZyb20gZ2VuZXJpYyBsb2NhdGlvbg0KLSB1cGRhdGUgc2NtaV9hZ2VudF9pZCBw
+YXJhbWV0ZXIgdG8gYmUgcHJvdmlkZWQgaW5zaWRlIGRvbTA9IHBhcmFtZXRlcg0KbGlzdCBhbmQg
+aGF2ZSB0aGUgZm9sbG93aW5nIGZvcm1hdCAiZG9tMD1zY2ktYWdlbnQtaWQ9MCINClRoaXMgY2hh
+bmdlIHdhcyBkb25lIGFzIGEgcmVzcG9uc2UgZm9yIFN0ZWZhbm8gY29tbWVudCBhbmQNCnJlcXVp
+cmVzIGEgbG90IG9mIGNvZGUgY2hhbmdlcywgYnV0IHByb2R1Y2VzIG11Y2ggY2xlYW5lciBzb2x1
+dGlvbg0KdGhhdCdzIHdoeSBJJ3ZlIGFkZGVkIGl0IHRvIHRoZSBjb2RlLg0KLSBmaXggZmlsZSBj
+b21tZW50cyBhbmQgcmV0dXJuIGNvZGVzDQotIGZpeCBsZW5naHQgY2hlY2tzIGluIHNobWVtX3tn
+ZXQscHV0fV9tZXNzYWdlIHRvIHVzZSBvZmZzZXRvZg0KLSByZW1vdmUgbGVuIG1lbWJlciBmcm9t
+IHNjbWlfY2hhbm5lbCBzdHJ1Y3R1cmUgYXMgaXQgaXMgbm90IHVzZWQNCi0gc2V0IHNjbWktc2Vj
+b25kYXJ5LWFnZW50cyBwcm9wZXJ0eSB0byBiZSBtYW5kYXRvcnkgc2luY2UgaWYgbm8NCnNlY29u
+ZGFyeSBhZ2VudHMgd2VyZSBwcm92aWRlZCB0aGVuIHRoZXJlIGlzIG5vIHNlbmNlIHRvIGVuYWJs
+ZSBzY21pDQp3aGVuIG5vIHNlY29uZGFyeSBhZ2VudHMgYXJlIHBvcHVsYXRlZCB0byB0aGUgRG9t
+YWlucw0KLSB1cGRhdGUgZG9jdW1lbnRhdGlvbiBpbiBib290aW5nLnR4dCwgYWRkZWQgeGVuX3Nj
+bWkgbm9kZSB0byB0aGUNCmV4YW1wbGUNCi0gYWRqdXN0IGQtPmFyY2guc2NpX2VuYWJsZWQgdmFs
+dWUgaW4gc2NtaV9kb21haW5fZGVzdHJveQ0KLSBmaXggbG9jayBtYW5hZ2VtZW50IGluIHNtY19j
+cmVhdGVfY2hhbm5lbCBjYWxsDQotIGF2b2lkIGV4dHJhIG1hcF9jaGFubmVsX21lbW9yeSBjb21t
+YW5kIGZvciBYZW4gbWFuYWdlbWVudCBjaGFubmVsDQpiZWNhdXNlIGNvbGxlY3RfYWdlbnRfaWQg
+Y2FsbCB1bm1hcHMgbWVtb3J5IGlmIERPTUlEX1hFTiBpcyBub3QNCnNldC4gU28gZm9yIFhlbiBt
+YW5hZ2VtZW50IGNoYW5uZWwgd2UgY2FuIGluaXQgZG9tYWluX2lkIGFkIERPTUlEX1hFTg0KYmVm
+b3JlIGNhbGxpbmcgY29sbGVjdF9hZ2VudF9pZCBzbyBtZW1vcnkgc2hvdWxkbid0IGJlIHVubWFw
+cGVkLg0KLSByZW1vdmUgYWxsIEhWQyBtZW50aW9ucyBmcm9tIHRoZSBtdWx0aS1hZ2VudCBkb2MN
+Ci0gdXBkYXRlIHNjaS1hZ2VudC1pZCBwYXJhbWV0ZXIgZGVzY3JpcHRpb24gaW4gdGhlIGRvY3Vt
+ZW50YXRpb24NCi0gYWRkIG1pc3NpbmcgU2lnbi1vZg0KLSBtaW5vciBmaXhlcyBhY3Jvc3MgdGhl
+IGRvY3VtZW50DQoNCkNoYW5nZXMgaW4gdjU6DQotIHJldHVybiAtRUlOVkFMIGlmIG1lZGlhdG9y
+IHdpdGhvdXQgYXNzaWduX2R0X2RldmljZSB3YXMgcHJvdmlkZWQNCi0gaW52ZXJ0IHJldHVybiBj
+b2RlIGNoZWNrIGZvciBpb21tdV9kb19kb21jdGwgaW4NClhFTl9ET01DVExfYXNzaWduX2Rldmlj
+ZSBkb21jdGwgcHJvY2Vzc2luZyB0byBtYWtlIGNsZWFuZXIgY29kZQ0KLSBjaGFuZ2UgLUVOT1RT
+VVBQIGVycm9yIGNvZGUgdG8gLUVOWElPIGluIHNjaV9kb19kb21jdGwNCi0gaGFuZGxlIC1FTlhJ
+TyByZXR1cm4gY29tZGUgb2YgaW9tbXVfZG9fZG9tY3RsDQotIGxlYXZlICFkdF9kZXZpY2VfaXNf
+cHJvdGVjdGVkIGNoZWNrIGluIGlvbW11X2RvX2R0X2RvbWN0bCB0byBtYWtlDQpjb2RlIHdvcmsg
+dGhlIHNhbWUgd2F5IGl0J3MgZG9uZSBpbiAiaGFuZGxlX2RldmljZSIgY2FsbCB3aGlsZQ0KY3Jl
+YXRpbmcgaHdkb20oZG9tMCkgYW5kICJoYW5kbGVfcGFzc3Rocm91Z2hfcHJvcCIgY2FsbCBmb3Ig
+ZG9tMGxlc3MNCmNyZWF0aW9uDQotIGRyb3AgcmV0dXJuIGNoZWNrIGZyb20gc2NpX2Fzc2lnbl9k
+dF9kZXZpY2UgY2FsbCBhcyBub3QgbmVlZGVkDQotIGRvIG5vdCByZXR1cm4gRUlOVkFMIHdoZW4g
+YWRkaWduX2R0X2RldmljZSBpcyBub3Qgc2V0LiBUaGF0IGlzDQpiZWNhdXNlIHRoaXMgY2FsbGJh
+Y2sgaXMgb3B0aW9uYWwgYW5kIG5vdCBpbXBsZW1lbnRlZCBpbiBzaW5nbGUtYWdlbnQgZHJpdmVy
+DQotIG1vdmUgbWVtY3B5X3RvaW8vZnJvbWlvIHRvIHRoZSBnZW5lcmljIHBsYWNlDQotIGZpeCBk
+ZXZpY2UtdHJlZSBleGFtcGxlIGZvcm1hdCBpbiBib290aW5nLnR4dCwgYWRkZWQgIjsiIGFmdGVy
+ICJ9Ii4NCi0gdXBkYXRlIGRlZmluZSBpbiBzY21pLXByb3RvLmgNCi0gdXBkYXRlIGRlZmluZSBp
+biBzY21pLXNobWVtLmggZmlsZQ0KLSBzY21pX2Fzc2lnbl9kZXZpY2UgLSBkbyBub3QgaWdub3Jl
+IC1FT1BOT1RTVVBQIHJldHVybg0KY29kZSBvZiB0aGUgZG9fc21jX3hmZXINCi0gcmVtb3ZlIG92
+ZXJ3cml0aW5nIGFnZW50X2NoYW5uZWwtPmFnZW50X2lkIGFmdGVyDQpTQ01JX0JBU0VfRElTQ09W
+RVJfQUdFTlQgY2FsbA0KLSBhZGQgbXVsdGktYWdlbnQgZmlsZXMgdG8gdGhlIE1BSU5UQUlORVJT
+DQotIGFkZCBTQ01JIG11bHRpLWFnZW50IGRlc2NyaXB0aW9uIHRvIHRoZSBTVVBQT1JULm1kDQot
+IGhhbmRsZSBBUk1fU01DQ0NfSU5WQUxJRF9QQVJBTUVURVIgcmV0dXJuIGNvZGUgYW5kIHJldHVy
+biAtRUlOVkFMDQpmb3Igc21jIGNhbGwNCi0gdXBkYXRlZCBjb2xsZWN0X2FnZW50cyBmdW5jdGlv
+bi4gU2V0IGFnZW50X2lkIHBhcmFtZXRlciBhcyBvcHRpb25hbA0KaW4gc2NtaS1zZWNvbmRhcnkt
+YWdlbnRzIGRldmljZS10cmVlIHByb3BlcnR5DQotIGludHJvZHVjZSAiI3NjbWktc2Vjb25kYXJ5
+LWFnZW50cy1jZWxscyIgcGFyYW1ldGVyIHRvIHNldCBpZg0KYWdlbnRfaWQgd2FzIHByb3ZpZGVk
+DQotIHJlYW5tZSB4ZW4sc2NtaS1zZWNvbmRhcnktYWdlbnRzIHByb3BlcnR5IHRvIHNjbWktc2Vj
+b25kYXJ5LWFnZW50cw0KLSBtb3ZlIG1lbWNwdV90b2lvL2Zyb21pbyBmb3IgdGhlIGdlbmVyaWMg
+cGxhY2UNCi0gdXBkYXRlIFhlbiB0byBnZXQgbWFuYWdlbWVudCBjaGFubmVsIGZyb20gL2Nob3Nl
+bi94ZW4sY29uZmlnIG5vZGUNCi0gZ2V0IGh5cGVydmlzb3IgY2hhbm5uZWwgZnJvbSBub2RlIGlu
+c3RlYWQgb2YgdXNpbmcgaGFyZGNvZGVkDQotIHVwZGF0ZSBoYW5kbGluZyBzY21pIGFuZCBzaG1l
+bSBub2RlcyBmb3IgdGhlIGRvbWFpbg0KLSBTZXQgbXVsdGktYWdlbnQgZHJpdmVyIHRvIHN1cHBv
+cnQgb25seSBBcm02NA0KLSByZXdvcmsgbXVsdGktYWdlbnQgZHJpdmVyIHRvIGxlYXZlIEhvc3Qg
+RGV2aWNlLXRyZWUgdW5tb2RpZmllZA0KDQpDaGFuZ2VzIGluIHY0Og0KLSB0b29sc3RhY2sgY29t
+bWVudHMgZnJvbSBBbnRob255IFBFUkFSRA0KLSBhZGRlZCBkb20wbGVzcyBzdXBwb3J0DQotIGFk
+ZGVkIGRvYyBmb3IgInhlbixzY21pLXNlY29uZGFyeS1hZ2VudHMiDQoNCkdyeWdvcmlpIFN0cmFz
+aGtvICgyKToNCiAgeGVuL2RvbWN0bDogY2hhaW4gU0NJIGhhbmRsaW5nIGJlZm9yZSBJT01NVSBp
+biBhc3NpZ25fZGV2aWNlIGRvbWN0bA0KICBkb2NzOiBhcm06IGFkZCBTQ0kgU0NNSSBTTUMgbXVs
+dGktYWdlbnQgZHJpdmVyIGRvY3MNCg0KT2xla3NpaSBNb2lzaWVpZXYgKDQpOg0KICB4ZW46IGFy
+bTogc21jY2M6IGFkZCBJTlZBTElEX1BBUkFNRVRFUiBlcnJvciBjb2RlDQogIGxpYi9hcm06IEFk
+ZCBJL08gbWVtb3J5IGNvcHkgaGVscGVycw0KICB4ZW4vYXJtOiBzY21pOiBpbnRyb2R1Y2UgU0NJ
+IFNDTUkgU01DIG11bHRpLWFnZW50IGRyaXZlcg0KICB0b29scy94bC9saWJ4bDogd2lyZSB1cCBT
+Q01JIFNNQyBtdWx0aS1hZ2VudCBjb25maWd1cmF0aW9uDQoNCiBNQUlOVEFJTkVSUyAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgfCAgIDEgKw0KIFNVUFBPUlQubWQgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICB8ICAxMSArDQogLi4uL2FybS9maXJtd2FyZS9hcm0t
+c2NtaS5yc3QgICAgICAgICAgICAgICAgIHwgNDM5ICsrKysrKysrDQogZG9jcy9tYW4veGwuY2Zn
+LjUucG9kLmluICAgICAgICAgICAgICAgICAgICAgIHwgIDEzICsNCiBkb2NzL21pc2MvYXJtL2Rl
+dmljZS10cmVlL2Jvb3RpbmcudHh0ICAgICAgICAgfCAyMTkgKysrKw0KIHRvb2xzL2dvbGFuZy94
+ZW5saWdodC9oZWxwZXJzLmdlbi5nbyAgICAgICAgICB8ICAgMiArDQogdG9vbHMvZ29sYW5nL3hl
+bmxpZ2h0L3R5cGVzLmdlbi5nbyAgICAgICAgICAgIHwgICAyICsNCiB0b29scy9pbmNsdWRlL2xp
+YnhsLmggICAgICAgICAgICAgICAgICAgICAgICAgfCAgIDggKw0KIHRvb2xzL2xpYnMvbGlnaHQv
+bGlieGxfYXJtLmMgICAgICAgICAgICAgICAgICB8ICAxMyArDQogdG9vbHMvbGlicy9saWdodC9s
+aWJ4bF90eXBlcy5pZGwgICAgICAgICAgICAgIHwgICA0ICstDQogdG9vbHMveGwveGxfcGFyc2Uu
+YyAgICAgICAgICAgICAgICAgICAgICAgICAgIHwgIDI3ICsNCiB4ZW4vYXJjaC9hcm0vTWFrZWZp
+bGUgICAgICAgICAgICAgICAgICAgICAgICAgfCAgIDEgKw0KIHhlbi9hcmNoL2FybS9hcmNoLm1r
+ICAgICAgICAgICAgICAgICAgICAgICAgICB8ICAgMSArDQogeGVuL2FyY2gvYXJtL2RvbTBsZXNz
+LWJ1aWxkLmMgICAgICAgICAgICAgICAgIHwgIDE3ICsNCiB4ZW4vYXJjaC9hcm0vZG9tYWluX2J1
+aWxkLmMgICAgICAgICAgICAgICAgICAgfCAgNDAgKw0KIHhlbi9hcmNoL2FybS9maXJtd2FyZS9L
+Y29uZmlnICAgICAgICAgICAgICAgICB8ICAxMiArDQogeGVuL2FyY2gvYXJtL2Zpcm13YXJlL01h
+a2VmaWxlICAgICAgICAgICAgICAgIHwgICAxICsNCiB4ZW4vYXJjaC9hcm0vZmlybXdhcmUvc2Np
+LmMgICAgICAgICAgICAgICAgICAgfCAxNDggKysrDQogeGVuL2FyY2gvYXJtL2Zpcm13YXJlL3Nj
+bWktcHJvdG8uaCAgICAgICAgICAgIHwgMTg0ICsrKysNCiB4ZW4vYXJjaC9hcm0vZmlybXdhcmUv
+c2NtaS1zaG1lbS5jICAgICAgICAgICAgfCAxMjkgKysrDQogeGVuL2FyY2gvYXJtL2Zpcm13YXJl
+L3NjbWktc2htZW0uaCAgICAgICAgICAgIHwgIDQ1ICsNCiB4ZW4vYXJjaC9hcm0vZmlybXdhcmUv
+c2NtaS1zbWMtbXVsdGlhZ2VudC5jICAgfCA5ODEgKysrKysrKysrKysrKysrKysrDQogeGVuL2Fy
+Y2gvYXJtL2luY2x1ZGUvYXNtL2Zpcm13YXJlL3NjaS5oICAgICAgIHwgIDQxICsNCiB4ZW4vYXJj
+aC9hcm0vaW5jbHVkZS9hc20vc21jY2MuaCAgICAgICAgICAgICAgfCAgIDEgKw0KIHhlbi9hcmNo
+L2FybS9saWIvTWFrZWZpbGUgICAgICAgICAgICAgICAgICAgICB8ICAgMiArDQogeGVuL2FyY2gv
+YXJtL2xpYi9tZW1jcHktZnJvbWlvLmMgICAgICAgICAgICAgIHwgIDU2ICsNCiB4ZW4vYXJjaC9h
+cm0vbGliL21lbWNweS10b2lvLmMgICAgICAgICAgICAgICAgfCAgNTYgKw0KIHhlbi9jb21tb24v
+ZG9tY3RsLmMgICAgICAgICAgICAgICAgICAgICAgICAgICB8ICAyMiArDQogeGVuL2RyaXZlcnMv
+cGFzc3Rocm91Z2gvZGV2aWNlX3RyZWUuYyAgICAgICAgIHwgIDEyICsNCiB4ZW4vaW5jbHVkZS9w
+dWJsaWMvYXJjaC1hcm0uaCAgICAgICAgICAgICAgICAgfCAgIDUgKy0NCiB4ZW4vaW5jbHVkZS94
+ZW4vaW8uaCAgICAgICAgICAgICAgICAgICAgICAgICAgfCAgMjUgKw0KIDMxIGZpbGVzIGNoYW5n
+ZWQsIDI1MTYgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkNCiBjcmVhdGUgbW9kZSAxMDA2
+NDQgeGVuL2FyY2gvYXJtL2Zpcm13YXJlL3NjbWktcHJvdG8uaA0KIGNyZWF0ZSBtb2RlIDEwMDY0
+NCB4ZW4vYXJjaC9hcm0vZmlybXdhcmUvc2NtaS1zaG1lbS5jDQogY3JlYXRlIG1vZGUgMTAwNjQ0
+IHhlbi9hcmNoL2FybS9maXJtd2FyZS9zY21pLXNobWVtLmgNCiBjcmVhdGUgbW9kZSAxMDA2NDQg
+eGVuL2FyY2gvYXJtL2Zpcm13YXJlL3NjbWktc21jLW11bHRpYWdlbnQuYw0KIGNyZWF0ZSBtb2Rl
+IDEwMDY0NCB4ZW4vYXJjaC9hcm0vbGliL01ha2VmaWxlDQogY3JlYXRlIG1vZGUgMTAwNjQ0IHhl
+bi9hcmNoL2FybS9saWIvbWVtY3B5LWZyb21pby5jDQogY3JlYXRlIG1vZGUgMTAwNjQ0IHhlbi9h
+cmNoL2FybS9saWIvbWVtY3B5LXRvaW8uYw0KDQotLSANCjIuNDMuMA0KDQpiYXNlLWNvbW1pdDog
+YmNkNjFkNTFjYmQ3ODU5ZGE1NzE3M2UwNDgwNGNkYTJhNDVhNTA3OQ0KYnJhbmNoOiBzY21pX21h
+X3Vwc3RydjE3
 
