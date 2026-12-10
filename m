@@ -2,42 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 070CE606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:40:02 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1521995.1709604 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40562606A6A5
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:55:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RSNdUJ58
+Received: from list by lists.xenproject.org with outflank-mailman.1522517.1709635 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbhBJ-0006jQ-Hn; Thu, 10 Dec 2026 16:39:45 +0000
+	id 1xbhQH-0007Tl-Fr; Thu, 10 Dec 2026 16:55:13 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1521995.1709604; Thu, 10 Dec 2026 16:39:45 +0000
+Received: by outflank-mailman (output) from mailman id 1522517.1709635; Thu, 10 Dec 2026 16:55:13 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbhBJ-0006h5-Ao; Thu, 10 Dec 2026 16:39:45 +0000
-Received: by outflank-mailman (input) for mailman id 1521995;
- Thu, 10 Dec 2026 16:39:43 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xbhQH-0007Te-D4; Thu, 10 Dec 2026 16:55:13 +0000
+Received: by outflank-mailman (input) for mailman id 1522517;
+ Thu, 10 Dec 2026 16:55:12 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xbhBH-0006PU-GV; Thu, 10 Dec 2026 16:39:43 +0000
+ (envelope-from <Roger.Pau@amd.com>) id 1xbhQF-0007TS-Mu
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:55:11 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbhBG-003xzi-T6; Thu, 10 Dec 2026 17:39:42 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xbhQE-00Dl0c-62
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 17:55:10 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 6b1ad5b8-2eae-0a2a0a5409dd-0a2a450c9824-40
- for <multiple-recipients>; Thu, 10 Dec 2026 17:39:42 +0100
-Received: from [104.130.215.37] (helo=mail.xenproject.org)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 6b1ad5cd-f479-0a2a450c0019-6882d725d956-3
- for <multiple-recipients>; Thu, 10 Dec 2026 17:39:42 +0100
-Received: from xenbits.xenproject.org ([104.239.192.120])
- by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xbhBC-00000005ckR-1RxY; Thu, 10 Dec 2026 16:39:38 +0000
-Received: from andrewcoop by xenbits.xenproject.org with local (Exim 4.98.2)
- (envelope-from <andrewcoop@xenbits.xen.org>)
- id 1xbhBC-0000000HPiv-1DXf; Thu, 10 Dec 2026 16:39:38 +0000
+ (envelope-from <Roger.Pau@amd.com>)
+ id 6b1ad966-8faa-0a2a0a5109dd-0a2a4508873a-16
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:55:09 +0100
+Received: from [52.101.46.30]
+ (helo=CO1PR03CU002.outbound.protection.outlook.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Roger.Pau@amd.com>)
+ id 6b1ad96b-f659-0a2a45080019-34652e1e74a2-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:55:09 +0100
+Received: from SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13) by SA3PR12MB9131.namprd12.prod.outlook.com
+ (2603:10b6:806:395::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 16:55:04 +0000
+Received: from SAWPR12MB999315.namprd12.prod.outlook.com
+ ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
+ ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0688.011; Thu, 10 Dec 2026
+ 16:55:03 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -46,187 +52,485 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; none
-Content-Type: multipart/mixed; boundary="=separator"; charset="utf-8"
-Content-Transfer-Encoding: binary
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=izz57BqlhkXQERRg6EOedgD1yy56kiGgm+HlAJBt2J1KMyT79W2tV+fp53Gu/p47j90HLnY2AF5hpdFbpotiXej149cGyfDXqwPsulNgnBulcL50mtnbQbKswOQUfMewDG0+8u1OUH0xO0xV5hkwoXe1wXj+gYWFjq2hOaeZQH6e0rmJChCAo7xGESnADYM+JqQuMovlBzAnRzMfPhYl/kFgFsj4BLkCtZ6p3Mjhhc49LH5jpcAB5H7nnl4nGgHEVcquMtFWyNueqDXlCl70UO09lp7i9bBIk3sAQvhEp7T3VXWBhE7ZEmO/jXt4a5ro1e3wqi3ljndiQXX/S1yc/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=koTtNWk4Z7MTQlKa+EYNV0koD4AfgWEFgXa/5ccMAzs=;
+ b=qChgTGF/Wh5pczpPKDBGC1NnUBmh5tG0jgiNeDwACKqaQDqO9Ahx4WFrtaPQZ82gyjiQfCiEJQu2hN7IPiiuCvlAZneXmGu7E7fy7q7k8CHstCv+5PKL2Wr8XRNJmavE0hVW/FHkw7RURpXuK4OPP0JzurYgu9rvDmAz7y9CtGPzZt2JBP17oZ3lk4pZGTTXojkP5wpt3tAOCjhSV1+eWS1kTJzQBU4lT0iZeLVUJhn6mbHj5Nuw12jgnEpIGp+CaIXvOSHsSti2JaYL7NVcpe6bZogL5YmVvWFMTgZnXo7utQ0bSV/6Y4USbOj6aD9S2TYEzi3TligdxF+bmgo8Ww==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=koTtNWk4Z7MTQlKa+EYNV0koD4AfgWEFgXa/5ccMAzs=;
+ b=RSNdUJ58X4h5Ggn7wqabqUUAJ+bXyYyRZmaw7yBfftYe7KrmaaOrpRpj6odHQ434uvpG3jGaYPBHC2kr/8H3LtrDJgdpPdFT7ZylESR58aU7jR4/if21CtNixzjIhQO7t+HskzXJxZguGfA92luLTOfhtJOtXXjY0X+wNdOm21c=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+From: Roger Pau Monne <roger.pau@amd.com>
+To: xen-devel@lists.xenproject.org
+Cc: Roger Pau Monne <roger.pau@amd.com>
+Subject: [XTF][PATCH 1/4] Add a test exercising the hypervisor's p2m through the memory operations
+Date: Thu, 10 Dec 2026 17:54:00 +0100
+Message-ID: <20261210165403.49679-2-roger.pau@amd.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210165403.49679-1-roger.pau@amd.com>
+References: <20261210165403.49679-1-roger.pau@amd.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MA3P292CA0041.ESPP292.PROD.OUTLOOK.COM
+ (2603:10a6:250:46::16) To SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: MIME-tools 5.515 (Entity 5.515)
-To: xen-announce@lists.xen.org, xen-devel@lists.xen.org,
- xen-users@lists.xen.org, oss-security@lists.openwall.com
-From: Xen.org security team <security@xen.org>
-CC: Xen.org security team <security-team-members@xen.org>
-Subject: Xen Security Advisory 547 v2 (CVE-2026-145926) - Linux: guest can
- trigger DoS via xen-netback
-Message-Id: <E1xbhBC-0000000HPiv-1DXf@xenbits.xenproject.org>
-Date: Thu, 10 Dec 2026 16:39:38 +0000
-X-purgate-ID: tlsNG-d25034/1796920782-024DFA5B-CFAABA9F/0/0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|SA3PR12MB9131:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7c07d93f-8a6e-46c8-b044-08df56de5623
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022115727099003|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|11063799006|5023799004|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	gatApJy6PyNzjipwyPKSJEinJo6i7a8ILGFjdpin6A4JoRw9RaEEDk8ciSYNxowWLK7d+HnHZSiW0HXrhuzIs21qLa4D1Y4VJmHD7Njwi4UUK5XqFdoxrJO6eQVy0oh5ep+b4bMuXh0olAcriYnL1Wsdh+Br+dLsurwQg9m6AXKhumC4jkxrmweOlLrTMSaOutWx86w5QVcKadBseLI9KIqlxLq3eL5ASuT8gtQIIGOhpmA7lEG6QbMDF90J45mq9AvU7K1BEmmSLx+7kYiS16ZbotWbjJNrxb77OGnkjl63bFiYT73yQjICMOnUd5e31y6IfwDAYTx4xHJztuEIjKnWrAjBii5b1808x/qh+lT1KS0IQ3lSfW4J/j2CkaNwo5WIaBV4gpp5yu/5KTfxY0KUJwh2E8ESsCADPSKebheDhV3ssk/hCKcr2L/qoQc0Xry1fDTVHeCJd6zBWMl7IhcaYwIQ52fkwjAAH/+2e9FQcHDCZTyIFtJ+oyTx1lmwt1F/uy8B0uEBOjosYfKaSyp6tPWc64aYU2IBMGDguMuJOLzHjzEYj2gQJTg7aQTCA53vym0t3TtRADAS3bhqojgm/KpIGXVV9bTrcZROHqvmjJEgAGlUhLxxHF0vyIN/hilCX1FFSp7Q6f8WTRryQhbg90HrTeuMm+Q8dIK6Cvs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022115727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(11063799006)(5023799004)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?UdSzPp3B9bma/TLF/XRZCKP8obcOhs5dQFG2n5cyCP3JkTBiMsjzJJopPmaN?=
+ =?us-ascii?Q?ggamCRL9ZvThfitcXG8FIifao2bX+1PsvegaS3oK2XggVd0uLtInBGaNRk7+?=
+ =?us-ascii?Q?R9uhYf/AGSAKbIs6jljSTyUHRzMSuTJX3h6258GVBlno4i5u5gwMJZYFWC99?=
+ =?us-ascii?Q?9BfGS18Mi44m0Z+B+bVtHVqDDGHObwhhVZ5ABINN8xIuNnnvTJrk0sq7Jk8E?=
+ =?us-ascii?Q?kyQk6czqr+qU7lOZjGtHEihbJ+/z1f//Lys+UqfMhN9Kj4PBeSR7nO/jX1DM?=
+ =?us-ascii?Q?A1On8YlQxOKg05tf8vJR3Rj87BQCXG0Yr7IluTpGeQFYRaoiwumd7WxQTXTA?=
+ =?us-ascii?Q?JSockjdCF6ULKkcIPp0pF37fwblcQITpOctkcMfWTg+yhrbu6hbxc3MwuPQX?=
+ =?us-ascii?Q?3rj/2JuRpciNs98MbKcqDgr4MN10jkGX9wADUkBYd+W8LKPFOmZKmuMkvn3m?=
+ =?us-ascii?Q?ce7G+cd52xPinW4RH1Nmy2bvPeBZJkWpq1lZasi54siVOSHCz72J1t5jhNGt?=
+ =?us-ascii?Q?7kazQ7YsLafWrv57b2pOl96yq+CqPNHPrQ+nTFETvYMSngS9zXSaZ+lcbvQY?=
+ =?us-ascii?Q?qZoFJdmU5rDx45O8BNa7nePEMMP5W+Two0TFjADUbqjux2SgY9CnYfT+lE6s?=
+ =?us-ascii?Q?tZoImi8c+8vCdSMy1b7BXHsqZbbxBjdW8WdriJUCjSxZMblwYlT75pfTV9ie?=
+ =?us-ascii?Q?t9i1w2uF470t9d/GHxTr1e0nak1khCdaeOkHCoEDGNg7wwQmDQf50JqiRFxm?=
+ =?us-ascii?Q?nixAp1Zl5InDPDNaZC4pWDrudcsI2un7ykK8q84ybRCwexcmU/s+KmhueKwH?=
+ =?us-ascii?Q?GrKziowQ7ctAXM6CPnWOIq1l9FLByTAjpSV8RE5JOseF0RS7KqP64KzG8Djk?=
+ =?us-ascii?Q?zEiRXV1SlVdZk6X64FJSlQnx/cgna0SzWNUR+APQhwXIqBRoGeyw9NXIXM0s?=
+ =?us-ascii?Q?ddJqIe7foay443OKkLbs2hYF/XC4ZR0CMXVxowod5lxVBJwPkltHwZ6TiiFS?=
+ =?us-ascii?Q?wz/5X6rCWbG84NSHlNIonI2LoQ+oqrrVAMQfIw+K0rajCShvJECAloVUmixD?=
+ =?us-ascii?Q?vRj09hhDrlbf/ziZSaIaWTMIts4mgN5g0xPY6biKckLiA/MN50i8L+uiBMm1?=
+ =?us-ascii?Q?lFX1i30GHnr8eqQzIG0Gm373/4QB/nHtQ5u+AT7XFpoerioGvv3SRjEUiZkz?=
+ =?us-ascii?Q?KAcj3jfm4P6uQwwrqNlpLRL9OOr0Kgt1e4SR/ZRT30w67bX9tt+1zydYHkLl?=
+ =?us-ascii?Q?BjLWLy5EkjhXjp8Kibti0pIF9d4QzWegsWmN8cCmKCHXM68uBaqBQwuZSRuX?=
+ =?us-ascii?Q?J31hmOuD4VOwO9/Va0MJsBfgvvIQpI4FQcSNlaJr7L68BWej50t9KPD9UY7f?=
+ =?us-ascii?Q?Xy6d/bgL0QDEolJoQmuowXKVwR5BSXGgniBsGoo6KKIFmPT8bns06qC1PTh8?=
+ =?us-ascii?Q?2iTLJKMmuanFPl7z0KC3/bUp+nmoIjAZWW9tUAZm1eDCwr9r595NP7aNLRTA?=
+ =?us-ascii?Q?vAkawMc5hVEDvGnK8wkZZNrhDxpMisE9JQBufKDiW/kwMXx5xfE4NvQa9ktC?=
+ =?us-ascii?Q?moQnbPZLFm7HrH+wN+ss41I3C3G+EVE5gkPp6IK2+f6AEWnNTm+lUZDpg556?=
+ =?us-ascii?Q?QyN8XVIC00TLD4WZvIrbXAKzy86SwmOZden1hEiYQG1KR8+59SgGwT1OyDfs?=
+ =?us-ascii?Q?H0Z8+3H3/fpJUSn7jIrrWbhyTpyD8BLYcNBBFbnc7dK/sCSG?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c07d93f-8a6e-46c8-b044-08df56de5623
+X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:55:03.8887
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wcHdHhnl6bJdX8ANtJCuMR07/BXboq3ZDioQa0Z5Wps9WYo5celfsDMjzEDuTZsw/dHGDe4y/EZNpq/arlM4DA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB9131
+X-purgate-ID: tlsNG-c1860d/1796921709-CEF5F87B-8CDBD51A/0/0
 X-purgate-type: clean
-X-purgate-size: 7794
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
-	version=4.0.1
+X-purgate-size: 12738
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=separator
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
+The test changes the second-level page tables of the guest through its
+memory operations:
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA256
+ - Pages are given back and populated again, at 4k and at 2M.  The 2M
+   region gets a superpage mapping, which a 4k change then splits, and
+   which is made again over the resulting table.
+ - Pages are moved between frame numbers.
+ - The shared info page and the grant table are mapped and unmapped.
+ - The memory types are changed through the MTRRs.  Xen re-calculates
+   the mappings for that if the domain has a device or I/O resources
+   assigned, and the p2m holds the memory type (EPT).  Otherwise this
+   only exercises the emulation of the MTRRs.
 
-           Xen Security Advisory CVE-2026-145926 / XSA-547
-                              version 2
+The contents of the pages the test keeps are checked throughout.
 
-             Linux: guest can trigger DoS via xen-netback
+The test is HVM only, as Xen keeps no p2m for a PV guest.  The 2M region
+lies outside the test image, which has to stay below 2M.
 
-UPDATES IN VERSION 2
-====================
+XENMEM_remove_from_physmap and its structure are added to the public
+header the test uses.
 
-CVE assigned.
+Signed-off-by: Roger Pau Monne <roger.pau@amd.com>
+---
+ include/xen/memory.h |   6 +
+ tests/p2m/Makefile   |   9 ++
+ tests/p2m/main.c     | 312 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 327 insertions(+)
+ create mode 100644 tests/p2m/Makefile
+ create mode 100644 tests/p2m/main.c
 
-ISSUE DESCRIPTION
-=================
+diff --git a/include/xen/memory.h b/include/xen/memory.h
+index 8056dd2..8ccfc1d 100644
+--- a/include/xen/memory.h
++++ b/include/xen/memory.h
+@@ -37,7 +37,13 @@ struct xen_add_to_physmap {
+     unsigned long gfn;
+ };
+ 
++struct xen_remove_from_physmap {
++    domid_t domid;
++    xen_pfn_t gpfn;
++};
++
+ #define XENMEM_exchange             11
++#define XENMEM_remove_from_physmap  15
+ 
+ struct xen_memory_exchange {
+     struct xen_memory_reservation in;
+diff --git a/tests/p2m/Makefile b/tests/p2m/Makefile
+new file mode 100644
+index 0000000..81e8acf
+--- /dev/null
++++ b/tests/p2m/Makefile
+@@ -0,0 +1,9 @@
++include $(ROOT)/build/common.mk
++
++NAME      := p2m
++CATEGORY  := functional
++TEST-ENVS := hvm64
++
++obj-perenv += main.o
++
++include $(ROOT)/build/gen.mk
+diff --git a/tests/p2m/main.c b/tests/p2m/main.c
+new file mode 100644
+index 0000000..f7db7cf
+--- /dev/null
++++ b/tests/p2m/main.c
+@@ -0,0 +1,312 @@
++/**
++ * @file tests/p2m/main.c
++ * @ref test-p2m
++ *
++ * @page test-p2m p2m
++ *
++ * Exercise the second-level page tables of the hypervisor (the p2m) through
++ * the memory operations of the guest:
++ *
++ * - Pages are given back and populated again, at 4k and at 2M.  The 2M region
++ *   gets a superpage mapping, which a 4k change then splits, and which is
++ *   made again over the resulting table.
++ * - Pages are moved between frame numbers.
++ * - The shared info page and the grant table are mapped and unmapped.
++ * - The memory types are changed through the MTRRs.  Xen only re-calculates
++ *   the p2m for that if the domain has a device or I/O resources assigned,
++ *   and the p2m holds the memory type (EPT).  Otherwise this only exercises
++ *   the emulation of the MTRRs.
++ *
++ * The contents of the pages the test keeps are checked throughout.
++ *
++ * @see tests/p2m/main.c
++ */
++#include <xtf.h>
++#include <xen/memory.h>
++
++const char test_title[] = "p2m operations";
++
++#define MSR_MTRRphysBase0 0x200
++#define MSR_MTRRphysMask0 0x201
++#define MSR_MTRRdefType   0x2ff
++
++#define NR_PAGES 16
++#define ROUNDS   1000
++
++/* A prime: the bytes checked fall at different offsets in each page. */
++#define CHECK_STRIDE 251
++
++/*
++ * The 4k pages the test works on, a spare page, and a 2M region.  The region
++ * is outside the test image, which has to stay below 2M.  It is reached
++ * through the identity mapping of the environment.
++ */
++static uint8_t pages[NR_PAGES][PAGE_SIZE] __page_aligned_bss;
++static uint8_t spare[PAGE_SIZE] __page_aligned_bss;
++#define REGION_PADDR MB(32)
++#define REGION_SIZE  MB(2)
++static uint8_t *const region = _p(REGION_PADDR);
++
++static int memop(unsigned int cmd, unsigned long *gfns, unsigned int nr,
++                 unsigned int order)
++{
++    struct xen_memory_reservation mr = {
++        .extent_start = gfns,
++        .nr_extents = nr,
++        .extent_order = order,
++        .domid = DOMID_SELF,
++    };
++
++    return hypercall_memory_op(cmd, &mr);
++}
++
++static int move_gfn(unsigned long from, unsigned long to)
++{
++    struct xen_add_to_physmap xatp = {
++        .domid = DOMID_SELF,
++        .space = XENMAPSPACE_gmfn,
++        .idx = from,
++        .gfn = to,
++    };
++
++    return hypercall_memory_op(XENMEM_add_to_physmap, &xatp);
++}
++
++static bool check_fill(const uint8_t *p, size_t size, uint8_t val)
++{
++    size_t i;
++
++    for ( i = 0; i < size; i += CHECK_STRIDE )
++        if ( p[i] != val )
++            return false;
++
++    return p[size - 1] == val;
++}
++
++/* Each page holds a value of its own, so a page in the wrong place shows. */
++static uint8_t page_fill(unsigned int i)
++{
++    return i + 1;
++}
++
++/* 4k: give pages back, take them again, move them around. */
++static bool test_4k(void)
++{
++    unsigned long gfns[NR_PAGES], spare_gfn = virt_to_gfn(spare);
++    /* The spare page holds a value none of the other pages has. */
++    const uint8_t spare_fill = 0xa5;
++    unsigned int round, i;
++
++    for ( i = 0; i < NR_PAGES; i++ )
++    {
++        gfns[i] = virt_to_gfn(pages[i]);
++        memset(pages[i], page_fill(i), PAGE_SIZE);
++    }
++
++    for ( round = 0; round < ROUNDS; round++ )
++    {
++        unsigned int n = (round % NR_PAGES) + 1;
++        int rc;
++
++        rc = memop(XENMEM_decrease_reservation, gfns, n, 0);
++        if ( rc != (int)n )
++            return xtf_failure("Fail: round %u: decrease %u -> %d\n",
++                               round, n, rc), false;
++
++        rc = memop(XENMEM_populate_physmap, gfns, n, 0);
++        if ( rc != (int)n )
++            return xtf_failure("Fail: round %u: populate %u -> %d\n",
++                               round, n, rc), false;
++
++        for ( i = 0; i < n; i++ )
++            memset(pages[i], page_fill(i), PAGE_SIZE);
++
++        /* Move the spare page to page n - 1, and back. */
++        memset(spare, spare_fill, PAGE_SIZE);
++        rc = move_gfn(spare_gfn, gfns[n - 1]);
++        if ( rc )
++            return xtf_failure("Fail: round %u: move -> %d\n", round, rc),
++                   false;
++
++        if ( !check_fill(pages[n - 1], PAGE_SIZE, spare_fill) )
++            return xtf_failure("Fail: round %u: moved page reads %#x\n",
++                               round, pages[n - 1][0]), false;
++
++        rc = move_gfn(gfns[n - 1], spare_gfn);
++        if ( rc )
++            return xtf_failure("Fail: round %u: move back -> %d\n",
++                               round, rc), false;
++
++        rc = memop(XENMEM_populate_physmap, &gfns[n - 1], 1, 0);
++        if ( rc != 1 )
++            return xtf_failure("Fail: round %u: repopulate -> %d\n",
++                               round, rc), false;
++
++        memset(pages[n - 1], page_fill(n - 1), PAGE_SIZE);
++
++        for ( i = n; i < NR_PAGES; i++ )
++            if ( !check_fill(pages[i], PAGE_SIZE, page_fill(i)) )
++                return xtf_failure("Fail: round %u: page %u reads %#x\n",
++                                   round, i, pages[i][0]), false;
++    }
++
++    return true;
++}
++
++/*
++ * 2M: make a superpage mapping, split it with a 4k change, and make it again
++ * over the resulting table.
++ */
++static bool test_2m(void)
++{
++    unsigned long gfn = virt_to_gfn(region), inner = gfn + 123;
++    /* One value per stage, so that contents left from an earlier one show. */
++    const uint8_t first_fill = 0x5a, second_fill = 0x3c, third_fill = 0xc3;
++    unsigned int i;
++    int rc;
++
++    memset(region, first_fill, REGION_SIZE);
++
++    /* Give the 512 pages back one by one, then populate the region at once. */
++    for ( i = 0; i < 512; i++ )
++    {
++        unsigned long g = gfn + i;
++
++        rc = memop(XENMEM_decrease_reservation, &g, 1, 0);
++        if ( rc != 1 )
++            return xtf_failure("Fail: 2M: decrease page %u -> %d\n", i, rc),
++                   false;
++    }
++
++    rc = memop(XENMEM_populate_physmap, &gfn, 1, 9);
++    if ( rc != 1 )
++        return xtf_failure("Fail: 2M: populate order 9 -> %d\n", rc), false;
++
++    memset(region, second_fill, REGION_SIZE);
++    if ( !check_fill(region, REGION_SIZE, second_fill) )
++        return xtf_failure("Fail: 2M: region reads %#x\n", region[0]), false;
++
++    /* Give back and populate one page in the middle: the superpage splits. */
++    rc = memop(XENMEM_decrease_reservation, &inner, 1, 0);
++    if ( rc != 1 )
++        return xtf_failure("Fail: 2M: decrease inner -> %d\n", rc), false;
++
++    rc = memop(XENMEM_populate_physmap, &inner, 1, 0);
++    if ( rc != 1 )
++        return xtf_failure("Fail: 2M: populate inner -> %d\n", rc), false;
++
++    memset(region + 123 * PAGE_SIZE, second_fill, PAGE_SIZE);
++    if ( !check_fill(region, REGION_SIZE, second_fill) )
++        return xtf_failure("Fail: 2M: split region reads %#x\n",
++                           region[123 * PAGE_SIZE]), false;
++
++    /* Give the whole region back, and populate it as a superpage again. */
++    rc = memop(XENMEM_decrease_reservation, &gfn, 1, 9);
++    if ( rc != 1 )
++        return xtf_failure("Fail: 2M: decrease order 9 -> %d\n", rc), false;
++
++    rc = memop(XENMEM_populate_physmap, &gfn, 1, 9);
++    if ( rc != 1 )
++        return xtf_failure("Fail: 2M: repopulate order 9 -> %d\n", rc), false;
++
++    memset(region, third_fill, REGION_SIZE);
++    if ( !check_fill(region, REGION_SIZE, third_fill) )
++        return xtf_failure("Fail: 2M: new region reads %#x\n", region[0]),
++               false;
++
++    return true;
++}
++
++/* Map frames of the hypervisor at a gfn of ours, and unmap them. */
++static bool test_mapspaces(void)
++{
++    unsigned long gfn = virt_to_gfn(spare);
++    struct xen_add_to_physmap xatp = {
++        .domid = DOMID_SELF,
++        .idx = 0,
++        .gfn = gfn,
++    };
++    struct xen_remove_from_physmap xrfp = {
++        .domid = DOMID_SELF,
++        .gpfn = gfn,
++    };
++    static const unsigned int spaces[] = {
++        XENMAPSPACE_shared_info, XENMAPSPACE_grant_table,
++    };
++    unsigned int i;
++    int rc;
++
++    for ( i = 0; i < ARRAY_SIZE(spaces); i++ )
++    {
++        xatp.space = spaces[i];
++        rc = hypercall_memory_op(XENMEM_add_to_physmap, &xatp);
++        if ( rc )
++            return xtf_failure("Fail: map space %u -> %d\n", spaces[i], rc),
++                   false;
++
++        /* The frame is readable: nothing to check in it. */
++        (void)ACCESS_ONCE(spare[0]);
++
++        rc = hypercall_memory_op(XENMEM_remove_from_physmap, &xrfp);
++        if ( rc )
++            return xtf_failure("Fail: unmap space %u -> %d\n", spaces[i], rc),
++                   false;
++    }
++
++    /* Populate our page again. */
++    rc = memop(XENMEM_populate_physmap, &gfn, 1, 0);
++    if ( rc != 1 )
++        return xtf_failure("Fail: repopulate spare -> %d\n", rc), false;
++
++    memset(spare, 0, PAGE_SIZE);
++
++    return true;
++}
++
++/*
++ * Memory types: set a variable range MTRR over the 2M region and clear it,
++ * then disable and enable the default type.  Xen re-calculates the mappings
++ * if the domain has a device or I/O resources assigned, and the p2m holds the
++ * memory type (EPT).
++ */
++static bool test_mtrr(void)
++{
++    uint64_t def = rdmsr(MSR_MTRRdefType), base = rdmsr(MSR_MTRRphysBase0);
++    uint64_t mask = rdmsr(MSR_MTRRphysMask0);
++    unsigned long paddr = virt_to_gfn(region) << PAGE_SHIFT;
++    const uint8_t fill = 0x69;
++
++    /* Make the region uncacheable, write to it, and restore it. */
++    wrmsr(MSR_MTRRphysBase0, paddr | 0 /* UC */);
++    wrmsr(MSR_MTRRphysMask0, (~(MB(2) - 1) & ((1ULL << 36) - 1)) | (1u << 11));
++    memset(region, fill, PAGE_SIZE);
++    wrmsr(MSR_MTRRdefType, def & ~(1u << 11));
++    memset(region + PAGE_SIZE, fill, PAGE_SIZE);
++    wrmsr(MSR_MTRRdefType, def);
++    wrmsr(MSR_MTRRphysMask0, mask);
++    wrmsr(MSR_MTRRphysBase0, base);
++
++    if ( !check_fill(region, 2 * PAGE_SIZE, fill) )
++        return xtf_failure("Fail: MTRR: region reads %#x\n", region[0]),
++               false;
++
++    return true;
++}
++
++void test_main(void)
++{
++    if ( !test_4k() || !test_2m() || !test_mapspaces() || !test_mtrr() )
++        return;
++
++    xtf_success("Success\n");
++}
++
++/*
++ * Local variables:
++ * mode: C
++ * c-file-style: "BSD"
++ * c-basic-offset: 4
++ * tab-width: 4
++ * indent-tabs-mode: nil
++ * End:
++ */
+-- 
+2.47.3
 
-For efficiency the PV-network protocols allows the frontend to setup
-a hash cache for selecting the queue a package should be put on. For
-setting up the hash cache the guest needs to provide a control ring.
-When the frontend disconnects, the hash cache is destroyed, but the
-configuration parameters of it are not cleared.
-
-If the guest reconnects without control-ring, but with multiple queues,
-the xen-netback driver will try to use the hash cache again, as its
-configuration hasn't been cleared. This triggers a BUG(), as the
-cache is not present.
-
-IMPACT
-======
-
-A malicious guest can cause a xen-netback driver creash, resulting in
-a host Denial-of-Service (DoS).
-
-VULNERABLE SYSTEMS
-==================
-
-Systems running Linux 4.7 or newer using the Linux kernel's xen-netback
-driver as the network backend for guests are vulnerable.
-
-Systems running Linux 4.6 or older are not vulnerable. Systems not
-using the Linux kernel's xen-netback driver are not vulnerable.
-
-MITIGATION
-==========
-
-Using another network backend (e.g. the qemu based qnic backend) or a
-per-guest network driver domain will prohibit the vulnerability.
-
-Configuring the network interfaces of the guests to use only a single
-queue will prohibit the vulnerability.
-
-CREDITS
-=======
-
-This issue was discovered by Jiwoo Kim.
-
-RESOLUTION
-==========
-
-Applying the attached patch resolves this issue.
-
-xsa547-linux.patch     Linux
-
-$ sha256sum xsa547*
-8c0cdd17cadbf95f4d81f87accc10fd91e0cd5274b6489974a4178e3488861da  xsa547-linux.patch
-$
-
-NOTE REGARDING LACK OF EMBARGO
-==============================
-
-This issue was (also) reported in public.
------BEGIN PGP SIGNATURE-----
-
-iQFABAEBCAAqFiEEI+MiLBRfRHX6gGCng/4UyVfoK9kFAmsa1asMHHBncEB4ZW4u
-b3JnAAoJEIP+FMlX6CvZEGwIAJa0+3DhTUcIbR4THJiI2ynJzu/18gbFtawel1MP
-rp9aHzaIcR7lvn1AM4cPgpqegtD30FbDp9Yuev+2TXNB8rcY28NwTirnqYKPwtTe
-zR0tLHi0IIj8MU+IKKXp3m/OtIzNmvXtPcB8j+WD+FhROEbwhuWxRaNNpnfp/j9k
-9UqI6do10wrDqRFZfSeaKttKGyuFmyGLepRvMJEMN0wZONHSxknNYMq2u5HNe7R1
-062jz7HifHM4q4CLhE35Mf2Ds5DztpMQwWTMUQRdcPcf/el9AtZvcPbq84ljDZzh
-x/0Ey9XejJ4mX3xEzu1vbJZ/MlfDaq60mc18AWOLiroD7kU=
-=vYIL
------END PGP SIGNATURE-----
-
---=separator
-Content-Type: application/octet-stream; name="xsa547-linux.patch"
-Content-Disposition: attachment; filename="xsa547-linux.patch"
-Content-Transfer-Encoding: base64
-
-RnJvbTogSml3b28gS2ltIDxhcnBlMTYxOEBnbWFpbC5jb20+CkRhdGU6IEZyaSwgNCBEZWMgMjAy
-NiAxNjoxMTozMyArMDEwMApTdWJqZWN0OiBbUEFUQ0hdIHhlbi1uZXRiYWNrOiByZXNldCB0aGUg
-aGFzaCBjb25maWd1cmF0aW9uIHdoZW4gdGhlIGNvbnRyb2wKIHJpbmcgZ29lcyBhd2F5CgpUaGUg
-aGFzaCBjb25maWd1cmF0aW9uIChhbGdvcml0aG0sIGhhc2ggdHlwZXMsIGtleSBhbmQgbWFwcGlu
-ZyBzaXplKSBpcwpzZXQgdXAgYnkgdGhlIGZyb250ZW5kIHRocm91Z2ggdGhlIGNvbnRyb2wgcmlu
-ZywgYnV0IGl0IGlzIGtlcHQgd2hlbiB0aGUKY29udHJvbCByaW5nIGlzIGRpc2Nvbm5lY3RlZC4g
-eGVudmlmX2Rpc2Nvbm5lY3RfY3RybCgpIG9ubHkgZmx1c2hlcyB0aGUKaGFzaCBjYWNoZSwgYW5k
-IG9ubHkgaWYgYSBjb250cm9sIHJpbmcgd2FzIGNvbm5lY3RlZC4KCldoZXRoZXIgdG8gcHJvdmlk
-ZSBhIGNvbnRyb2wgcmluZyBpcyB1cCB0byB0aGUgZnJvbnRlbmQgb24gZXZlcnkKY29ubmVjdGlv
-bjogY29ubmVjdF9jdHJsX3JpbmcoKSBzaW1wbHkgc2tpcHMgaXQgd2hlbiB0aGUgZnJvbnRlbmQg
-aGFzCm5vdCBwdWJsaXNoZWQgImN0cmwtcmluZy1yZWYiLiBJZiB0aGUgZnJvbnRlbmQgY29ubmVj
-dHMgYWdhaW4gd2l0aG91dCBhCmNvbnRyb2wgcmluZyBhbmQgd2l0aCBtb3JlIHRoYW4gb25lIHF1
-ZXVlLCB4ZW52aWZfc2VsZWN0X3F1ZXVlKCkga2VlcHMKaGFzaGluZyBwYWNrZXRzIHdpdGggdGhl
-IG9sZCBhbGdvcml0aG0gYW5kIGhhc2ggdHlwZXMgYW5kIHBvcHVsYXRlcyB0aGUKaGFzaCBjYWNo
-ZS4gTm90aGluZyBmbHVzaGVzIHRoZSBjYWNoZSB3aGVuIHRoYXQgY29ubmVjdGlvbiBnb2VzIGF3
-YXksCmJlY2F1c2UgdGhlcmUgaXMgbm8gY29udHJvbCByaW5nLiBXaGVuIHRoZSBmcm9udGVuZCBs
-YXRlciBjb25uZWN0cyB3aXRoCmEgY29udHJvbCByaW5nIGFnYWluLCB4ZW52aWZfaW5pdF9oYXNo
-KCkgZmluZHMgYSBub24tZW1wdHkgY2FjaGUgYW5kCmhpdHMgQlVHX09OKHZpZi0+aGFzaC5jYWNo
-ZS5jb3VudCkuCgpUaGUgY29uZmlndXJhdGlvbiBoYXMgb3V0bGl2ZWQgdGhlIGNvbnRyb2wgcmlu
-ZyBzaW5jZSB0aGUgY29udHJvbApwcm90b2NvbCB3YXMgYWRkZWQuIENvbW1pdCBjMGZjZGVkMmU2
-ODcgKCJ4ZW4tbmV0YmFjazogb25seQpkZWluaXRpYWxpemVkIGhhc2ggaWYgaXQgd2FzIGluaXRp
-YWxpemVkIikgbWFkZSB0aGUgZmx1c2ggY29uZGl0aW9uYWwgb24KYSBjb25uZWN0ZWQgY29udHJv
-bCByaW5nLCBhbmQgY29tbWl0IGEyMjg4ZDRlMzU1OSAoInhlbi1uZXRiYWNrOiBkb24ndApwb3B1
-bGF0ZSB0aGUgaGFzaCBjYWNoZSBvbiBYZW5CdXMgZGlzY29ubmVjdCIpIGFkZGVkIHRoZSBCVUdf
-T04oKSB0aGF0Cm5vdyBmaXJlcy4gV2l0aCB0aGUgc3RhbGUgYWxnb3JpdGhtLCB0aGUgYmFja2Vu
-ZCBhbHNvIGtlZXBzIHBhc3NpbmcgaGFzaAp2YWx1ZXMgdG8gYSBmcm9udGVuZCB0aGF0IGhhcyBu
-b3QgZW5hYmxlZCBoYXNoaW5nIG9uIHRoZSBuZXcgY29ubmVjdGlvbi4KClJlc2V0IHRoZSBoYXNo
-IGNvbmZpZ3VyYXRpb24gaW4geGVudmlmX2RlaW5pdF9oYXNoKCksIHJpZ2h0IGFmdGVyIHRoZQpj
-YWNoZSBoYXMgYmVlbiBmbHVzaGVkLiBJbiB4ZW52aWZfZGlzY29ubmVjdF9jdHJsKCksIHVuYmlu
-ZCB0aGUgY29udHJvbAppbnRlcnJ1cHQgYmVmb3JlIGNhbGxpbmcgeGVudmlmX2RlaW5pdF9oYXNo
-KCksIHNvIHRoYXQgbm8gY29udHJvbApyZXF1ZXN0IHN0aWxsIGJlaW5nIGhhbmRsZWQgY2FuIHNl
-dCB0aGUgY29uZmlndXJhdGlvbiBhZ2Fpbi4gQQpjb25uZWN0aW9uIHdpdGhvdXQgYSBjb250cm9s
-IHJpbmcgdGhlbiBubyBsb25nZXIgaGFzaGVzIHBhY2tldHMgaW50bwp0aGUgY2FjaGUsIGFuZCB0
-aGUgY2FjaGUgaXMgZW1wdHkgd2hlbiB0aGUgbmV4dCBjb250cm9sIHJpbmcgaXMKY29ubmVjdGVk
-LgoKVGhpcyBpcyBYU0EtNTQ3LgoKRml4ZXM6IDQwZDhhYmRlZTgwNiAoInhlbi1uZXRiYWNrOiBh
-ZGQgY29udHJvbCBwcm90b2NvbCBpbXBsZW1lbnRhdGlvbiIpCkNjOiBzdGFibGVAdmdlci5rZXJu
-ZWwub3JnClNpZ25lZC1vZmYtYnk6IEppd29vIEtpbSA8YXJwZTE2MThAZ21haWwuY29tPgpSZXZp
-ZXdlZC1ieTogSnVlcmdlbiBHcm9zcyA8amdyb3NzQHN1c2UuY29tPgpTaWduZWQtb2ZmLWJ5OiBK
-dWVyZ2VuIEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+Ci0tLQogZHJpdmVycy9uZXQveGVuLW5ldGJh
-Y2svaGFzaC5jICAgICAgfCAxMCArKysrKysrKysrCiBkcml2ZXJzL25ldC94ZW4tbmV0YmFjay9p
-bnRlcmZhY2UuYyB8ICAyICstCiAyIGZpbGVzIGNoYW5nZWQsIDExIGluc2VydGlvbnMoKyksIDEg
-ZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC94ZW4tbmV0YmFjay9oYXNoLmMg
-Yi9kcml2ZXJzL25ldC94ZW4tbmV0YmFjay9oYXNoLmMKaW5kZXggMjBjMmM2YzViZGExLi44MTlk
-MWM3YTAxYWUgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvbmV0L3hlbi1uZXRiYWNrL2hhc2guYworKysg
-Yi9kcml2ZXJzL25ldC94ZW4tbmV0YmFjay9oYXNoLmMKQEAgLTQ2NCw0ICs0NjQsMTQgQEAgdm9p
-ZCB4ZW52aWZfaW5pdF9oYXNoKHN0cnVjdCB4ZW52aWYgKnZpZikKIHZvaWQgeGVudmlmX2RlaW5p
-dF9oYXNoKHN0cnVjdCB4ZW52aWYgKnZpZikKIHsKIAl4ZW52aWZfZmx1c2hfaGFzaCh2aWYpOwor
-CisJLyogVGhlIGhhc2ggY29uZmlndXJhdGlvbiB3YXMgc2V0IHVwIHRocm91Z2ggdGhlIGNvbnRy
-b2wgcmluZyB0aGF0CisJICogaXMgZ29pbmcgYXdheS4gUmVzZXQgaXQsIHNvIHRoYXQgYSBsYXRl
-ciBjb25uZWN0aW9uIHdpdGhvdXQgYQorCSAqIGNvbnRyb2wgcmluZyBkb2VzIG5vdCBrZWVwIGhh
-c2hpbmcgcGFja2V0cyBpbnRvIHRoZSBoYXNoIGNhY2hlLAorCSAqIHdoaWNoIGlzIG9ubHkgZmx1
-c2hlZCB3aGVuIGEgY29udHJvbCByaW5nIGlzIGRpc2Nvbm5lY3RlZC4KKwkgKi8KKwl2aWYtPmhh
-c2guYWxnID0gWEVOX05FVElGX0NUUkxfSEFTSF9BTEdPUklUSE1fTk9ORTsKKwl2aWYtPmhhc2gu
-ZmxhZ3MgPSAwOworCW1lbXNldCh2aWYtPmhhc2gua2V5LCAwLCBzaXplb2YodmlmLT5oYXNoLmtl
-eSkpOworCXZpZi0+aGFzaC5zaXplID0gMDsKIH0KZGlmZiAtLWdpdCBhL2RyaXZlcnMvbmV0L3hl
-bi1uZXRiYWNrL2ludGVyZmFjZS5jIGIvZHJpdmVycy9uZXQveGVuLW5ldGJhY2svaW50ZXJmYWNl
-LmMKaW5kZXggZWE1ODRjYzU4MWM2Li5hMjVjOGVhNzIyOTAgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMv
-bmV0L3hlbi1uZXRiYWNrL2ludGVyZmFjZS5jCisrKyBiL2RyaXZlcnMvbmV0L3hlbi1uZXRiYWNr
-L2ludGVyZmFjZS5jCkBAIC04MTgsOSArODE4LDkgQEAgdm9pZCB4ZW52aWZfZGlzY29ubmVjdF9k
-YXRhKHN0cnVjdCB4ZW52aWYgKnZpZikKIHZvaWQgeGVudmlmX2Rpc2Nvbm5lY3RfY3RybChzdHJ1
-Y3QgeGVudmlmICp2aWYpCiB7CiAJaWYgKHZpZi0+Y3RybF9pcnEpIHsKLQkJeGVudmlmX2RlaW5p
-dF9oYXNoKHZpZik7CiAJCXVuYmluZF9mcm9tX2lycWhhbmRsZXIodmlmLT5jdHJsX2lycSwgdmlm
-KTsKIAkJdmlmLT5jdHJsX2lycSA9IDA7CisJCXhlbnZpZl9kZWluaXRfaGFzaCh2aWYpOwogCX0K
-IAogCWlmICh2aWYtPmN0cmwuc3JpbmcpIHsKLS0gCjIuNTYuMAoK
-
---=separator--
 
