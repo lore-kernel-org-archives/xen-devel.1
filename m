@@ -2,45 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE75606A330
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 15:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34299606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:13:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0CHTVF8b
-Received: from list by lists.xenproject.org with outflank-mailman.1521829.1709365 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=heBvsw3j
+Received: from list by lists.xenproject.org with outflank-mailman.1521848.1709374 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbgT1-0008Rd-AU; Thu, 10 Dec 2026 15:53:59 +0000
+	id 1xbglB-0003f3-UE; Thu, 10 Dec 2026 16:12:45 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1521829.1709365; Thu, 10 Dec 2026 15:53:59 +0000
+Received: by outflank-mailman (output) from mailman id 1521848.1709374; Thu, 10 Dec 2026 16:12:45 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbgT1-0008RW-7k; Thu, 10 Dec 2026 15:53:59 +0000
-Received: by outflank-mailman (input) for mailman id 1521829;
- Thu, 10 Dec 2026 15:53:58 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92) id 1xbgT0-0008RQ-Ck
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 15:53:58 +0000
+	id 1xbglB-0003ev-PV; Thu, 10 Dec 2026 16:12:45 +0000
+Received: by outflank-mailman (input) for mailman id 1521848;
+ Thu, 10 Dec 2026 16:12:44 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <andrew.cooper@citrix.com>) id 1xbgl9-0003ep-Qi
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:12:43 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbgSz-006NIV-Ls
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:53:57 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xbgl9-00244b-7N
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 17:12:43 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1acb15-e002-0a2a0a5209dd-0a2a4501cc18-4
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 16:53:57 +0100
-Received: from [209.85.218.42] (helo=mail-ej1-f42.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1acb15-5bcc-0a2a45010019-d155da2af178-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 16:53:57 +0100
-Received: by mail-ej1-f42.google.com with SMTP id
- a640c23a62f3a-c526cd606f0so134355666b.3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 07:53:57 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5597c7b55bsm206380566b.66.2026.12.10.07.53.55
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 07:53:56 -0800 (PST)
+ (envelope-from <andrew.cooper@citrix.com>)
+ id 6b1acf6d-e002-0a2a0a5209dd-0a2a4506d51c-28
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:12:43 +0100
+Received: from [40.93.194.58]
+ (helo=SN4PR0501CU005.outbound.protection.outlook.com)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <andrew.cooper@citrix.com>)
+ id 6b1acf79-195a-0a2a45060019-285dc23a70bb-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:12:42 +0100
+Received: from CH8PR03MB8275.namprd03.prod.outlook.com (2603:10b6:610:2b9::7)
+ by LY0PR03MB558401.namprd03.prod.outlook.com (2603:10b6:404:229::24)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 16:12:39 +0000
+Received: from CH8PR03MB8275.namprd03.prod.outlook.com
+ ([fe80::a70d:dc32:bba8:ce37]) by CH8PR03MB8275.namprd03.prod.outlook.com
+ ([fe80::a70d:dc32:bba8:ce37%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 16:12:39 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,193 +52,169 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796918037; x=1797522837; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6p2B5VCrKzqLtw2nr/RknQBIp78YdcFbvUfkCtyKVDs=;
-        b=0CHTVF8b2dycRucEkTsIWKqSEsKFB5u1FxC+6eJWkm2cJVDO2Wn3YXgnGaklGhRA6d
-         1/ogiA4C3jzsfSf7kZiTyT2NwqDevUQU1+sY9PBxgoc+nlvE8O3FBx+I9iSmBPissAq7
-         f3OPQCtkX9tJSmvtF67gDKfAyDYsofK/Pvsxqh94TTeFMPE+6L2tv9F+5V7cAH9u8IEJ
-         vNTLG1bb9EOc+75lGi5Yu+ejos1Vp/7N6/XgHpJnv+7ATKu+plBXQtmmpj0VpB+otr7T
-         Bice7/PHtAtIsXbcRkrPh0m2jbuHJeRX0K1Ti7TPed97ny1PzUuxbcbKIxL66FeCjhY2
-         +n7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918037; x=1797522837;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6p2B5VCrKzqLtw2nr/RknQBIp78YdcFbvUfkCtyKVDs=;
-        b=My8GNNpi1XVyGLSeJzoKH7rH3i1COaCwSUHv5pqyoF4Wzhqe+OWYhHxvRiUMupCS0M
-         aXOEyKnoRRAugZOiL/7xOmYpfjKSeC0HY3hGD9dITg1Yyz3gMQxT10bJpynrLmY/nwwy
-         W2d6BNXQjI3TS1/2aKz2smoUXuuLBXR3RQOHN7hzA1WQ0cLMRviNIk5PpCGuIxGa8/+E
-         qeAwXYFDt0/TAxpb7Ezny/PO/fdrIRwHIZD2SeXH7fwIp57y4QsLrVYBLU0uGTJTQMXC
-         LEfCX8RO7J97ZaIl1VGXbrTlHZYsFwika9dgNYrWQrz6PoKvhisQXAhiXwF22T8wuVAS
-         sX3A==
-X-Gm-Message-State: AB4q+uEtSeNWV8JGiwSOeNXrrGNi27MBuke/GiA1ykbtWXZNZq3rfw0t
-	EYWM+1A99jImlYP1UvdMWvVYEUCOUNtoV97cxnEscTYEsZqi75/BPbij
-X-Gm-Gg: AZFdTZcCmuIvk5lpgYBjes4Yyf1l++P9Z2GByiHhOWzn+YOOu62hd0VdNdk7H60zw9e
-	zhyX5f6Ul74qfnheYylU/136qJuGLzW8hAZZUcb6cqXqiGL/ErUR1DS17KVdtkew2I4A5zKwLbF
-	hmfwRI7zKwQxm3cXQqW3HhxsB07/VXAUFcDnZPerBsHJFjRLKKVnx6mj/GMnDHarfx5+ladYFmi
-	H0lNOqVDsOksjYiw0JQpddQouLmNIt4zSRLEdchn4dF1YtcfdV84HD5ol6ClHNwlmD77QR30jGX
-	1fdGX21eYlfBeJyoZhlMfLR5dZ5+7YYDFvm4ANc4R4kCxm10eIXDk0NK7ZbwIaX4wX1iBM4lY+M
-	puzBW3F+CkCK1/RJuQ4Iix+op1zjLq/2QjztBaBwbt52uPQ0G4TShcl6tku6rgyIDK19KhRHTlg
-	Rgy1CneA4gjp4M9lWq8xC0t+gYkl+xhA/dcAJdHmXYekkuTzNl61T4mOy4gnK6oQF3nAn+yglAE
-	HaGl+EJVELvOLORyxw3wwUdy5DnWK9HKEll6Xl4CU8TvHP/UWSKWw/jlIRdXB6lB5l46H5CKmQr
-	0+oyiBMLuDnA9B9R4OqMWn4nkYpfUTVOzXJvCEffaKHtYqffQpB2yu6IUQFLDzEcShR7NtZQQhc
-	FMQ==
-X-Received: by 2002:a17:906:b355:b0:c4d:18e2:e66c with SMTP id a640c23a62f3a-c5596459883mr345500366b.18.1796918036846;
-        Thu, 10 Dec 2026 07:53:56 -0800 (PST)
-Message-ID: <2c05b588-4c59-40df-8715-08459d2eca91@gmail.com>
-Date: Thu, 10 Dec 2026 16:53:55 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aho64LUIiEZRJX9Dgy28EdWdaLjfDC5BVCipjVUgdSkPXwnCkG5FzDgPurLf7h8n0RPxhBTecc+wAz3epJlWCqEdV5dyXvM7inhfurHNWmE14+YJss89b02D70DngFtotb+o4h6scVKmA67i9uDGbl1vxvvKtE8//hrdWFlPvjmPNAluVMoukMlOszZiwMPjMBWmJsGKVpaS47I6GXivsUTqYRE6Zu6/l2VYTSczjnHmHFeucu396IzPAbUs1Zn15ZeCsxiuSer/jet+eL6Vptl5CisXE41s1Vf/QuWqwUxmEoCH8Geh4iIx81jAXGlLAo+PBnqaojey5FVCU1J5mg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sCp8QXaZ55VugetE0GvkUAcrKcua4SYCazY6Q2UbZD4=;
+ b=tnSert2Q0silTW4ASfSy/Kdwp0cb53mc0y683Mn4tfVCXsoOOVKyEsJPekklJO7kbE5YKKMU7QlZVrVl6Tqtj0TQCZL4fm2NguH3RQHbZJI1L3vi/1qxxW3RE+AGV4wYvKEwXG/KXJ/ZIw3BCwuUuI0jzlefoLPBxJkNpY72M/EPNwn4koug60GNbaMQ4JBg2gZb3iwMfH4Hy5qMbJJwfRkaUGgDNdxH9d6hauSrW+5SkNitjNYOQ6kEszYKRCXxd25PK6XjxZiz1gJowHwN2hZBYKc+YE6hAldv4F+LqQajIs+UiMXi1H9AFKdNu8puLSGBqviXX/E9syIYrHniCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
+ dkim=pass header.d=citrix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sCp8QXaZ55VugetE0GvkUAcrKcua4SYCazY6Q2UbZD4=;
+ b=heBvsw3jD2XEAoSRRk1lnxAyaDytCEzvG5re5HEnJJAjEqoU6O0R1H8vLFO1+c3wBFw5vJY+SFMfISp8VQFZ5TOTwiIIJv343bUXvpClykFc+19oxq4mWWJksWMGBtKdMD9X13eNeTjcdenUNJ99et+SK/4dtftio154QCkChxU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=citrix.com;
+Message-ID: <a018bb74-647f-4969-91bb-cf3e7d2b0299@citrix.com>
+Date: Thu, 10 Dec 2026 16:12:35 +0000
+User-Agent: Mozilla Thunderbird
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>
+Subject: Re: [PATCH] x86/E820: avoid calls to reserve_e820_ram() for reserved
+ regions
+To: Jan Beulich <jbeulich@suse.com>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+References: <7a06083b-0f1e-4851-9d01-a357c5c543ff@suse.com>
+Content-Language: en-GB
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+Autocrypt: addr=andrew.cooper3@citrix.com; keydata=
+ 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
+ 6+ahAA==
+In-Reply-To: <7a06083b-0f1e-4851-9d01-a357c5c543ff@suse.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PA7P264CA0298.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:370::17) To CH8PR03MB8275.namprd03.prod.outlook.com
+ (2603:10b6:610:2b9::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 08/42] xen/riscv: distinguish h/w and virtual vINTC
- sources
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: xen-devel@lists.xenproject.org,
- Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <9074e1ac1d1fcf89668681080bec771dce48209c.1794562488.git.oleksii.kurochko@gmail.com>
- <1796129707.8631fc262581453bbf619ec5b2062170.1a231ac55330004629@vates.tech>
-Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <1796129707.8631fc262581453bbf619ec5b2062170.1a231ac55330004629@vates.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-d62444/1796918037-BC6E65FD-61578E2F/10/73395122804
-X-purgate-type: spam
-X-purgate-size: 5516
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH8PR03MB8275:EE_|LY0PR03MB558401:EE_
+X-MS-Office365-Filtering-Correlation-Id: 55419618-9e67-4300-cafa-08df56d86994
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|22082099003|18002099003|10067099003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	BXNna0ZK2Jk7jb+lfffX/e4Vtg4SjE9A3aznHpQZVgUtcvkhCAOmgX5BnTTSru7iSzpcbPmNKXEFmUQ0SGr8C2DnBfu8rCTDWoXm5WukiNkiCssegkvUUVhwS8z6ot3BlszQ7Y/d12fV1Dj0yMkH3WiLY8mEORXpa0TfumygWsfowFHr9gdFSHdtWDtjowHCJUUOXg0XbWko137ebqe6heDNaiMTgtPm4xYTHNeE8eygl242aUK9bixuqvlm+mKvyDcbkNDkiDnZx5QQWLGiMDuI7tkPvaDJBOWGZ0/j772Dar/y9tddBQgNljkXmlfif2yVlO5tni4pcibtN+k+PoACh+/pjtZ4p4Rfvvvt6Sg3NjaB8ltHDVCTqVjmZ2L90Q8bVRSWe7T/NPmqwjKTIZLgeH/opCQqX8K6NGDJ+2iyT9WI891DqGV+PM5oaw5NjAi02Z7HXD3fhbwPHCxanIgoOsPZJ0ks4LyacAR0I9/kp/3GBWloGZnF2flkzwvj2jQRlJpjDLh6KEPSBLoLHGZtIsvvIhX4lcPRJUmicgh/zER+Yo/payXH70jOM+sKxReJ3owkqaLCQn2e8yzP7LpIkZHusYRDXrPipXXHqm5cd3gxM/2cGSmS4k/eg9ts/tYgkYXOxKjYfStJqPQ3jibv3l+z6IN3QqMEBCwiUv8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR03MB8275.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(22082099003)(18002099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?M1RSTllkY09pU3FYdXlaMS9rVHlrdWR2NjNGMHU0aHFiWUVRbW0wb1E2dERo?=
+ =?utf-8?B?UFNvMGo5c1ZGOHZlVkRFVm1YK3l5L3A5b0VISVQzVHVTdUJ2ZTdvS3Bnc3d2?=
+ =?utf-8?B?WnpwSnMrVG9OV1dDSkpod1c0MDBoQWhhaFQ1bnlEeTdkYVI3TER2Qnk0dXlN?=
+ =?utf-8?B?N0taZSswVko5SGRrSGJ1Yjc1L3VxNFU5Znp6U1BOVFdWN01UV1Y5MThKWStx?=
+ =?utf-8?B?ZlozRFBFSG9PeWRtZStHeklpcUVXUVk3WmwrdERGOUpzcVlMdVhMZStLRXFu?=
+ =?utf-8?B?R1d0VkhmL3h4NnFkQ1cxOHY2Tk11cWpBcE5HVjB4RDRxV2M0TWpvNjdRZzRJ?=
+ =?utf-8?B?U1JSKzN1d1J0Y2xUSU9uYkVLbEE4QjRVTnVuY2wxRSs5YlhMSlZXTjg2Q0Mz?=
+ =?utf-8?B?ZzlnbVpmajZ4dDNYSFdWakhMQlpIbVIrd0Zka3Yyc01qSUFzYlF6MVJ0eXh6?=
+ =?utf-8?B?VEc5dE5CRDQwcG8vTDhldXNhQ1hrZEdIYWFlL1ZKeEdITkl1OVR0SE1jVGlV?=
+ =?utf-8?B?RlhYVFgyRVQwb25YMm1JOFp4ckZRbTdtUUhuV0N2UTdoUzFENUNzYzF0YTdm?=
+ =?utf-8?B?dkgzQUlIUllERlA5VS9uSU5Qa29rS3Q0dzRrYkc1cW4xY2piNHVMZGRtWnFk?=
+ =?utf-8?B?WmxoV3dtaXlaVU8vREVSc1FQOGJ4YmxLZWE3YzIvZUd4dkFFMFMzb3ZtWDVa?=
+ =?utf-8?B?bUZZSHNyK1czS25NbVFGNXpMUDBnZWVPRmdkaVRWR0pWVUd5NWJqakxXZU9l?=
+ =?utf-8?B?QUlibHBFdDdnU09SZ0FlNVNwOEtBbldwaldlQnFKUkx1ekpWQ0o4SVpQdEJ5?=
+ =?utf-8?B?OXlCVmh6UWxaMW1oTmx4eEJveVplMFc1Rm1OajNYV2NZMjkwRFQ0N1RTSmh6?=
+ =?utf-8?B?aTBOVmcrM0haSnNvUVVDd3Y4NU5Xd3kzb3FLeUNqQndsd3MweDBMNkhFYS9i?=
+ =?utf-8?B?bTRUcGFrNmxXenN2RkVTVm1PdmxObzRNd0o0NlptcGRiZzBwY0dHRlNCUG1P?=
+ =?utf-8?B?UnZIaVZoSkVhM2pwQXZaVVFkVEc4S3V3U2s2b2ViaXplK2I0ZlJYZTczU0xu?=
+ =?utf-8?B?NjkvVjBVaytudUE4emduZTh4QUFBQ3ZyVTdjSk1DYnRKWUFaSGV5QWc0Q0lJ?=
+ =?utf-8?B?ZDdmRnBvTE05K1U3MDRHdE5DRDd0RGYzR0dpck54M3B3U2FtSjRJYjNXMkMz?=
+ =?utf-8?B?NEsvYzZDNklnTEtkL0hEemFJWWprdStUeGlGTmo0dnVabU10VCtiY0Y4cFdV?=
+ =?utf-8?B?a0RFTC9FOGdxMkhFV3UrdnU3TVNqcXR6VTk5MVVhdmNVci82a2hKV2Iwbnc2?=
+ =?utf-8?B?K0hVa2ZwcjRKUVcyb0h1d3dJaDVKckx0NzRJNUNESHBDYTExWkRjTTlBdGtN?=
+ =?utf-8?B?Ym50L3VtWXZpQlI2TFVXemEyRDc4bG1jc0pvS09YOGVSUWdZVnhsZnZqeEI5?=
+ =?utf-8?B?eXdyVmNidndBc1g1NWRiZ0NsN3BBbEVDcXplSHpUUVJaVFNKMDEwRlZva25C?=
+ =?utf-8?B?cUo5VnJQemJxbWg1UDMrTytSWDh1Mm80VlNzT2JwRE1KNU81NEZVbDFOU1Q1?=
+ =?utf-8?B?YnNNNEo0SU1hKzdpMExoc1VmNnhNZXNoUEtKcVMrQ3B2Z0FoZGRyRVhMODZI?=
+ =?utf-8?B?OGNGazgzblA4OHJPZVRiV2FsZjFEUTZkU0sxeE5BTmpkOFRYRjdlbEZxVlNN?=
+ =?utf-8?B?a2pKd243UlI5dEdjQ3AyL2VHaGhVb2Y3NUprOVd5VlR3M2duQ0dnNGVpKzV2?=
+ =?utf-8?B?eUhBOW5MeG10MWdSclVXZHg1Y0N3RXAzTzdKYnpTa3FDTG1mMmRXMnM4Y0R1?=
+ =?utf-8?B?OUpHSU1ZL1J3VGRUQjhFTDNUcWFKMkZCYThDcjNrdUlDUWROMThtdWM4QTlY?=
+ =?utf-8?B?UnkwWHNDVFR3bmdGMGlDS0lKT2hmRWJOTFdpYVFRSUpjNjJnYWUwRmpNbDhs?=
+ =?utf-8?B?MHdRK3NkNkN6QkdpeHppUGF6c1crdjVKR3M4aFZ5UVN1enVPV2xFUlFsVWNN?=
+ =?utf-8?B?MndjZ1JHVUdDRVFHdTdCRy90a1lTZk4xYTFxWVNpNTVRRjBHUkdDMTVxczhL?=
+ =?utf-8?B?TXlwTnR3Q0Y4dFp5N0cwR3VjUG5QOTViODErbjhwSjRDTjhQdTdYZFJDOUxE?=
+ =?utf-8?B?N2FWMEcvM1Bpc2N4d1R0QmF3RDUyMWpxMmIxNlp6YlA1WVpmSzFwaStCR1R2?=
+ =?utf-8?B?S01vOVVHNGxtYW9uTkhDaUo0bHBaVDBaMHU0clY4NXpoQzQyVW5VRXIrejVY?=
+ =?utf-8?B?RTNBTzlFMjB0V2FiM05FRFd6R3Z5bHN0ZjB4RzB3QktYWE95LzNIanlGVVJz?=
+ =?utf-8?B?c3EyUlUwTU0yZEJTUnVaa2ZpeWtIdVBpWVphWlI5eUt0bnp0SkFSUWIrRDVz?=
+ =?utf-8?Q?yZmPQ5Eev5JLZA2g=3D?=
+X-OriginatorOrg: citrix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 55419618-9e67-4300-cafa-08df56d86994
+X-MS-Exchange-CrossTenant-AuthSource: CH8PR03MB8275.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:12:39.6275
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8Lk+AY+nJz0bYovOTpweotodPHHW7MeOB7ZbIFkise0CyTszCfAHgX8Lm0rzxdw8ghXzKHUzbR3bhyjndfAT6XOGNyJWqUnW/fSdtlafuhg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR03MB558401
+X-purgate-ID: tlsNG-16d1c6/1796919163-F560A77B-A03A4EE1/0/0
+X-purgate-type: clean
+X-purgate-size: 345
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 10/12/2026 1:50 pm, Jan Beulich wrote:
+> Now that reserve_e820_ram() is noisy, we shouldn't call it when regions
+> are already in the intended state.
+>
+> Fixes: b7c0ac446722 ("x86/boot: Force error checking for reserve_e820_ram()")
+> Signed-off-by: Jan Beulich <jbeulich@suse.com>
 
-
-On 12/1/26 1:54 PM, Baptiste Le Duc wrote:
->> A vIRQ of a domain's vINTC is either a h/w source, one a physical IRQ is
->> routed to by route_irq_to_guest(), or a virtual source, whose line is
->> driven by the emulator of a device in Xen and whose state exists in the
->> vINTC only. used_irqs only tells that a vIRQ is taken, not which of the
->> two it is, whereas they have to be told apart: only a h/w source has a
->> physical IRQ to release when the domain goes away, and h/w registers to
->> keep in line with the guest's view.
->>
->> Track the h/w sources in a new hw_irqs bitmap, the subset of used_irqs
->> a h/w IRQ is routed to. intc_route_irq_to_guest() sets the vIRQ's bit
->> there, so it now takes the domain and the vIRQ, and
->> domain_vintc_deinit() releases the h/w sources only.
->>
->> An IRQ shared between devices is routed to the domain once per device,
->> so vintc_reserve_virq() legitimately fails with -EEXIST for all but the
->> first of them. map_irq_to_domain() now accepts -EEXIST only for a vIRQ
->> which is a h/w source already, so that a vIRQ reserved for a virtual
->> source can't be taken over by a h/w IRQ.
->>
-> 
-> The commit message says what the patch adds, but not why used_irqs alone
-> isn't enough, so I had to dig into the diff and the notes below the ---
-> to understand why hw_irqs is needed.
-> 
-> It turns out that the two problems it fixes are latent: map_irq_to_domain()
-> routing a h/w IRQ to a vIRQ reserved for a virtual source, and
-> domain_vintc_deinit() calling release_guest_irq() on a virtual source.
-> Neither can happen in this series, as no virtual source is ever reserved:
-> map_irq_to_domain() is the only caller of vintc_reserve_virq(), up to the
-> end of the series, and vintc_set_irq_level() has no caller at all.
-> 
-> So the message should state both problems, and that they only show up
-> once a device emulator in Xen reserves a vIRQ. Alternatively, the
-> map_irq_to_domain() hunk could come together with the first such
-> emulator.
-> 
-> Suggested wording:
-> 
-> xen/riscv: distinguish h/w and virtual vINTC sources
-> 
-> A vIRQ of a domain's vINTC is either a h/w source, to which a physical
-> IRQ is routed by route_irq_to_guest(), or a virtual source, whose line
-> is driven by a device emulator in Xen and whose state lives in the vINTC
-> only. used_irqs only tells that a vIRQ is taken, not which of the two it
-> is, whereas they have to be told apart:
-> 
->      - map_irq_to_domain() accepts -EEXIST from vintc_reserve_virq() and
->        goes on calling route_irq_to_guest(). That is expected for an IRQ
->        shared between h/w sources, but would be wrong for a vIRQ reserved for
->        a virtual source, as the h/w IRQ would then get routed to it.
-> 
->      - domain_vintc_deinit() calls release_guest_irq() for every vIRQ in
->        used_irqs, which would include virtual sources, while they have no
->        physical IRQ routed to them.
-> 
-> No virtual source is reserved yet, so it can't happen currently.
-> They will once a device emulator in Xen reserves a vIRQ.
-> 
-> Track the h/w sources in a new hw_irqs bitmap, the subset of used_irqs a
-> physical IRQ is routed to. intc_route_irq_to_guest() sets the bit, which
-> requires passing it the domain and the vIRQ, as hw_irqs is per-domain
-> and indexed by vIRQ. On -EEXIST, map_irq_to_domain() now goes on only if
-> the vIRQ is already a h/w source and fails if it is a virtual one, and
-> domain_vintc_deinit() releases h/w sources only.
-> 
-
-It looks much better to me! I will take it.
-
-> 
->> [ ... 29 lines skipped ... ]
->> @@ -25,14 +25,21 @@ int __overlay_init map_irq_to_domain(struct domain *d, unsigned int irq,
->>       {
->>           /*
->>            * -EEXIST merely means that the IRQ has already been reserved, which
->> -         * legitimately happens when the IRQ is shared between devices. Any
->> -         * other failure has to be fatal: the IRQ would otherwise be routed to
->> -         * the domain without domain_vintc_deinit() ever releasing it again.
->> +         * legitimately happens when the IRQ is shared between devices: the
->> +         * vIRQ is then a h/w source already, route_irq_to_guest() having
->> +         * connected it to the IRQ for the first of them. A vIRQ reserved for
->> +         * a virtual source, whose line an emulator in Xen drives, mustn't be
->> +         * taken over by a h/w IRQ, though. Any other failure has to be fatal
->> +         * too: the IRQ would otherwise be routed to the domain without
->> +         * domain_vintc_deinit() ever releasing it again.
->>            */
-> The wording implicitly says "-EEXIST means the vIRQ is a h/w source",
-> while what you mean (and what the check below does) is "-EEXIST on a vIRQ
-> which is a h/w source already means the IRQ was mapped for an earlier
-> device".
-> 
-> Suggested rewording:
-> 
-> /*
->   * An IRQ shared between devices is mapped once per device: for the first
->   * of them, vintc_reserve_virq() reserved the vIRQ and route_irq_to_guest()
->   * connected it to the IRQ, so for the next ones -EEXIST on a h/w source is
->   * expected and harmless. A vIRQ reserved for a virtual source, whose line
->   * an emulator in Xen drives, mustn't be taken over by a h/w IRQ, though.
->   * Any other failure has to be fatal too: the IRQ would otherwise be routed
->   * to the domain without domain_vintc_deinit() ever releasing it again.
->   */
-> 
-
-Acked.
-
-Thanks!
-
-~ Oleksii
-
+Acked-by: Andrew Cooper <andrew.cooper3@citrix.com>
 
