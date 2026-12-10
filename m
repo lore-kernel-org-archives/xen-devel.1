@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFCA606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 07:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657F7606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 07:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TiviL9VL
-Received: from list by lists.xenproject.org with outflank-mailman.1520834.1708386 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bo5paL7z
+Received: from list by lists.xenproject.org with outflank-mailman.1520841.1708397 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbYwn-0005h8-ON; Thu, 10 Dec 2026 07:52:13 +0000
+	id 1xbZ2c-0006Ia-Br; Thu, 10 Dec 2026 07:58:14 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1520834.1708386; Thu, 10 Dec 2026 07:52:13 +0000
+Received: by outflank-mailman (output) from mailman id 1520841.1708397; Thu, 10 Dec 2026 07:58:14 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbYwn-0005h1-Li; Thu, 10 Dec 2026 07:52:13 +0000
-Received: by outflank-mailman (input) for mailman id 1520834;
- Thu, 10 Dec 2026 07:52:12 +0000
+	id 1xbZ2c-0006IT-8H; Thu, 10 Dec 2026 07:58:14 +0000
+Received: by outflank-mailman (input) for mailman id 1520841;
+ Thu, 10 Dec 2026 07:58:12 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xbYwm-0005gv-2v
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 07:52:12 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xbZ2a-0006IM-8Y
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 07:58:12 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbYwl-00260I-8Q
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 08:52:11 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xbZ2Z-007dBX-ES
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 08:58:11 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b1a5a23-2eae-0a2a0a5409dd-0a2a4508d0dc-8
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 08:52:11 +0100
-Received: from [209.85.128.49] (helo=mail-wm1-f49.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1a5b92-2eae-0a2a0a5409dd-0a2a4506e162-6
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 08:58:11 +0100
+Received: from [209.85.128.43] (helo=mail-wm1-f43.google.com)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b1a5a2a-f659-0a2a45080019-d1558031c111-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 08:52:11 +0100
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bc0b273d2dso13319415e9.3
- for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 23:52:10 -0800 (PST)
+ id 6b1a5b91-195a-0a2a45060019-d155802becbe-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 08:58:09 +0100
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bc22955e6cso600745e9.0
+ for <xen-devel@lists.xenproject.org>; Wed, 09 Dec 2026 23:58:09 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc1ab0f803sm17151125e9.3.2026.12.09.23.52.09
+ ffacd0b85a97d-4e029006a91sm10561502f8f.35.2026.12.09.23.58.08
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 23:52:10 -0800 (PST)
+ Wed, 09 Dec 2026 23:58:08 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,63 +52,59 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796889130; x=1797493930; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1796889489; x=1797494289; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KEkY5OPbu4/h9iK6MUb6wXaQtWDWWc24icobTyVifCM=;
-        b=TiviL9VL5MAOQg6PU1zO9EBcVF8NHBNb+qB5JWvRc9m2CkWWUZuYbw5pw4kU/UvibN
-         bAO3fK7HG1tYVG2o5Ih7mdesRXK37SQv97EGrqrlvT+jHBhgn6R9M+NVQziRXLpd5hZZ
-         DMCIUlHk+ZtUvji9v14daBMAqD4NSuH8p3PXuDW9fl9qvMwYbZhSoMddR/EK5TaTYfNj
-         c9bHEbS1/l3FAsPdpgc/8Gvdk4ZphbkOwqnnEflaTv4JgpLqRzCaK6B7CyKvMbHcHh/h
-         ZmucHWSeueSLJ5kP+3ScrvHNwwdBu6oWjpdoFPstn9h8mQcgCPF8Xf674TGErWojripL
-         AGHw==
+        bh=RNbxTYqW8ZL/ms6z7HZj39ux46kIV7Dq0Xxk+n6MMvU=;
+        b=bo5paL7zkvq5+20KmLqxiR1tnWpxmIK7DNbuPp7VeXsqFa67eMGLKTP6ct3YtA474p
+         iE943ysGSMidPlxGrfSc38HnFZbGZa33D8DJ0x+kf8bGijjod+R7Ln9TustrliLEsnGC
+         u5JNW0PjV6aeLB2WRcO2wIgjG7B+Hl+zGi3ijaoplEEM0BYSX5WpYKySWxXU9srZKS0b
+         AwMWxyi3sEjuSHAHNo6j5sShVttGFgb+yREEbmQczdR77FuYWToSaIRPk+qYEGEYpLi9
+         eggJHmUmOGRSn9ht7MHOXXfTGtRlOOpSprvZymd/CNz0akuUNbSnwuzh2kO+QLdBq0sL
+         L8Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796889130; x=1797493930;
+        d=1e100.net; s=20260707; t=1796889489; x=1797494289;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KEkY5OPbu4/h9iK6MUb6wXaQtWDWWc24icobTyVifCM=;
-        b=G+VWKHnZ9YKmRgEl6qi/l8sRQeJWTpt6lzawRCGwO2wh6JDaDr78EkWqTEoCxEd3Va
-         Dkv00dAt+gZ75Wjv+kb5bxQG8uosEKh2bAvq4anah0LrQfEAg3HvZDnemu7kLdBqBi77
-         HKGUXtKD1RgXylOsuUZwlTxzeC78GgbC1ZOh12BoYzAvbCE9QrJhSrJ/RgW3L+QTdjTw
-         LCae80HvA26rdu8KkTipM7DoaFKWEg9F07TVIRj0WhQN3EnQgYhHG2pKKM107F9eayzp
-         ztY7gdruBOqVl2UlFZTO+6zcyL4pll0/Xos5cfIa0n5OOX3TAwzR+egP99lAM+ths76g
-         3BVQ==
-X-Forwarded-Encrypted: i=1; AL+hErHG7qP79s+90kHzjUHMxgWGl9u3jcCROW6cf6iBNC1xxjtm9pt7ocqi3u/vBDwg7mUdHKOpHsJgpP8=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z/lA26aOzXST0mK+ciDVTGXDO+37HXEBC2YWCtEEGrMShoxKSqE
-	zITnlFq1/u9BR5rexh8wevQiU9B3dK61mxjQ7eFKQ0sxH+r83qE0/WaQOvmMTOWoJA==
-X-Gm-Gg: AZFdTZfg+bxeGSTzI9xlQjPjITvbJM/qbdWg7ZgRzUgDz0GL9nZ7yTRBs7hHC+jyBw1
-	KJyZchBkmBCsFm11A2IBavewTdI/TGWhX+SqNA+lfUBih4vcBxAiT1xh6Xmo6GRXn6y11sotZRP
-	El5WtGJizc77WocvCkvIT2FEFINpvll06/1vmaGLICblH4Gqr7EJ9y9uMP+1ltXMfoTq5nsJutC
-	nvsIbQlYx/4z6RgH4fGD7GjAxusfsZItaRtsAjUvovpMNq0Uyp0NyMFAWD4EIirEj7ce5gQ/OIT
-	eNywUbmDrffMr/FCtcOAydAfDnFkUFJasnZas5f+svoVOWK91H/CAn3WQm9almufjM7K+mA+pKp
-	Y3mXpxazLn/icR48b8EGMWepeBuVENx1hq4ftDa9INlQ4bJxNl7+pLc6jbCTLWb8z3Z6mb52Qth
-	HhMA/JlJQ3mD/jR9+j2kOX69cOFFIHOt+6PKwFNMdOJ7q+vBrkGBXfQ5q5d7kI5PXqs261vwF4f
-	WY9qfyKqfUdM57lfkV+Vd2JaTm18paA+BTLbdiscWHVkqdpjGZnZQDjePC9psKU3rJWvhs73OAc
-	OSAakfPJ0NbfxnS36hm3WgvONi9nXu/V2f2HJ5i3tEKlRePFdPvwBfc+UEN/qZ2B1Is3uNlbyRF
-	MuRB3NoiKezLfJ0oXn6MeWgnFCV3iAGzQWfSE0ak=
-X-Received: by 2002:a05:600d:82e2:b0:4bc:1b81:ef5d with SMTP id 5b1f17b1804b1-4bc1b81f05amr25894365e9.31.1796889130576;
-        Wed, 09 Dec 2026 23:52:10 -0800 (PST)
-Message-ID: <b5b9203d-e1cb-4fec-886f-da0fac194aad@suse.com>
-Date: Thu, 10 Dec 2026 08:52:09 +0100
+        bh=RNbxTYqW8ZL/ms6z7HZj39ux46kIV7Dq0Xxk+n6MMvU=;
+        b=Aljg3oh1RWIkId6cyJRHMV0i1DLjuQ3zbcODOpXnUNGVhbRsqBAKrzr+/Qh2gdY63m
+         wbbJUO1OGFpDeN7x0zPDAkprGIGN76G9YIFHr3Uh1a9E28UoFfkbfmp4sKzXncJQupcH
+         pxMuBHyoKnAGZYfjGYjOYN2/7mR1Lg95mvE3ctJjAoClTO8+7e4MDY+LcG4EMa1HBX0p
+         /rbz93lXDeAdZe1/cr8qtAvZL9vL2EIP+mLqUrFvfBnq70vnSQuWJnNJVCPoCcmG6QcT
+         rrHxwblkMWHfzNyDTLyZPyWit4QIe3GQ+WOgYameoK0sKlAJsSY3zcy0FTjMGsUSYAxx
+         14Rg==
+X-Forwarded-Encrypted: i=1; AL+hErHR3YXRaTHy4d637fpvNGFMwTK03JwVYl5Q1bkg8AZYj/RcAAze4CSJy8X2OURputLFI7F+Nl7HM8s=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uEJRTohNa1quYEJhn/Fdhpmstwuhwvha/dkQRkGTYpGp63jLxvX
+	xUlV8mwom5rQqaEdIbsDBVwjX1FLcTwRtmaB+eDlpYs0jm0hGBrCO/hNxtnuYIUSFw==
+X-Gm-Gg: AZFdTZeIhAZ5l8h1h9cZSv6o1W//u6gLRhqQbthuN/Uk/5FHj0BZBccYH2+SRZkzSBQ
+	/36Dxcuy2xQBT1imRR5Bxw+1ptw0ST7U9bxd81LoMyBIBLTyqGWZ/lIYbpSBMznIUFxJJBopxOH
+	eNFXV6sNsCBa9nbcf8NxMCOLN62tTrFx/lKrC7DRhSF/6D3cYHjTOyhQOV8qs7aHa0qgA3uAbKJ
+	NF6F8bqr4XMNDHnAJyl45oV1tnquX4uAOIJDCQPtLbAXBRXm4fJdb2c4dEAZ7UCo/peYnQE42nX
+	A/4JQpqe/w00fYhmKHHkfug2fJF51GxtXC0QLPkyxmmxU/kfEsFTGivqCZEbTDt03NwZrrPVVqc
+	VUizmsYuG/iLBksy8BvhLuhHVUTI0wX0MlTaOnz4C5qNYkmT9AR3xYWtrqLJLh0hbTPcGHknQUb
+	+MIu8L6w5vD5a+7atFeJ5u337xDmmsS+PIuc/T2hRG78oSH3lQiBQl+bLxBCSDXkED0i2lqfEsn
+	rzBBBhBBMOSk4kp9knx5He6DA5EOKddtsXaBHjE250owNUoSTieTnHB+ss/C58WuzB//ZvYsc6P
+	CsOcG+JXqhZWKd6fFxwXuxuXxpOuGDNy3R7Gpx6NDywxMSRoLjz+um/auBqEyK5gM50SKSsdn2e
+	Mp+HDznryK7+zAvn8
+X-Received: by 2002:a05:6000:2385:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e18ad14a5bmr3830831f8f.35.1796889489136;
+        Wed, 09 Dec 2026 23:58:09 -0800 (PST)
+Message-ID: <5c1a98b8-8dce-4d47-92c7-671507f40a6a@suse.com>
+Date: Thu, 10 Dec 2026 08:58:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] xen/domain: fix domain_pause() and
- domain_unpause()
-To: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
+Subject: Re: [PATCH] SUPPORT.md: fix default scheduler statement
+To: Juergen Gross <jgross@suse.com>
 Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
  Anthony PERARD <anthony.perard@vates.tech>,
  Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
  Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
-References: <20261204071523.369318-1-jgross@suse.com>
- <20261204071523.369318-2-jgross@suse.com>
- <01fdc31a-81ca-4746-9aa9-a82f3d19768c@suse.com>
- <4df77025-33df-4dfa-bc1a-90d28b4525dd@suse.com>
+References: <20261210072831.2765295-1-jgross@suse.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@suse.com>
 Autocrypt: addr=jbeulich@suse.com; keydata=
@@ -134,98 +130,37 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
  wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <4df77025-33df-4dfa-bc1a-90d28b4525dd@suse.com>
+In-Reply-To: <20261210072831.2765295-1-jgross@suse.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-c1860d/1796889131-D6D4087B-A75DE5CD/0/0
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-16d1c6/1796889489-FCC0777B-4730E884/0/0
 X-purgate-type: clean
-X-purgate-size: 3057
+X-purgate-size: 777
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 09.12.2026 16:01, Jürgen Groß wrote:
-> On 09.12.26 14:50, Jan Beulich wrote:
->> On 04.12.2026 08:15, Juergen Gross wrote:
->>> @@ -1624,17 +1625,25 @@ int vcpu_unpause_by_systemcontroller(struct vcpu *v)
->>>   static void _domain_pause(struct domain *d, bool sync)
->>>   {
->>>       struct vcpu *v;
->>> +    bool pause;
->>>   
->>> +    spin_lock(&d->pause_lock);
->>> +
->>> +    pause = !atomic_read(&d->pause_count);
->>>       atomic_inc(&d->pause_count);
->>> +    if ( pause )
->>> +        arch_domain_pause(d);
->>
->> Why / how is it safe to pull this call ahead of the pausing of the vCPU-s?
->> The freezing done in Viridian code needs to happen after vCPU-s were paused,
->> aiui.
+On 10.12.2026 08:28, Juergen Gross wrote:
+> Credit2 is the default scheduler per xen/common/sched/Kconfig, but in
+> SUPPORT.md the credit scheduler is mentioned to be the default.
 > 
-> This would mean that today's use cases of domain_pause_nosync are wrong.
-
-I'm inclined to think that the freeze/thaw is bogus for the nosync variants.
-See also the other related thread [1] ("guest clock drift with viridian and
-hap=1"). So perhaps you and Tu want to sync on the overall changes being
-done here.
-
->>> -    for_each_vcpu ( d, v )
->>> -        vcpu_sleep_nosync(v);
->>> +    spin_unlock(&d->pause_lock);
->>> +
->>> +    if ( pause )
->>> +        for_each_vcpu ( d, v )
->>> +            vcpu_sleep_nosync(v);
->>>   
->>> +    /* Wait might be needed even if already paused, could have been nosync. */
->>>       if ( sync )
->>>           for_each_vcpu ( d, v )
->>>               vcpu_wait_sleep(v);
->>
->> A badly behaving toolstack can try to race an unpause with a pause it did
->> also issue. Since both _domain_pause_by_systemcontroller() and
->> domain_unpause_by_systemcontroller() handle ->controller_pause_count ahead
->> of their calls to _domain_pause() / domain_unpause(), that also isn't
->> prevented there. Hence I'm not quite sure if dropping the lock early is
->> actually correct.
+> Fix SUPPORT.md.
 > 
-> Do we really need to expect a bad toolstack?
+> Fixes: dafd936dddbd ("Make credit2 the default scheduler")
+> Signed-off-by: Juergen Gross <jgross@suse.com>
 
-Imo we should not knowingly allow bad toolstack behavior to go through /
-affect the hypervisor.
+This is strictly an improvement, so:
+Acked-by: Jan Beulich <jbeulich@suse.com>
 
-> Anyway I fail to see what bad could happen here. An unpause waking up the
-> vcpus and a successive concurrent pause are not destructive here, as the
-> vcpu_wake() from the unpause will NOT wakeup the vcpu if the pause has
-> incremented to unpause already (see above).
-
-Hmm, yes, both vcpu_wake() and vcpu_sleep_nosync_locked() holding the
-scheduler lock (the former around the vcpu_runnable() check) should be
-sufficient to prevent problems here.
-
->>> @@ -1651,10 +1660,19 @@ void domain_pause_nosync(struct domain *d)
->>>   void domain_unpause(struct domain *d)
->>>   {
->>>       struct vcpu *v;
->>> +    bool unpause;
->>> +
->>> +    spin_lock(&d->pause_lock);
->>> +
->>> +    ASSERT(atomic_read(&d->pause_count));
->>> +    atomic_dec(&d->pause_count);
->>> +    unpause = !atomic_read(&d->pause_count);
->>
->> Use atomic_dec_return()?
-> Regarding the next patch I didn't bother. :-)
-
-I see; I hadn't looked at the other patch yet when writing the comment.
+However: Unconditionally naming _any_ scheduler as the default one isn't
+quite right, for (at least) two reasons: For one, as per the same Kconfig
+the null scheduler is the default in shim-exclusive configurations. And
+then this is only the configure-time default, when for people looking at
+SUPPORT.md the runtime default may be quite a bit more important.
 
 Jan
-
-[1] https://lists.xen.org/archives/html/xen-devel/2026-12/msg00551.html
 
