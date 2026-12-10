@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B77606A6A9
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2226D606A327
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 16:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UbbMdtpo
-Received: from list by lists.xenproject.org with outflank-mailman.1522520.1709664 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UIo6zxBk
+Received: from list by lists.xenproject.org with outflank-mailman.1522519.1709653 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbhQN-00087M-9u; Thu, 10 Dec 2026 16:55:19 +0000
+	id 1xbhQK-0007so-1e; Thu, 10 Dec 2026 16:55:16 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1522520.1709664; Thu, 10 Dec 2026 16:55:19 +0000
+Received: by outflank-mailman (output) from mailman id 1522519.1709653; Thu, 10 Dec 2026 16:55:16 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbhQN-00087D-4u; Thu, 10 Dec 2026 16:55:19 +0000
-Received: by outflank-mailman (input) for mailman id 1522520;
- Thu, 10 Dec 2026 16:55:17 +0000
+	id 1xbhQJ-0007sh-Ur; Thu, 10 Dec 2026 16:55:15 +0000
+Received: by outflank-mailman (input) for mailman id 1522519;
+ Thu, 10 Dec 2026 16:55:14 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Roger.Pau@amd.com>) id 1xbhQL-00085l-Kp
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:55:17 +0000
+ (envelope-from <Roger.Pau@amd.com>) id 1xbhQI-0007jp-Ff
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 16:55:14 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbhQL-00Dl0c-1O
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 17:55:17 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xbhQH-00Dl0c-Sb
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 17:55:13 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <Roger.Pau@amd.com>)
- id 6b1ad974-8faa-0a2a0a5109dd-0a2a450ab1dc-0
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:55:16 +0100
-Received: from [52.101.46.52]
+ id 6b1ad966-8faa-0a2a0a5109dd-0a2a4508873a-20
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:55:13 +0100
+Received: from [52.101.46.30]
  (helo=CO1PR03CU002.outbound.protection.outlook.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <Roger.Pau@amd.com>)
- id 6b1ad972-f2d2-0a2a450a0019-34652e34796e-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:55:16 +0100
+ id 6b1ad96b-f659-0a2a45080019-34652e1e74a2-4
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 17:55:13 +0100
 Received: from SAWPR12MB999315.namprd12.prod.outlook.com
  (2603:10b6:806:560::13) by SA3PR12MB9131.namprd12.prod.outlook.com
  (2603:10b6:806:395::15) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 16:55:09 +0000
+ 2026 16:55:06 +0000
 Received: from SAWPR12MB999315.namprd12.prod.outlook.com
  ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
  ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0688.011; Thu, 10 Dec 2026
- 16:55:09 +0000
+ 16:55:06 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,93 +54,93 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Xo3CEBc38datnxu4SF/YQ8iyojebkDkB+6i9xUjU6I6Wdkkn0BArGnlIOGDcCEt/HgiCIWgy307Ygeqe6ZGMMeKGT6d/IdtgVX8ouztaRIktFoT/EwKTemPbGnLNWYYCT5WK2rC65P9+LvuMZc/t6M0/0fEyNsx+RjeE3C1XOW7SRk8N2St9BvKJ6stKd/VzA5RdlfE+YMC3KLZG6XN/RkA3GzM5xqkoILzMipxGR/FLX93NuO2CaIt4VTSzTmYV7YDOStwuc3xSA5pe2kUA1DpAa6Y/dfb66ptkui/72gAP0YYLb5E8tFYoSaxBSkH/YOUYV5ZBzAz1Kq5wh43EDw==
+ b=EqzBT9F8+woNXi2nr5Kzmkl83kyck7pxOhQ5R+LLrDVgK1UXq8flo+QXJHrn7kf1RW28mFfIYLVCAHHRK/GsynYq2ddGbg18P4VKtuntVR/bm/Hvc6dcbN57SDcDRkvkLJ58csjFc91KK9tNvsXnoTOo+yinJ2RXcpes5MyDL37/+AZWXWwPSzJAlkkLghAlefWrEUgdTEeQn12aoDWExp7zSZ4U9MN9NX5qQuWYOgZUbgRXUv+6qeLdFKrgFLmmuJ8cVaQovKOEWozaolZKbkLmOODeu9beKMnIeD5ewgkrf7thBuPTuUQCN+1e7lcQeQog64HzA9bw77Y0XIN1Rg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BR0j28O4FskDmd8/zn3X4Zc4BYhDo2SVaJekNh0Pe5A=;
- b=V40mGAKCYn2z0me/f8SQfoUOdji6KFhLJLjpBMgkrvXCvYPnWA9Y/tVQeItj9L/EVB/QHWI8HjvBIG3rLohZ4Cpe9fNQIIs6YLGwXppAV7RKU3/GsbTwwjuam5pdeqxUWquXoOJSH2lI049FYrqpmCDLsoIfz4FJfYQgjqXtqWo3XuVRhQbyrKdqy3hDTTTk9osoYj4DWd4yR3aMYnHLhkioaGWHr5DJmMcxnest/cauaphn55lV80Vccrv3V8sOQ27xi3hX2Q1GlrA34UDq37DNX0MSyzmi/hC8YBKspGST3lkEgLZ6p+Ytv+al4x/tCQp1O1XL/UQR8I0mgEntXQ==
+ bh=l8YAbE+nnUA07/lDB9fTN81q91cu+bRqLdyzgMHFN68=;
+ b=m8IcPzHwV2vedO4nCuZH8FnwhsWiDrPPnnHvrVQ4bYbCTTg5XMKFRsahW9gMyG/YfeCnVYqHf2nDIVAiEyY0uGoL8OksC6Hzxc1/2KAVNJgWOoY4amrnrXNUA1bmm08phETesIZC1Wsh0grOqoEjqVpZhdImhKtfdmWvCkEssIYRCMCZFcAlTUMS/4NmKqPTbYSkEtdc6Uwy6761Fdphnl0Jad12A26iblXHxFJzUEq5BvowV6sShEnskYD55fNkG5RrT/oiON192AdgGn3Hl/XZMlGdyP+EYOSiE46r/INr++lTMn4K8+A7tBXjzcNhPAwZiUf9JdjOMrbnrl2Dzg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BR0j28O4FskDmd8/zn3X4Zc4BYhDo2SVaJekNh0Pe5A=;
- b=UbbMdtpoz8q/mPzcw2huiwnBpNAFy5DMIBJ3pVNo/svhLK3ZACpY57HvLJ6Z2uYfZVuq6xSvr9ONgZj0V/yHbmKee8WbjIaYKeaaKSfMpKPnS3zL7VnE78W8d9ZDK2Sw7XzJ/ZlvwP0DU6UVeabBElXtE4PumDu2Phk+ehRMqr8=
+ bh=l8YAbE+nnUA07/lDB9fTN81q91cu+bRqLdyzgMHFN68=;
+ b=UIo6zxBkj2X0TCRzpouCuf3Yqx6xPO7crYLiNjCgJqYgeosZrYv6NhE+hCy1qmC0M9bM0GBlo5N0Jkmf4yZ6XJ09QsI/g7BJ2h8eWI5/8ABdP/WPbk8SW1H9WkSQN2jL2SH3Q40wi5Zy/CcIt2pTUzvQFPJ5rrSwDWr2B1YMjeA=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 From: Roger Pau Monne <roger.pau@amd.com>
 To: xen-devel@lists.xenproject.org
 Cc: Roger Pau Monne <roger.pau@amd.com>
-Subject: [PATCH 3/4] automation: run the HVM XTF tests with NPT too, and the p2m test
-Date: Thu, 10 Dec 2026 17:54:02 +0100
-Message-ID: <20261210165403.49679-4-roger.pau@amd.com>
+Subject: [PATCH 2/4] automation: let the x86 XTF runs choose the CPU model QEMU emulates
+Date: Thu, 10 Dec 2026 17:54:01 +0100
+Message-ID: <20261210165403.49679-3-roger.pau@amd.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261210165403.49679-1-roger.pau@amd.com>
 References: <20261210165403.49679-1-roger.pau@amd.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: MA4P292CA0010.ESPP292.PROD.OUTLOOK.COM
- (2603:10a6:250:2d::13) To SAWPR12MB999315.namprd12.prod.outlook.com
+X-ClientProxiedBy: MAD0EPF000008EE.ESPP292.PROD.OUTLOOK.COM
+ (2603:10b6:140::31b) To SAWPR12MB999315.namprd12.prod.outlook.com
  (2603:10b6:806:560::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|SA3PR12MB9131:EE_
-X-MS-Office365-Filtering-Correlation-Id: 374c921b-6642-45f9-ac86-08df56de593e
+X-MS-Office365-Filtering-Correlation-Id: f68908a7-0694-4712-5122-08df56de57b3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261021123027099003|11063799006|261009223027099003|3023799007;
+	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|18002099003|22082099003|10067099003|56012099006|261102130727099003|261102123227099003|261026121527099003|261021121427099003|261021123027099003|11063799006|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	vKxWt3AskOYEq5HMQROJ4RYwYprb6YemnxFakUQmI1WMGT807U0tgdO0Q3lEUVK/IdAtrwTrH5YAx5hcRU6hB1MAaWEKzU38UDVmYF2okL3Qqkl9BXcQ+Y+DJs1bqanV4gaNhlzQ9DCRTyp13FNu2QJbcNFgZCMwxFvCdgrEaVCFEdStdYqUNsNxnPren2B4AE6gkLLmJx+3u+17AZo7744lcEoeRDcHHToI9je2rUF8+fkVWP1IGVzkNaPtTnYOp0G+K/fYE0tl37uUBJpAKaF9b8bP67sEOzWzwkwZ21mbUSiIyHMYxy4n6QhRlD23vGrqpCojJ3QpY198xAt5xt2PwvJ6OFcD2ahA2dkQoKAWHLnHHHHKTWnjuqi8inx/AhqrqQlyfiE0XuQo9cajhPmGNn7EQN8fclnCSo6SvXTqKdnEQy0dckxQLsQlCHOL5VizmR77y0rdm/PDGXlf202S8FJQFLDKVb+NZukRkEcl/tNDfovbghRf94n7H9kFQkts1M5Bk+785kiSw3uLlOFXZs8CFQnK/t7fdcm3HscWzcFa4U0QoIxBjA8kSiEoeYuUXiGjOz+YfPVq5JJZ+wbzcuzgUhRC0VYQPnYhAZuzjReZOIMBsNN/GwWv4bUwxrzpXUmHc61XNP3F/qEVVt2t12bMpWv9sc2DkOCj5T0=
+	Mji5SXq/ppyDv4Ri6GBbluEnEPVO4kFgMQlcBBVp8QSLUtIngPUhvwprDnau0ACpTDnQ96eMQ1EjoDwVEtX1qhoJoeoyD9pDVT8X3JiqfIXyPyepuJx3SBg2Ped7iDqm5S3b0TJzH/kYVUFrmkVhkD9V0v3AX2u30EfwCF0canKIDjjp0aehoML+xO/QvDACwocmMiPOThP2+MP5jHGS6Mo7yiJinMfNHoV23o7QD8Tv4jRpdzYFcWOpAPJzY2m3fb0E5zBcOqcAsPVTnjPBvQH69dvoCXYAIxBeebdlTK/wpypU1/iui1SX3hUXHhyM8tUzZqaBIHcOB106p4NKPN+leQGr5wp5hAQpKbVlLTDlHdzVMfRHtt3dh3AZusTgA8giYejWSwNc2BpxBMyRD0rFAx0yvNnbESnQx1j8BoXjV2hc1qzj7KARdoZHi88MoJ8TuHrJ/i6OMF+gpRUZI0ICjshity/fH9esLNoMRgkxE0R3FI0UmsLyXn9yVdvdS6T3VyjBsBqjKIcFUu1BpYfcVVLs5HKzJl1jFdCpdgZDqsspuzaQlq44sVlqsOjuaGZsdVIPufoTv8S8sgw3dMcKTo54SGn0cgohcWkSOhQ1cLx/KyQIb77aY7a4n/Sz
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003)(11063799006)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?fPDo4GM0C2FlFd3s9HtYDtw3nQLG3MeSDD30AB9Wu4WqsX5OxH1ZJj9OIy9D?=
- =?us-ascii?Q?mJGtbIIRGwgVPoMxn/i4eT+JtabzctuvA5IrHnYlydgkFfW9L7DPspqK4PpY?=
- =?us-ascii?Q?x6c2/tTh5iZY0+4Q/ryhb05xxu/4EEGcowq1fgeNgTmw/UveE3NMAwPQT+58?=
- =?us-ascii?Q?LmJdYK5N9cod1NnETJh1rIoVAd+/HJiRpav720adepDBiqJJcdc7AN0rcDqB?=
- =?us-ascii?Q?HxA5sBcPst4u7spRh+nMDxMGKYugyv2PwWSM7UAahDHyjnjspqsZzGsVWmUm?=
- =?us-ascii?Q?z/pNqKMU+CP6PJrX90ALy77wn6dCvaKZ50kaDkZZch6ojhSgK04xCM0zbGZ5?=
- =?us-ascii?Q?faQLFs6I6VNyAB9sTGImPNlwTiu+hAuE0Cwcp/cT0WMroSFNMlQb43yxZTOs?=
- =?us-ascii?Q?N2It69rKdZRaoyJ7SlcY+u6HvDnIEAAdNj3ZiONg1qKh07F2+c5O5H3MdOAG?=
- =?us-ascii?Q?pAuYr3pXPOH0qRyqXmkgv8Cgp/KyNHbzY/Z2Ml1Ebzaa9TGJ3dInHBGrdVCu?=
- =?us-ascii?Q?tkh41AhmYf4f2U4Q59JRMcsaTsXtV/FIrsW5Ki4p72ZYcWg0EGQrFUf0Bv8t?=
- =?us-ascii?Q?bQb1cQ77iuVQUQPpQXzWJFFEvZPoT1yYsHK+dOCJHIK7do+pow2mg9uOjKo5?=
- =?us-ascii?Q?N409TSyRqJpqLzpdoG1ci4DcGIZbhFsxGgfUcJ03/F7kRzdCdSUzYipxZ6mT?=
- =?us-ascii?Q?ufyLD6VDE9jwx2vZBJotjJsi9J6F5a4RDk0NcUhYfGi/18P7ngRPpEDxEYDp?=
- =?us-ascii?Q?VX/YyALtpDwPuR3/Qh+8Ljsidh8Ng7V8hgGE4imKGYFaFcv3JT7z6cDZAhkV?=
- =?us-ascii?Q?eXsSkDybK28ZfhMxlPWpng8NBy+HuRgG2RO30oDptoFMMqxeN2NKwyrRnM3Q?=
- =?us-ascii?Q?gZ4YT2TqVPhGgOzYWEr6XtCfQf+bKe9UvrnU0PHLHVaD5bEhiyfytDag9VGw?=
- =?us-ascii?Q?NTUzktOG0KYz2/2Hq3YKB4utrJID0STvmGNwlHdnIUuY0GRFJMiLFbEQfO4B?=
- =?us-ascii?Q?md40637rpeZ6to69Y0c6/AS+VjzVQdL1ZqKB6jca5/D+6o87/gBP1gvkYls1?=
- =?us-ascii?Q?lwjXWTOHw4CgSfWUmw7MIBzcZ77abuo2PFex99xGJXSrc5YGRM074cij6fDt?=
- =?us-ascii?Q?v/2U3skXbn2V0P3/KR3JGmLPNfYbNUPCogl6skEW3LpIxhI9bXnvCiX6K7Qc?=
- =?us-ascii?Q?RmxCLs02NmkZu9nIreCWet+zrL9EESM1jcrDFn+SvIGielPWK6xwDMRm/Gf9?=
- =?us-ascii?Q?FAdyd2WKr1PVkZS/rxOe4wc4WlTjnU4C7mv073PtbK+zq0OAIZGZKyXUlK/6?=
- =?us-ascii?Q?13OZ09iF3n+GBsUnLDzR6JG9BF3/uPVpaYlF089wm83Pr+qEchC+dPkcuian?=
- =?us-ascii?Q?oWvGlPu0u9eW+5z8LML7yDJp2QtUB7l7yuFJmGI7U2v3pkbY3+16k+HR0z/b?=
- =?us-ascii?Q?zZexnhf6okEbILcupxMue/h3JOullkvAzDUkkOqNTkANmEZLwVVvZ7YT4zXm?=
- =?us-ascii?Q?97RwnE2tZUlVK5Uk7PFskcBdXk+whKKxSPTXrbyVeCYKruKqlFleUbSKUT9M?=
- =?us-ascii?Q?a/CWAgBSIgJ6mwTJ5oTfuQSwcp6ssd3o/Heylky/1R+gO27knzxflIiaHSVu?=
- =?us-ascii?Q?9BkhGWMaUG/8B9OZMSNoOqqNPtIaEO1DQdEiugdy8417jl48Ji0xdRJX8dti?=
- =?us-ascii?Q?gmOj74mBHiMESJEUk+/ogaOnFAAxlbeuhiySBHCiapMOn9tp?=
+	=?us-ascii?Q?athXorReCH/vEVN11Ctir6dlj/YcTTUDZEZQOgFxvRuTJIlhsQ5GFWfDp4Op?=
+ =?us-ascii?Q?YHkUIXJdSLZnmWbhcfc6l9VILloeROt1RQy/rBETTS8UWHlCvLUDXsOXPZqb?=
+ =?us-ascii?Q?q2Ri5VSbamg3bufpziVxuwlqzxQDBldKbyZuSCwoWZFdl3U/wFV1bj/1EXyN?=
+ =?us-ascii?Q?BWUceXRjgyJVi1Nucyymt5AEHthxYgviJM3TAys+d6kdqco9U0uWSUM9EsiW?=
+ =?us-ascii?Q?rgOs+bXUwegfWK2WeoWZtTJsI7/GVMLCSprGe9M1J0vnWPR5xIF/HPMmA7yT?=
+ =?us-ascii?Q?/ebh02UKa1suF3F83tAyCh6jc3ksMOIjlH86lPFWVNRRTUTsIoyFzePhv6H7?=
+ =?us-ascii?Q?JKexbDi1UelsbK65e0yyxsDToOSXH0iROnYTzFugiuplxfL4lClhvt3h0EvO?=
+ =?us-ascii?Q?vIh16W5V1UBFt/nSfsKCxAdoUM0wnzCTLNh0/4+7pJoWCnGYlQV1BMBOx5ES?=
+ =?us-ascii?Q?p8Zmsl/bI7rF19T6DLGJuuXBrPewHouhmdvWj+S3jlXGIj86FbGQvxl2DgnT?=
+ =?us-ascii?Q?NtSayHeXCRKTUO7vvll0Z6bMNG5XxOnGdN7bvXziIuH0TZJ8rDVBoVVlSw3d?=
+ =?us-ascii?Q?prF1QeNFZVvOsW3ri/w7gH/rf0ODXiu5vJLsB7b4IBwGjGOiQO2qZoEmJwUP?=
+ =?us-ascii?Q?LXCuS3V28r3lL/dT4n8jE+zPHj271KG25jVa8u5zPwFSUWcJln50xJn6czT3?=
+ =?us-ascii?Q?htlCU0n2LyneWh8BFF7FeFYHtMqdpB3yNJukyYA9fXLtX1BJmtWE+FOF4lPM?=
+ =?us-ascii?Q?qBfOeJNjt5R2cSYB8e6BK5sdS6gn0mnCEO9UTpFJCdwr+cGxgMw69ykf1b0l?=
+ =?us-ascii?Q?rOWiH3Fmz86XzWNkYp/eOF/plktS34Jt+1Ti/SFF40RpPFbfdbdrVaO0ISv/?=
+ =?us-ascii?Q?t4BOH/O/rCIzPwA6PZa+HJN6yWElsMmWyRKhsw0uKfEilHV3hVpKtoX7RncT?=
+ =?us-ascii?Q?ee8+cuvO5uEC+JW+2LnDWIk9m5oCj+btSuP3KYWpxZsD4GNfFPGLAULpe6v4?=
+ =?us-ascii?Q?BwAinn9fnFGAYcprA2XhJrg9rO8zecuAhUydn6SggoClrDL7RLAn4IROniy+?=
+ =?us-ascii?Q?Yq2iA9eJvcgNYDAlDpGfg5SuxPTrwcTcki2FT4E0d4sXo8oNSEIvWsi/lADt?=
+ =?us-ascii?Q?ycRQAOx0lLyY0rGWMQxoX2vJswDMus4xa0aE9hLCh3bRoM39VZ6r/lIELA2+?=
+ =?us-ascii?Q?wgh9f1pULLU1BNVCkacQTq1uYSwV7jL8gjFmVn8V/eulE+iWkrFWfLxKUlFw?=
+ =?us-ascii?Q?Mbc+LRdKs2WuQvRqoXfyj+VkuQL81mxAT/VjDE0eG8gMp6QJQ99HklF0Vjuw?=
+ =?us-ascii?Q?YnR9mM9Wgx4Yj93vvETzzpwaKRjAVVE72UHMNoCCRObiHovHyXv2dUE/SRnf?=
+ =?us-ascii?Q?PEA0sQtmvBkGTaB/GaehJfqIEAEin8AENi/YHksSdHX6ooAzXXp5VnZXlDZ2?=
+ =?us-ascii?Q?wr9qjXDyQjSfV4D2IBMf8wW55ozItQYXpDKcjTEPOoW+c2tE7ca5w31NXpa6?=
+ =?us-ascii?Q?ueCB3HIEytllmE0UQv4nhHf5BX+Gnr4Eb5fwdY1Z8ayzILZoV19E8LJgHpXA?=
+ =?us-ascii?Q?Ui0QPp1Y82T3rsY9fQbpLwUfajcSZQSPIZWxy3UTdNnOn2jkWHPLJQ5k4Izc?=
+ =?us-ascii?Q?rpUzkB/atFZo/sr7g9f3pz+FaymUreA/p6jD9Kj4AfTDHHKrgSGq7O9k+Rdu?=
+ =?us-ascii?Q?5dKvHLW5c2F7kg/CUiIKOvQeIQflVzpcr2y75EeXpqmdXq0A?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 374c921b-6642-45f9-ac86-08df56de593e
+X-MS-Exchange-CrossTenant-Network-Message-Id: f68908a7-0694-4712-5122-08df56de57b3
 X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:55:09.1502
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:55:06.4687
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HIi+m606TX+ht/8hIk0p/7dTnQebOdhT+C0mhR0ZM+5hRjgAFkNZdeSN81MYZsoP0Opj02J/rXkApcWJKEAGbw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 72yh/N/sMBh+oB6VRpZ+ChO8iWeZhLojTh4NDPqRZmOY2GhvQOXQ9Fxq1wRnAQXRnxV+PnSkilU23/Amf7N9UQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB9131
-X-purgate-ID: tlsNG-4011c0/1796921716-4ABD8CFC-7D0155CB/0/0
+X-purgate-ID: tlsNG-c1860d/1796921713-CDF4787B-E4393269/0/0
 X-purgate-type: clean
-X-purgate-size: 2458
+X-purgate-size: 1471
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -149,76 +149,37 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The x86 HVM tests of the QEMU jobs only run with shadow paging, as the
-default CPU model of QEMU has no nested paging.
-
-Run the smoke test with NPT as well.  Also run the XTF p2m test, with
-shadow paging and with NPT.  That test changes the p2m through the memory
-operations of the guest.
-
-No job is added for EPT.  The jobs run QEMU without hardware
-virtualisation, and its emulation provides SVM with nested paging but
-not VMX.  EPT is only exercised by the jobs on the Intel test box.
-
-The p2m jobs run a test that xtf.git doesn't have yet.  It is posted
-alongside this series.  Until it is merged, XTF_SRC_URI and
-XTF_SRC_BRANCH can point the jobs at a tree that has it.
+The default CPU model of QEMU has no nested paging, so the HVM tests run
+with shadow paging.  Let a job select the model through XTF_QEMU_CPU.
+"qemu64,+svm,+npt" gives the test NPT, which TCG emulates.
 
 Signed-off-by: Roger Pau Monne <roger.pau@amd.com>
 ---
- automation/gitlab-ci/test.yaml | 39 ++++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ automation/scripts/include/xtf-x86_64 | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/automation/gitlab-ci/test.yaml b/automation/gitlab-ci/test.yaml
-index b7c8f647295..3385fcebce9 100644
---- a/automation/gitlab-ci/test.yaml
-+++ b/automation/gitlab-ci/test.yaml
-@@ -792,6 +792,45 @@ qemu-smoke-x86_64-gcc-efi-strictnx:
-   needs:
-     - fedora-45-x86_64-gcc-debug
- 
-+# The HVM tests above run with shadow paging.  Run them with NPT too.
-+qemu-smoke-x86_64-gcc-pvh-npt:
-+  extends: .qemu-smoke-x86_64
-+  variables:
-+    XTF_QEMU_CPU: qemu64,+svm,+npt
-+  script:
-+    - ./automation/scripts/qemu-xtf.sh x86_64 hvm64 example 2>&1 | tee ${LOGFILE}
-+  needs:
-+    - debian-13-x86_64-gcc-debug
-+
-+qemu-smoke-x86_64-clang-pvh-npt:
-+  extends: .qemu-smoke-x86_64
-+  variables:
-+    XTF_QEMU_CPU: qemu64,+svm,+npt
-+  script:
-+    - ./automation/scripts/qemu-xtf.sh x86_64 hvm64 example 2>&1 | tee ${LOGFILE}
-+  needs:
-+    - debian-13-x86_64-clang-debug
-+
-+# The XTF p2m test, with shadow paging and with NPT.
-+qemu-xtf-p2m-x86_64-gcc-debug:
-+  extends: .qemu-smoke-x86_64
-+  variables:
-+    TEST_TIMEOUT_OVERRIDE: 120
-+  script:
-+    - ./automation/scripts/qemu-xtf.sh x86_64 hvm64 p2m 2>&1 | tee ${LOGFILE}
-+  needs:
-+    - debian-13-x86_64-gcc-debug
-+
-+qemu-xtf-p2m-x86_64-gcc-debug-npt:
-+  extends: .qemu-smoke-x86_64
-+  variables:
-+    TEST_TIMEOUT_OVERRIDE: 120
-+    XTF_QEMU_CPU: qemu64,+svm,+npt
-+  script:
-+    - ./automation/scripts/qemu-xtf.sh x86_64 hvm64 p2m 2>&1 | tee ${LOGFILE}
-+  needs:
-+    - debian-13-x86_64-gcc-debug
-+
- qemu-xtf-argo-x86_64-gcc-debug:
-   extends: .qemu-smoke-x86_64
-   variables:
+diff --git a/automation/scripts/include/xtf-x86_64 b/automation/scripts/include/xtf-x86_64
+index 186f074bd8e..d4d42af4fce 100644
+--- a/automation/scripts/include/xtf-x86_64
++++ b/automation/scripts/include/xtf-x86_64
+@@ -10,6 +10,9 @@ function xtf_arch_prepare()
+     export QEMU_PREFIX="${QEMU_PREFIX:-}"
+     export XEN_BINARY="${XEN_BINARY:-${WORKDIR}/xen}"
+     export XEN_CMDLINE="${XEN_CMDLINE:-loglvl=all noreboot console_timestamps=boot console=com1}"
++    # CPU model for QEMU.  The default one has no nested paging, so HVM
++    # tests use shadow paging.  "qemu64,+svm,+npt" gives them NPT.
++    export XTF_QEMU_CPU="${XTF_QEMU_CPU:-}"
+     export XTF_SRC_BRANCH="${XTF_SRC_BRANCH:-master}"
+     export XTF_SRC_URI="${XTF_SRC_URI:-https://xenbits.xen.org/git-http/xtf.git}"
+     export XTF_SRC_VARIANTS="hvm64 pv64"
+@@ -25,6 +28,7 @@ function xtf_arch_setup()
+         -serial stdio \
+         -m 2048 \
+         -smp 2 \
++        ${XTF_QEMU_CPU:+-cpu ${XTF_QEMU_CPU}} \
+         -kernel ${XEN_BINARY} \
+         -initrd ${XTF_BINARY} \
+         -append \"${XEN_CMDLINE}\" \
 -- 
 2.47.3
 
