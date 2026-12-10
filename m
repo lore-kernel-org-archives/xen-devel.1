@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2823D606A32E
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 09:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D115606A32D
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 09:57:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=i5TRI4lX
-Received: from list by lists.xenproject.org with outflank-mailman.1521070.1708599 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WC+CEP9d
+Received: from list by lists.xenproject.org with outflank-mailman.1521071.1708602 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbatJ-0000NC-Kx; Thu, 10 Dec 2026 09:56:45 +0000
+	id 1xbatJ-0000PS-RU; Thu, 10 Dec 2026 09:56:45 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1521070.1708599; Thu, 10 Dec 2026 09:56:45 +0000
+Received: by outflank-mailman (output) from mailman id 1521071.1708602; Thu, 10 Dec 2026 09:56:45 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbatJ-0000N5-HR; Thu, 10 Dec 2026 09:56:45 +0000
-Received: by outflank-mailman (input) for mailman id 1521070;
+	id 1xbatJ-0000PH-NN; Thu, 10 Dec 2026 09:56:45 +0000
+Received: by outflank-mailman (input) for mailman id 1521071;
  Thu, 10 Dec 2026 09:56:44 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <ccaione@baylibre.com>) id 1xbatI-0000MX-DV
+ (envelope-from <ccaione@baylibre.com>) id 1xbatI-0000MY-G5
  for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 09:56:44 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbatH-002ZWz-BS
+ id 1xbatH-00HCON-Pb
  for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 10:56:43 +0100
-Received: from [10.42.69.4] (helo=localhost)
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <ccaione@baylibre.com>)
- id 6b1a775a-bab6-0a2a0a5309dd-0a2a4504dc9c-2
+ id 6b1a774e-2eae-0a2a0a5409dd-0a2a4503d5f2-32
  for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 10:56:43 +0100
-Received: from [209.85.128.53] (helo=mail-wm1-f53.google.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+Received: from [209.85.128.41] (helo=mail-wm1-f41.google.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <ccaione@baylibre.com>)
- id 6b1a775a-b57f-0a2a45040019-d1558035bc1e-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 10:56:42 +0100
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bb70074ab2so15755735e9.0
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 01:56:42 -0800 (PST)
+ id 6b1a775b-fae8-0a2a45030019-d1558029e5b5-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 10:56:43 +0100
+Received: by mail-wm1-f41.google.com with SMTP id
+ 5b1f17b1804b1-4bc1c1fd5bfso4052175e9.1
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 01:56:43 -0800 (PST)
 Received: from [127.0.1.1] (host-95-246-144-141.retail.telecomitalia.it.
  [95.246.144.141]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc1be4dd2esm43305725e9.10.2026.12.10.01.56.41
+ 5b1f17b1804b1-4bc1be4dd2esm43305725e9.10.2026.12.10.01.56.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 01:56:41 -0800 (PST)
+ Thu, 10 Dec 2026 01:56:42 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,56 +50,57 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=baylibre.com header.i="@baylibre.com" header.h="Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=baylibre.com header.i="@baylibre.com" header.h="Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796896602; x=1797501402; darn=lists.xenproject.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fjnvtQVFDTtY5/WSqtblQoC6dr5SZZrpv4mX8XqbupU=;
-        b=i5TRI4lXEpiwEUg1OLpHtTeN2o0wU5ye8EIuuNhESxEB51i+mAu6tqWOFZyCzUTCMG
-         U/Hw/wYyD2ITXe06ahQ1dwGww7zXrDvklj+Xxc/4gQ7dclJnw6/YLIgdmRPOP99Rsy9L
-         qO996iDW+uEHdkFUCWW1pw5g2/xvAsLEnMTqVHVHi22ZWJeMXCoxb22NB6XzFCo0pbBh
-         gTO6w2nTxSTf6raEvcnpZeel6AGyUyZ76fES7Zh4elKWdUOXq+df7aeO3hvuHyZYGoQ8
-         G+YN3UXxAR3988zN51RroUdy7hNtgzMv8WMQVTj8q0NnGACkGg4gFPt3BTif2Ods8/Q1
-         Eo6g==
+        d=baylibre.com; s=google; t=1796896603; x=1797501403; darn=lists.xenproject.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bm1AaU9IqE8cRA3T75INQBVvl4tmhmxlZzeUIAak4HU=;
+        b=WC+CEP9dbpSKIRv3LP/7jCe840mq1yeR7L0TqdQncVD2GSFWxAInIlOz4JaF/lGCHQ
+         d/xwGZtfuohaiCmc9+rvHK/OhipOVUlOIxhNgo3fU13f1oI68c6Fi/BUPb9Pjw+ZfQUE
+         BiFgLxftGo/HDxS+NWWPoASxKoqAFvgfoFUTxwNtY3iHPeEm0SCph50Va2iFuJKfQv5y
+         CyBtItEjswblqrWbxa6vS+sf6JmShvk/ISMQLZ02e8jVRs4hF0pedPqTqnvORKe8NVeb
+         S3NZDN/9fXnRWDkihrHuMDswldK+XNIbFSU4gAp6jXYGJSqyQVuhR8MJEESBnxaF49n1
+         OWnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796896602; x=1797501402;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fjnvtQVFDTtY5/WSqtblQoC6dr5SZZrpv4mX8XqbupU=;
-        b=fHsFnLrdAFPQExtkjr6kMSNGSeEaSlyOFpSpd1LUU9wSaE4pfcQRz8jSsVvrZB4w0j
-         WD42VbwFLRIY3VvqQYT1o1bY+mlg8JOEOWfD2LIMK4th5P/AqetjMRN8f0jvoWXS/qk6
-         Hlc2E05p0cidPqTjwDLVJVyKXqEFfih64mjfwsv177QRK8c+P7AnlbwYwceqoSMwMBUV
-         QfKvRhJxTpQxWSwcHy36vWlmX93BNALXExPIFaohxXgMd9QoL/AzMUudlKdpW5imm6NY
-         2fjZnSCLwaAnRqHIROkExynadmGudpuookvhH2YKAEk0fMsFR6RyQSm8+lT/7OorzDmF
-         Pxbg==
-X-Gm-Message-State: APuU4Z+hbjAvhh5IAPLdJQ4jGawIZaAsWt7hRy1U5QCy45y0i4z8mdqz
-	j5FBRAfRM4ifPW4pDYsuaTp8ieQG544rP3opQc4vt4NpnGoyZUp1G3ltiTMx3YVGrNs=
-X-Gm-Gg: AZFdTZfA6LHMHYaPfXcDtLyFg7rczNNsjZJ2fVDqGZMNoCiokIsNTHe4DOnnMb8ycqR
-	ovw7SVrhvPKHo8/EuC0QMVJQMUIfXQZkBve9jMMExRJz2xDOxLeJIO6oIv0+5WmbrkguHqgqwWA
-	Hc5SCAISgi8olAMoCkcZR4ilKgqum3eWyLW4ujs7vxP+irbmlFeRoPyvM7d+jKn0T04DK4Bn3IQ
-	ZBwQqWAIKSYGTeqgqY6GnE8RB7JQiMmdiSah/2w5MsJ3RLWhOzvVYo0xipM1X2y3XNbbmR4k5VO
-	c5NSseT3vJ+4+6J+B+Tb0LN03nShgi+8IMzqCqiO7fiAbPzRgEe4ihXTgz8ow6fVBC5m3Z+Dt9U
-	+82cMqGQ/h32fFoqc/95OAfghJqP+zLp0fWGDYmUEKQtYTY/RVpmWXwEMp1F6OA4lZJxNtoRlxK
-	8UqOtgwN0yYhIlfXB9BzaqmRlch347WXq49mVY/kSbp578uX++qLtxphLBgniZfynYScmRwfIsI
-	PizyXJ/datdMp7H0b2F0CsxHrkEk+AfrdRoWqkcfFitoPLSJA3U8sJvPYBHMNNYrSZmAT0Flq0b
-	RtuEcstwHsl9RvELnePgplRX7T4zYGiZbQi4Nx6kWv6Ue6e+qhEAoLMRXYZiDvc0h/Ht7PG5iFz
-	gRQ==
-X-Received: by 2002:a05:600c:a4e:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bc0ed59410mr99816685e9.25.1796896602093;
-        Thu, 10 Dec 2026 01:56:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796896603; x=1797501403;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bm1AaU9IqE8cRA3T75INQBVvl4tmhmxlZzeUIAak4HU=;
+        b=ZnN07OqY87hQNWmkTKDSUS+q8XByG9rr7roNTfEzqNw5lkS1y8/LZsAH2Oy6Yf99Is
+         cg5EdpcmBLv9GZHat2vBOttYVNhhQLlXOgx+W7Rk7nQU++N/MngmBgItG4cumu5RSz0C
+         n+eBowLYOV/10U+6GOpi/1YUwgkwgUTu+qUPm+aFK5KHb9NfRj2Lv0avUUR3+Op0jDsB
+         n3QhX5JxVRKb2B1dQn/Nl0GLVtGWKKhnBi/rg2ccsnzg6MXxdPdBv1lejOoBLAOPClFq
+         9jMvoaFetmCN4OIlHaG6UhZmEXZbpZ7bDzOHmo+zLnaPkuoh78rLdYVOiTGyqifhCVNt
+         4vPQ==
+X-Gm-Message-State: APuU4Z/xiWglVsrhdTlW8NHOFXqth1DFX/p1ux6vBGUCHMf3OUTvz5Uh
+	RzR/Cl7CKiTDgC5fe2tUqudd4bI+6MpKJbX8g5g7Y08d2IwUxLpG5F4Yt97qFbMuqkQ=
+X-Gm-Gg: AZFdTZckJIoFAsLTqtOhE+aamfW0l3YaAXdQqEMn/nhOdnkIZ29JEAnzCqjKTN3RRWk
+	m7UVd47D2ll4F5O+29eTM6jDkCuzohwCfjDqTzLR8LXvRtjpPoB96xO6C8WTcAkwgOkWq5J6Vcz
+	NF8Lc5NGDobcMcIg9TZcgmgnGn/N0utDUP6i/HnG/HMo3nem0caknhrFLwZnhh8SvKCM7wtphnf
+	q2MSI6bJ7l+Syn+LKk4xOGGiy6gJkXdLFzJPGrdGn8oF7isakYM8i1rNnsF50HzitxI7h0KSsth
+	+jVqQuc67MIgSLYnIejpwdGg3SM0QG5qrKU23ygkO5iB5HNsu9kBYFOynROQlb0fVlP6OwoWEjE
+	VlHzS+6KLtYVy2i3ls/ykl4P3322tePVEO9mqsX4gGYPUhp30loSnJUiwDVjd0IbRFGwjoIT3QS
+	qUI8d0V7V2c+eCl7aDxhzJdLD7Lqt/gDD6nq53/LBePzVwzNL9z9QvL3XDS9VWDP7F+9c6P3Bv2
+	EWzoGBro47AOMAl/TO3wQ3vsbOtcqzYoVfwm03u8EwK5jMJeLoj+6kb0UFRUO/J+C3uUCPUvKbA
+	KZc44Og0yMwXi5IeFQ0GvdH/fj08JRd+Lrfz1XEiysE7Vc2lGVrkeDY5L3LxB3ahbgcKodREFlW
+	uZg==
+X-Received: by 2002:a05:600c:3b18:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bc0ed14a7emr108492665e9.9.1796896603067;
+        Thu, 10 Dec 2026 01:56:43 -0800 (PST)
 From: Carlo Caione <ccaione@baylibre.com>
-Subject: [PATCH 0/2] xen/riscv: fix Smstateen handling for Xen and guests
-Date: Thu, 10 Dec 2026 10:56:38 +0100
-Message-Id: <20261210-riscv-guest-stateen-v1-0-dba5e7374985@baylibre.com>
+Date: Thu, 10 Dec 2026 10:56:39 +0100
+Subject: [PATCH 1/2] xen/riscv: ignore Smstateen if hstateen0 isn't
+ accessible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFZ3GmsC/x3MQQ5AMBBG4avIrE2iJYiriAX6YzYlnRKJuLvG8
- lu895AiCJS67KGAS1R2n2DyjOZt9CtYXDLZwtbGmoKD6HzxekIjaxwj4NkZlG1TTW3jSkrlEbD
- I/V/74X0/92ZqqWUAAAA=
+Message-Id: <20261210-riscv-guest-stateen-v1-1-dba5e7374985@baylibre.com>
+References: <20261210-riscv-guest-stateen-v1-0-dba5e7374985@baylibre.com>
+In-Reply-To: <20261210-riscv-guest-stateen-v1-0-dba5e7374985@baylibre.com>
 To: xen-devel@lists.xenproject.org
 Cc: Alistair Francis <alistair.francis@wdc.com>, 
  Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
@@ -113,9 +114,9 @@ Cc: Alistair Francis <alistair.francis@wdc.com>,
  Stefano Stabellini <sstabellini@kernel.org>, 
  Carlo Caione <ccaione@baylibre.com>
 X-Mailer: b4 0.13.0
-X-purgate-ID: tlsNG-ebf023/1796896603-50EDEB50-F3CE90B7/0/0
+X-purgate-ID: tlsNG-33051d/1796896603-6D2D84E9-6130CCAB/0/0
 X-purgate-type: clean
-X-purgate-size: 1129
+X-purgate-size: 1393
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -124,36 +125,40 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two problems with Smstateen, both visible on QEMU virt with
--cpu rv64,smstateen=on:
+"riscv,isa" describes the hardware, not what M-mode has delegated. If
+firmware leaves bit 63 of mstateen0 clear, any access to hstateen0 from
+HS-mode raises an illegal instruction exception, and Xen crashes during
+boot in init_csr_masks(), the first place to touch the register.
 
-- Xen trusts "riscv,isa" for Smstateen, but the hstateen CSRs are usable
-  from HS-mode only if M-mode has set bit 63 of the matching mstateen
-  CSR. With firmware that doesn't, Xen crashes during boot on its first
-  access to hstateen0.
-
-- Guests are told about Smstateen, yet any access to sstateen0-3 traps,
-  because bit 63 of the hstateen CSRs is never set.
-
-Patch 1 fixes the first, patch 2 the second.
-
+Fixes: 8149f72c0cbf ("xen/riscv: detect and store supported hypervisor CSR bits at boot")
 Signed-off-by: Carlo Caione <ccaione@baylibre.com>
 ---
-Carlo Caione (2):
-      xen/riscv: ignore Smstateen if hstateen0 isn't accessible
-      xen/riscv: let guests access the sstateen CSRs
+ xen/arch/riscv/cpufeature.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
- xen/arch/riscv/cpufeature.c        | 10 ++++++++++
- xen/arch/riscv/domain.c            | 28 ++++++++++++++++++++++++++++
- xen/arch/riscv/include/asm/setup.h |  1 +
- xen/arch/riscv/setup.c             |  2 ++
- 4 files changed, 41 insertions(+)
----
-base-commit: 0bb2cc5cde1d0d037e7a22d6a0f860b46fddd2de
-change-id: 20261210-riscv-guest-stateen-d1e3874b87d3
+diff --git a/xen/arch/riscv/cpufeature.c b/xen/arch/riscv/cpufeature.c
+index b1c614867c..e7791e108d 100644
+--- a/xen/arch/riscv/cpufeature.c
++++ b/xen/arch/riscv/cpufeature.c
+@@ -716,6 +716,16 @@ void __init riscv_fill_hwcap(void)
+         __set_bit(RISCV_ISA_EXT_sstc, riscv_isa);
+     }
+ 
++    /* hstateen0 is accessible only if M-mode has set bit 63 of mstateen0 */
++    if ( riscv_isa_extension_available(NULL, RISCV_ISA_EXT_smstateen) &&
++         !csr_read_safe(CSR_HSTATEEN0, &tmp) )
++    {
++        printk(XENLOG_WARNING
++               "Smstateen: hstateen0 isn't accessible; ignoring the extension\n");
++
++        __clear_bit(RISCV_ISA_EXT_smstateen, riscv_isa);
++    }
++
+     /*
+      * Zihintpause isn't mandatory: the encoding used by cpu_relax() is a
+      * HINT which executes as a no-op on hardware without the extension.
 
-Best regards,
 -- 
-Carlo Caione <ccaione@baylibre.com>
+2.43.0
 
 
