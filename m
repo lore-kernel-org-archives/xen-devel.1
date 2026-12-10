@@ -2,47 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C6A606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:36:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5F8606A335
+	for <xen-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:52:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5WZimJ8
-Received: from list by lists.xenproject.org with outflank-mailman.1522862.1709855 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=LA5km8UK
+Received: from list by lists.xenproject.org with outflank-mailman.1522871.1709865 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xblo7-0006JS-TD; Thu, 10 Dec 2026 21:36:07 +0000
+	id 1xbm3F-0000pS-54; Thu, 10 Dec 2026 21:51:45 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1522862.1709855; Thu, 10 Dec 2026 21:36:07 +0000
+Received: by outflank-mailman (output) from mailman id 1522871.1709865; Thu, 10 Dec 2026 21:51:45 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xblo7-0006JL-Q1; Thu, 10 Dec 2026 21:36:07 +0000
-Received: by outflank-mailman (input) for mailman id 1522862;
- Thu, 10 Dec 2026 21:36:07 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xbm3F-0000pL-1b; Thu, 10 Dec 2026 21:51:45 +0000
+Received: by outflank-mailman (input) for mailman id 1522871;
+ Thu, 10 Dec 2026 21:51:43 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xblo7-0006JF-Bs
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 21:36:07 +0000
+ (envelope-from <Mykola_Kvach@epam.com>) id 1xbm3D-0000pF-P8
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 21:51:43 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xblo6-002ggm-Ob
- for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 22:36:06 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xbm3C-004aBZ-Ju
+ for xen-devel@lists.xenproject.org; Thu, 10 Dec 2026 22:51:42 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b1b1b05-2eae-0a2a0a5409dd-0a2a45029c12-26
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 22:36:06 +0100
-Received: from [209.85.218.51] (helo=mail-ej1-f51.google.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b1b1b46-4900-0a2a45020019-d155da33b9a8-3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 22:36:06 +0100
-Received: by mail-ej1-f51.google.com with SMTP id
- a640c23a62f3a-c5552e47aa3so6297766b.3
- for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 13:36:06 -0800 (PST)
-Received: from [192.168.50.2] ([176.104.242.158])
- by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c55d0985528sm15166766b.44.2026.12.10.13.36.05
- for <xen-devel@lists.xenproject.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 13:36:05 -0800 (PST)
+ (envelope-from <Mykola_Kvach@epam.com>)
+ id 6b1b1ee3-bab6-0a2a0a5309dd-0a2a4503d304-14
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 22:51:42 +0100
+Received: from [52.101.66.116]
+ (helo=DUZPR83CU001.outbound.protection.outlook.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Mykola_Kvach@epam.com>)
+ id 6b1b1eee-fae8-0a2a45030019-3465427448a4-3
+ for <xen-devel@lists.xenproject.org>; Thu, 10 Dec 2026 22:51:42 +0100
+Received: from DB3PR0302MB9208.eurprd03.prod.outlook.com
+ (2603:10a6:10:430::13) by PA4PR03MB7264.eurprd03.prod.outlook.com with HTTP
+ via P2P; Thu, 10 Dec 2026 21:51:39 +0000
+Received: from DB3PR0302MB9208.eurprd03.prod.outlook.com
+ ([fe80::f257:38e:c0af:df28]) by DB3PR0302MB9208.eurprd03.prod.outlook.com
+ ([fe80::f257:38e:c0af:df28%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 21:51:39 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -51,146 +50,199 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796938566; x=1797543366; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bFuWevUg+IRKUwA72C0zl8nXXJtTev0h5aXb+obxRsk=;
-        b=l5WZimJ8lWasv64CyKHpiEwXpunNDI09Ong0BVIjQkRE5sDglyf6pHwfeK7uQ37oP3
-         VwCfYq12/J1Dw/XDZLrLKf/eCr5XGRWaEYKmZhKj9WnJemAdKWa5IAj9jXwF+qV0YEfS
-         aG9K5nfnHCORBtsnHBL0IfYfIygcjAq0KurysXykF7dSbhktGDw3NFIiz2CgZi7AifEX
-         ktn86AK5eDReY8O68r7eZLrckt1b3r0mLhuXq8oUel/S37kTWpBs2C3viVUSd3jr/kFu
-         mxpgAS59WwgN1ckvHLEdI9ehzLWg5qmdC4FiVw0/C4y2Zh5VLldFh4e8mX96MI7B8HEF
-         1tHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938566; x=1797543366;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bFuWevUg+IRKUwA72C0zl8nXXJtTev0h5aXb+obxRsk=;
-        b=tqeB61/J9kVRK2OKoNk40KQolRWMg0WFX/8Z9AZhFEOt5uF/AwNJhXXDA/vM//IIID
-         BO0HdROdh/uIIs3AMN4YbrbPEFSgdTkHmiuuRI44855TiiEp2LIiLCeoQfGDeOq1Ljz/
-         gXlIsVGVmGZWR+29H/TESOLj29Xm9mjvqwfKSJSK1OvvabC3jB1P7DzRcy9OD5Z38pMU
-         mm4OUYdjvJsrfM9e5g0EJ4q9EVOrPjZSRWMc04QlyULpNQ8nwL/5KZuR1pN443qMBHBq
-         m+mPaycOdL+zPOkfqUsKWmTT6aUyIJKlrsA2DkiE8JaalsCJo2LpRqP08Z+bPNYh+yVc
-         Rihg==
-X-Gm-Message-State: AB4q+uHhndHicxsFCFntQfSc8i+TMmACSga9yEiz/cVqWfY44aWnTnTr
-	OzXm8o7ez0bkJUolQlMfEzjnYdZ0MiRzgfHlEWw9LVmM7/LSkjgGpQUQbpYkSA==
-X-Gm-Gg: AZFdTZd3NM/dB1jxbFnTcYPcosFlzPdHcYuROkS1S9suUDVu5gzH0+OZdqzpe9lIRUX
-	syvDGNMhZ0bji6AyyldsPQ68f1EK3jL5hvVZ0ECaZXZHiZ3t8mHyLKxBy7UAbVAE8tf1ccYRtdJ
-	DcCB2eIKoBZxHJOoSK9Nlt5B7s2OxKZlrvThEYCvkFfZkzdCSuj9bUezfarKgw5OqXt3IITFo9G
-	2d6tVazm3YLxBOS4ko/IX8Tlr4U7y9cIhd7I6StXi7YhHmrNWCHokwV9fUNl3ee+1qW/rfVNjcI
-	HEizeVwFaKT49p07Wo8onGqSDXAs4K42CB3Maf7co+plfyLh9Y/1QIIMdXibv1sNRjfuYy9vyym
-	M1xPAR+TRkV3JLr/hqNmmutlYuct4GXTz2vLKZiFzp05wIUa//bTwZ+OvBGh0AooFv3uVr8PDDt
-	7+4RXpGlNHCrN9eVQKFiKkPmEWpLmO+JlN1rttfuFEkbGVRjoKHSnsFkkSzcdeGFw3Iei6ZDa9y
-	nR8UNVFvfzlcK0xnb2kzeMcm9H4k/NEDM7hYpWIEEwKYS+CfJIwZqivDVsEjxqbolqyfo3fKU7q
-	AWHQ1sLp7B7z92UXyyLmB4Q4o3ttKduZZnKQrp4=
-X-Received: by 2002:a17:906:478e:b0:c55:8f4d:238a with SMTP id a640c23a62f3a-c55d113a1c7mr29863266b.20.1796938566155;
-        Thu, 10 Dec 2026 13:36:06 -0800 (PST)
-Message-ID: <68b1d69a-e63c-4aa9-8032-1db269ddb361@gmail.com>
-Date: Thu, 10 Dec 2026 23:36:05 +0200
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oEbp9jgrxaZPjn6urA8BVDnROW0LfPawIfC9iFY+vUfzCh3HjNAhjoKKJ238KEdDdS7siILY3RcjAMRPcuTNbQlYFh6L0cKOjIKCcUpuDuR0AbWgJLivnpAqL9wvNdmse4O7mhqwkelfB0X2XMETCpICpMIMizmnizIPWfe59oNk2ey9eXTs9O8wMuvW+TPo/nOnDZmRywd5VMj5hz8AFuSZ28th3R3mrACmpsXV6fn6yFGqibFk9ajhk0aX/fhpwmZaEpO0JSUOhpcDfuMzh3KWHs72sVkGqVuGBSXBRTdfNinC7WU+bxdb/LitfExTeWLtDJozNBKlar7VVLB+eA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rKc3ytqeXlrPiVjsIEMpIMhKGYgi13R6mNoKZ4LYKls=;
+ b=f1i8WYRLWzdVrFdQVpAWxOtcIWCUjWWlw2B7qKDtoF1GJeglSw7pcJEYsZV48RIlsI1nJbN8yunAdag7VcxDwhOKWe9ia1fLwsate5BeYwa9xA3Hq2d7BTB4WiFLZlBA/vMlxW6oF3tKBjdLmba3tim/owydoBmH+HyfMk3FNIVROu9Tbnj3A/UJh3j66zUBfkcsJbGKbHMDMQT+sR2IMeU69EPkT2CC9INZujW6/TOtzT/59CVmhRJE5QvexsoNjrsoVyVX9E288Zdu/HeldaFUrreddVys2QgRylwW8j6/fdlw9OA2jH2DwncUVwHsmkIBELKU8mXF05Axnir2Cw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
+ dkim=pass header.d=epam.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rKc3ytqeXlrPiVjsIEMpIMhKGYgi13R6mNoKZ4LYKls=;
+ b=LA5km8UKO5OxrKK9mnWnyRkZGEf2E3fXsB+fas4ZJyiHLlPxdqgPTIjSi6q7wWiFJYz7aM1cjMmWUMktiBtFHfwuUNZQlKgwxlMJU/mjwCOKMT0rb53emWRM+Igr1lp5Gy78Ial03CN3hcT/53DGoC7giMNgOtNZM0oL6tTC5ThvEB1zjRU2LON5OQEae1tIapl4hPCxUoHo24X4N5+OOKr9urkBtH5wa9XRC1vn7/CSlZFmCJh0CYwGX0q2bzFh/2xoeq1HxbHnsEoHLcDFEERjQePxR0VSfyL1jd8Lk2/pgQk+0ERUkWBq0qGLHLhiJ3Wgod1ebz2ivHhzNt35Gg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=epam.com;
+Message-ID: <6aea3dc9-3677-4baa-b178-61ad65a6b81b@epam.com>
+Date: Thu, 10 Dec 2026 23:51:37 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen/arm: vITS: ignore CLEAR for an unbound event
+To: Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+ Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
+ Bertrand Marquis <bertrand.marquis@arm.com>,
+ "michal.orzel | Guest" <michal.orzel@amd.com>
+References: <20261203231314.165183-1-mykola_kvach@epam.com>
+ <87qzfsfu8n.fsf@epam.com>
+Content-Language: en-US
+From: Mykola_Kvach <mykola_kvach@epam.com>
+In-Reply-To: <87qzfsfu8n.fsf@epam.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: WA1PEPF0000AE2F.POLP291.PROD.OUTLOOK.COM
+ (2603:10a6:1d8::6a4) To DB3PR0302MB9208.eurprd03.prod.outlook.com
+ (2603:10a6:10:430::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/arm: its: avoid truncating BASER table sizes
-To: xen-devel@lists.xenproject.org
-References: <20261210193613.410986-1-mykola_kvach@epam.com>
- <e90c25a9-1f24-487c-93fd-6ea80b1d67d0@citrix.com>
-Content-Language: en-US
-From: Mykola Kvach <xakep.amatop@gmail.com>
-In-Reply-To: <e90c25a9-1f24-487c-93fd-6ea80b1d67d0@citrix.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-720697/1796938566-F9F2A6C6-1B53E9F7/0/0
+X-MS-TrafficTypeDiagnostic: DB3PR0302MB9208:EE_|PA4PR03MB7264:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0d4ff66e-497c-4ba9-8196-4f29c1ded154
+request-id: 6a88b91a-df53-4e76-ecd3-08df5707c4e5
+X-MS-Office365-Filtering-Correlation-Id: 6a88b91a-df53-4e76-ecd3-08df5707c4e5
+X-LD-Processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|6133799003|22082099003|18002099003|10067099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+ 4sjqJC1ERJd5vHWqgB9PviY1R7NjdAO+PYiXt7tQB3Ak9g3+cbNrS/0BDnFf84B4zxfC4fSfibPuQ4qpejUfNr4dR9XVLtdXNhQvNOd2AP1NIkaKpjwe2mJkPgOHKMWNkpQNigLxFni0ZVh+XySvENz77WLtGj3ZZvLH+LeSqu9ylarKye2WMbxIs+F7jiQdT2t/aB3tsyRy9imQpvzHQ3z9XKNWJb44IwmOZ+/xdfw8oK9Cz5fkBHZdSNQ2lGiDwBTmWHP+l6ScaZtkfZBg/zM0Msyq9POSogui9KT8ACTSMVErGQDz4dsh7Z1plw4kdcYjZGX7HQGYUlVBkaG/GNMkRh1McogcE3PoyKWImJY+1oCIDCRXA/1wPp4P/0e5TADu+afSZ2JJbSzt9zO09eD4lzPtx+VrnwCuxvS0EaVRsdqwjFwCzs4r7ycpH3RnvWksD/ONZ/raWueDWxouPE17aXugj+mLatDtmO6IKVLK206LU8EDWEsaJHtqR98LU0bmTkjnlZlZkSJiY293eydyV0bL4kOqji5AogY7MsmF/629rZYL4YyREa0/gJLfyqteaorPfKgZ0HGepNGelPUas9d31Mv6VfHbBGRgp4dS8fTT/zBplrYLfP45MtJsTZ7VssbWb42tR3KTamhzM8V1UfD90kIObB0t2YeiKDo=
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026140227099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?cFNNb0xLQmExSmF3TWFkbmJCMUhBcGhwd2NXVHZqWDlSOUpTNmg1N2N1VW5r?=
+ =?utf-8?B?YW9kK0VFRGdqM1JnSmZlUGR2djkyakZxZ0RKd2ovS2FPUlR0MGl1Y2drdmY4?=
+ =?utf-8?B?TDVTeTNsUVE0bTlEMTVMcklKT0NETUJDc0l5dHNYY0xCaWdvbGJhMWNMY2s3?=
+ =?utf-8?B?NkI2WVlnVldIbXN6MlRHeXQvanQwSE10VjFWV2NPTFY0ZjJxSUZSbCtpd3hp?=
+ =?utf-8?B?RFlPU2d6RDZVOElCOUN5Nzl1cXRkMFBqNExDTmtHNnRvcDFNZElJTFFOOHRN?=
+ =?utf-8?B?bTlxSndicVo0Mk1kMVBxc2hKSk1XUVNNKzZSM3hMTDcwN1gxZHY2NWVWMklj?=
+ =?utf-8?B?WnZqeEFxZlRxaTlMVTJXUm8xc29tcUYwSXBTa3VJQVFhbHRheVZHdEpnZDQ5?=
+ =?utf-8?B?M3VkaFVwcVBlZjJhVXk5elI0WndBV3g3V0s3NFovdlFoeitPMGRJVGFmRkxi?=
+ =?utf-8?B?UDNVYjV1YnVMM0VWWC9kcTNuOG84am1EalRTWDRFWVlDaXZSK1dwRlJPbHF5?=
+ =?utf-8?B?czZvblhIS3YxWjg0NWRZcHZScGE0WmpWV3VoZU5CMnpZbzgwSk5SOTR2Mlll?=
+ =?utf-8?B?VE1uVVdacytxMEEvRm1JUG1FamJzamVwaE5xUTRCRDRkV3BmalRqQzlsZVgx?=
+ =?utf-8?B?S2c5NXNmOFM0ZzJTd0VOMkxja3BMdllKK1VlWTdNelpWV3ZyWjdpYSsrUjJk?=
+ =?utf-8?B?ejBodlA4dWhZYUVJckV6WDlEMjErR2hVN2QveUszUVVXYXZTeUxRM0haU2wx?=
+ =?utf-8?B?ZzJ0NUZxZVBGMkE0T0pFSDNXOWVncjViNncrVmtGS3JCT2ZSWXJGRWhGVG4z?=
+ =?utf-8?B?YVJtU1VsZTBVU3ZoaERFTUZoQUR2S2YvSXM2OFlaOFp6TG1ldmtLWm51STho?=
+ =?utf-8?B?R1NOQVFzcnN6SVR2cUtKL29RL3cyM3hYSDhaejMwUldGYUh6MXk5OVdqdjlE?=
+ =?utf-8?B?WUM0eHB2V3RjdUZIV3VrTVBJN3lGcGJVb2piT0NHem9QUWZsMGt4dy9XS1Rq?=
+ =?utf-8?B?T3ZmU1c4eHdqMCt6bjhOSnc3d1ZPTm9SejI2VVNxY2xpVzYvczNudytYdWEy?=
+ =?utf-8?B?WUpwblZreUFaNndpQW5qOHBqeUFXWm83UHBTY0kwemFZWklHREw3OStLb0F2?=
+ =?utf-8?B?UkdubXUvaS9RQ1R1RFp2d1hFWEoxWU9LTE1QWDgzbGZBVFpzYnZRdThWSFdW?=
+ =?utf-8?B?a2FUQ3VPUEowNGJuVFNrOTc0UnR3aFZpV1lSdy9NL00rL2VUS200N2JrSTU2?=
+ =?utf-8?B?QlE1RDNlWDBqcVJDaTdROU40RGFrbXZFb24zWlY3V3phL1gzVmp6MEdxa1gv?=
+ =?utf-8?B?QnhyWHltQ042dFBoOW1zL3M5Wm94SGVKV3lsWWN5UVhacUpOV2JXWWorejdS?=
+ =?utf-8?B?VFJrWW1lVmhGSXFlbis5c2hzMkNMM09uSUltZ1p4M3VyTldjUjVpdWJRcUVW?=
+ =?utf-8?B?WTZoTy9FVDQwejd3Q3gxMlpUZ3grbzZkVVdWcDVmdHNwa2VJNEpEeXVEL01a?=
+ =?utf-8?B?YWZRN0lscFNLenhmWEpHcjRpSm4vK1JTR2tZTE9VeUdUWVp4Nmg5V1haSHlM?=
+ =?utf-8?B?OUI1OFBxSlJkekJJTlZpRHJPRFRlVXh1LytYdExnZ0tFbVl6VTdkQ1pYek1T?=
+ =?utf-8?B?aHVnMDNFWCtiOHlHRDJHUCtZdUsxSkNsMWo1TnJrZ0dRTWhDMzZDYUZtSEVy?=
+ =?utf-8?B?cEFoY1A0YWZnbGpad1FKKzIya0RkRG5lQ3RmYXJjMS9jNGNCZ0NVVDdyaXFF?=
+ =?utf-8?B?QlZJVlRmdUY4T29LNGJwY3pnL011d1ZMYzlmdU8zV3lnRkI4bDk4amJKR1dl?=
+ =?utf-8?B?QjlXTkphdUdxWDdLSVF2ck9UZ0JEVERGbGhhb0tUN2pjWFh4UlJKUi9zVVdp?=
+ =?utf-8?B?eFQ0RHV6TUdtc1ptcEhCVWR4b1U3d0xDbHFlWWJiYnFzUk0xc1VGQ0JUZnN4?=
+ =?utf-8?B?aklkWDg0aE1QMjJTc252WkZGRHBrZWxHanltcWZobElYKzZCd2p5Q2ZDWmQr?=
+ =?utf-8?B?V0N6NlpqalhlRHZNMHkxSVBqMk5IdXBLcE5qODVTWHRZUXhsaUVnQ3lrUzUy?=
+ =?utf-8?B?b3ZTTUdRRHZpYnZ4cU5JSGNtN0k1WW9DSHRnalUvSTVheEQyOGM3RGcrMlBu?=
+ =?utf-8?B?N2RzODZjZ3d3UEc2a0JrMVR6VXJvSlRHZmVxVkMvc2ozaEwyR3FiOW5mbTl3?=
+ =?utf-8?B?L0V2czBEd0hsbngrWjVRYUJsaVArZVpoQmFCQ0ExZlBlbExjWU1ORVNGdVhq?=
+ =?utf-8?B?UGpUK08vdjZpYXBGL3BmNi9RUkI3WU9QaHl4NTgyMW10NktEMWoyak55QWdz?=
+ =?utf-8?B?cGdnaFlxQUhNT3hIZG53Sk5uOXMzQTlTTEZGS2dzNFc0T2F5TWhsUT09?=
+X-OriginatorOrg: epam.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6a88b91a-df53-4e76-ecd3-08df5707c4e5
+X-MS-Exchange-CrossTenant-AuthSource: DB3PR0302MB9208.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 21:51:39.0990
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: KrNgKOskwRrXFEwmizKdShDM9VWAHk/f/LHMv+75P115S9wULREuztUxLD0/MaehlHUqhkFauPqMBu8fGT+vaQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR03MB7264
+X-purgate-ID: tlsNG-33051d/1796939502-74C884E9-691F46D8/0/0
 X-purgate-type: clean
-X-purgate-size: 3094
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 2881
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andrew,
+Hi Volodymyr,
 
 Thank you for the review.
 
-On 10/12/2026 23:20, Andrew Cooper wrote:
-> On 10/12/2026 7:36 pm, Mykola Kvach wrote:
->> An ITS can advertise up to 32 DeviceID bits and entry sizes up to 32
->> bytes. Storing the entry count and byte size in unsigned int can
->> overflow before the 256-page GITS_BASER<n> cap is applied.
+On 08/12/2026 03:15, Volodymyr Babchuk wrote:
+> Hi Mykola,
+> 
+> This is a good catch and I don't have comments about your approach, but
+> I want to suggest a few changes to improve the code readability.
+> 
+> Mykola Kvach <Mykola_Kvach@epam.com> writes:
+> 
+>> MAPD allocates zeroed pending_irq storage for every event of a device,
+>> leaving the inflight and lr_queue list heads as NULL pointers until
+>> MAPTI or MAPI initializes the slot and assigns an LPI. If collection 0
+>> is mapped, a CLEAR for an unbound event passes read_itte() with
+>> INVALID_LPI (0) and dereferences NULL in vgic_remove_irq_from_queues()
+>> (via list_del_init()), crashing the hypervisor.
 >>
->> When the truncated table_size wraps to 0, only one page is allocated,
->> but (table_size >> BASER_PAGE_BITS(pagesz)) - 1 evaluates to 0xffffffffU
->> and sets bits [31:0] of GITS_BASER<n>, corrupting Size, Page_Size,
->> Shareability, and Physical_Address[31:12].
+>> Check that the table entry contains an LPI and that the slot belongs to
+>> that same LPI before accessing its queue state. This also covers a slot
+>> that has been reset by DISCARD. Arm IHI 0069H.b section 5.3.3 specifies
+>> a command error for an unmapped event.
 >>
->> Use unsigned long for nr_items and table_size (and matching UL constants
->> in min/max). The Arm64-only ITS driver can then represent up to 2^32
->> entries of 32 bytes and round the size up to an ITS page before capping
->> it at 256 pages.
->>
->> Fixes: 05238012b86d ("ARM: GICv3 ITS: allocate device and collection table")
+>> Fixes: 70a7fe3a55da ("ARM: vITS: handle CLEAR command")
+>> Assisted-by: Codex:gpt-6.2-astra
 >> Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
 >> ---
->>   xen/arch/arm/gic-v3-its.c | 9 +++++----
->>   1 file changed, 5 insertions(+), 4 deletions(-)
+>>   xen/arch/arm/vgic-v3-its.c | 6 +++---
+>>   1 file changed, 3 insertions(+), 3 deletions(-)
 >>
->> diff --git a/xen/arch/arm/gic-v3-its.c b/xen/arch/arm/gic-v3-its.c
->> index 963647509e..6f1ba2eb74 100644
->> --- a/xen/arch/arm/gic-v3-its.c
->> +++ b/xen/arch/arm/gic-v3-its.c
->> @@ -494,8 +494,8 @@ static int its_map_baser(const struct host_its *its, void __iomem *basereg,
->>       uint64_t attr, reg;
->>       unsigned int entry_size = GITS_BASER_ENTRY_SIZE(regc);
->>       unsigned int pagesz = 2;    /* try 64K pages first, then go down. */
->> -    unsigned int nr_items;
->> -    unsigned int table_size;
->> +    unsigned long nr_items;
->> +    unsigned long table_size;
->>       unsigned int order;
->>       void *buffer;
->>       uint64_t cacheability = gicv3_mem_get_cacheability(its->quirk_flags);
->> @@ -533,9 +533,10 @@ retry:
->>       table_size = ROUNDUP(nr_items * entry_size,
->>                            BIT(BASER_PAGE_BITS(pagesz), UL));
->>       /* The BASE registers support at most 256 pages. */
->> -    table_size = min(table_size, 256U << BASER_PAGE_BITS(pagesz));
->> +    table_size = min(table_size, 256UL << BASER_PAGE_BITS(pagesz));
+>> diff --git a/xen/arch/arm/vgic-v3-its.c b/xen/arch/arm/vgic-v3-its.c
+>> index b2103d820d..b2774edb11 100644
+>> --- a/xen/arch/arm/vgic-v3-its.c
+>> +++ b/xen/arch/arm/vgic-v3-its.c
+>> @@ -346,13 +346,13 @@ static int its_handle_clear(struct virt_its *its, uint64_t *cmdptr)
+>>       spin_lock(&its->its_lock);
 >>   
->> -    order = get_order_from_bytes(max(table_size, BIT(BASER_PAGE_BITS(pagesz), U)));
->> +    order = get_order_from_bytes(max(table_size,
->> +                                     BIT(BASER_PAGE_BITS(pagesz), UL)));
+>>       /* Translate the DevID/EvID pair into a vCPU/vLPI pair. */
+>> -    if ( !read_itte(its, devid, eventid, &vcpu, &vlpi) )
+>> +    if ( !read_itte(its, devid, eventid, &vcpu, &vlpi) || !is_lpi(vlpi) )
 > 
-> Not strictly related to your overflow case, but this logic looks wonky.
+> Your change makes the comment above slightly incorrect. I want to
+> suggest to follow the same approach as other functions (see
+> its_discard_event() as an example) and just put separate check:
 > 
-> The min() in the middle is capping table_size at 256 pages, but what is
-> the max() doing?  table_size was already rounded up to
-> BIT(BASER_PAGE_BITS(pagesz), UL) in the first place.
+>>           goto out_unlock;
 > 
-> So shouldn't this just be
+> +
+> +    if ( vlpi == INVALID_LPI )
+> +        return -ENOENT;
 > 
->      order = get_order_from_bytes(table_size);
-> 
-> with the max() dropped?
 
-Yes, you're right.
-I'll drop the redundant max() in v2.
+Ack. I'll split the checks in v2. I'll keep !is_lpi(vlpi) to cover
+nonzero INTIDs below the LPI range and use goto out_unlock to release
+its_lock.
+
+> 
+>>   
+>>       p = gicv3_its_get_event_pending_irq(its->d, its->doorbell_address,
+>>                                           devid, eventid);
+>> -    /* Protect against an invalid LPI number. */
+>> -    if ( unlikely(!p) )
+>> +    /* MAPD allocates a slot for each event; MAPTI/MAPI binds it to an LPI. */
+> 
+> This comment really does not clarify anything. Maybe just say "Check if
+> pending irq is bound"?
+
+Ack. I'll use "The event slot must be bound to this LPI."
 
 Best regards,
 Mykola
 
 > 
+>> +    if ( !p || p->irq != vlpi )
+>>           goto out_unlock;
+>>   
+>>       /*
 > 
-> I recently rewrote the get_order_*() functions to be more efficient
-> (commit 9d7c9d171bc8), and there are a number of dubious expressions
-> being passed in.
-> 
-> ~Andrew
 
 
