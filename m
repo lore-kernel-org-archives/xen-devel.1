@@ -2,34 +2,34 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166AF606A31A
-	for <xen-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E204606A31A
+	for <xen-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xen.org header.i=@xen.org header.a=rsa-sha256 header.s=20200302mail header.b=cvr7R6pO
-Received: from list by lists.xenproject.org with outflank-mailman.1523180.1710101 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=xen.org header.i=@xen.org header.a=rsa-sha256 header.s=20200302mail header.b=bEyuEygY
+Received: from list by lists.xenproject.org with outflank-mailman.1523188.1710112 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbqbz-0002rt-05; Fri, 11 Dec 2026 02:43:55 +0000
+	id 1xbqkn-0004pq-ST; Fri, 11 Dec 2026 02:53:01 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1523180.1710101; Fri, 11 Dec 2026 02:43:54 +0000
+Received: by outflank-mailman (output) from mailman id 1523188.1710112; Fri, 11 Dec 2026 02:53:01 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbqby-0002rl-Th; Fri, 11 Dec 2026 02:43:54 +0000
-Received: by outflank-mailman (input) for mailman id 1523180;
- Fri, 11 Dec 2026 02:43:54 +0000
+	id 1xbqkn-0004pj-NT; Fri, 11 Dec 2026 02:53:01 +0000
+Received: by outflank-mailman (input) for mailman id 1523188;
+ Fri, 11 Dec 2026 02:53:01 +0000
 Received: from mail.xenproject.org ([104.130.215.37])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <julien@xen.org>) id 1xbqby-0002rf-Gk
- for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 02:43:54 +0000
+ (envelope-from <julien@xen.org>) id 1xbqkn-0004pc-1c
+ for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 02:53:01 +0000
 Received: from xenbits.xenproject.org ([104.239.192.120])
  by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <julien@xen.org>) id 1xbqby-00000007X5z-0sRT;
- Fri, 11 Dec 2026 02:43:54 +0000
+ (envelope-from <julien@xen.org>) id 1xbqkm-00000007XEa-37Nn;
+ Fri, 11 Dec 2026 02:53:00 +0000
 Received: from [158.140.56.121] (helo=[10.30.129.112])
  by xenbits.xenproject.org with esmtpsa (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.98.2)
- (envelope-from <julien@xen.org>) id 1xbqby-0000000BXIJ-0BDb;
- Fri, 11 Dec 2026 02:43:54 +0000
+ (envelope-from <julien@xen.org>) id 1xbqkm-0000000Bi5j-2XKE;
+ Fri, 11 Dec 2026 02:53:00 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -41,26 +41,26 @@ Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=xen.org;
 	s=20200302mail; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
 	References:Cc:To:Subject:MIME-Version:Date:Message-ID;
-	bh=sJueOD8xgVlVjVx0H6e49OcAFfUifa9fmkS2vbJmFrE=; b=cvr7R6pOCA2emSKQzNnwMHfi+Y
-	Rye3TnqC5LheQpPwWZOSjKCwOsdQg6q59AUiJgr//YsX11NzZDrPK+r6BLPBwf54ia1AcL5HiZInG
-	/nrnklyhTHH4ixCxV8X4XkmFYM7jNBrx55O98j1JK+i8Qphh94lxV7vDak7LX3JZZ4A4=;
-Message-ID: <532e0f2e-b3d6-4525-b08f-bb8e144c9f95@xen.org>
-Date: Thu, 10 Dec 2026 18:43:51 -0800
+	bh=5DBYItHg9yr4sx7apX6eEdHoRV8sGGZCmP5Uhwzt3Ec=; b=bEyuEygYheSiqqpzc2y5+skQOI
+	zQSv1aVtZtZfL2E9R0v7JfmNVxEE27Jf4YPjX26Uq5EqHazQfK+PH8mcipDl487xhDjayl3bB2Q9u
+	uOTjKkqML/oHJit3Uwwj1kQ6Emuu33RZ+4u0EustesV0hZhokWCgPDa5/2saTteaa7ho=;
+Message-ID: <255dfc0e-fd1b-48f0-9545-9af46a1cfa95@xen.org>
+Date: Thu, 10 Dec 2026 18:52:59 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/arm: vITS: process queued commands when enabling the
- ITS
+Subject: Re: [PATCH] xen/arm: vgic-v3: report sufficient INTID bits for
+ extended SPIs
 To: Mykola Kvach <Mykola_Kvach@epam.com>,
  "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
 Cc: Stefano Stabellini <sstabellini@kernel.org>,
  Bertrand Marquis <bertrand.marquis@arm.com>,
  "michal.orzel | Guest" <michal.orzel@amd.com>,
  Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-References: <20261210191952.382937-1-mykola_kvach@epam.com>
+References: <20261210184733.329038-1-mykola_kvach@epam.com>
 Content-Language: en-GB
 From: Julien Grall <julien@xen.org>
-In-Reply-To: <20261210191952.382937-1-mykola_kvach@epam.com>
+In-Reply-To: <20261210184733.329038-1-mykola_kvach@epam.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -73,65 +73,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Mykola,
 
-On 10/12/2026 11:20, Mykola Kvach wrote:
-> Software may program CWRITER while the ITS is disabled. Under Arm IHI
-> 0069H.b section 12.19.4, setting GITS_CTLR.Enabled to 1 means "the
-> command queue is processed". Previously, two issues broke this flow:
+On 10/12/2026 10:47, Mykola Kvach wrote:
+> A virtual-layout domain with extended SPIs advertises the ESPI range
+> in GICD_TYPER but still reports a 10-bit interrupt identifier.
+> Extended SPIs require at least 13 bits (Arm IHI 0069H.b section 2.2).
 > 
-> - GITS_CTLR reads only set Quiescent when CWRITER == CREADR. With queued
->    commands in a disabled ITS, Quiescent stayed 0 indefinitely, even
->    though section 12.19.4 requires Quiescent == 1 before changing Enabled
->    from 0 to 1.
-
-Reading the specification, it is not clear to me that the ITS should be 
-considered quiescent when there are still commands in flight. Also, 
-looking at the vGIC in Linux they don't seem to check for enable.
-
-Can you provide some details on how you discovered the problem you are 
-trying to fix?
-> Sections 12.19.1/12.19.2 also make GITS_BASER<n> and
->    GITS_CBASER writes UNPREDICTABLE while Quiescent == 0, which breaks
->    re-provisioning the ITS, for example on resume.
-> - Enabling the ITS did not drain already-queued commands, leaving CREADR
->    unchanged until a further CWRITER write.
+> Select the width according to whether the first extended SPI exists
+> in the domain. Ordinary SPI domains continue to advertise 10 bits and
+> domains using the host layout retain the hardware value.
 > 
-> Report Quiescent when vcmd_lock is free and the ITS is disabled (no
-> command processing is active), and process the command queue under
-> vcmd_lock on a successful disabled-to-enabled transition after releasing
-> its_lock. Writes that leave GITS_CTLR.Enabled unchanged do not start
-> another command-processing pass.
-> 
-> Fixes: 4aa2e424061a ("ARM: vITS: add command handling stub and MMIO emulation")
+> Fixes: 93eecb2c4b88 ("xen/arm: vgic-v3: add emulation of GICv3.1 eSPI registers")
 > Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
 > ---
->   xen/arch/arm/vgic-v3-its.c | 8 +++++++-
->   1 file changed, 7 insertions(+), 1 deletion(-)
+>   xen/arch/arm/vgic-v3.c | 11 +++++------
+>   1 file changed, 5 insertions(+), 6 deletions(-)
 > 
-> diff --git a/xen/arch/arm/vgic-v3-its.c b/xen/arch/arm/vgic-v3-its.c
-> index b2103d820d..4eeef5e706 100644
-> --- a/xen/arch/arm/vgic-v3-its.c
-> +++ b/xen/arch/arm/vgic-v3-its.c
-> @@ -1003,7 +1003,7 @@ static int vgic_v3_its_mmio_read(struct vcpu *v, mmio_info_t *info,
->           have_cmd_lock = spin_trylock(&its->vcmd_lock);
->           reg = its->enabled ? GITS_CTLR_ENABLE : 0;
+> diff --git a/xen/arch/arm/vgic-v3.c b/xen/arch/arm/vgic-v3.c
+> index 16e9d0cbad..eed6d43505 100644
+> --- a/xen/arch/arm/vgic-v3.c
+> +++ b/xen/arch/arm/vgic-v3.c
+> @@ -1851,13 +1851,12 @@ static int vgic_v3_domain_init(struct domain *d)
+>           d->arch.vgic.rdist_regions[0].first_cpu = 0;
 >   
-> -        if ( have_cmd_lock && its->cwriter == its->creadr )
-> +        if ( have_cmd_lock && (!its->enabled || its->cwriter == its->creadr) )
->               reg |= GITS_CTLR_QUIESCENT;
->   
->           if ( have_cmd_lock )
-> @@ -1257,6 +1257,12 @@ static int vgic_v3_its_mmio_write(struct vcpu *v, mmio_info_t *info,
->               its->enabled = vgic_v3_verify_its_status(its,
->                                                        reg32 & GITS_CTLR_ENABLE);
->           spin_unlock(&its->its_lock);
-> +
-> +        /* Commands queued while disabled become eligible on enable. */
-> +        if ( !(ctlr & GITS_CTLR_ENABLE) && its->enabled &&
-> +             vgic_its_handle_cmds(d, its) )
-> +            gdprintk(XENLOG_WARNING, "error handling ITS commands\n");
- > +>           spin_unlock(&its->vcmd_lock);
->           return 1;
+>           /*
+> -         * TODO: only SPIs for now, adjust this when guests need LPIs.
+> -         * Please note that this value just describes the bits required
+> -         * in the stream interface, which is of no real concern for our
+> -         * emulation. So we just go with "10" here to cover all eventual
+> -         * SPIs (even if the guest implements less).
+> +         * Normal SPIs need 10 INTID bits, extended SPIs need 13.
+> +         * If domains using the virtual layout gain LPI support, advertise
+> +         * at least 14 INTID bits here.
+
+I am fine with the new wording. However, we will eventually want to 
+expose an ITS to guest with PCI passthrough. So I would prefer if we 
+keep "TODO" in front. This is easier to grep.
+
+>            */
+> -        d->arch.vgic.intid_bits = 10;
+> +        d->arch.vgic.intid_bits =
+> +            vgic_is_valid_line(d, ESPI_BASE_INTID) ? 13 : 10;
+
+I think the check would be a bit more obvious if we directly check 
+d->arch.vgic.nr_espis.
+
+
 >       }
+>   
+>       ret = vgic_v3_its_init_domain(d);
 
 Cheers,
 
