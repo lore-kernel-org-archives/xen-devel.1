@@ -2,46 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FC8606A329
-	for <xen-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399AB606A31A
+	for <xen-devel@archiver.kernel.org>; Fri, 11 Dec 2026 17:18:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rpitiJqt
-Received: from list by lists.xenproject.org with outflank-mailman.1524435.1710816 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gqb0oUud
+Received: from list by lists.xenproject.org with outflank-mailman.1524441.1710824 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xc4EA-0008Ud-GD; Fri, 11 Dec 2026 17:16:14 +0000
+	id 1xc4Fq-0000ZI-Px; Fri, 11 Dec 2026 17:17:58 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1524435.1710816; Fri, 11 Dec 2026 17:16:14 +0000
+Received: by outflank-mailman (output) from mailman id 1524441.1710824; Fri, 11 Dec 2026 17:17:58 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xc4EA-0008UV-CV; Fri, 11 Dec 2026 17:16:14 +0000
-Received: by outflank-mailman (input) for mailman id 1524435;
- Fri, 11 Dec 2026 17:16:12 +0000
+	id 1xc4Fq-0000ZB-LS; Fri, 11 Dec 2026 17:17:58 +0000
+Received: by outflank-mailman (input) for mailman id 1524441;
+ Fri, 11 Dec 2026 17:17:56 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xc4E8-0008UP-Kh
- for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 17:16:12 +0000
+ (envelope-from <david@kernel.org>) id 1xc4Fo-0000Ys-Qc
+ for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 17:17:56 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xc4E8-00Gv3R-1Z
- for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 18:16:12 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xc4Fo-00GvPr-30
+ for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 18:17:56 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1c2fcd-8faa-0a2a0a5109dd-0a2a4508d84e-20
- for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 18:16:12 +0100
-Received: from [209.85.128.47] (helo=mail-wm1-f47.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1c2fdb-f659-0a2a45080019-d155802fa848-3
- for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 18:16:11 +0100
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bb666304fdso8152125e9.0
- for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 09:16:11 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28ad69fesm44141925e9.2.2026.12.11.09.16.10
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 09:16:10 -0800 (PST)
+ (envelope-from <david@kernel.org>)
+ id 6b1c3041-8faa-0a2a0a5109dd-0a2a4502895c-4
+ for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 18:17:56 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <david@kernel.org>)
+ id 6b1c3042-4900-0a2a45020019-aceafc1fbcbc-3
+ for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 18:17:55 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 8A21D442D2;
+ Fri, 11 Dec 2026 17:17:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85411F01562;
+ Fri, 11 Dec 2026 17:17:48 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,319 +47,128 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797009371; x=1797614171; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ehh7IXJy9zRaNUega+hpqqdzd8TsK/D1gyMOCFweHxY=;
-        b=rpitiJqtLBLHExxLN6AEZMlv1FGNtb8+LmWvVkBYLXYogNohlZJiSM+clUU6LYCF6F
-         UVmPkeoRok+3u+hcQRTubNoN5EXaJFf6I8TxjFM7u5kzyWfuFtg2j3SyoSKP46Kz0tXI
-         2hyEgzwqn1RgGWfQcdEygBOjZQBEtYOcfYamfU4KGSF33SBLy4t3Gaze5SVwXhjwnZTA
-         YW2kJRo7HcELr9oUatnWlcEJ7qcsWMhfI+vOzDbX5qSYN2v7UYqQlPOMl5sSkz7tFrPQ
-         q7EDBhx5MqTmxpfRaOt1zeBaEhTK2wKFkiIkz028HTQTq+nTtY7EefH75I3Betlq6V70
-         3UDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009371; x=1797614171;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ehh7IXJy9zRaNUega+hpqqdzd8TsK/D1gyMOCFweHxY=;
-        b=ohE0d9LTs4ByHdJ4DO3P+2QYfbWWeBzKg2u1KdeNAR2WPLg7pMEywpGdVwHZiewbp8
-         Q7lMAzpNLRMHfAuXN5S50TJSqAMjSdKlt+aV6zvoYijzFVwErSxyx/y4/NSi6z7O2lbT
-         +3tWTHp6gMujDcJBRHdcnAFcUudrl5yHHrJT5lWZrSUuSP7eS/8MisdK9nVoHtdETMNN
-         ZrdNX+uNeVrlnbDiwDJ3UkBOaGYsAoAL6Jubchc48sK0UutNc+qKXQjMzWCFxGHhQXBk
-         oLfTU2ggqt3BAryE7I6ye78/CkU+3qv3nOphJ+/6bvpT04j/OuwjJa6t0mDWqlY4Vpyi
-         n2aw==
-X-Gm-Message-State: APuU4Z/5KjJiz9Rp7bqWOEtCtlaBtBdjJI4tKMbASHM78D4PwAZL1zjZ
-	7tuSsZIiB6ZlAAkN+wYO0vTW/z0gMVnnyzaN9UsPApG0UqkxMgoGtNEB
-X-Gm-Gg: AZFdTZfGYP4kCgLP4emF5ony8jyr8erDcOQJbdBCxsNQlue6iPBhk24Prk3fI1R0QsP
-	SXc34OhZeOnIOeMMu8svdoKaRdTFUnVBlOO1t2QO8FeG6KRYACd38xp3GEdZP4CfuvxJWNZLr/p
-	iAIt7Z6dj8wBViWRUvfqj0Kqs6D7yK9XcuYpJ9twfhwUzDvBIr90FpWHMzLGKNRpiZalZ2IL45K
-	H/dGVg0sfaC7bue49ICWBXG635Cd9zl/fUZFHO2RqPtw2KGc4taeMb04ed3VV5L1ZzlPHZSQonu
-	zz/UZHOdQ9SjYQtD3A+6PDzv1hjolR/SlO5az0SrmLHBmuRkHmms+uAug/jaiJWXfw7jbNVvO6f
-	z8wfDm2NGaUEQ2vM4k8WlU9yIzEWpg3mfP3pPFTNloTfR1uTC4+QHgRUdCdDH5zD006WUSiqayD
-	qqU/5SgCp/xQVS8pvUK91BvQkqpCLjsGMwwyXLDblUCjrRgy2krOvajHHAlY11Y/3Ys56Qg0Mwj
-	HEXpamaTICfSRhS4X+C8w+4ZU+HwqHqSGKAPrKFtC5jqiWhOrWC3zmJTzeC800swQS7lDG0kAWd
-	sPCPwI9LmZIdzoGOZ+vGTpkc2V0OuR3T0HU651KHM7ERPsV21ITDBUyK84jFhjBOAB7xyImo166
-	KZidp3D+nFoNosfvkomG8vjQ=
-X-Received: by 2002:a05:600c:524c:b0:4a0:20b4:ba93 with SMTP id 5b1f17b1804b1-4bc318fd3d6mr1372225e9.16.1797009371190;
-        Fri, 11 Dec 2026 09:16:11 -0800 (PST)
-Message-ID: <65be4df8-bd5c-47bb-b4b2-e5b7a414a82f@gmail.com>
-Date: Fri, 11 Dec 2026 18:16:09 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:Subject:To:Cc:References:From:In-Reply-To"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797009473;
+	bh=Sw5w9Gb6cAf0mNfab98x0YguHS+vgS6vIHbWzEtE/bU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Gqb0oUudPJ5hrU+Ru23aOJtVvFu3sqhYRyu1fRza+6MImwh47oOMlUn/MA4Y43GZ6
+	 ONXhv6qi6+A80khNvXFuEclHGs1Efa+lUIqGKsIm10W+yxlBSa5FGLjtmYmkY1sxH2
+	 lGUVHHByUkwzakNnosG2CtrXo94791XuNLYL75DJOh9h3TZczPpGSfa6WqnHouBG7B
+	 cJP1K3pwRT/+ff/c05cBlusGSIknZXC+B0HhFX/VcKbdODV3a4JuQ6imoB0xd6OjE3
+	 C/yTDWqawgkTZicNXIZ5EuKikBvuPZD2OV9ppsSP/dzwUpOC3ngMCU466LLV6X+Nv1
+	 yoYDsPUiWX9+w==
+Message-ID: <324a1d5d-728b-463d-b60c-0ef5a30ef52e@kernel.org>
+Date: Fri, 11 Dec 2026 18:17:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 11/42] xen/riscv: implement vCPU context switching
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: xen-devel@lists.xenproject.org,
- Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <e9b5c201bcee144bde27788a56bf66db0394443e.1794562488.git.oleksii.kurochko@gmail.com>
- <1796739621.8631fc262581453bbf619ec5b2062170.1a25606e138000ad91@vates.tech>
+Subject: Re: [PATCH] mm/memory: don't let apply_to_page_range() get any more
+ users
+To: Chris Down <chris@chrisdown.name>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: "Liam R. Howlett (Google)" <liam@infradead.org>,
+ "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
+ <tursulin@ursulin.net>, intel-gfx@lists.freedesktop.org,
+ Juergen Gross <jgross@suse.com>, Stefano Stabellini
+ <sstabellini@kernel.org>, xen-devel@lists.xenproject.org,
+ Peter Zijlstra <peterz@infradead.org>, Christoph Hellwig <hch@lst.de>,
+ kernel-team@meta.com
+References: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <1796739621.8631fc262581453bbf619ec5b2062170.1a25606e138000ad91@vates.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-c1860d/1797009371-DFCD387B-DD26EF68/0/0
+X-purgate-ID: tlsNG-720697/1797009476-F238B6C6-61984263/0/0
 X-purgate-type: clean
-X-purgate-size: 10526
-X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
+X-purgate-size: 1053
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/8/26 3:20 PM, Baptiste Le Duc wrote:
-> Hello Oleksii,
+On 12/11/26 05:38, Chris Down wrote:
+> apply_to_page_range() lets a driver write user PTEs directly without any
+> of the checks which vmf_insert_pfn() and friends do. Drivers should
+> absolutely not be (ab)using it.
 > 
-> I'll review the full patch here, but I think it would be easier to
-
-Thanks for that.
-
-> follow split in two, with the VMID part first:
+> Unexporting it needs longer term discussion about what to do with i915,
+> gntdev, and privcmd, but for now let's make sure the tumour cannot grow
+> any further in the interim.
 > 
-> - xen/riscv: claim the VMID before writing HGATP
-> - xen/riscv: implement vCPU context switching
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  mm/memory.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> context_switch() is still a stub before this patch and
-> p2m_ctxt_switch_to() has no caller, so the VMID changes can go first
-> without any functional change. Setting last_cpu in
-> p2m_vmid_switch_to() instead of schedule_tail() would make that patch
-> self-contained.
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 7a0ed3a9ed2d..9abcc4e3a06a 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -3740,7 +3740,7 @@ int apply_to_page_range(struct mm_struct *mm, unsigned long addr,
+>  {
+>  	return __apply_to_page_range(mm, addr, size, fn, data, true);
+>  }
+> -EXPORT_SYMBOL_GPL(apply_to_page_range);
+> +EXPORT_SYMBOL_FOR_MODULES(apply_to_page_range, "i915,xen-gntdev,xen-privcmd");
 
-Lets try to do in this way.
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-> 
-> 
->> Implement context_switch() and the helpers it needs: save/restore of
->> H/VS CSRs, virtual timer and P2M context, and __context_switch() in
->> assembly, which switches Xen's own callee-saved state (and thereby the
->> stack) from prev to next. The virtual interrupt controller state isn't
->> switched here.
->>
->> Add offsets of struct arch_vcpu's xen_saved_context to asm-offsets.c for
->> use by __context_switch().
->>
->> henvcfg, htimedelta and vsie are 64-bit on both RV32 and RV64, so store
->> them as uint64_t and access them with csr_{read,write}64(). For that
->> purpose introduce csr_read64().
->>
->> The VMID has to be claimed on the context switch rather than on guest
->> entry: once p2m_ctxt_switch_to() writes HGATP, speculation can populate
->> G-stage entries under whatever VMID is written there. This is done by
->> p2m_vmid_switch_to(), called right before the HGATP write:
-> Nit: It might be not clear how it is done currently and under which conditions
-> this speculative problem could happend and what the patch fix, here is a
-> suggestion:
-> 
-> The VMID is currently claimed on guest entry, but the context switch
-> writes HGATP before that, with the VMID the vCPU last held. That VMID
-> may be stale (e.g. after a generation wrap it may already have been
-> reissued to a vCPU of another domain). According to the spec, VSATP
-> stays active in HS-mode, so the hart may speculatively walk the incoming
-> domain's P2M from the HGATP write on, and cache its G-stage translations
-> under that stale VMID. The other vCPU then hits them without any flush,
-> giving it access to this domain's memory. Therefore, claim the VMID in
-> p2m_ctxt_switch_to(), right before the HGATP write. Here is the rework
-> claim logic:
-> 
->>   - VMIDs are a per-hart resource, so the (generation, vmid) pair of a
->>     vCPU which last ran on another hart is invalidated before a VMID is
->>     claimed for it. The local flush for a wrapped generation moves along
->>     with the claim.
->>
->    - VMIDs are a per-hart resource, so the (generation, vmid) pair of a
->      vCPU which last ran on another hart is invalidated and we claim a
->      new vmid or bump the generation with a local flush if no more vmid are
->      available.
-> 
->>   - Nothing is switched in for the idle vCPU, so HGATP keeps pointing at
->>     the p2m of the domain which ran on the hart last. Track that domain
->>     per hart (hgatp_owner) and keep the hart in its dirty_cpumask until a
-> So hgatp_owner is per hart and tracks the last non-idle domain which
-> ran on it, i.e. the one whose P2M HGATP still points at. Could it be
-> renamed to something that says that more directly? What about
-> hgatp_domain? "owner" reads as if the domain owned the hart. It would
-> also read better ...
->>     vCPU of another domain is switched in: p2m_tlb_flush() then goes on
->>     reaching the hart, and a domain which idles between two runs on the
->>     same hart keeps its VMIDs.
->>   - When the owner changes, the hart leaves the old owner's dirty_cpumask
-> ... "When the domain changes, the hart leaves the old domain's
-> dirty_cpumask while its TLB may still hold that domain's G-stage translation [...]"
+-- 
+Cheers,
 
-Agreed, I'll take your wording for the description of the problem,
-without the part on VSATP. Zeroing it in p2m_ctxt_switch_from() only
-keeps the outgoing guest's VS-stage tables from being walked through the
-new HGATP. It doesn't close the window: with VSATP zero, a speculative
-access still goes through the G-stage of the p2m HGATP points at, and
-p2m_ctxt_switch_to() writes the incoming vCPU's VSATP right after HGATP
-anyway, long before the VMID used to be claimed on guest entry. So the 
-following will be used:
-
-     The VMID is currently claimed on guest entry, by p2m_handle_vmenter(),
-     but the context switch writes HGATP before that, with the VMID the vCPU
-     last held. That VMID may be stale: after a generation wrap, it may
-     already have been re-issued to a vCPU of another domain. From the HGATP
-     write on, the hart may speculatively walk the incoming domain's p2m,
-     even while still in HS-mode, and cache its G-stage translations under
-     that stale VMID. The other vCPU would then hit them with no flush in
-     between, and so get access to this domain's memory.
-
-     Therefore, claim the VMID in p2m_vmid_switch_to(), called by
-     p2m_ctxt_switch_to() right before the HGATP write. The claim logic is
-     reworked as follows:
-...
-
-Does it look okay to you?
-
-Regarding renaming, I will just apply your suggestion.
-
-
->> [ ... 119 lines skipped ... ]
->> +    p->arch.hvip = csr_read(CSR_HVIP);
->> +
->> +    p->arch.vsstatus = csr_read(CSR_VSSTATUS);
->> +    p->arch.vsie = csr_read64(VSIE);
->> +    p->arch.vstvec = csr_read(CSR_VSTVEC);
->> +    p->arch.vsscratch = csr_read(CSR_VSSCRATCH);
->> +    p->arch.vscause = csr_read(CSR_VSCAUSE);
->> +    p->arch.vstval = csr_read(CSR_VSTVAL);
->> +    p->arch.vsepc = csr_read(CSR_VSEPC);
-> 
-> Guests can also access senvcfg (vcpu_csr_init() sets hstateen0.ENVCFG)
-> and scounteren (no stateen gate). Neither has a VS copy, from the H spec:
-> "Some standard supervisor CSRs (senvcfg, scounteren, and scontext,
-> possibly others) have no matching VS CSR [...] Hypervisor software is
-> expected to manually swap the contents of these registers as needed."
-> 
-> As they aren't switched here, whatever guest A writes to them is what
-> guest B runs with (and reads back) after a context switch, and the other
-> way around. So I think we need to add them to struct arch_vcpu and save them as
-> well:
-> 
->      if ( riscv_isa_extension_available(NULL, RISCV_ISA_EXT_smstateen) )
->          p->arch.senvcfg = csr_read(CSR_SENVCFG);
->      p->arch.scounteren = csr_read(CSR_SCOUNTEREN);
-> 
-> with the matching csr_write() in ctxt_switch_to(), and both initialised
-> to 0 for a new vCPU so it doesn't inherit the previous guest's value.
-> 
-
-Right, both are accessible to a guest and have no VS copy, so they
-have to be switched. I'll add them in v5, with two differences:
-
-- senvcfg is switched unconditionally: without Smstateen there is no 
-hstateen0 to gate it, so the guest has access to it all the more. It 
-exists whenever henvcfg does, which is already written unconditionally.
-
-- No explicit initialisation is needed: struct vcpu is allocated zeroed, 
-so a new vCPU starts with both at 0 and they are written on its first 
-switch-in.
-
-So just:
-
-/* csrs_ctxt_switch_from() */
-p->arch.scounteren = csr_read(CSR_SCOUNTEREN);
-p->arch.senvcfg = csr_read(CSR_SENVCFG);
-
-/* csrs_ctxt_switch_to() */
-csr_write(CSR_SCOUNTEREN, n->arch.scounteren);
-csr_write(CSR_SENVCFG, n->arch.senvcfg);
-
-will be enough.
-
-Any concerns?
-
->> [ ... 23 lines skipped ... ]
->> +static void ctxt_switch_from(struct vcpu *p)
->> +{
->> +    /*
->> +     * When the idle VCPU is running, Xen will always stay in hypervisor
-> Nit(style): vCPU
-
-Acked.
-
->> [ ... 212 lines skipped ... ]
->>   
->> +struct vcpu * asmlinkage __context_switch(struct vcpu *prev,
-> 
-> Nit(style): "struct vcpu *asmlinkage", no blank after the *.
-> 
-
-Acked. Just for me where did you found that it should be in this way? I 
-don't see any specific rule in code style doc and in tree I saw both 
-options with and without space.
-
->> [ ... 64 lines skipped ... ]
->> +static void p2m_vmid_switch_to(struct vcpu *n)
->> +{
->> +    unsigned int cpu = smp_processor_id();
->> +    struct domain *owner = this_cpu(hgatp_owner);
-> The rename to hgatp_domain would give:
-> sturct domain *d = this_cpu(hgatp_domain)
->> +    bool need_flush;
->> +
->> +    ASSERT(!is_idle_vcpu(n));
->> +
->> +    if ( owner != n->domain )
->> +    {
->> +        /*
->> +         * Once this hart drops out of the owner's dirty_cpumask it stops
->> +         * being a target of p2m_tlb_flush(), while its TLB may still hold
->> +         * G-stage translations of that domain: none of the vCPUs of that
->> +         * domain which ran here has had its VMID invalidated. Move the hart
->> +         * to a new VMID generation so that none of them can be reached
->> +         * again.
-> The TLB still holds entries tagged with the previous generation's VMIDs
-> after this. That is fine, as next_vmid isn't reset, so none of those
-> VMIDs is issued again before next_vmid wraps, which flushes the TLB.
-> 
-> But the bump makes the VMIDs of all vCPUs which ran on this hart stale,
-> not only those of the owner's vCPUs, so none of these entries can be
-> reached anymore anyway. Wouldn't it be simpler to do a local
-> HFENCE.GVMA and reset next_vmid to 1 here, as on the wrap path? It
-> costs one fence per owner change, but it doesn't use up the VMID space
-> on every domain switch, and it drops the dead entries right away
-> instead of leaving them in the TLB until the wrap.
-> 
-
-Right on both points: the bump makes the VMIDs of all vCPUs which ran
-on this hart stale, and the dead entries stay in the TLB until they are
-evicted or next_vmid wraps.
-
-In general, it's a good idea to avoid unnecessary fences, as they hurt
-performance. That's why I'd still keep it this way. A local HFENCE.GVMA
-here costs one fence per domain change on the hart. Bumping the
-generation costs at most one VMID per vCPU switched in afterwards, and
-a fence only once the VMID space wraps, so it never needs more fences
-than the HFENCE.GVMA approach, and far fewer with a VMID space of a
-reasonable size. A fence here wouldn't drop anything useful either, as
-after the bump all G-stage entries in the TLB are dead anyway, but it
-isn't needed for correctness, and dead entries just get evicted by the
-live ones over time.
-
-If performance data ever shows that the VMID space wraps too often,
-this can be revisited.
-
-Thanks for review!
-
-~ Oleksii
-
+David
 
