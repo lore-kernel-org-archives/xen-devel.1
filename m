@@ -2,38 +2,38 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E21606A31A
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 04:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B14D6606A31A
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 04:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=fp4q7ouasnespct4mngqs2i3hu.protonmail2 header.b=th2LpdJ4
-Received: from list by lists.xenproject.org with outflank-mailman.1525848.1711580 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=T+3O69w0
+Received: from list by lists.xenproject.org with outflank-mailman.1525852.1711590 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcFAX-0005Hs-Mw; Sat, 12 Dec 2026 04:57:13 +0000
+	id 1xcFAi-0005fl-Tv; Sat, 12 Dec 2026 04:57:24 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1525848.1711580; Sat, 12 Dec 2026 04:57:13 +0000
+Received: by outflank-mailman (output) from mailman id 1525852.1711590; Sat, 12 Dec 2026 04:57:24 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcFAX-0005Hh-KK; Sat, 12 Dec 2026 04:57:13 +0000
-Received: by outflank-mailman (input) for mailman id 1525848;
- Sat, 12 Dec 2026 04:57:12 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xcFAi-0005fd-Qd; Sat, 12 Dec 2026 04:57:24 +0000
+Received: by outflank-mailman (input) for mailman id 1525852;
+ Sat, 12 Dec 2026 04:57:23 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <uugzozefng@proton.me>) id 1xcFAW-0005G6-1e
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 04:57:12 +0000
+ (envelope-from <uugzozefng@proton.me>) id 1xcFAh-0005fB-3V
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 04:57:23 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcFAV-005Dww-Ev
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 05:57:11 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xcFAg-00AyBa-Gn
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 05:57:22 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <uugzozefng@proton.me>)
- id 6b1cd420-2eae-0a2a0a5409dd-0a2a45018244-14
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 05:57:11 +0100
-Received: from [109.224.244.24] (helo=mail-24424.protonmail.ch)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1cd41b-8faa-0a2a0a5109dd-0a2a4509cf18-38
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 05:57:22 +0100
+Received: from [109.224.244.28] (helo=mail-24428.protonmail.ch)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <uugzozefng@proton.me>)
- id 6b1cd427-5bcc-0a2a45010019-6de0f4184ea7-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 05:57:11 +0100
+ id 6b1cd432-be1a-0a2a45090019-6de0f41c3eb7-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 05:57:22 +0100
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,148 +42,207 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=fp4q7ouasnespct4mngqs2i3hu.protonmail2 header.d=proton.me header.i="@proton.me" header.h="Date:To:From:Cc:Subject:Message-ID:Feedback-ID"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=protonmail2 header.d=proton.me header.i="@proton.me" header.h="Date:To:From:Cc:Subject:Message-ID:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=fp4q7ouasnespct4mngqs2i3hu.protonmail2; t=1797051429;
-	x=1797310629; bh=kFNV17X6hzJaFWLrQyvOUVWNYYFERoRYEcrLfUfO88M=;
+	s=protonmail2; t=1797051441; x=1797310641;
+	bh=FOjMdCwKgdi1AQszdjqDAsrk2M6Z7klAR+PM1KsZjqI=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=th2LpdJ4/E0q7vU4ubSczeBUTVd4GfKeGyqlXOm84oNr3s2A9EDUB/qPwyr1G1X/U
-	 sKG8y0gFp+pH6kl4j2MKg9AyBl5rfzhhaAJ7Js61DdG2hSfMFK8iYcwA8am3iU7mQm
-	 oRDfPhSJKh+Mi6QluBg0pOx8GXcFDIKP2LsmvboQymlE2QIMJjhtkIDXIHoy7BqjLf
-	 wVw51vR67g2fuxXdnicRFiBnmc8WrTcBaVWIvJGQdXIxWa7UAT/420tudrukBJZUnF
-	 zHaqRzPdfNyNDi1Jw0u2bAJuLUf8AQicOsHKFFUUn6VsF0PJ2dNif90CTLHvgCepOZ
-	 17sHLZc1jIa1A==
-Date: Fri, 11 Dec 2026 20:46:41 +0000
+	b=T+3O69w0sCg8tgxe1ENuOiqFVI6rJYH6tYMtN2VMpVP71r7qwS0XYfnex85Facpk/
+	 pN929eRjHpeGlyi9LCMIwQKHAgaH4qIKsNUlLM1VO0eZPzjscFFtLSpy+ZOVa6Xcu1
+	 1kf8SBX99HWxvq0ky62LWYwGkIjRXWJcCpBhyPhgEg9AMUqg1XqBZMAl1C6evMkeSk
+	 x1h0ppht2qczhteO4KD+e5pi6xbiDcOLjxvtAttf+YppV1kasnvYX5ffoXypTzD/du
+	 Ed22ZFnOPF+8TW+nYgTDa07ABSUVQCwvJsLcPYVZxhjMnajtfv4Rqg+o+abvdSPWJF
+	 IfsSILCDi7Ikw==
+Date: Fri, 11 Dec 2026 20:46:55 +0000
 To: xen-devel@lists.xenproject.org
 From: faycalbaklouti <uugzozefng@proton.me>
 Cc: Juergen Gross <jgross@suse.com>, Julien Grall <julien@xen.org>, Anthony PERARD <anthony.perard@vates.tech>
-Subject: [RFC PATCH] tools/xenstored: account transaction accessed_node records to ACC_MEM
-Message-ID: <179702199546.2145845.9867698282935870140@proton.me>
+Subject: [RFC PATCH] tools/xenstored: charge queued watch events before scanning for duplicates
+Message-ID: <179702201014.2145917.10148309666026579964@proton.me>
 Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 4cbc124fb0f214ef5b91206e46b7f796cb2c3fb6
+X-Pm-Message-ID: c49ddb2545c7bbd0c5e6747081376c714ab28d62
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-d62444/1797051431-4D1535FD-7EEDB546/0/0
+X-purgate-ID: tlsNG-bad1c0/1797051442-BECDF034-8E384DD3/0/0
 X-purgate-type: clean
-X-purgate-size: 3593
+X-purgate-size: 6256
 X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,TVD_PH_BODY_ACCOUNTS_PRE,UNPARSEABLE_RELAY autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reading a path inside a transaction allocates a struct accessed_node and
-the transaction specific node name. For a path that does not exist no
-transaction node is written, so nothing is charged to the memory quota.
-Ten transactions with 1024 such reads of long paths pin about 20 MiB of
-xenstored heap while ACC_MEM stays at a few hundred bytes.
+send_event() walks the whole out_list of the connection to drop an
+identical pending event before it checks the memory quota, and each
+queued event is charged only its payload plus the 16 byte header.
+Watch events are not limited by the outstanding request quota. A guest
+that stops reading its ring and commits a transaction touching 600
+nodes below 127 of its own watches gets about 76,000 events queued by a
+single XS_TRANSACTION_END. The quadratic scan then blocks the single
+threaded daemon for about 30 seconds (measured with -O2), and the queue
+uses about 20 MiB of heap at less than 2 MiB of ACC_MEM.
 
-Charge each accessed_node allocation to the memory quota of the
-connection and release it again when the record is freed.
+Charge the size of struct buffered_data plus a fixed allocation
+overhead for each queued event, do so before the duplicate scan, and
+use the default buffer for short events. With the default quota this
+limits the number of events a guest can have queued, and so the length
+of the scan, to a few thousand. Also set watch_event for watch events
+restored after live update, so they take part in the duplicate check.
+
+Fixes: b5c0bdb96d ("tools/xenstore: don't buffer multiple identical watch e=
+vents")
 ---
 Note: anonymous RFC without a Signed-off-by: line, so it cannot be
 applied as is. A maintainer is welcome to take it over under their own
 sign-off.
- tools/xenstored/transaction.c | 34 ++++++++++++++++++++++++++++------
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ tools/xenstored/core.c | 64 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 46 insertions(+), 18 deletions(-)
 
-diff --git a/tools/xenstored/transaction.c b/tools/xenstored/transaction.c
-index c651916..dfce91b 100644
---- a/tools/xenstored/transaction.c
-+++ b/tools/xenstored/transaction.c
-@@ -132,6 +132,9 @@ struct accessed_node
- =09/* Transaction node in data base? */
- =09bool ta_node;
-=20
-+=09/* Accounted memory for this accessed_node. */
-+=09unsigned int acc_mem;
-+
- =09/* Watch event flags. */
- =09bool fire_watch;
- =09enum watch_match watch_match;
-@@ -174,6 +177,15 @@ void ta_node_created(struct transaction *trans)
- =09trans->node_created =3D true;
+diff --git a/tools/xenstored/core.c b/tools/xenstored/core.c
+index 49a94b5..370918b 100644
+--- a/tools/xenstored/core.c
++++ b/tools/xenstored/core.c
+@@ -178,6 +178,29 @@ uint64_t get_now_msec(void)
+ =09return now_ts.tv_sec * 1000 + now_ts.tv_nsec / 1000000;
  }
 =20
-+static void free_accessed_node(struct connection *conn,
-+=09=09=09       struct accessed_node *i)
++/*
++ * Memory charged to ACC_MEM for a queued struct buffered_data.
++ * Watch events are not counted as outstanding requests, so ACC_MEM is the
++ * only limit for them. Charge the structure and the allocator overhead, t=
+oo,
++ * as they are much larger than a typical event payload. This also bounds =
+the
++ * cost of the duplicate check in send_event().
++ */
++#define WATCH_EVENT_OVERHEAD=09256
++
++static unsigned int watch_event_acc(unsigned int len)
 +{
-+=09list_del(&i->list);
-+=09if (i->acc_mem && conn)
-+=09=09domain_memory_add_nochk(conn, conn->id, -(int)i->acc_mem);
-+=09talloc_free(i);
++=09return sizeof(struct buffered_data) + WATCH_EVENT_OVERHEAD +
++=09       ((len > DEFAULT_BUFFER_SIZE) ? len : 0);
 +}
 +
- static struct accessed_node *find_accessed_node(struct transaction *trans,
- =09=09=09=09=09=09const char *name)
++static int buffered_data_acc(const struct buffered_data *bd)
++{
++=09if (bd->hdr.msg.type =3D=3D XS_WATCH_EVENT)
++=09=09return watch_event_acc(bd->hdr.msg.len);
++
++=09return bd->hdr.msg.len + sizeof(bd->hdr);
++}
++
+ /*
+  * Remove a struct buffered_data from the list of outgoing data.
+  * A struct buffered_data related to a request having caused watch events =
+to be
+@@ -211,8 +234,7 @@ static void free_buffered_data(struct buffered_data *ou=
+t,
+ =09=09}
+ =09}
+=20
+-=09domain_memory_add_nochk(conn, conn->id,
+-=09=09=09=09-out->hdr.msg.len - sizeof(out->hdr));
++=09domain_memory_add_nochk(conn, conn->id, -buffered_data_acc(out));
+=20
+ =09if (out->hdr.msg.type =3D=3D XS_WATCH_EVENT) {
+ =09=09req =3D out->pend.req;
+@@ -1162,22 +1184,28 @@ void send_event(struct buffered_data *req, struct c=
+onnection *conn,
+ =09=09const char *path, const char *token)
  {
-@@ -270,6 +282,17 @@ int access_node(struct connection *conn, struct node *=
-node,
- =09=09=09       i->perms.num * sizeof(*i->perms.p));
- =09=09}
+ =09struct buffered_data *bdata, *bd;
+-=09unsigned int len;
++=09unsigned int len, acc;
 =20
-+=09=09{
-+=09=09=09unsigned int mem =3D sizeof(*i) + 192 +
-+=09=09=09=09strlen(i->trans_name) + 1 +
-+=09=09=09=09(i->perms.num
-+=09=09=09=09 ? 96 + i->perms.num * sizeof(*i->perms.p) : 0);
+ =09len =3D strlen(path) + 1 + strlen(token) + 1;
+ =09/* Don't try to send over-long events. */
+ =09if (len > XENSTORE_PAYLOAD_MAX)
+ =09=09return;
+=20
++=09/* Check quota first, it limits the length of the scan below. */
++=09acc =3D watch_event_acc(len);
++=09if (domain_memory_add_chk(conn, conn->id, acc))
++=09=09return;
 +
-+=09=09=09if (domain_memory_add_chk(conn, conn->id, mem))
-+=09=09=09=09goto nomem;
-+=09=09=09i->acc_mem =3D mem;
-+=09=09}
-+
- =09=09introduce =3D true;
- =09=09i->ta_node =3D false;
- =09=09/* acc.memory < 0 means "unknown, get size from TDB". */
-@@ -317,6 +340,8 @@ int access_node(struct connection *conn, struct node *n=
-ode,
- nomem:
- =09ret =3D ENOMEM;
- err:
-+=09if (i && i->acc_mem)
-+=09=09domain_memory_add_nochk(conn, conn->id, -(int)i->acc_mem);
- =09talloc_free(i);
- =09trans->fail =3D true;
- =09errno =3D ret;
-@@ -379,8 +404,7 @@ static int finalize_transaction(struct connection *conn=
-,
- =09=09if (!i->modified) {
- =09=09=09if (i->ta_node)
- =09=09=09=09db_delete(conn, i->trans_name, NULL);
--=09=09=09list_del(&i->list);
--=09=09=09talloc_free(i);
-+=09=09=09free_accessed_node(conn, i);
+ =09bdata =3D new_buffer(conn);
+ =09if (!bdata)
+-=09=09return;
++=09=09goto drop;
+=20
+-=09bdata->buffer =3D talloc_array(bdata, char, len);
+-=09if (!bdata->buffer) {
+-=09=09talloc_free(bdata);
+-=09=09return;
+-=09}
++=09if (len <=3D DEFAULT_BUFFER_SIZE)
++=09=09bdata->buffer =3D bdata->default_buffer;
++=09else
++=09=09bdata->buffer =3D talloc_array(bdata, char, len);
++=09if (!bdata->buffer)
++=09=09goto drop;
+ =09strcpy(bdata->buffer, path);
+ =09strcpy(bdata->buffer + strlen(path) + 1, token);
+ =09bdata->hdr.msg.type =3D XS_WATCH_EVENT;
+@@ -1193,17 +1221,11 @@ void send_event(struct buffered_data *req, struct c=
+onnection *conn,
+ =09=09=09    !memcmp(bdata->buffer, bd->buffer, len)) {
+ =09=09=09=09trace("dropping duplicate watch %s %s for domain %u\n",
+ =09=09=09=09      path, token, conn->id);
+-=09=09=09=09talloc_free(bdata);
+-=09=09=09=09return;
++=09=09=09=09goto drop;
+ =09=09=09}
  =09=09}
  =09}
 =20
-@@ -424,8 +448,7 @@ static int finalize_transaction(struct connection *conn=
-,
- =09=09=09fire_watches(conn, trans, i->node, NULL, i->watch_match,
- =09=09=09=09     i->perms.p ? &i->perms : NULL);
+-=09if (domain_memory_add_chk(conn, conn->id, len + sizeof(bdata->hdr))) {
+-=09=09talloc_free(bdata);
+-=09=09return;
+-=09}
+-
+ =09if (timeout_watch_event_msec && domain_is_unprivileged(conn)) {
+ =09=09bdata->timeout_msec =3D get_now_msec() + timeout_watch_event_msec;
+ =09=09if (!conn->timeout_msec)
+@@ -1218,6 +1240,11 @@ void send_event(struct buffered_data *req, struct co=
+nnection *conn,
+ =09/* Queue for later transmission. */
+ =09list_add_tail(&bdata->list, &conn->out_list);
+ =09bdata->on_out_list =3D true;
++=09return;
++
++ drop:
++=09domain_memory_add_nochk(conn, conn->id, -(int)acc);
++=09talloc_free(bdata);
+ }
 =20
--=09=09list_del(&i->list);
--=09=09talloc_free(i);
-+=09=09free_accessed_node(conn, i);
- =09}
+ /* Some routines (write, mkdir, etc) just need a non-error return */
+@@ -3188,7 +3215,8 @@ static void add_buffered_data(struct buffered_data *b=
+data,
+ =09=09barf("error restoring buffered data");
 =20
- =09return 0;
-@@ -442,8 +465,7 @@ static int destroy_transaction(void *_transaction)
- =09while ((i =3D list_top(&trans->accessed, struct accessed_node, list))) =
-{
- =09=09if (i->ta_node)
- =09=09=09db_delete(conn, i->trans_name, NULL);
--=09=09list_del(&i->list);
--=09=09talloc_free(i);
-+=09=09free_accessed_node(conn, i);
- =09}
+ =09memcpy(bdata->buffer, data, len);
+-=09if (bdata->hdr.msg.type =3D=3D XS_WATCH_EVENT && timeout_watch_event_ms=
+ec &&
++=09bdata->watch_event =3D (bdata->hdr.msg.type =3D=3D XS_WATCH_EVENT);
++=09if (bdata->watch_event && timeout_watch_event_msec &&
+ =09    domain_is_unprivileged(conn)) {
+ =09=09bdata->timeout_msec =3D get_now_msec() + timeout_watch_event_msec;
+ =09=09if (!conn->timeout_msec)
+@@ -3210,7 +3238,7 @@ static void add_buffered_data(struct buffered_data *b=
+data,
+ =09 * be smaller. So ignore it. The limit will be applied for any resource
+ =09 * after the state has been fully restored.
+ =09 */
+-=09domain_memory_add_nochk(conn, conn->id, len + sizeof(bdata->hdr));
++=09domain_memory_add_nochk(conn, conn->id, buffered_data_acc(bdata));
+ }
 =20
- =09list_del(&trans->list);
+ void read_state_buffered_data(const void *ctx, struct connection *conn,
 --=20
 2.43.0
 
