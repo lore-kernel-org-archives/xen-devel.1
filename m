@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C99606A31A
-	for <xen-devel@archiver.kernel.org>; Fri, 11 Dec 2026 00:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0420A606A31A
+	for <xen-devel@archiver.kernel.org>; Fri, 11 Dec 2026 00:14:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gC09iKZG
-Received: from list by lists.xenproject.org with outflank-mailman.1523003.1709954 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgB5sBPn
+Received: from list by lists.xenproject.org with outflank-mailman.1523019.1709963 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbo5r-0007Od-Ol; Fri, 11 Dec 2026 00:02:35 +0000
+	id 1xboHU-000116-Tw; Fri, 11 Dec 2026 00:14:36 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1523003.1709954; Fri, 11 Dec 2026 00:02:35 +0000
+Received: by outflank-mailman (output) from mailman id 1523019.1709963; Fri, 11 Dec 2026 00:14:36 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xbo5r-0007OV-LM; Fri, 11 Dec 2026 00:02:35 +0000
-Received: by outflank-mailman (input) for mailman id 1523003;
- Fri, 11 Dec 2026 00:02:35 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xboHU-00010z-Qe; Fri, 11 Dec 2026 00:14:36 +0000
+Received: by outflank-mailman (input) for mailman id 1523019;
+ Fri, 11 Dec 2026 00:14:36 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xbo5r-0007NK-1j
- for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 00:02:35 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xboHU-00010t-3I
+ for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 00:14:36 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xbo5q-007K3U-Ey
- for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 01:02:34 +0100
+ id 1xboHS-003OpX-U4
+ for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 01:14:34 +0100
 Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b1b3d5a-e002-0a2a0a5209dd-0a2a450ca604-46
- for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 01:02:34 +0100
-Received: from [172.105.4.254] (helo=tor.source.kernel.org)
+ id 6b1b4064-8faa-0a2a0a5109dd-0a2a450c88de-8
+ for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 01:14:34 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
  by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b1b3d99-f479-0a2a450c0019-ac6904fede2a-3
- for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 01:02:34 +0100
+ id 6b1b4069-f479-0a2a450c0019-aceafc1f99de-3
+ for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 01:14:34 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B234A60215;
- Fri, 11 Dec 2026 00:02:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA5E1F0092B;
- Fri, 11 Dec 2026 00:02:31 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3161A41976;
+ Fri, 11 Dec 2026 00:14:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C191F0093B;
+ Fri, 11 Dec 2026 00:14:30 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,100 +49,95 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947352;
-	bh=zZ4i3BjGWh9H6RX5AKAGwV41syqR31ABO17UTiz3wlU=;
+	s=k20260515; t=1796948072;
+	bh=kHq+SA0Yp0qESmD+9c6jZH8HzfKyNswiuxtSL0MuBIQ=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=gC09iKZGL9soDyI0Gtfu3xji5CLt6gh8t7T5BpHfGFpHgK1xjNW36eUQ6u9d7sR6y
-	 ipBmdl2wFyrp0xz5c7pD74QgaS2rXU2Rxquh9BTahAkmc/vTGamr2f6xE8U29SOMGF
-	 cfp7qrPJPJgbYdkWbO8G+OEOK9PLXwNuAhrUPl/F/WEkhY5vJwz6FtsX796SIqxujI
-	 L9npignJcqyl5DgnpoSY45GPgjpNCWbVNj1mF262ztoHzxlo53kqKCQ86RQqdcyv9V
-	 jw6MHgCGz2iueWXGiXbnbCWHqjKIulqt2+w9WVcjjdVUQ9YsCt6A3yLOOVX19r6OAW
-	 lCwfeDl4VTz5w==
-Date: Thu, 10 Dec 2026 16:02:30 -0800 (PST)
+	b=NgB5sBPnIzJRQelSVP5CZ7x9sjcgb4kB7kiFT+hu/cjB7tKHj6A/27WxtJb4cx7k8
+	 +yzXMOPDF8ddNNcfMHoRzt96H1ZTRX4flU+nZ+1M+NxvSOK+Sa1ZaZ7Aeq6qGvyb4W
+	 Eqd7bkn9t6Tmh3DGDjVTdxST6wlq0H7MOl9ZMyZkL0OFddIIkOCKQ5Lo4xA7bfdo6T
+	 pZRnbfhr5xdHYyygV9F6ki/FBWIIyia7zHG+gAvgqnOcychlFCA3MLkFnUnK0ojNLg
+	 tLyARcNmFB2P48+wQ4wsnZkW+kDXFT175ixj2xT7i1cXiy3jhGeIkez3oIFE8js2Ml
+	 Njg0ejVtVgKxA==
+Date: Thu, 10 Dec 2026 16:14:29 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
 To: Haseeb Ashraf <haseebashraf091@gmail.com>
 cc: xen-devel@lists.xenproject.org, Haseeb Ashraf <haseeb.ashraf@siemens.com>, 
     sstabellini@kernel.org, julien@xen.org, bertrand.marquis@arm.com, 
-    michal.orzel@amd.com, Volodymyr_Babchuk@epam.com
-Subject: Re: [XEN][PATCH v5 5/8] xen/arm: do not flush the TLBs when resolving
- a translation fault
-In-Reply-To: <7a82afdf1e02b837a8ffc23e61dd68c5bda63265.1795336377.git.haseebashraf091@gmail.com>
-Message-ID: <f86ce44e-6dab-91e3-c3ef-75789c85e281@kernel.org>
-References: <cover.1795336377.git.haseebashraf091@gmail.com> <7a82afdf1e02b837a8ffc23e61dd68c5bda63265.1795336377.git.haseebashraf091@gmail.com>
+    michal.orzel@amd.com, Volodymyr_Babchuk@epam.com, 
+    andrew.cooper3@citrix.com, anthony.perard@vates.tech, jbeulich@suse.com, 
+    roger@xenproject.org
+Subject: Re: [XEN][PATCH v5 6/8] xen/arm: batch stage-2 removal with range
+ flushes
+In-Reply-To: <4dbfc8f1332054d9883d2b6632741f5ee99aa6d1.1795336377.git.haseebashraf091@gmail.com>
+Message-ID: <365fa124-d2d4-913e-74e3-f881df43719f@kernel.org>
+References: <cover.1795336377.git.haseebashraf091@gmail.com> <4dbfc8f1332054d9883d2b6632741f5ee99aa6d1.1795336377.git.haseebashraf091@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-d25034/1796947354-50F3BA5B-1E89BF53/0/0
+X-purgate-ID: tlsNG-d25034/1796948074-774D7A5B-E1F4D7D5/0/0
 X-purgate-type: clean
-X-purgate-size: 2625
+X-purgate-size: 2425
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Sun, 22 Nov 2026, Haseeb Ashraf wrote:
 > From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 > 
-> After p2m_flush_vm() invalidates the root of the p2m, the first
-> access to every table of the p2m faults. Then
-> p2m_resolve_translation_fault() sets the valid bit of the entry and
-> clears the valid bits of the table below it with
-> p2m_invalidate_table(). That function asks for a TLB flush, so
-> p2m_write_unlock() flushes all the TLBs of the domain, once for
-> every table that is walked for the first time.
+> Removing pages from a guest p2m requires TLB invalidation. The cost is
+> particularly high when Xen runs under another hypervisor, where each
+> invalidation can trap to the outer hypervisor.
 > 
-> The flush is not needed. The entry has had its valid bit unset since
-> the TLBs were flushed after the invalidation, so no walk went through
-> it and nothing from the table below can be cached. This does not
-> depend on what Xen runs on. Under nested virtualization, a global
-> broadcast can be especially expensive and hold the p2m lock while the
-> fault is being resolved. No separate measurement is available for this
-> patch.
+> Add guest_physmap_remove_page_batch() to remove a list of pages under a
+> single p2m write lock and invalidate each contiguous run of changed GFNs
+> with one range-flush call. The range helper selects the TLBI method and
+> uses a full-VMID flush when a range exceeds the supported limit. Patch 7
+> adds the public hypercall that calls this helper.
 > 
-> Keep the flush that was already pending, if any.
+> An entry is checked at removal time, so a duplicate or missing GFN is
+> reported as -ENOENT, like single-page removal. Entries that were not
+> changed are excluded from invalidation; a removal that fails after
+> changing an entry is included.
+> 
+> The caller must hold a reference on each page until the invalidation is
+> complete. HAS_PHYSMAP_REMOVE_BATCH is selected for Arm MMU only; the MPU
+> p2m has no TLB invalidation by range.
+> 
+> Linux reference:
+> - KVM: arm64: Use TLBI range-based instructions for unmap, which
+>   similarly defers the stage-2 invalidation and coalesces it into
+>   ranges:
+>   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=7657ea920c54218f123ddc1b572821695b669c13
 > 
 > Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+  
+xen_pfn_t is 64 bits on Arm, but gfn_t is unsigned long, 32 bits on
+Arm32. The removal uses _gfn(gpfns[i]), which truncates, while the
+flush uses pfn_to_paddr(gpfns[first]) on the full value. With a gpfn
+of 2^32 or more, one page is removed and a different IPA is flushed,
+leaving a stale translation to the removed page.
+
+Please use the same gfn_t for the run detection and the flush:
+
+  while ( i + 1 < count && removal_touched_p2m(errs[i + 1]) &&
+          gfn_eq(_gfn(gpfns[i + 1]), gfn_add(_gfn(gpfns[i]), 1)) )
+      i++;
+  
+  p2m_force_tlb_flush_range_sync(p2m,
+                                 gfn_to_gaddr(_gfn(gpfns[first])),
+                                 i - first + 1);
+
+With the gfn_t fix:
 
 Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
 
-with an in-code comment and commit message update to correct the reason:
-only the root entries were flushed after their valid bits were cleared,
-the tables below them are unreachable instead
 
+I haven't made this change on commit because this helper has no user
+until patch 7, so it is better committed together with it but I saw Jan
+has outstanding comments.
 
-> ---
-> New in v5.
-> 
->  xen/arch/arm/mmu/p2m.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> 
-> diff --git a/xen/arch/arm/mmu/p2m.c b/xen/arch/arm/mmu/p2m.c
-> index 3b1b9b394c..8cbd504fdc 100644
-> --- a/xen/arch/arm/mmu/p2m.c
-> +++ b/xen/arch/arm/mmu/p2m.c
-> @@ -1450,7 +1450,20 @@ bool p2m_resolve_translation_fault(struct domain *d, gfn_t gfn)
->       * If an entry is pointing to a block/page, no work to do for now.
->       */
->      if ( lpae_is_table(entry, level) )
-> +    {
-> +        /*
-> +         * The table below an entry whose valid bit is unset cannot be in the
-> +         * TLBs: no walk went through that entry since the TLBs were flushed
-> +         * after the entry was invalidated. So clearing the valid bits of the
-> +         * table does not need a flush, and p2m_invalidate_table() must not
-> +         * ask for one. It would be a flush of all the TLBs of the domain at
-> +         * p2m_write_unlock(), for the first access to every table.
-> +         */
-> +        bool need_flush = p2m->need_flush;
-> +
->          p2m_invalidate_table(p2m, lpae_get_mfn(entry));
-> +        p2m->need_flush = need_flush;
-> +    }
->  
->      /*
->       * Now that the work on the entry is done, set the valid bit to prevent
-> 
 
