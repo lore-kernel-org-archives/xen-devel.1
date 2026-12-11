@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7107F606A31D
-	for <xen-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:48:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83552606A31A
+	for <xen-devel@archiver.kernel.org>; Fri, 11 Dec 2026 13:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=p+5dFoSJ
-Received: from list by lists.xenproject.org with outflank-mailman.1523942.1710444 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GAo8IUTk
+Received: from list by lists.xenproject.org with outflank-mailman.1523947.1710471 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xc0ye-0002ML-Si; Fri, 11 Dec 2026 13:48:00 +0000
+	id 1xc0ys-00033a-Om; Fri, 11 Dec 2026 13:48:14 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1523942.1710444; Fri, 11 Dec 2026 13:48:00 +0000
+Received: by outflank-mailman (output) from mailman id 1523947.1710471; Fri, 11 Dec 2026 13:48:14 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xc0ye-0002ME-Q2; Fri, 11 Dec 2026 13:48:00 +0000
-Received: by outflank-mailman (input) for mailman id 1523942;
- Fri, 11 Dec 2026 13:48:00 +0000
+	id 1xc0ys-00033T-Ki; Fri, 11 Dec 2026 13:48:14 +0000
+Received: by outflank-mailman (input) for mailman id 1523947;
+ Fri, 11 Dec 2026 13:48:14 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Roger.Pau@amd.com>) id 1xc0yd-0002M8-LT
- for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 13:48:00 +0000
+ (envelope-from <Roger.Pau@amd.com>) id 1xc0yr-00032j-U6
+ for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 13:48:14 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xc0yc-00GRBT-Qz
- for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 14:47:58 +0100
+ id 1xc0yr-004p1H-Al
+ for xen-devel@lists.xenproject.org; Fri, 11 Dec 2026 14:48:13 +0100
 Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <Roger.Pau@amd.com>)
- id 6b1bfefc-8faa-0a2a0a5109dd-0a2a4501980c-34
- for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 14:47:58 +0100
-Received: from [40.93.196.26]
- (helo=SA9PR02CU001.outbound.protection.outlook.com)
+ id 6b1bff16-e002-0a2a0a5209dd-0a2a4501c65c-18
+ for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 14:48:13 +0100
+Received: from [40.107.200.6]
+ (helo=CH5PR02CU005.outbound.protection.outlook.com)
  by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <Roger.Pau@amd.com>)
- id 6b1bff0b-5bcc-0a2a45010019-285dc41ac6fb-3
- for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 14:47:57 +0100
+ id 6b1bff1a-5bcc-0a2a45010019-286bc8060d21-3
+ for <xen-devel@lists.xenproject.org>; Fri, 11 Dec 2026 14:48:12 +0100
 Received: from SAWPR12MB999315.namprd12.prod.outlook.com
  (2603:10b6:806:560::13) by PH8PR12MB7302.namprd12.prod.outlook.com
  (2603:10b6:510:221::12) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 13:47:53 +0000
+ 2026 13:48:03 +0000
 Received: from SAWPR12MB999315.namprd12.prod.outlook.com
  ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
  ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0688.011; Fri, 11 Dec 2026
- 13:47:53 +0000
+ 13:48:03 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,275 +54,675 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yHhAuOgGM6c4/HeUH4LJhO7GtRpH1AnbWsXYuUWPb7PQ8tlQe9EHcgteoELnN/feguJQP3u6BnOoxW0IEQQ48gmnPFvZpKMF/QuYq1u0F++zHpSfbKNlW28ZY6eCsVMlSURvP3F369AzCiXy205+ByLCTc6a0R36E0XhSPAAVHaGos5yx3Jgxa/gEfn8YEFI2PO0fNhHN6dQ24Gd0WLD7MhvAsbIi3n4vQnAeGE9XnP1bo5rgP79jHpb7ynREhImbNG8w78K7P+MQzAVNVhhbcEeAlLe3QXgWHX4MkJV/zt8+K4uvp7IGlez/R71h/ZpypCO1bp61b3/oEpfLgs2+w==
+ b=tOfk6dMXN6tzY/YgPBbE2ikZI+acAODV4teYSvvl6MHl8AEImhincLyUkr+rLC3BLPEcT1bxbn8NGYH3cyLqNAmhcaTLhPC2PW/55eA7Ipn07/22cwaZNsEOk8LYlw2IwH2p4r18rYQN/kDCo5Bw7WGazLdRCbQvMgLqAMF0cgmrKy2/Qwr8QHQm8SvBS5yvC1gaEOVuRoVQusRZxlhvMA/w5juMfBBBip7biCl4M8tsiFgYp3nsLFpH6ZFLp8L2u05KCbaI+iQ2z61yl215cmnEMh8qlFpeb4QBu6O166MJ/hoNkLqTGw8SoQEpJ33Pir6prbG52BJcXyRSk17jAQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NaVUh0/ecahw4ETEp7Yfss1BNjDDmEJIGlW1j3SqS14=;
- b=YIss1HL9W3iwTObn94ftzcsIElDS5ynPg+FE7h8NRbXD9NbhkoIxkogeNgt3m73RB/ukrw5Q/tSfTY7H8yh0Oq+M7ov1XuO1wk5bZBswcCcdXUov0Did25DKDk/x9E5CQjFP8Z9oCiLoK7QPvxgiHi1wHlqd+gdsWwFInqZ4WTufphpARXgviPAKLxNK1flVO+vjZOyb/ylc0RvP4cX3pKRPLl2mkZ/2WRn7zcfOOltpKh+Ltic/8tXm9U3Ovn10LesKDxcQF9ntP/PDRxGdWEd++Zg7dit5L+IHc2WXoSuOOBgy/JH+//xeDZ1YB2blMceJ2AWA29Ak1Q0IzRXzIQ==
+ bh=wi2OnD7rCaW5SUc+cqFiZvxAySkD4qKnTJDzbvskc3g=;
+ b=Zy7uT/jcfFbJ8dnz4ssbiEhvRaVCsjwen4lDy2p75b2PdEyJJRCkrQJRgTvBnRyx83o93HTb6WVJsQJ/d72OlGNLrSLbpXtX6bIeGJENY491FRYxL/HzvsfIFL8+oocIJuGx/4adMsOPj2bD0TAjckYT9KyI+sOtPkoZguoFEieXDJ2ZcWgDGJWFo6EOj1AfNfNctj0D73vC/WwWkV8yNVzuOjPIBpqibfqGo5uWUKrfujH1fZ1yfHJPc9/oe4e3t8WLRi4bl+g5RlhtPjJM+/3V5M0CniV2kIJoFsEI0ZY9xYg8b4K8ZygkzJ5JGkrICjRv4AT56/wTY1hYZHYAow==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NaVUh0/ecahw4ETEp7Yfss1BNjDDmEJIGlW1j3SqS14=;
- b=p+5dFoSJOp7StxyC2IWjhXAwmWRrbHXqN6OY4/ph5LIem6m33s709jAjj2JWNqih74w3gRAxPfhP7XwdHm5Lna3zGR4g9ubKJx9fROltaRBpWmpkqNiUq4HLgG825PCoQUx/MNBbO+2FljD9nnItobRntIBPnLRATlpODZmAMug=
+ bh=wi2OnD7rCaW5SUc+cqFiZvxAySkD4qKnTJDzbvskc3g=;
+ b=GAo8IUTknSCSSFlXq/mDBw27ewgzADJ0JY8elJHv5+KAa3a1ix4VvgrQogZkWZjluHQ6lOecmj/hcAo6N4FbkVUHeBD8yIQG0zuBGDBG0zad8VTUaqPPuqc7vGyLXTEM30ugoD3aYwu1lj0KwMFAjws8G7Y9V6bDsGqAesLvLv8=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 From: Roger Pau Monne <roger.pau@amd.com>
 To: xen-devel@lists.xenproject.org
 Cc: Roger Pau Monne <roger.pau@amd.com>,
-	Jan Beulich <jbeulich@suse.com>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
-	Teddy Astie <teddy.astie@vates.tech>,
 	Anthony PERARD <anthony.perard@vates.tech>,
 	Michal Orzel <michal.orzel@amd.com>,
+	Jan Beulich <jbeulich@suse.com>,
 	Julien Grall <julien@xen.org>,
 	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH 0/6] tools/fuzz: add harnesses that OSS Verify can build
-Date: Fri, 11 Dec 2026 14:47:26 +0100
-Message-ID: <20261211134732.68134-1-roger.pau@amd.com>
+Subject: [PATCH 3/6] tools/fuzz: add a harness for vPCI
+Date: Fri, 11 Dec 2026 14:47:29 +0100
+Message-ID: <20261211134732.68134-4-roger.pau@amd.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261211134732.68134-1-roger.pau@amd.com>
+References: <20261211134732.68134-1-roger.pau@amd.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CPBP307CA0019.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::7)
- To SAWPR12MB999315.namprd12.prod.outlook.com (2603:10b6:806:560::13)
+X-ClientProxiedBy: CPH1EPF00000549.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::647) To SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|PH8PR12MB7302:EE_
-X-MS-Office365-Filtering-Correlation-Id: ec992706-b92b-4d9d-698f-08df578d5a86
+X-MS-Office365-Filtering-Correlation-Id: 0fddd6ce-21a8-4b48-1278-08df578d60df
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|56012099006|6133799003|3023799007|18002099003|10067099003|261026140227099003|261026121527099003|261009223027099003|261021121427099003|261022075727099003|261022105027099003|261028144727099003|261021123027099003|261102123227099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|56012099006|5023799004|6133799003|3023799007|18002099003|22082099003|10067099003|260925021311599003|260925021911599003|260925022911599003|261026140227099003|261026121527099003|261009223027099003|261021121427099003|261022113327099003|261022075727099003|261022105027099003|261028144727099003|261021123027099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	Slu+wEQJYHS11KMnOo0m1uYQ4VYCXtHFERm6uID+NLvDsyDvXE4igRn1hUuNU6mDeOMrKgZynPvOezTI8/KdMkRZGk/8gSguK+P6fZZ3OGRqKgvQ3vezQOMlE0le3kJ3eHpQOxg4biOnn9X57fcXf+RmhsVAgMnnhLhfcFD6277mLmrJDZrEgNyCHFsvOuTvQKqF9A+ZN/wtfMqs+dvZeJmFbiJUG+MSjOe+uw1DJ/1DjS/HbN/5UOjexMbBBhE0LsI0UicONinTs115UVffBlvjhvckVNnmLRg+hj/tLwK/5nukEkf4h9wTvlq3g7LSXxX6C3EElfhJXzdQDHojlsfpf7RFr3de+Up7mxDKvJ992iGTsXL/csf1+mPDX7k5xSJ9JrOlnDN6xaSUglZ74Uy+6IW3Woqdof+t4JnD5Jze2N2k+osFD2nUKMSuzpEzgchrbIAwN6F3fjsOy5aJbIYqObhfq4nsjfGbyxRECAx23SEp8fdUvewBQba7YY8hEdQbIa+eP82dXVnegGegFbC8FVeSeXZOIcM0f/wTTavFJtsE7MPs6A/BspKnD9rUeA+Z3MR0SfLrkr4HtYOs1kN6Ld42SGuSTV0F10N7bLmlilH8fq94LjWnjmKVjDjCvcnRDnXzTbSqQ/mGjG+FCneNGcj9mVL/CSvL2x/rY4Y=
+	TSJceNBSBI+9qqS81jfQvI/d01azl/oMqHSvu3+hMn5fEGQkrpL1jkYQjvXFVAjS/XM+VKzjrdywqqZH6KiOtdmREQ2ndCikMuBNYQjOizpuHqgxVAdEztU/WrDUvq/3/0Rj2ImWD0vxjqrb3KfafZOejDRlSH6wUG/CnGoKV6bFPGCrwdAG5mSfrmEL0io9SITlSDk9sM9yFENg6JWwG01GSzgpGubAj0wwvg8GVzRQvhXC62fqI1+8lW5AOvP2PE1SW5weFCkiN6lb4lgZvYuhImtAxe6VY1Tv6WfMu69r+U+MQ7MeufSAmIS+F6jMQaGxmp7EJcqYrPDDDKQ9ZCkjXFIj5PXvcRrH+0GrI8B+fLFAKQwVjtgjUC9dZ0Y9g4P5Oq2MjWnnaZbAoQVTiDqOpo3ZnB9wEeNwHPuUhLt8DkjJUcPO59To4fy/Cg6Ec1jRagIdwiXt8oOhc9ij+X+b6eBixjWcwjliqyEtY/uR/5+ZMWVnjLEKOoOPMxsFg6JzTgk3gb0xfy2rjFGYYRXTWW8WeD+9uzickCLyIhULKaI5bwiVZ1Cqn5uPrc5UXPGWfi6KWU10OQt1jC3fUhtMOrGu7hxlIv6HKq+luBGNh0FV/bGGcQamhky3SlmHvUK3pnWpq5TM2T485RiWd6vWpAuJzA6XNY49hpAxF6E=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(56012099006)(6133799003)(3023799007)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261009223027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021123027099003)(261102123227099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(56012099006)(5023799004)(6133799003)(3023799007)(18002099003)(22082099003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(261026140227099003)(261026121527099003)(261009223027099003)(261021121427099003)(261022113327099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021123027099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WDdiOHA1NmJIUHlDa1pNbHdGVnAzWWlDVEtkUldmSE1hMXhVVTJid0Z2VmFS?=
- =?utf-8?B?a25qZGwyRkYrS2hnUlhVZ2s2OG8yYkV2eVNhU1YrTUh2N2wrSEFXMW0vV3BQ?=
- =?utf-8?B?WFVybnN6R1Ewam5tVXVXQXZPOFd0L2tFS1BUNzZreXBRVWR4SHhsbUdwU0o5?=
- =?utf-8?B?bGw2dVBGdXRrUmZKRldKSS9ORjRWbThCOEs4MURaUy92OGZaNGE0ZlNaUXln?=
- =?utf-8?B?ajViQlRoVFl5K3J2dnNSRkEyRjFFRXFhazhSL3kyNUw3YmE5WVV4aDlPR1dM?=
- =?utf-8?B?OE5MNWo3aDgvbVk4T3JHMTFycFpXN2ljQlVKZDlIZFNHRXRzZ2VHUlcrN3hv?=
- =?utf-8?B?VEpLenN2ZEZVenQxdHBjODlQQU1rNXREaS9Jam1rOEE2TTBHTHZhYkZONVNX?=
- =?utf-8?B?RVdFbTVrc09mSHIwVDY1TS8wQlhYdTNCWDh3YitYTzVIQVhHTWN0bHZWbmlG?=
- =?utf-8?B?amkyWFNuQm9SaHQrZEMxTjdMUG11U3htODJVTHpUM1M2WVl1bXNNb2U3Ykow?=
- =?utf-8?B?dHJtVzJXdGJOR2Q4UkNjZmdweEVrWjVMa0w2WmMyMVlzQ29kYTA4NWpZYWFm?=
- =?utf-8?B?Z0ozak14LzRUVXJNbVVqMnV5Qm9hTUhGQWJaeS9mM1FkU2NzQUtWcUJzR0p5?=
- =?utf-8?B?QVVtc2s3UC9keTJFTXZJRzJ2dHVySGcvc2V6RjMvU3VJUnMvRnBMbk9GVFBr?=
- =?utf-8?B?QmRxUTF5dmYzVGx3OFJQVVYvRXZ0K3NVejMrbzVUQWZZNTk1UnptUzlqcW5D?=
- =?utf-8?B?aGhiaFF3TERiOGszdmdWYmZhUlhMMVFGeHpFb0dqeTRyK3QxaTA2L1RQSGY2?=
- =?utf-8?B?d1loSlhHejZRcEdCMUxjV09iM0NubCs1VFQ0em9ZZHkvZXdDeFpFaDUyVklQ?=
- =?utf-8?B?Q0lyek9mczRBU0pHTVhBdUdEWTRLZFc5TUNycjl1WWptRmVlQnBkTlR3L25s?=
- =?utf-8?B?a3hFM1ROYWl0OE9XQjM3aXFyK3BkV2pkS1pSWkgzOFNveml5RmYvNEI1TUZU?=
- =?utf-8?B?dlNyZUc3emZtL1BDTnVDeWRVR0N2cmd2eUFsSFBpOGFvVVZNdVZjelU5a21V?=
- =?utf-8?B?RHpjTm9vSEdmeGNaQXZIZ2c0UnNJR25mZFF0djZRWThJaExsUWczV01Mdlhq?=
- =?utf-8?B?RXB0U2pOL1lvMjBpTnJtRlNpV2c0Vkx5N1g1M05mbjgvWm9ib1NvU2VjbEkx?=
- =?utf-8?B?WjJqWFhZUzRMdVEySnBCNnVmeVR5L0xBQ1JhdWVOMTlmVjZ2aU0vRlE4RWw2?=
- =?utf-8?B?MGVaa21XQnNXT2JacEc2REhvV1NJa1JXbmZlTlZZQTNGSkdPdDFDK1g1L0Rj?=
- =?utf-8?B?REh3RVdIRmVPd1pSdWUyY2M1cTQvUzUxeUlQU21zc2dQUTJtUytKMno0Ymdy?=
- =?utf-8?B?V09WSWUyYXNIcHZiTFd4UzV0NmtoQVMvNTBPdkduS0syNmd5VFZXakxnOFVk?=
- =?utf-8?B?SEYxRkRsUm5mdS9NYnBFMm1zQ2JWSEdKYnNZcGp5eGxUWjNNZ2JoMit2MzJ5?=
- =?utf-8?B?aUJMSmFCNjVqSmYwY2J2Y2FrTHhCci91RGVLeGpFM2hDc3FiWTNIL2FyZC9Q?=
- =?utf-8?B?UU9Mb0d1OGxVaExVUUYrc0dZZWYyNnFOc3RHMTNzdXBZU2JYcTN3MWRyQjZu?=
- =?utf-8?B?THN3QnJDM3g3MnlSVXBsanpRUEdpTHdscURxK2puR3U0ZFJtVndUaEdHcDIr?=
- =?utf-8?B?MW43Sm94K29GMzVjenRTNUdXY29oSk1ZM0lLaFFXQXhzMVd6R3d0TXNUNGNH?=
- =?utf-8?B?ckwxekFOZEpLRUtoRlpYblpEakpjaUYwVXErcEpzek5CbVJuRzZEc0pMUFE3?=
- =?utf-8?B?aGk4V0x5VXJNOUZlKyt3cGQ1bGhnZ1N2emhadXo1WHdkNHVydXhrQzd3eU5G?=
- =?utf-8?B?SzJJaUptU2hpTE9xc0xXdnplN1pKemVDSUtmNFp5N0FEbUxIWUdOYUdKYkdU?=
- =?utf-8?B?bnEwT2kzdnVibVNyVEx3dHpMUnNDQ3dZVWJwWmlZK2lMYWVUL04yUmJZd1VC?=
- =?utf-8?B?cDlCdENRdTBGb1Y4eUoydUpQUmN3dVRGWU1HNFdlaCtSSDdYOG0rOTdrRmxr?=
- =?utf-8?B?YlVSa3JlakVrUTQrZ2dnNno1YmJLZDliNUplV0wwSWFReThwbmx6eTBxbkZt?=
- =?utf-8?B?Ty9Od0VxZkpmRmp1cWYvcW1QMnBLazJLZE5oTmM5d2diYmpQN0hWck40aURE?=
- =?utf-8?B?S2FWY282b0FYSklaOVowZDNOcmZpdCt6bmZWdjNGK2svbVpHYyt2M0t5VHFD?=
- =?utf-8?B?VWpKSGFxNUNvYXhiNEl5dnp6Q1o1M28xUFBNa2xvSVpSRGh4UG5UeDVYZ0Nl?=
- =?utf-8?B?YzhxaFh6S2JVeUV2YXJYVkdQMHRPNGtqckMrVG1ZTmtXSkhLYjF3dz09?=
+	=?utf-8?B?bllybE9yUDV5cE1hUmFLUWZPTmw1THJKZGNxdmtjeStGekt1S0VIWFhTZ3Vh?=
+ =?utf-8?B?bUhRc0NBb1ZYZHV3dGQrbWNLZ0Z2L05jQVJlUitLdGI4RmRIUVEwMEpwSXdz?=
+ =?utf-8?B?WjN2c0hzT1BrdC9BQlVXUnZkYkJpOXVsdFROSnV5ZHV1NWNOUkF5ekYwZzQv?=
+ =?utf-8?B?Zi9vOGovQTlwckVZM2NWbUNBdEMrM2xGSm1QYVVLc1Y3VGdORzdad0lDRSt3?=
+ =?utf-8?B?YlcraExLbEppTnE2dDY0RjJxaTczdWllY1pPM2s1ZmthUDQ5cllwUDVvK0ZE?=
+ =?utf-8?B?KzhOR2NIQjZIVmtpUS9OU2JDa2xCVisyYzAvV3RHSGl4QzBOamFJeUgyY2k2?=
+ =?utf-8?B?eGZmWW52aFVyc0ZoTGNCekM3RC9jaklmbnRCczZhTzJYMjFhV0tldXdPb0Nl?=
+ =?utf-8?B?VUg3eXpyRWY3MUdNVkxWS28rcDczT1ZuckJLT3hZVTBHZVJPTHRqRVJBd3FX?=
+ =?utf-8?B?ZXRFKzJ3TVp0T2FsMlk5ZzV0MXAwdk82bUlROTc0R0w5VWxGWmJ0Qk9aeWFl?=
+ =?utf-8?B?TitMQWpCRnJkZ2NLc2NQY1Q3UkdYWW5McHBneEFqNnc0YVQ2bkRYbTc0c3dJ?=
+ =?utf-8?B?RFJQUkdsM1RYRkhPT2IzU2xFdHVmd2Y1YkFJbkRPTG43RVoxTTZQenNvekNs?=
+ =?utf-8?B?TDRmNVhISWh3MEo3blJNWC8vUnpCdFEwVEFpNjBXV0cxREZCTHNMT3hpTVps?=
+ =?utf-8?B?WmZycTc0WHZmV2VZWEJMY3JlQTJ2OVdESkhXSjREWmtIdWgrSmJaVGt2ejB1?=
+ =?utf-8?B?QTc0ZGdPdm1HZExweVc2UWVRMUMwNEIwMWhCSjFPUW9CTDE1LzFFMHdiVUd6?=
+ =?utf-8?B?Q29YYkJKbk4rYWtRR3o1azlsL3VGQy8rWlE5MlVRaVhnM09sWGRDandVeGt2?=
+ =?utf-8?B?RjBlblJzL1N6WUdZYldNckdOZnNmbzR6aEhXZHZQQmgxbkMrR3FIclVodHBr?=
+ =?utf-8?B?OGROWTk0YmhzeGNIdW9KbFFXb25hVlZwaTNQS0gweWNtNUFnV0ZUemlSdmJL?=
+ =?utf-8?B?bkQybTRjSHpRd0R0Q1B3VllOeFN4VzNsVFZSTktvSUJaQzVUclY4czBkUUg2?=
+ =?utf-8?B?UkRQMGhHSWFRaUdwQXFmS3BzUlh6T2g1Rm1tYVluT3k2Y0R6eGp1RlZOWWR6?=
+ =?utf-8?B?R21XWEFoMWlubTN4b0djWk5Edk1IU29wKzNpVE8vSkx5V3M1UmJOMUhLK0tG?=
+ =?utf-8?B?NkFKdjB0cFUwODIvWlJKNnBiYkczYWYxN2dZZHdQYjQ4Y2cvUlpPWW03WTYx?=
+ =?utf-8?B?V2lTLzl5Z1BSbk5wWEkxZ2lIVURTNXpnbWRJYkpEZERnR0h1amttcDZ1Y29U?=
+ =?utf-8?B?cy82TlZoV1lzS0dQdkxXd2FuMFcvZFd6a2FSQTMveDV2UmRmS0NqOW5rc0Rr?=
+ =?utf-8?B?YStUaXFaZWFaTUtER1hnYmVhbnBaZVF4T2RYWGxKV1h5dGY4cko1aXMvOWNS?=
+ =?utf-8?B?dk5xWjJmOG5LL2hMK2NoZG84QVdsNmJBZ2I0b0NPRGhzRkxCM0l3Z0huUkFn?=
+ =?utf-8?B?QTBjelZndW10bkFBMzh5TDF3MlV1OFdwdXh4RVhJM3JDZmN0N0NPRjB0eU5Y?=
+ =?utf-8?B?MDFHdVhYaUZ4cUl3b3dWK3NadFNJRmJIa0VPa0ZmUE5WS1dYcStIaXd3Zm5J?=
+ =?utf-8?B?L2pDaC9wRmRXbnRhUDJoNWhLMGJDWnF5c1BXOGVYTzhNcVN5UXNvUldkTU45?=
+ =?utf-8?B?dDlxNVc3TDdDRWxCTEY1ZDFOZ2VBVGtLeG1jSGh2N09LL243dXNpLzRZQXNz?=
+ =?utf-8?B?MVh1bHNydlhIL1hPV1BSbitGUlNHeWR6bklueHNZUUdhaFpOMXo3ZENRWkZ4?=
+ =?utf-8?B?SERrL3g4ZUNLMWZodmJwOXN0dUhrNkxreFo4d3QrZXpCeFJVY0hrTkdEVVUr?=
+ =?utf-8?B?ZDh1Qmt5RFNiQjNuK3QwV3FSYjd6Q3FGNkRoSHZGY3dwellGRktOR21yR3JV?=
+ =?utf-8?B?c2RpU3FkeHpTZ2NneXJYN3oxSDBKTWU3TkhjK2NXVjdUNjRqS01POXRaZjNY?=
+ =?utf-8?B?MG5nY0l0TW9tUDA0RUtVQXNpUXRRMjA1TlhWb1FiaGFONGUyTGVFYXdqY09y?=
+ =?utf-8?B?UlR3NCszNUpJQVEyNVFRU1hWa0poL1hybm5hc2xWZjhqaENjT2oyZVhMdVIw?=
+ =?utf-8?B?L2ovRVp6Wks5QWhIZnhYMGFFSlFrYWxJR1VHOHpGMUtmWXFQRitNMEJUYklO?=
+ =?utf-8?B?eGtLNWRheVIzbE5zTjJwbU1scWdWRjdCcWNOcTVmRHkxU3NCcnRWNjZGYUJp?=
+ =?utf-8?B?UEViVnFDTGZvZ1lvK1preGdsL1BxMWRKVkI3TjJGV3F6dkwycjV6TThZU3pm?=
+ =?utf-8?Q?H52r4QsXtvZDdvhezj?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ec992706-b92b-4d9d-698f-08df578d5a86
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0fddd6ce-21a8-4b48-1278-08df578d60df
 X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:47:53.2616
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:48:03.8267
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: u3D7g3CSizGWnOKtLqE1OXHnN9cFmbznUnlrC7FBA6zgSbiePOPxoR4gHggoHwr3nNA4WL5x2udWFX499f8KOA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: /9j3XUfTODZQLT6mTsyg8T8NWZ4R/QkPUs8PQBZdFkRLHOuDIJ6KHFsf7OUA300QIq1xWvwCwcqhr31EmU9pbg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7302
-X-purgate-ID: tlsNG-d62444/1796996878-4FB4E5FD-E8F701A8/0/0
+X-purgate-ID: tlsNG-d62444/1796996893-BC4E75FD-42CEF645/0/0
 X-purgate-type: clean
-X-purgate-size: 9025
+X-purgate-size: 18067
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+A guest's access to the configuration space of a device is split by
+vpci_read() and vpci_write() between the registers that the access
+touches and the hardware.  The offset, the size and the written value of
+the access are the guest's.  tools/tests/vpci tests this with a fixed set
+of registers and accesses.
 
-OSS Verify (https://github.com/theorem-labs/oss-verify) proves statements
-about the fuzzing harnesses of a project, for example that no input makes
-a harness crash or fail one of its checks, and reports what it finds to
-the project in private.  It builds each harness as a static riscv64
-program.  Of what tools/fuzz has today it can build neither the harness
-of the x86 emulator, which executes instructions on an x86 host, nor the
-libelf one, whose header does not build for riscv64.
+Add a fuzzing harness that takes from its input which registers to add
+and remove, and which accesses to make.  A model of the registers gives
+the value that each read must return, the value that each write handler
+must get (with the read-only, write-1-to-clear and reserved bits of the
+register taken into account), and which handlers an access must call, in
+ascending order and once each.  The harness also checks which registers
+vpci_add_register_mask() refuses and what vpci_remove_registers()
+removes.
 
-This series adds four harnesses that are plain C and build on any host,
-and the files that OSS Verify builds them with.
+The harness is built on emul.h of the unit test, in which the hardware
+reads as all ones and ignores writes.  It is built a second time with
+-DALLOCATION_FAILURE, for a fuzzing driver that makes allocations fail.
 
-The harnesses could live in the OSS Verify repository, next to Xen's
-enrollment there.  But they use internal interfaces: the headers of the
-unit tests in tools/tests, and the private header of the emulator.  Out
-of the tree they would stop building, without notice, each time one of
-those changes.  In the tree they are built with the tools, so such a
-change shows in the build, and the fix can go in with it.
-
-The enrollment itself (the repository and branch to build, the contact
-address, the report preferences and the example inputs) is a directory
-of the OSS Verify repository, and is not part of this series.  The
-OSS-Fuzz build (tools/fuzz/oss-fuzz/build.sh) is not changed.
-
-I expect last patch to be controversial: it adds a set of "mutants" that
-change the Xen code to introduce errors and ensure the fuzzer catches
-them.  Those patches are checked when building tools/fuzz (which happen
-as part of regular tools build).  This means that changes to the code
-being fuzzed might require adjustments to the mutant patches.
-
-Thanks, Roger.
-
-Roger Pau Monne (6):
-  x86emul: move two definitions that the decoder uses to util.c
-  tools/fuzz: add a harness for rangesets
-  tools/fuzz: add a harness for vPCI
-  tools/fuzz: add a harness for PDX compression
-  tools/fuzz: add a harness for the x86 instruction decoder
-  tools/fuzz: add the build files for OSS Verify
-
- MAINTAINERS                                   |   2 +
- tools/fuzz/Makefile                           |   5 +
- tools/fuzz/README.oss-verify                  |  87 +++
- tools/fuzz/oss-verify/Dockerfile              |  16 +
- tools/fuzz/oss-verify/Makefile                |  40 ++
- tools/fuzz/oss-verify/build.sh                | 116 ++++
- tools/fuzz/oss-verify/mutants/pdx-01.patch    |  17 +
- tools/fuzz/oss-verify/mutants/pdx-02.patch    |  15 +
- tools/fuzz/oss-verify/mutants/pdx-03.patch    |  16 +
- tools/fuzz/oss-verify/mutants/pdx-04.patch    |  16 +
- tools/fuzz/oss-verify/mutants/pdx-05.patch    |  17 +
- tools/fuzz/oss-verify/mutants/pdx-06.patch    |  17 +
- tools/fuzz/oss-verify/mutants/pdx-07.patch    |  13 +
- tools/fuzz/oss-verify/mutants/pdx-08.patch    |  18 +
- tools/fuzz/oss-verify/mutants/pdx-09.patch    |  14 +
- tools/fuzz/oss-verify/mutants/pdx-10.patch    |  17 +
- tools/fuzz/oss-verify/mutants/pdx-11.patch    |  16 +
- tools/fuzz/oss-verify/mutants/pdx-12.patch    |  18 +
- tools/fuzz/oss-verify/mutants/pdx-13.patch    |  17 +
- tools/fuzz/oss-verify/mutants/pdx-14.patch    |  17 +
- tools/fuzz/oss-verify/mutants/pdx-15.patch    |  17 +
- .../fuzz/oss-verify/mutants/rangeset-01.patch |  16 +
- .../fuzz/oss-verify/mutants/rangeset-02.patch |  15 +
- .../fuzz/oss-verify/mutants/rangeset-03.patch |  16 +
- .../fuzz/oss-verify/mutants/rangeset-04.patch |  17 +
- .../fuzz/oss-verify/mutants/rangeset-05.patch |  14 +
- .../fuzz/oss-verify/mutants/rangeset-06.patch |  16 +
- .../fuzz/oss-verify/mutants/rangeset-07.patch |  14 +
- .../fuzz/oss-verify/mutants/rangeset-08.patch |  17 +
- .../fuzz/oss-verify/mutants/rangeset-09.patch |  15 +
- .../fuzz/oss-verify/mutants/rangeset-10.patch |  16 +
- .../fuzz/oss-verify/mutants/rangeset-11.patch |  16 +
- .../fuzz/oss-verify/mutants/rangeset-12.patch |  16 +
- .../fuzz/oss-verify/mutants/rangeset-13.patch |  16 +
- tools/fuzz/oss-verify/mutants/vpci-01.patch   |  15 +
- tools/fuzz/oss-verify/mutants/vpci-02.patch   |  18 +
- tools/fuzz/oss-verify/mutants/vpci-03.patch   |  15 +
- tools/fuzz/oss-verify/mutants/vpci-04.patch   |  17 +
- tools/fuzz/oss-verify/mutants/vpci-05.patch   |  17 +
- tools/fuzz/oss-verify/mutants/vpci-06.patch   |  18 +
- tools/fuzz/oss-verify/mutants/vpci-07.patch   |  15 +
- .../oss-verify/mutants/x86-decode-01.patch    |  18 +
- .../oss-verify/mutants/x86-decode-02.patch    |  17 +
- .../oss-verify/mutants/x86-decode-03.patch    |  16 +
- tools/fuzz/pdx/.gitignore                     |   2 +
- tools/fuzz/pdx/Makefile                       |  43 ++
- tools/fuzz/pdx/pdx-fuzzer.c                   | 207 +++++++
- tools/fuzz/rangeset/.gitignore                |   4 +
- tools/fuzz/rangeset/Makefile                  |  48 ++
- tools/fuzz/rangeset/rangeset-fuzzer.c         | 521 ++++++++++++++++++
- tools/fuzz/vpci/.gitignore                    |   5 +
- tools/fuzz/vpci/Makefile                      |  50 ++
- tools/fuzz/vpci/vpci-fuzzer.c                 | 430 +++++++++++++++
- tools/fuzz/x86_instruction_decoder/.gitignore |   2 +
- tools/fuzz/x86_instruction_decoder/Makefile   |  51 ++
- .../x86_instruction_decoder/fuzz-decode.c     | 148 +++++
- .../x86_instruction_decoder/x86-emulate.h     |  64 +++
- tools/fuzz/x86_instruction_emulator/Makefile  |   2 +-
- xen/arch/x86/x86_emulate/util.c               |  32 ++
- xen/arch/x86/x86_emulate/x86_emulate.c        |  32 --
- 60 files changed, 2489 insertions(+), 33 deletions(-)
- create mode 100644 tools/fuzz/README.oss-verify
- create mode 100644 tools/fuzz/oss-verify/Dockerfile
- create mode 100644 tools/fuzz/oss-verify/Makefile
- create mode 100755 tools/fuzz/oss-verify/build.sh
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-01.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-02.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-03.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-04.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-05.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-06.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-07.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-08.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-09.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-10.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-11.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-12.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-13.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-14.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/pdx-15.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-01.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-02.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-03.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-04.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-05.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-06.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-07.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-08.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-09.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-10.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-11.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-12.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/rangeset-13.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/vpci-01.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/vpci-02.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/vpci-03.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/vpci-04.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/vpci-05.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/vpci-06.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/vpci-07.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/x86-decode-01.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/x86-decode-02.patch
- create mode 100644 tools/fuzz/oss-verify/mutants/x86-decode-03.patch
- create mode 100644 tools/fuzz/pdx/.gitignore
- create mode 100644 tools/fuzz/pdx/Makefile
- create mode 100644 tools/fuzz/pdx/pdx-fuzzer.c
- create mode 100644 tools/fuzz/rangeset/.gitignore
- create mode 100644 tools/fuzz/rangeset/Makefile
- create mode 100644 tools/fuzz/rangeset/rangeset-fuzzer.c
+Signed-off-by: Roger Pau Monné <roger.pau@amd.com>
+---
+ MAINTAINERS                   |   1 +
+ tools/fuzz/Makefile           |   1 +
+ tools/fuzz/vpci/.gitignore    |   5 +
+ tools/fuzz/vpci/Makefile      |  50 ++++
+ tools/fuzz/vpci/vpci-fuzzer.c | 430 ++++++++++++++++++++++++++++++++++
+ 5 files changed, 487 insertions(+)
  create mode 100644 tools/fuzz/vpci/.gitignore
  create mode 100644 tools/fuzz/vpci/Makefile
  create mode 100644 tools/fuzz/vpci/vpci-fuzzer.c
- create mode 100644 tools/fuzz/x86_instruction_decoder/.gitignore
- create mode 100644 tools/fuzz/x86_instruction_decoder/Makefile
- create mode 100644 tools/fuzz/x86_instruction_decoder/fuzz-decode.c
- create mode 100644 tools/fuzz/x86_instruction_decoder/x86-emulate.h
 
-
-base-commit: f0afc445e94540f0ebc60905225b11b28da822c6
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 1def82242c..7ba67f871c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -612,6 +612,7 @@ VPCI
+ M:	Roger Pau Monné <roger.pau@amd.com>
+ R:	Stewart Hildebrand <stewart.hildebrand@amd.com>
+ S:	Supported
++F:	tools/fuzz/vpci/
+ F:	tools/tests/vpci/
+ F:	xen/drivers/vpci/
+ F:	xen/include/xen/vpci.h
+diff --git a/tools/fuzz/Makefile b/tools/fuzz/Makefile
+index ed960fc310..3b1148a874 100644
+--- a/tools/fuzz/Makefile
++++ b/tools/fuzz/Makefile
+@@ -4,6 +4,7 @@ include $(XEN_ROOT)/tools/Rules.mk
+ SUBDIRS-y :=
+ SUBDIRS-y += libelf
+ SUBDIRS-y += rangeset
++SUBDIRS-y += vpci
+ SUBDIRS-y += x86_instruction_emulator
+ 
+ SUBDIRS-$(CONFIG_X86_64) += cpu-policy
+diff --git a/tools/fuzz/vpci/.gitignore b/tools/fuzz/vpci/.gitignore
+new file mode 100644
+index 0000000000..df8d75a85a
+--- /dev/null
++++ b/tools/fuzz/vpci/.gitignore
+@@ -0,0 +1,5 @@
++/libfuzzer-harness
++/list.h
++/private.h
++/vpci.c
++/vpci.h
+diff --git a/tools/fuzz/vpci/Makefile b/tools/fuzz/vpci/Makefile
+new file mode 100644
+index 0000000000..d28f2ef344
+--- /dev/null
++++ b/tools/fuzz/vpci/Makefile
+@@ -0,0 +1,50 @@
++XEN_ROOT = $(CURDIR)/../../..
++include $(XEN_ROOT)/tools/Rules.mk
++
++# The harness is built on the environment of the vPCI unit test.
++UNIT_TEST := $(XEN_ROOT)/tools/tests/vpci
++
++OBJS := vpci.o vpci-fuzzer.o vpci-fuzzer-allocfail.o
++
++.PHONY: all
++all: $(OBJS)
++
++.PHONY: clean
++clean:
++	$(RM) -- *.o $(DEPS_RM) libfuzzer-harness list.h private.h vpci.h vpci.c
++
++.PHONY: distclean
++distclean: clean
++	$(RM) -- *~
++
++.PHONY: install
++install: all
++
++.PHONY: uninstall
++
++vpci.c: $(XEN_ROOT)/xen/drivers/vpci/vpci.c
++	sed -e '/#include/d' <$< >$@
++
++private.h: %.h: $(XEN_ROOT)/xen/drivers/vpci/%.h
++	sed -e '/#include/d' <$< >$@
++
++list.h vpci.h: %.h: $(XEN_ROOT)/xen/include/xen/%.h
++	sed -e '/#include/d' <$< >$@
++
++CFLAGS += $(APPEND_CFLAGS)
++CFLAGS += $(CFLAGS_xeninclude)
++CFLAGS += -iquote $(UNIT_TEST) -iquote $(CURDIR)
++
++$(OBJS): list.h private.h vpci.h
++
++# As the unit test, vpci.c gets its environment from emul.h.
++vpci.o: CFLAGS += -include emul.h
++
++# The same harness for a fuzzing driver that makes allocations fail.
++vpci-fuzzer-allocfail.o: vpci-fuzzer.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) -DALLOCATION_FAILURE -c -o $@ $<
++
++libfuzzer-harness: vpci-fuzzer.o vpci.o
++	$(CC) $(CFLAGS) $(LIB_FUZZING_ENGINE) -fsanitize=fuzzer $^ -o $@
++
++-include $(DEPS_INCLUDE)
+diff --git a/tools/fuzz/vpci/vpci-fuzzer.c b/tools/fuzz/vpci/vpci-fuzzer.c
+new file mode 100644
+index 0000000000..449ad03db2
+--- /dev/null
++++ b/tools/fuzz/vpci/vpci-fuzzer.c
+@@ -0,0 +1,430 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Fuzzing harness for the register dispatch of vPCI (xen/drivers/vpci/vpci.c),
++ * against a model.
++ *
++ * vPCI emulates the configuration space of a PCI device.  The code that
++ * handles a part of it (the header, MSI, MSI-X, ...) registers the registers
++ * it emulates, each with an offset, a size of 1, 2 or 4 bytes, a read and a
++ * write handler and four bit masks.  A guest access of 1, 2 or 4 bytes at any
++ * offset is then split between the registers it touches and the hardware
++ * (vpci_read() and vpci_write(), which the I/O handlers of each architecture
++ * call once they have checked that the access is 1, 2 or 4 bytes long and
++ * lies in the configuration space).  The offset, the size and the written
++ * data of an access are the guest's; the set of registers is Xen's.
++ *
++ * The input is a small program: each group of eight bytes adds a register,
++ * removes the registers of a range, or reads or writes the configuration
++ * space.  The model keeps the registers and their values.  Built on the
++ * header of the unit test (tools/tests/vpci/emul.h), in which the hardware
++ * reads as all ones and ignores writes.
++ *
++ * Built a second time with -DALLOCATION_FAILURE, for a fuzzing driver that
++ * makes allocations fail: there the allocation of a register can fail.
++ *
++ * Copyright (C) 2026 Advanced Micro Devices, Inc.
++ */
++#include <string.h>
++
++#include "emul.h"
++
++int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size);
++
++#define MAX_REGS   32
++#define MAX_CALLS  256
++#define CFG_SIZE   PCI_CFG_SPACE_EXP_SIZE
++
++struct reg {
++    bool used, has_read, has_write;
++    unsigned int offset, size;
++    uint32_t val;
++    uint32_t ro, rw1c, rsvdp, rsvdz;
++    /* What the handlers saw during the access that is being checked. */
++    unsigned int reads, writes;
++    uint32_t written;
++};
++
++static struct reg regs[MAX_REGS];
++
++/* The device, the domain and the vCPU that emul.h asks its user to define. */
++static struct vpci vpci;
++static struct domain dom;
++const struct pci_dev test_pdev = { .vpci = &vpci };
++static const struct vcpu vcpu = { .domain = &dom };
++const struct vcpu *current = &vcpu;
++
++/* The offset of the register that an access visited last, or -1. */
++static int last_offset;
++
++static uint32_t size_mask(unsigned int size)
++{
++    return 0xffffffffU >> (32 - 8 * size);
++}
++
++static void visit(const struct reg *r, unsigned int reg)
++{
++    /*
++     * A handler is called for its own register, and an access visits the
++     * registers it touches in ascending order, each one once.
++     */
++    if ( reg != r->offset || (int)reg < last_offset )
++        abort();
++    last_offset = reg;
++}
++
++static uint32_t cf_check read_handler(const struct pci_dev *pdev,
++                                      unsigned int reg, void *data)
++{
++    struct reg *r = data;
++
++    visit(r, reg);
++    r->reads++;
++
++    return r->val;
++}
++
++static void cf_check write_handler(const struct pci_dev *pdev,
++                                   unsigned int reg, uint32_t val, void *data)
++{
++    struct reg *r = data;
++
++    visit(r, reg);
++    r->writes++;
++    r->written = val;
++}
++
++/* The register that holds the byte at offset, or NULL. */
++static struct reg *reg_at(unsigned int offset)
++{
++    unsigned int i;
++
++    for ( i = 0; i < MAX_REGS; i++ )
++        if ( regs[i].used && offset >= regs[i].offset &&
++             offset < regs[i].offset + regs[i].size )
++            return &regs[i];
++
++    return NULL;
++}
++
++/*
++ * What a guest reads from a register: the value of its read handler (all
++ * ones without one), with the reserved bits as zero.
++ */
++static uint32_t read_value(const struct reg *r)
++{
++    return (r->has_read ? r->val : ~0U) & ~(r->rsvdp | r->rsvdz);
++}
++
++static void start_access(void)
++{
++    unsigned int i;
++
++    for ( i = 0; i < MAX_REGS; i++ )
++        regs[i].reads = regs[i].writes = 0;
++    last_offset = -1;
++}
++
++static void do_read(unsigned int offset, unsigned int len)
++{
++    const pci_sbdf_t sbdf = {};
++    uint32_t got, want = 0;
++    unsigned int i;
++
++    /* The caller of vpci_read() refuses an access past the end. */
++    if ( offset + len > CFG_SIZE )
++        return;
++
++    start_access();
++    got = vpci_read(sbdf, offset, len);
++
++    for ( i = 0; i < len; i++ )
++    {
++        const struct reg *r = reg_at(offset + i);
++        uint32_t byte = r ? read_value(r) >> (8 * (offset + i - r->offset))
++                          : 0xff;
++
++        want |= (byte & 0xff) << (8 * i);
++    }
++
++    /*
++     * Each byte that is read comes from the register that holds it, at its
++     * place in that register, and from the hardware (all ones here) where no
++     * register is.
++     */
++    if ( got != want )
++        abort();
++
++    for ( i = 0; i < MAX_REGS; i++ )
++    {
++        const struct reg *r = &regs[i];
++        bool touched = r->used && r->offset < offset + len &&
++                       offset < r->offset + r->size;
++
++        /*
++         * A read calls the read handler of each register it touches once,
++         * and no other handler.
++         */
++        if ( r->reads != (touched && r->has_read) || r->writes )
++            abort();
++    }
++}
++
++static void do_write(unsigned int offset, unsigned int len, uint32_t data)
++{
++    const pci_sbdf_t sbdf = {};
++    unsigned int i;
++
++    /* The caller of vpci_write() refuses an access past the end. */
++    if ( offset + len > CFG_SIZE )
++        return;
++
++    start_access();
++    vpci_write(sbdf, offset, len, data);
++
++    for ( i = 0; i < MAX_REGS; i++ )
++    {
++        struct reg *r = &regs[i];
++        bool touched = r->used && r->offset < offset + len &&
++                       offset < r->offset + r->size;
++        uint32_t cur, want, preserved;
++        unsigned int b;
++
++        if ( !touched )
++        {
++            /*
++             * A write calls no handler of a register it does not touch.
++             */
++            if ( r->reads || r->writes )
++                abort();
++            continue;
++        }
++
++        /*
++         * The value that the write handler gets.  The bytes of the register
++         * that the access does not cover keep what the register reads as,
++         * but with the write-1-to-clear bits as zero, so that they are not
++         * cleared.  The covered bytes come from the guest.  Then the
++         * read-only and the reserved-and-preserved bits get the current
++         * value, and the reserved-and-zero bits are zero.
++         */
++        cur = (r->has_read ? r->val : ~0U) & ~r->rw1c;
++        want = cur;
++        for ( b = 0; b < r->size; b++ )
++        {
++            unsigned int at = r->offset + b;
++
++            if ( at >= offset && at < offset + len )
++            {
++                want &= ~(0xffU << (8 * b));
++                want |= ((data >> (8 * (at - offset))) & 0xff) << (8 * b);
++            }
++        }
++        preserved = r->ro | r->rsvdp;
++        want &= ~(preserved | r->rsvdz);
++        want |= cur & preserved;
++        want &= size_mask(r->size);
++
++        /*
++         * A write calls the write handler of each register it touches once,
++         * with that value, and reads the register at most once.
++         */
++        if ( r->reads > r->has_read ||
++             r->writes != r->has_write ||
++             (r->has_write && r->written != want) )
++            abort();
++
++        if ( r->has_write )
++            r->val = want;
++    }
++}
++
++/* Read each byte from start to end back, one at a time. */
++static void read_back(unsigned int start, unsigned int end)
++{
++    unsigned int at;
++
++    for ( at = start; at < end && at < CFG_SIZE; at++ )
++        do_read(at, 1);
++}
++
++/* The sizes of a register that is added: valid and invalid ones. */
++static const unsigned int sizes[8] = { 1, 2, 4, 1, 2, 4, 3, 8 };
++
++/* The four masks of a register, valid and invalid sets alike. */
++static const uint32_t masks[8][4] = {
++    /* ro,        rw1c,       rsvdp,      rsvdz */
++    { 0,          0,          0,          0          },
++    { 0x000000f0, 0,          0,          0          },
++    { 0,          0x0000000f, 0,          0          },
++    { 0,          0,          0x0000ff00, 0          },
++    { 0,          0,          0,          0x00ff0000 },
++    { 0x0000000f, 0x000000f0, 0x00000f00, 0x0000f000 },
++    { 0x000000ff, 0x0000000f, 0,          0          },
++    { 0,          0,          0x000000f0, 0x000000f0 },
++};
++
++static void do_add(unsigned int offset, uint8_t how, uint32_t val)
++{
++    struct reg r = {
++        .used = true,
++        .has_read = how & 0x08,
++        .has_write = how & 0x10,
++        .offset = offset,
++        .size = sizes[how & 7],
++        .ro = masks[how >> 5][0],
++        .rw1c = masks[how >> 5][1],
++        .rsvdp = masks[how >> 5][2],
++        .rsvdz = masks[how >> 5][3],
++    };
++    uint32_t all = r.ro | r.rw1c | r.rsvdp | r.rsvdz;
++    bool valid, overlap = false;
++    unsigned int i, slot = MAX_REGS;
++    int rc, want;
++
++    for ( i = 0; i < MAX_REGS; i++ )
++    {
++        if ( !regs[i].used )
++            slot = i;
++        else if ( r.offset < regs[i].offset + regs[i].size &&
++                  regs[i].offset < r.offset + r.size )
++            overlap = true;
++    }
++    if ( slot == MAX_REGS )
++        return;
++
++    /*
++     * A register has a size of 1, 2 or 4 bytes, lies in the configuration
++     * space at a multiple of its size, has a handler, and has masks which
++     * share no bit and have no bit outside the register.
++     */
++    valid = (r.size == 1 || r.size == 2 || r.size == 4) &&
++            r.offset < CFG_SIZE && !(r.offset % r.size) &&
++            (r.has_read || r.has_write) &&
++            (r.ro & r.rw1c) == 0 && (r.ro & r.rsvdp) == 0 &&
++            (r.ro & r.rsvdz) == 0 && (r.rw1c & r.rsvdp) == 0 &&
++            (r.rw1c & r.rsvdz) == 0 && (r.rsvdp & r.rsvdz) == 0 &&
++            (r.size == 4 || !(all >> (8 * r.size)));
++    if ( valid )
++        r.val = val & size_mask(r.size);
++
++    want = !valid ? -EINVAL : overlap ? -EEXIST : 0;
++    rc = vpci_add_register_mask(&vpci, r.has_read ? read_handler : NULL,
++                                r.has_write ? write_handler : NULL,
++                                r.offset, r.size, &regs[slot], r.ro, r.rw1c,
++                                r.rsvdp, r.rsvdz);
++#ifdef ALLOCATION_FAILURE
++    /* Expected with -DALLOCATION_FAILURE only: no memory for it. */
++    if ( valid && rc == -ENOMEM )
++        want = -ENOMEM;
++#endif
++
++    /*
++     * An invalid register is refused with -EINVAL, one that shares a byte
++     * with a register that is there with -EEXIST, and each other one is
++     * added.
++     */
++    if ( rc != want )
++        abort();
++
++    if ( rc == 0 )
++        regs[slot] = r;
++
++    /* A refused register changes nothing: the bytes read as before. */
++    if ( r.offset < CFG_SIZE )
++        read_back(r.offset, r.offset + 4);
++}
++
++static void do_remove(unsigned int start, unsigned int size)
++{
++    unsigned int end = start + size, at = 0, i;
++    int want = 0, rc;
++
++    /*
++     * Each register that lies inside the range is removed, in ascending
++     * order, up to the first one that is only partly inside: that one stops
++     * the call with -ERANGE.
++     */
++    for ( ; ; )
++    {
++        struct reg *next = NULL;
++
++        for ( i = 0; i < MAX_REGS; i++ )
++            if ( regs[i].used && regs[i].offset >= at &&
++                 (!next || regs[i].offset < next->offset) )
++                next = &regs[i];
++        if ( !next || next->offset >= end )
++            break;
++        at = next->offset + next->size;
++        if ( at <= start )
++            continue;
++        if ( next->offset < start || at > end )
++        {
++            want = -ERANGE;
++            break;
++        }
++        next->used = false;
++    }
++
++    rc = vpci_remove_registers(&vpci, start, size);
++
++    if ( rc != want )
++        abort();
++
++    /*
++     * The removed registers are gone and the others are still there: the
++     * bytes around the range read as the model says.
++     */
++    read_back(start < 4 ? 0 : start - 4, end + 4);
++}
++
++int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
++{
++    unsigned int calls;
++
++    INIT_LIST_HEAD(&vpci.handlers);
++    spin_lock_init(&vpci.lock);
++    memset(regs, 0, sizeof(regs));
++
++    for ( calls = 0; size >= 8 && calls < MAX_CALLS;
++          calls++, data += 8, size -= 8 )
++    {
++        /* A few offsets past the end of the configuration space, too. */
++        unsigned int offset = (data[1] | (data[2] << 8)) % (CFG_SIZE + 8);
++        uint32_t val = data[4] | (data[5] << 8) | (data[6] << 16) |
++                       ((uint32_t)data[7] << 24);
++
++        switch ( data[0] % 4 )
++        {
++        case 0:
++            do_add(offset, data[3], val);
++            break;
++
++        case 1:
++            do_remove(offset, data[3]);
++            break;
++
++        case 2:
++            do_read(offset, 1u << (data[3] % 3));
++            break;
++
++        case 3:
++            do_write(offset, 1u << (data[3] % 3), val);
++            break;
++        }
++    }
++
++    if ( vpci_remove_registers(&vpci, 0, CFG_SIZE) )
++        /* not a property: the range holds every register in full */
++        abort();
++
++    return 0;
++}
++
++/*
++ * Local variables:
++ * mode: C
++ * c-file-style: "BSD"
++ * c-basic-offset: 4
++ * indent-tabs-mode: nil
++ * End:
++ */
 -- 
 2.47.3
 
