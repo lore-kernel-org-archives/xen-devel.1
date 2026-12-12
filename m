@@ -2,38 +2,38 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078B0606A31A
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 21:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABD0606A31A
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 21:13:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=MkLsTNqT
-Received: from list by lists.xenproject.org with outflank-mailman.1527267.1711980 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=NkaOQTfo
+Received: from list by lists.xenproject.org with outflank-mailman.1527274.1711990 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcUNr-0003ow-F0; Sat, 12 Dec 2026 21:11:59 +0000
+	id 1xcUOr-0004Gf-NK; Sat, 12 Dec 2026 21:13:01 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1527267.1711980; Sat, 12 Dec 2026 21:11:59 +0000
+Received: by outflank-mailman (output) from mailman id 1527274.1711990; Sat, 12 Dec 2026 21:13:01 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcUNr-0003op-Bl; Sat, 12 Dec 2026 21:11:59 +0000
-Received: by outflank-mailman (input) for mailman id 1527267;
- Sat, 12 Dec 2026 21:11:57 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xcUOr-0004GY-Jm; Sat, 12 Dec 2026 21:13:01 +0000
+Received: by outflank-mailman (input) for mailman id 1527274;
+ Sat, 12 Dec 2026 21:13:00 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <uugzozefng@proton.me>) id 1xcUNp-0003oj-PP
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 21:11:57 +0000
+ (envelope-from <uugzozefng@proton.me>) id 1xcUOq-0004GQ-6i
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 21:13:00 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcUNp-009kwl-6S
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 22:11:57 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xcUOp-00FUp8-K8
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 22:12:59 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <uugzozefng@proton.me>)
- id 6b1db76b-8faa-0a2a0a5109dd-0a2a4505d9b8-40
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 22:11:57 +0100
-Received: from [185.70.43.25] (helo=mail-4325.protonmail.ch)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1db8b0-2eae-0a2a0a5409dd-0a2a450ac166-22
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 22:12:59 +0100
+Received: from [79.135.106.102] (helo=mail-106102.protonmail.ch)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <uugzozefng@proton.me>)
- id 6b1db89c-4cb1-0a2a45050019-b9462b19b117-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 22:11:57 +0100
+ id 6b1db8db-f2d2-0a2a450a0019-4f876a6697d9-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 22:12:59 +0100
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -44,31 +44,31 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=protonmail2 header.d=proton.me header.i="@proton.me" header.h="Date:To:From:Cc:Subject:Message-ID:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797109915; x=1797369115;
-	bh=CBwIplgiTwrJWDhf9UrcFCCQmhej8tF7gAhH/ejYf9s=;
+	s=protonmail2; t=1797109978; x=1797369178;
+	bh=eUkCHzqeVnkcyhncqQ3x3Hl4l8ot7QLSXGl9Inn6PAg=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=MkLsTNqTEV8NR8Bk7Av4+A+N0NaILdAK1dhDAeML4L55JLPJ7J4nzJme8p9b1EcfX
-	 T9ieiHcNlRf6luPmTBIIvKz1b6NBbKQ7R1KV2xdRZZkRcgluZFJpNCelEj32iQU21K
-	 dEuvuMfz66lfNdqzxLZevzeALVZk1nImS6VwvlAaWHv19ZaxXxQUPxHzLNNoH6sT4N
-	 I9BDV8MvCz3Qg+HF5768z/NvtI8XyYJn2DdnRm1P0lKFd/ZBRuCL75FabLBXxf28sC
-	 zn/09WekomkiH9zr1jvkjcXfxtVn10r0h8sDx5Y7+0hiWTw+BbGBjx2trsnOD9d+2Z
-	 QUAJ4QBRtcsfQ==
-Date: Sat, 12 Dec 2026 21:11:50 +0000
-To: Wei Liu <wei.liu@kernel.org>, Paul Durrant <paul@xen.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+	b=NkaOQTfoZt/D2RI1gPfrPIzktj6TI/aHTQkhTppktBBu1Hsrd5lRQQb/M747PbHDb
+	 fFH/6Jglv8ztSbd4ogA5SpcSAwFrPhcs+Pk24ZFU/oGE68zc/Wujgzr8poq6HyZBQG
+	 xSizl6/gBIJtHm0L2qe3NMfuSm3hGSBgz6NafyVybxoUoUlHr+X3VhrL/agfuJ6QUK
+	 iYSGKhjUx9mNTahH4Dv5w1rzVXJV6YeXfrrTsBlF9pm9t7NFriCys7eFAIi9ZfvvTU
+	 2VDKqcd7SsBW2+pMv5tL4aUUpo6W9mo2/jKAMneHGu5k+9QeXLIGV2aoN1m3GdQ/9u
+	 y7b8/vuwuAV7Q==
+Date: Sat, 12 Dec 2026 21:12:53 +0000
+To: Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 From: faycalbaklouti <uugzozefng@proton.me>
-Cc: security@xenproject.org, Juergen Gross <jgross@suse.com>, xen-devel@lists.xenproject.org, netdev@vger.kernel.org
-Subject: [RFC PATCH net] xen-netback: check the control ring producer index
-Message-ID: <179710989817.3733247.18008165618947494723@proton.me>
+Cc: security@xenproject.org, Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Jan Beulich <jbeulich@suse.com>, xen-devel@lists.xenproject.org, netdev@vger.kernel.org
+Subject: [RFC PATCH net] xen-netfront: do not read RX responses twice
+Message-ID: <179710996930.3733725.12311529091625463099@proton.me>
 Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 11ce1a6d70a56a76a25829d4915847054e17b160
+X-Pm-Message-ID: 259797993fcfffb3ea5bfabfabe10b632b878b99
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-c201ff/1797109917-738BE2A1-BE1767B7/0/0
+X-purgate-ID: tlsNG-4011c0/1797109979-512C8CFC-18F40AA8/0/0
 X-purgate-type: clean
-X-purgate-size: 4723
+X-purgate-size: 4417
 X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -77,116 +77,107 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xenvif_ctrl_action() takes req_prod from the shared control ring and
-handles requests until req_cons reaches it. Unlike the TX ring,
-nothing checks that req_prod is within one ring size of the responses
-already produced. With a single event, a frontend can set req_prod
-billions of requests ahead and keep the backend's control interrupt
-thread busy handling bogus requests until it gets there.
+xennet_get_responses() copies each RX response from the shared ring
+and checks that offset + status fits in the granted page. For every
+slot after the first, xennet_fill_frags() then copies the response
+from the ring again and builds the fragment from that second copy,
+which was never checked.
 
-Reject such a producer index with RING_REQUEST_PROD_OVERFLOW() and do
-not send the late EOI, so the control event channel of that frontend
-stays masked until it reconnects.
+A backend that changes the response between the two reads makes the
+frontend build an skb fragment that runs past the end of the granted
+RX page.
 
-Fixes: 4e15ee2cb46f ("xen-netback: add control ring boilerplate")
+Record the checked offset and size in the slot's fragment in
+xennet_get_responses() and use them in xennet_fill_frags().
+
+Fixes: 8446066bf8c1 ("xen/netfront: read response from backend only once")
 ---
 No Signed-off-by: I post under a pseudonym, and the DCO asks for a known
 identity. If the change looks right, could a maintainer take it over and
 sign it off under their own name? The patch was written with AI
 assistance.
 
-security@xenproject.org is in Cc because an unprivileged frontend
-guest can make the backend domain burn CPU this way. The report is
-public; there is no embargo.
+security@xenproject.org is in Cc because a backend domain (such as an
+untrusted network VM) can make the frontend kernel build a fragment
+past its granted page. The report is public; there is no embargo.
 
-Tested on Qubes OS 4.3.2 (Xen 4.19.6, bare metal) with xen-netback in a
-PVH network guest (2 vCPUs) and a frontend guest, both on the same
-kernel. Linux xen-netfront has no control ring, so a test module in the
-frontend guest set one up (ctrl-ring-ref, event-channel-ctrl) and the
-vif was reconnected. One valid SET_HASH_ALGORITHM request got status 0
-on both kernels. Then the module set req_prod to req_cons + N and sent
-one event:
+Tested on Qubes OS 4.3.2 (Xen 4.19.6, bare metal) with two PVH guests
+on the same kernel: a backend guest running xen-netback and a frontend
+guest that uses it as its network VM. A test module in the backend
+guest played the compromised backend: right after xen-netback published
+a multi-slot RX packet, it rewrote the continuation slot in the shared
+ring to offset 4000, status 3000. A read-only kprobe on
+gro_receive_skb() in the frontend checked every received fragment for
+offset + size > PAGE_SIZE. Load: five rounds of 240 pings of 6000
+bytes plus a 100 MiB HTTP download.
 
-  kernel        N           requests handled  ctrl irq thread CPU
-  c7e6e95444f8  100000000   100000000         under 1 s
-  c7e6e95444f8  4294000000  4294000000        26.3 s (29 s wall)
-  + this patch  either      0                 0
+  kernel          slots rewritten  fragments checked  past the page
+  c7e6e95444f8    11790            21319              27
+  + this patch     9084            19994               0
 
-The control irq thread runs at SCHED_FIFO priority 50. With the patch:
+Frontend on c7e6e95444f8:
 
-  vif vif-1939-0 vif1939.0: Impossible number of control requests: req_prod=
- 4294000001, req_cons 1
+  nf_rx_probe: OOB hit #1 frag[1/2] off=3D4000 size=3D3000 (off+size=3D7000=
+ > PAGE_SIZE=3D4096) skb_len=3D7082 data_len=3D6840
 
-Pings through the backend kept working during the 26 s loop (slowest
-reply 1.3 ms) and after the rejection on both kernels, so this run
-shows CPU time burnt in the backend, not a network outage. A frontend
-can repeat it with every new event. A normal-use run (pings up to
-8000 bytes, a 100 MiB download checked with sha256, both guests
-restarted, vif unbind/bind) gave the same results with and without the
-patch, with no BUG or WARNING lines. The patched test kernel also
-carried a xen-netfront fix and five Xen driver fixes in other files.
-Not tested: a real Windows frontend that uses the control ring after
-the change, and reconnecting a frontend whose control event channel
-was left masked. Commands, test modules and full logs:
+A normal-use run (pings up to 8000 bytes, a 100 MiB download checked
+with sha256, both guests restarted, vif unbind/bind) gave the same
+results with and without the patch, with no BUG or WARNING lines. The
+patched test kernel also carried a xen-netback fix and five Xen driver
+fixes in other files. XDP was not enabled. What the kernel does with
+the bytes past the page afterwards (a leak back to the backend, or a
+write past the page) was not tested. Commands, test modules and
+full logs:
 https://github.com/faycalbaklouti/qubes-os-security-lab/blob/4fe0a3bc3df385=
-6fb6c3dc7231a92c7d4e8aef1a/proofs/linux__xen-net__e2e-2026-12-12/xen-netbac=
-k-1/README.md
+6fb6c3dc7231a92c7d4e8aef1a/proofs/linux__xen-net__e2e-2026-12-12/xen-netfro=
+nt-1/README.md
 
 The patch is against c7e6e95444f8 and applies as is to current net,
 net-next and Linus' master.
 
- drivers/net/xen-netback/netback.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/net/xen-netfront.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/xen-netback/netback.c b/drivers/net/xen-netback/ne=
-tback.c
-index 380245f3ef79..a141aa2937d5 100644
---- a/drivers/net/xen-netback/netback.c
-+++ b/drivers/net/xen-netback/netback.c
-@@ -1701,7 +1701,7 @@ static void process_ctrl_request(struct xenvif *vif,
- =09push_ctrl_response(vif);
- }
+diff --git a/drivers/net/xen-netfront.c b/drivers/net/xen-netfront.c
+index b82b3bdb2fb3..9a5984d0493b 100644
+--- a/drivers/net/xen-netfront.c
++++ b/drivers/net/xen-netfront.c
+@@ -1100,6 +1100,9 @@ static int xennet_get_responses(struct netfront_queue=
+ *queue,
+ =09=09}
+ =09=09rcu_read_unlock();
 =20
--static void xenvif_ctrl_action(struct xenvif *vif)
-+static int xenvif_ctrl_action(struct xenvif *vif)
- {
- =09for (;;) {
- =09=09RING_IDX req_prod, req_cons;
-@@ -1715,6 +1715,13 @@ static void xenvif_ctrl_action(struct xenvif *vif)
- =09=09if (req_cons =3D=3D req_prod)
- =09=09=09break;
++=09=09/* xennet_fill_frags() uses these, not a new copy of the slot */
++=09=09skb_frag_off_set(&skb_shinfo(skb)->frags[0], rx->offset);
++=09=09skb_frag_size_set(&skb_shinfo(skb)->frags[0], rx->status);
+ =09=09__skb_queue_tail(list, skb);
 =20
-+=09=09if (RING_REQUEST_PROD_OVERFLOW(&vif->ctrl, req_prod)) {
-+=09=09=09netdev_err(vif->dev,
-+=09=09=09=09   "Impossible number of control requests: req_prod %u, req_co=
-ns %u\n",
-+=09=09=09=09   req_prod, req_cons);
-+=09=09=09return -EINVAL;
-+=09=09}
-+
- =09=09while (req_cons !=3D req_prod) {
- =09=09=09struct xen_netif_ctrl_request req;
+ next:
+@@ -1169,10 +1172,9 @@ static int xennet_fill_frags(struct netfront_queue *=
+queue,
+ =09struct sk_buff *nskb;
 =20
-@@ -1727,6 +1734,8 @@ static void xenvif_ctrl_action(struct xenvif *vif)
- =09=09vif->ctrl.req_cons =3D req_cons;
- =09=09vif->ctrl.sring->req_event =3D req_cons + 1;
- =09}
-+
-+=09return 0;
- }
+ =09while ((nskb =3D __skb_dequeue(list))) {
+-=09=09struct xen_netif_rx_response rx;
+ =09=09skb_frag_t *nfrag =3D &skb_shinfo(nskb)->frags[0];
 =20
- static bool xenvif_ctrl_work_todo(struct xenvif *vif)
-@@ -1743,7 +1752,9 @@ irqreturn_t xenvif_ctrl_irq_fn(int irq, void *data)
- =09unsigned int eoi_flag =3D XEN_EOI_FLAG_SPURIOUS;
+-=09=09RING_COPY_RESPONSE(&queue->rx, ++cons, &rx);
++=09=09cons++;
 =20
- =09while (xenvif_ctrl_work_todo(vif)) {
--=09=09xenvif_ctrl_action(vif);
-+=09=09/* No EOI for a broken frontend: its event channel stays masked. */
-+=09=09if (xenvif_ctrl_action(vif))
-+=09=09=09return IRQ_HANDLED;
- =09=09eoi_flag =3D 0;
- =09}
+ =09=09if (skb_shinfo(skb)->nr_frags =3D=3D MAX_SKB_FRAGS) {
+ =09=09=09unsigned int pull_to =3D NETFRONT_SKB_CB(skb)->pull_to;
+@@ -1188,8 +1190,8 @@ static int xennet_fill_frags(struct netfront_queue *q=
+ueue,
+ =09=09}
 =20
+ =09=09skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+-=09=09=09=09skb_frag_page(nfrag),
+-=09=09=09=09rx.offset, rx.status, PAGE_SIZE);
++=09=09=09=09skb_frag_page(nfrag), skb_frag_off(nfrag),
++=09=09=09=09skb_frag_size(nfrag), PAGE_SIZE);
+=20
+ =09=09skb_shinfo(nskb)->nr_frags =3D 0;
+ =09=09kfree_skb(nskb);
 
 base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
 
