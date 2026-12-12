@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF099606A31A
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 00:40:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E04A606A31A
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 00:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arQe+wWM
-Received: from list by lists.xenproject.org with outflank-mailman.1525369.1711393 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQw6n5zf
+Received: from list by lists.xenproject.org with outflank-mailman.1525379.1711402 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcB9I-0006Nh-Hx; Sat, 12 Dec 2026 00:39:40 +0000
+	id 1xcBGZ-0008SD-Cj; Sat, 12 Dec 2026 00:47:11 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1525369.1711393; Sat, 12 Dec 2026 00:39:40 +0000
+Received: by outflank-mailman (output) from mailman id 1525379.1711402; Sat, 12 Dec 2026 00:47:11 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcB9I-0006Na-FD; Sat, 12 Dec 2026 00:39:40 +0000
-Received: by outflank-mailman (input) for mailman id 1525369;
- Sat, 12 Dec 2026 00:39:39 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xcBGZ-0008S5-93; Sat, 12 Dec 2026 00:47:11 +0000
+Received: by outflank-mailman (input) for mailman id 1525379;
+ Sat, 12 Dec 2026 00:47:10 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xcB9H-0006NM-4V
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 00:39:39 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xcBGX-0008Rj-R0
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 00:47:10 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcB9G-007oRw-Ht
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 01:39:38 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xcBGX-0004Zh-85
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 01:47:09 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b1c97ca-e002-0a2a0a5209dd-0a2a450c8d28-0
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 01:39:38 +0100
-Received: from [172.234.252.31] (helo=sea.source.kernel.org)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1c9980-bab6-0a2a0a5309dd-0a2a45039bd8-2
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 01:47:09 +0100
+Received: from [172.105.4.254] (helo=tor.source.kernel.org)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b1c97c8-f479-0a2a450c0019-aceafc1f8db4-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 01:39:38 +0100
+ id 6b1c998c-fae8-0a2a45030019-ac6904feca3c-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 01:47:08 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 27B51443F5;
- Sat, 12 Dec 2026 00:39:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CACF1F00936;
- Sat, 12 Dec 2026 00:39:35 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3FEBE60F34;
+ Sat, 12 Dec 2026 00:47:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C631F00936;
+ Sat, 12 Dec 2026 00:47:04 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,29 +49,32 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797035976;
-	bh=EI7UYG6JtuS3N5Bs4/jRxPuq1trVMqJjkTT16olILlY=;
+	s=k20260515; t=1797036427;
+	bh=kAAclgS9nQi6PgDWmn94r7ro7QAg61U/dwyZzanUKik=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=arQe+wWMr6hgjZnKl1ArENRzOVCBAOU1L6P4CJVL5d1FlRH2dGeJjP8AmAaq3A7Sc
-	 B7s+Zt0QhP7E13uHwYNQtiDwJ8ys7Ff6NIJomDfeANXLUeFZSk67y3DFfw+BR1W/zV
-	 J4PbfsE0nPRSkyE2lMdexPt9YL4cV+VVkOYSny37lEpBW/MUaPyeQh7LFbGP3BUeuz
-	 k9mdOlmo78cHQwOa7vPIsKIS3Z7soDUlEXimGZ1NiZ3jbSxtNnyabKD6rAj4tm4ObJ
-	 6a+n/wGgXWRTS2eobjWxpgvVi/vfi0wByRT8HbRaD4thADlHx0YuJlEfrulnwaIOwJ
-	 uUGefee/DE04A==
-Date: Fri, 11 Dec 2026 16:39:34 -0800 (PST)
+	b=KQw6n5zfD6jMnWTeorqn1aaUAJOplyWmp3lMmOKbNbarOd3AR1eZSvklPs0dGXiCX
+	 4P1/gDk28s4dp5rTB+8c6Xf26rJyjMUnjUznVy9eEwQdkOSVTtmda1x+8fzLLAm7mW
+	 cBlbzEyDVjWYp4kN4+5deWyC+RN2UfLt6K2WATcos6bUVGqGHtvl74HVpff8Fk5neP
+	 fjB1YsvMVKjszYN/2uWK35SUTRualSaxN11TsMRfP1182U2BF0JY3P2RHWjRCJSsYm
+	 o8bhFAMxtuWGLlw5mnUj4LR/cCX/GEVytoTGQ9y2OhOPfSZg/8gJ79zQcRtBmtkxyk
+	 PZOU0SQ6f3Y6g==
+Date: Fri, 11 Dec 2026 16:47:03 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
 To: Roger Pau Monne <roger.pau@amd.com>
-cc: xen-devel@lists.xenproject.org, Anthony PERARD <anthony.perard@vates.tech>
-Subject: Re: [PATCH 2/6] tools/fuzz: add a harness for rangesets
-In-Reply-To: <20261211134732.68134-3-roger.pau@amd.com>
-Message-ID: <b6b77572-f307-089d-1d8a-7d57afec46a2@kernel.org>
-References: <20261211134732.68134-1-roger.pau@amd.com> <20261211134732.68134-3-roger.pau@amd.com>
+cc: xen-devel@lists.xenproject.org, Andrew Cooper <andrew.cooper3@citrix.com>, 
+    Anthony PERARD <anthony.perard@vates.tech>, 
+    Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
+    Julien Grall <julien@xen.org>, Stefano Stabellini <sstabellini@kernel.org>
+Subject: Re: [PATCH 3/6] tools/fuzz: add a harness for vPCI
+In-Reply-To: <20261211134732.68134-4-roger.pau@amd.com>
+Message-ID: <5c89bd14-fe2f-0706-37a4-23c2217b710e@kernel.org>
+References: <20261211134732.68134-1-roger.pau@amd.com> <20261211134732.68134-4-roger.pau@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-352924817-1797035975=:3321280"
-X-purgate-ID: tlsNG-d25034/1797035978-5270FA5B-7E1FF2C5/0/0
+Content-Type: multipart/mixed; boundary="8323329-1129397142-1797036426=:3321280"
+X-purgate-ID: tlsNG-33051d/1797036429-76EF74E9-F6569467/0/0
 X-purgate-type: clean
-X-purgate-size: 21479
+X-purgate-size: 19599
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -83,84 +86,101 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
   This message is in MIME format.  The first part should be readable text,
   while the remaining parts are likely unreadable without MIME-aware tools.
 
---8323329-352924817-1797035975=:3321280
+--8323329-1129397142-1797036426=:3321280
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8BIT
 
 On Fri, 11 Dec 2026, Roger Pau Monne wrote:
-> Rangesets hold the I/O memory, I/O ports and interrupts that a domain may
-> use, so the values and the order of the calls on them derive from
-> toolstack and guest requests.  tools/tests/rangeset tests fixed sequences
-> of additions and removals.
+> A guest's access to the configuration space of a device is split by
+> vpci_read() and vpci_write() between the registers that the access
+> touches and the hardware.  The offset, the size and the written value of
+> the access are the guest's.  tools/tests/vpci tests this with a fixed set
+> of registers and accesses.
 > 
-> Add a fuzzing harness that takes the calls from its input, and compares
-> each set with a model after each call that can change it.  The model is a
-> 64-bit mask over 64 numbers, which are the lowest or the highest values
-> of unsigned long.  The harness checks the members of a set, what
-> rangeset_report_ranges() and the query functions give, that a call which
-> fails leaves the set as it was, and that a call fails only with -ENOMEM
-> and only when it needs a new range.
+> Add a fuzzing harness that takes from its input which registers to add
+> and remove, and which accesses to make.  A model of the registers gives
+> the value that each read must return, the value that each write handler
+> must get (with the read-only, write-1-to-clear and reserved bits of the
+> register taken into account), and which handlers an access must call, in
+> ascending order and once each.  The harness also checks which registers
+> vpci_add_register_mask() refuses and what vpci_remove_registers()
+> removes.
 > 
-> The harness is built on harness.h of the unit test.  It is built a second
-> time with -DALLOCATION_FAILURE, for a fuzzing driver that makes
-> allocations fail: there a call that needs a new range may fail although
-> no limit is in the way.
-> 
-> rangeset_claim_range() and rangeset_swap() are not called for now.
+> The harness is built on emul.h of the unit test, in which the hardware
+> reads as all ones and ignores writes.  It is built a second time with
+> -DALLOCATION_FAILURE, for a fuzzing driver that makes allocations fail.
 > 
 > Signed-off-by: Roger Pau Monné <roger.pau@amd.com>
+
+Same issue with quoted headers.
+     
+
 > ---
->  tools/fuzz/Makefile                   |   1 +
->  tools/fuzz/rangeset/.gitignore        |   4 +
->  tools/fuzz/rangeset/Makefile          |  48 +++
->  tools/fuzz/rangeset/rangeset-fuzzer.c | 521 ++++++++++++++++++++++++++
->  4 files changed, 574 insertions(+)
->  create mode 100644 tools/fuzz/rangeset/.gitignore
->  create mode 100644 tools/fuzz/rangeset/Makefile
->  create mode 100644 tools/fuzz/rangeset/rangeset-fuzzer.c
+>  MAINTAINERS                   |   1 +
+>  tools/fuzz/Makefile           |   1 +
+>  tools/fuzz/vpci/.gitignore    |   5 +
+>  tools/fuzz/vpci/Makefile      |  50 ++++
+>  tools/fuzz/vpci/vpci-fuzzer.c | 430 ++++++++++++++++++++++++++++++++++
+>  5 files changed, 487 insertions(+)
+>  create mode 100644 tools/fuzz/vpci/.gitignore
+>  create mode 100644 tools/fuzz/vpci/Makefile
+>  create mode 100644 tools/fuzz/vpci/vpci-fuzzer.c
 > 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 1def82242c..7ba67f871c 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -612,6 +612,7 @@ VPCI
+>  M:	Roger Pau Monné <roger.pau@amd.com>
+>  R:	Stewart Hildebrand <stewart.hildebrand@amd.com>
+>  S:	Supported
+> +F:	tools/fuzz/vpci/
+>  F:	tools/tests/vpci/
+>  F:	xen/drivers/vpci/
+>  F:	xen/include/xen/vpci.h
 > diff --git a/tools/fuzz/Makefile b/tools/fuzz/Makefile
-> index eb70b24624..ed960fc310 100644
+> index ed960fc310..3b1148a874 100644
 > --- a/tools/fuzz/Makefile
 > +++ b/tools/fuzz/Makefile
-> @@ -3,6 +3,7 @@ include $(XEN_ROOT)/tools/Rules.mk
->  
+> @@ -4,6 +4,7 @@ include $(XEN_ROOT)/tools/Rules.mk
 >  SUBDIRS-y :=
 >  SUBDIRS-y += libelf
-> +SUBDIRS-y += rangeset
+>  SUBDIRS-y += rangeset
+> +SUBDIRS-y += vpci
 >  SUBDIRS-y += x86_instruction_emulator
 >  
 >  SUBDIRS-$(CONFIG_X86_64) += cpu-policy
-> diff --git a/tools/fuzz/rangeset/.gitignore b/tools/fuzz/rangeset/.gitignore
+> diff --git a/tools/fuzz/vpci/.gitignore b/tools/fuzz/vpci/.gitignore
 > new file mode 100644
-> index 0000000000..ab524688ba
+> index 0000000000..df8d75a85a
 > --- /dev/null
-> +++ b/tools/fuzz/rangeset/.gitignore
-> @@ -0,0 +1,4 @@
+> +++ b/tools/fuzz/vpci/.gitignore
+> @@ -0,0 +1,5 @@
 > +/libfuzzer-harness
 > +/list.h
-> +/rangeset.c
-> +/rangeset.h
-> diff --git a/tools/fuzz/rangeset/Makefile b/tools/fuzz/rangeset/Makefile
+> +/private.h
+> +/vpci.c
+> +/vpci.h
+> diff --git a/tools/fuzz/vpci/Makefile b/tools/fuzz/vpci/Makefile
 > new file mode 100644
-> index 0000000000..7982e92e78
+> index 0000000000..d28f2ef344
 > --- /dev/null
-> +++ b/tools/fuzz/rangeset/Makefile
-> @@ -0,0 +1,48 @@
+> +++ b/tools/fuzz/vpci/Makefile
+> @@ -0,0 +1,50 @@
 > +XEN_ROOT = $(CURDIR)/../../..
 > +include $(XEN_ROOT)/tools/Rules.mk
 > +
-> +# The harness is built on the environment of the rangeset unit test.
-> +UNIT_TEST := $(XEN_ROOT)/tools/tests/rangeset
+> +# The harness is built on the environment of the vPCI unit test.
+> +UNIT_TEST := $(XEN_ROOT)/tools/tests/vpci
 > +
-> +OBJS := rangeset.o rangeset-fuzzer.o rangeset-fuzzer-allocfail.o
+> +OBJS := vpci.o vpci-fuzzer.o vpci-fuzzer-allocfail.o
 > +
 > +.PHONY: all
 > +all: $(OBJS)
 > +
 > +.PHONY: clean
 > +clean:
-> +	$(RM) -- *.o $(DEPS_RM) libfuzzer-harness list.h rangeset.h rangeset.c
+> +	$(RM) -- *.o $(DEPS_RM) libfuzzer-harness list.h private.h vpci.h vpci.c
 > +
 > +.PHONY: distclean
 > +distclean: clean
@@ -171,555 +191,456 @@ On Fri, 11 Dec 2026, Roger Pau Monne wrote:
 > +
 > +.PHONY: uninstall
 > +
-> +list.h: $(XEN_ROOT)/xen/include/xen/list.h
-> +rangeset.h: $(XEN_ROOT)/xen/include/xen/rangeset.h
-> +list.h rangeset.h:
+> +vpci.c: $(XEN_ROOT)/xen/drivers/vpci/vpci.c
 > +	sed -e '/#include/d' <$< >$@
 > +
-> +rangeset.c: $(XEN_ROOT)/xen/common/rangeset.c
-> +	# Remove includes and add the test harness header
-> +	sed -e '/#include/d' -e '1s/^/#include "harness.h"/' <$< >$@
+> +private.h: %.h: $(XEN_ROOT)/xen/drivers/vpci/%.h
+> +	sed -e '/#include/d' <$< >$@
 > +
-> +CFLAGS += -D__XEN_TOOLS__
+> +list.h vpci.h: %.h: $(XEN_ROOT)/xen/include/xen/%.h
+> +	sed -e '/#include/d' <$< >$@
+> +
 > +CFLAGS += $(APPEND_CFLAGS)
 > +CFLAGS += $(CFLAGS_xeninclude)
 > +CFLAGS += -iquote $(UNIT_TEST) -iquote $(CURDIR)
 > +
-> +$(OBJS): list.h rangeset.h
-
-harness.h comes from tools/tests/rangeset/ and does #include "list.h"
-and "rangeset.h".  A quoted include is looked up first in the directory
-of the including file, so once the unit test has been built its copies
-of those headers are used, and the ones generated here are not.
-
-
+> +$(OBJS): list.h private.h vpci.h
+> +
+> +# As the unit test, vpci.c gets its environment from emul.h.
+> +vpci.o: CFLAGS += -include emul.h
+> +
 > +# The same harness for a fuzzing driver that makes allocations fail.
-> +rangeset-fuzzer-allocfail.o: rangeset-fuzzer.c
+> +vpci-fuzzer-allocfail.o: vpci-fuzzer.c
 > +	$(CC) $(CPPFLAGS) $(CFLAGS) -DALLOCATION_FAILURE -c -o $@ $<
 > +
-> +libfuzzer-harness: rangeset-fuzzer.o rangeset.o
+> +libfuzzer-harness: vpci-fuzzer.o vpci.o
 > +	$(CC) $(CFLAGS) $(LIB_FUZZING_ENGINE) -fsanitize=fuzzer $^ -o $@
 > +
 > +-include $(DEPS_INCLUDE)
-> diff --git a/tools/fuzz/rangeset/rangeset-fuzzer.c b/tools/fuzz/rangeset/rangeset-fuzzer.c
+> diff --git a/tools/fuzz/vpci/vpci-fuzzer.c b/tools/fuzz/vpci/vpci-fuzzer.c
 > new file mode 100644
-> index 0000000000..7dd3af8463
+> index 0000000000..449ad03db2
 > --- /dev/null
-> +++ b/tools/fuzz/rangeset/rangeset-fuzzer.c
-> @@ -0,0 +1,521 @@
+> +++ b/tools/fuzz/vpci/vpci-fuzzer.c
+> @@ -0,0 +1,430 @@
 > +/* SPDX-License-Identifier: GPL-2.0-only */
 > +/*
-> + * Fuzzing harness for rangesets (xen/common/rangeset.c), against a model.
+> + * Fuzzing harness for the register dispatch of vPCI (xen/drivers/vpci/vpci.c),
+> + * against a model.
 > + *
-> + * A rangeset is a set of numbers, kept as a sorted list of inclusive ranges
-> + * which neither overlap nor touch.  Xen uses rangesets for the I/O memory,
-> + * I/O ports and interrupts a domain may use, so the numbers and the order of
-> + * the calls come from toolstack and guest requests: here they come from the
-> + * input.
+> + * vPCI emulates the configuration space of a PCI device.  The code that
+> + * handles a part of it (the header, MSI, MSI-X, ...) registers the registers
+> + * it emulates, each with an offset, a size of 1, 2 or 4 bytes, a read and a
+> + * write handler and four bit masks.  A guest access of 1, 2 or 4 bytes at any
+> + * offset is then split between the registers it touches and the hardware
+> + * (vpci_read() and vpci_write(), which the I/O handlers of each architecture
+> + * call once they have checked that the access is 1, 2 or 4 bytes long and
+> + * lies in the configuration space).  The offset, the size and the written
+> + * data of an access are the guest's; the set of registers is Xen's.
 > + *
-> + * The input is a small program.  Its first byte picks the 64 numbers the
-> + * program works on: 0 to 63, or the 64 highest values of unsigned long.
-> + * Each further group of four bytes is one call: the operation, the set, and
-> + * two numbers.  The model of a set is a 64-bit mask, one bit per number.
-> + * After each call that can change a set, the set is read back in full and
-> + * compared with its mask.
-> + *
-> + * rangeset_claim_range() and rangeset_swap() are not called here, and
-> + * rangeset_domain_printk() only prints.
+> + * The input is a small program: each group of eight bytes adds a register,
+> + * removes the registers of a range, or reads or writes the configuration
+> + * space.  The model keeps the registers and their values.  Built on the
+> + * header of the unit test (tools/tests/vpci/emul.h), in which the hardware
+> + * reads as all ones and ignores writes.
 > + *
 > + * Built a second time with -DALLOCATION_FAILURE, for a fuzzing driver that
-> + * makes allocations fail: there a call that allocates can fail at any time.
+> + * makes allocations fail: there the allocation of a register can fail.
 > + *
 > + * Copyright (C) 2026 Advanced Micro Devices, Inc.
 > + */
-> +#include "harness.h"
+> +#include <string.h>
+> +
+> +#include "emul.h"
 > +
 > +int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size);
 > +
-> +#define NR_SETS    3
-> +#define NR_NUMBERS 64
+> +#define MAX_REGS   32
 > +#define MAX_CALLS  256
+> +#define CFG_SIZE   PCI_CFG_SPACE_EXP_SIZE
 > +
-> +static struct domain dom;
-> +static struct rangeset *set[NR_SETS];
-> +static uint64_t model[NR_SETS];
-> +/* The limit on the number of ranges of a set, or -1 for none. */
-> +static int limit[NR_SETS];
-> +static unsigned long base;
-> +
-> +static unsigned long number(unsigned int idx)
-> +{
-> +    return base + idx;
-> +}
-> +
-> +/* The mask of the numbers lo to hi; out of range bounds are clipped. */
-> +static uint64_t span(int lo, int hi)
-> +{
-> +    uint64_t m = 0;
-> +    int i;
-> +
-> +    for ( i = lo < 0 ? 0 : lo; i <= hi && i < NR_NUMBERS; i++ )
-> +        m |= 1ULL << i;
-> +
-> +    return m;
-> +}
-> +
-> +static bool bit(uint64_t m, int idx)
-> +{
-> +    return idx >= 0 && idx < NR_NUMBERS && ((m >> idx) & 1);
-> +}
-> +
-> +/* The number of ranges that a set with these members has. */
-> +static unsigned int nr_runs(uint64_t m)
-> +{
-> +    unsigned int i, nr = 0;
-> +
-> +    for ( i = 0; i < NR_NUMBERS; i++ )
-> +        nr += bit(m, i) && !bit(m, (int)i - 1);
-> +
-> +    return nr;
-> +}
-> +
-> +/* The first range of m which starts at or above from, or false. */
-> +static bool next_run(uint64_t m, unsigned int from,
-> +                     unsigned int *lo, unsigned int *hi)
-> +{
-> +    unsigned int i;
-> +
-> +    for ( i = from; i < NR_NUMBERS && !bit(m, i); i++ )
-> +        ;
-> +    if ( i == NR_NUMBERS )
-> +        return false;
-> +    *lo = i;
-> +    while ( bit(m, i + 1) )
-> +        i++;
-> +    *hi = i;
-> +
-> +    return true;
-> +}
-> +
-> +/* No spare range is left in a set with members m and limit lim. */
-> +static bool at_limit(uint64_t m, int lim)
-> +{
-> +    return lim >= 0 && nr_runs(m) >= (unsigned int)lim;
-> +}
-> +
-> +/*
-> + * Adding lo..hi to m needs a new range, unless the range holding or ending
-> + * just below lo can be extended, or a range starting inside lo..hi can.
-> + * (A range starting just above hi does not help: the new range is made
-> + * first and joined with it afterwards.)
-> + */
-> +static bool add_needs_range(uint64_t m, int lo, int hi)
-> +{
-> +    return !(m & span(lo - 1, hi));
-> +}
-> +
-> +/* Removing lo..hi from m needs a new range when it splits one in two. */
-> +static bool remove_needs_range(uint64_t m, int lo, int hi)
-> +{
-> +    return lo > 0 && hi < NR_NUMBERS - 1 &&
-> +           (m & span(lo - 1, hi + 1)) == span(lo - 1, hi + 1);
-> +}
-> +
-> +struct report {
-> +    unsigned int nr;
-> +    unsigned long s[NR_NUMBERS + 1], e[NR_NUMBERS + 1];
+> +struct reg {
+> +    bool used, has_read, has_write;
+> +    unsigned int offset, size;
+> +    uint32_t val;
+> +    uint32_t ro, rw1c, rsvdp, rsvdz;
+> +    /* What the handlers saw during the access that is being checked. */
+> +    unsigned int reads, writes;
+> +    uint32_t written;
 > +};
 > +
-> +static int cf_check collect(unsigned long s, unsigned long e, void *ctxt)
+> +static struct reg regs[MAX_REGS];
+> +
+> +/* The device, the domain and the vCPU that emul.h asks its user to define. */
+> +static struct vpci vpci;
+> +static struct domain dom;
+> +const struct pci_dev test_pdev = { .vpci = &vpci };
+> +static const struct vcpu vcpu = { .domain = &dom };
+> +const struct vcpu *current = &vcpu;
+> +
+> +/* The offset of the register that an access visited last, or -1. */
+> +static int last_offset;
+> +
+> +static uint32_t size_mask(unsigned int size)
 > +{
-> +    struct report *rep = ctxt;
-> +
-> +    if ( rep->nr <= NR_NUMBERS )
-> +    {
-> +        rep->s[rep->nr] = s;
-> +        rep->e[rep->nr] = e;
-> +    }
-> +    rep->nr++;
-> +
-> +    return 0;
+> +    return 0xffffffffU >> (32 - 8 * size);
 > +}
 > +
-> +/*
-> + * What rangeset_report_ranges() must give for members m and the window
-> + * lo..hi: each range of m that reaches into the window, cut to the window,
-> + * in ascending order.
-> + */
-> +static void check_report(unsigned int k, uint64_t m, unsigned int lo,
-> +                         unsigned int hi, unsigned long s, unsigned long e)
+> +static void visit(const struct reg *r, unsigned int reg)
 > +{
-> +    struct report rep = {};
-> +    unsigned int nr = 0, from = 0, rlo, rhi;
-> +
-> +    if ( rangeset_report_ranges(set[k], s, e, collect, &rep) )
-> +        /* not a property: collect() never returns an error */
-> +        abort();
-> +
-> +    while ( next_run(m & span(lo, hi), from, &rlo, &rhi) )
-> +    {
-> +        /*
-> +         * A report gives exactly the ranges of the set inside the window,
-> +         * lowest first, with their true bounds.
-> +         */
-> +        if ( nr >= rep.nr || rep.s[nr] != number(rlo) ||
-> +             rep.e[nr] != number(rhi) )
-> +            abort();
-> +        nr++;
-> +        from = rhi + 1;
-> +    }
-> +
 > +    /*
-> +     * A report gives no range that the set does not have.
+> +     * A handler is called for its own register, and an access visits the
+> +     * registers it touches in ascending order, each one once.
 > +     */
-> +    if ( nr != rep.nr )
+> +    if ( reg != r->offset || (int)reg < last_offset )
 > +        abort();
+> +    last_offset = reg;
 > +}
 > +
-> +/* The members of a set among the 64 numbers, one query for each. */
-> +static uint64_t members(unsigned int k)
+> +static uint32_t cf_check read_handler(const struct pci_dev *pdev,
+> +                                      unsigned int reg, void *data)
 > +{
-> +    uint64_t m = 0;
+> +    struct reg *r = data;
+> +
+> +    visit(r, reg);
+> +    r->reads++;
+> +
+> +    return r->val;
+> +}
+> +
+> +static void cf_check write_handler(const struct pci_dev *pdev,
+> +                                   unsigned int reg, uint32_t val, void *data)
+> +{
+> +    struct reg *r = data;
+> +
+> +    visit(r, reg);
+> +    r->writes++;
+> +    r->written = val;
+> +}
+> +
+> +/* The register that holds the byte at offset, or NULL. */
+> +static struct reg *reg_at(unsigned int offset)
+> +{
 > +    unsigned int i;
 > +
-> +    for ( i = 0; i < NR_NUMBERS; i++ )
-> +        if ( rangeset_contains_singleton(set[k], number(i)) )
-> +            m |= 1ULL << i;
+> +    for ( i = 0; i < MAX_REGS; i++ )
+> +        if ( regs[i].used && offset >= regs[i].offset &&
+> +             offset < regs[i].offset + regs[i].size )
+> +            return &regs[i];
 > +
-> +    return m;
-> +}
-> +
-> +/* Compare set k with its model, in full. */
-> +static void check_set(unsigned int k)
-> +{
-> +    /*
-> +     * The set holds exactly the numbers that the calls so far put in it.
-> +     */
-> +    if ( members(k) != model[k] )
-> +        abort();
-> +
-> +    /*
-> +     * The set holds no number outside the 64, and its ranges are sorted and
-> +     * joined: a full report is the ranges of the model.
-> +     */
-> +    check_report(k, model[k], 0, NR_NUMBERS - 1, 0, ~0UL);
-> +
-> +    /*
-> +     * A set is empty exactly when it has no member.
-> +     */
-> +    if ( rangeset_is_empty(set[k]) != !model[k] )
-> +        abort();
+> +    return NULL;
 > +}
 > +
 > +/*
-> + * The result of a call that changes one range of set k.  It succeeds and
-> + * the set is `after`, or it fails with -ENOMEM and the set stays as it was.
-> + * It may fail only when it needs a new range, and then it must fail when
-> + * the limit leaves none; with no limit in the way it fails only when an
-> + * allocation is refused, which happens in the allocation-failure target
-> + * alone.
+> + * What a guest reads from a register: the value of its read handler (all
+> + * ones without one), with the reserved bits as zero.
 > + */
-> +static void check_change(unsigned int k, int rc, uint64_t after, bool needs)
+> +static uint32_t read_value(const struct reg *r)
 > +{
-> +    bool none_left = needs && at_limit(model[k], limit[k]);
-> +
-> +    if ( rc == 0 )
-> +    {
-> +        /*
-> +         * A call that needs a range the limit does not leave must fail.
-> +         */
-> +        if ( none_left )
-> +            abort();
-> +        model[k] = after;
-> +    }
-> +    else
-> +    {
-> +        /*
-> +         * The only error is -ENOMEM, and only for a call that needs a new
-> +         * range.
-> +         */
-> +        if ( rc != -ENOMEM || !needs )
-> +            abort();
-> +#ifndef ALLOCATION_FAILURE
-> +        /*
-> +         * No allocation is refused here, so the limit is the only cause.
-> +         */
-> +        if ( !none_left )
-> +            abort();
-> +#endif
-> +    }
-> +
-> +    /* A failed call leaves the set as it was: checked against the model. */
-> +    check_set(k);
+> +    return (r->has_read ? r->val : ~0U) & ~(r->rsvdp | r->rsvdz);
 > +}
 > +
-> +/*
-> + * rangeset_merge() and rangeset_subtract() work through the ranges of set j
-> + * in ascending order and stop at the first one that fails.  Set k must end
-> + * as it is after some number of those steps: after all of them when the call
-> + * succeeds, and before a step that needs a new range when it fails.
-> + */
-> +static void check_combine(unsigned int k, unsigned int j, int rc, bool add)
+> +static void start_access(void)
 > +{
-> +    uint64_t m = model[k], got = members(k);
-> +    unsigned int from = 0, lo, hi;
-> +    bool found = false, stopped = false;
+> +    unsigned int i;
 > +
-> +    while ( !stopped && next_run(model[j], from, &lo, &hi) )
+> +    for ( i = 0; i < MAX_REGS; i++ )
+> +        regs[i].reads = regs[i].writes = 0;
+> +    last_offset = -1;
+> +}
+> +
+> +static void do_read(unsigned int offset, unsigned int len)
+> +{
+> +    const pci_sbdf_t sbdf = {};
+> +    uint32_t got, want = 0;
+> +    unsigned int i;
+> +
+> +    /* The caller of vpci_read() refuses an access past the end. */
+> +    if ( offset + len > CFG_SIZE )
+> +        return;
+> +
+> +    start_access();
+> +    got = vpci_read(sbdf, offset, len);
+> +
+> +    for ( i = 0; i < len; i++ )
 > +    {
-> +        bool needs = add ? add_needs_range(m, lo, hi)
-> +                         : remove_needs_range(m, lo, hi);
+> +        const struct reg *r = reg_at(offset + i);
+> +        uint32_t byte = r ? read_value(r) >> (8 * (offset + i - r->offset))
+> +                          : 0xff;
+> +
+> +        want |= (byte & 0xff) << (8 * i);
+> +    }
+> +
+> +    /*
+> +     * Each byte that is read comes from the register that holds it, at its
+> +     * place in that register, and from the hardware (all ones here) where no
+> +     * register is.
+> +     */
+> +    if ( got != want )
+> +        abort();
+> +
+> +    for ( i = 0; i < MAX_REGS; i++ )
+> +    {
+> +        const struct reg *r = &regs[i];
+> +        bool touched = r->used && r->offset < offset + len &&
+> +                       offset < r->offset + r->size;
 > +
 > +        /*
-> +         * A step that needs a new range fails when the limit leaves none,
-> +         * and the call cannot get past it.  It can also fail when an
-> +         * allocation is refused, which happens in the allocation-failure
-> +         * target alone.
+> +         * A read calls the read handler of each register it touches once,
+> +         * and no other handler.
 > +         */
-> +        if ( needs )
+> +        if ( r->reads != (touched && r->has_read) || r->writes )
+> +            abort();
+> +    }
+> +}
+> +
+> +static void do_write(unsigned int offset, unsigned int len, uint32_t data)
+> +{
+> +    const pci_sbdf_t sbdf = {};
+> +    unsigned int i;
+> +
+> +    /* The caller of vpci_write() refuses an access past the end. */
+> +    if ( offset + len > CFG_SIZE )
+> +        return;
+> +
+> +    start_access();
+> +    vpci_write(sbdf, offset, len, data);
+> +
+> +    for ( i = 0; i < MAX_REGS; i++ )
+> +    {
+> +        struct reg *r = &regs[i];
+> +        bool touched = r->used && r->offset < offset + len &&
+> +                       offset < r->offset + r->size;
+> +        uint32_t cur, want, preserved;
+> +        unsigned int b;
+> +
+> +        if ( !touched )
 > +        {
-> +            stopped = at_limit(m, limit[k]);
-> +#ifdef ALLOCATION_FAILURE
-> +            if ( rc == -ENOMEM && got == m )
-> +                found = true;
-> +#endif
-> +            if ( stopped )
-> +            {
-> +                found = found || (rc == -ENOMEM && got == m);
-> +                break;
-> +            }
+> +            /*
+> +             * A write calls no handler of a register it does not touch.
+> +             */
+> +            if ( r->reads || r->writes )
+> +                abort();
+> +            continue;
 > +        }
 > +
-> +        m = add ? m | span(lo, hi) : m & ~span(lo, hi);
-> +        from = hi + 1;
+> +        /*
+> +         * The value that the write handler gets.  The bytes of the register
+> +         * that the access does not cover keep what the register reads as,
+> +         * but with the write-1-to-clear bits as zero, so that they are not
+> +         * cleared.  The covered bytes come from the guest.  Then the
+> +         * read-only and the reserved-and-preserved bits get the current
+> +         * value, and the reserved-and-zero bits are zero.
+> +         */
+> +        cur = (r->has_read ? r->val : ~0U) & ~r->rw1c;
+> +        want = cur;
+> +        for ( b = 0; b < r->size; b++ )
+> +        {
+> +            unsigned int at = r->offset + b;
+> +
+> +            if ( at >= offset && at < offset + len )
+> +            {
+> +                want &= ~(0xffU << (8 * b));
+> +                want |= ((data >> (8 * (at - offset))) & 0xff) << (8 * b);
+> +            }
+> +        }
+> +        preserved = r->ro | r->rsvdp;
+> +        want &= ~(preserved | r->rsvdz);
+> +        want |= cur & preserved;
+> +        want &= size_mask(r->size);
+> +
+> +        /*
+> +         * A write calls the write handler of each register it touches once,
+> +         * with that value, and reads the register at most once.
+> +         */
+> +        if ( r->reads > r->has_read ||
+> +             r->writes != r->has_write ||
+> +             (r->has_write && r->written != want) )
+> +            abort();
+> +
+> +        if ( r->has_write )
+> +            r->val = want;
 > +    }
-> +
-> +    if ( !stopped && rc == 0 && got == m )
-> +        found = true;
-> +
-> +    /*
-> +     * The call ends at the step that the limit stops, with -ENOMEM and set k
-> +     * as it was before that step.  With no limit in the way it succeeds, and
-> +     * set k holds each member of both sets (merge), or none of set j
-> +     * (subtract).
-> +     */
-> +    if ( !found )
-> +        abort();
-> +
-> +    model[k] = got;
-> +    check_set(k);
 > +}
 > +
-> +struct consume {
-> +    unsigned int k;
-> +    unsigned int left; /* how many numbers the call still takes */
-> +    int last;          /* what the callback returned last */
+> +/* Read each byte from start to end back, one at a time. */
+> +static void read_back(unsigned int start, unsigned int end)
+> +{
+> +    unsigned int at;
+> +
+> +    for ( at = start; at < end && at < CFG_SIZE; at++ )
+> +        do_read(at, 1);
+> +}
+> +
+> +/* The sizes of a register that is added: valid and invalid ones. */
+> +static const unsigned int sizes[8] = { 1, 2, 4, 1, 2, 4, 3, 8 };
+> +
+> +/* The four masks of a register, valid and invalid sets alike. */
+> +static const uint32_t masks[8][4] = {
+> +    /* ro,        rw1c,       rsvdp,      rsvdz */
+> +    { 0,          0,          0,          0          },
+> +    { 0x000000f0, 0,          0,          0          },
+> +    { 0,          0x0000000f, 0,          0          },
+> +    { 0,          0,          0x0000ff00, 0          },
+> +    { 0,          0,          0,          0x00ff0000 },
+> +    { 0x0000000f, 0x000000f0, 0x00000f00, 0x0000f000 },
+> +    { 0x000000ff, 0x0000000f, 0,          0          },
+> +    { 0,          0,          0x000000f0, 0x000000f0 },
 > +};
 > +
-> +/* Take numbers from the low end of the lowest range, as the model does. */
-> +static int cf_check consume(unsigned long s, unsigned long e, void *ctxt,
-> +                            unsigned long *c)
+> +static void do_add(unsigned int offset, uint8_t how, uint32_t val)
 > +{
-> +    struct consume *con = ctxt;
-> +    unsigned int lo, hi, len, take;
+> +    struct reg r = {
+> +        .used = true,
+> +        .has_read = how & 0x08,
+> +        .has_write = how & 0x10,
+> +        .offset = offset,
+> +        .size = sizes[how & 7],
+> +        .ro = masks[how >> 5][0],
+> +        .rw1c = masks[how >> 5][1],
+> +        .rsvdp = masks[how >> 5][2],
+> +        .rsvdz = masks[how >> 5][3],
+> +    };
+> +    uint32_t all = r.ro | r.rw1c | r.rsvdp | r.rsvdz;
+> +    bool valid, overlap = false;
+> +    unsigned int i, slot = MAX_REGS;
+> +    int rc, want;
+> +
+> +    for ( i = 0; i < MAX_REGS; i++ )
+> +    {
+> +        if ( !regs[i].used )
+> +            slot = i;
+> +        else if ( r.offset < regs[i].offset + regs[i].size &&
+> +                  regs[i].offset < r.offset + r.size )
+> +            overlap = true;
+> +    }
+> +    if ( slot == MAX_REGS )
+> +        return;
 > +
 > +    /*
-> +     * The callback is not called again once it returned a value other than
-> +     * zero, which it does when it has taken all the numbers it wants.
+> +     * A register has a size of 1, 2 or 4 bytes, lies in the configuration
+> +     * space at a multiple of its size, has a handler, and has masks which
+> +     * share no bit and have no bit outside the register.
 > +     */
-> +    if ( con->last )
+> +    valid = (r.size == 1 || r.size == 2 || r.size == 4) &&
+> +            r.offset < CFG_SIZE && !(r.offset % r.size) &&
+> +            (r.has_read || r.has_write) &&
+> +            (r.ro & r.rw1c) == 0 && (r.ro & r.rsvdp) == 0 &&
+> +            (r.ro & r.rsvdz) == 0 && (r.rw1c & r.rsvdp) == 0 &&
+> +            (r.rw1c & r.rsvdz) == 0 && (r.rsvdp & r.rsvdz) == 0 &&
+> +            (r.size == 4 || !(all >> (8 * r.size)));
+> +    if ( valid )
+> +        r.val = val & size_mask(r.size);
+> +
+> +    want = !valid ? -EINVAL : overlap ? -EEXIST : 0;
+> +    rc = vpci_add_register_mask(&vpci, r.has_read ? read_handler : NULL,
+> +                                r.has_write ? write_handler : NULL,
+> +                                r.offset, r.size, &regs[slot], r.ro, r.rw1c,
+> +                                r.rsvdp, r.rsvdz);
+> +#ifdef ALLOCATION_FAILURE
+> +    /* Expected with -DALLOCATION_FAILURE only: no memory for it. */
+> +    if ( valid && rc == -ENOMEM )
+> +        want = -ENOMEM;
+> +#endif
+> +
+> +    /*
+> +     * An invalid register is refused with -EINVAL, one that shares a byte
+> +     * with a register that is there with -EEXIST, and each other one is
+> +     * added.
+> +     */
+> +    if ( rc != want )
 > +        abort();
 > +
-> +    /*
-> +     * Each call gets the lowest range that is left in the set.
-> +     */
-> +    if ( !next_run(model[con->k], 0, &lo, &hi) || s != number(lo) ||
-> +         e != number(hi) )
-> +        abort();
+> +    if ( rc == 0 )
+> +        regs[slot] = r;
 > +
-> +    len = hi - lo + 1;
-> +    take = con->left < len ? con->left : len;
-> +    /*
-> +     * Not the number ~0UL itself: the start of a range cannot move past
-> +     * it, and no range that Xen consumes reaches it.
-> +     */
-> +    if ( e == ~0UL && take == len )
-> +        take--;
-
-The comment could be improved to say why
-
-
-
-> +    model[con->k] &= ~span(lo, lo + take - 1);
-> +    con->left -= take;
-> +    *c = take;
-> +
-> +    /* Go on only after a whole range, so that each call makes progress. */
-> +    con->last = take < len || !con->left;
-> +
-> +    return con->last;
+> +    /* A refused register changes nothing: the bytes read as before. */
+> +    if ( r.offset < CFG_SIZE )
+> +        read_back(r.offset, r.offset + 4);
 > +}
 > +
-> +static bool new_set(unsigned int k)
+> +static void do_remove(unsigned int start, unsigned int size)
 > +{
-> +    set[k] = rangeset_new(&dom, "fuzz", RANGESETF_no_print);
-> +    model[k] = 0;
-> +    limit[k] = -1;
+> +    unsigned int end = start + size, at = 0, i;
+> +    int want = 0, rc;
 > +
-> +    return set[k];
+> +    /*
+> +     * Each register that lies inside the range is removed, in ascending
+> +     * order, up to the first one that is only partly inside: that one stops
+> +     * the call with -ERANGE.
+> +     */
+> +    for ( ; ; )
+> +    {
+> +        struct reg *next = NULL;
+> +
+> +        for ( i = 0; i < MAX_REGS; i++ )
+> +            if ( regs[i].used && regs[i].offset >= at &&
+> +                 (!next || regs[i].offset < next->offset) )
+> +                next = &regs[i];
+> +        if ( !next || next->offset >= end )
+> +            break;
+> +        at = next->offset + next->size;
+> +        if ( at <= start )
+> +            continue;
+> +        if ( next->offset < start || at > end )
+> +        {
+> +            want = -ERANGE;
+> +            break;
+> +        }
+> +        next->used = false;
+> +    }
+> +
+> +    rc = vpci_remove_registers(&vpci, start, size);
+> +
+> +    if ( rc != want )
+> +        abort();
+> +
+> +    /*
+> +     * The removed registers are gone and the others are still there: the
+> +     * bytes around the range read as the model says.
+> +     */
+> +    read_back(start < 4 ? 0 : start - 4, end + 4);
 > +}
 > +
 > +int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 > +{
-> +    unsigned int k, calls;
+> +    unsigned int calls;
 > +
-> +    if ( !size )
-> +        return 0;
+> +    INIT_LIST_HEAD(&vpci.handlers);
+> +    spin_lock_init(&vpci.lock);
+> +    memset(regs, 0, sizeof(regs));
 > +
-> +    base = (data[0] & 1) ? ~0UL - (NR_NUMBERS - 1) : 0;
-> +    data++;
-> +    size--;
-> +
-> +    rangeset_domain_initialise(&dom);
-> +    for ( k = 0; k < NR_SETS; k++ )
-> +        if ( !new_set(k) )
-> +            /* Expected with -DALLOCATION_FAILURE only. */
-> +            goto out;
-> +
-> +    for ( calls = 0; size >= 4 && calls < MAX_CALLS;
-> +          calls++, data += 4, size -= 4 )
+> +    for ( calls = 0; size >= 8 && calls < MAX_CALLS;
+> +          calls++, data += 8, size -= 8 )
 > +    {
-> +        unsigned int j = data[1] / NR_SETS % NR_SETS;
-> +        unsigned int lo = data[2] % NR_NUMBERS, hi = data[3] % NR_NUMBERS;
-> +        unsigned long s, e;
-> +        bool needs;
-> +        int rc;
+> +        /* A few offsets past the end of the configuration space, too. */
+> +        unsigned int offset = (data[1] | (data[2] << 8)) % (CFG_SIZE + 8);
+> +        uint32_t val = data[4] | (data[5] << 8) | (data[6] << 16) |
+> +                       ((uint32_t)data[7] << 24);
 > +
-> +        k = data[1] % NR_SETS;
-> +        if ( lo > hi )
-> +        {
-> +            unsigned int t = lo;
-> +
-> +            lo = hi;
-> +            hi = t;
-> +        }
-> +        s = number(lo);
-> +        e = number(hi);
-> +
-> +        switch ( data[0] % 13 )
+> +        switch ( data[0] % 4 )
 > +        {
 > +        case 0:
-> +            needs = add_needs_range(model[k], lo, hi);
-> +            rc = rangeset_add_range(set[k], s, e);
-> +            check_change(k, rc, model[k] | span(lo, hi), needs);
+> +            do_add(offset, data[3], val);
 > +            break;
 > +
 > +        case 1:
-> +            needs = remove_needs_range(model[k], lo, hi);
-> +            rc = rangeset_remove_range(set[k], s, e);
-> +            check_change(k, rc, model[k] & ~span(lo, hi), needs);
+> +            do_remove(offset, data[3]);
 > +            break;
 > +
 > +        case 2:
-> +            needs = add_needs_range(model[k], lo, lo);
-> +            rc = rangeset_add_singleton(set[k], s);
-> +            check_change(k, rc, model[k] | span(lo, lo), needs);
+> +            do_read(offset, 1u << (data[3] % 3));
 > +            break;
 > +
 > +        case 3:
-> +            needs = remove_needs_range(model[k], lo, lo);
-> +            rc = rangeset_remove_singleton(set[k], s);
-> +            check_change(k, rc, model[k] & ~span(lo, lo), needs);
-> +            break;
-> +
-> +        case 4:
-> +            /*
-> +             * A range is contained when each of its numbers is a member.
-> +             */
-> +            if ( rangeset_contains_range(set[k], s, e) !=
-> +                 ((model[k] & span(lo, hi)) == span(lo, hi)) )
-> +                abort();
-> +            break;
-> +
-> +        case 5:
-> +            /*
-> +             * A range overlaps when one or more of its numbers is a member.
-> +             */
-> +            if ( rangeset_overlaps_range(set[k], s, e) !=
-> +                 !!(model[k] & span(lo, hi)) )
-> +                abort();
-> +            break;
-> +
-> +        case 6:
-> +            check_report(k, model[k], lo, hi, s, e);
-> +            break;
-> +
-> +        case 7:
-> +            if ( j == k )
-> +                break;
-> +            rc = rangeset_merge(set[k], set[j]);
-> +            check_combine(k, j, rc, true);
-> +            /* Merging changes only the first set. */
-> +            check_set(j);
-> +            break;
-> +
-> +        case 8:
-> +            if ( j == k )
-> +                break;
-> +            rc = rangeset_subtract(set[k], set[j]);
-> +            check_combine(k, j, rc, false);
-> +            /* Subtracting changes only the first set. */
-> +            check_set(j);
-> +            break;
-> +
-> +        case 9:
-> +            rangeset_purge(set[k]);
-> +            model[k] = 0;
-> +            /* A purged set is empty. */
-> +            check_set(k);
-> +            break;
-> +
-> +        case 10:
-> +            /* A limit may only be set on an empty set. */
-> +            if ( model[k] )
-> +                break;
-> +            limit[k] = data[2] % 4;
-> +            rangeset_limit(set[k], limit[k]);
-> +            break;
-> +
-> +        case 11:
-> +        {
-> +            struct consume con = { .k = k, .left = data[2] % NR_NUMBERS };
-> +
-> +            /* The callback must take at least one number each time. */
-> +            if ( !con.left )
-> +                break;
-> +            rc = rangeset_consume_ranges(set[k], consume, &con);
-> +            /*
-> +             * The call returns what the callback returned last, or 0 when
-> +             * the set was empty.  That it took exactly the numbers that the
-> +             * callback said it took is checked against the model after it.
-> +             */
-> +            if ( rc != con.last )
-> +                abort();
-> +            check_set(k);
-> +            break;
-> +        }
-> +
-> +        case 12:
-> +            rangeset_destroy(set[k]);
-> +            if ( !new_set(k) )
-> +                /* Expected with -DALLOCATION_FAILURE only. */
-> +                goto out;
-> +            check_set(k);
+> +            do_write(offset, 1u << (data[3] % 3), val);
 > +            break;
 > +        }
 > +    }
 > +
-> + out:
-> +    rangeset_domain_destroy(&dom);
-> +    for ( k = 0; k < NR_SETS; k++ )
-> +        set[k] = NULL;
+> +    if ( vpci_remove_registers(&vpci, 0, CFG_SIZE) )
+> +        /* not a property: the range holds every register in full */
+> +        abort();
 > +
 > +    return 0;
 > +}
@@ -736,5 +657,5 @@ The comment could be improved to say why
 > 2.47.3
 > 
 > 
---8323329-352924817-1797035975=:3321280--
+--8323329-1129397142-1797036426=:3321280--
 
