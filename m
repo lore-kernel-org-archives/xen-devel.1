@@ -2,47 +2,38 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45432606A31A
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 17:49:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58285606A31A
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 19:10:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfE75vly
-Received: from list by lists.xenproject.org with outflank-mailman.1527018.1711926 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=jarrbqbxynfoholygwmicffnvu.protonmail2 header.b=uUBj0SGI
+Received: from list by lists.xenproject.org with outflank-mailman.1527090.1711935 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcRDF-0006v8-0E; Sat, 12 Dec 2026 17:48:49 +0000
+	id 1xcSTn-0001gN-Dw; Sat, 12 Dec 2026 19:09:59 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1527018.1711926; Sat, 12 Dec 2026 17:48:48 +0000
+Received: by outflank-mailman (output) from mailman id 1527090.1711935; Sat, 12 Dec 2026 19:09:59 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcRDE-0006v1-Tl; Sat, 12 Dec 2026 17:48:48 +0000
-Received: by outflank-mailman (input) for mailman id 1527018;
- Sat, 12 Dec 2026 17:48:48 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xcSTn-0001gG-B0; Sat, 12 Dec 2026 19:09:59 +0000
+Received: by outflank-mailman (input) for mailman id 1527090;
+ Sat, 12 Dec 2026 19:09:58 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oss.patchbox@gmail.com>) id 1xcRDD-0006uh-VZ
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 17:48:48 +0000
+ (envelope-from <uugzozefng@proton.me>) id 1xcSTl-0001g9-0v
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 19:09:58 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcRDD-008FWr-Ci
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 18:48:47 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xcSTk-00CNt2-E8
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 20:09:56 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oss.patchbox@gmail.com>)
- id 6b1d88f8-2eae-0a2a0a5409dd-0a2a4502917c-8
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 18:48:47 +0100
-Received: from [209.85.167.169] (helo=mail-oi1-f169.google.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oss.patchbox@gmail.com>)
- id 6b1d88fe-4900-0a2a45020019-d155a7a9b0d1-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 18:48:47 +0100
-Received: by mail-oi1-f169.google.com with SMTP id
- 5614622812f47-4d198f1a591so2414894b6e.2
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 09:48:46 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818
- (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
- by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57fe70ba26esm1732314b6e.5.2026.12.12.09.48.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 09:48:45 -0800 (PST)
+ (envelope-from <uugzozefng@proton.me>)
+ id 6b1d9be7-e002-0a2a0a5209dd-0a2a45079990-20
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 20:09:56 +0100
+Received: from [109.224.244.27] (helo=mail-24427.protonmail.ch)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <uugzozefng@proton.me>)
+ id 6b1d9c03-b4ea-0a2a45070019-6de0f41b85b9-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 20:09:56 +0100
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -51,115 +42,128 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097726; x=1797702526; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QmC1OmUtEaxnZqk7MsVAuPEi4EKjbobFzfaYjEmlVvg=;
-        b=dfE75vly7gVDtzISFhdw/f/I5AS5+An1VFvfdR7HbhV4i3KdVG/5ZGV7iPDOQFeOPa
-         YF1ZTgzwUPus9sVJDCRajwAY/D2IEmM4U9EKIBAuu9xuqL7XDLnP7gQWDj2hPcAaf/Ur
-         jAPs9udDebuX7kpo0ZtQig1FhQ/n/rI6yVuPylMSHfg7JNa6BnWJbFGeWOFvl0K8Jsgs
-         5/59WguqIk2UQIAZnVjiexX41v9Xrb9xbrNyGWq0jwafwy1SRVtl1JCCVcqCHDNEIGjr
-         2gDo7zIikDFgJCWsMX7VaZkwdexYu58097H+zSc2Tn9NOEByCjqpXa3kC73JhnhkYUO7
-         qVBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097726; x=1797702526;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QmC1OmUtEaxnZqk7MsVAuPEi4EKjbobFzfaYjEmlVvg=;
-        b=swW2/37IuSXbf+d7k/1oEj7xyZ6ArKlvq1m/IlCv8rw8JPHceO8u21L7ynUbfzjfLy
-         N5Lt6eNXCeesK12wBQoNNinq3Fvrr+MBoCO7014S8v9Pzmj9O26S8iDTN7dfhqRgJG3E
-         Id7cwZnl5SMtnegg07i3DTVapSIRMxr9x81zRLuPPkfoQ5sJGvUbVzLvQiM7VIdaU8wY
-         hj7YxHfMCNxIoDNZXvf2FqlkgGX+vPgGb5muq4uZzFgj+kV8lxrsLWR5/fS/wS5gQYuo
-         U7ehV6YXkyvCOKkprc11NMuWLX5fQZWMY4NE8/GNxvqot+wKwPzRrHs7XsCUcZzW44r5
-         zXVA==
-X-Forwarded-Encrypted: i=1; AL+hErHPnIINDXj/Ymu0JuKr8XiyBGqm4gFPVslet7UH0PAtTTA4lXnPG6Vy52j2a9aggrNC5jsLZe90KHw=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z8xIFKDBfyH5vpU8HfxXCXYK2nAhmthv/R6Ku9twzneNwDE1nbJ
-	3smckBEXZP05a7V5pFA6XZKDhymoMu5HbayfT0/LDS9KNif1AHKtdDQh
-X-Gm-Gg: AZFdTZdDq6IcWamCtWl7KB7UoAXhYPzPDkqIr/f4rgbcYBfu2PZ6DtjDuf93RN8K/tR
-	HsrEqvXfQPgyJb2/ZcrA2HyXbu3RynitV2N4MXegkzV/mxJA7WD+urUxRSkMwV34mM26y2rZc9T
-	SXd0jveks1aKay6K7zoqTyh+irYQKla5VNiQzXMoN4TwTVPknimvdYAlMMUgs96HI2QebpR4UER
-	7eyUkOyFMZFQhELNVD4Y6xVWSHRv4s5lgm49cweQ/hVCrNGwMx87tbHB06PLlsEpsNSOPRdK/gx
-	BiOp2YDID3OGrcbeYXn48BjtzuNKEuvuME5ZNVzyw9+0COSRJRpYpdsQys+N1H+vVmYRtTxI0q0
-	cP8rbjixLm8tkcSDn6ta6zo8JR5egnof59fhKvv9HmGXrdHo6KTRfepW8LMyHfmVWAHlVVdotEw
-	QwsIdLve6fvYyLGUFQc63GzoOtn3W9GzXeVDJP1FVMhEvSXFAjRcWZdirdVVvgId3ApvfKjVy1b
-	ua/KWiPyg576dZjWJ4s6PiZan/KHTL0jTotB6cn+Ox+7cfxZqbt65RX9gbzUrlnQifPG0jdPwjV
-	TnGLP7rKSFZ++rYnp/wGBp7Ct/jOiT2B+fcQJPDMfW0zCcTe7QTJNlG/qqqDGxX8xX3b3DoBiYT
-	C/Od8lS7yTK1O7vy3J1uq7OL8VrZ/hd5Jc6ad9ef+Qf8V1aa0N8zDvKa05KUlUAm9nvF1
-X-Received: by 2002:a05:6808:16a6:b0:57f:5bae:3ca0 with SMTP id 5614622812f47-57fe99b7532mr2365142b6e.21.1797097725680;
-        Sat, 12 Dec 2026 09:48:45 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	xen-devel@lists.xenproject.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] xen/pvcalls: end the ring grants when create_active() fails
-Date: Sat, 12 Dec 2026 17:48:36 +0000
-Message-ID: <20261212174841.1056612-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=jarrbqbxynfoholygwmicffnvu.protonmail2 header.d=proton.me header.i="@proton.me" header.h="Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=jarrbqbxynfoholygwmicffnvu.protonmail2; t=1797102595;
+	x=1797361795; bh=zEGKKk3CHWw2yGJlPpPLPeJ71RUWTV2cr8B9Z3EL6O8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=uUBj0SGIcP3DKxbq1BKiTJTc8p4hNbGs06ncJ1+HMnV/hVc+gKMzgNNmKEjP+7O4H
+	 K/ah3S9r6uL3OdoPU83hgcQcnmZ+XzrEIH/6gZPYHwHNhedN4mjETmM9NGwaapD6e9
+	 9xUSxGmcprxwnsJb5fmo90BkHSfaOgweckaSeNHB8cQSwtRjqHJeTz+yDqfOwZVcnd
+	 GLmtFJn4zA8WnMfiRx3n47g18/+3cCGU/e6z3GMcffB9CtvR0f0n2aUoNa+AoJbKMV
+	 dMfTDpYiVBCb7vowRSwZpDBJHR9tM90hwyE9tSX/RsgimvyTjK1U9vZuSAVKJxv7D5
+	 NB5iFJ5VK1ZyA==
+Date: Sat, 12 Dec 2026 10:59:31 +0000
+To: xen-devel@lists.xenproject.org
+From: faycalbaklouti <uugzozefng@proton.me>
+Cc: Juergen Gross <jgross@suse.com>, Julien Grall <julien@xen.org>, Anthony PERARD <anthony.perard@vates.tech>, security@xenproject.org
+Subject: Re: [RFC PATCH 0/2] tools/xenstored: fix use-after-free after XS_RELEASE with a stubdomain
+Message-ID: <179707316281.3086952.18110411252814334992@proton.me>
+In-Reply-To: <179706346248.2832069.3370258683460011985@proton.me>
+References: <179706346248.2832069.3370258683460011985@proton.me>
+Feedback-ID: 238960084:user:proton
+X-Pm-Message-ID: ad8f29d8d62b75d1fc2e85009ddd93955bca45f3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-720697/1797097727-F85256C6-1B384A5D/0/0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-purgate-ID: tlsNG-ef75cf/1797102596-A58C1AE4-E6089749/0/0
 X-purgate-type: clean
-X-purgate-size: 1935
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 3849
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-create_active() grants the 16 data pages and the interface page to the
-backend before it sets up the event channel. If that fails, it frees
-only the event channel, and the callers then free the pages with all 17
-grants still active: the refs leak, and the backend can still map the
-pages after they are reused. End the grants as
-pvcalls_front_destroy_active() does.
+The cover letter said the soft reset path had only been checked by
+reading libxl. It has now been run end to end on a real Xen host, and
+the result matches what the series claims.
 
-Fixes: cb1c7d9bbc87 ("xen/pvcalls: implement connect command")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-An LLM helped me write this patch and the reproduction test, and run
-the test.
+Setup: Xen and tools built from staging fd1959f8f6f5 (debug=3Dy), booted
+as a nested VM under KVM with an Ubuntu 24.04 PV dom0 (Linux 6.8).
+xenstored was the normal daemon started by xenstored.service, built
+with -fsanitize=3Daddress, once per variant. The guest is a small HVM
+XTF kernel. It writes 8 of the 16 header bytes of a request to its
+ring, calls SCHEDOP_shutdown(SHUTDOWN_soft_reset), and after the
+hypercall returns sends a normal XS_READ. xl.cfg has
+device_model_stubdomain_override=3D1. The stubdomain is the Linux
+stubdom kernel and rootfs from Qubes' xen-hvm-stubdom-linux 4.3.4
+package. So XS_SET_TARGET, XS_RELEASE and XS_INTRODUCE all come from
+upstream libxl. xenstored -T trace on stock staging:
 
-This applies with or without my earlier patch for this file [1].
+  SET_TARGET (24 23 )
+  RELEASE (23 )
+  INTRODUCE (23 1044476 1 )
+  INTRODUCE (25 2108973 1 )
+  SET_TARGET (25 23 )
 
-Tested on xen/tip for-linus-7.4a 2b66f2cc7532, as an HVM guest under
-QEMU's KVM Xen emulation with a local, test-only pvcalls backend. A test
-module took all free event channels, so pvcalls_front_connect() failed
-in create_active() with -ENOSPC. Two seconds later the backend could map
-17 refs it had never been given, and wrote into them. Without this patch
-(3/3), page_poison=1 then reported "pagealloc: memory corruption" 10
-times. With it (3/3), no new ref could be mapped and nothing was reported.
+then, when the guest writes to its ring after the reset:
 
-[1] https://lore.kernel.org/r/20261212155943.905304-2-oss.patchbox@gmail.com
+  ERROR: AddressSanitizer: heap-use-after-free
+  WRITE of size 4 at 0x50e001167c2c thread T0
+    #0 handle_input tools/xenstored/core.c:2178
+  freed by thread T0 here:
+    #1 talloc_free tools/xenstored/talloc.c:599
+    #2 domain_conn_reset tools/xenstored/domain.c:1073
+    #3 do_introduce tools/xenstored/domain.c:1186
+  previously allocated by thread T0 here:
+    #4 new_buffer tools/xenstored/core.c:1012
 
- drivers/xen/pvcalls-front.c | 3 +++
- 1 file changed, 3 insertions(+)
+xenstored is dead after that. With both patches, the same run passes.
+The guest reads "name" after the reset and xenstored logs no ASan
+report. Normal create, xenstore-write/read and destroy of a domain
+also passed with the patched daemon.
 
-diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
-index 3e7aa807c317..4c2471f6cb00 100644
---- a/drivers/xen/pvcalls-front.c
-+++ b/drivers/xen/pvcalls-front.c
-@@ -455,6 +455,9 @@ static int create_active(struct sock_mapping *map, evtchn_port_t *evtchn)
- out_error:
- 	if (*evtchn > 0)
- 		xenbus_free_evtchn(pvcalls_front_dev, *evtchn);
-+	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
-+		gnttab_end_foreign_access(map->active.ring->ref[i], NULL);
-+	gnttab_end_foreign_access(map->active.ref, NULL);
- 	return ret;
- }
- 
+Mode 3 from the cover letter was also reproduced (the guest is
+destroyed after the reset while a domain targeting it keeps making
+requests):
 
-base-commit: 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9
--- 
-2.56.1
+  READ of size 4 at 0x512000022ba8 thread T0
+    #0 perm_allows_conn tools/xenstored/core.c:889
+  freed by thread T0 here:
+    #3 do_check_domain tools/xenstored/domain.c:724
+
+For this run and the single-patch runs, the stub was a stand-in PV
+domain. Its XS_SET_TARGET was sent from dom0 through xs_set_target(),
+and the soft reset itself was still done by xl/libxl:
+
+                         staging  +1    +2     +1+2
+  guest writes (UAF W)   yes      no    no     no
+  stub request (UAF R)   yes      no    yes    no
+
+One effect the cover letter didn't mention: on staging, and with
+patch 2 alone, xl never notices the guest's poweroff after the soft
+reset. The struct domain survives XS_RELEASE with shutdown still
+true, and XS_INTRODUCE doesn't reset it. So the next shutdown fires
+no @releaseDomain, and the guest stays in shutdown state until
+someone runs xl destroy. I saw this for 4 minutes with the real
+stubdom. Patch 1 fixes it, because the domain is then freed and
+recreated.
+
+Caveats: running upstream libxl with that stubdom needed three local
+changes that don't touch xenstored or the release/introduce sequence:
+
+  - qemu-xen 9.1 crashes on stubdom console 2 when it has no output
+    node.
+  - console 0 had to be moved to xenconsoled.
+  - the stubdom's QEMU 9.0 refuses to open /dev/fdset/1 for
+    xen-save-devices-state (EINVAL, O_TRUNC), so libxl passes
+    /dev/hvc1 instead.
+
+Without the third change, the soft reset stops at "failed to rename
+dm save file" before XS_INTRODUCE. Nothing was run without ASan or on
+Qubes OS. The single-patch variants only ran with the stand-in stub.
+
+Commands, the diffs for those three changes, xenstored traces, ASan
+logs and guest consoles for every run:
+
+  https://github.com/faycalbaklouti/qubes-os-security-lab/tree/da5601b22b6b=
+2452c11187d98533f08aeb301e6a/proofs/xen__xenstored__release-stubdom-uaf
+
+Written with AI assistance.
 
 
