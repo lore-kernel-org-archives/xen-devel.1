@@ -2,49 +2,38 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD8C7606A31A
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 19:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DB8606A31A
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 21:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=lurUgMGH
-Received: from list by lists.xenproject.org with outflank-mailman.1527162.1711944 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=LRte+hq4
+Received: from list by lists.xenproject.org with outflank-mailman.1527231.1711952 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcT4h-0007QE-4b; Sat, 12 Dec 2026 19:48:07 +0000
+	id 1xcUHV-0001BH-BV; Sat, 12 Dec 2026 21:05:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1527162.1711944; Sat, 12 Dec 2026 19:48:07 +0000
+Received: by outflank-mailman (output) from mailman id 1527231.1711952; Sat, 12 Dec 2026 21:05:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcT4h-0007Q7-1O; Sat, 12 Dec 2026 19:48:07 +0000
-Received: by outflank-mailman (input) for mailman id 1527162;
- Sat, 12 Dec 2026 19:48:05 +0000
+	id 1xcUHV-0001BA-91; Sat, 12 Dec 2026 21:05:25 +0000
+Received: by outflank-mailman (input) for mailman id 1527231;
+ Sat, 12 Dec 2026 21:05:24 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a26bcc4c690008387@swg.vates.tech>)
- id 1xcT4f-0007Q0-Gv
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 19:48:05 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <uugzozefng@proton.me>) id 1xcUHT-0001Ao-KS
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 21:05:24 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcT4e-009d29-Mg
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 20:48:04 +0100
+ id 1xcUHS-009kSi-Ky
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 22:05:22 +0100
 Received: from [10.42.69.10] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a26bcc4c690008387@swg.vates.tech>)
- id 6b1da4f4-bab6-0a2a0a5309dd-0a2a450abd40-0
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 20:48:04 +0100
-Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <uugzozefng@proton.me>)
+ id 6b1db6a0-8faa-0a2a0a5109dd-0a2a450ae06c-36
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 22:05:22 +0100
+Received: from [185.70.43.19] (helo=mail-4319.protonmail.ch)
  by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a26bcc4c690008387@swg.vates.tech>)
- id 6b1da4f4-f2d2-0a2a450a0019-b9ff1c2390e1-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 20:48:04 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a26bcc4c690008387.006 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Sat, 12 Dec 2026 19:48:00 +0000
-Received: from [192.168.1.61] (142.220.66.37.rev.sfr.net [37.66.220.142])
- (Authenticated sender: ngoc-tu.dinh@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id 7F3A981EBD;
- Sat, 12 Dec 2026 20:47:59 +0100 (CET)
+ (envelope-from <uugzozefng@proton.me>)
+ id 6b1db712-f2d2-0a2a450a0019-b9462b13b085-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 22:05:22 +0100
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,146 +42,166 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=qd1wtie0yXDIFadAvF4WCsVJDY4AVxc+dTdeqe4YWXs=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=lurUgMGH1w4q4UjbzsB/70gUHciMslnkprwkBdNt2sgrmi8ooHt1z8tCKDuvP40sWU7ey0mYo
- ObPnicW+WjJSBfOkKpTDBpf+qC/kP9JDPAaTuX73Ns8cyJraaKoWvG2v6/7OpLa0VXD5E9bnFsM
- bDviq9V8Z8UcEnk4qd/tNG3QE7KfZnQdG9S/DIM+AeWaSgw9XtfIAgwAjTEWnv+l8qW1lc+OfPu
- L9NN8TdK9Smp1ceP0rTVkiIDk8GcraO0ls5+fQsADntzu2zt9s1Y3nYvSDqcFIdGR12SJYreSSq
- 3nwrAYVoJwsHLnPblUUqpTbQmP9vAm4Oa1RjZyXnDTCg==
-X-Zone-Loop: e944a9711d30e0c8bc366724daf8a979522d3b1a4108
-x-campaign-type: default
-x-transaction-id: 4dda4985-549e-4af4-b789-8a7e62f50250
-x-swg-uid: 01-a5b2c97a-fe14-4ccd-b21c-09166c8ba21a
-X-Mailer: Sweego
-Message-ID:
- <1797104880.8631fc262581453bbf619ec5b2062170.1a26bcc4c690008387@vates.tech>
-x-swg-bid: 1797104880.8631fc262581453bbf619ec5b2062170.1a26bcc4c690008387
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Sat, 12 Dec 2026 20:47:59 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=protonmail2 header.d=proton.me header.i="@proton.me" header.h="Date:To:From:Cc:Subject:Message-ID:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797109521; x=1797368721;
+	bh=IwGmQYGUwfxPYY5tU3IgI5vUG6uBNCPshavirFBO+yM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=LRte+hq4aSVOHf2EGHQ2iBCM1eJS5iI38xBYfdH0dTQYH+HOISJRsi18KUW4rYGdQ
+	 6CzGCUA6lX1gKCcaMKja34uMgfKGOHFzzCiuti3Xu6wRff6WCC8PW4rTLJO1Hjx4eT
+	 n++/YrsN9Z6ApmJPar4GV3c9Z2qdvjEsu58a61fC3SKgwdyWEUxclHBbr3cZqEsemY
+	 +2fzzXMsnqF1Rv2rO5HDxzkWpjYHbRg3WRHx3UTpk/0uV/GDQsUMwzWIdal1VS6CVR
+	 MRWywrl4BPcrxt7X1KcI2vIMpWVs3S+0c07r6dPiM1PbUoWrHT4mC9Iaxmg4QhRT7h
+	 47BiLJHmy553g==
+Date: Sat, 12 Dec 2026 21:05:15 +0000
+To: Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>
+From: faycalbaklouti <uugzozefng@proton.me>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Jan Beulich <jbeulich@suse.com>, security@xenproject.org, xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] xen/privcmd: forbid relocating privcmd VMAs with mremap()
+Message-ID: <179710951130.3730541.16511326580612760178@proton.me>
+Feedback-ID: 238960084:user:proton
+X-Pm-Message-ID: ce05b95ba73a994e89d906b5f099197d7c221116
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/2] libxenguest: Add support for Invariant TSC
- migration
-Content-Language: en-US
-To: David Woodhouse <dwmw2@infradead.org>,
- Teddy Astie <teddy.astie@vates.tech>, xen-devel@lists.xenproject.org
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>,
- Juergen Gross <jgross@suse.com>,
- =?UTF-8?Q?Marek_Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>
-References: <1796910455.8631fc262581453bbf619ec5b2062170.1a2603599cc0002bdb@vates.tech>
- <cabe627f10ce62bbbb820f88a0ea5980e7203442.camel@infradead.org>
- <1797086482.8631fc262581453bbf619ec5b2062170.1a26ab38e8b0008387@vates.tech>
- <094df71ac9f45babbdb4b1993c5001127d8a7869.camel@infradead.org>
-From: Tu Dinh <ngoc-tu.dinh@vates.tech>
-In-Reply-To: <094df71ac9f45babbdb4b1993c5001127d8a7869.camel@infradead.org>
-X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.5d7.c68ad8937a51e6ee.1a26bcc4858.bc16c6573a78e19e=-"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797104879708
-X-purgate-ID: tlsNG-4011c0/1797104884-583CCCFC-40D5A8A4/0/0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-purgate-ID: tlsNG-4011c0/1797109522-597C2CFC-074CFCC6/0/0
 X-purgate-type: clean
-X-purgate-size: 3559
-X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-purgate-size: 5550
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.5d7.c68ad8937a51e6ee.1a26bcc4858.bc16c6573a78e19e=-
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Commit 24daca4fc07f ("xen/privcmd: fix double free via VMA splitting")
+added .may_split to privcmd_vm_ops so partial munmap() cannot duplicate
+vma->vm_private_data across two VMAs. However, moving an entire privcmd
+VMA without changing its size via mremap(MREMAP_MAYMOVE | MREMAP_FIXED)
+neither splits nor expands the VMA: check_prep_vma() returns 0 when
+new_len =3D=3D old_len before checking VM_DONTEXPAND | VM_PFNMAP, and
+prep_move_vma() skips .may_split when the range covers the whole VMA.
 
-On 12/12/2026 17:35, David Woodhouse wrote:
-> On Sat, 2026-12-12 at 15:41 +0100, Teddy Astie wrote:
->>
->> It can be interesting, but with this proposal, we're trying to ensure
->> that TSC is (hopefully) "always" invariant (including frequency doesn't
->> change)=2E In both vPTP and ITSC cases, the guest readings is going to =
-be
->> offset by both hosts divergence on idea of time (either through TSC gap
->> or PTP time gap)=2E The best we can do with vPTP is to tell the guest t=
-hat
->> there may be a time problem=2E Although one case I think it can be usef=
-ul
->> is calibrating the time for guests running on a single host; or as a
->> improved "pvclock" in the case we don't want to provide ITSC=2E
->=20
-> Clocks *do* always change on live migration, even when migrating
-> between ostensibly identical hosts=2E That nominal =C2=B150PPM tolerance=
- on
-> the frequency is what NTP (or PTP/1PPS/whatever) is there to discipline
-> away, and it could be -50PPM on one host, and +50PPM on the next=2E
->=20
-> You don't want to try to use frequency scaling to magic that away=2E Wit=
-h
-> VMClock you can tell the guests, *and* give them that notification that
-> they should throw away any finer-grained calibration that they've done=
-=2E
->=20
->=20
->> On Xen, migrations being cooperative means that the guest knows when a
->> migration occurs=2E So we can patch the guest to "do something with tim=
-e"
->> when it happens=2E
->=20
-> Don't rely on that=2E Assume that Guest Transparent Live Migration *will=
-*
-> get merged at some point before the eventual heat death of the
-> universe=2E It's required for live update=C2=B9, and *surely* someone st=
-ill
-> cares about that?
->=20
->=20
->=20
-> =C2=B9 in all sane words that I even want to contemplate
+copy_vma() then duplicates vma->vm_private_data into new_vma and
+unmap_source_vma() calls privcmd_close() on the old VMA. On non-PV
+guests that frees the pages array while new_vma keeps the dangling
+pointer, causing a use-after-free and double free when new_vma is later
+unmapped. This is the double free that XSA-487 fixed for VMA splits,
+reached through mremap() instead.
 
-Thanks for the very insightful comment=2E IMO, Xen is currently running=20
-into timekeeping limitations that I imagine Linux/KVM has already gone=20
-through=2E I do have a few questions for the timekeeping experts:
+Add .open to clear vm_private_data as soon as a privcmd VMA is
+duplicated (also covering copy_vma() vma_link() failures and short
+move_page_tables() rollbacks that close new_vma without calling
+.mremap), and add .mremap returning -EINVAL so mremap() rolls back the
+moved page-table entries and leaves the original VMA intact.
 
-1=2E I agree with your judgement that clock changes are inevitable during=
+Fixes: d71f513985c2 ("xen: privcmd: support autotranslated physmap guests."=
+)
+Fixes: 24daca4fc07f ("xen/privcmd: fix double free via VMA splitting")
+---
+No Signed-off-by: I post under a pseudonym, and the DCO asks for a
+known identity. If the change looks right, could a maintainer take it
+over and sign it off under their own name? The patch was written with
+AI assistance.
+
+security@xenproject.org is in Cc because this gets around the XSA-487
+fix: with 24daca4fc07f applied, root in a Linux PVH or HVM guest can
+still free the pages array of a live privcmd VMA and keep using it.
+XSA-487 treats that as a kernel lockdown (secure boot) bypass. Under
+lockdown privcmd stays usable with its fds limited to DOMID_IDLE (the
+"unrestricted" parameter is ignored), and that is enough to populate
+the array. I did not test with lockdown enabled and did not try to
+exploit the use-after-free beyond the crash below. PV domains are not
+affected, since privcmd_close() returns early there. That includes
+Qubes OS dom0 and its device-model stubdomains, which are PV.
+
+Tested on bare-metal Qubes OS 4.3.2 (Xen 4.19.6, KSM off) in a Fedora
+44 PVH domU running torvalds/linux c7e6e95444f8 with and without this
+patch, booted with slub_debug=3DFZPU, as root. The reproducer restricts
+its fd to DOMID_IDLE with IOCTL_PRIVCMD_RESTRICT, the state a domU fd
+starts in when "unrestricted" is off (the test kernel itself was booted
+with xen_privcmd.unrestricted).
+
+Unpatched (7.4.0-rc6-gxprivstock):
+  2-page privcmd VMA populated via IOCTL_PRIVCMD_MMAPBATCH_V2 (rc=3D0,
+  errs=3D[-3,-3]), moved with mremap(src, 8192, 8192, MREMAP_MAYMOVE |
+  MREMAP_FIXED, dst), which succeeds (moved=3D0x79cfa8dc2000). Then
+  munmap(moved, 8192) uses the freed pages array (verbatim dmesg):
+    [    9.937618] Oops: general protection fault, probably for non-canonic=
+al address 0x6b6b6b6b6b6b6b7b: 0000 [#1] SMP NOPTI
+    [    9.937662] RIP: 0010:xen_free_unpopulated_pages+0x47/0x80
+    [    9.937734] RDX: 6b6b6b6b6b6b6b6b RSI: ffff8880129ab998 RDI: 0000000=
+0000077bb
+    [    9.937835]  privcmd_close+0x6d/0x80 [xen_privcmd]
+
+Patched (7.4.0-rc6-gxprivpatched):
+  The same mremap() fails with EINVAL, and munmap(src, 8192) returns 0
+  with no kernel warnings or Oopses.
+
+Normal use on the patched PVH guest was unchanged: clean boot, qrexec
+calls as user and root work, and an application window shows up in
+dom0's GUI. drivers/xen/privcmd.o builds cleanly with W=3D1
+KCFLAGS=3D-Werror. The copy_vma() vma_link() failure and short
+move_page_tables() rollback paths that privcmd_vma_open() covers were
+checked by reading the code, not by fault injection. The patch applies
+cleanly to xen/tip linux-next and next-20261211.
+
+Reproducer and full logs:
+https://github.com/faycalbaklouti/qubes-os-security-lab/blob/2d333738d40a08=
+48d1321829b8b495afc2b47cb9/proofs/linux__xen-privcmd__e2e-2026-12-12/README=
+.md
+
+ drivers/xen/privcmd.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/drivers/xen/privcmd.c b/drivers/xen/privcmd.c
+index 221b31611343..7e0c4e82d980 100644
+--- a/drivers/xen/privcmd.c
++++ b/drivers/xen/privcmd.c
+@@ -1630,6 +1630,22 @@ static int privcmd_may_split(struct vm_area_struct *=
+area, unsigned long addr)
+ =09return -EINVAL;
+ }
 =20
-live migration and similar disruption events, so is it the case that=20
-"invariance across all running states" is not really possible/desirable=20
-to promise in a VM context?
-2=2E I noticed that the pvclock offers a GUEST_STOPPED bit which in my=20
-understanding is supposed to be equivalent to vmclock's disruption=20
-marker=2E But it seems like the GUEST_STOPPED bit is not integrated to the=
++static void privcmd_vma_open(struct vm_area_struct *vma)
++{
++=09/*
++=09 * Do not let a duplicated VMA inherit the source VMA's pages array:
++=09 * copy_vma() error paths and short move_page_tables() rollbacks close
++=09 * the copy via privcmd_close() without calling .mremap.
++=09 */
++=09vma->vm_private_data =3D NULL;
++}
++
++static int privcmd_mremap(struct vm_area_struct *new_vma)
++{
++=09new_vma->vm_private_data =3D NULL;
++=09return -EINVAL;
++}
++
+ static vm_fault_t privcmd_fault(struct vm_fault *vmf)
+ {
+ =09printk(KERN_DEBUG "privcmd_fault: vma=3D%p %lx-%lx, pgoff=3D%lx, uv=3D%=
+p\n",
+@@ -1640,8 +1656,10 @@ static vm_fault_t privcmd_fault(struct vm_fault *vmf=
+)
+ }
 =20
-same level to the latter=2E Is there a reason behind it or was it merely=
+ static const struct vm_operations_struct privcmd_vm_ops =3D {
++=09.open =3D privcmd_vma_open,
+ =09.close =3D privcmd_close,
+ =09.may_split =3D privcmd_may_split,
++=09.mremap =3D privcmd_mremap,
+ =09.fault =3D privcmd_fault
+ };
 =20
-because of lack of attention to the pvclock implementation?
-3=2E I see that vmclock provides to guest a precise true TAI + dispersion=
-=20
-information (like what NTP would provide), but at the same time NTP is=20
-still supposed to be used=2E Is there a reason why a pure hypervisor-only=
-=20
-integrated timekeeping + time sync is not preferable given that vmclock=20
-is less fragile than guest-driven NTP? If not, that'd be a good reason=20
-for Xen to start keeping track of and providing true TAI (it currently=20
-provides to guests an offsetted UTC driven by occasional reports without=
-=20
-any slewing, dispersion or leap indicator)
+
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+--=20
+2.43.0
 
 
--- 
-Ngoc Tu Dinh | Vates XCP-ng Developer
-
-XCP-ng & Xen Orchestra - Vates =
-solutions
-
-web: https://vates=2Etech
----=Part.5d7.c68ad8937a51e6ee.1a26bcc4858.bc16c6573a78e19e=---
 
