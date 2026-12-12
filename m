@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A34606A31A
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 01:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A81606A31A
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 02:10:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1GA/Xhz
-Received: from list by lists.xenproject.org with outflank-mailman.1525528.1711501 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9aEk2+V
+Received: from list by lists.xenproject.org with outflank-mailman.1525554.1711509 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcCNY-0002av-Hh; Sat, 12 Dec 2026 01:58:28 +0000
+	id 1xcCZ9-0006kF-KN; Sat, 12 Dec 2026 02:10:27 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1525528.1711501; Sat, 12 Dec 2026 01:58:28 +0000
+Received: by outflank-mailman (output) from mailman id 1525554.1711509; Sat, 12 Dec 2026 02:10:27 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcCNY-0002am-EJ; Sat, 12 Dec 2026 01:58:28 +0000
-Received: by outflank-mailman (input) for mailman id 1525528;
- Sat, 12 Dec 2026 01:58:27 +0000
+	id 1xcCZ9-0006k8-HP; Sat, 12 Dec 2026 02:10:27 +0000
+Received: by outflank-mailman (input) for mailman id 1525554;
+ Sat, 12 Dec 2026 02:10:25 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xcCNW-0002aT-RH
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 01:58:27 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xcCZ7-0006jr-Jf
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 02:10:25 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcCNV-004xmp-Pj
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 02:58:25 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xcCZ6-004yt4-W3
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 03:10:25 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b1ca9e1-2eae-0a2a0a5409dd-0a2a4501d920-16
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 02:58:25 +0100
+ id 6b1cad03-8faa-0a2a0a5109dd-0a2a45089cbe-6
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 03:10:24 +0100
 Received: from [172.105.4.254] (helo=tor.source.kernel.org)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b1caa40-5bcc-0a2a45010019-ac6904fea6ba-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 02:58:25 +0100
+ id 6b1cad0f-f659-0a2a45080019-ac6904fec222-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 03:10:24 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D729B601C8;
- Sat, 12 Dec 2026 01:58:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFE11F00936;
- Sat, 12 Dec 2026 01:58:21 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AAB7561140;
+ Sat, 12 Dec 2026 02:10:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD941F00936;
+ Sat, 12 Dec 2026 02:10:21 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,603 +49,1307 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797040703;
-	bh=lSPfC6QUZXu4RHrRzmgrWUyiN3cqKjKWchimtjwLm7c=;
+	s=k20260515; t=1797041422;
+	bh=k4lSaNjojL6YB2H25aVCaBotI6+h7jkgPL4ovUVEwPY=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=T1GA/XhzlO4FIn7wROv6B/B0oj6CXSAHV89qvAu0bhUfjlldXZXPA8Gg3JJF2+lhj
-	 fZnlNVP6Npa7th9OEIM65hvEPHy1kHtOUtafpiGB83Anf3uTpkMS4vYmeEgyNbHaAe
-	 U4Na1YCkg10QLeNpRGr1hPniIfvFt7a3YXt1UPSAfalFS2OTXCt2kuXmUWNIYFlQlO
-	 x45Wy15Az2bAliGEY/YiNG+qSiAFsmN33NRBXfvCZpPIesNFlHiRoE6ve2WvTlJVgk
-	 I5z7+e8STe2vNCciM7mr/GxBQPFlQ4QInb4Gn0Vt3x299tcM2ReZEfA2SQFMFBDja/
-	 7vQzcJRh6WaDA==
-Date: Fri, 11 Dec 2026 17:58:20 -0800 (PST)
+	b=X9aEk2+VjJgLCsH2ZDSQEDD3PqvWL/cSyUVCiaW4Iz5eIMqS78WD6bLErITjCqfIL
+	 wHledHLWDGfK+gj8fXQr20QgaFwuou3UEFnTL4/IL7d3gpOAwjkN0AnM3Xc3EOhfy8
+	 TTsg+UJWG9e0biSpwgNs7MAgNGpctjM16A3LJB4ai3P9a4gfS1ZQ31gfBMItvNdkT6
+	 C27pQp0iqxM9qdwH3UR1+jSUyzCo7usjH5K1GM8FCWgK1kIlqxzpzwH+g2IAJUFvXf
+	 TuqtEqHCKfa+m1UWOmk2P/ZJw6Hivzy77I/bqGCc5Bg/mIKw05LcmpfPmi9tk82lHF
+	 wwHDXFcyO1GXw==
+Date: Fri, 11 Dec 2026 18:10:20 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
 To: Milan Djokic <milan_djokic@epam.com>
 cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
+    Rahul Singh <rahul.singh@arm.com>, 
     Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>, 
     Bertrand Marquis <bertrand.marquis@arm.com>, 
     Michal Orzel <michal.orzel@amd.com>, 
-    Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
-    Rahul Singh <rahul.singh@arm.com>, Robin Murphy <robin.murphy@arm.com>, 
-    Will Deacon <will@kernel.org>
-Subject: Re: [PATCH v5 07/22] xen/arm: smmuv3: Extend HW features detection
- and apply errata
-In-Reply-To: <6a25a02d52ad58d406200ebbe9aa17ca0e997104.1793726692.git.milan_djokic@epam.com>
-Message-ID: <dea56840-a72b-5fca-faa6-5a8e4890f4b8@kernel.org>
-References: <cover.1793726692.git.milan_djokic@epam.com> <6a25a02d52ad58d406200ebbe9aa17ca0e997104.1793726692.git.milan_djokic@epam.com>
+    Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Subject: Re: [PATCH v5 08/22] xen/arm: vsmmuv3: Add support for registers
+ emulation
+In-Reply-To: <4f7bd0e5cbe5e46f3ba12a7276ca9a49635d6b95.1793726692.git.milan_djokic@epam.com>
+Message-ID: <9bdb8fc9-ef72-3003-5e5c-7872845e8496@kernel.org>
+References: <cover.1793726692.git.milan_djokic@epam.com> <4f7bd0e5cbe5e46f3ba12a7276ca9a49635d6b95.1793726692.git.milan_djokic@epam.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-d62444/1797040705-4CB565FD-818ED6EC/0/0
+X-purgate-ID: tlsNG-c1860d/1797041424-D437587B-3986A49D/0/0
 X-purgate-type: clean
-X-purgate-size: 21063
-X-Spam-Status: No, score=-21.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 49120
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Tue, 3 Nov 2026, Milan Djokic wrote:
-> Backport Linux commits 4bbd63eb685b and fd86b5944215, adapted to the
-> Xen SMMUv3 implementation, applying errata workarounds to prevent
-> nesting on MMU-600 and MMU-700 products.
+> From: Rahul Singh <rahul.singh@arm.com>
 > 
-> Detect IOMMU hardware features and store them in the IOMMU host list
-> for each probed SMMUv3 device, allowing the emulated IOMMU to advertise
-> features supported by the physical IOMMU.
+> Add initial support for various emulated registers for virtual SMMUv3
+> for guests and also add support for virtual cmdq and eventq.
 > 
-> Linux commits:
-> 
->   4bbd63eb685b ("iommu/arm-smmu-v3: Work around MMU-600 erratum 1076982")
->   fd86b5944215 ("iommu/arm-smmu-v3: Add explicit feature for nesting")
-> 
-> Link: https://lore.kernel.org/all/08adbe3d01024d8382a478325f73b56851f76e49.1683731256.git.robin.murphy@arm.com/
-> Link: https://lore.kernel.org/all/136c3f4a3a84cc14a5a1978ace57dfd3ed67b688.1683731256.git.robin.murphy@arm.com/
-> Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git 4bbd63eb685b
-> Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git fd86b5944215
-> 
-> Signed-off-by: Robin Murphy <robin.murphy@arm.com>
-> Signed-off-by: Will Deacon <will@kernel.org>
 > Signed-off-by: Rahul Singh <rahul.singh@arm.com>
 > Signed-off-by: Milan Djokic <milan_djokic@epam.com>
+> ---
+>  xen/drivers/passthrough/arm/vsmmu-v3.c | 573 ++++++++++++++++++++++++-
+>  1 file changed, 571 insertions(+), 2 deletions(-)
+> 
+> diff --git a/xen/drivers/passthrough/arm/vsmmu-v3.c b/xen/drivers/passthrough/arm/vsmmu-v3.c
+> index e3ef68d193..070fe7af79 100644
+> --- a/xen/drivers/passthrough/arm/vsmmu-v3.c
+> +++ b/xen/drivers/passthrough/arm/vsmmu-v3.c
+> @@ -1,31 +1,589 @@
+>  /* SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-2-Clause) */
+>  
+> +/*
+> + * IOMMU stage-1 emulation for ARM SMMUv3.
+> + *
+> + * TODO: Using ARM generic implementer/product/variant to avoid activating
+> + * errata workarounds in the guest driver due to emulation layer.
+> + * This needs to be fully handled in the future.
+> + */
+> +
+>  #include <xen/param.h>
+>  #include <xen/sched.h>
+>  #include <xen/domain-layout.h>
+>  #include <asm/mmio.h>
+> +#include <asm/vgic-emul.h>
+>  #include <asm/viommu.h>
+> +#include <asm/vreg.h>
+>  
+>  #include "smmu-v3.h"
+>  #include "vsmmu-v3.h"
+>  
+> +/* Register Definition */
+> +#define ARM_SMMU_IDR2       0x8
+> +#define ARM_SMMU_IDR3       0xc
+> +#define ARM_SMMU_IDR4       0x10
+> +#define IDR0_TERM_MODEL     (1 << 26)
+> +#define IDR3_RIL            (1 << 10)
+> +/* Only CMDQ, EVENTQ and SMMUEN supported */
+> +#define CR0_RESERVED        0xFFFFFFF2U
+> +/* TODO: Right now only 16-bit SID size is supported */
+> +#define SMMU_IDR1_SIDSIZE   16
+> +/* The CMDQ/EVTQ sizes are currently set to the architectural maximum. */
+> +#define SMMU_CMDQS          19
+> +#define SMMU_EVTQS          19
+> +#define DWORDS_BYTES        8
+> +
+> +/* virtual smmu queue */
+> +struct arm_vsmmu_queue {
+> +    uint64_t    q_base; /* base register */
+> +    uint32_t    prod;
+> +    uint32_t    cons;
+> +    uint8_t     ent_size;
+> +    uint8_t     max_n_shift;
+> +};
+> +
+>  struct virt_smmu {
+>      struct      domain *d;
+>      struct      list_head viommu_list;
+>      uint32_t    features;
+> +    paddr_t     addr;
+> +    uint32_t    cr[3];
+> +    uint32_t    cr0ack;
+> +    uint32_t    gerror;
+> +    uint32_t    gerrorn;
+> +    uint32_t    strtab_base_cfg;
+> +    uint64_t    strtab_base;
+> +    uint32_t    irq_ctrl;
+> +    uint64_t    gerror_irq_cfg0;
+> +    uint64_t    evtq_irq_cfg0;
+> +    struct      arm_vsmmu_queue evtq, cmdq;
+> +    spinlock_t  cmd_queue_lock;
+> +    spinlock_t  evt_queue_lock;
+> +    spinlock_t  gerror_lock;
+> +    spinlock_t  cr0_lock;
+> +    spinlock_t  cr1_lock;
+> +    spinlock_t  cr2_lock;
+> +    spinlock_t  strtab_cfg_lock;
+> +    spinlock_t  irq_cfg_lock;
+>  };
+>  
+> +/* Helper functions */
+> +static inline bool smmu_get_smmu_enabled(struct virt_smmu *smmu)
+> +{
+> +    bool enabled;
+> +
+> +    spin_lock(&smmu->cr0_lock);
+> +    enabled = FIELD_GET(CR0_SMMUEN, smmu->cr[0]);
+> +    spin_unlock(&smmu->cr0_lock);
+> +
+> +    return enabled;
+> +}
+> +
+> +static inline bool smmu_get_cmdq_enabled(struct virt_smmu *smmu)
+> +{
+> +    bool enabled;
+> +
+> +    spin_lock(&smmu->cr0_lock);
+> +    enabled = FIELD_GET(CR0_CMDQEN, smmu->cr[0]);
+> +    spin_unlock(&smmu->cr0_lock);
+> +
+> +    return enabled;
+> +}
+> +
+> +static inline bool smmu_get_evtq_enabled(struct virt_smmu *smmu)
+> +{
+> +    bool enabled;
+> +
+> +    spin_lock(&smmu->cr0_lock);
+> +    enabled = FIELD_GET(CR0_EVTQEN, smmu->cr[0]);
+> +    spin_unlock(&smmu->cr0_lock);
+> +
+> +    return enabled;
+> +}
+> +
+>  static int vsmmuv3_mmio_write(struct vcpu *v, mmio_info_t *info,
+>                                register_t r, void *priv)
+>  {
+> -    BUG_ON("unimplemented");
+> +    struct virt_smmu *smmu = priv;
+> +    uint64_t reg;
+> +    uint32_t reg32;
+> +    struct hsr_dabt dabt = info->dabt;
+> +    uint64_t offset = info->gpa - smmu->addr;
+> +
+> +    if ( offset & 0x10000 )
+> +    {
+> +        /* page 1 */
+> +        switch ( info->gpa & 0xffff )
+> +        {
+> +        case VREG32(ARM_SMMU_EVTQ_PROD):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            /*  Write allowed only when SMMU_CR0.EVTQEN == 0 */
+> +            if ( smmu_get_evtq_enabled(smmu) )
+> +                break;
+> +            spin_lock(&smmu->evt_queue_lock);
+> +            reg32 = smmu->evtq.prod;
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->evtq.prod = reg32;
+> +            spin_unlock(&smmu->evt_queue_lock);
+> +            break;
+> +        case VREG32(ARM_SMMU_EVTQ_CONS):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->evt_queue_lock);
+> +            reg32 = smmu->evtq.cons;
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->evtq.cons = reg32;
+> +            spin_unlock(&smmu->evt_queue_lock);
+> +            break;
+> +        default:
+> +            printk(XENLOG_G_ERR
+> +                "%pd: vSMMUv3: unhandled write r%d offset %"PRIpaddr"\n",
+> +                v->domain, info->dabt.reg, (unsigned long)info->gpa & 0xffff);
+> +            return IO_HANDLED;
+> +        }
+> +    }
+> +    else
+> +    {
+> +        /* page 0 */
+> +        switch ( info->gpa & 0xffff )
+> +        {
+> +        case VREG32(ARM_SMMU_CR0):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cr0_lock);
+> +            reg32 = smmu->cr[0];
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->cr[0] = reg32;
+> +            smmu->cr0ack = reg32 & ~CR0_RESERVED;
+> +            spin_unlock(&smmu->cr0_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CR1):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cr1_lock);
+> +            reg32 = smmu->cr[1];
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->cr[1] = reg32;
+> +            spin_unlock(&smmu->cr1_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CR2):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cr2_lock);
+> +            reg32 = smmu->cr[2];
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->cr[2] = reg32;
+> +            spin_unlock(&smmu->cr2_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_STRTAB_BASE):
+> +            /*  Must only be written when SMMU_CR0.SMMUEN == 0, otherwise ignore */
+> +            if ( smmu_get_smmu_enabled(smmu) )
+> +                break;
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->strtab_cfg_lock);
+> +            reg = smmu->strtab_base;
+> +            vreg_reg64_update(&reg, r, info);
+> +            smmu->strtab_base = reg;
+> +            spin_unlock(&smmu->strtab_cfg_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_STRTAB_BASE_CFG):
+> +            /*  Must only be written when SMMU_CR0.SMMUEN == 0, otherwise ignore */
+> +            if ( smmu_get_smmu_enabled(smmu) )
+> +                break;
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->strtab_cfg_lock);
+> +            reg32 = smmu->strtab_base_cfg;
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->strtab_base_cfg = reg32;
+> +            spin_unlock(&smmu->strtab_cfg_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_CMDQ_BASE):
+> +            /*  Must only be written when SMMU_CR0.CMDQEN == 0, otherwise ignore */
+> +            if ( smmu_get_cmdq_enabled(smmu) )
+> +                break;
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->cmd_queue_lock);
+> +            reg = smmu->cmdq.q_base;
+> +            vreg_reg64_update(&reg, r, info);
+> +            smmu->cmdq.q_base = reg;
+> +            smmu->cmdq.max_n_shift = FIELD_GET(Q_BASE_LOG2SIZE, smmu->cmdq.q_base);
+> +            if ( smmu->cmdq.max_n_shift > SMMU_CMDQS )
+> +                smmu->cmdq.max_n_shift = SMMU_CMDQS;
+> +            spin_unlock(&smmu->cmd_queue_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CMDQ_PROD):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cmd_queue_lock);
+> +            reg32 = smmu->cmdq.prod;
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->cmdq.prod = reg32;
+> +            spin_unlock(&smmu->cmd_queue_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CMDQ_CONS):
+> +            /*  Must only be written when SMMU_CR0.CMDQEN == 0, otherwise ignore */
+> +            if ( smmu_get_cmdq_enabled(smmu) )
+> +                break;
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cmd_queue_lock);
+> +            reg32 = smmu->cmdq.cons;
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->cmdq.cons = reg32;
+> +            spin_unlock(&smmu->cmd_queue_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_EVTQ_BASE):
+> +            /*  Must only be written when SMMU_CR0.EVTQEN == 0, otherwise ignore */
+> +            if ( smmu_get_evtq_enabled(smmu) )
+> +                break;
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->evt_queue_lock);
+> +            reg = smmu->evtq.q_base;
+> +            vreg_reg64_update(&reg, r, info);
+> +            smmu->evtq.q_base = reg;
+> +            smmu->evtq.max_n_shift = FIELD_GET(Q_BASE_LOG2SIZE, smmu->evtq.q_base);
+> +            if ( smmu->evtq.max_n_shift > SMMU_EVTQS )
+> +                smmu->evtq.max_n_shift = SMMU_EVTQS;
+> +            spin_unlock(&smmu->evt_queue_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_IRQ_CTRL):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->irq_cfg_lock);
+> +            reg32 = smmu->irq_ctrl;
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->irq_ctrl = reg32;
+> +            spin_unlock(&smmu->irq_cfg_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_GERROR_IRQ_CFG0):
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->irq_cfg_lock);
+> +            reg = smmu->gerror_irq_cfg0;
+> +            vreg_reg64_update(&reg, r, info);
+> +            smmu->gerror_irq_cfg0 = reg;
+> +            spin_unlock(&smmu->irq_cfg_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_EVTQ_IRQ_CFG0):
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->irq_cfg_lock);
+> +            reg = smmu->evtq_irq_cfg0;
+> +            vreg_reg64_update(&reg, r, info);
+> +            smmu->evtq_irq_cfg0 = reg;
+> +            spin_unlock(&smmu->irq_cfg_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_GERRORN):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->gerror_lock);
+> +            reg32 = smmu->gerrorn;
+> +            vreg_reg32_update(&reg32, r, info);
+> +            smmu->gerrorn = reg32;
+> +            spin_unlock(&smmu->gerror_lock);
+> +            break;
+> +
+> +        default:
+> +            printk(XENLOG_G_ERR
+> +                "%pd: vSMMUv3: unhandled write r%d offset %"PRIpaddr"\n",
+> +                v->domain, info->dabt.reg, (unsigned long)info->gpa & 0xffff);
+> +            return IO_HANDLED;
+> +        }
+> +    }
+> +
+> +    return IO_HANDLED;
+> +
+> + bad_width:
+> +    gprintk(XENLOG_G_ERR,
+> +            "%pd: vSMMUv3: bad write width %d r%d offset %"PRIpaddr"\n",
+> +            v->domain, dabt.size, dabt.reg, info->gpa & 0xffff);
+>      return IO_HANDLED;
+>  }
+>  
+>  static int vsmmuv3_mmio_read(struct vcpu *v, mmio_info_t *info,
+>                               register_t *r, void *priv)
+>  {
+> -    BUG_ON("unimplemented");
+> +    struct virt_smmu *smmu = priv;
+> +    uint64_t reg;
+> +    struct hsr_dabt dabt = info->dabt;
+> +    uint64_t offset = info->gpa - smmu->addr;
+> +
+> +    if ( offset & 0x10000 )
+> +    {
+> +        /* page 1 */
+> +        switch ( info->gpa & 0xffff )
+> +        {
+> +            case VREG32(ARM_SMMU_EVTQ_PROD):
+> +                if ( dabt.size != DABT_WORD ) goto bad_width;
+> +                spin_lock(&smmu->evt_queue_lock);
+> +                *r = vreg_reg32_extract(smmu->evtq.prod, info);
+> +                spin_unlock(&smmu->evt_queue_lock);
+> +                break;
+> +
+> +            case VREG32(ARM_SMMU_EVTQ_CONS):
+> +                if ( dabt.size != DABT_WORD ) goto bad_width;
+> +                spin_lock(&smmu->evt_queue_lock);
+> +                *r = vreg_reg32_extract(smmu->evtq.cons, info);
+> +                spin_unlock(&smmu->evt_queue_lock);
+> +                break;
+> +
+> +            default:
+> +                printk(XENLOG_G_ERR
+> +                    "%pd: vSMMUv3: unhandled read r%d offset %"PRIpaddr"\n",
+> +                    v->domain, info->dabt.reg, (unsigned long)info->gpa & 0xffff);
+> +                return IO_HANDLED;
+> +        }
+> +    }
+> +    else
+> +    {
+> +        /* page 0 */
+> +        switch ( info->gpa & 0xffff )
+> +        {
+> +        case VREG32(ARM_SMMU_IDR0):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            /*
+> +             * Emulated SMMU capabilities.
+> +             *
+> +             * Some architectural capabilities are currently not implemented
+> +             * by the stage-1 emulation layer or underlying Xen SMMU support,
+> +             * therefore they are not advertised atm even if supported by the HW
+> +             */
+> +            reg  = FIELD_PREP(IDR0_S1P, 1) |
+> +                /*
+> +                 * TODO: Coherent access not supported by the emulation atm.
+> +                 * Guest must perform explicit cache clean
+> +                 */
+> +                FIELD_PREP(IDR0_COHACC, 0) |
+> +                /* Transaction stall on fault not implemented */
+> +                FIELD_PREP(IDR0_STALL_MODEL, 1) |
+> +                /* Terminating a transaction with RAZ/WI behavior not implemented */
+> +                FIELD_PREP(IDR0_TERM_MODEL, 1);
+> +
+> +            /* HW reflected capabilities */
+> +            reg |= FIELD_PREP(IDR0_ST_LVL,
+> +                            smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB ?
+> +                            1 : 0);
+> +            reg |= FIELD_PREP(IDR0_TTF,
+> +                            smmu->features & ARM_SMMU_FEAT_TTF_AARCH32_64 ?
+> +                            IDR0_TTF_AARCH32_64 : IDR0_TTF_AARCH64);
+> +
+> +            reg |= FIELD_PREP(IDR0_ASID16,
+> +                            smmu->features & ARM_SMMU_FEAT_ASID_16 ? 1 : 0);
+> +            if ( (smmu->features & ARM_SMMU_FEAT_TT_LE) &&
+> +                (smmu->features & ARM_SMMU_FEAT_TT_BE) )
+> +                reg |= FIELD_PREP(IDR0_TTENDIAN, IDR0_TTENDIAN_MIXED);
+> +            else if ( smmu->features & ARM_SMMU_FEAT_TT_LE )
+> +                reg |= FIELD_PREP(IDR0_TTENDIAN, IDR0_TTENDIAN_LE);
+> +    #ifdef __BIG_ENDIAN
+> +            else if ( smmu->features & ARM_SMMU_FEAT_TT_BE )
+> +                reg |= FIELD_PREP(IDR0_TTENDIAN, IDR0_TTENDIAN_BE);
+> +    #endif
+> +            *r = vreg_reg32_extract(reg, info);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_IDR1):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            reg  = FIELD_PREP(IDR1_SIDSIZE, SMMU_IDR1_SIDSIZE) |
+> +                FIELD_PREP(IDR1_CMDQS, SMMU_CMDQS) |
+> +                FIELD_PREP(IDR1_EVTQS, SMMU_EVTQS);
+> +            *r = vreg_reg32_extract(reg, info);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_IDR2):
+> +            goto read_reserved;
+> +
+> +        case VREG32(ARM_SMMU_IDR3):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            reg = 0;
+> +            *r = vreg_reg32_extract(reg, info);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_IDR4):
+> +            goto read_impl_defined;
+> +
+> +        case VREG32(ARM_SMMU_IDR5):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            reg = 0;
+> +            if (smmu->features & ARM_SMMU_FEAT_GRAN64K)
+> +                reg |= IDR5_GRAN64K;
+> +            if (smmu->features & ARM_SMMU_FEAT_GRAN16K)
+> +                reg |= IDR5_GRAN16K;
+> +            if (smmu->features & ARM_SMMU_FEAT_GRAN4K)
+> +                reg |= IDR5_GRAN4K;
+> +
+> +            if (smmu->features & ARM_SMMU_FEAT_OAS_32_BIT)
+> +                reg |= IDR5_OAS_32_BIT;
+> +            if (smmu->features & ARM_SMMU_FEAT_OAS_36_BIT)
+> +                reg |= IDR5_OAS_36_BIT;
+> +            if (smmu->features & ARM_SMMU_FEAT_OAS_40_BIT)
+> +                reg |= IDR5_OAS_40_BIT;
+> +            if (smmu->features & ARM_SMMU_FEAT_OAS_42_BIT)
+> +                reg |= IDR5_OAS_42_BIT;
+> +            if (smmu->features & ARM_SMMU_FEAT_OAS_44_BIT)
+> +                reg |= IDR5_OAS_44_BIT;
+> +            if (smmu->features & ARM_SMMU_FEAT_OAS_48_BIT)
+> +                reg |= IDR5_OAS_48_BIT;
+> +            if (smmu->features & ARM_SMMU_FEAT_OAS_52_BIT)
+> +                reg |= IDR5_OAS_52_BIT;
+> +
+> +            *r = vreg_reg32_extract(reg, info);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_IIDR):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            /* Use generic ARM IIDR value to avoid activating errata workarounds */
+> +            reg  = FIELD_PREP(IIDR_IMPLEMENTER, IIDR_IMPLEMENTER_ARM) |
+> +                FIELD_PREP(IIDR_REVISION, 0) |
+> +                FIELD_PREP(IIDR_VARIANT, 0) |
+> +                FIELD_PREP(IIDR_PRODUCTID, 0);
+> +            *r = vreg_reg32_extract(reg, info);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CR0):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cr0_lock);
+> +            *r = vreg_reg32_extract(smmu->cr[0], info);
+> +            spin_unlock(&smmu->cr0_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CR0ACK):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cr0_lock);
+> +            *r = vreg_reg32_extract(smmu->cr0ack, info);
+> +            spin_unlock(&smmu->cr0_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CR1):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cr1_lock);
+> +            *r = vreg_reg32_extract(smmu->cr[1], info);
+> +            spin_unlock(&smmu->cr1_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CR2):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cr2_lock);
+> +            *r = vreg_reg32_extract(smmu->cr[2], info);
+> +            spin_unlock(&smmu->cr2_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_STRTAB_BASE):
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->strtab_cfg_lock);
+> +            *r = vreg_reg64_extract(smmu->strtab_base, info);
+> +            spin_unlock(&smmu->strtab_cfg_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_STRTAB_BASE_CFG):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->strtab_cfg_lock);
+> +            *r = vreg_reg32_extract(smmu->strtab_base_cfg, info);
+> +            spin_unlock(&smmu->strtab_cfg_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_CMDQ_BASE):
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->cmd_queue_lock);
+> +            *r = vreg_reg64_extract(smmu->cmdq.q_base, info);
+> +            spin_unlock(&smmu->cmd_queue_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CMDQ_PROD):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cmd_queue_lock);
+> +            *r = vreg_reg32_extract(smmu->cmdq.prod, info);
+> +            spin_unlock(&smmu->cmd_queue_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_CMDQ_CONS):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->cmd_queue_lock);
+> +            *r = vreg_reg32_extract(smmu->cmdq.cons, info);
+> +            spin_unlock(&smmu->cmd_queue_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_EVTQ_BASE):
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->evt_queue_lock);
+> +            *r = vreg_reg64_extract(smmu->evtq.q_base, info);
+> +            spin_unlock(&smmu->evt_queue_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_IRQ_CTRL):
+> +        case VREG32(ARM_SMMU_IRQ_CTRLACK):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->irq_cfg_lock);
+> +            *r = vreg_reg32_extract(smmu->irq_ctrl, info);
+> +            spin_unlock(&smmu->irq_cfg_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_GERROR_IRQ_CFG0):
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->irq_cfg_lock);
+> +            *r = vreg_reg64_extract(smmu->gerror_irq_cfg0, info);
+> +            spin_unlock(&smmu->irq_cfg_lock);
+> +            break;
+> +
+> +        case VREG64(ARM_SMMU_EVTQ_IRQ_CFG0):
+> +            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
+> +                goto bad_width;
+> +            spin_lock(&smmu->irq_cfg_lock);
+> +            *r = vreg_reg64_extract(smmu->evtq_irq_cfg0, info);
+> +            spin_unlock(&smmu->irq_cfg_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_GERROR):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->gerror_lock);
+> +            *r = vreg_reg32_extract(smmu->gerror, info);
+> +            spin_unlock(&smmu->gerror_lock);
+> +            break;
+> +
+> +        case VREG32(ARM_SMMU_GERRORN):
+> +            if ( dabt.size != DABT_WORD ) goto bad_width;
+> +            spin_lock(&smmu->gerror_lock);
+> +            *r = vreg_reg32_extract(smmu->gerrorn, info);
+> +            spin_unlock(&smmu->gerror_lock);
+> +            break;
+> +
+> +        default:
+> +            printk(XENLOG_G_ERR
+> +                "%pd: vSMMUv3: unhandled read r%d offset %"PRIpaddr"\n",
+> +                v->domain, info->dabt.reg, (unsigned long)info->gpa & 0xffff);
+> +            return IO_HANDLED;
+> +        }
+> +    }
+> +    return IO_HANDLED;
+> +
+> + read_impl_defined:
+> +    printk(XENLOG_G_DEBUG
+> +           "%pd: vSMMUv3: RAZ on implementation defined register offset %"PRIpaddr"\n",
+> +           v->domain, info->gpa & 0xffff);
+> +    *r = 0;
+> +    return IO_HANDLED;
+> +
+> + read_reserved:
+> +    printk(XENLOG_G_DEBUG
+> +           "%pd: vSMMUv3: RAZ on reserved register offset %"PRIpaddr"\n",
+> +           v->domain, info->gpa & 0xffff);
+> +    *r = 0;
+> +    return IO_HANDLED;
+> + bad_width:
+> +    gprintk(XENLOG_G_ERR,
+> +            "%pd: vSMMUv3: bad read width %d r%d offset %"PRIpaddr"\n",
+> +            v->domain, dabt.size, dabt.reg, info->gpa & 0xffff);
+>      return IO_HANDLED;
+>  }
+>  
+> @@ -45,6 +603,17 @@ static int vsmmuv3_init_single(struct domain *d, paddr_t addr, paddr_t size,
+>  
+>      smmu->d = d;
+>      smmu->features = features;
 
-The stage-1 and nesting checks should run once at SMMU probe time. If
-any SMMU lacks stage 1, or has stage 2 without nesting, the vIOMMU type
-should stay NONE and domains should simply get no vIOMMU.
 
-When checking that all SMMUs match, only the feature bits the vSMMU
-exposes should be compared.
+The MMIO handlers use smmu->addr to work out whether an access is for
+register page 0 or page 1, but smmu->addr is not set yet (it will be
+later). As of this patch, it is zero, and dom0 SMMU driver fails to
+probe.
 
-With this:
-
-Signed-off-by: Stefano Stabellini <stefano.stabellini@amd.com>
+Better do smmu->addr = addr here. Other than that it is OK.
 
 ---
-xen/arm: smmuv3: Extend HW features detection and apply errata
 
-From: Milan Djokic <milan_djokic@epam.com>
+xen/arm: vsmmuv3: Add support for registers emulation
 
-Backport Linux commits 4bbd63eb685b and fd86b5944215, adapted to the
-Xen SMMUv3 implementation, applying errata workarounds to prevent
-nesting on MMU-600 and MMU-700 products.
+From: Rahul Singh <rahul.singh@arm.com>
 
-Detect IOMMU hardware features and store them in the IOMMU host list
-for each probed SMMUv3 device, allowing the emulated IOMMU to advertise
-features supported by the physical IOMMU.
+Add initial support for various emulated registers for virtual SMMUv3
+for guests and also add support for virtual cmdq and eventq.
 
-Linux commits:
-
-  4bbd63eb685b ("iommu/arm-smmu-v3: Work around MMU-600 erratum 1076982")
-  fd86b5944215 ("iommu/arm-smmu-v3: Add explicit feature for nesting")
-
-Link: https://lore.kernel.org/all/08adbe3d01024d8382a478325f73b56851f76e49.1683731256.git.robin.murphy@arm.com/
-Link: https://lore.kernel.org/all/136c3f4a3a84cc14a5a1978ace57dfd3ed67b688.1683731256.git.robin.murphy@arm.com/
-Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git 4bbd63eb685b
-Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git fd86b5944215
-
-Signed-off-by: Robin Murphy <robin.murphy@arm.com>
-Signed-off-by: Will Deacon <will@kernel.org>
 Signed-off-by: Rahul Singh <rahul.singh@arm.com>
 Signed-off-by: Milan Djokic <milan_djokic@epam.com>
-[stefano: check stage-1/nesting support once at probe time and leave the
-vIOMMU type NONE when an SMMU lacks it; compare only the features the
-vSMMU exposes across SMMUs]
+[stefano: set smmu->addr in vsmmuv3_init_single()]
 Signed-off-by: Stefano Stabellini <stefano.stabellini@amd.com>
 Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
-Link: https://lore.kernel.org/r/6a25a02d52ad58d406200ebbe9aa17ca0e997104.1793726692.git.milan_djokic@epam.com
+Link: https://lore.kernel.org/r/4f7bd0e5cbe5e46f3ba12a7276ca9a49635d6b95.1793726692.git.milan_djokic@epam.com
 ---
- xen/arch/arm/include/asm/viommu.h      |  14 +++-
- xen/drivers/passthrough/arm/smmu-v3.c  |  83 +++++++++++++++++--
- xen/drivers/passthrough/arm/smmu-v3.h  |  32 +++++++-
- xen/drivers/passthrough/arm/viommu.c   |  13 ++-
- xen/drivers/passthrough/arm/vsmmu-v3.c | 106 +++++++++++++++++++++++--
- xen/drivers/passthrough/arm/vsmmu-v3.h |   6 +-
- 6 files changed, 232 insertions(+), 22 deletions(-)
+ xen/drivers/passthrough/arm/vsmmu-v3.c | 578 ++++++++++++++++++++++++-
+ 1 file changed, 574 insertions(+), 4 deletions(-)
 
-diff --git a/xen/arch/arm/include/asm/viommu.h b/xen/arch/arm/include/asm/viommu.h
-index 287595068bec..7690a0191cc2 100644
---- a/xen/arch/arm/include/asm/viommu.h
-+++ b/xen/arch/arm/include/asm/viommu.h
-@@ -12,6 +12,8 @@ struct host_iommu {
-     struct list_head entry;
-     /* IOMMU DT node used to establish virtual to physical IOMMU/SID mapping */
-     const struct dt_device_node *dt_node;
-+    /* Physical IOMMU device structure used to detect supported features */
-+    const void *iommu;
-     /* Used for dom0 vIOMMU instantiation (1-1 MMIO regions mappings) */
-     paddr_t addr;
-     /* Used for dom0 vIOMMU instantiation (1-1 MMIO regions mappings) */
-@@ -52,8 +54,10 @@ int domain_viommu_init(struct domain *d, uint8_t viommu_type);
- int viommu_relinquish_resources(struct domain *d);
- uint8_t viommu_get_type(void);
- void add_to_host_iommu_list(paddr_t addr, paddr_t size,
--                            const struct dt_device_node *node);
-+                            const struct dt_device_node *node,
-+                            const void *iommu);
- void set_cur_viommu(const struct viommu_desc *desc);
-+void viommu_set_unsupported(void);
- unsigned int domain_viommu_get_num_mmio_handlers(struct domain *d);
- 
- #else
-@@ -77,7 +81,8 @@ static inline int viommu_relinquish_resources(struct domain *d)
- }
- 
- static inline void __init add_to_host_iommu_list(paddr_t addr, paddr_t size,
--                                          const struct dt_device_node *node)
-+                                          const struct dt_device_node *node,
-+                                          const void *iommu)
- {
-     return;
- }
-@@ -92,6 +97,11 @@ static inline void __init set_cur_viommu(const struct viommu_desc *desc)
-     return;
- }
- 
-+static inline void __init viommu_set_unsupported(void)
-+{
-+    return;
-+}
-+
- #endif /* CONFIG_ARM_VIRTUAL_IOMMU */
- 
- #endif /* __ARCH_ARM_VIOMMU_H__ */
-diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthrough/arm/smmu-v3.c
-index 4191b88c046a..694ef18cfa51 100644
---- a/xen/drivers/passthrough/arm/smmu-v3.c
-+++ b/xen/drivers/passthrough/arm/smmu-v3.c
-@@ -2593,6 +2593,37 @@ err_free_irqs:
- 	return ret;
- }
- 
-+static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
-+{
-+	u32 reg;
-+	unsigned int implementer, productid, variant, revision;
-+
-+	reg = readl_relaxed(smmu->base + ARM_SMMU_IIDR);
-+	implementer = FIELD_GET(IIDR_IMPLEMENTER, reg);
-+	productid = FIELD_GET(IIDR_PRODUCTID, reg);
-+	variant = FIELD_GET(IIDR_VARIANT, reg);
-+	revision = FIELD_GET(IIDR_REVISION, reg);
-+
-+	switch (implementer) {
-+	case IIDR_IMPLEMENTER_ARM:
-+		switch (productid) {
-+		case IIDR_PRODUCTID_ARM_MMU_600:
-+			/* Arm erratum 1076982 */
-+			if (variant == 0 && revision <= 2)
-+				smmu->features &= ~ARM_SMMU_FEAT_SEV;
-+			/* Arm erratum 1209401 */
-+			if (variant < 2)
-+				smmu->features &= ~ARM_SMMU_FEAT_NESTING;
-+			break;
-+		case IIDR_PRODUCTID_ARM_MMU_700:
-+			/* Arm errata 2268618, 2812531 */
-+			smmu->features &= ~ARM_SMMU_FEAT_NESTING;
-+			break;
-+		}
-+		break;
-+	}
-+}
-+
- static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
- {
- 	u32 reg;
-@@ -2681,8 +2712,10 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
- 	switch (FIELD_GET(IDR0_TTF, reg)) {
- 	case IDR0_TTF_AARCH32_64:
- 		smmu->ias = 40;
-+		smmu->features |= ARM_SMMU_FEAT_TTF_AARCH32_64;
- 		fallthrough;
- 	case IDR0_TTF_AARCH64:
-+		smmu->features |= ARM_SMMU_FEAT_TTF_AARCH64;
- 		break;
- 	default:
- 		dev_err(smmu->dev, "AArch64 table format not supported!\n");
-@@ -2691,6 +2724,8 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
- 
- 	/* ASID/VMID sizes */
- 	smmu->vmid_bits = reg & IDR0_VMID16 ? 16 : 8;
-+	if (reg & IDR0_ASID16)
-+		smmu->features |= ARM_SMMU_FEAT_ASID_16;
- 
- 	/* IDR1 */
- 	reg = readl_relaxed(smmu->base + ARM_SMMU_IDR1);
-@@ -2730,12 +2765,18 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
- 	smmu->evtq.max_stalls = FIELD_GET(IDR5_STALL_MAX, reg);
- 
- 	/* Page sizes */
--	if (reg & IDR5_GRAN64K)
-+	if (reg & IDR5_GRAN64K) {
- 		smmu->pgsize_bitmap |= SZ_64K | SZ_512M;
--	if (reg & IDR5_GRAN16K)
-+		smmu->features |= ARM_SMMU_FEAT_GRAN64K;
-+	}
-+	if (reg & IDR5_GRAN16K) {
- 		smmu->pgsize_bitmap |= SZ_16K | SZ_32M;
--	if (reg & IDR5_GRAN4K)
-+		smmu->features |= ARM_SMMU_FEAT_GRAN16K;
-+	}
-+	if (reg & IDR5_GRAN4K) {
- 		smmu->pgsize_bitmap |= SZ_4K | SZ_2M | SZ_1G;
-+		smmu->features |= ARM_SMMU_FEAT_GRAN4K;
-+	}
- 
- 	/* Input address size */
- 	if (FIELD_GET(IDR5_VAX, reg) == IDR5_VAX_52_BIT)
-@@ -2768,15 +2809,46 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
- 		fallthrough;
- 	case IDR5_OAS_48_BIT:
- 		smmu->oas = 48;
-+		smmu->features |= ARM_SMMU_FEAT_OAS_48_BIT;
- 		break;
- 	}
- 
- 	smmu->oas = min_t(unsigned long, PADDR_BITS, smmu->oas);
- 	smmu->ias = max(smmu->ias, smmu->oas);
- 
-+	switch (smmu->oas) {
-+	case 32:
-+		smmu->features |= ARM_SMMU_FEAT_OAS_32_BIT;
-+		break;
-+	case 36:
-+		smmu->features |= ARM_SMMU_FEAT_OAS_36_BIT;
-+		break;
-+	case 40:
-+		smmu->features |= ARM_SMMU_FEAT_OAS_40_BIT;
-+		break;
-+	case 42:
-+		smmu->features |= ARM_SMMU_FEAT_OAS_42_BIT;
-+		break;
-+	case 44:
-+		smmu->features |= ARM_SMMU_FEAT_OAS_44_BIT;
-+		break;
-+	case 48:
-+		smmu->features |= ARM_SMMU_FEAT_OAS_48_BIT;
-+		break;
-+	case 52:
-+		smmu->features |= ARM_SMMU_FEAT_OAS_52_BIT;
-+		break;
-+	}
-+
- 	/* Xen: Set maximum Stage-2 input size supported by the SMMU. */
- 	p2m_restrict_ipa_bits(smmu->ias);
- 
-+	if ((smmu->features & ARM_SMMU_FEAT_TRANS_S1) &&
-+		(smmu->features & ARM_SMMU_FEAT_TRANS_S2))
-+		smmu->features |= ARM_SMMU_FEAT_NESTING;
-+
-+	arm_smmu_device_iidr_probe(smmu);
-+
- 	dev_info(smmu->dev, "ias %lu-bit, oas %lu-bit (features 0x%08x)\n",
- 		 smmu->ias, smmu->oas, smmu->features);
- 	return 0;
-@@ -2982,9 +3054,8 @@ static int __init arm_smmu_device_probe(struct platform_device *pdev)
- 	spin_lock(&arm_smmu_devices_lock);
- 	list_add(&smmu->devices, &arm_smmu_devices);
- 	spin_unlock(&arm_smmu_devices_lock);
--
- 	/* Add to host IOMMU list to initialize vIOMMU for dom0 */
--	add_to_host_iommu_list(ioaddr, iosize, dev_to_dt(pdev));
-+	add_to_host_iommu_list(ioaddr, iosize, dev_to_dt(pdev), (void *) smmu);
- 
- 	return 0;
- 
-@@ -3490,7 +3561,7 @@ static __init int arm_smmu_dt_init(struct dt_device_node *dev,
- 	platform_features &= smmu->features;
- 
- 	/* Set vIOMMU type to SMMUv3 */
--	vsmmuv3_set_type();
-+	vsmmuv3_set_type(smmu);
- 
- 	return 0;
- }
-diff --git a/xen/drivers/passthrough/arm/smmu-v3.h b/xen/drivers/passthrough/arm/smmu-v3.h
-index 7499cf20e6b1..57b5732cbb84 100644
---- a/xen/drivers/passthrough/arm/smmu-v3.h
-+++ b/xen/drivers/passthrough/arm/smmu-v3.h
-@@ -60,6 +60,16 @@
- #define IDR5_VAX			GENMASK(11, 10)
- #define IDR5_VAX_52_BIT			1
- 
-+#define ARM_SMMU_IIDR			0x18
-+#define IIDR_PRODUCTID			GENMASK(31, 20)
-+#define IIDR_VARIANT			GENMASK(19, 16)
-+#define IIDR_REVISION			GENMASK(15, 12)
-+#define IIDR_IMPLEMENTER		GENMASK(11, 0)
-+
-+#define IIDR_IMPLEMENTER_ARM		0x43b
-+#define IIDR_PRODUCTID_ARM_MMU_600	0x483
-+#define IIDR_PRODUCTID_ARM_MMU_700	0x487
-+
- #define ARM_SMMU_CR0			0x20
- #define CR0_ATSCHK			(1 << 4)
- #define CR0_CMDQEN			(1 << 3)
-@@ -603,10 +613,24 @@ struct arm_smmu_device {
- #define ARM_SMMU_FEAT_COHERENCY		(1 << 8)
- #define ARM_SMMU_FEAT_TRANS_S1		(1 << 9)
- #define ARM_SMMU_FEAT_TRANS_S2		(1 << 10)
--#define ARM_SMMU_FEAT_STALLS		(1 << 11)
--#define ARM_SMMU_FEAT_HYP		(1 << 12)
--#define ARM_SMMU_FEAT_STALL_FORCE	(1 << 13)
--#define ARM_SMMU_FEAT_VAX		(1 << 14)
-+#define ARM_SMMU_FEAT_NESTING	    (1 << 11)
-+#define ARM_SMMU_FEAT_STALLS		(1 << 12)
-+#define ARM_SMMU_FEAT_HYP		(1 << 13)
-+#define ARM_SMMU_FEAT_STALL_FORCE	(1 << 14)
-+#define ARM_SMMU_FEAT_VAX		(1 << 15)
-+#define ARM_SMMU_FEAT_ASID_16		(1 << 16)
-+#define ARM_SMMU_FEAT_TTF_AARCH64		(1 << 17)
-+#define ARM_SMMU_FEAT_TTF_AARCH32_64	(1 << 18)
-+#define ARM_SMMU_FEAT_GRAN64K	(1 << 19)
-+#define ARM_SMMU_FEAT_GRAN16K	(1 << 20)
-+#define ARM_SMMU_FEAT_GRAN4K	(1 << 21)
-+#define ARM_SMMU_FEAT_OAS_32_BIT	(1 << 22)
-+#define ARM_SMMU_FEAT_OAS_36_BIT	(1 << 23)
-+#define ARM_SMMU_FEAT_OAS_40_BIT	(1 << 24)
-+#define ARM_SMMU_FEAT_OAS_42_BIT	(1 << 25)
-+#define ARM_SMMU_FEAT_OAS_44_BIT	(1 << 26)
-+#define ARM_SMMU_FEAT_OAS_48_BIT	(1 << 27)
-+#define ARM_SMMU_FEAT_OAS_52_BIT	(1 << 28)
- 	u32				features;
- 
- #define ARM_SMMU_OPT_SKIP_PREFETCH	(1 << 0)
-diff --git a/xen/drivers/passthrough/arm/viommu.c b/xen/drivers/passthrough/arm/viommu.c
-index 2b16f110177d..94ac4de093ec 100644
---- a/xen/drivers/passthrough/arm/viommu.c
-+++ b/xen/drivers/passthrough/arm/viommu.c
-@@ -15,10 +15,13 @@ LIST_HEAD(host_iommu_list);
- /* Struct to hold the vIOMMU ops and vIOMMU type */
- static const struct viommu_desc __ro_after_init *cur_viommu;
- static bool host_iommu_list_incomplete;
-+/* Set when a host IOMMU cannot back the vIOMMU: no domain gets one. */
-+static bool __ro_after_init viommu_unsupported;
- 
- /* Common function for adding to host_iommu_list */
- void __init add_to_host_iommu_list(paddr_t addr, paddr_t size,
--                            const struct dt_device_node *node)
-+                            const struct dt_device_node *node,
-+                            const void *iommu)
- {
-     struct host_iommu *iommu_data;
-     int irq;
-@@ -46,6 +49,7 @@ void __init add_to_host_iommu_list(paddr_t addr, paddr_t size,
-         return;
-     }
-     iommu_data->irq = irq;
-+    iommu_data->iommu = iommu;
- 
-     printk("vIOMMU: Found IOMMU @0x%"PRIx64"\n", addr);
- 
-@@ -76,13 +80,18 @@ int viommu_relinquish_resources(struct domain *d)
- 
- uint8_t viommu_get_type(void)
- {
--    if ( !cur_viommu || host_iommu_list_incomplete ||
-+    if ( !cur_viommu || host_iommu_list_incomplete || viommu_unsupported ||
-          list_empty(&host_iommu_list) )
-         return XEN_DOMCTL_CONFIG_VIOMMU_NONE;
- 
-     return cur_viommu->viommu_type;
- }
- 
-+void __init viommu_set_unsupported(void)
-+{
-+    viommu_unsupported = true;
-+}
-+
- void __init set_cur_viommu(const struct viommu_desc *desc)
- {
-     if ( cur_viommu && (cur_viommu != desc) )
 diff --git a/xen/drivers/passthrough/arm/vsmmu-v3.c b/xen/drivers/passthrough/arm/vsmmu-v3.c
-index 563fe97857da..138fa35b7e2b 100644
+index 138fa35b7e2b..e471b3c44e68 100644
 --- a/xen/drivers/passthrough/arm/vsmmu-v3.c
 +++ b/xen/drivers/passthrough/arm/vsmmu-v3.c
-@@ -6,9 +6,36 @@
- #include <asm/mmio.h>
- #include <asm/viommu.h>
+@@ -1,10 +1,20 @@
+ /* SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-2-Clause) */
  
-+#include "smmu-v3.h"
-+#include "vsmmu-v3.h"
-+
 +/*
-+ * Physical SMMU features the vSMMU reflects to guests, or relies on.
-+ * Physical SMMUs may differ in any other feature.
++ * IOMMU stage-1 emulation for ARM SMMUv3.
++ *
++ * TODO: Using ARM generic implementer/product/variant to avoid activating
++ * errata workarounds in the guest driver due to emulation layer.
++ * This needs to be fully handled in the future.
 + */
-+#define VSMMU_FEATURES_MASK (ARM_SMMU_FEAT_2_LVL_STRTAB |                  \
-+                             ARM_SMMU_FEAT_TT_LE | ARM_SMMU_FEAT_TT_BE |   \
-+                             ARM_SMMU_FEAT_TRANS_S1 |                      \
-+                             ARM_SMMU_FEAT_TRANS_S2 |                      \
-+                             ARM_SMMU_FEAT_NESTING |                       \
-+                             ARM_SMMU_FEAT_ASID_16 |                       \
-+                             ARM_SMMU_FEAT_TTF_AARCH64 |                   \
-+                             ARM_SMMU_FEAT_TTF_AARCH32_64 |                \
-+                             ARM_SMMU_FEAT_GRAN64K |                       \
-+                             ARM_SMMU_FEAT_GRAN16K |                       \
-+                             ARM_SMMU_FEAT_GRAN4K |                        \
-+                             ARM_SMMU_FEAT_OAS_32_BIT |                    \
-+                             ARM_SMMU_FEAT_OAS_36_BIT |                    \
-+                             ARM_SMMU_FEAT_OAS_40_BIT |                    \
-+                             ARM_SMMU_FEAT_OAS_42_BIT |                    \
-+                             ARM_SMMU_FEAT_OAS_44_BIT |                    \
-+                             ARM_SMMU_FEAT_OAS_48_BIT |                    \
-+                             ARM_SMMU_FEAT_OAS_52_BIT)
++
+ #include <xen/param.h>
+ #include <xen/sched.h>
+ #include <xen/domain-layout.h>
+ #include <asm/mmio.h>
++#include <asm/vgic-emul.h>
+ #include <asm/viommu.h>
++#include <asm/vreg.h>
+ 
+ #include "smmu-v3.h"
+ #include "vsmmu-v3.h"
+@@ -32,24 +42,572 @@
+                              ARM_SMMU_FEAT_OAS_48_BIT |                    \
+                              ARM_SMMU_FEAT_OAS_52_BIT)
+ 
++/* Register Definition */
++#define ARM_SMMU_IDR2       0x8
++#define ARM_SMMU_IDR3       0xc
++#define ARM_SMMU_IDR4       0x10
++#define IDR0_TERM_MODEL     (1 << 26)
++#define IDR3_RIL            (1 << 10)
++/* Only CMDQ, EVENTQ and SMMUEN supported */
++#define CR0_RESERVED        0xFFFFFFF2U
++/* TODO: Right now only 16-bit SID size is supported */
++#define SMMU_IDR1_SIDSIZE   16
++/* The CMDQ/EVTQ sizes are currently set to the architectural maximum. */
++#define SMMU_CMDQS          19
++#define SMMU_EVTQS          19
++#define DWORDS_BYTES        8
++
++/* virtual smmu queue */
++struct arm_vsmmu_queue {
++    uint64_t    q_base; /* base register */
++    uint32_t    prod;
++    uint32_t    cons;
++    uint8_t     ent_size;
++    uint8_t     max_n_shift;
++};
 +
  struct virt_smmu {
      struct      domain *d;
      struct      list_head viommu_list;
-+    uint32_t    features;
+     uint32_t    features;
++    paddr_t     addr;
++    uint32_t    cr[3];
++    uint32_t    cr0ack;
++    uint32_t    gerror;
++    uint32_t    gerrorn;
++    uint32_t    strtab_base_cfg;
++    uint64_t    strtab_base;
++    uint32_t    irq_ctrl;
++    uint64_t    gerror_irq_cfg0;
++    uint64_t    evtq_irq_cfg0;
++    struct      arm_vsmmu_queue evtq, cmdq;
++    spinlock_t  cmd_queue_lock;
++    spinlock_t  evt_queue_lock;
++    spinlock_t  gerror_lock;
++    spinlock_t  cr0_lock;
++    spinlock_t  cr1_lock;
++    spinlock_t  cr2_lock;
++    spinlock_t  strtab_cfg_lock;
++    spinlock_t  irq_cfg_lock;
  };
  
++/* Helper functions */
++static inline bool smmu_get_smmu_enabled(struct virt_smmu *smmu)
++{
++    bool enabled;
++
++    spin_lock(&smmu->cr0_lock);
++    enabled = FIELD_GET(CR0_SMMUEN, smmu->cr[0]);
++    spin_unlock(&smmu->cr0_lock);
++
++    return enabled;
++}
++
++static inline bool smmu_get_cmdq_enabled(struct virt_smmu *smmu)
++{
++    bool enabled;
++
++    spin_lock(&smmu->cr0_lock);
++    enabled = FIELD_GET(CR0_CMDQEN, smmu->cr[0]);
++    spin_unlock(&smmu->cr0_lock);
++
++    return enabled;
++}
++
++static inline bool smmu_get_evtq_enabled(struct virt_smmu *smmu)
++{
++    bool enabled;
++
++    spin_lock(&smmu->cr0_lock);
++    enabled = FIELD_GET(CR0_EVTQEN, smmu->cr[0]);
++    spin_unlock(&smmu->cr0_lock);
++
++    return enabled;
++}
++
  static int vsmmuv3_mmio_write(struct vcpu *v, mmio_info_t *info,
-@@ -30,7 +57,8 @@ static const struct mmio_handler_ops vsmmuv3_mmio_handler = {
-     .write = vsmmuv3_mmio_write,
- };
- 
--static int vsmmuv3_init_single(struct domain *d, paddr_t addr, paddr_t size)
-+static int vsmmuv3_init_single(struct domain *d, paddr_t addr, paddr_t size,
-+                               uint32_t features)
+                               register_t r, void *priv)
  {
-     struct virt_smmu *smmu;
+-    /* Not emulated yet: inject a data abort. */
+-    return 0;
++    struct virt_smmu *smmu = priv;
++    uint64_t reg;
++    uint32_t reg32;
++    struct hsr_dabt dabt = info->dabt;
++    uint64_t offset = info->gpa - smmu->addr;
++
++    if ( offset & 0x10000 )
++    {
++        /* page 1 */
++        switch ( info->gpa & 0xffff )
++        {
++        case VREG32(ARM_SMMU_EVTQ_PROD):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            /*  Write allowed only when SMMU_CR0.EVTQEN == 0 */
++            if ( smmu_get_evtq_enabled(smmu) )
++                break;
++            spin_lock(&smmu->evt_queue_lock);
++            reg32 = smmu->evtq.prod;
++            vreg_reg32_update(&reg32, r, info);
++            smmu->evtq.prod = reg32;
++            spin_unlock(&smmu->evt_queue_lock);
++            break;
++        case VREG32(ARM_SMMU_EVTQ_CONS):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->evt_queue_lock);
++            reg32 = smmu->evtq.cons;
++            vreg_reg32_update(&reg32, r, info);
++            smmu->evtq.cons = reg32;
++            spin_unlock(&smmu->evt_queue_lock);
++            break;
++        default:
++            printk(XENLOG_G_ERR
++                "%pd: vSMMUv3: unhandled write r%d offset %"PRIpaddr"\n",
++                v->domain, info->dabt.reg, (unsigned long)info->gpa & 0xffff);
++            return IO_HANDLED;
++        }
++    }
++    else
++    {
++        /* page 0 */
++        switch ( info->gpa & 0xffff )
++        {
++        case VREG32(ARM_SMMU_CR0):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cr0_lock);
++            reg32 = smmu->cr[0];
++            vreg_reg32_update(&reg32, r, info);
++            smmu->cr[0] = reg32;
++            smmu->cr0ack = reg32 & ~CR0_RESERVED;
++            spin_unlock(&smmu->cr0_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CR1):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cr1_lock);
++            reg32 = smmu->cr[1];
++            vreg_reg32_update(&reg32, r, info);
++            smmu->cr[1] = reg32;
++            spin_unlock(&smmu->cr1_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CR2):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cr2_lock);
++            reg32 = smmu->cr[2];
++            vreg_reg32_update(&reg32, r, info);
++            smmu->cr[2] = reg32;
++            spin_unlock(&smmu->cr2_lock);
++            break;
++
++        case VREG64(ARM_SMMU_STRTAB_BASE):
++            /*  Must only be written when SMMU_CR0.SMMUEN == 0, otherwise ignore */
++            if ( smmu_get_smmu_enabled(smmu) )
++                break;
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->strtab_cfg_lock);
++            reg = smmu->strtab_base;
++            vreg_reg64_update(&reg, r, info);
++            smmu->strtab_base = reg;
++            spin_unlock(&smmu->strtab_cfg_lock);
++            break;
++
++        case VREG32(ARM_SMMU_STRTAB_BASE_CFG):
++            /*  Must only be written when SMMU_CR0.SMMUEN == 0, otherwise ignore */
++            if ( smmu_get_smmu_enabled(smmu) )
++                break;
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->strtab_cfg_lock);
++            reg32 = smmu->strtab_base_cfg;
++            vreg_reg32_update(&reg32, r, info);
++            smmu->strtab_base_cfg = reg32;
++            spin_unlock(&smmu->strtab_cfg_lock);
++            break;
++
++        case VREG64(ARM_SMMU_CMDQ_BASE):
++            /*  Must only be written when SMMU_CR0.CMDQEN == 0, otherwise ignore */
++            if ( smmu_get_cmdq_enabled(smmu) )
++                break;
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->cmd_queue_lock);
++            reg = smmu->cmdq.q_base;
++            vreg_reg64_update(&reg, r, info);
++            smmu->cmdq.q_base = reg;
++            smmu->cmdq.max_n_shift = FIELD_GET(Q_BASE_LOG2SIZE, smmu->cmdq.q_base);
++            if ( smmu->cmdq.max_n_shift > SMMU_CMDQS )
++                smmu->cmdq.max_n_shift = SMMU_CMDQS;
++            spin_unlock(&smmu->cmd_queue_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CMDQ_PROD):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cmd_queue_lock);
++            reg32 = smmu->cmdq.prod;
++            vreg_reg32_update(&reg32, r, info);
++            smmu->cmdq.prod = reg32;
++            spin_unlock(&smmu->cmd_queue_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CMDQ_CONS):
++            /*  Must only be written when SMMU_CR0.CMDQEN == 0, otherwise ignore */
++            if ( smmu_get_cmdq_enabled(smmu) )
++                break;
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cmd_queue_lock);
++            reg32 = smmu->cmdq.cons;
++            vreg_reg32_update(&reg32, r, info);
++            smmu->cmdq.cons = reg32;
++            spin_unlock(&smmu->cmd_queue_lock);
++            break;
++
++        case VREG64(ARM_SMMU_EVTQ_BASE):
++            /*  Must only be written when SMMU_CR0.EVTQEN == 0, otherwise ignore */
++            if ( smmu_get_evtq_enabled(smmu) )
++                break;
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->evt_queue_lock);
++            reg = smmu->evtq.q_base;
++            vreg_reg64_update(&reg, r, info);
++            smmu->evtq.q_base = reg;
++            smmu->evtq.max_n_shift = FIELD_GET(Q_BASE_LOG2SIZE, smmu->evtq.q_base);
++            if ( smmu->evtq.max_n_shift > SMMU_EVTQS )
++                smmu->evtq.max_n_shift = SMMU_EVTQS;
++            spin_unlock(&smmu->evt_queue_lock);
++            break;
++
++        case VREG32(ARM_SMMU_IRQ_CTRL):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->irq_cfg_lock);
++            reg32 = smmu->irq_ctrl;
++            vreg_reg32_update(&reg32, r, info);
++            smmu->irq_ctrl = reg32;
++            spin_unlock(&smmu->irq_cfg_lock);
++            break;
++
++        case VREG64(ARM_SMMU_GERROR_IRQ_CFG0):
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->irq_cfg_lock);
++            reg = smmu->gerror_irq_cfg0;
++            vreg_reg64_update(&reg, r, info);
++            smmu->gerror_irq_cfg0 = reg;
++            spin_unlock(&smmu->irq_cfg_lock);
++            break;
++
++        case VREG64(ARM_SMMU_EVTQ_IRQ_CFG0):
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->irq_cfg_lock);
++            reg = smmu->evtq_irq_cfg0;
++            vreg_reg64_update(&reg, r, info);
++            smmu->evtq_irq_cfg0 = reg;
++            spin_unlock(&smmu->irq_cfg_lock);
++            break;
++
++        case VREG32(ARM_SMMU_GERRORN):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->gerror_lock);
++            reg32 = smmu->gerrorn;
++            vreg_reg32_update(&reg32, r, info);
++            smmu->gerrorn = reg32;
++            spin_unlock(&smmu->gerror_lock);
++            break;
++
++        default:
++            printk(XENLOG_G_ERR
++                "%pd: vSMMUv3: unhandled write r%d offset %"PRIpaddr"\n",
++                v->domain, info->dabt.reg, (unsigned long)info->gpa & 0xffff);
++            return IO_HANDLED;
++        }
++    }
++
++    return IO_HANDLED;
++
++ bad_width:
++    gprintk(XENLOG_G_ERR,
++            "%pd: vSMMUv3: bad write width %d r%d offset %"PRIpaddr"\n",
++            v->domain, dabt.size, dabt.reg, info->gpa & 0xffff);
++    return IO_HANDLED;
+ }
  
-@@ -39,6 +67,7 @@ static int vsmmuv3_init_single(struct domain *d, paddr_t addr, paddr_t size)
+ static int vsmmuv3_mmio_read(struct vcpu *v, mmio_info_t *info,
+                              register_t *r, void *priv)
+ {
+-    /* Not emulated yet: inject a data abort. */
+-    return 0;
++    struct virt_smmu *smmu = priv;
++    uint64_t reg;
++    struct hsr_dabt dabt = info->dabt;
++    uint64_t offset = info->gpa - smmu->addr;
++
++    if ( offset & 0x10000 )
++    {
++        /* page 1 */
++        switch ( info->gpa & 0xffff )
++        {
++            case VREG32(ARM_SMMU_EVTQ_PROD):
++                if ( dabt.size != DABT_WORD ) goto bad_width;
++                spin_lock(&smmu->evt_queue_lock);
++                *r = vreg_reg32_extract(smmu->evtq.prod, info);
++                spin_unlock(&smmu->evt_queue_lock);
++                break;
++
++            case VREG32(ARM_SMMU_EVTQ_CONS):
++                if ( dabt.size != DABT_WORD ) goto bad_width;
++                spin_lock(&smmu->evt_queue_lock);
++                *r = vreg_reg32_extract(smmu->evtq.cons, info);
++                spin_unlock(&smmu->evt_queue_lock);
++                break;
++
++            default:
++                printk(XENLOG_G_ERR
++                    "%pd: vSMMUv3: unhandled read r%d offset %"PRIpaddr"\n",
++                    v->domain, info->dabt.reg, (unsigned long)info->gpa & 0xffff);
++                return IO_HANDLED;
++        }
++    }
++    else
++    {
++        /* page 0 */
++        switch ( info->gpa & 0xffff )
++        {
++        case VREG32(ARM_SMMU_IDR0):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            /*
++             * Emulated SMMU capabilities.
++             *
++             * Some architectural capabilities are currently not implemented
++             * by the stage-1 emulation layer or underlying Xen SMMU support,
++             * therefore they are not advertised atm even if supported by the HW
++             */
++            reg  = FIELD_PREP(IDR0_S1P, 1) |
++                /*
++                 * TODO: Coherent access not supported by the emulation atm.
++                 * Guest must perform explicit cache clean
++                 */
++                FIELD_PREP(IDR0_COHACC, 0) |
++                /* Transaction stall on fault not implemented */
++                FIELD_PREP(IDR0_STALL_MODEL, 1) |
++                /* Terminating a transaction with RAZ/WI behavior not implemented */
++                FIELD_PREP(IDR0_TERM_MODEL, 1);
++
++            /* HW reflected capabilities */
++            reg |= FIELD_PREP(IDR0_ST_LVL,
++                            smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB ?
++                            1 : 0);
++            reg |= FIELD_PREP(IDR0_TTF,
++                            smmu->features & ARM_SMMU_FEAT_TTF_AARCH32_64 ?
++                            IDR0_TTF_AARCH32_64 : IDR0_TTF_AARCH64);
++
++            reg |= FIELD_PREP(IDR0_ASID16,
++                            smmu->features & ARM_SMMU_FEAT_ASID_16 ? 1 : 0);
++            if ( (smmu->features & ARM_SMMU_FEAT_TT_LE) &&
++                (smmu->features & ARM_SMMU_FEAT_TT_BE) )
++                reg |= FIELD_PREP(IDR0_TTENDIAN, IDR0_TTENDIAN_MIXED);
++            else if ( smmu->features & ARM_SMMU_FEAT_TT_LE )
++                reg |= FIELD_PREP(IDR0_TTENDIAN, IDR0_TTENDIAN_LE);
++    #ifdef __BIG_ENDIAN
++            else if ( smmu->features & ARM_SMMU_FEAT_TT_BE )
++                reg |= FIELD_PREP(IDR0_TTENDIAN, IDR0_TTENDIAN_BE);
++    #endif
++            *r = vreg_reg32_extract(reg, info);
++            break;
++
++        case VREG32(ARM_SMMU_IDR1):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            reg  = FIELD_PREP(IDR1_SIDSIZE, SMMU_IDR1_SIDSIZE) |
++                FIELD_PREP(IDR1_CMDQS, SMMU_CMDQS) |
++                FIELD_PREP(IDR1_EVTQS, SMMU_EVTQS);
++            *r = vreg_reg32_extract(reg, info);
++            break;
++
++        case VREG32(ARM_SMMU_IDR2):
++            goto read_reserved;
++
++        case VREG32(ARM_SMMU_IDR3):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            reg = 0;
++            *r = vreg_reg32_extract(reg, info);
++            break;
++
++        case VREG32(ARM_SMMU_IDR4):
++            goto read_impl_defined;
++
++        case VREG32(ARM_SMMU_IDR5):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            reg = 0;
++            if (smmu->features & ARM_SMMU_FEAT_GRAN64K)
++                reg |= IDR5_GRAN64K;
++            if (smmu->features & ARM_SMMU_FEAT_GRAN16K)
++                reg |= IDR5_GRAN16K;
++            if (smmu->features & ARM_SMMU_FEAT_GRAN4K)
++                reg |= IDR5_GRAN4K;
++
++            if (smmu->features & ARM_SMMU_FEAT_OAS_32_BIT)
++                reg |= IDR5_OAS_32_BIT;
++            if (smmu->features & ARM_SMMU_FEAT_OAS_36_BIT)
++                reg |= IDR5_OAS_36_BIT;
++            if (smmu->features & ARM_SMMU_FEAT_OAS_40_BIT)
++                reg |= IDR5_OAS_40_BIT;
++            if (smmu->features & ARM_SMMU_FEAT_OAS_42_BIT)
++                reg |= IDR5_OAS_42_BIT;
++            if (smmu->features & ARM_SMMU_FEAT_OAS_44_BIT)
++                reg |= IDR5_OAS_44_BIT;
++            if (smmu->features & ARM_SMMU_FEAT_OAS_48_BIT)
++                reg |= IDR5_OAS_48_BIT;
++            if (smmu->features & ARM_SMMU_FEAT_OAS_52_BIT)
++                reg |= IDR5_OAS_52_BIT;
++
++            *r = vreg_reg32_extract(reg, info);
++            break;
++
++        case VREG32(ARM_SMMU_IIDR):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            /* Use generic ARM IIDR value to avoid activating errata workarounds */
++            reg  = FIELD_PREP(IIDR_IMPLEMENTER, IIDR_IMPLEMENTER_ARM) |
++                FIELD_PREP(IIDR_REVISION, 0) |
++                FIELD_PREP(IIDR_VARIANT, 0) |
++                FIELD_PREP(IIDR_PRODUCTID, 0);
++            *r = vreg_reg32_extract(reg, info);
++            break;
++
++        case VREG32(ARM_SMMU_CR0):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cr0_lock);
++            *r = vreg_reg32_extract(smmu->cr[0], info);
++            spin_unlock(&smmu->cr0_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CR0ACK):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cr0_lock);
++            *r = vreg_reg32_extract(smmu->cr0ack, info);
++            spin_unlock(&smmu->cr0_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CR1):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cr1_lock);
++            *r = vreg_reg32_extract(smmu->cr[1], info);
++            spin_unlock(&smmu->cr1_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CR2):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cr2_lock);
++            *r = vreg_reg32_extract(smmu->cr[2], info);
++            spin_unlock(&smmu->cr2_lock);
++            break;
++
++        case VREG64(ARM_SMMU_STRTAB_BASE):
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->strtab_cfg_lock);
++            *r = vreg_reg64_extract(smmu->strtab_base, info);
++            spin_unlock(&smmu->strtab_cfg_lock);
++            break;
++
++        case VREG32(ARM_SMMU_STRTAB_BASE_CFG):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->strtab_cfg_lock);
++            *r = vreg_reg32_extract(smmu->strtab_base_cfg, info);
++            spin_unlock(&smmu->strtab_cfg_lock);
++            break;
++
++        case VREG64(ARM_SMMU_CMDQ_BASE):
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->cmd_queue_lock);
++            *r = vreg_reg64_extract(smmu->cmdq.q_base, info);
++            spin_unlock(&smmu->cmd_queue_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CMDQ_PROD):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cmd_queue_lock);
++            *r = vreg_reg32_extract(smmu->cmdq.prod, info);
++            spin_unlock(&smmu->cmd_queue_lock);
++            break;
++
++        case VREG32(ARM_SMMU_CMDQ_CONS):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->cmd_queue_lock);
++            *r = vreg_reg32_extract(smmu->cmdq.cons, info);
++            spin_unlock(&smmu->cmd_queue_lock);
++            break;
++
++        case VREG64(ARM_SMMU_EVTQ_BASE):
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->evt_queue_lock);
++            *r = vreg_reg64_extract(smmu->evtq.q_base, info);
++            spin_unlock(&smmu->evt_queue_lock);
++            break;
++
++        case VREG32(ARM_SMMU_IRQ_CTRL):
++        case VREG32(ARM_SMMU_IRQ_CTRLACK):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->irq_cfg_lock);
++            *r = vreg_reg32_extract(smmu->irq_ctrl, info);
++            spin_unlock(&smmu->irq_cfg_lock);
++            break;
++
++        case VREG64(ARM_SMMU_GERROR_IRQ_CFG0):
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->irq_cfg_lock);
++            *r = vreg_reg64_extract(smmu->gerror_irq_cfg0, info);
++            spin_unlock(&smmu->irq_cfg_lock);
++            break;
++
++        case VREG64(ARM_SMMU_EVTQ_IRQ_CFG0):
++            if ( dabt.size != DABT_DOUBLE_WORD && dabt.size != DABT_WORD )
++                goto bad_width;
++            spin_lock(&smmu->irq_cfg_lock);
++            *r = vreg_reg64_extract(smmu->evtq_irq_cfg0, info);
++            spin_unlock(&smmu->irq_cfg_lock);
++            break;
++
++        case VREG32(ARM_SMMU_GERROR):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->gerror_lock);
++            *r = vreg_reg32_extract(smmu->gerror, info);
++            spin_unlock(&smmu->gerror_lock);
++            break;
++
++        case VREG32(ARM_SMMU_GERRORN):
++            if ( dabt.size != DABT_WORD ) goto bad_width;
++            spin_lock(&smmu->gerror_lock);
++            *r = vreg_reg32_extract(smmu->gerrorn, info);
++            spin_unlock(&smmu->gerror_lock);
++            break;
++
++        default:
++            printk(XENLOG_G_ERR
++                "%pd: vSMMUv3: unhandled read r%d offset %"PRIpaddr"\n",
++                v->domain, info->dabt.reg, (unsigned long)info->gpa & 0xffff);
++            return IO_HANDLED;
++        }
++    }
++    return IO_HANDLED;
++
++ read_impl_defined:
++    printk(XENLOG_G_DEBUG
++           "%pd: vSMMUv3: RAZ on implementation defined register offset %"PRIpaddr"\n",
++           v->domain, info->gpa & 0xffff);
++    *r = 0;
++    return IO_HANDLED;
++
++ read_reserved:
++    printk(XENLOG_G_DEBUG
++           "%pd: vSMMUv3: RAZ on reserved register offset %"PRIpaddr"\n",
++           v->domain, info->gpa & 0xffff);
++    *r = 0;
++    return IO_HANDLED;
++ bad_width:
++    gprintk(XENLOG_G_ERR,
++            "%pd: vSMMUv3: bad read width %d r%d offset %"PRIpaddr"\n",
++            v->domain, dabt.size, dabt.reg, info->gpa & 0xffff);
++    return IO_HANDLED;
+ }
+ 
+ static const struct mmio_handler_ops vsmmuv3_mmio_handler = {
+@@ -67,7 +625,19 @@ static int vsmmuv3_init_single(struct domain *d, paddr_t addr, paddr_t size,
          return -ENOMEM;
  
      smmu->d = d;
-+    smmu->features = features;
++    smmu->addr = addr;
+     smmu->features = features;
++    smmu->cmdq.ent_size = CMDQ_ENT_DWORDS * DWORDS_BYTES;
++    smmu->evtq.ent_size = EVTQ_ENT_DWORDS * DWORDS_BYTES;
++
++    spin_lock_init(&smmu->cmd_queue_lock);
++    spin_lock_init(&smmu->evt_queue_lock);
++    spin_lock_init(&smmu->gerror_lock);
++    spin_lock_init(&smmu->cr0_lock);
++    spin_lock_init(&smmu->cr1_lock);
++    spin_lock_init(&smmu->cr2_lock);
++    spin_lock_init(&smmu->strtab_cfg_lock);
++    spin_lock_init(&smmu->irq_cfg_lock);
  
      register_mmio_handler(d, &vsmmuv3_mmio_handler, addr, size, smmu);
  
-@@ -51,23 +80,64 @@ static int vsmmuv3_init_single(struct domain *d, paddr_t addr, paddr_t size)
- static int domain_vsmmuv3_init(struct domain *d)
- {
-     int ret;
-+    struct host_iommu *hw_iommu;
-+    const struct arm_smmu_device *smmu;
-+
-+    if ( list_head_is_null(&host_iommu_list) )
-+        return -ENODEV;
- 
-     INIT_LIST_HEAD(&d->arch.viommu_list);
- 
-     if ( domain_use_host_layout(d) )
-     {
--        struct host_iommu *hw_iommu;
--
-         list_for_each_entry(hw_iommu, &host_iommu_list, entry)
-         {
--            ret = vsmmuv3_init_single(d, hw_iommu->addr, hw_iommu->size);
-+            smmu = (const struct arm_smmu_device *) hw_iommu->iommu;
-+            ret = vsmmuv3_init_single(d, hw_iommu->addr, hw_iommu->size,
-+                                      smmu->features);
-             if ( ret )
-                 return ret;
-         }
-     }
-     else
-     {
--        ret = vsmmuv3_init_single(d, GUEST_VSMMUV3_BASE, GUEST_VSMMUV3_SIZE);
-+        /*
-+         * Require: For non-hardware domains, features must be uniform across
-+         * physical SMMUs to avoid advertising features that are unsupported by
-+         * certain units.
-+         */
-+        uint32_t features;
-+        hw_iommu = list_first_entry(&host_iommu_list, struct host_iommu, entry);
-+        smmu = (const struct arm_smmu_device *) hw_iommu->iommu;
-+        features = smmu->features & VSMMU_FEATURES_MASK;
-+        list_for_each_entry(hw_iommu, &host_iommu_list, entry)
-+        {
-+            smmu = (const struct arm_smmu_device *) hw_iommu->iommu;
-+
-+            if ( (smmu->features & VSMMU_FEATURES_MASK) != features )
-+            {
-+                printk(XENLOG_G_ERR
-+                       "vSMMUv3: Unsupported HW layout: physical SMMUs must " \
-+                       "have a uniform set of features\n");
-+                return -EINVAL;
-+            }
-+        }
-+
-+        /*
-+         * Reject vIOMMU exposure to non-hardware
-+         * domains if the physical SMMU does not support stage-2
-+         * (stage-1-only mode is supported for direct-mapped domains only)
-+         */
-+        if ( !(features & ARM_SMMU_FEAT_TRANS_S2) )
-+        {
-+            printk(XENLOG_G_ERR
-+                   "vSMMUv3: Physical SMMU must support stage-2 translation "
-+                   "for non-hardware domains.\n");
-+            return -EINVAL;
-+        }
-+
-+        ret = vsmmuv3_init_single(d, GUEST_VSMMUV3_BASE, GUEST_VSMMUV3_SIZE,
-+                                  features);
-         if ( ret )
-             return ret;
-     }
-@@ -102,10 +172,34 @@ static const struct viommu_desc vsmmuv3_desc = {
-     .viommu_type = XEN_DOMCTL_CONFIG_VIOMMU_SMMUV3,
- };
- 
--void __init vsmmuv3_set_type(void)
-+void __init vsmmuv3_set_type(const struct arm_smmu_device *smmu)
- {
-     const struct viommu_desc *desc = &vsmmuv3_desc;
- 
-+    /*
-+     * The vSMMU needs stage-1, and nesting when stage-2 is also present
-+     * (nesting may be disabled by errata). If any physical SMMU lacks
-+     * them, no domain gets a vIOMMU.
-+     */
-+    if ( !(smmu->features & ARM_SMMU_FEAT_TRANS_S1) )
-+    {
-+        printk(XENLOG_WARNING
-+               "vSMMUv3: %s: no stage-1 translation, vIOMMU disabled\n",
-+               dt_node_full_name(dev_to_dt(smmu->dev)));
-+        viommu_set_unsupported();
-+        return;
-+    }
-+
-+    if ( (smmu->features & ARM_SMMU_FEAT_TRANS_S2) &&
-+         !(smmu->features & ARM_SMMU_FEAT_NESTING) )
-+    {
-+        printk(XENLOG_WARNING
-+               "vSMMUv3: %s: no nesting support, vIOMMU disabled\n",
-+               dt_node_full_name(dev_to_dt(smmu->dev)));
-+        viommu_set_unsupported();
-+        return;
-+    }
-+
-     set_cur_viommu(desc);
- }
- 
-diff --git a/xen/drivers/passthrough/arm/vsmmu-v3.h b/xen/drivers/passthrough/arm/vsmmu-v3.h
-index 9f4c86abd5bb..39b63365280c 100644
---- a/xen/drivers/passthrough/arm/vsmmu-v3.h
-+++ b/xen/drivers/passthrough/arm/vsmmu-v3.h
-@@ -4,13 +4,15 @@
- 
- #include <asm/viommu.h>
- 
-+struct arm_smmu_device;
-+
- #ifdef CONFIG_VIRTUAL_ARM_SMMU_V3
- 
--void vsmmuv3_set_type(void);
-+void vsmmuv3_set_type(const struct arm_smmu_device *smmu);
- 
- #else
- 
--static inline void __init vsmmuv3_set_type(void)
-+static inline void __init vsmmuv3_set_type(const struct arm_smmu_device *smmu)
- {
-     return;
- }
 -- 
 2.47.3
+
 
 
