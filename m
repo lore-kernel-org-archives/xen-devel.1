@@ -2,49 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF3A606A31D
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 14:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E244606A31A
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 16:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=rpdExFB4
-Received: from list by lists.xenproject.org with outflank-mailman.1526636.1711761 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcR9Qm1i
+Received: from list by lists.xenproject.org with outflank-mailman.1526757.1711769 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcOHw-0005Oc-Af; Sat, 12 Dec 2026 14:41:28 +0000
+	id 1xcPVn-0007gu-Ro; Sat, 12 Dec 2026 15:59:51 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1526636.1711761; Sat, 12 Dec 2026 14:41:28 +0000
+Received: by outflank-mailman (output) from mailman id 1526757.1711769; Sat, 12 Dec 2026 15:59:51 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcOHw-0005OV-7c; Sat, 12 Dec 2026 14:41:28 +0000
-Received: by outflank-mailman (input) for mailman id 1526636;
- Sat, 12 Dec 2026 14:41:27 +0000
+	id 1xcPVn-0007gn-PF; Sat, 12 Dec 2026 15:59:51 +0000
+Received: by outflank-mailman (input) for mailman id 1526757;
+ Sat, 12 Dec 2026 15:59:50 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a26ab38e8b0008387@swg.vates.tech>)
- id 1xcOHu-0005OP-Md
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 14:41:27 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <oss.patchbox@gmail.com>) id 1xcPVm-0007gh-JU
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 15:59:50 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcOHt-009lo4-NR
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 15:41:25 +0100
-Received: from [10.42.69.9] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a26ab38e8b0008387@swg.vates.tech>)
- id 6b1d5ce0-e002-0a2a0a5209dd-0a2a45098294-32
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 15:41:25 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a26ab38e8b0008387@swg.vates.tech>)
- id 6b1d5d15-be1a-0a2a45090019-b9ff1c22ae37-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 15:41:25 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a26ab38e8b0008387.006 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Sat, 12 Dec 2026 14:41:22 +0000
-Received: from [192.168.1.18] (88-188-240-210.subs.proxad.net [88.188.240.210])
- (Authenticated sender: teddy.astie)
- by mail2.vates.fr (Postfix) with ESMTPSA id B01AF81AA9;
- Sat, 12 Dec 2026 15:41:20 +0100 (CET)
+ id 1xcPVm-00C4jH-0Q
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 16:59:50 +0100
+Received: from [10.42.69.2] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <oss.patchbox@gmail.com>)
+ id 6b1d6f16-e002-0a2a0a5209dd-0a2a4502db38-26
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 16:59:49 +0100
+Received: from [209.85.161.52] (helo=mail-oo1-f52.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <oss.patchbox@gmail.com>)
+ id 6b1d6f74-4900-0a2a45020019-d155a134b449-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 16:59:49 +0100
+Received: by mail-oo1-f52.google.com with SMTP id
+ 006d021491bc7-70b875f6f13so2257769eaf.0
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 07:59:49 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818
+ (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+ by smtp.gmail.com with ESMTPSA id
+ 586e51a60fabf-4ff50423ce4sm644951fac.0.2026.12.12.07.59.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 07:59:47 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,308 +51,153 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=hqHIb8wI05iWC01lIkRBmaz4pp8v0aP5U3UstVVZlHs=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=rpdExFB4vPwUyCGMVlurRxvNSDL+1HfAl+64zYvNeOx7pW1YOUZ+nMUX3xKaBeZWYzSxW8xyL
- HIVVeVXZdoMl8Xi8O/XWls2DkfR85AMzMSdTan3/dZKn2nFwfwQimINZhejW90zfwRv6BkWETne
- wzbeuw+/uloqlGVKdAbci8vYOircTw366XnExziuOz2qvSHPZJUSp/PfkmtEjkAy/48WJhRd0ga
- yURNa8ReN56NZRlZrXjpCoE93MBClQ9WsMEJbJI4IB/myCb6uxNW1HZ9jQ/KiUxwQT/UtS0YSDy
- TkEWJBYO/FrNiBnnOAJUQ9Z+soY53KtucJfy46Ds/LrQ==
-X-Zone-Loop: 6f650d6181b0cffdf250277b4cdb9b6fa9186d8f99e4
-x-campaign-type: default
-x-transaction-id: 7404a01b-c367-44bd-9954-01e345b20e1d
-x-swg-uid: 01-06953f84-13fc-46b0-9c56-e099bc2e8905
-X-Mailer: Sweego
-Message-ID:
- <1797086482.8631fc262581453bbf619ec5b2062170.1a26ab38e8b0008387@vates.tech>
-x-swg-bid: 1797086482.8631fc262581453bbf619ec5b2062170.1a26ab38e8b0008387
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Sat, 12 Dec 2026 15:41:20 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797091188; x=1797695988; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cBsZ5FGyL2TNPgtVirhKVeKB25qF4T28F24Bnhbiyno=;
+        b=gcR9Qm1ix61hMeOCW1RDwOQYICrgew++7ObVRXgcdjJ/HQdkIl9TDPNAnlYDyZrxGj
+         eTnk9rOkSFpEpEuEiXK+fvRjmORkgDQtzwuNuJs3KJ34LQeHESjMzMv2uP25MRoUJqLS
+         nkHr6tL7VDlJpKCkhyDFSJ6b8SwXkQ3nbRKaK76001UCP2MaJ3BtkH375lbznra1sJ0Y
+         otCp0FYjwE3i17upSWck3f4Cn0p6MwbqD7xo7TnVgMQtCevcxZbldBJNqRbXsm8w78PL
+         VcslRk6+61GneOJgb3R7QNRDjbjLayQ9VKHztjHB1ccEq2ufs/cU625Xl6T/6iOaXyNJ
+         KU1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797091188; x=1797695988;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cBsZ5FGyL2TNPgtVirhKVeKB25qF4T28F24Bnhbiyno=;
+        b=oACr47lh5Iqpp/VGusb9uKEMHrgw1hQoB28PFe9xJiKwpU4IOpPmXrdIEpORXRfVxF
+         8CmT+wGp0Vae1kdri1mdrnOd+OXkgY1UVhE4wX8Ga/sFhyGKUJ/JsuG535uASMnsmDss
+         M5WnbNFc6nh8Qc8zzfGpR6/iuItB5pxsRBVu+2QmktwuPvaCPE0f9l3t1XwhSv/ZUTiO
+         ACZ0GMho86uLx3fMyaTX5nMklMrtWQBR0LV6mFVGmUJj1Ffdx5HFB/a+/hEbujyQlO9T
+         hyV7oVq6Z53IZfk0ih3WNzq6t5ZORgv7vNlBVF35dkyn//daOz7wljzH5e6lXb/TujFn
+         SZbw==
+X-Forwarded-Encrypted: i=1; AL+hErH5dzl2DC7vemG4QYUvKNvcoADR4djdxv87BhqKBptLAn3qZ8Ah9n4En+Mn3g24oWaxdqIZ+UmbWBU=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z9EwGgsVgPRGCV611s+ZWrQ8cYIcf6PsjTv/wJrVkIHvbjzxktS
+	kfbwwb3i3/TyIVd4LI8HyuAbMi4C4RBdmB1tL0Hh8cDp2ng8JCtgpdWS
+X-Gm-Gg: AZFdTZcxA/sUxaW6m/6wilAc+poGNwwkFYUvkcIQO5RntYYADMA7CXFDHBt47JOt+EM
+	A4+omtb40uWXDcqit3ngWHblcvocpT0Gt2D0iOFABzJr9utn51GpF+Q6safZXshRnp9XccgR3iV
+	gdSmMw1IAQMyLQxohEusUYATIEpQn3czCUp0t92SthLEIje7wR8/5Ip4rIeYx2cI5y3dbx32v3y
+	/N/km/F7tmiI2YBj6wd1JAK9XPQKKTTUt2skUryAYg6C5/wwHuov7MIFtLtgJPyOh9W4nwG8bcU
+	HeYQPCYu/7eowk1h9JwrC9JOvzCyHTesZ3/2IsgB9Pw58I6NRBSt7jl1YUnU3K9wWT9AHm+yVWc
+	keXwH57ujPhTL+fx1eBUcSkUfx5edeBpf9+vDNJibfxA9Bysa7fHe+kSG+teyoiOWIS4i6r+LJt
+	I1b4EkyuLDk0lKDdP9VJZIX0KYCRJxe4a3mhqLFZZEKCfWeQT0658pn8khQd9i/AtJmNlTtM/vy
+	xq5kW8P76CI7+PMqmCbtKLxjyhdqeHrccygmRgqCVxZhDluBKcooWi449zxaxyPhXDdiDn2RGSW
+	W/o6ZiKsneWfo//GTlW/AhhZXmPo+NIlLEt6o/09j+LTSxvRaIQ7Kwe9clZkQ6wfLD2PfyLfss1
+	07k+GOwce4U8l3M4Ys9VGm/ugVc+2/4s/HFkYUa6rYkh8K2o3sCKkMF92n9FNNRO4P5Y=
+X-Received: by 2002:a05:6820:2016:b0:716:c04a:4771 with SMTP id 006d021491bc7-71c5fb9c06cmr1876233eaf.24.1797091188016;
+        Sat, 12 Dec 2026 07:59:48 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	xen-devel@lists.xenproject.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] xen/pvcalls: don't trust data grant refs and ring order from the backend
+Date: Sat, 12 Dec 2026 15:59:37 +0000
+Message-ID: <20261212155943.905304-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/2] libxenguest: Add support for Invariant TSC
- migration
-To: David Woodhouse <dwmw2@infradead.org>, xen-devel@lists.xenproject.org
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>,
- Juergen Gross <jgross@suse.com>,
- =?UTF-8?Q?Marek_Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>
-References: <1796910455.8631fc262581453bbf619ec5b2062170.1a2603599cc0002bdb@vates.tech>
- <cabe627f10ce62bbbb820f88a0ea5980e7203442.camel@infradead.org>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- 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
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <cabe627f10ce62bbbb820f88a0ea5980e7203442.camel@infradead.org>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------6jh01asdar9xkTO3u746BClZ"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797086480962
-X-purgate-ID: tlsNG-bad1c0/1797086485-3BCD7034-28D4836A/0/0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-720697/1797091189-32F916C6-FA131D5B/0/0
 X-purgate-type: clean
-X-purgate-size: 14495
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 3576
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------6jh01asdar9xkTO3u746BClZ
-Content-Type: multipart/mixed; boundary="------------JzbU4HjlFXmRGf0U5JsP649z";
- protected-headers="v1"; hp="clear"
-Message-ID: <6f0bf99b-8551-4da3-8b9e-531e4534b170@vates.tech>
-Date: Sat, 12 Dec 2026 15:41:20 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/2] libxenguest: Add support for Invariant TSC
- migration
-To: David Woodhouse <dwmw2@infradead.org>, xen-devel@lists.xenproject.org
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>,
- Juergen Gross <jgross@suse.com>,
- =?UTF-8?Q?Marek_Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>
-References: <1796910455.8631fc262581453bbf619ec5b2062170.1a2603599cc0002bdb@vates.tech>
- <cabe627f10ce62bbbb820f88a0ea5980e7203442.camel@infradead.org>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- xsDNBGn5sK8BDACuzSrrTjpVf4ay06OYB6yY0J1PqKffihoNMtrQRZjAHxoAPC7LTBVHV/XO
- Zw5HJc+9R71z1JV+iYg6z3jPziGKzX8Fj3ZXlzJPmpf1PuETH3KdbvtJT4ny+OGntnJntUoR
- KRPhTirr6yNeBk/637O3CQXjtqFUPZnko8OI/o1yawIBhJJAWicutjkkUgd28Bh6HV9EIumH
- tCBgn5/1A/fpm9624MMgYLsA8qjC4XsoovQvFCaO8HEhvfzrrTZHjn/nPeB9SigxIxXW8YaT
- VqMdqul07o72m3eA2mf+LMu9a04FX/d4wbxBLtELm+1jIrbtyaFZEMOLv/haSiS/Lj3btJH/
- EoucejoZ5SH49ksmVAmKOLktOaTQ8b2gEvP7iaKiIiszCCtOSRohr+2GvDsDeLvVZnlR3I+S
- PhHar7TPKjFz0G3DPNolyjXywNqOAMpomSPi8lSwjAFsxOtQbcck/qRGRSNk4DAmH70pA+89
- MXfQXZ3qt1Q01B1+sU0I8xsAEQEAAc0kVGVkZHkgQXN0aWUgPHRlZGR5LmFzdGllQHZhdGVz
- LnRlY2g+wsENBBMBCAA3FiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmn5sK8FCQWjmoACGwME
- CwkIBwUVCAkKCwUWAgMBAAAKCRBmD6nRAsvP0ID6DACGOktArFbLKHNzuyOVCskwfUZPla6Z
- pd3GZ8r61SrAKePIr2BnpgPkd0hV3bSRkRLIrgjzR2NRCzfp0x0HfuhcYfAYPR46XHTvjaJE
- v99sT/vGUG1BZguYDOScSEpgSNaNlYum3RKZbMuROxdK8G+YHccJY8PvWSq2K2yiae2KGiAv
- 1yjnZxug9/PtDfX8vQFUSg2w1ukRDf50wvDohN1zUQfFtofOP2xCRsDZiHAlQ0pF+aUjXQhP
- eP3IdpfWc8cyRLXF06Rk46YMYCytweGtGdHcqAfrVthl84129ZPN422k/voW0sm14gjYlGcT
- UwgnYlFRk2FLq0QeKEDcS0aj3o3EVAQCrayoGzi1pnlIKE3PRGUcUzjGVvzQ/po24gOjwba9
- Egr/Wmu3MQlx/7A8zT5QBzF/n+RYdLNQ0Eu6YnUwf0Z1uieqNaon+olyIRFiLb/hCZHO6ekN
- f5vrm2clHUbQAYaPQebknujoKBo6ZLHg0WM1gZS01Gz+aUpKsUfOwM0EafmwsAEMAKiQiZa3
- yQMmc/h3sDbfVHPSiBA4IMI/NAB7IotzPHq1GzCpsoVILAhF/INbWjxJ3DbVf+en3/FvdVZg
- 2S38xtnth0njNdlVKpyxm054phKjbdoFDwaknWolS4hrddTmetSG5/52AjtmPFtlXAk0NmLv
- fJnW3seXVQbgM7sW/MNXPP5UKDpkGnLhnvej+GU0s3109sJeXT5ImVdphFs9cvyZyBT9t1Pb
- Rowv58EgV0zE4hbAeVkULAbxFV5b/ExTjjGVHoX7CVhWxvCiTqCUoXZRkUE9C3FnkzEFRkKb
- Yu6NCfiHfEyB3Xyg9hfdrRgjMRq907zCof+nDtWxGz1MSEuvTj1g9GZ049Bennqzjc/Q+0ov
- XoK4jm+Py0FiUGUaA6yhexficjH+kCR/xDbVnWrMhSLB4AuTBT9HjfZI6gk3uYLhoT8Pig4/
- eVtR2Q1wZIJsFToR6ofGuyECwFcs+PUXN7fmGRSiPXgjAr/zIUBdW0VWCE3OGPNqtRk2E5s6
- IQARAQABwsD8BBgBCAAmFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmn5sLAFCQWjmoACGwwA
- CgkQZg+p0QLLz9DncQwAg76IehTemLIfrB8T9WIBZrI4kUV7G7a4rjiVoUiHYN5QwhnbZnsa
- JDlt+Ezoqy/510eo2bCSzvW5xXYPgyjcuOPwgQo1Qp764QxyX6rld2f2RcWkDuBHun55ZWXj
- by8o21ginPRwruBVYY5rVf3DV1iBu4NurUeHtyFk/dS0XTOQi2wVUb17sW/+ybCEokdVacZG
- zOqP/OmwHrF8ylXlXnhQq6e3r+J+T8fuoGJelm/CJiMwyP6cEWE8sxVqX/iqwjwUYkuOCpE+
- lOWSvdNHgoEkWR0RXBPQjnGmLKbfTl/QDXLk6NP2/r9uxm2HL6Ei3QJKSEdrp+XZaVnk/Off
- O485NOTKwGOxyWb006cTMh53xPkAJFQu4Tvdj+odsHz88jqw5wfPG0BYWx0I/FspYj7N9kZR
- 8ULR9nX0LvpzJ/kB4NgHIUt8YtIL6ZSfM2dbF7fKzvx1UqFfvozJZwFzfEieJLXa4nlGgR6D
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <cabe627f10ce62bbbb820f88a0ea5980e7203442.camel@infradead.org>
+The data interface page of an active socket is granted to the backend
+writable, and the frontend keeps the data grant refs and the ring order
+only in that page. On release and remove it reads them back to end the
+data grants and to free the data ring. A malicious backend can rewrite
+them, so the frontend ends other grants, frees the still-granted data
+pages for reuse, or frees a wrongly sized range. Keep a private copy of
+the data grant refs, and free the ring with the order the frontend
+allocated it with.
 
---------------JzbU4HjlFXmRGf0U5JsP649z
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Fixes: 235a71c53903 ("xen/pvcalls: implement release command")
+Fixes: 9f51c05dc41a ("pvcalls-front: Avoid get_free_pages(GFP_KERNEL) under spinlock")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+An LLM helped me write this patch and run this reproduction test.
 
-TGUgMTIvMTIvMjAyNiDDoCAwMDozOSwgRGF2aWQgV29vZGhvdXNlIGEgw6ljcml0wqA6DQo+
-IE9uIFRodSwgMjAyNi0xMi0xMCBhdCAxNDo0NyArMDEwMCwgVGVkZHkgQXN0aWUgd3JvdGU6
-DQo+PiBUaGlzIHNlcmllcyB3YXMgc3RheWluZyBpbiBhIGJyYW5jaCBmb3IgcXVpdGUgYSBi
-aXQgb2YgdGltZSwgYW5kIEkgZ3Vlc3MNCj4+IGl0J3MgcHJvYmFibHkgYSBnb29kIGlkZWEg
-dG8gbW92ZSBmb3J3YXJkIG9uIGl0Lg0KPj4NCj4+IEFzIG9mIHRvZGF5LCBndWVzdCBUU0Mg
-aXMgZnJvemVuIGR1cmluZyBsaXZlIG1pZ3JhdGlvbi4gVGhhdCBlZmZlY3RpdmVseQ0KPj4g
-aW52YWxpZGF0ZSB0aGUgTk9OU1RPUCBhc3BlY3Qgb2YgVFNDLCB3aGljaCBwcmV2ZW50cyB1
-cyBmcm9tIGV4cG9zaW5nDQo+PiBpdHNjIENQVUlEIHRvIHRoZSBndWVzdC4gSW4gdGhlIGVu
-ZCwgdGhlIGd1ZXN0IGlzICJmb3JjZWQiIHRvIHVzZQ0KPj4gcGFyYXZpcnR1YWxpemVkIGFs
-dGVybmF0aXZlcyA7IG9yIG90aGVyd2lzZSBvYnNlcnZlIGZyb3plbiB0aW1lLg0KPj4NCj4+
-IER1cmluZyBYZW4gU3VtbWl0IDIwMjUsIEkgbWFkZSBhIGRlc2lnbiBzZXNzaW9uIHJlZ2Fy
-ZGluZyBhIGRlc2lnbiB0bw0KPj4gY29ycmVjdGx5IGhhbmRsZSBsaXZlIG1pZ3JhdGlvbiBv
-ZiBpbnZhcmlhbnQgVFNDIGkuZSBtYWtlIHRoZSBUU0MNCj4+IGNvbnRpbnVlIHRvIGNvdW50
-IGR1cmluZyBsaXZlIG1pZ3JhdGlvbjsgdGhpcyBpcyBhIHZlcnkgc2ltaWxhciBkZXNpZ24g
-dG8NCj4+IHRoZSBvbmUgZGVzY3JpYmVkIGluIEtWTSBkb2N1bWVudGF0aW9uIFsxXS4NCj4+
-DQo+PiBUbyBkbyB0aGF0LCB0aGUgaWRlYSBpcyB0byBtZWFzdXJlIHRoZSB0aW1lIGJldHdl
-ZW4gdGhlIGNyZWF0aW9uIG9mDQo+PiB0aGUgcmVjb3JkIGFuZCB3aGVuIGl0IGlzIGNvbnN1
-bWVkIGJ5IHRoZSByZW1vdGUgaG9zdCB0byBvZmZzZXQgdGhlDQo+PiBndWVzdCBUU0MuIFRo
-YXQgb2J2aW91c2x5IHJlcXVpcmVzIGJvdGggaG9zdCB0byBiZSByZWFzb25hYmx5IGluDQo+
-PiBzeW5jIGluIHRlcm0gb2Ygd2FsbGNsb2NrIChidXQgd2UgY2FuJ3QgZXhwZWN0IGFueXRo
-aW5nIGdvb2QgdG8gaGFwcGVuDQo+PiByZWdhcmRsZXNzIG9mIHRoaXMgcHJvcG9zYWwpLg0K
-Pj4NCj4+IEluIHByYWN0aWNlLCB0aGlzIGFsd2F5cyB3b3JrcyByZWdhcmRsZXNzIG9mIGhh
-cmR3YXJlIHN1cHBvcnQgZm9yIFRTQw0KPj4gc2NhbGluZyBhcyB0aGUgY3VycmVudCBsb2dp
-YyBhbHdheXMgZmFsbGJhY2tzIHRvIFRTQyBlbXVsYXRpb24gaWYgbmVlZGVkLg0KPj4NCj4+
-IFRlc3RlZCBpbiB2YXJpb3VzIHNjZW5hcmlvcyB3aXRoIExpbnV4IGd1ZXN0cyB0aGF0IGhh
-dmUgY2xvY2tzb3VyY2U9dHNjDQo+PiBhbmQgaGFzbid0IHNob3duIGlzc3VlcyBzbyBmYXIu
-DQo+Pg0KPj4gWzFdIGh0dHBzOi8vd3d3Lmtlcm5lbC5vcmcvZG9jL2h0bWwvbGF0ZXN0L3Zp
-cnQva3ZtL2RldmljZXMvdmNwdS5odG1sI2dyb3VwLWt2bS12Y3B1LXRzYy1jdHJsDQo+IA0K
-PiBUaGF0J3MgaG9zZWQuIEkndmUgZ290IGZpeGVzIGZvciBpdCBpbg0KPiBodHRwczovL2dp
-dC5pbmZyYWRlYWQub3JnL3VzZXJzL2R3bXcyL2xpbnV4LmdpdC9zaG9ydGxvZy9yZWZzL2hl
-YWRzL2t2bWNsb2NrMTQNCj4gYnV0IGhvbmVzdGx5LCBkb24ndCB1c2UgTGludXgvS1ZNIGFz
-IGEgcmVmZXJlbmNlIGhlcmUuDQo+IA0KPiBBbmQgZG9uJ3QganVzdCB0aW5rZXIgYXJvdW5k
-IHRoZSBlZGdlcyBwbGF5aW5nIHdoYWNrLWEtbW9sZSB3aXRoIHRoZQ0KPiBuZXh0IGJyb2tl
-bm5lc3MsIGNvbWUgdXAgd2l0aCBhIGNvaGVyZW50IGRlc2lnbiB0aGF0IHlvdSBjYW4gd29y
-aw0KPiB0b3dhcmRzIGFuZCBub3Qga2VlcCByZWdyZXR0aW5nIHlvdXIgY2hvaWNlcyAobGlr
-ZSBMaW51eCBkb2VzKS4NCj4gDQo+IEFjY2VwdGFuY2UgY3JpdGVyaWEgaW5jbHVkZToNCj4g
-DQo+ICAg4oCiIFlvdSAqbmV2ZXIqIHBlcmZvcm0gYSBzaW5nbGUgY2xvY2sgcmVhZCBhdCBh
-IHRpbWUgeW91IGNvbnNpZGVyDQo+ICAgICAibm93Ii4gVGhhdCAqYWx3YXlzKiBsZWFkcyB0
-byBlcnJvcnMuIENsb2NrIGRhdGEgc2hvdWxkIGFsd2F5cyBiZSBhDQo+ICAgICB0dXBsZSBz
-dWNoIGFzICJ0aGUgVFNDIHdhcyA8eD4gYXQgQ0xPQ0tfVEFJIDx5PiIuIEFuZCBkb24ndCBy
-ZWFkDQo+ICAgICB0aG9zZSB0d28gb25lICphZnRlciogdGhlIG90aGVyIGF0IGRpZmZlcmVu
-dCB0aW1lcy4gVXNlIHRoZSAqYWN0dWFsKg0KPiAgICAgVFNDIHZhbHVlIGZyb20gd2hpY2gg
-dGhlIENMT0NLX1RBSSB2YWx1ZSB3YXMgY2FsY3VsYXRlZCAoc2VlIHRoZQ0KPiAgICAgc25h
-cHNob3Qgc3VwcG9ydCBpbiBMaW51eCB0aW1la2VlcGluZykuIFNhbWUgZ29lcyBmb3Igd3Jp
-dGVzLCBvZg0KPiAgICAgY291cnNlLg0KPiANCj4gICDigKIgQW5kIHllcywgSSBzYWlkIENM
-T0NLX1RBSS4gRG9uJ3QgdXNlIENMT0NLX1JFQUxUSU1FOyB0aGUgaWRpb2NyYWN5DQo+ICAg
-ICBoYXNuJ3QgKnF1aXRlKiBnb3QgaXRzIHdheSB5ZXQgYW5kIHRoZXJlIG1pZ2h0IGJlIG1v
-cmUgbGVhcA0KPiAgICAgc2Vjb25kcyBiZWZvcmUgd2UgZGVjbGFyZSB0aGF0IGl0J3MgYWxs
-IHRvbyBoYXJkIGFuZCByYXRoZXIgdGhhbg0KPiAgICAgZXhwZWN0aW5nIHBlb3BsZSB0byBi
-ZSBzb2JlciB3aGVuIHdyaXRpbmcgdGltZS1kZXBlbmRlbnQgY29kZSwgd2UncmUNCj4gICAg
-IGdvaW5nIHRvIHNhdmUgaXQgdXAgZm9yIGEgbXVjaC13b3JzZS10aGFuLXkyayBwcm9ibGVt
-Li4uIGJ1dA0KPiAgICAgdGhhbmtmdWxseSBhZnRlciBJJ20gZGVhZC4NCj4gDQo+ICAg4oCi
-IEVuc3VyZSB0aGF0IHlvdXIgc2VyaWFsaXphdGlvbiBmb3JtYXQgd29ya3MgZm9yIGxpdmUg
-KnVwZGF0ZSogYXMNCj4gICAgIHdlbGwgYXMgbGl2ZSBtaWdyYXRpb24uIFlvdXIgdGFyZ2V0
-IG9uIGxpdmUgdXBkYXRlIGlzIHRoYXQgbGl0ZXJhbGx5DQo+ICAgICAqbm90aGluZyogY2hh
-bmdlcy4gVGhlIGd1ZXN0IFRTQyBpcyBwcmVjaXNlbHkgdGhlICpzYW1lKiBvZmZzZXQgZnJv
-bQ0KPiAgICAgdGhlIGhvc3QgVFNDICh3aGljaCBoYXNuJ3Qgc3RvcHBlZCB0aWNraW5nKSwg
-YW5kIHRoZSBYZW4gY2xvY2sgaGFzDQo+ICAgICBwcmVjaXNlbHkgdGhlIHNhbWUgeT1teCtj
-IHJlbGF0aW9uc2hpcCB0byB0aGF0IFRTQyBhcyBmcm9tIGJlZm9yZQ0KPiAgICAgdGhlIHVw
-ZGF0ZcK5Lg0KPiANCg0KT3ZlcmFsbCwgd2hhdCB3ZSdyZSBnb2luZyB0byBjb21wdXRlIChU
-U0MgYW5kIFRBSSkgaXMgYWx3YXlzIGdvaW5nIHRvIA0KaGF2ZSBzb21lIGVycm9yIGJldHdl
-ZW4gc291cmNlIGFuZCBkZXN0aW5hdGlvbiBob3N0LiBXZSBjYW4gdHJ5IHRvIGRvIA0KYmV0
-dGVyIGJ5IHVzaW5nIGF0b21pYyByZWFkaW5ncyBvZiBib3RoICh3aGljaCBpcyBwcm9iYWJs
-eSB3b3J0aCANCmludmVzdGlnYXRpbmcpIHRvIGF0IGxlYXN0LCByZW1vdmUgdGhlIGdhcCBi
-ZXR3ZWVuIGJvdGggY2xvY2sgcmVhZGluZ3MsIA0KYnV0IEkgZG9uJ3QgZXhwZWN0IGl0IHRv
-IGRpdmVyZ2UgZm9yIG1vcmUgdGhhbiBhIGZldyB1cy4NCg0KT25lIGlkZWEgdGhhdCBJIGhh
-ZCBpcyB0byBtYWtlIFhlbiBwcm92aWRlIGl0cyBjb21wbGV0ZSBpZGVhIG9mIHdoYXQgaXMg
-DQpndWVzdCB0aW1lIChhbmQgVFNDKSwgd2hpY2ggd2lsbCBoZWxwIHRoZSB0b29sc3RhY2sg
-Y29tcHV0ZSB0aGluZ3MgDQpwcm9wZXJseS4gVGhhdCB3b3VsZCBuZWVkIHRvIGluY2x1ZGUg
-YSBzbmFwc2hvdCBvZiBndWVzdCB0c2MgYXQgaG9zdCB0c2MuDQoNClJlZ2FyZGluZyBsaXZl
-IHVwZGF0ZSAod2UgZG9uJ3QgcmVhbGx5IGhhdmUgaXQgdGhpcyB3YXkgSUlSQyksIGlmIHRo
-ZSANCmhvc3Qgc3RpbGwgYWdyZWVzIHdpdGggaXRzZWxmIHJlZ2FyZGluZyB0aW1lLCB0aGlu
-Z3Mgc2hvdWxkIHdvcmsgZmluZSAoSSANCmd1ZXNzKS4NCg0KPiBJJ2QgYWxzbyBzdHJvbmds
-eSByZWNvbW1lbmQgb2ZmZXJpbmcgYSBWTUNsb2NrIGRldmljZSB0byBndWVzdHMsIHNvDQo+
-IHRoYXQgdGhleSBjYW4gdHJ1c3QgdGhlaXIgY2xvY2sgZXZlbiB0aGUgbW9tZW50IGFmdGVy
-IGxpdmUgbWlncmF0aW9uDQo+IChvdGhlcndpc2UgeW91IHNjcmV3IG92ZXIgdGhlIGd1ZXN0
-cyB3aG8gdGhpbmsgdGhleSd2ZSBjYXJlZnVsbHkNCj4gY2FsaWJyYXRlZCB0aGVpciBUU0Mg
-YWdhaW5zdCBleHRlcm5hbCBOVFAvUEhDLCBhbmQgeW91IGdldCBkYXRhYmFzZQ0KPiBjb3Jy
-dXB0aW9uLCBhbmQgY3VzdG9tZXJzIGdldCBzYWQgd2hlbiB5b3UgY29ycnVwdCB0aGVpciBk
-YXRhYmFzZXMpLg0KPiANCg0KSXQgY2FuIGJlIGludGVyZXN0aW5nLCBidXQgd2l0aCB0aGlz
-IHByb3Bvc2FsLCB3ZSdyZSB0cnlpbmcgdG8gZW5zdXJlIA0KdGhhdCBUU0MgaXMgKGhvcGVm
-dWxseSkgImFsd2F5cyIgaW52YXJpYW50IChpbmNsdWRpbmcgZnJlcXVlbmN5IGRvZXNuJ3Qg
-DQpjaGFuZ2UpLiBJbiBib3RoIHZQVFAgYW5kIElUU0MgY2FzZXMsIHRoZSBndWVzdCByZWFk
-aW5ncyBpcyBnb2luZyB0byBiZSANCm9mZnNldCBieSBib3RoIGhvc3RzIGRpdmVyZ2VuY2Ug
-b24gaWRlYSBvZiB0aW1lIChlaXRoZXIgdGhyb3VnaCBUU0MgZ2FwIA0Kb3IgUFRQIHRpbWUg
-Z2FwKS4gVGhlIGJlc3Qgd2UgY2FuIGRvIHdpdGggdlBUUCBpcyB0byB0ZWxsIHRoZSBndWVz
-dCB0aGF0IA0KdGhlcmUgbWF5IGJlIGEgdGltZSBwcm9ibGVtLiBBbHRob3VnaCBvbmUgY2Fz
-ZSBJIHRoaW5rIGl0IGNhbiBiZSB1c2VmdWwgDQppcyBjYWxpYnJhdGluZyB0aGUgdGltZSBm
-b3IgZ3Vlc3RzIHJ1bm5pbmcgb24gYSBzaW5nbGUgaG9zdDsgb3IgYXMgYSANCmltcHJvdmVk
-ICJwdmNsb2NrIiBpbiB0aGUgY2FzZSB3ZSBkb24ndCB3YW50IHRvIHByb3ZpZGUgSVRTQy4N
-Cg0KT24gWGVuLCBtaWdyYXRpb25zIGJlaW5nIGNvb3BlcmF0aXZlIG1lYW5zIHRoYXQgdGhl
-IGd1ZXN0IGtub3dzIHdoZW4gYSANCm1pZ3JhdGlvbiBvY2N1cnMuIFNvIHdlIGNhbiBwYXRj
-aCB0aGUgZ3Vlc3QgdG8gImRvIHNvbWV0aGluZyB3aXRoIHRpbWUiIA0Kd2hlbiBpdCBoYXBw
-ZW5zLg0KDQpSaWdodCBub3csIHRoZSBndWVzdCBkb2Vzbid0IGhhdmUgbXVjaCB0aW1lIHJl
-ZmVyZW5jZSBvdGhlciB0aGFuIHRoZSANCiJwdmNsb2NrIiwgd2hpY2ggZ2l2ZXMgdGhlIFhl
-biBpZGVhIG9mIHRpbWUuIEFJVUksIGl0IGlzIG11Y2ggbGVzcyANCnByZWNpc2UgdGhhbiB3
-aGF0IG91ciBEb20wIGhhdmUuIEVzcGVjaWFsbHkgc2luY2UgYm90aCBob3N0IG1heSBkaXZl
-cmdlIA0KdGhlcmUgYXQgdGhlIG1zIGxldmVsIChpZiBub3QgbW9yZSkuDQoNCj4gQW5kIENM
-T0NLX1RBSSBieSBpdHNlbGYgaXNuJ3QgcXVpdGUgZ29vZCBlbm91Z2g7IHlvdSB3YW50IGFu
-IGFjY3VyYXRlDQo+IHJlcHJlc2VudGF0aW9uIG9mIHRoZSByYXRlIG9mIHRoZSBUU0MgYXQg
-dGhlIG1vbWVudCB0aGUgbWlncmF0aW9uDQo+IGhhcHBlbnMgKHdoaWNoIHlvdSdsbCBoYXZl
-IGlmIHlvdSdyZSBvZmZlcmluZyBhIFZNQ2xvY2sgYXQgYm90aCBlbmRzDQo+IGFueXdheSku
-IENob29zZSBhIHBvaW50IGluIHRpbWUgZHVyaW5nIHRoZSBtaWdyYXRpb24gZGFyayB0aW1l
-LCBhbmQgdGhlDQo+IGd1ZXN0IFRTQyBzaGFsbCBjb25jZXB0dWFsbHkgY2hhbmdlIGZyb20g
-dGhlIHNvdXJjZSBmcmVxdWVuY3kgdG8gdGhlDQo+IGRlc3RpbmF0aW9uIGZyZXF1ZW5jeSBh
-dCBleGFjdGx5IHRoYXQgbW9tZW50LiBXaXRoIHRoZSBYZW4gY2xvY2ssIGFuZA0KPiBpZGVh
-bGx5IGV2ZXJ5ICpvdGhlciogZW11bGF0ZWQgY2xvY2sgKEhQRVQsIFBNIHRpbWVyLCBldmVu
-IHRoZSBQSVQpDQo+IGZvbGxvd2luZyB0aGUgc2FtZSBhZGp1c3RtZW50Lg0KPiANCg0KVGhh
-dCdzIGFscmVhZHkgYSBwYXJ0IG9mIHRoZSBtaWdyYXRpb24gc3RyZWFtIDopLiBPZiBjb3Vy
-c2UgdGhhdCANCihpZGVhbGx5KSBkZXBlbmRzIG9uIGhhdmluZyBUU0MgU2NhbGluZyBpbiBo
-YXJkd2FyZSAob3RoZXJ3aXNlLCB3ZSB0cmFwIA0KYWxsIHJkdHNjIHRvIGNvcGUgdXAgd2l0
-aCB0aGlzIHdoaWNoIG1heSBvciBtYXkgbm90IGJlIGEgZ29vZCBpZGVhKS4NCg0KPiANCj4g
-QXMgZm9yIHRoZSBpbnZhcmlhbnQvY29uc3RhbnQvbm9uc3RvcC9uZXZlcl9lbXVsYXRlZCBU
-U0MgcGFydHMuLi4gdGhvc2UNCj4gYXJlIGp1c3QgdmFyaW91cyBwcm9taXNlcyAqbm90KiB0
-byBzY3JldyB1cCB0aGUgVFNDIGluIHdheXMgdGhhdA0KPiBoYXJkd2FyZSBhbmQgaHlwZXJ2
-aXNvcnMgaGF2ZSBoaXN0b3JpY2FsbHkgc2NyZXdlZCB1cyBvdmVyIGluIHRoZSBwYXN0LA0K
-PiBhcmVuJ3QgdGhleT8gU28gTGludXggdGVuZHMgdG8gY29uc2lkZXIgdGhhdCBhbGwgYmV0
-cyBhcmUgb2ZmLCB1bmxlc3MNCj4gKmFsbCogb2YgdGhvc2UgcHJvbWlzZXMgYXJlIG1hZGUu
-IFRoYW5rZnVsbHksIHdlIHNlZW0gdG8gaGF2ZSBzdG9wcGVkDQo+IGhhdmluZyB0byBpbnZl
-bnQgbmV3IGJpdHMgdG8gcHJvbWlzZSB0aGUgYWJzZW5jZSBvZiBuZXdseS1kaXNjb3ZlcmVk
-DQo+IHN0dXBpZGl0aWVzLi4uDQo+IA0KDQpPbiB0aGUgIm5ldmVyX2VtdWxhdGUiIHBhcnQs
-IHRoaXMgbWVhbnMgdGhhdCBYZW4gd2lsbCAibmV2ZXIiIHRyeSB0byANCmFkanVzdCB0aGUg
-VFNDIGZyZXF1ZW5jeSByZWdhcmRsZXNzIG9mIHdoYXQgdGhlIHRvb2xpbmcgd2FudHMuIElm
-IHdlIGFkZCANCmxpdmUgbWlncmF0aW9uIG9uIHRvcCwgdGhpcyBpcyBnb2luZyB0byBiZSBi
-cm9rZW4uDQoNClJpZ2h0IG5vdywgdGhlIG9ubHkgY29uZGl0aW9ucyBJIHNlZSBmb3IgIm1h
-eWJlIiBJbnZhcmlhbnQgVFNDIGR1cmluZyANCmxpdmUgbWlncmF0aW9uLCBhcmUgd2l0aG91
-dCBuZXZlcl9lbXVsYXRlLg0KDQo+IA0KPiDCuSBJbiBteSBMaW51eCBzZXJpZXMgYWJvdmUs
-IEkgY29uZmVzcyB0aGVyZSBtaWdodCBiZSBhIMKxMW5zIHNsb3AgaW4gdGhlDQo+ICAgIEtW
-TSBjbG9jayAoPT0gWGVuIGNsb2NrIGZvciBYZW4gZ3Vlc3RzKS4gRG8gYmV0dGVyIHRoYW4g
-bWUg4oCUIEkgKndpbGwqDQo+ICAgIGJlIGNvbWluZyBiYWNrIGZvciB0aGF0IG9uZS4NCg0K
-VGVkZHkNCg==
+Tested on xen/tip for-linus-7.4a 2b66f2cc7532, as an HVM guest under
+QEMU's KVM Xen emulation. A local, test-only pvcalls backend rewrote the
+data interface page before answering RELEASE, and a test module opened,
+connected and released one socket (nothing in the tree calls this API).
+Without this patch, with ref[] rewritten, all 16 data grants could still
+be mapped after the release, and page_poison=1 caught the backend's
+writes to the freed pages (3/3). With ring_order + 1 and DEBUG_VM (4/4):
 
---------------JzbU4HjlFXmRGf0U5JsP649z--
+  page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0)
+  kernel BUG at include/linux/mm.h:1990!
+  free_pages_exact+0xd8/0x150
+  pvcalls_front_destroy_active+0x229/0x300
 
---------------6jh01asdar9xkTO3u746BClZ
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+With it, no grant could be mapped and nothing was reported (3/3 each).
+As with d33846c8dcc0, this only matters if the backend is not trusted.
 
------BEGIN PGP SIGNATURE-----
+ drivers/xen/pvcalls-front.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-wsD5BAABCAAjFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmsdXRAFAwAAAAAACgkQZg+p0QLLz9Cr
-Cgv+IdVoRAMpNhUpAvLKmw3m0k98ZiG4oZaA55zdbogIbDKFrXc+VoBrUqFlDjU8+S0NVYU5Sb9a
-06FGDwg6Y4mzGllERlLLJl1kvrpTI8vWpIJRwdgFGJ2yM5uTEcrhFWZPf68TtFoweVi6II8FBXWr
-WP2DkhZoZrukf9tLSf/7gk2cey8JpAq9mFUy+BMzwv+TD07BBPts3LefR5UitRxi+8o9WQqq35wR
-nIttRbGiLHubO3IwO9lbVDDVpzUvUNEHHBosKP0ELSfcVV99KEwrg+dv5cePFxEEG21eFOBVgOZL
-lBlrnkfP8dzP5HlIV2oc4a0zR/DkRZ9CZUWa1f7I2FyG3D00ubgNMvuC7mArH3o/j8u++RTB7TeA
-Zce6rEdmc8o3NI0zGq3s2UFihpDOTkfMF67LKtUWaY0nIT5P88LeuejKVccsypHrSrln6Wb3AcjP
-RpLLpWNg+SoWVEU5OIlTW6rSKm/yMEaYjG63xK/YXE5U6F78/yEmvoZ49RUf
-=vPwW
------END PGP SIGNATURE-----
+diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
+index 3e7aa807c317..f9ca96a1c107 100644
+--- a/drivers/xen/pvcalls-front.c
++++ b/drivers/xen/pvcalls-front.c
+@@ -63,6 +63,8 @@ struct sock_mapping {
+ 		struct {
+ 			int irq;
+ 			grant_ref_t ref;
++			/* The backend can write ring->ref[], so keep a copy */
++			grant_ref_t data_refs[1 << PVCALLS_RING_ORDER];
+ 			struct pvcalls_data_intf *ring;
+ 			struct pvcalls_data data;
+ 			struct mutex in_mutex;
+@@ -277,7 +279,7 @@ static void pvcalls_front_destroy_active(struct pvcalls_bedata *bedata,
+ 	}
+ 
+ 	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
+-		gnttab_end_foreign_access(map->active.ring->ref[i], NULL);
++		gnttab_end_foreign_access(map->active.data_refs[i], NULL);
+ 	gnttab_end_foreign_access(map->active.ref, NULL);
+ 	free_active_ring(map);
+ }
+@@ -387,7 +389,7 @@ static void free_active_ring(struct sock_mapping *map)
+ 		return;
+ 
+ 	free_pages_exact(map->active.data.in,
+-			 PAGE_SIZE << map->active.ring->ring_order);
++			 PAGE_SIZE << PVCALLS_RING_ORDER);
+ 	free_page((unsigned long)map->active.ring);
+ }
+ 
+@@ -426,10 +428,12 @@ static int create_active(struct sock_mapping *map, evtchn_port_t *evtchn)
+ 	init_waitqueue_head(&map->active.inflight_conn_req);
+ 
+ 	bytes = map->active.data.in;
+-	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
+-		map->active.ring->ref[i] = gnttab_grant_foreign_access(
++	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++) {
++		map->active.data_refs[i] = gnttab_grant_foreign_access(
+ 			pvcalls_front_dev->otherend_id,
+ 			pfn_to_gfn(virt_to_pfn(bytes) + i), 0);
++		map->active.ring->ref[i] = map->active.data_refs[i];
++	}
+ 
+ 	map->active.ref = gnttab_grant_foreign_access(
+ 		pvcalls_front_dev->otherend_id,
 
---------------6jh01asdar9xkTO3u746BClZ--
+base-commit: 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9
+-- 
+2.56.1
+
 
