@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E04A606A31A
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 00:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C54606A32D
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 00:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQw6n5zf
-Received: from list by lists.xenproject.org with outflank-mailman.1525379.1711402 (Exim 4.92)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Iu6Hxxzp
+Received: from list by lists.xenproject.org with outflank-mailman.1525385.1711412 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcBGZ-0008SD-Cj; Sat, 12 Dec 2026 00:47:11 +0000
+	id 1xcBHz-0000fo-Lz; Sat, 12 Dec 2026 00:48:39 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1525379.1711402; Sat, 12 Dec 2026 00:47:11 +0000
+Received: by outflank-mailman (output) from mailman id 1525385.1711412; Sat, 12 Dec 2026 00:48:39 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcBGZ-0008S5-93; Sat, 12 Dec 2026 00:47:11 +0000
-Received: by outflank-mailman (input) for mailman id 1525379;
- Sat, 12 Dec 2026 00:47:10 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xcBGX-0008Rj-R0
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 00:47:10 +0000
+	id 1xcBHz-0000fh-IX; Sat, 12 Dec 2026 00:48:39 +0000
+Received: by outflank-mailman (input) for mailman id 1525385;
+ Sat, 12 Dec 2026 00:48:38 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <BATV+fb3ca7a681fd1ccdc3e7+8511+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 1xcBHy-0000fR-6F
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 00:48:38 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcBGX-0004Zh-85
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 01:47:09 +0100
-Received: from [10.42.69.3] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <sstabellini@kernel.org>)
- id 6b1c9980-bab6-0a2a0a5309dd-0a2a45039bd8-2
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 01:47:09 +0100
-Received: from [172.105.4.254] (helo=tor.source.kernel.org)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <sstabellini@kernel.org>)
- id 6b1c998c-fae8-0a2a45030019-ac6904feca3c-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 01:47:08 +0100
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3FEBE60F34;
- Sat, 12 Dec 2026 00:47:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C631F00936;
- Sat, 12 Dec 2026 00:47:04 +0000 (UTC)
+ id 1xcBHx-004rna-Fw; Sat, 12 Dec 2026 01:48:37 +0100
+Received: from [10.42.69.10] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <BATV+fb3ca7a681fd1ccdc3e7+8511+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 6b1c99d8-8faa-0a2a0a5109dd-0a2a450ab6e2-10
+ for <multiple-recipients>; Sat, 12 Dec 2026 01:48:36 +0100
+Received: from [90.155.50.34] (helo=casper.infradead.org)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <BATV+fb3ca7a681fd1ccdc3e7+8511+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 6b1c99e4-f2d2-0a2a450a0019-5a9b3222d6c6-3
+ for <multiple-recipients>; Sat, 12 Dec 2026 01:48:36 +0100
+Received: from [2001:8b0:10b:5:d60f:6a9b:f373:aae3]
+ (helo=u09cd745991455d.ant.amazon.com)
+ by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xcBHs-00000004EfR-3hnw; Sat, 12 Dec 2026 00:48:32 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,615 +47,240 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036427;
-	bh=kAAclgS9nQi6PgDWmn94r7ro7QAg61U/dwyZzanUKik=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=KQw6n5zfD6jMnWTeorqn1aaUAJOplyWmp3lMmOKbNbarOd3AR1eZSvklPs0dGXiCX
-	 4P1/gDk28s4dp5rTB+8c6Xf26rJyjMUnjUznVy9eEwQdkOSVTtmda1x+8fzLLAm7mW
-	 cBlbzEyDVjWYp4kN4+5deWyC+RN2UfLt6K2WATcos6bUVGqGHtvl74HVpff8Fk5neP
-	 fjB1YsvMVKjszYN/2uWK35SUTRualSaxN11TsMRfP1182U2BF0JY3P2RHWjRCJSsYm
-	 o8bhFAMxtuWGLlw5mnUj4LR/cCX/GEVytoTGQ9y2OhOPfSZg/8gJ79zQcRtBmtkxyk
-	 PZOU0SQ6f3Y6g==
-Date: Fri, 11 Dec 2026 16:47:03 -0800 (PST)
-From: Stefano Stabellini <sstabellini@kernel.org>
-To: Roger Pau Monne <roger.pau@amd.com>
-cc: xen-devel@lists.xenproject.org, Andrew Cooper <andrew.cooper3@citrix.com>, 
-    Anthony PERARD <anthony.perard@vates.tech>, 
-    Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
-    Julien Grall <julien@xen.org>, Stefano Stabellini <sstabellini@kernel.org>
-Subject: Re: [PATCH 3/6] tools/fuzz: add a harness for vPCI
-In-Reply-To: <20261211134732.68134-4-roger.pau@amd.com>
-Message-ID: <5c89bd14-fe2f-0706-37a4-23c2217b710e@kernel.org>
-References: <20261211134732.68134-1-roger.pau@amd.com> <20261211134732.68134-4-roger.pau@amd.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=casper.20170209 header.d=infradead.org header.i="@infradead.org" header.h="MIME-Version:Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=JjUoLxJqsR5BIVKndYWBcOejT+ih0BR7oUf534VEt1o=; b=Iu6Hxxzpp9RkeOWwdBMVOzZxgx
+	ECjGHB0KUUei/aAz/jBYuYULshHqAQbIahSt3J/3ysKyjfzElBgaYcah7iXY0cTUwJEiRQzR7+eYK
+	Mk8LEUZaigJ5Z36EB2/QS8QADRZktPsCXamCwD9d9baBnbTnl0pWDK3yXM8tyl2BcbOgd3EDPemZt
+	y8v1ZscUpPFa/rIvECyKb4gbAz7lT4PyCdbTs3NGledRO/dtmf4U5zkfuZKhenjQnOOEvbgSCz3EU
+	MKrLnXuyRmnG9n6O/k5CHLuj7rkH+pBb53zP1rHVaHsUruncbiFv/Cx4qRWk4bA9yTtiRBWkZk4OW
+	tFenzE1Q==;
+Message-ID: <6f4253da34393cc185c3a56eccb11580b8351b8c.camel@infradead.org>
+Subject: Re: [PATCH v13 00/26] KVM: x86: Cleaning up the KVM clock mess,
+ part 2
+From: David Woodhouse <dwmw2@infradead.org>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	xen-devel@lists.xenproject.org, x86@kernel.org, Sean Christopherson	
+ <seanjc@google.com>, Paul Durrant <paul@xen.org>, Vitaly Kuznetsov	
+ <vkuznets@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar	
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>, Jonathan
+ Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Juergen
+ Gross <jgross@suse.com>,  Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+ Jonathan Cameron <jic23@kernel.org>, Sascha Bischoff	
+ <Sascha.Bischoff@arm.com>, Marc Zyngier <maz@kernel.org>, Joey Gouly	
+ <joey.gouly@arm.com>, Jack Allister <jalliste@amazon.com>, Dongli Zhang	
+ <dongli.zhang@oracle.com>, joe.jin@oracle.com
+Date: Sat, 12 Dec 2026 00:48:32 +0000
+In-Reply-To: <20261211233048.1287415-1-pbonzini@redhat.com>
+References: <20261111180922.4177927-1-dwmw2@infradead.org>
+	 <20261211233048.1287415-1-pbonzini@redhat.com>
+Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
+	boundary="=-ajz1f638iJFlkRotfvXm"
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-1129397142-1797036426=:3321280"
-X-purgate-ID: tlsNG-33051d/1797036429-76EF74E9-F6569467/0/0
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+X-purgate-ID: tlsNG-4011c0/1797036516-50CCBCFC-90500EB7/0/0
 X-purgate-type: clean
-X-purgate-size: 19599
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 11576
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
 
---8323329-1129397142-1797036426=:3321280
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8BIT
+--=-ajz1f638iJFlkRotfvXm
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 11 Dec 2026, Roger Pau Monne wrote:
-> A guest's access to the configuration space of a device is split by
-> vpci_read() and vpci_write() between the registers that the access
-> touches and the hardware.  The offset, the size and the written value of
-> the access are the guest's.  tools/tests/vpci tests this with a fixed set
-> of registers and accesses.
-> 
-> Add a fuzzing harness that takes from its input which registers to add
-> and remove, and which accesses to make.  A model of the registers gives
-> the value that each read must return, the value that each write handler
-> must get (with the read-only, write-1-to-clear and reserved bits of the
-> register taken into account), and which handlers an access must call, in
-> ascending order and once each.  The harness also checks which registers
-> vpci_add_register_mask() refuses and what vpci_remove_registers()
-> removes.
-> 
-> The harness is built on emul.h of the unit test, in which the hardware
-> reads as all ones and ignores writes.  It is built a second time with
-> -DALLOCATION_FAILURE, for a fuzzing driver that makes allocations fail.
-> 
-> Signed-off-by: Roger Pau Monné <roger.pau@amd.com>
+On Sat, 2026-12-12 at 00:30 +0100, Paolo Bonzini wrote:
+> On Wed, 11 Nov 2026 10:08:56 -0800, David Woodhouse wrote:
+> > From: David Woodhouse <dwmw@amazon.co.uk>
+> >=20
+> > This is the second half of the KVM clock series which has been churning
+> > since about 2024. The first half=C2=B9 is upstream as of 7.4-rc1 (yay!)=
+.=C2=A0 This is
+> > the remainder =E2=80=94 the masterclock overhaul, and new API for fixin=
+g migration.
+> >=20
+> > Sashiko is helping by finding lots of things which have been fairly hos=
+ed
+> > in kvmclock since its inception, as well as things I've managed to scre=
+w
+> > up for myself along the way.
+> >=20
+> > As of v12, a guest can no longer force the KVM clock out of masterclock
+> > mode at all. Even the old SYSTEM_TIME MSR (and that SUSE kernel from 20=
+06)
+> > is satisfied by updating the master clock when the MSR is rewritten.
+> >=20
+> > Tree: https://git.infradead.org/users/dwmw2/linux.git/shortlog/refs/hea=
+ds/kvmclock13
+> >=20
+> > v13 follows one more on-list sashiko round, a second 0day report=E2=81=
+=B4, and
+> > eleven rounds of review-and-fixup with sashiko locally. Two
+> > pre-existing bugs the review flushed out are split out as standalone
+> > fixes with Fixes: tags (new patches 7 and 9), so the series is now 26
+> > patches. In detail:
+>=20
+> I would say Reviewed-by, but honestly the amount of asinine comments in
+> the code is preventing me from doing that.
+>=20
+> Tell a friend of your friend (translation: a model from a different vendo=
+r)
+> to go through them with a fine-toothed comb, and make sure that they are =
+useful
+> and grammatical.=C2=A0 And if it really wants em dashes they must be old =
+school
+> TeX "---", not Unicode crap that doesn't even look like an em dash.
 
-Same issue with quoted headers.
-     
+I think those were mostly me. I've been typing proper emdashes with my
+own meat fingers since the 1990s, and most of this series is from
+before we had friends to do the typing for us. Whether it looks like an
+emdash when your software renders it is your business; it certainly
+*is* one.
 
-> ---
->  MAINTAINERS                   |   1 +
->  tools/fuzz/Makefile           |   1 +
->  tools/fuzz/vpci/.gitignore    |   5 +
->  tools/fuzz/vpci/Makefile      |  50 ++++
->  tools/fuzz/vpci/vpci-fuzzer.c | 430 ++++++++++++++++++++++++++++++++++
->  5 files changed, 487 insertions(+)
->  create mode 100644 tools/fuzz/vpci/.gitignore
->  create mode 100644 tools/fuzz/vpci/Makefile
->  create mode 100644 tools/fuzz/vpci/vpci-fuzzer.c
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 1def82242c..7ba67f871c 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -612,6 +612,7 @@ VPCI
->  M:	Roger Pau Monné <roger.pau@amd.com>
->  R:	Stewart Hildebrand <stewart.hildebrand@amd.com>
->  S:	Supported
-> +F:	tools/fuzz/vpci/
->  F:	tools/tests/vpci/
->  F:	xen/drivers/vpci/
->  F:	xen/include/xen/vpci.h
-> diff --git a/tools/fuzz/Makefile b/tools/fuzz/Makefile
-> index ed960fc310..3b1148a874 100644
-> --- a/tools/fuzz/Makefile
-> +++ b/tools/fuzz/Makefile
-> @@ -4,6 +4,7 @@ include $(XEN_ROOT)/tools/Rules.mk
->  SUBDIRS-y :=
->  SUBDIRS-y += libelf
->  SUBDIRS-y += rangeset
-> +SUBDIRS-y += vpci
->  SUBDIRS-y += x86_instruction_emulator
->  
->  SUBDIRS-$(CONFIG_X86_64) += cpu-policy
-> diff --git a/tools/fuzz/vpci/.gitignore b/tools/fuzz/vpci/.gitignore
-> new file mode 100644
-> index 0000000000..df8d75a85a
-> --- /dev/null
-> +++ b/tools/fuzz/vpci/.gitignore
-> @@ -0,0 +1,5 @@
-> +/libfuzzer-harness
-> +/list.h
-> +/private.h
-> +/vpci.c
-> +/vpci.h
-> diff --git a/tools/fuzz/vpci/Makefile b/tools/fuzz/vpci/Makefile
-> new file mode 100644
-> index 0000000000..d28f2ef344
-> --- /dev/null
-> +++ b/tools/fuzz/vpci/Makefile
-> @@ -0,0 +1,50 @@
-> +XEN_ROOT = $(CURDIR)/../../..
-> +include $(XEN_ROOT)/tools/Rules.mk
-> +
-> +# The harness is built on the environment of the vPCI unit test.
-> +UNIT_TEST := $(XEN_ROOT)/tools/tests/vpci
-> +
-> +OBJS := vpci.o vpci-fuzzer.o vpci-fuzzer-allocfail.o
-> +
-> +.PHONY: all
-> +all: $(OBJS)
-> +
-> +.PHONY: clean
-> +clean:
-> +	$(RM) -- *.o $(DEPS_RM) libfuzzer-harness list.h private.h vpci.h vpci.c
-> +
-> +.PHONY: distclean
-> +distclean: clean
-> +	$(RM) -- *~
-> +
-> +.PHONY: install
-> +install: all
-> +
-> +.PHONY: uninstall
-> +
-> +vpci.c: $(XEN_ROOT)/xen/drivers/vpci/vpci.c
-> +	sed -e '/#include/d' <$< >$@
-> +
-> +private.h: %.h: $(XEN_ROOT)/xen/drivers/vpci/%.h
-> +	sed -e '/#include/d' <$< >$@
-> +
-> +list.h vpci.h: %.h: $(XEN_ROOT)/xen/include/xen/%.h
-> +	sed -e '/#include/d' <$< >$@
-> +
-> +CFLAGS += $(APPEND_CFLAGS)
-> +CFLAGS += $(CFLAGS_xeninclude)
-> +CFLAGS += -iquote $(UNIT_TEST) -iquote $(CURDIR)
-> +
-> +$(OBJS): list.h private.h vpci.h
-> +
-> +# As the unit test, vpci.c gets its environment from emul.h.
-> +vpci.o: CFLAGS += -include emul.h
-> +
-> +# The same harness for a fuzzing driver that makes allocations fail.
-> +vpci-fuzzer-allocfail.o: vpci-fuzzer.c
-> +	$(CC) $(CPPFLAGS) $(CFLAGS) -DALLOCATION_FAILURE -c -o $@ $<
-> +
-> +libfuzzer-harness: vpci-fuzzer.o vpci.o
-> +	$(CC) $(CFLAGS) $(LIB_FUZZING_ENGINE) -fsanitize=fuzzer $^ -o $@
-> +
-> +-include $(DEPS_INCLUDE)
-> diff --git a/tools/fuzz/vpci/vpci-fuzzer.c b/tools/fuzz/vpci/vpci-fuzzer.c
-> new file mode 100644
-> index 0000000000..449ad03db2
-> --- /dev/null
-> +++ b/tools/fuzz/vpci/vpci-fuzzer.c
-> @@ -0,0 +1,430 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Fuzzing harness for the register dispatch of vPCI (xen/drivers/vpci/vpci.c),
-> + * against a model.
-> + *
-> + * vPCI emulates the configuration space of a PCI device.  The code that
-> + * handles a part of it (the header, MSI, MSI-X, ...) registers the registers
-> + * it emulates, each with an offset, a size of 1, 2 or 4 bytes, a read and a
-> + * write handler and four bit masks.  A guest access of 1, 2 or 4 bytes at any
-> + * offset is then split between the registers it touches and the hardware
-> + * (vpci_read() and vpci_write(), which the I/O handlers of each architecture
-> + * call once they have checked that the access is 1, 2 or 4 bytes long and
-> + * lies in the configuration space).  The offset, the size and the written
-> + * data of an access are the guest's; the set of registers is Xen's.
-> + *
-> + * The input is a small program: each group of eight bytes adds a register,
-> + * removes the registers of a range, or reads or writes the configuration
-> + * space.  The model keeps the registers and their values.  Built on the
-> + * header of the unit test (tools/tests/vpci/emul.h), in which the hardware
-> + * reads as all ones and ignores writes.
-> + *
-> + * Built a second time with -DALLOCATION_FAILURE, for a fuzzing driver that
-> + * makes allocations fail: there the allocation of a register can fail.
-> + *
-> + * Copyright (C) 2026 Advanced Micro Devices, Inc.
-> + */
-> +#include <string.h>
-> +
-> +#include "emul.h"
-> +
-> +int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size);
-> +
-> +#define MAX_REGS   32
-> +#define MAX_CALLS  256
-> +#define CFG_SIZE   PCI_CFG_SPACE_EXP_SIZE
-> +
-> +struct reg {
-> +    bool used, has_read, has_write;
-> +    unsigned int offset, size;
-> +    uint32_t val;
-> +    uint32_t ro, rw1c, rsvdp, rsvdz;
-> +    /* What the handlers saw during the access that is being checked. */
-> +    unsigned int reads, writes;
-> +    uint32_t written;
-> +};
-> +
-> +static struct reg regs[MAX_REGS];
-> +
-> +/* The device, the domain and the vCPU that emul.h asks its user to define. */
-> +static struct vpci vpci;
-> +static struct domain dom;
-> +const struct pci_dev test_pdev = { .vpci = &vpci };
-> +static const struct vcpu vcpu = { .domain = &dom };
-> +const struct vcpu *current = &vcpu;
-> +
-> +/* The offset of the register that an access visited last, or -1. */
-> +static int last_offset;
-> +
-> +static uint32_t size_mask(unsigned int size)
-> +{
-> +    return 0xffffffffU >> (32 - 8 * size);
-> +}
-> +
-> +static void visit(const struct reg *r, unsigned int reg)
-> +{
-> +    /*
-> +     * A handler is called for its own register, and an access visits the
-> +     * registers it touches in ascending order, each one once.
-> +     */
-> +    if ( reg != r->offset || (int)reg < last_offset )
-> +        abort();
-> +    last_offset = reg;
-> +}
-> +
-> +static uint32_t cf_check read_handler(const struct pci_dev *pdev,
-> +                                      unsigned int reg, void *data)
-> +{
-> +    struct reg *r = data;
-> +
-> +    visit(r, reg);
-> +    r->reads++;
-> +
-> +    return r->val;
-> +}
-> +
-> +static void cf_check write_handler(const struct pci_dev *pdev,
-> +                                   unsigned int reg, uint32_t val, void *data)
-> +{
-> +    struct reg *r = data;
-> +
-> +    visit(r, reg);
-> +    r->writes++;
-> +    r->written = val;
-> +}
-> +
-> +/* The register that holds the byte at offset, or NULL. */
-> +static struct reg *reg_at(unsigned int offset)
-> +{
-> +    unsigned int i;
-> +
-> +    for ( i = 0; i < MAX_REGS; i++ )
-> +        if ( regs[i].used && offset >= regs[i].offset &&
-> +             offset < regs[i].offset + regs[i].size )
-> +            return &regs[i];
-> +
-> +    return NULL;
-> +}
-> +
-> +/*
-> + * What a guest reads from a register: the value of its read handler (all
-> + * ones without one), with the reserved bits as zero.
-> + */
-> +static uint32_t read_value(const struct reg *r)
-> +{
-> +    return (r->has_read ? r->val : ~0U) & ~(r->rsvdp | r->rsvdz);
-> +}
-> +
-> +static void start_access(void)
-> +{
-> +    unsigned int i;
-> +
-> +    for ( i = 0; i < MAX_REGS; i++ )
-> +        regs[i].reads = regs[i].writes = 0;
-> +    last_offset = -1;
-> +}
-> +
-> +static void do_read(unsigned int offset, unsigned int len)
-> +{
-> +    const pci_sbdf_t sbdf = {};
-> +    uint32_t got, want = 0;
-> +    unsigned int i;
-> +
-> +    /* The caller of vpci_read() refuses an access past the end. */
-> +    if ( offset + len > CFG_SIZE )
-> +        return;
-> +
-> +    start_access();
-> +    got = vpci_read(sbdf, offset, len);
-> +
-> +    for ( i = 0; i < len; i++ )
-> +    {
-> +        const struct reg *r = reg_at(offset + i);
-> +        uint32_t byte = r ? read_value(r) >> (8 * (offset + i - r->offset))
-> +                          : 0xff;
-> +
-> +        want |= (byte & 0xff) << (8 * i);
-> +    }
-> +
-> +    /*
-> +     * Each byte that is read comes from the register that holds it, at its
-> +     * place in that register, and from the hardware (all ones here) where no
-> +     * register is.
-> +     */
-> +    if ( got != want )
-> +        abort();
-> +
-> +    for ( i = 0; i < MAX_REGS; i++ )
-> +    {
-> +        const struct reg *r = &regs[i];
-> +        bool touched = r->used && r->offset < offset + len &&
-> +                       offset < r->offset + r->size;
-> +
-> +        /*
-> +         * A read calls the read handler of each register it touches once,
-> +         * and no other handler.
-> +         */
-> +        if ( r->reads != (touched && r->has_read) || r->writes )
-> +            abort();
-> +    }
-> +}
-> +
-> +static void do_write(unsigned int offset, unsigned int len, uint32_t data)
-> +{
-> +    const pci_sbdf_t sbdf = {};
-> +    unsigned int i;
-> +
-> +    /* The caller of vpci_write() refuses an access past the end. */
-> +    if ( offset + len > CFG_SIZE )
-> +        return;
-> +
-> +    start_access();
-> +    vpci_write(sbdf, offset, len, data);
-> +
-> +    for ( i = 0; i < MAX_REGS; i++ )
-> +    {
-> +        struct reg *r = &regs[i];
-> +        bool touched = r->used && r->offset < offset + len &&
-> +                       offset < r->offset + r->size;
-> +        uint32_t cur, want, preserved;
-> +        unsigned int b;
-> +
-> +        if ( !touched )
-> +        {
-> +            /*
-> +             * A write calls no handler of a register it does not touch.
-> +             */
-> +            if ( r->reads || r->writes )
-> +                abort();
-> +            continue;
-> +        }
-> +
-> +        /*
-> +         * The value that the write handler gets.  The bytes of the register
-> +         * that the access does not cover keep what the register reads as,
-> +         * but with the write-1-to-clear bits as zero, so that they are not
-> +         * cleared.  The covered bytes come from the guest.  Then the
-> +         * read-only and the reserved-and-preserved bits get the current
-> +         * value, and the reserved-and-zero bits are zero.
-> +         */
-> +        cur = (r->has_read ? r->val : ~0U) & ~r->rw1c;
-> +        want = cur;
-> +        for ( b = 0; b < r->size; b++ )
-> +        {
-> +            unsigned int at = r->offset + b;
-> +
-> +            if ( at >= offset && at < offset + len )
-> +            {
-> +                want &= ~(0xffU << (8 * b));
-> +                want |= ((data >> (8 * (at - offset))) & 0xff) << (8 * b);
-> +            }
-> +        }
-> +        preserved = r->ro | r->rsvdp;
-> +        want &= ~(preserved | r->rsvdz);
-> +        want |= cur & preserved;
-> +        want &= size_mask(r->size);
-> +
-> +        /*
-> +         * A write calls the write handler of each register it touches once,
-> +         * with that value, and reads the register at most once.
-> +         */
-> +        if ( r->reads > r->has_read ||
-> +             r->writes != r->has_write ||
-> +             (r->has_write && r->written != want) )
-> +            abort();
-> +
-> +        if ( r->has_write )
-> +            r->val = want;
-> +    }
-> +}
-> +
-> +/* Read each byte from start to end back, one at a time. */
-> +static void read_back(unsigned int start, unsigned int end)
-> +{
-> +    unsigned int at;
-> +
-> +    for ( at = start; at < end && at < CFG_SIZE; at++ )
-> +        do_read(at, 1);
-> +}
-> +
-> +/* The sizes of a register that is added: valid and invalid ones. */
-> +static const unsigned int sizes[8] = { 1, 2, 4, 1, 2, 4, 3, 8 };
-> +
-> +/* The four masks of a register, valid and invalid sets alike. */
-> +static const uint32_t masks[8][4] = {
-> +    /* ro,        rw1c,       rsvdp,      rsvdz */
-> +    { 0,          0,          0,          0          },
-> +    { 0x000000f0, 0,          0,          0          },
-> +    { 0,          0x0000000f, 0,          0          },
-> +    { 0,          0,          0x0000ff00, 0          },
-> +    { 0,          0,          0,          0x00ff0000 },
-> +    { 0x0000000f, 0x000000f0, 0x00000f00, 0x0000f000 },
-> +    { 0x000000ff, 0x0000000f, 0,          0          },
-> +    { 0,          0,          0x000000f0, 0x000000f0 },
-> +};
-> +
-> +static void do_add(unsigned int offset, uint8_t how, uint32_t val)
-> +{
-> +    struct reg r = {
-> +        .used = true,
-> +        .has_read = how & 0x08,
-> +        .has_write = how & 0x10,
-> +        .offset = offset,
-> +        .size = sizes[how & 7],
-> +        .ro = masks[how >> 5][0],
-> +        .rw1c = masks[how >> 5][1],
-> +        .rsvdp = masks[how >> 5][2],
-> +        .rsvdz = masks[how >> 5][3],
-> +    };
-> +    uint32_t all = r.ro | r.rw1c | r.rsvdp | r.rsvdz;
-> +    bool valid, overlap = false;
-> +    unsigned int i, slot = MAX_REGS;
-> +    int rc, want;
-> +
-> +    for ( i = 0; i < MAX_REGS; i++ )
-> +    {
-> +        if ( !regs[i].used )
-> +            slot = i;
-> +        else if ( r.offset < regs[i].offset + regs[i].size &&
-> +                  regs[i].offset < r.offset + r.size )
-> +            overlap = true;
-> +    }
-> +    if ( slot == MAX_REGS )
-> +        return;
-> +
-> +    /*
-> +     * A register has a size of 1, 2 or 4 bytes, lies in the configuration
-> +     * space at a multiple of its size, has a handler, and has masks which
-> +     * share no bit and have no bit outside the register.
-> +     */
-> +    valid = (r.size == 1 || r.size == 2 || r.size == 4) &&
-> +            r.offset < CFG_SIZE && !(r.offset % r.size) &&
-> +            (r.has_read || r.has_write) &&
-> +            (r.ro & r.rw1c) == 0 && (r.ro & r.rsvdp) == 0 &&
-> +            (r.ro & r.rsvdz) == 0 && (r.rw1c & r.rsvdp) == 0 &&
-> +            (r.rw1c & r.rsvdz) == 0 && (r.rsvdp & r.rsvdz) == 0 &&
-> +            (r.size == 4 || !(all >> (8 * r.size)));
-> +    if ( valid )
-> +        r.val = val & size_mask(r.size);
-> +
-> +    want = !valid ? -EINVAL : overlap ? -EEXIST : 0;
-> +    rc = vpci_add_register_mask(&vpci, r.has_read ? read_handler : NULL,
-> +                                r.has_write ? write_handler : NULL,
-> +                                r.offset, r.size, &regs[slot], r.ro, r.rw1c,
-> +                                r.rsvdp, r.rsvdz);
-> +#ifdef ALLOCATION_FAILURE
-> +    /* Expected with -DALLOCATION_FAILURE only: no memory for it. */
-> +    if ( valid && rc == -ENOMEM )
-> +        want = -ENOMEM;
-> +#endif
-> +
-> +    /*
-> +     * An invalid register is refused with -EINVAL, one that shares a byte
-> +     * with a register that is there with -EEXIST, and each other one is
-> +     * added.
-> +     */
-> +    if ( rc != want )
-> +        abort();
-> +
-> +    if ( rc == 0 )
-> +        regs[slot] = r;
-> +
-> +    /* A refused register changes nothing: the bytes read as before. */
-> +    if ( r.offset < CFG_SIZE )
-> +        read_back(r.offset, r.offset + 4);
-> +}
-> +
-> +static void do_remove(unsigned int start, unsigned int size)
-> +{
-> +    unsigned int end = start + size, at = 0, i;
-> +    int want = 0, rc;
-> +
-> +    /*
-> +     * Each register that lies inside the range is removed, in ascending
-> +     * order, up to the first one that is only partly inside: that one stops
-> +     * the call with -ERANGE.
-> +     */
-> +    for ( ; ; )
-> +    {
-> +        struct reg *next = NULL;
-> +
-> +        for ( i = 0; i < MAX_REGS; i++ )
-> +            if ( regs[i].used && regs[i].offset >= at &&
-> +                 (!next || regs[i].offset < next->offset) )
-> +                next = &regs[i];
-> +        if ( !next || next->offset >= end )
-> +            break;
-> +        at = next->offset + next->size;
-> +        if ( at <= start )
-> +            continue;
-> +        if ( next->offset < start || at > end )
-> +        {
-> +            want = -ERANGE;
-> +            break;
-> +        }
-> +        next->used = false;
-> +    }
-> +
-> +    rc = vpci_remove_registers(&vpci, start, size);
-> +
-> +    if ( rc != want )
-> +        abort();
-> +
-> +    /*
-> +     * The removed registers are gone and the others are still there: the
-> +     * bytes around the range read as the model says.
-> +     */
-> +    read_back(start < 4 ? 0 : start - 4, end + 4);
-> +}
-> +
-> +int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-> +{
-> +    unsigned int calls;
-> +
-> +    INIT_LIST_HEAD(&vpci.handlers);
-> +    spin_lock_init(&vpci.lock);
-> +    memset(regs, 0, sizeof(regs));
-> +
-> +    for ( calls = 0; size >= 8 && calls < MAX_CALLS;
-> +          calls++, data += 8, size -= 8 )
-> +    {
-> +        /* A few offsets past the end of the configuration space, too. */
-> +        unsigned int offset = (data[1] | (data[2] << 8)) % (CFG_SIZE + 8);
-> +        uint32_t val = data[4] | (data[5] << 8) | (data[6] << 16) |
-> +                       ((uint32_t)data[7] << 24);
-> +
-> +        switch ( data[0] % 4 )
-> +        {
-> +        case 0:
-> +            do_add(offset, data[3], val);
-> +            break;
-> +
-> +        case 1:
-> +            do_remove(offset, data[3]);
-> +            break;
-> +
-> +        case 2:
-> +            do_read(offset, 1u << (data[3] % 3));
-> +            break;
-> +
-> +        case 3:
-> +            do_write(offset, 1u << (data[3] % 3), val);
-> +            break;
-> +        }
-> +    }
-> +
-> +    if ( vpci_remove_registers(&vpci, 0, CFG_SIZE) )
-> +        /* not a property: the range holds every register in full */
-> +        abort();
-> +
-> +    return 0;
-> +}
-> +
-> +/*
-> + * Local variables:
-> + * mode: C
-> + * c-file-style: "BSD"
-> + * c-basic-offset: 4
-> + * indent-tabs-mode: nil
-> + * End:
-> + */
-> -- 
-> 2.47.3
-> 
-> 
---8323329-1129397142-1797036426=:3321280--
+As for '---', we don't use trigraphs in C any more, and I don't see why
+we should use '---' or '(C)' either when we have perfectly serviceable
+'=C2=A9' and '=E2=80=94' right there easily accessible on the keyboard =E2=
+=98=BA.
+
+But sure, I'll do another pass. You'll pry my emdashes out of my cold
+dead (meat) fingers though.
+
+> This is what I have:
+
+I pointed it at years of my commit comments and mailing list messages,
+and a handful of other documents I've written, and told it to build a
+'dwmw2-voice' skill. It kind of helps, and I'll see if your additions
+make it do a better job. But again, I don't really think it wrote most
+of these. I've been writing like AI since before AI existed :)
+
+
+--=-ajz1f638iJFlkRotfvXm
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
+ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
+AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
+BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
+MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
+AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
+DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
+q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
+S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
+Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
+72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
+CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
+mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
+h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
+CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
+GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
+v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
+MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
+CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
+b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
+Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
+A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
+vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
+0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
+jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
+FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
+HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
+IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
+MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
+MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
+sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
+tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
+EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
+6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
+ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
+bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
+Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
+02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
+sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
+ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
+JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
+LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
+LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
+hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
+SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
+c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
+RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
+AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
+EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
+ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
++3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
++icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
+McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
+LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
+nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
+gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
+Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
+CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
+QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
+Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
+SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
+YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
+kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
+pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
+v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
+vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
+PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
+REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
+lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
+aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
+D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
+bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
+MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
+oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
+TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
+bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
+BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
+MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
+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
+6Y9Tkh47kpYPxw9eeU6xplUAAAAAAAA=
+
+
+--=-ajz1f638iJFlkRotfvXm--
 
