@@ -2,38 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EA2606A31D
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 21:17:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D05606A31D
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 22:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dthbb7dbv5ayrhrxbi64o3hrai.protonmail2 header.b=D06PUaz6
-Received: from list by lists.xenproject.org with outflank-mailman.1527283.1712007 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETPZd3fo
+Received: from list by lists.xenproject.org with outflank-mailman.1527389.1712020 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcUSu-00052r-CL; Sat, 12 Dec 2026 21:17:12 +0000
+	id 1xcVOD-0005Iv-LI; Sat, 12 Dec 2026 22:16:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1527283.1712007; Sat, 12 Dec 2026 21:17:12 +0000
+Received: by outflank-mailman (output) from mailman id 1527389.1712020; Sat, 12 Dec 2026 22:16:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcUSu-00052k-9P; Sat, 12 Dec 2026 21:17:12 +0000
-Received: by outflank-mailman (input) for mailman id 1527283;
- Sat, 12 Dec 2026 21:17:12 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xcVOD-0005In-He; Sat, 12 Dec 2026 22:16:25 +0000
+Received: by outflank-mailman (input) for mailman id 1527389;
+ Sat, 12 Dec 2026 22:16:24 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <uugzozefng@proton.me>) id 1xcUSt-00052S-OU
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 21:17:11 +0000
+ (envelope-from <netdev-bot+sashiko@kernel.org>) id 1xcVOC-0005GX-L4
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 22:16:24 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcUSt-00AQCD-3k
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 22:17:11 +0100
+ id 1xcVOC-006txF-1z
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 23:16:24 +0100
 Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <uugzozefng@proton.me>)
- id 6b1db97e-e002-0a2a0a5209dd-0a2a4508995e-42
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 22:17:10 +0100
-Received: from [185.70.43.166] (helo=mail-43166.protonmail.ch)
+ (envelope-from <netdev-bot+sashiko@kernel.org>)
+ id 6b1dc747-bab6-0a2a0a5309dd-0a2a4508e76c-40
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 23:16:24 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
  by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <uugzozefng@proton.me>)
- id 6b1db9d6-f659-0a2a45080019-b9462ba69631-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 22:17:10 +0100
+ (envelope-from <netdev-bot+sashiko@kernel.org>)
+ id 6b1dc7b6-f659-0a2a45080019-aceafc1fb516-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 23:16:23 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 1D622413AA;
+ Sat, 12 Dec 2026 22:16:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D30F1F01564;
+ Sat, 12 Dec 2026 22:16:21 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,76 +47,127 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=dthbb7dbv5ayrhrxbi64o3hrai.protonmail2 header.d=proton.me header.i="@proton.me" header.h="Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=dthbb7dbv5ayrhrxbi64o3hrai.protonmail2; t=1797110230;
-	x=1797369430; bh=1WKbRUDPdPrwH/9wwqQcnCLBjiNmoLSg5jdOmgnAodY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=D06PUaz6CY8Hr47TDxJTon8k10jKRZ+MpUzEQM9qRFpLQFQdABcgmVfmrjr6Ne6wg
-	 Eay0gF0SuDWYA0KxpAzmP4jLleymzIgQbYDTaYQLy9hyLEBhEoqeZM7+8KEheoy+WS
-	 75+z/TismQpJK5ocNJN6BV71FYBTLwfM49Ac/bOWPo0E19p1IJkTnTwlPvQENoV6p3
-	 Ic//NiQJPOJHiu2T8OZmqMd83QQ+WQo+UMglc2rDXE/z/gaoTMjFQMQax9WdJ8l3SR
-	 E0VUSjG0AZ3XXoMnepVZXrYEqY6QRvCC1JXq6SsbX+SJ63UtAu3QxYJ9shIUbJrx4U
-	 BbCc9MamxjchA==
-Date: Sat, 12 Dec 2026 21:17:04 +0000
-To: xen-devel@lists.xenproject.org
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Jan Beulich <jbeulich@suse.com>, Andrew Cooper <andrew.cooper3@citrix.com>, =?utf-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, Teddy Astie <teddy.astie@vates.tech>
-Subject: [RFC PATCH 1/2] VT-d: clear_fault_bits() should walk all fault recording registers
-Message-ID: <179711021235.3735659.13639715847617383918@proton.me>
-In-Reply-To: <179711021235.3735659.5086459426218107048@proton.me>
-References: <179711021235.3735659.5086459426218107048@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: feb2ee773a4685b9c761e96ef7b45f04af44f8c2
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Subject:From:To:Cc:Date:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797113782;
+	bh=3ARgrBx8lu7Ivj7DGuZeK9Gr0PAa3muc/32RiN2kd70=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ETPZd3foATQtr5fG/R7nmMNJ1gU/EfXgbT8lQM5AUGIUjeNmHmtRWG83NGu8dhrVm
+	 E6bajcMWqhvDWMRvAWZWu3/EibhUHWbTkq4krN36+81eV/2evVyPQdT3UxOisJ6sda
+	 CLlYtgnjjDozyPXqgIkYnteK3NAoCUvbvRTYn0hTEYW5rdt+xqbiy3/T3IV45Cwdnu
+	 8Lc0Kw4kaTdOKxIgoKVUri+2Auj8ZzWr02vCfgZ1bXLy6wWvGBjAWC/Y8mEI1ddT11
+	 FAjumrQ3qsRZ6t3ztu536gFA8yeohISDpQIdYhbq5uJi8aQxGOOujTgIbhShGQshNc
+	 Uj2qH4YX3tLjA==
+Subject: Re: [PATCH net 2/2] xen-netfront: keep the TX slot until its grant
+ has been ended
+From: netdev-bot+sashiko@kernel.org
+To: oss.patchbox@gmail.com
+Cc: jgross@suse.com, sstabellini@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ oleksandr_tyshchenko@epam.com, jbeulich@suse.com,
+ xen-devel@lists.xenproject.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sat, 12 Dec 2026 22:16:20 +0000
+Message-ID: <179711378087.3136.8202390871054407602@kernel.org>
+In-Reply-To: <20261211213852.642577-6-oss.patchbox@gmail.com>
+References: <20261211213852.642577-6-oss.patchbox@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-c1860d/1797110230-D6F5F87B-2462E50D/0/0
+X-purgate-ID: tlsNG-c1860d/1797113784-DFAD487B-A815BD39/0/0
 X-purgate-type: clean
-X-purgate-size: 1516
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 3210
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The end of the loop is computed as the offset of the first fault
-recording register plus the number of registers, without scaling the
-count by the register size.  With N registers the loop therefore stops
-after ceil(N / 16) of them, i.e. after the first one on all hardware
-with up to 16 of them, and F bits left set in the other registers are
-not cleared when the IOMMU is (re)enabled.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Scale the count by PRIMARY_FAULT_REG_LEN, as __do_iommu_page_fault()
-does when indexing the same registers.
+Low priority / nit picks for your consideration:
 
-Fixes: 80589800ae62 ("VT-d: clear_fault_bits() should clear all fault bits"=
-)
----
-RFC without Signed-off-by, prepared with an AI coding assistant;
-see the cover letter for why and for the test results.
+- [Low] In drivers/net/xen-netfront.c, the patch now leaves a TX slot
+  populated in xennet_tx_buf_gc() when gnttab_end_foreign_access_ref()…
 
- xen/drivers/passthrough/vtd/iommu.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+--
 
-diff --git a/xen/drivers/passthrough/vtd/iommu.c b/xen/drivers/passthrough/=
-vtd/iommu.c
-index b41a1d41c8..c463e24b96 100644
---- a/xen/drivers/passthrough/vtd/iommu.c
-+++ b/xen/drivers/passthrough/vtd/iommu.c
-@@ -2424,7 +2424,8 @@ void clear_fault_bits(struct vtd_iommu *iommu)
-     if ( dmar_readl(iommu->reg, DMAR_FSTS_REG) & DMA_FSTS_PPF )
-     {
-         unsigned int reg =3D cap_fault_reg_offset(iommu->cap);
--        unsigned int end =3D reg + cap_num_fault_regs(iommu->cap);
-+        unsigned int end =3D reg + cap_num_fault_regs(iommu->cap) *
-+                                 PRIMARY_FAULT_REG_LEN;
-=20
-         do {
-            dmar_writel(iommu->reg, reg + 12, DMA_FRCD_F);
+xen-netfront: keep the TX slot until its grant has been ended
 
+This patch reorders xennet_tx_buf_gc() so that a TX slot's tx_link and
+tx_skbs entries are cleared only after gnttab_end_foreign_access_ref()
+succeeds. If the grant is still in use, the slot stays populated, and
+xennet_release_tx_bufs() can deal with it later at disconnect.
+
+> diff --git a/drivers/net/xen-netfront.c b/drivers/net/xen-netfront.c
+> index 18e71ffc41936..14fd228b442f7 100644
+> --- a/drivers/net/xen-netfront.c
+> +++ b/drivers/net/xen-netfront.c
+> @@ -429,15 +429,15 @@ static bool xennet_tx_buf_gc(struct netfront_queue *queue)
+>  				goto err;
+>  			}
+>  
+> -			queue->tx_link[id] = TX_LINK_NONE;
+> -			skb = queue->tx_skbs[id];
+> -			queue->tx_skbs[id] = NULL;
+>  			if (unlikely(!gnttab_end_foreign_access_ref(
+>  				queue->grant_tx_ref[id]))) {
+>  				dev_alert(dev,
+>  					  "Grant still in use by backend domain\n");
+>  				goto err;
+>  			}
+> +			queue->tx_link[id] = TX_LINK_NONE;
+> +			skb = queue->tx_skbs[id];
+> +			queue->tx_skbs[id] = NULL;
+
+[Severity: Low]
+Should the commit message say that this change depends on the previous
+patch, 7ef677bf6671 ("xen-netfront: don't free a TX skb whose grant is
+still in use")?
+
+With this reorder, a slot whose grant the backend still holds keeps
+tx_skbs[id] set and tx_link[id] == TX_PENDING. That slot then reaches
+xennet_release_tx_bufs() on disconnect.
+
+The commit message says the skb can be freed later "or leak it if the
+grant is still in use". Only the previous patch adds that behaviour,
+through gnttab_try_end_foreign_access().
+
+The two patches have different Fixes: tags (a884daa61a7d here, and
+cefe0078eea5 on the previous one). Their hunks don't overlap, so this
+patch applies cleanly on its own.
+
+If a stable tree picks up only this patch, the baseline
+xennet_release_tx_bufs() would run on that slot:
+
+drivers/net/xen-netfront.c:xennet_release_tx_bufs() {
+    ...
+		skb = queue->tx_skbs[i];
+		queue->tx_skbs[i] = NULL;
+		get_page(queue->grant_tx_page[i]);
+		gnttab_end_foreign_access(queue->grant_tx_ref[i],
+					  queue->grant_tx_page[i]);
+		...
+		dev_kfree_skb_irq(skb);
+    ...
+}
+
+Without this patch, such a slot was skipped and leaked. With only this
+patch, could the skb head (usually slab memory) be freed and reused
+while the backend still has the read-only grant mapped?
+
+Would a stable prerequisite note, or a mention of the previous patch in
+the commit message, help prevent a partial backport?
+
+>  			gnttab_release_grant_reference(
+>  				&queue->gref_tx_head, queue->grant_tx_ref[id]);
+>  			queue->grant_tx_ref[id] = INVALID_GRANT_REF;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211213852.642577-4-oss.patchbox%40gmail.com
 
