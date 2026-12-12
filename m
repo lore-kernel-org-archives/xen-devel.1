@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C54606A32D
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 00:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B91606A31A
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 00:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Iu6Hxxzp
-Received: from list by lists.xenproject.org with outflank-mailman.1525385.1711412 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+Y+gSFj
+Received: from list by lists.xenproject.org with outflank-mailman.1525394.1711420 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcBHz-0000fo-Lz; Sat, 12 Dec 2026 00:48:39 +0000
+	id 1xcBKE-0002ch-4E; Sat, 12 Dec 2026 00:50:58 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1525385.1711412; Sat, 12 Dec 2026 00:48:39 +0000
+Received: by outflank-mailman (output) from mailman id 1525394.1711420; Sat, 12 Dec 2026 00:50:58 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcBHz-0000fh-IX; Sat, 12 Dec 2026 00:48:39 +0000
-Received: by outflank-mailman (input) for mailman id 1525385;
- Sat, 12 Dec 2026 00:48:38 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <BATV+fb3ca7a681fd1ccdc3e7+8511+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xcBHy-0000fR-6F
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 00:48:38 +0000
+	id 1xcBKE-0002ca-0T; Sat, 12 Dec 2026 00:50:58 +0000
+Received: by outflank-mailman (input) for mailman id 1525394;
+ Sat, 12 Dec 2026 00:50:57 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <sstabellini@kernel.org>) id 1xcBKC-0002cM-OH
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 00:50:56 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcBHx-004rna-Fw; Sat, 12 Dec 2026 01:48:37 +0100
-Received: from [10.42.69.10] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <BATV+fb3ca7a681fd1ccdc3e7+8511+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b1c99d8-8faa-0a2a0a5109dd-0a2a450ab6e2-10
- for <multiple-recipients>; Sat, 12 Dec 2026 01:48:36 +0100
-Received: from [90.155.50.34] (helo=casper.infradead.org)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <BATV+fb3ca7a681fd1ccdc3e7+8511+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b1c99e4-f2d2-0a2a450a0019-5a9b3222d6c6-3
- for <multiple-recipients>; Sat, 12 Dec 2026 01:48:36 +0100
-Received: from [2001:8b0:10b:5:d60f:6a9b:f373:aae3]
- (helo=u09cd745991455d.ant.amazon.com)
- by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xcBHs-00000004EfR-3hnw; Sat, 12 Dec 2026 00:48:32 +0000
+ id 1xcBKC-00050f-5J
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 01:50:56 +0100
+Received: from [10.42.69.4] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b1c98e7-bab6-0a2a0a5309dd-0a2a4504e34c-34
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 01:50:56 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b1c9a6e-b57f-0a2a45040019-aceafc1fd73c-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 01:50:55 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id AA15C40B99;
+ Sat, 12 Dec 2026 00:50:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007151F00936;
+ Sat, 12 Dec 2026 00:50:51 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,240 +47,909 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=casper.20170209 header.d=infradead.org header.i="@infradead.org" header.h="MIME-Version:Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=JjUoLxJqsR5BIVKndYWBcOejT+ih0BR7oUf534VEt1o=; b=Iu6Hxxzpp9RkeOWwdBMVOzZxgx
-	ECjGHB0KUUei/aAz/jBYuYULshHqAQbIahSt3J/3ysKyjfzElBgaYcah7iXY0cTUwJEiRQzR7+eYK
-	Mk8LEUZaigJ5Z36EB2/QS8QADRZktPsCXamCwD9d9baBnbTnl0pWDK3yXM8tyl2BcbOgd3EDPemZt
-	y8v1ZscUpPFa/rIvECyKb4gbAz7lT4PyCdbTs3NGledRO/dtmf4U5zkfuZKhenjQnOOEvbgSCz3EU
-	MKrLnXuyRmnG9n6O/k5CHLuj7rkH+pBb53zP1rHVaHsUruncbiFv/Cx4qRWk4bA9yTtiRBWkZk4OW
-	tFenzE1Q==;
-Message-ID: <6f4253da34393cc185c3a56eccb11580b8351b8c.camel@infradead.org>
-Subject: Re: [PATCH v13 00/26] KVM: x86: Cleaning up the KVM clock mess,
- part 2
-From: David Woodhouse <dwmw2@infradead.org>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	xen-devel@lists.xenproject.org, x86@kernel.org, Sean Christopherson	
- <seanjc@google.com>, Paul Durrant <paul@xen.org>, Vitaly Kuznetsov	
- <vkuznets@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar	
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen	
- <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>, Jonathan
- Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Juergen
- Gross <jgross@suse.com>,  Boris Ostrovsky <boris.ostrovsky@oracle.com>,
- Jonathan Cameron <jic23@kernel.org>, Sascha Bischoff	
- <Sascha.Bischoff@arm.com>, Marc Zyngier <maz@kernel.org>, Joey Gouly	
- <joey.gouly@arm.com>, Jack Allister <jalliste@amazon.com>, Dongli Zhang	
- <dongli.zhang@oracle.com>, joe.jin@oracle.com
-Date: Sat, 12 Dec 2026 00:48:32 +0000
-In-Reply-To: <20261211233048.1287415-1-pbonzini@redhat.com>
-References: <20261111180922.4177927-1-dwmw2@infradead.org>
-	 <20261211233048.1287415-1-pbonzini@redhat.com>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-ajz1f638iJFlkRotfvXm"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797036653;
+	bh=4O1+mtPenRyAdG2xG62Jv70QFI6nVEZWWnP7N3R9bH0=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=W+Y+gSFj2Fh7VznOyZu9tWXGnkWIYaFZQjEGo1v/KecHj+xeZvkB0V8J6Rh8aXg72
+	 RMx9YzBLrpBa51+wyqyH5bwPrKuI8Oc/tuzAQ6JIzPYHwUlR0HmpKcoA9czo2kp1tV
+	 2b0nIzMLOEnwvWP8ITitzH4/RsrV1H4vrRwxJTwCF1IR4Xh0tPNEl/u/shRJ6ncAic
+	 ku79eysoXN1fjgx1hSRD+/hr72yCjJYRIYwANq6P/iV2WmmeO4dIR52W+iT4j/MSAq
+	 U8gST5WsYhBHJbGTIs6Uc8XWXjnGPRpzD4my9VsTvarVqf8Rbz6wCfFDClj7jrsBbi
+	 GGCS5z/KtIOEw==
+Date: Fri, 11 Dec 2026 16:50:51 -0800 (PST)
+From: Stefano Stabellini <sstabellini@kernel.org>
+To: Milan Djokic <milan_djokic@epam.com>
+cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
+    Rahul Singh <rahul.singh@arm.com>, 
+    Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>, 
+    Bertrand Marquis <bertrand.marquis@arm.com>, 
+    Michal Orzel <michal.orzel@amd.com>, 
+    Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
+    Jan Beulich <jbeulich@suse.com>, 
+    =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.com>
+Subject: Re: [PATCH v5 05/22] xen/arm: vsmmuv3: Add dummy support for virtual
+ SMMUv3 for guests
+In-Reply-To: <a6d7f93fc74bed5c2b0a6057b88542660fd30128.1793726692.git.milan_djokic@epam.com>
+Message-ID: <5a62a8ef-6904-7827-1877-561f7d8ec4a0@kernel.org>
+References: <cover.1793726692.git.milan_djokic@epam.com> <a6d7f93fc74bed5c2b0a6057b88542660fd30128.1793726692.git.milan_djokic@epam.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-4011c0/1797036516-50CCBCFC-90500EB7/0/0
+Content-Type: multipart/mixed; boundary="8323329-1988010433-1797036653=:3321280"
+X-purgate-ID: tlsNG-ebf023/1797036656-530CDB50-367ECEE6/0/0
 X-purgate-type: clean
-X-purgate-size: 11576
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 27942
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
---=-ajz1f638iJFlkRotfvXm
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+--8323329-1988010433-1797036653=:3321280
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8BIT
 
-On Sat, 2026-12-12 at 00:30 +0100, Paolo Bonzini wrote:
-> On Wed, 11 Nov 2026 10:08:56 -0800, David Woodhouse wrote:
-> > From: David Woodhouse <dwmw@amazon.co.uk>
-> >=20
-> > This is the second half of the KVM clock series which has been churning
-> > since about 2024. The first half=C2=B9 is upstream as of 7.4-rc1 (yay!)=
-.=C2=A0 This is
-> > the remainder =E2=80=94 the masterclock overhaul, and new API for fixin=
-g migration.
-> >=20
-> > Sashiko is helping by finding lots of things which have been fairly hos=
-ed
-> > in kvmclock since its inception, as well as things I've managed to scre=
-w
-> > up for myself along the way.
-> >=20
-> > As of v12, a guest can no longer force the KVM clock out of masterclock
-> > mode at all. Even the old SYSTEM_TIME MSR (and that SUSE kernel from 20=
-06)
-> > is satisfied by updating the master clock when the MSR is rewritten.
-> >=20
-> > Tree: https://git.infradead.org/users/dwmw2/linux.git/shortlog/refs/hea=
-ds/kvmclock13
-> >=20
-> > v13 follows one more on-list sashiko round, a second 0day report=E2=81=
-=B4, and
-> > eleven rounds of review-and-fixup with sashiko locally. Two
-> > pre-existing bugs the review flushed out are split out as standalone
-> > fixes with Fixes: tags (new patches 7 and 9), so the series is now 26
-> > patches. In detail:
->=20
-> I would say Reviewed-by, but honestly the amount of asinine comments in
-> the code is preventing me from doing that.
->=20
-> Tell a friend of your friend (translation: a model from a different vendo=
-r)
-> to go through them with a fine-toothed comb, and make sure that they are =
-useful
-> and grammatical.=C2=A0 And if it really wants em dashes they must be old =
-school
-> TeX "---", not Unicode crap that doesn't even look like an em dash.
+On Tue, 3 Nov 2026, Milan Djokic wrote:
+> From: Rahul Singh <rahul.singh@arm.com>
+> 
+> domain_viommu_init() will be called during domain creation and will add
+> the dummy trap handler for virtual IOMMUs for guests.
+> 
+> A host IOMMU list will be created when host IOMMU devices are probed
+> and this list will be used to create the IOMMU device tree node for
+> dom0. For dom0, 1-1 mapping will be established between vIOMMU in dom0
+> and physical IOMMU.
+> 
+> For domUs, the 1-N mapping will be established between domU and physical
+> IOMMUs. A new area has been reserved in the arm guest physical map at
+> which the emulated vIOMMU node is created in the device tree.
+> 
+> Also set the vIOMMU type to vSMMUv3 to enable vIOMMU framework to call
+> vSMMUv3 domain creation/destroy functions.
+> 
+> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
+> Signed-off-by: Milan Djokic <milan_djokic@epam.com>
+> ---
+>  xen/arch/arm/domain.c                  |   6 +-
+>  xen/arch/arm/include/asm/domain.h      |   5 ++
+>  xen/arch/arm/include/asm/viommu.h      |  36 ++++++++
+>  xen/drivers/passthrough/Kconfig        |   8 ++
+>  xen/drivers/passthrough/arm/Makefile   |   1 +
+>  xen/drivers/passthrough/arm/smmu-v3.c  |   7 ++
+>  xen/drivers/passthrough/arm/viommu.c   |  84 ++++++++++++++++-
+>  xen/drivers/passthrough/arm/vsmmu-v3.c | 119 +++++++++++++++++++++++++
+>  xen/drivers/passthrough/arm/vsmmu-v3.h |  20 +++++
+>  xen/include/public/arch-arm.h          |   5 ++
+>  10 files changed, 289 insertions(+), 2 deletions(-)
+>  create mode 100644 xen/drivers/passthrough/arm/vsmmu-v3.c
+>  create mode 100644 xen/drivers/passthrough/arm/vsmmu-v3.h
+> 
+> diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
+> index 950163a927..94dfd2f291 100644
+> --- a/xen/arch/arm/domain.c
+> +++ b/xen/arch/arm/domain.c
+> @@ -668,7 +668,8 @@ int arch_sanitise_domain_config(const struct xen_domctl_createdomain *config)
+>          return -EINVAL;
+>      }
+>  
+> -    if ( config->arch.viommu_type != XEN_DOMCTL_CONFIG_VIOMMU_NONE )
+> +    if ( config->arch.viommu_type != XEN_DOMCTL_CONFIG_VIOMMU_NONE &&
+> +         config->arch.viommu_type != viommu_get_type() )
+>      {
+>          dprintk(XENLOG_INFO,
+>                  "vIOMMU type requested not supported by the platform or Xen\n");
+> @@ -724,6 +725,9 @@ int arch_domain_create(struct domain *d,
+>  
+>      count += domain_vpci_get_num_mmio_handlers(d);
+>  
+> +    if ( config->arch.viommu_type != XEN_DOMCTL_CONFIG_VIOMMU_NONE )
+> +        count += domain_viommu_get_num_mmio_handlers(d);
+> +
+>      if ( (rc = domain_io_init(d, count + MAX_IO_HANDLER)) != 0 )
+>          goto fail;
+>  
+> diff --git a/xen/arch/arm/include/asm/domain.h b/xen/arch/arm/include/asm/domain.h
+> index c3d2c4981f..70af0bf8b7 100644
+> --- a/xen/arch/arm/include/asm/domain.h
+> +++ b/xen/arch/arm/include/asm/domain.h
+> @@ -102,6 +102,11 @@ struct arch_domain
+>  #ifdef CONFIG_MPU
+>      uint8_t v8r_el1_msa;
+>  #endif
+> +
+> +#ifdef CONFIG_ARM_VIRTUAL_IOMMU
+> +    struct list_head viommu_list;     /* List of virtual IOMMUs */
+> +#endif
+> +
+>  }  __cacheline_aligned;
+>  
+>  struct arch_vcpu
+> diff --git a/xen/arch/arm/include/asm/viommu.h b/xen/arch/arm/include/asm/viommu.h
+> index 95f82d9cf5..287595068b 100644
+> --- a/xen/arch/arm/include/asm/viommu.h
+> +++ b/xen/arch/arm/include/asm/viommu.h
+> @@ -3,9 +3,23 @@
+>  #define __ARCH_ARM_VIOMMU_H__
+>  
+>  #include <xen/lib.h>
+> +#include <xen/list.h>
+>  #include <xen/types.h>
+>  #include <public/xen.h>
+>  
+> +/* data structure for each hardware IOMMU */
+> +struct host_iommu {
+> +    struct list_head entry;
+> +    /* IOMMU DT node used to establish virtual to physical IOMMU/SID mapping */
+> +    const struct dt_device_node *dt_node;
+> +    /* Used for dom0 vIOMMU instantiation (1-1 MMIO regions mappings) */
+> +    paddr_t addr;
+> +    /* Used for dom0 vIOMMU instantiation (1-1 MMIO regions mappings) */
+> +    paddr_t size;
+> +    /* Used for dom0 EVTQ and GERROR interrupts (1-1 IRQ mapping) */
+> +    uint32_t irq;
+> +};
+> +
+>  struct viommu_ops {
+>      /*
+>       * Called during domain construction if toolstack requests to enable
+> @@ -32,9 +46,15 @@ struct viommu_desc {
+>  
+>  #ifdef CONFIG_ARM_VIRTUAL_IOMMU
+>  
+> +extern struct list_head host_iommu_list;
+> +
+>  int domain_viommu_init(struct domain *d, uint8_t viommu_type);
+>  int viommu_relinquish_resources(struct domain *d);
+>  uint8_t viommu_get_type(void);
+> +void add_to_host_iommu_list(paddr_t addr, paddr_t size,
+> +                            const struct dt_device_node *node);
+> +void set_cur_viommu(const struct viommu_desc *desc);
+> +unsigned int domain_viommu_get_num_mmio_handlers(struct domain *d);
+>  
+>  #else
+>  
+> @@ -56,6 +76,22 @@ static inline int viommu_relinquish_resources(struct domain *d)
+>      return 0;
+>  }
+>  
+> +static inline void __init add_to_host_iommu_list(paddr_t addr, paddr_t size,
+> +                                          const struct dt_device_node *node)
+> +{
+> +    return;
+> +}
+> +
+> +static inline unsigned int domain_viommu_get_num_mmio_handlers(struct domain *d)
+> +{
+> +    return 0;
+> +}
+> +
+> +static inline void __init set_cur_viommu(const struct viommu_desc *desc)
+> +{
+> +    return;
+> +}
+> +
+>  #endif /* CONFIG_ARM_VIRTUAL_IOMMU */
+>  
+>  #endif /* __ARCH_ARM_VIOMMU_H__ */
+> diff --git a/xen/drivers/passthrough/Kconfig b/xen/drivers/passthrough/Kconfig
+> index a92cfbea98..40d072822f 100644
+> --- a/xen/drivers/passthrough/Kconfig
+> +++ b/xen/drivers/passthrough/Kconfig
+> @@ -40,6 +40,14 @@ config ARM_VIRTUAL_IOMMU
+>  	help
+>  	  Support virtual IOMMU infrastructure to implement vIOMMU.
+>  
+> +config VIRTUAL_ARM_SMMU_V3
+> +	bool "ARM Ltd. Virtual SMMUv3 Support (UNSUPPORTED)"
+> +	depends on ARM_SMMU_V3 && ARM_VIRTUAL_IOMMU
+> +	help
+> +	 Support for implementations of the virtual ARM System MMU architecture
+> +	 version 3. Virtual SMMUv3 is unsupported feature and should not be used
+> +	 in production.
+> +
+>  endif
+>  
+>  config AMD_IOMMU
+> diff --git a/xen/drivers/passthrough/arm/Makefile b/xen/drivers/passthrough/arm/Makefile
+> index c3783188e3..c8f0a5f802 100644
+> --- a/xen/drivers/passthrough/arm/Makefile
+> +++ b/xen/drivers/passthrough/arm/Makefile
+> @@ -3,3 +3,4 @@ obj-$(CONFIG_ARM_SMMU) += smmu.o
+>  obj-$(CONFIG_IPMMU_VMSA) += ipmmu-vmsa.o
+>  obj-$(CONFIG_ARM_SMMU_V3) += smmu-v3.o
+>  obj-$(CONFIG_ARM_VIRTUAL_IOMMU) += viommu.o
+> +obj-$(CONFIG_VIRTUAL_ARM_SMMU_V3) += vsmmu-v3.o
+> diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthrough/arm/smmu-v3.c
+> index 0b26bb27a2..b85ad730db 100644
+> --- a/xen/drivers/passthrough/arm/smmu-v3.c
+> +++ b/xen/drivers/passthrough/arm/smmu-v3.c
+> @@ -93,6 +93,7 @@
+>  #include <asm/platform.h>
+>  
+>  #include "smmu-v3.h"
+> +#include "vsmmu-v3.h"
+>  
+>  #define ARM_SMMU_VTCR_SH_IS		3
+>  #define ARM_SMMU_VTCR_RGN_WBWA		1
+> @@ -2887,6 +2888,9 @@ static int __init arm_smmu_device_probe(struct platform_device *pdev)
+>  	list_add(&smmu->devices, &arm_smmu_devices);
+>  	spin_unlock(&arm_smmu_devices_lock);
+>  
+> +	/* Add to host IOMMU list to initialize vIOMMU for dom0 */
+> +	add_to_host_iommu_list(ioaddr, iosize, dev_to_dt(pdev));
+> +
+>  	return 0;
+>  
+>  
+> @@ -3240,6 +3244,9 @@ static __init int arm_smmu_dt_init(struct dt_device_node *dev,
+>  
+>  	platform_features &= smmu->features;
+>  
+> +	/* Set vIOMMU type to SMMUv3 */
+> +	vsmmuv3_set_type();
+> +
+>  	return 0;
+>  }
+>  
+> diff --git a/xen/drivers/passthrough/arm/viommu.c b/xen/drivers/passthrough/arm/viommu.c
+> index 0c0efd668e..2b16f11017 100644
+> --- a/xen/drivers/passthrough/arm/viommu.c
+> +++ b/xen/drivers/passthrough/arm/viommu.c
+> @@ -2,12 +2,55 @@
+>  
+>  #include <xen/errno.h>
+>  #include <xen/init.h>
+> +#include <xen/irq.h>
+>  #include <xen/types.h>
+> +#include <xen/sched.h>
+> +#include <xen/domain-layout.h>
+>  
+>  #include <asm/viommu.h>
+>  
+> +/* List of all host IOMMUs */
+> +LIST_HEAD(host_iommu_list);
+> +
+>  /* Struct to hold the vIOMMU ops and vIOMMU type */
+>  static const struct viommu_desc __ro_after_init *cur_viommu;
+> +static bool host_iommu_list_incomplete;
+> +
+> +/* Common function for adding to host_iommu_list */
+> +void __init add_to_host_iommu_list(paddr_t addr, paddr_t size,
+> +                            const struct dt_device_node *node)
+> +{
+> +    struct host_iommu *iommu_data;
+> +    int irq;
+> +
+> +    iommu_data = xzalloc(struct host_iommu);
+> +    if ( !iommu_data )
+> +    {
+> +        host_iommu_list_incomplete = true;
+> +        printk(XENLOG_WARNING
+> +               "vIOMMU: Cannot allocate memory for host IOMMU data\n");
+> +        return;
+> +    }
+> +
+> +    iommu_data->addr = addr;
+> +    iommu_data->size = size;
+> +    iommu_data->dt_node = node;
+> +    irq = platform_get_irq(node, 0);
+> +    if ( irq < 0 )
+> +    {
+> +        host_iommu_list_incomplete = true;
+> +        printk(XENLOG_WARNING
+> +               "vIOMMU: disabling support because IOMMU @0x%"PRIx64
+> +               " has no usable IRQ (%d)\n", addr, irq);
+> +        xfree(iommu_data);
+> +        return;
+> +    }
+> +    iommu_data->irq = irq;
+> +
+> +    printk("vIOMMU: Found IOMMU @0x%"PRIx64"\n", addr);
+> +
+> +    list_add_tail(&iommu_data->entry, &host_iommu_list);
+> +}
+>  
+>  int domain_viommu_init(struct domain *d, uint8_t viommu_type)
+>  {
+> @@ -33,12 +76,51 @@ int viommu_relinquish_resources(struct domain *d)
+>  
+>  uint8_t viommu_get_type(void)
+>  {
+> -    if ( !cur_viommu )
+> +    if ( !cur_viommu || host_iommu_list_incomplete ||
+> +         list_empty(&host_iommu_list) )
+>          return XEN_DOMCTL_CONFIG_VIOMMU_NONE;
+>  
+>      return cur_viommu->viommu_type;
+>  }
+>  
+> +void __init set_cur_viommu(const struct viommu_desc *desc)
+> +{
+> +    if ( cur_viommu && (cur_viommu != desc) )
+> +    {
+> +        printk("WARNING: Cannot set vIOMMU, already set to a different value\n");
+> +        return;
+> +    }
+> +
+> +    cur_viommu = desc;
+> +}
+> +
+> +unsigned int domain_viommu_get_num_mmio_handlers(struct domain *d)
+> +{
+> +    if ( domain_use_host_layout(d) )
+> +    {
+> +        struct host_iommu *hw_iommu;
+> +        int count = 0;
+> +
+> +        /*
+> +        * For hardware domain, vIOMMU per pIOMMU is exposed. Number of
+> +        * regions required for the configuration space is equal to number of
+> +        * host IOMMUs.
+> +        */
+> +        list_for_each_entry(hw_iommu, &host_iommu_list, entry)
+> +        {
+> +            count++;
+> +        }
+> +
+> +        return count;
+> +    }
+> +
+> +    /*
+> +     * For unpriviliged domains, single vIOMMU is exposed and requires one
+> +     * region to cover the configuration space.
+> +     */
+> +    return 1;
+> +}
+> +
+>  /*
+>   * Local variables:
+>   * mode: C
+> diff --git a/xen/drivers/passthrough/arm/vsmmu-v3.c b/xen/drivers/passthrough/arm/vsmmu-v3.c
+> new file mode 100644
+> index 0000000000..7540c6fc54
+> --- /dev/null
+> +++ b/xen/drivers/passthrough/arm/vsmmu-v3.c
+> @@ -0,0 +1,119 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-2-Clause) */
+> +
+> +#include <xen/param.h>
+> +#include <xen/sched.h>
+> +#include <xen/domain-layout.h>
+> +#include <asm/mmio.h>
+> +#include <asm/viommu.h>
+> +
+> +struct virt_smmu {
+> +    struct      domain *d;
+> +    struct      list_head viommu_list;
+> +};
+> +
+> +static int vsmmuv3_mmio_write(struct vcpu *v, mmio_info_t *info,
+> +                              register_t r, void *priv)
+> +{
+> +    BUG_ON("unimplemented");
+> +    return IO_HANDLED;
+> +}
+> +
+> +static int vsmmuv3_mmio_read(struct vcpu *v, mmio_info_t *info,
+> +                             register_t *r, void *priv)
+> +{
+> +    BUG_ON("unimplemented");
+> +    return IO_HANDLED;
+> +}
 
-I think those were mostly me. I've been typing proper emdashes with my
-own meat fingers since the 1990s, and most of this series is from
-before we had friends to do the typing for us. Whether it looks like an
-emdash when your software renders it is your business; it certainly
-*is* one.
+These stubs should return 0 instead of BUG_ON. Any guest access with
+vSMMU could crash Xen otherwise. Returning 0 injects a data abort into
+the guest instead.
 
-As for '---', we don't use trigraphs in C any more, and I don't see why
-we should use '---' or '(C)' either when we have perfectly serviceable
-'=C2=A9' and '=E2=80=94' right there easily accessible on the keyboard =E2=
-=98=BA.
+With this fix:
 
-But sure, I'll do another pass. You'll pry my emdashes out of my cold
-dead (meat) fingers though.
+Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
 
-> This is what I have:
+---
 
-I pointed it at years of my commit comments and mailing list messages,
-and a handful of other documents I've written, and told it to build a
-'dwmw2-voice' skill. It kind of helps, and I'll see if your additions
-make it do a better job. But again, I don't really think it wrote most
-of these. I've been writing like AI since before AI existed :)
+xen/arm: vsmmuv3: Add dummy support for virtual SMMUv3 for guests
 
+From: Rahul Singh <rahul.singh@arm.com>
 
---=-ajz1f638iJFlkRotfvXm
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
+domain_viommu_init() will be called during domain creation and will add
+the dummy trap handler for virtual IOMMUs for guests.
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-6Y9Tkh47kpYPxw9eeU6xplUAAAAAAAA=
+A host IOMMU list will be created when host IOMMU devices are probed
+and this list will be used to create the IOMMU device tree node for
+dom0. For dom0, 1-1 mapping will be established between vIOMMU in dom0
+and physical IOMMU.
 
+For domUs, the 1-N mapping will be established between domU and physical
+IOMMUs. A new area has been reserved in the arm guest physical map at
+which the emulated vIOMMU node is created in the device tree.
 
---=-ajz1f638iJFlkRotfvXm--
+Also set the vIOMMU type to vSMMUv3 to enable vIOMMU framework to call
+vSMMUv3 domain creation/destroy functions.
+
+Signed-off-by: Rahul Singh <rahul.singh@arm.com>
+Signed-off-by: Milan Djokic <milan_djokic@epam.com>
+[stefano: return 0 (data abort) from the stub MMIO handlers instead of
+ BUG_ON("unimplemented"), which is always true and crashed Xen]
+Signed-off-by: Stefano Stabellini <stefano.stabellini@amd.com>
+Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+Link: https://lore.kernel.org/r/a6d7f93fc74bed5c2b0a6057b88542660fd30128.1793726692.git.milan_djokic@epam.com
+---
+ xen/arch/arm/domain.c                  |   6 +-
+ xen/arch/arm/include/asm/domain.h      |   5 ++
+ xen/arch/arm/include/asm/viommu.h      |  36 ++++++++
+ xen/drivers/passthrough/Kconfig        |   8 ++
+ xen/drivers/passthrough/arm/Makefile   |   1 +
+ xen/drivers/passthrough/arm/smmu-v3.c  |   7 ++
+ xen/drivers/passthrough/arm/viommu.c   |  84 ++++++++++++++++-
+ xen/drivers/passthrough/arm/vsmmu-v3.c | 119 +++++++++++++++++++++++++
+ xen/drivers/passthrough/arm/vsmmu-v3.h |  20 +++++
+ xen/include/public/arch-arm.h          |   5 ++
+ 10 files changed, 289 insertions(+), 2 deletions(-)
+ create mode 100644 xen/drivers/passthrough/arm/vsmmu-v3.c
+ create mode 100644 xen/drivers/passthrough/arm/vsmmu-v3.h
+
+diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
+index 530869f99223..3aaf6f1106e5 100644
+--- a/xen/arch/arm/domain.c
++++ b/xen/arch/arm/domain.c
+@@ -668,7 +668,8 @@ int arch_sanitise_domain_config(const struct xen_domctl_createdomain *config)
+         return -EINVAL;
+     }
+ 
+-    if ( config->arch.viommu_type != XEN_DOMCTL_CONFIG_VIOMMU_NONE )
++    if ( config->arch.viommu_type != XEN_DOMCTL_CONFIG_VIOMMU_NONE &&
++         config->arch.viommu_type != viommu_get_type() )
+     {
+         dprintk(XENLOG_INFO,
+                 "vIOMMU type requested not supported by the platform or Xen\n");
+@@ -724,6 +725,9 @@ int arch_domain_create(struct domain *d,
+ 
+     count += domain_vpci_get_num_mmio_handlers(d);
+ 
++    if ( config->arch.viommu_type != XEN_DOMCTL_CONFIG_VIOMMU_NONE )
++        count += domain_viommu_get_num_mmio_handlers(d);
++
+     if ( (rc = domain_io_init(d, count + MAX_IO_HANDLER)) != 0 )
+         goto fail;
+ 
+diff --git a/xen/arch/arm/include/asm/domain.h b/xen/arch/arm/include/asm/domain.h
+index c3d2c4981fbd..70af0bf8b752 100644
+--- a/xen/arch/arm/include/asm/domain.h
++++ b/xen/arch/arm/include/asm/domain.h
+@@ -102,6 +102,11 @@ struct arch_domain
+ #ifdef CONFIG_MPU
+     uint8_t v8r_el1_msa;
+ #endif
++
++#ifdef CONFIG_ARM_VIRTUAL_IOMMU
++    struct list_head viommu_list;     /* List of virtual IOMMUs */
++#endif
++
+ }  __cacheline_aligned;
+ 
+ struct arch_vcpu
+diff --git a/xen/arch/arm/include/asm/viommu.h b/xen/arch/arm/include/asm/viommu.h
+index 95f82d9cf582..287595068bec 100644
+--- a/xen/arch/arm/include/asm/viommu.h
++++ b/xen/arch/arm/include/asm/viommu.h
+@@ -3,9 +3,23 @@
+ #define __ARCH_ARM_VIOMMU_H__
+ 
+ #include <xen/lib.h>
++#include <xen/list.h>
+ #include <xen/types.h>
+ #include <public/xen.h>
+ 
++/* data structure for each hardware IOMMU */
++struct host_iommu {
++    struct list_head entry;
++    /* IOMMU DT node used to establish virtual to physical IOMMU/SID mapping */
++    const struct dt_device_node *dt_node;
++    /* Used for dom0 vIOMMU instantiation (1-1 MMIO regions mappings) */
++    paddr_t addr;
++    /* Used for dom0 vIOMMU instantiation (1-1 MMIO regions mappings) */
++    paddr_t size;
++    /* Used for dom0 EVTQ and GERROR interrupts (1-1 IRQ mapping) */
++    uint32_t irq;
++};
++
+ struct viommu_ops {
+     /*
+      * Called during domain construction if toolstack requests to enable
+@@ -32,9 +46,15 @@ struct viommu_desc {
+ 
+ #ifdef CONFIG_ARM_VIRTUAL_IOMMU
+ 
++extern struct list_head host_iommu_list;
++
+ int domain_viommu_init(struct domain *d, uint8_t viommu_type);
+ int viommu_relinquish_resources(struct domain *d);
+ uint8_t viommu_get_type(void);
++void add_to_host_iommu_list(paddr_t addr, paddr_t size,
++                            const struct dt_device_node *node);
++void set_cur_viommu(const struct viommu_desc *desc);
++unsigned int domain_viommu_get_num_mmio_handlers(struct domain *d);
+ 
+ #else
+ 
+@@ -56,6 +76,22 @@ static inline int viommu_relinquish_resources(struct domain *d)
+     return 0;
+ }
+ 
++static inline void __init add_to_host_iommu_list(paddr_t addr, paddr_t size,
++                                          const struct dt_device_node *node)
++{
++    return;
++}
++
++static inline unsigned int domain_viommu_get_num_mmio_handlers(struct domain *d)
++{
++    return 0;
++}
++
++static inline void __init set_cur_viommu(const struct viommu_desc *desc)
++{
++    return;
++}
++
+ #endif /* CONFIG_ARM_VIRTUAL_IOMMU */
+ 
+ #endif /* __ARCH_ARM_VIOMMU_H__ */
+diff --git a/xen/drivers/passthrough/Kconfig b/xen/drivers/passthrough/Kconfig
+index a92cfbea9835..40d072822f6c 100644
+--- a/xen/drivers/passthrough/Kconfig
++++ b/xen/drivers/passthrough/Kconfig
+@@ -40,6 +40,14 @@ config ARM_VIRTUAL_IOMMU
+ 	help
+ 	  Support virtual IOMMU infrastructure to implement vIOMMU.
+ 
++config VIRTUAL_ARM_SMMU_V3
++	bool "ARM Ltd. Virtual SMMUv3 Support (UNSUPPORTED)"
++	depends on ARM_SMMU_V3 && ARM_VIRTUAL_IOMMU
++	help
++	 Support for implementations of the virtual ARM System MMU architecture
++	 version 3. Virtual SMMUv3 is unsupported feature and should not be used
++	 in production.
++
+ endif
+ 
+ config AMD_IOMMU
+diff --git a/xen/drivers/passthrough/arm/Makefile b/xen/drivers/passthrough/arm/Makefile
+index 8f69b09cd2b0..782ad4c02ce2 100644
+--- a/xen/drivers/passthrough/arm/Makefile
++++ b/xen/drivers/passthrough/arm/Makefile
+@@ -3,3 +3,4 @@ obj-$(CONFIG_ARM_SMMU) += smmu.o
+ obj-$(CONFIG_IPMMU_VMSA) += ipmmu-vmsa.o
+ obj-$(CONFIG_ARM_SMMU_V3) += smmu-v3.o
+ obj-$(CONFIG_ARM_VIRTUAL_IOMMU) += viommu.o
++obj-$(CONFIG_VIRTUAL_ARM_SMMU_V3) += vsmmu-v3.o
+diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthrough/arm/smmu-v3.c
+index 3e9a5844736f..4191b88c046a 100644
+--- a/xen/drivers/passthrough/arm/smmu-v3.c
++++ b/xen/drivers/passthrough/arm/smmu-v3.c
+@@ -94,6 +94,7 @@
+ #include <asm/suspend.h>
+ 
+ #include "smmu-v3.h"
++#include "vsmmu-v3.h"
+ 
+ #ifdef CONFIG_SYSTEM_SUSPEND
+ #define init_or_smmu_suspend
+@@ -2982,6 +2983,9 @@ static int __init arm_smmu_device_probe(struct platform_device *pdev)
+ 	list_add(&smmu->devices, &arm_smmu_devices);
+ 	spin_unlock(&arm_smmu_devices_lock);
+ 
++	/* Add to host IOMMU list to initialize vIOMMU for dom0 */
++	add_to_host_iommu_list(ioaddr, iosize, dev_to_dt(pdev));
++
+ 	return 0;
+ 
+ out_free:
+@@ -3485,6 +3489,9 @@ static __init int arm_smmu_dt_init(struct dt_device_node *dev,
+ 
+ 	platform_features &= smmu->features;
+ 
++	/* Set vIOMMU type to SMMUv3 */
++	vsmmuv3_set_type();
++
+ 	return 0;
+ }
+ 
+diff --git a/xen/drivers/passthrough/arm/viommu.c b/xen/drivers/passthrough/arm/viommu.c
+index 0c0efd668e79..2b16f110177d 100644
+--- a/xen/drivers/passthrough/arm/viommu.c
++++ b/xen/drivers/passthrough/arm/viommu.c
+@@ -2,12 +2,55 @@
+ 
+ #include <xen/errno.h>
+ #include <xen/init.h>
++#include <xen/irq.h>
+ #include <xen/types.h>
++#include <xen/sched.h>
++#include <xen/domain-layout.h>
+ 
+ #include <asm/viommu.h>
+ 
++/* List of all host IOMMUs */
++LIST_HEAD(host_iommu_list);
++
+ /* Struct to hold the vIOMMU ops and vIOMMU type */
+ static const struct viommu_desc __ro_after_init *cur_viommu;
++static bool host_iommu_list_incomplete;
++
++/* Common function for adding to host_iommu_list */
++void __init add_to_host_iommu_list(paddr_t addr, paddr_t size,
++                            const struct dt_device_node *node)
++{
++    struct host_iommu *iommu_data;
++    int irq;
++
++    iommu_data = xzalloc(struct host_iommu);
++    if ( !iommu_data )
++    {
++        host_iommu_list_incomplete = true;
++        printk(XENLOG_WARNING
++               "vIOMMU: Cannot allocate memory for host IOMMU data\n");
++        return;
++    }
++
++    iommu_data->addr = addr;
++    iommu_data->size = size;
++    iommu_data->dt_node = node;
++    irq = platform_get_irq(node, 0);
++    if ( irq < 0 )
++    {
++        host_iommu_list_incomplete = true;
++        printk(XENLOG_WARNING
++               "vIOMMU: disabling support because IOMMU @0x%"PRIx64
++               " has no usable IRQ (%d)\n", addr, irq);
++        xfree(iommu_data);
++        return;
++    }
++    iommu_data->irq = irq;
++
++    printk("vIOMMU: Found IOMMU @0x%"PRIx64"\n", addr);
++
++    list_add_tail(&iommu_data->entry, &host_iommu_list);
++}
+ 
+ int domain_viommu_init(struct domain *d, uint8_t viommu_type)
+ {
+@@ -33,12 +76,51 @@ int viommu_relinquish_resources(struct domain *d)
+ 
+ uint8_t viommu_get_type(void)
+ {
+-    if ( !cur_viommu )
++    if ( !cur_viommu || host_iommu_list_incomplete ||
++         list_empty(&host_iommu_list) )
+         return XEN_DOMCTL_CONFIG_VIOMMU_NONE;
+ 
+     return cur_viommu->viommu_type;
+ }
+ 
++void __init set_cur_viommu(const struct viommu_desc *desc)
++{
++    if ( cur_viommu && (cur_viommu != desc) )
++    {
++        printk("WARNING: Cannot set vIOMMU, already set to a different value\n");
++        return;
++    }
++
++    cur_viommu = desc;
++}
++
++unsigned int domain_viommu_get_num_mmio_handlers(struct domain *d)
++{
++    if ( domain_use_host_layout(d) )
++    {
++        struct host_iommu *hw_iommu;
++        int count = 0;
++
++        /*
++        * For hardware domain, vIOMMU per pIOMMU is exposed. Number of
++        * regions required for the configuration space is equal to number of
++        * host IOMMUs.
++        */
++        list_for_each_entry(hw_iommu, &host_iommu_list, entry)
++        {
++            count++;
++        }
++
++        return count;
++    }
++
++    /*
++     * For unpriviliged domains, single vIOMMU is exposed and requires one
++     * region to cover the configuration space.
++     */
++    return 1;
++}
++
+ /*
+  * Local variables:
+  * mode: C
+diff --git a/xen/drivers/passthrough/arm/vsmmu-v3.c b/xen/drivers/passthrough/arm/vsmmu-v3.c
+new file mode 100644
+index 000000000000..563fe97857da
+--- /dev/null
++++ b/xen/drivers/passthrough/arm/vsmmu-v3.c
+@@ -0,0 +1,119 @@
++/* SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-2-Clause) */
++
++#include <xen/param.h>
++#include <xen/sched.h>
++#include <xen/domain-layout.h>
++#include <asm/mmio.h>
++#include <asm/viommu.h>
++
++struct virt_smmu {
++    struct      domain *d;
++    struct      list_head viommu_list;
++};
++
++static int vsmmuv3_mmio_write(struct vcpu *v, mmio_info_t *info,
++                              register_t r, void *priv)
++{
++    /* Not emulated yet: inject a data abort. */
++    return 0;
++}
++
++static int vsmmuv3_mmio_read(struct vcpu *v, mmio_info_t *info,
++                             register_t *r, void *priv)
++{
++    /* Not emulated yet: inject a data abort. */
++    return 0;
++}
++
++static const struct mmio_handler_ops vsmmuv3_mmio_handler = {
++    .read  = vsmmuv3_mmio_read,
++    .write = vsmmuv3_mmio_write,
++};
++
++static int vsmmuv3_init_single(struct domain *d, paddr_t addr, paddr_t size)
++{
++    struct virt_smmu *smmu;
++
++    smmu = xzalloc(struct virt_smmu);
++    if ( !smmu )
++        return -ENOMEM;
++
++    smmu->d = d;
++
++    register_mmio_handler(d, &vsmmuv3_mmio_handler, addr, size, smmu);
++
++    /* Register the vIOMMU to be able to clean it up later. */
++    list_add_tail(&smmu->viommu_list, &d->arch.viommu_list);
++
++    return 0;
++}
++
++static int domain_vsmmuv3_init(struct domain *d)
++{
++    int ret;
++
++    INIT_LIST_HEAD(&d->arch.viommu_list);
++
++    if ( domain_use_host_layout(d) )
++    {
++        struct host_iommu *hw_iommu;
++
++        list_for_each_entry(hw_iommu, &host_iommu_list, entry)
++        {
++            ret = vsmmuv3_init_single(d, hw_iommu->addr, hw_iommu->size);
++            if ( ret )
++                return ret;
++        }
++    }
++    else
++    {
++        ret = vsmmuv3_init_single(d, GUEST_VSMMUV3_BASE, GUEST_VSMMUV3_SIZE);
++        if ( ret )
++            return ret;
++    }
++
++    return 0;
++}
++
++static int vsmmuv3_relinquish_resources(struct domain *d)
++{
++    struct virt_smmu *pos, *temp;
++
++    /* Cope with uninitialized vIOMMU */
++    if ( list_head_is_null(&d->arch.viommu_list) )
++        return 0;
++
++    list_for_each_entry_safe(pos, temp, &d->arch.viommu_list, viommu_list )
++    {
++        list_del(&pos->viommu_list);
++        xfree(pos);
++    }
++
++    return 0;
++}
++
++static const struct viommu_ops vsmmuv3_ops = {
++    .domain_init = domain_vsmmuv3_init,
++    .relinquish_resources = vsmmuv3_relinquish_resources,
++};
++
++static const struct viommu_desc vsmmuv3_desc = {
++    .ops = &vsmmuv3_ops,
++    .viommu_type = XEN_DOMCTL_CONFIG_VIOMMU_SMMUV3,
++};
++
++void __init vsmmuv3_set_type(void)
++{
++    const struct viommu_desc *desc = &vsmmuv3_desc;
++
++    set_cur_viommu(desc);
++}
++
++/*
++ * Local variables:
++ * mode: C
++ * c-file-style: "BSD"
++ * c-basic-offset: 4
++ * indent-tabs-mode: nil
++ * End:
++ */
+diff --git a/xen/drivers/passthrough/arm/vsmmu-v3.h b/xen/drivers/passthrough/arm/vsmmu-v3.h
+new file mode 100644
+index 000000000000..9f4c86abd5bb
+--- /dev/null
++++ b/xen/drivers/passthrough/arm/vsmmu-v3.h
+@@ -0,0 +1,20 @@
++/* SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-2-Clause) */
++#ifndef __ARCH_ARM_VSMMU_V3_H__
++#define __ARCH_ARM_VSMMU_V3_H__
++
++#include <asm/viommu.h>
++
++#ifdef CONFIG_VIRTUAL_ARM_SMMU_V3
++
++void vsmmuv3_set_type(void);
++
++#else
++
++static inline void __init vsmmuv3_set_type(void)
++{
++    return;
++}
++
++#endif /* CONFIG_VIRTUAL_ARM_SMMU_V3 */
++
++#endif /* __ARCH_ARM_VSMMU_V3_H__ */
+diff --git a/xen/include/public/arch-arm.h b/xen/include/public/arch-arm.h
+index a7d456be083e..7c76f2afd480 100644
+--- a/xen/include/public/arch-arm.h
++++ b/xen/include/public/arch-arm.h
+@@ -335,6 +335,7 @@ DEFINE_XEN_GUEST_HANDLE(vcpu_guest_context_t);
+ #define XEN_DOMCTL_CONFIG_ARM_V8R_EL1_MSA_VMSA    2
+ 
+ #define XEN_DOMCTL_CONFIG_VIOMMU_NONE   0
++#define XEN_DOMCTL_CONFIG_VIOMMU_SMMUV3 1
+ 
+ struct xen_arch_domainconfig {
+     /* IN */
+@@ -449,6 +450,10 @@ typedef uint64_t xen_callback_t;
+ #define GUEST_GICV3_GICR0_BASE     xen_mk_ullong(0x03020000) /* vCPU0..127 */
+ #define GUEST_GICV3_GICR0_SIZE     xen_mk_ullong(0x01000000)
+ 
++/* vsmmuv3 MMIO mappings */
++#define GUEST_VSMMUV3_BASE     xen_mk_ullong(0x04040000)
++#define GUEST_VSMMUV3_SIZE     xen_mk_ullong(0x00020000)
++
+ /*
+  * 256 MB is reserved for VPCI configuration space based on calculation
+  * 256 buses x 32 devices x 8 functions x 4 KB = 256 MB
+-- 
+2.47.3
+
+--8323329-1988010433-1797036653=:3321280--
 
