@@ -2,54 +2,54 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C160606A31A
-	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:10:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73055606A31D
+	for <xen-devel@archiver.kernel.org>; Sat, 12 Dec 2026 10:12:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Of8NXUkh
-Received: from list by lists.xenproject.org with outflank-mailman.1526271.1711707 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=W47EyEjK
+Received: from list by lists.xenproject.org with outflank-mailman.1526279.1711716 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcK3V-0000qN-0J; Sat, 12 Dec 2026 10:10:17 +0000
+	id 1xcK5m-0001N8-Ew; Sat, 12 Dec 2026 10:12:38 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1526271.1711707; Sat, 12 Dec 2026 10:10:16 +0000
+Received: by outflank-mailman (output) from mailman id 1526279.1711716; Sat, 12 Dec 2026 10:12:38 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcK3U-0000qG-Sg; Sat, 12 Dec 2026 10:10:16 +0000
-Received: by outflank-mailman (input) for mailman id 1526271;
- Sat, 12 Dec 2026 10:10:15 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xcK5m-0001N1-BW; Sat, 12 Dec 2026 10:12:38 +0000
+Received: by outflank-mailman (input) for mailman id 1526279;
+ Sat, 12 Dec 2026 10:12:37 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <pbonzini@redhat.com>) id 1xcK3T-0000pr-4K
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 10:10:15 +0000
+ (envelope-from <pbonzini@redhat.com>) id 1xcK5l-0001Mv-N2
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 10:12:37 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcK3S-008gi5-Ha
- for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 11:10:14 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xcK5l-006yxp-43
+ for xen-devel@lists.xenproject.org; Sat, 12 Dec 2026 11:12:37 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <pbonzini@redhat.com>)
- id 6b1d1d4d-e002-0a2a0a5209dd-0a2a450ce2fe-40
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 11:10:14 +0100
+ id 6b1d1dff-e002-0a2a0a5209dd-0a2a450a8cc2-10
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 11:12:36 +0100
 Received: from [170.10.129.124] (helo=us-smtp-delivery-124.mimecast.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <pbonzini@redhat.com>)
- id 6b1d1d85-f479-0a2a450c0019-aa0a817cd76b-3
- for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 11:10:14 +0100
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ id 6b1d1e13-f2d2-0a2a450a0019-aa0a817ce051-3
+ for <xen-devel@lists.xenproject.org>; Sat, 12 Dec 2026 11:12:36 +0100
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-595-iHsN6tDkN1ab7B0oIhDG0w-1; Sat,
- 12 Dec 2026 10:10:08 +0000
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-223-uG5jysK3OZCkJ3g6i19pow-1; Sat,
+ 12 Dec 2026 10:12:29 +0000
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id A4F2B1956089; Sat, 12 Dec 2026 10:10:04 +0000 (UTC)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 8B8C7180044D; Sat, 12 Dec 2026 10:12:25 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb
  (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
- by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 8BAAC30002D1; Sat, 12 Dec 2026 10:09:57 +0000 (UTC)
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 490011956086; Sat, 12 Dec 2026 10:12:18 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -60,18 +60,18 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mimecast20190719 header.d=redhat.com header.i="@redhat.com" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797070214;
+	s=mimecast20190719; t=1797070356;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=KFYTc5auffWtnTTUCJe0CWQ4TxnMg3qcNmsXNH40Rt0=;
-	b=Of8NXUkhlSubPCK5dcj9sTTjT4ofQr5l5YkQ9z4p1O6apx8a6Qj/0ovp5w7mKZJogfDmDS
-	5YcSKCwBka3gE2ZWo+Z43Q+YDWgYa7oJxAvvpVRBgdHS+11Tw/7tXuc060YO3npEYTvRdq
-	VQSpTQ5747qeAyG2HHFEDLs1PFVpW4U=
+	bh=pJPy74PVN2Ws+DaHDcZ9aDTT/uc6p4EFHvNrzDFXxDA=;
+	b=W47EyEjKWwvzbeDQOHmpfK7qWn3sErZhor0y5yTBp50NhRjZ95JNWGjciEbkjekWYhFg+l
+	uTgGc2zMFQEK0Hj8t47Omc/nOEoMk0mjJPYd4r9UE5rnHug4hixNbECNyJ63D+VzTi132E
+	MDx5DgzwuSCLo7uPGAMHYvanEBUxRy4=
 X-MC-Rep: binary re single
-X-MC-Unique: iHsN6tDkN1ab7B0oIhDG0w-1
-X-Mimecast-MFC-AGG-ID: iHsN6tDkN1ab7B0oIhDG0w_1797070205
+X-MC-Unique: uG5jysK3OZCkJ3g6i19pow-1
+X-Mimecast-MFC-AGG-ID: uG5jysK3OZCkJ3g6i19pow_1797070346
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: David Woodhouse <dwmw2@infradead.org>
 Cc: kvm@vger.kernel.org,
@@ -100,21 +100,21 @@ Cc: kvm@vger.kernel.org,
 	Dongli Zhang <dongli.zhang@oracle.com>,
 	joe.jin@oracle.com,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 07/26] KVM: x86: Don't latch the Hyper-V TSC page from a superseded snapshot
-Date: Sat, 12 Dec 2026 11:09:55 +0100
-Message-ID: <20261212100956.1370769-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-8-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-8-dwmw2@infradead.org>
+Subject: Re: [PATCH v13 09/26] KVM: x86: Stop TSC catchup when a frequency change no longer needs it
+Date: Sat, 12 Dec 2026 11:12:15 +0100
+Message-ID: <20261212101216.1371833-1-pbonzini@redhat.com>
+In-Reply-To: <20261111180922.4177927-10-dwmw2@infradead.org>
+References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-10-dwmw2@infradead.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-X-Mimecast-MFC-PROC-ID: O3YQir3kYvGjSFIyUoKTEt0M4r2dQbb_OrtQQr_awdM_1797070205
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: 5ejP19VsX0nOc8w9pljTM5jRGsXdnpV5Ega4qqQzc7E_1797070346
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-d25034/1797070214-034D7A5B-A1538A73/35/111497
+X-purgate-ID: tlsNG-4011c0/1797070356-5A7DACFC-970FD473/35/111497
 X-purgate-type: clean
-X-purgate-size: 5636
+X-purgate-size: 2567
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -123,126 +123,72 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 11 Nov 2026 10:09:03 -0800, David Woodhouse wrote:
+On Wed, 11 Nov 2026 10:09:05 -0800, David Woodhouse wrote:
 > From: David Woodhouse <dwmw@amazon.co.uk>
 >
-> The Hyper-V TSC page is rewritten from kvm_guest_time_update() when its
-> HOST_CHANGED state is set, and latches to HV_TSC_PAGE_SET, which blocks
-> further rewrites. But the state is set before the new pvclock snapshot
-> is published (setting it takes hv_lock, a mutex, so it cannot happen
-> inside the tsc_write_lock section), and nothing validates the snapshot
-> the consumer is holding. Two interleavings latch stale parameters which
-> nothing then rewrites until some unrelated clock event invalidates the
-> page again:
+> On hardware without TSC scaling, KVM_SET_TSC_KHZ with a frequency above
+> the host's puts the vCPU into always-catchup mode. Nothing ever takes
+> it back out: a later KVM_SET_TSC_KHZ restoring a frequency within
+> tsc_tolerance_ppm of the host's, where no scaling or catchup is needed,
+> leaves the vCPU paying the catchup overhead on every clock update for
+> the rest of its life — and KVM_HC_CLOCK_PAIRING stays disabled, since
+> it rejects always-catchup mode.
 >
->  - A vCPU handling an unrelated KVM_REQ_CLOCK_UPDATE completes its
->    pvclock read, is preempted (or sleeps in kvm_write_guest(), holding
->    hv_lock), a KVM_SET_CLOCK completes meanwhile, and the vCPU then
->    writes the page from the old snapshot and sets HV_TSC_PAGE_SET —
->    consuming the state intended for the new one.
+> Clear the pairing whenever set_tsc_khz() succeeds with a frequency
+> which does not need it. Only that pairing: tsc_catchup alone also
+> serves the unstable-host-TSC compensation in kvm_arch_vcpu_load(),
+> which must not be disturbed.
 >
->  - The state is consumed legitimately an instant before the publish,
->    writing values which were current at that moment and superseded the
->    next; the CLOCK_UPDATE broadcast which follows the publish finds
->    HV_TSC_PAGE_SET and rewrites nothing.
->
-> For a KVM_SET_CLOCK stepping kvmclock_offset — a live migration
-> restore — the page is left disagreeing with the restored clock by the
-> full step.
->
-> Close the first at the consumer: kvm_hv_setup_tsc_page() revalidates
-> the pvclock seqcount under hv_lock — it must be under the lock, or the
-> consumer could be preempted between a check and the consumption — and
-> requeues the clock update rather than consume the state against a
-> superseded snapshot. Close the second by re-marking the page once the
-> new snapshot is published, with a CLOCK_UPDATE queued on every vCPU
-> behind the re-mark: the broadcast from kvm_end_pvclock_update() can
-> have been entirely consumed by then, and no vCPU in particular is
-> guaranteed to ever run again. The hv_lock mutex which lets a consumer
-> sleep across the whole update is also what serializes its write
-> against the re-mark, so the queued consumer always finds either fresh
-> page contents or the HOST_CHANGED state; guests which never enabled
-> the page skip the broadcast entirely.
->
-> Fixes: cc9cfddb0433 ("KVM: x86: hyper-v: Track Hyper-V TSC page status")
+> Fixes: cc578287e322 ("KVM: Infrastructure for software and hardware based TSC rate scaling")
 > Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 > ---
->  arch/x86/kvm/hyperv.c | 20 ++++++++++++++++++--
->  arch/x86/kvm/hyperv.h | 10 ++++++----
->  arch/x86/kvm/x86.c    | 36 +++++++++++++++++++++++++++++++++++-
->  3 files changed, 59 insertions(+), 7 deletions(-)
+>  arch/x86/kvm/x86.c | 15 ++++++++++++++-
+>  1 file changed, 14 insertions(+), 1 deletion(-)
 >
-> diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
-> index 5d2e3617c952..56da410a7f32 100644
-> --- a/arch/x86/kvm/hyperv.c
-> +++ b/arch/x86/kvm/hyperv.c
-> @@ -1182,9 +1182,11 @@ static inline bool tsc_page_update_unsafe(struct kvm_hv *hv)
->  		hv->hv_tsc_emulation_control;
->  }
+> diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+> index 0b3b04a156da..1d4b66257b35 100644
+> --- a/arch/x86/kvm/x86.c
+> +++ b/arch/x86/kvm/x86.c
+> @@ -1031,7 +1031,7 @@ static int set_tsc_khz(struct kvm_vcpu *vcpu, u32 user_tsc_khz, bool scale)
+>  	/* Guest TSC same frequency as host TSC? */
+>  	if (!scale) {
+>  		kvm_vcpu_write_tsc_multiplier(vcpu, kvm_caps.default_tsc_scaling_ratio);
+> -		return 0;
+> +		goto clear_catchup;
+>  	}
 >  
-> -void kvm_hv_setup_tsc_page(struct kvm *kvm,
-> -			   struct pvclock_vcpu_time_info *hv_clock)
-> +void kvm_hv_setup_tsc_page(struct kvm_vcpu *v,
-> +			   struct pvclock_vcpu_time_info *hv_clock,
-> +			   unsigned int seq)
->  {
-> +	struct kvm *kvm = v->kvm;
->  	struct kvm_hv *hv = to_kvm_hv(kvm);
->  	u32 tsc_seq;
->  	u64 gfn;
-> @@ -1202,6 +1204,20 @@ void kvm_hv_setup_tsc_page(struct kvm *kvm,
->  	if (!(hv->hv_tsc_page & HV_X64_MSR_TSC_REFERENCE_ENABLE))
->  		return;
+>  	/* TSC scaling supported? */
+> @@ -1057,6 +1057,19 @@ static int set_tsc_khz(struct kvm_vcpu *vcpu, u32 user_tsc_khz, bool scale)
+>  	}
 >  
+>  	kvm_vcpu_write_tsc_multiplier(vcpu, ratio);
+> +
+> +clear_catchup:
 > +	/*
-> +	 * @hv_clock derives from the pvclock snapshot current at @seq.
-> +	 * Consuming the HOST_CHANGED state against a superseded snapshot
-> +	 * would latch stale parameters as HV_TSC_PAGE_SET, which nothing
-> +	 * then rewrites; the check must be made here, under hv_lock, or
-> +	 * this vCPU could be preempted between a check and the
-> +	 * consumption while an update completes. Leave the state alone
-> +	 * and requeue; the retry reads the new snapshot.
+> +	 * A frequency which no longer needs catchup must also stop it: a
+> +	 * previous above-host-rate setting on scaling-less hardware set
+> +	 * the always-catchup flags, and nothing else ever clears them.
+> +	 * Only undo that pairing — tsc_catchup alone also serves the
+> +	 * unstable-host-TSC compensation in kvm_arch_vcpu_load().
 
-	 * @hv_clock derives from the pvclock snapshot current at @seq.
-	 * If the snapshot is stale, the HOST_CHANGED state would become
-	 * HV_TSC_PAGE_SET but no one would trigger another update.
-	 * Check it here under hv_lock, so that hv_tsc_page_status
-	 * is stable.
-
->  }
->  
-> +/*
-> + * Re-mark the Hyper-V TSC page once a new pvclock snapshot is published:
-> + * the mark made before the update may have been legitimately consumed an
-> + * instant before the publish, writing values the publish then superseded.
-> + * The consumer must be queued after the re-mark: the CLOCK_UPDATE
-> + * broadcast from kvm_end_pvclock_update() can have been entirely consumed
-> + * by the time the re-mark lands, since a consumer may sleep in
-> + * kvm_hv_setup_tsc_page() (hv_lock is a mutex) across the whole update —
-> + * the same sleep which serializes it against this re-mark. Queue on
-> + * every vCPU: any one suffices (the page is VM-wide), but none in
-> + * particular is guaranteed to ever run again.
-> + */
-> +static void kvm_hv_remark_tsc_page(struct kvm *kvm)
-
-Maybe my English is not too good, but "mark" what?  Just make
-kvm_hv_request_tsc_page_update return the state:
-
-	guard(mutex)(&hv->hv_lock);
-	if (hv->hv_tsc_page_status == HV_TSC_PAGE_SET &&
-	    !tsc_page_update_unsafe(hv))
-		hv->hv_tsc_page_status = HV_TSC_PAGE_HOST_CHANGED;
-
-	return hv->hv_tsc_page_status == HV_TSC_PAGE_HOST_CHANGED;
-
-and here you don't need a new function:
-
-> +	/* As in kvm_update_masterclock(): re-mark after publishing. */
-> +	kvm_hv_remark_tsc_page(kvm);
-
-	if (kvm_hv_request_tsc_page_update(kvm))
-		kvm_make_all_cpus_request(kvm, KVM_REQ_CLOCK_UPDATE);
+	/*
+	 * Pfew, the frequency no longer needs catchup, reenter the
+	 * sane !vcpu->arch.tsc_always_catchup mode.  Note that
+	 * temporary catchup due to unstable-host-TSC compensation
+	 * (tsc_catchup == true, tsc_always_catched == false) is
+	 * not affected.
+	 */
 
 Paolo
+
+> +	if (vcpu->arch.tsc_always_catchup) {
+> +		vcpu->arch.tsc_always_catchup = 0;
+> +		vcpu->arch.tsc_catchup = 0;
+> +	}
+>  	return 0;
+>  }
+>  
+> -- 
+> 2.43.0
 
 
