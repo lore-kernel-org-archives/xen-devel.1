@@ -2,57 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40246606A327
-	for <xen-devel@archiver.kernel.org>; Sun, 13 Dec 2026 13:11:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A89606A31D
+	for <xen-devel@archiver.kernel.org>; Sun, 13 Dec 2026 14:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SsYfBfzd
-Received: from list by lists.xenproject.org with outflank-mailman.1528377.1712043 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wYOy+n0w
+Received: from list by lists.xenproject.org with outflank-mailman.1528420.1712053 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcjLq-0002Dy-RV; Sun, 13 Dec 2026 13:10:54 +0000
+	id 1xckMg-0001ji-Br; Sun, 13 Dec 2026 14:15:50 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1528377.1712043; Sun, 13 Dec 2026 13:10:54 +0000
+Received: by outflank-mailman (output) from mailman id 1528420.1712053; Sun, 13 Dec 2026 14:15:50 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcjLq-0002Dr-OA; Sun, 13 Dec 2026 13:10:54 +0000
-Received: by outflank-mailman (input) for mailman id 1528377;
- Sun, 13 Dec 2026 13:10:53 +0000
+	id 1xckMg-0001ja-8J; Sun, 13 Dec 2026 14:15:50 +0000
+Received: by outflank-mailman (input) for mailman id 1528420;
+ Sun, 13 Dec 2026 14:15:48 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <stefano.stabellini@amd.com>) id 1xcjLp-0002Dl-CM
- for xen-devel@lists.xenproject.org; Sun, 13 Dec 2026 13:10:53 +0000
+ (envelope-from <haseebashraf091@gmail.com>) id 1xckMe-0001jU-B6
+ for xen-devel@lists.xenproject.org; Sun, 13 Dec 2026 14:15:48 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcjLo-00AAlM-PX
- for xen-devel@lists.xenproject.org; Sun, 13 Dec 2026 14:10:52 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xckMd-00AIqO-Jv
+ for xen-devel@lists.xenproject.org; Sun, 13 Dec 2026 15:15:47 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <stefano.stabellini@amd.com>)
- id 6b1e993f-8faa-0a2a0a5109dd-0a2a45088586-22
- for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 14:10:52 +0100
-Received: from [52.101.48.63]
- (helo=MW6PR02CU001.outbound.protection.outlook.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <stefano.stabellini@amd.com>)
- id 6b1e995a-f659-0a2a45080019-3465303f4afb-3
- for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 14:10:52 +0100
-Received: from CH2PR17CA0009.namprd17.prod.outlook.com (2603:10b6:610:53::19)
- by IA1PR12MB8360.namprd12.prod.outlook.com (2603:10b6:208:3d8::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
- 2026 13:10:42 +0000
-Received: from CH2PEPF00016D4D.namprd02.prod.outlook.com
- (2603:10b6:610:53:cafe::1f) by CH2PR17CA0009.outlook.office365.com
- (2603:10b6:610:53::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Sun, 13
- Dec 2026 13:10:42 +0000
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CH2PEPF00016D4D.mail.protection.outlook.com (10.167.244.122) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 13:10:42 +0000
-Received: from xsjstefanos-lx01 (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 18:02:19 -0600
+ (envelope-from <haseebashraf091@gmail.com>)
+ id 6b1ea88d-bab6-0a2a0a5309dd-0a2a45048272-8
+ for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 15:15:47 +0100
+Received: from [209.85.218.54] (helo=mail-ej1-f54.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <haseebashraf091@gmail.com>)
+ id 6b1ea893-b57f-0a2a45040019-d155da36b57b-3
+ for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 15:15:47 +0100
+Received: by mail-ej1-f54.google.com with SMTP id
+ a640c23a62f3a-c516a192844so326957266b.1
+ for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 06:15:47 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([223.123.13.152])
+ by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6c40db0ef8fsm1040406a12.21.2026.12.13.06.15.40
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 13 Dec 2026 06:15:46 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -61,395 +50,284 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ypp4iPa9Qu5ftGQaUK3SjSaZ4iEqFXwwCW+Sd9I/xxwPHKIRJy57H1AxZv0YtOWvHS2MZ9hojgE9H7TSsjiAQEITsS2ThYlt+ViQSkJ+Lds6gBhcZ9stu8SO3Ra1slqxdrGWKO82dc04KkNrZtuQT4ZN4Xh94XNCVKeXbBfWUOexuRokX6kJn0BNBUmaUAcD8GUn7EFSr8tZGLMSjokMaHVqySD4ckNFf0vjalEu9wHnBIZdY4gHqxVjsa4yyS3yQLRS9EbfcvPCeJaFsjcqVcSv93iiozrt4VZbVQkRepVKg3/ZNsjODWJNhupJDiT3/QhEWH++HGzHo3kqWBp1rw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/rXwQ8Bk/LLm3gLp5S2FaZDQ1844OqvSMgKdRSXGOnw=;
- b=xOIQmaSPqz4TGLRhX4TdkELSQVkykZtCscfaojXHxYfjD/zKpPXJTUjOumSUm2X3C24yw/nI9P4qvxyJ4yFICWE8sC5WJW05IEbMhJQM8OuSWm+euhuB8qpRT5haFNZTO67PFjCec8Z1BAo45SPlCEO5444fc+LcCSEqy1+WhZgt4sJMu+7fz3Lk4b/WusJtxIIqMLE7mW98/mP+umT8FFuOloeuW7xL8SJsU42IJxXajO5I9OzNYZCuvwDhNyWGMQMFBAeNf9lMFr8tiP/qRskQnCpc0HsYKk5AxxOS142Y7dQiS4e+Dt57rQ/WICy37+fTSDvhZcLSI84BvWZjeQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=epam.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/rXwQ8Bk/LLm3gLp5S2FaZDQ1844OqvSMgKdRSXGOnw=;
- b=SsYfBfzd1HWnuF+SYcusAkuiysnJWbFakiCTSJk1ELkgREUqdMBwacboNQs3Z7zBEaKw3J/E/aASEnJ/NwpHYC2eC/KvCR3JN86nsEOOQ37TkqBDzrs7TnobQsOzqC+LnWaftNYh7/trWrZi6GrZ1FMiHPO/rl6yu2uEwOjMKew=
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Date: Fri, 11 Dec 2026 16:02:03 -0800
-From: Stefano Stabellini <stefano.stabellini@amd.com>
-To: Milan Djokic <milan_djokic@epam.com>
-CC: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, "Rahul
- Singh" <rahul.singh@arm.com>, Bertrand Marquis <bertrand.marquis@arm.com>,
-	Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
-	Michal Orzel <michal.orzel@amd.com>, Volodymyr Babchuk
-	<Volodymyr_Babchuk@epam.com>
-Subject: Re: [PATCH v5 02/22] xen/arm: smmuv3: Add support for stage-1 and
- nested stage translation
-In-Reply-To: <8b40ccc2707fbf02f3d6b1ba48db19c7467af321.1793726692.git.milan_djokic@epam.com>
-Message-ID: <84970b1a-a7af-4842-0839-13b310988750@amd.com>
-References: <cover.1793726692.git.milan_djokic@epam.com> <8b40ccc2707fbf02f3d6b1ba48db19c7467af321.1793726692.git.milan_djokic@epam.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797171347; x=1797776147; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9NuCqz+2F7+V6uB50iTo6Sc39h8vBPjoN2uCZ6/lBdY=;
+        b=wYOy+n0wBj4T1NWJcYXRAe7cUl6KAdpcwsLVlmwD3C5V+VpTp84ZiyfUk3jZCDTOAt
+         3bl7pah/tnp3YCzlcpA/9jQTrHV/8LiT5X1UIwr0vZbjkX2Yej0xBDeDQ8ghys7Wkh8/
+         NIZbfkiSGkBRT3qiB9l/dN4cwKWK9MyH5wOOBQRi2dXlPov8rBdg/kfyjkr0kn4Twfto
+         uHIMAVNAOLa4YC7UgdvaxoRqMuDFJhTphegc6Qdyh0imaLQXYunODhS+JOQRNul8c885
+         UODsfx777OPB1/NL4hrSdxWFifRY5vno7v8n5rlGaIoZ/zLEUrRaECknd9dJqKK8/6RY
+         hqoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797171347; x=1797776147;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9NuCqz+2F7+V6uB50iTo6Sc39h8vBPjoN2uCZ6/lBdY=;
+        b=hKRvx8wA/9X7MAJKXJdX9bhGJwfxU83Hu/fiiu1cTChiKabBBkxZIxCno+PjJJlFAA
+         o3adH8Ck40zf8r8KB4ZRlRyQFmvug/ht9KA0VmeOeDc5F0Z5wEt/dZZsDX8bmBCai+De
+         Qvk7kzma1jnEk/wu3IsKsmSRndNGT+pT+gMKUrgjC+T6KYq6CEPG5kxUqPxjehgOPTxF
+         M8mXWkHam/b04pRhqxXpNkHvKtgF2lav7zyqxsfSHBdomOyaXqz0OhFGCNdrLc3iG4vG
+         6broN6KXbTNzMn6B7A3c2ANgKGe8/V7gdg38qHVzbBzHWoh7kC8WU6D2S/d93nIBKjF5
+         EJ9g==
+X-Gm-Message-State: APuU4Z/lvRLSQol0CHauIuji2u18jawc0VCe8fBe47CaES+p0e3OOnwD
+	ZAYg7Hqo0BG51atYa9c/y9nsN1ezTsPoV7ba/y2P042ShpiHj9IWi/qv7GYYbA1A
+X-Gm-Gg: AZFdTZexMAoZ578hoH598eKQE/D+1r7lozLQ+cukbtFvM371KY2KRIKV+8Ovbx4nykD
+	b6/Kelb9yQKaMI+ahfbV2BRRRmksg9BvrFNt1hQ5d65nnz4DYSQHV8EEDBva0I1zNpycoipMmWt
+	oid7YnWFcKaPHwqSNXv1a7Bj8iDhLvRcUAE0hTWsBQ/zBxt6eWWeb5/ZNA2gXCiMBEjO983+iQb
+	s4HduK7PF/qIkLxMk18gIDhTkpF82UhzXneVg+WCYZZTs/u1jRedbwerXuaJUCr3qfEdqnHlJTk
+	d3kXuwKKmW3JTrdMcx/EnSXDfqVV3TFhNSF99yAESy/wOAttyIWP1NP9WJ3AlkkXD4aBgJWf0Zv
+	f+nVfT+yw1dlpjWPqPih5CAzfFaUPLPnroWBZy/2TC9mMzWY/HMr6bNH9QmwBzeQ6fWmRunfNRw
+	ByZ4BMYdTqI4otlhx9gDD/5NC4sfyPEMoLAQZZcm4aMkkSWwnxwCQ2udjtUZuBt6NyB7A7TPJHn
+	c/0xtfGUaGxiFF4vOFuw1eb2c1qBHdh15RnysT2maLwzdWC5AwmKfzXnZEeL0epVWyiwgJT1+H7
+	nkhWjHxlvqXsRHEVPGO3v6cR9mcwxnmWc/OloS/ckmc8+5cLdJ815vOepGYfgeEoOl/jwt0CvDD
+	pODdXY6Pi7Mt5XjkByZpe9kOm+xo6
+X-Received: by 2002:a17:906:d553:b0:c54:9fc0:dfc9 with SMTP id a640c23a62f3a-c55edb1aeffmr235526266b.13.1797171346655;
+        Sun, 13 Dec 2026 06:15:46 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	sstabellini@kernel.org,
+	julien@xen.org,
+	bertrand.marquis@arm.com,
+	michal.orzel@amd.com,
+	Volodymyr_Babchuk@epam.com,
+	andrew.cooper3@citrix.com,
+	anthony.perard@vates.tech,
+	jbeulich@suse.com,
+	roger@xenproject.org,
+	oleksii.kurochko@gmail.com,
+	community.manager@xenproject.org,
+	dpsmith@apertussolutions.com
+Subject: [XEN][PATCH v6 0/2] xen/arm: batch physmap updates
+Date: Sun, 13 Dec 2026 19:15:35 +0500
+Message-ID: <20261213141537.510757-1-haseebashraf091@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1795336377.git.haseebashraf091@gmail.com>
+References: <cover.1795336377.git.haseebashraf091@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
-	boundary="8323329-1900646145-1797033717=:3321280"
-Content-ID: <fd0ce6ba-c20d-2547-a530-614cdfa98ee8@amd.com>
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4D:EE_|IA1PR12MB8360:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0cc7c864-dd00-4388-10bd-08df591a7dda
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|82310400026|1800799024|376014|11063799006|56012099006|4143699003|261009223027099003|6133799003|13003099007|18002099003|22082099003|260925022911599003|260925021911599003|260925021311599003|261102123227099003|261026140227099003|261022075727099003|261026121527099003|261021123027099003|261022105027099003|261028144727099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	fLD47KoS7Es4po0WsoXw/4MiFIdot1f4Pp4Iuw76nya0uENjF/5Yuu8gyKtQHzDuCu4DCFZdeck2JKVJzpwUYL+C6/AXv4mY1zc9R+CSBeEByPp5x7BMTCVOmIqZ1jGcnTT7sTTrycbIWIRD5KWAwn6kABWE+Ap49oUXIhoJmKRT9AEAkUGe26YJ3utum5Pqr+cD1iXzaOYbwCdHLxonWa7CRI0MlT5R1aT4jZabezKBKAd7T3dwlQ60HC11lh5IBRFsckUX3PGRjKumFIj3UzJYOlKJuevBxl8MdVtl+UGNnl1Blv9IRjgeY40mFDtAn97MzQ86pmwBIvxVOR+6aHX2okI6UHtB2YDjnFMvY3wpMTYfD6t6nqtgcABN4Uy+wYhh+mdaFwV1iLMjW3d8+36A8DMq7Yw0UxavbiwX6vftbSRxuXwCFbhWkmQ5YZdfUzFb8z+m396M5XqEXjpxNPur0w78Y9Bae1itIMtYp4qCFBhM0E782DUahmcWn+PfU+Umx2XRruNubb4aKvhrVq01BcsjCjX3qucdN3VQzyXabmoZyWHC2n/QIELawD/R1dVp5iHEUc0i5qwARxT4sDjqqXastQnzhcs1y3z+4Q2Zu3Yt4NdjzjgGfDJ2a4WZ4cM0bC0atuOPKvflASUWSg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(82310400026)(1800799024)(376014)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(13003099007)(18002099003)(22082099003)(260925022911599003)(260925021911599003)(260925021311599003)(261102123227099003)(261026140227099003)(261022075727099003)(261026121527099003)(261021123027099003)(261022105027099003)(261028144727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ErwR8hUP9JQE6rjqS/rN749bOH+GxEtZPUnrLDbptm+qqzqDM8eFz1wMHF4sWxrUGQ+YXJE5eEP8gXIrRYjohMDlDz7r0EokTmgko15E78F2eQpOdUIUdpz/NR42fSgHsqdsae1wKASUfiuxCbsTugZIKNu2MY6xmSA6h6N3HEJMCdd+Z5939QxAQpH2b5msxACwaljMN0PK0D1xhjYpjLcRy0T2FjFVXG1/OBcxnchQgUYvz6jWFmeUfRl75hl8jtrOJeAO92MdjQKZvFovX4keeghCD7VUnYZhDFiFAj6K0YTgP801ZF8oZQWmj7kf5QWcEB0IF1o54oBRqy5wkdJgd4CBkbUiFmlu2f361Mms0HWEnt0nnbgZ6LmJ/ZBEefN/mWl5UUEa+DntKnjatn5PX7yBRZ0Nq8xqdOYSoeIktUsL2gK3anOtig/VqoTU
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 13:10:42.5053
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0cc7c864-dd00-4388-10bd-08df591a7dda
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF00016D4D.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8360
-X-purgate-ID: tlsNG-c1860d/1797167452-D6B4187B-C41B74E2/0/0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-ebf023/1797171347-C24CBB50-52C48D7D/0/0
 X-purgate-type: clean
-X-purgate-size: 10319
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 10704
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---8323329-1900646145-1797033717=:3321280
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8BIT
-Content-ID: <e2a19bf2-3923-4314-7bf2-15145db9945a@amd.com>
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-On Tue, 3 Nov 2026, Milan Djokic wrote:
-> From: Rahul Singh <rahul.singh@arm.com>
-> 
-> Xen SMMUv3 driver only supports stage-2 translation. Add support for
-> Stage-1 translation that is required to support nested stage
-> translation.
-> 
-> In true nested mode, both s1_cfg and s2_cfg will coexist.
-> Let's remove the union. When nested stage translation is setup, both
-> s1_cfg and s2_cfg are valid.
-> 
-> We introduce a new smmu_domain abort field that will be set
-> upon guest stage-1 configuration passing. If no guest stage-1
-> config has been attached, it is ignored when writing the STE.
-> 
-> arm_smmu_write_strtab_ent() is modified to write both stage
-> fields in the STE and deal with the abort field.
-> 
-> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
-> Signed-off-by: Milan Djokic <milan_djokic@epam.com>
+This series adds a batched removal of guest pages for Arm, with the
+XENMEM_remove_from_physmap_batch hypercall that uses it, and an optional
+reduction of the guest-copy overhead of XENMEM_add_to_physmap_batch.
 
+It is what remains of v5. Three of the v5 patches are merged:
+IPA-based invalidation (f90d1d932afb), Arm64 range TLBI (f7ae86262ea2)
+and removal of the translation-fault flush (63bf1201ae8d). The two
+FEAT_nTLBPA patches (v5 patches 2 and 3) are dropped, as FEAT_nTLBPA does
+not establish that an IPA invalidation covers combined stage-1 and stage-2
+translations (Stefano Stabellini).
 
-Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+Patches:
 
-With two changes:
+  #  Change                            Condition and bound
+  -- --------------------------------- --------------------------------
+  1  XENMEM_remove_from_physmap_batch  Opt-in for callers, Arm with an
+     hypercall and its Arm helper      MMU (HAS_PHYSMAP_REMOVE_BATCH),
+     (one p2m lock per chunk, one      -EOPNOTSUPP elsewhere
+     range flush per run of GFNs)
+  2  Optional: copy add_to_physmap_    EXPERT choice of 1-128 entries;
+     batch entries in chunks           defaults to 128 on Arm, one elsewhere
 
-1) arm_smmu_domain_finalise() should set smmu_domain->abort = true as
-   well as stage = ARM_SMMU_DOMAIN_ABORT. Without it,
-   arm_smmu_write_strtab_ent() writes a BYPASS STE, so any device
-   assigned to a domain could DMA anywhere in host memory until its guest
-   set up stage 1.
-2) arm_smmu_tlb_inv_context() should use CMDQ_OP_TLBI_NSNH_ALL instead
-   of CMDQ_OP_TLBI_S12_VMALL. The SMMU rejects S12_VMALL as an illegal
-   command when there is no stage 2, so every IOTLB flush, including those
-   for guest unmaps, could be silently dropped.
+Patch 1: results, Xen as L1, creation and destruction of an L2 guest
 
-See below.
+Patch 1 continues the merged range TLBI work. A range invalidation covers
+many pages with a few instructions, but removing one page per hypercall
+hands it a one-page range each time. Batching the removals lets Xen
+invalidate a run of contiguous GFNs with one range invalidation.
 
----
-xen/arm: smmuv3: Add support for stage-1 and nested stage translation
+Setup: an AmpereOne host runs Linux 6.18.29-arm64 with KVM as L0. Xen
+4.23-unstable and its Dom0 run as an L1 guest, and a DomU is the L2 guest
+(8 GiB of RAM). The same Xen image was booted twice. In the "single" boot,
+Dom0 removes pages with XENMEM_remove_from_physmap, one page per hypercall;
+in the "batch" boot it uses XENMEM_remove_from_physmap_batch. Each lifecycle
+creates the DomU, waits 10 seconds and runs "xl destroy". Each boot has one
+warm-up, 10 untraced lifecycles for the times and five separate traced
+lifecycles for the counts, from a bpftrace script on L0 that counts the KVM
+handlers of the TLBI instructions that L1 traps on, for all threads of the
+L1 QEMU process, separately for each command and for the 10 second wait
+between them.
 
-From: Rahul Singh <rahul.singh@arm.com>
+Table 1: wall clock of each command, untraced, median (range) of 10 runs
 
-Xen SMMUv3 driver only supports stage-2 translation. Add support for
-Stage-1 translation that is required to support nested stage
-translation.
+  Mode    Creation, s              xl destroy, s
+  ------  -----------------------  -----------------------
+  single  4.253 (4.174 - 4.454)    2.795 (2.788 - 4.802)
+  batch   3.699 (3.547 - 3.792)    2.792 (2.782 - 2.996)
 
-In true nested mode, both s1_cfg and s2_cfg will coexist.
-Let's remove the union. When nested stage translation is setup, both
-s1_cfg and s2_cfg are valid.
+Table 2: TLBI traps emulated by L0 KVM per window, median (range) of five
 
-We introduce a new smmu_domain abort field that will be set
-upon guest stage-1 configuration passing. If no guest stage-1
-config has been attached, it is ignored when writing the STE.
+  Mode    Creation  Wait                      xl destroy
+  ------  --------  ------------------------  ------------------------
+  single    22,258  14,146 (12,672 - 16,472)  77,926 (75,046 - 88,454)
+  batch        189     662 (   640 -    710)   3,614 ( 3,573 -  4,089)
 
-arm_smmu_write_strtab_ent() is modified to write both stage
-fields in the STE and deal with the abort field.
+  The five creation windows of each boot all gave the same count.
 
-Signed-off-by: Rahul Singh <rahul.singh@arm.com>
-Signed-off-by: Milan Djokic <milan_djokic@epam.com>
-[stefano: set ->abort on S2-less SMMUs so the STE is ABORT, not BYPASS;
- use TLBI_NSNH_ALL instead of the illegal TLBI_S12_VMALL on them]
-Signed-off-by: Stefano Stabellini <stefano.stabellini@amd.com>
-Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
-Link: https://lore.kernel.org/r/8b40ccc2707fbf02f3d6b1ba48db19c7467af321.1793726692.git.milan_djokic@epam.com
----
- xen/drivers/passthrough/arm/smmu-v3.c | 111 ++++++++++++++++++++++----
- xen/drivers/passthrough/arm/smmu-v3.h |  10 +++
- 2 files changed, 107 insertions(+), 14 deletions(-)
+The creation takes 0.55 s less with the batch (13.0% shorter), and the
+traps fall from 22,258 to 189 (118x fewer) in the creation and from 77,926
+to 3,614 (21.6x fewer) in the destroy. The destroy command takes the same
+time in both modes, about 2.8 s, and can return before Xen finishes the
+teardown, so the improvement there is the reduced number of traps. In the
+single boot the RIPAS2E1IS and VMALLE1IS counts are equal, one pair per
+removed page; with the batch, one pair covers a run of GFNs. The gain
+differs between windows (118x and 21.6x); it depends on how contiguous the
+removed pages are, which was not measured. Two VMALLS12E1IS remain in
+every creation and destroy window in both modes. The wait window is the
+10 seconds after the creation with the guest running; its traps also fall
+with the batch.
 
-diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthrough/arm/smmu-v3.c
-index c7f9ed93940e..189abbac248a 100644
---- a/xen/drivers/passthrough/arm/smmu-v3.c
-+++ b/xen/drivers/passthrough/arm/smmu-v3.c
-@@ -691,8 +691,10 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
- 	 * 3. Update Config, sync
- 	 */
- 	u64 val = le64_to_cpu(dst[0]);
--	bool ste_live = false;
-+	bool s1_live = false, s2_live = false, ste_live = false;
-+	bool abort, translate = false;
- 	struct arm_smmu_device *smmu = NULL;
-+	struct arm_smmu_s1_cfg *s1_cfg = NULL;
- 	struct arm_smmu_s2_cfg *s2_cfg = NULL;
- 	struct arm_smmu_domain *smmu_domain = NULL;
- 	struct arm_smmu_cmdq_ent prefetch_cmd = {
-@@ -707,30 +709,57 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
- 		smmu = master->smmu;
- 	}
- 
--	if (smmu_domain)
--		s2_cfg = &smmu_domain->s2_cfg;
-+	if (smmu_domain) {
-+		switch (smmu_domain->stage) {
-+		case ARM_SMMU_DOMAIN_S1:
-+			s1_cfg = &smmu_domain->s1_cfg;
-+			break;
-+		case ARM_SMMU_DOMAIN_NESTED:
-+			s1_cfg = &smmu_domain->s1_cfg;
-+			fallthrough;
-+		case ARM_SMMU_DOMAIN_S2:
-+			s2_cfg = &smmu_domain->s2_cfg;
-+			break;
-+		default:
-+			break;
-+		}
-+		translate = s1_cfg || s2_cfg;
-+	}
- 
- 	if (val & STRTAB_STE_0_V) {
- 		switch (FIELD_GET(STRTAB_STE_0_CFG, val)) {
- 		case STRTAB_STE_0_CFG_BYPASS:
- 			break;
-+		case STRTAB_STE_0_CFG_S1_TRANS:
-+			s1_live = true;
-+			break;
- 		case STRTAB_STE_0_CFG_S2_TRANS:
--			ste_live = true;
-+			s2_live = true;
-+			break;
-+		case STRTAB_STE_0_CFG_NESTED:
-+			s1_live = true;
-+			s2_live = true;
- 			break;
- 		case STRTAB_STE_0_CFG_ABORT:
--			BUG_ON(!disable_bypass);
- 			break;
- 		default:
- 			BUG(); /* STE corruption */
- 		}
- 	}
- 
-+	ste_live = s1_live || s2_live;
-+
- 	/* Nuke the existing STE_0 value, as we're going to rewrite it */
- 	val = STRTAB_STE_0_V;
- 
- 	/* Bypass/fault */
--	if (!smmu_domain || !(s2_cfg)) {
--		if (!smmu_domain && disable_bypass)
-+	if (!smmu_domain)
-+		abort = disable_bypass;
-+	else
-+		abort = smmu_domain->abort;
-+
-+	if (abort || !translate) {
-+		if (abort)
- 			val |= FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_ABORT);
- 		else
- 			val |= FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_BYPASS);
-@@ -748,7 +777,32 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
- 		return;
- 	}
- 
-+	if (ste_live) {
-+		/* First invalidate the live STE */
-+		dst[0] = cpu_to_le64(STRTAB_STE_0_CFG_ABORT);
-+		arm_smmu_sync_ste_for_sid(smmu, sid, true);
-+	}
-+
-+	if (s1_cfg) {
-+		dst[1] = cpu_to_le64(
-+			 FIELD_PREP(STRTAB_STE_1_S1DSS, STRTAB_STE_1_S1DSS_SSID0) |
-+			 FIELD_PREP(STRTAB_STE_1_S1CIR, STRTAB_STE_1_S1C_CACHE_WBRA) |
-+			 FIELD_PREP(STRTAB_STE_1_S1COR, STRTAB_STE_1_S1C_CACHE_WBRA) |
-+			 FIELD_PREP(STRTAB_STE_1_S1CSH, ARM_SMMU_SH_ISH) |
-+			 FIELD_PREP(STRTAB_STE_1_STRW, STRTAB_STE_1_STRW_NSEL1));
-+
-+		if (smmu->features & ARM_SMMU_FEAT_STALLS &&
-+		   !(smmu->features & ARM_SMMU_FEAT_STALL_FORCE))
-+			dst[1] |= cpu_to_le64(STRTAB_STE_1_S1STALLD);
-+
-+		val |= (s1_cfg->s1ctxptr & STRTAB_STE_0_S1CTXPTR_MASK) |
-+			FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_S1_TRANS) |
-+			FIELD_PREP(STRTAB_STE_0_S1CDMAX, s1_cfg->s1cdmax) |
-+			FIELD_PREP(STRTAB_STE_0_S1FMT, s1_cfg->s1fmt);
-+	}
-+
- 	if (s2_cfg) {
-+		u64 vttbr = s2_cfg->vttbr & STRTAB_STE_3_S2TTB_MASK;
- 		u64 strtab =
- 			 FIELD_PREP(STRTAB_STE_2_S2VMID, s2_cfg->vmid) |
- 			 FIELD_PREP(STRTAB_STE_2_VTCR, s2_cfg->vtcr) |
-@@ -758,12 +812,19 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
- 			 STRTAB_STE_2_S2PTW | STRTAB_STE_2_S2AA64 |
- 			 STRTAB_STE_2_S2R;
- 
--		BUG_ON(ste_live);
-+		if (s2_live) {
-+			u64 s2ttb = le64_to_cpu(dst[3]) & STRTAB_STE_3_S2TTB_MASK;
-+			BUG_ON(s2ttb != vttbr);
-+		}
-+
- 		dst[2] = cpu_to_le64(strtab);
- 
--		dst[3] = cpu_to_le64(s2_cfg->vttbr & STRTAB_STE_3_S2TTB_MASK);
-+		dst[3] = cpu_to_le64(vttbr);
- 
- 		val |= FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_S2_TRANS);
-+	} else {
-+		dst[2] = 0;
-+		dst[3] = 0;
- 	}
- 
- 	if (master->ats_enabled)
-@@ -1134,8 +1195,16 @@ static void arm_smmu_tlb_inv_context(void *cookie)
- 	struct arm_smmu_device *smmu = smmu_domain->smmu;
- 	struct arm_smmu_cmdq_ent cmd;
- 
--	cmd.opcode	= CMDQ_OP_TLBI_S12_VMALL;
--	cmd.tlbi.vmid	= smmu_domain->s2_cfg.vmid;
-+	/*
-+	 * TLBI_S12_VMALL is illegal without stage-2 support. Without a VMID
-+	 * to tag the entries with, invalidate all non-secure entries.
-+	 */
-+	if (!(smmu->features & ARM_SMMU_FEAT_TRANS_S2)) {
-+		cmd.opcode = CMDQ_OP_TLBI_NSNH_ALL;
-+	} else {
-+		cmd.opcode	= CMDQ_OP_TLBI_S12_VMALL;
-+		cmd.tlbi.vmid	= smmu_domain->s2_cfg.vmid;
-+	}
- 
- 	/*
- 	 * NOTE: when io-pgtable is in non-strict mode, we may get here with
-@@ -1278,8 +1347,19 @@ static int arm_smmu_domain_finalise(struct iommu_domain *domain,
- {
- 	int ret;
- 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
-+	struct arm_smmu_device *smmu = smmu_domain->smmu;
-+
-+	if (!(smmu->features & ARM_SMMU_FEAT_TRANS_S2)) {
-+		smmu_domain->stage = ARM_SMMU_DOMAIN_ABORT;
-+		smmu_domain->abort = true;
-+		return 0;
-+	}
- 
--	/* Restrict the stage to what we can actually support */
-+	/*
-+	 * Default to stage-2 support and initialize it. Stage-1 will be
-+	 * initialized during guest config attachment, if nested or stage-1
-+	 * mode is required
-+	 */
- 	smmu_domain->stage = ARM_SMMU_DOMAIN_S2;
- 
- 	ret = arm_smmu_domain_finalise_s2(smmu_domain, master);
-@@ -2529,11 +2609,14 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
- 		break;
- 	}
- 
-+	if (reg & IDR0_S1P)
-+		smmu->features |= ARM_SMMU_FEAT_TRANS_S1;
-+
- 	if (reg & IDR0_S2P)
- 		smmu->features |= ARM_SMMU_FEAT_TRANS_S2;
- 
--	if (!(reg & IDR0_S2P)) {
--		dev_err(smmu->dev, "no stage-2 translation support!\n");
-+	if (!(reg & (IDR0_S1P | IDR0_S2P))) {
-+		dev_err(smmu->dev, "no translation support!\n");
- 		return -ENXIO;
- 	}
- 
-diff --git a/xen/drivers/passthrough/arm/smmu-v3.h b/xen/drivers/passthrough/arm/smmu-v3.h
-index 484483322178..7499cf20e6b1 100644
---- a/xen/drivers/passthrough/arm/smmu-v3.h
-+++ b/xen/drivers/passthrough/arm/smmu-v3.h
-@@ -197,6 +197,7 @@
- #define STRTAB_STE_0_CFG_BYPASS		4
- #define STRTAB_STE_0_CFG_S1_TRANS	5
- #define STRTAB_STE_0_CFG_S2_TRANS	6
-+#define STRTAB_STE_0_CFG_NESTED		7
- 
- #define STRTAB_STE_0_S1FMT		GENMASK_ULL(5, 4)
- #define STRTAB_STE_0_S1FMT_LINEAR	0
-@@ -391,6 +392,7 @@ enum arm_smmu_domain_stage {
- 	ARM_SMMU_DOMAIN_S2,
- 	ARM_SMMU_DOMAIN_NESTED,
- 	ARM_SMMU_DOMAIN_BYPASS,
-+	ARM_SMMU_DOMAIN_ABORT,
- };
- 
- /* Xen specific code. */
-@@ -549,6 +551,12 @@ struct arm_smmu_strtab_l1_desc {
- 	dma_addr_t			l2ptr_dma;
- };
- 
-+struct arm_smmu_s1_cfg {
-+	u64				s1ctxptr;
-+	u8				s1fmt;
-+	u8				s1cdmax;
-+};
-+
- struct arm_smmu_s2_cfg {
- 	u16				vmid;
- 	u64				vttbr;
-@@ -670,6 +678,8 @@ struct arm_smmu_domain {
- 	atomic_t			nr_ats_masters;
- 
- 	enum arm_smmu_domain_stage	stage;
-+	bool			abort;
-+	struct arm_smmu_s1_cfg	s1_cfg;
- 	struct arm_smmu_s2_cfg	s2_cfg;
- 
- 	/* Xen domain associated with this SMMU domain */
+Patch 2 (optional): bulk guest copies in XENMEM_add_to_physmap_batch
+
+Each entry costs three guest accesses: two input reads and one result
+write. On Arm each translates the guest address with an AT instruction,
+which traps to L0 when Xen runs as a KVM guest. Patch 2 copies a chunk of
+entries at once, so the translations are paid once per chunk.
+
+Benchmark: same host and Dom0 as above, with Dom0 vCPU 0 pinned to one L1
+CPU and the benchmark on it, and Xen rebooted for each XENMEM_ATPB_CHUNK
+value. Each run makes 1,000 calls of 128 XENMAPSPACE_gmfn_foreign entries
+that map 128 RAM pages of one paused domain into another, at fresh GFNs.
+Every entry is checked and removed afterwards; all 10.24 million entries of
+the 80 runs succeeded. Times are medians of five untraced runs per chunk
+size. AT traps come from five separate traced runs, which count the
+S12E1R and S12E1W entries to L0 KVM's handle_at_s12() for the QEMU thread
+of that L1 CPU.
+
+  Chunk  Median us/call  us per entry  AT traps per call
+  -----  --------------  ------------  -----------------
+      1        2,067.38         16.15              390.2
+      2        1,174.96          9.18              197.6
+      4          659.23          5.15              100.4
+      8          388.44          3.03               51.8
+     16          242.21          1.89               27.5
+     32          180.52          1.41               15.3
+     64          161.78          1.26                9.3
+    128          127.59          1.00                6.2
+
+A 128-entry call takes 2,067 us with chunk size 1 and 128 us with 128
+(16.2x); per entry, 16.15 us falls to 1.00 us. The AT traps fall from 390
+to 6 per call and follow 6 + 3 per additional chunk (the two input copies
+and the result copy) within 3.2%. Time against traps fits a line of about
+5.1 us per trap (R^2 0.998), so the translations account for the saving.
+Scaled linearly from this measurement (not measured at that size), the
+calls for an 8 MiB buffer (2,048 entries) take about 33 ms at chunk size 1
+and 2.0 ms at 128.
+
+Why optional: the patch benefits my downstream use case, where a
+virtio-gpu backend installs host-visible GPU memory into a guest with
+XENMEM_add_to_physmap_batch, in batches of up to 1024 entries that all
+succeed, and the guest waits for them. I am not sure it would benefit
+upstream in the same way. The in-tree callers I found either send one entry
+per hypercall (Linux privcmd foreign mapping with 4 KiB pages) or are
+ACPI-only (device MMIO mapping in Dom0), and bare metal was not measured.
+The patch is independent of patch 1 and can be dropped without affecting
+it.
+
+Changes in v6:
+- v5 patches 1, 4 and 5 are merged.
+- Drop the FEAT_nTLBPA patches (Stefano Stabellini).
+- Patch 1: merge the v5 helper and hypercall (Stefano Stabellini), hold
+  the p2m lock from lookup to removal (Jan Beulich), return -EOPNOTSUPP
+  where not implemented.
+- Patch 2: make the chunk size a Kconfig option, 128 on Arm and one
+  elsewhere.
+
+Changes in v5 (patch numbers refer to the original eight-patch series):
+- Replace the 256MB limit, measured on one platform, with
+  TLBI_MAX_PAGE_OPS, the limit of Linux, and use the Linux limit for
+  range operations (patches 1 and 4).
+- Keep the deferred flush of removals: p2m_remove_mapping() flushes
+  its range once, other removals are flushed by p2m_write_unlock() as
+  before. Keep the deferred flush of permission-only changes with
+  memaccess (patch 1).
+- Keep patch 1 independently usable with the MPU stub for
+  p2m_force_tlb_flush_range_sync(); defer the locked-helper refactor
+  until patch 6, its first user.
+- Move Arm32 nTLBPA and UniTLB capability detection from patch 2 to
+  patch 3, where the Arm32 IPA-based invalidation first uses it.
+- Invalidate the whole old block when a superpage is split (patch 1).
+- Do not skip the stage-1 invalidation of the vCPU switch with
+  FEAT_nTLBPA: it separates the vCPUs, it is not about walk caches
+  (patch 2).
+- Complete the stage-2 invalidation before the stage-1 one, as the Arm
+  ARM requires, and complete the broadcast sequence before the
+  repeat-TLBI workaround (patch 1).
+- Fix the Arm64 helper macros of patch 1 so that it builds on its own.
+- Put the TLBI instructions in one-instruction helpers (MISRA C
+  Directive 4.3) and drop the unused inner-shareable stage-1 helper.
+- Add patches 4 to 8. Cite DDI 0487 M.d.
+
+Changes in v4:
+- Rebased on master branch
+- Reworked the Arm64 IPA-based TLBI sequence to make completion of the
+  broadcast TLBI explicit instead of relying on a stage-1 helper for the
+  final barriers/workaround.
+- Reused __tlb_repeat_sync() for repeat-TLBI workaround handling in the
+  Arm64 completion path.
+- Fixed the Arm32 IPA-based TLBI helper to fall back to a full guest TLB
+  flush when the required capability combination is unavailable, instead
+  of becoming a no-op.
+- Added a small robustness check in p2m_force_tlb_flush_range_sync().
+- Refined comments and commit messages to make the architectural intent
+  clearer.
+
+Changes in v3:
+- Mainly reworked handling of the repeat-TLBI workaround with IPA-based
+  TLBI so that the extra TLBI and DSB are applied only at completion of
+  the overall sequence.
+- Updated code comments as per feedback. Further details are available in
+  each commit's changelog.
+- Minor code updates as per feedback. Further details are available in
+  each commit's changelog.
+
+Changes in v2:
+- Split the original change into three commits. The first commit
+  implements the baseline implementation without adding new CPU
+  capabilities. CPU capability handling is introduced in follow-up
+  commits to make each optimization clearer.
+- Moved Arm32 and Arm64 specific TLBI implementations to the respective
+  architecture-specific flushtlb.h.
+- Added ARM ARM references in code comments.
+- Added a threshold to select between IPA-based invalidation and
+  fallback to full guest invalidation above that threshold.
+- Introduced ARM_HAS_NTLBPA CPU capability for both Arm32 and Arm64.
+- Introduced ARM32_HAS_TLB_IPA CPU capability for Arm32 IPA-based TLBI.
+
+Haseeb Ashraf (2):
+  xen/memory: add XENMEM_remove_from_physmap_batch
+  xen/memory: copy add_to_physmap batch entries in bulk
+
+ CHANGELOG.md                 |   3 +
+ xen/arch/arm/Kconfig         |   1 +
+ xen/arch/arm/p2m.c           | 100 +++++++++++++++++++++---
+ xen/common/Kconfig           |  15 ++++
+ xen/common/compat/memory.c   |   4 +
+ xen/common/memory.c          | 182 +++++++++++++++++++++++++++++++++++++++----
+ xen/include/public/memory.h  |  43 +++++++++-
+ xen/include/xen/p2m-common.h |  20 +++++
+ 8 files changed, 342 insertions(+), 26 deletions(-)
+
+base-commit: 2bd1a40c2a3405c2cebdd92c60bcf3ad2c08fdbb
 -- 
-2.47.3
---8323329-1900646145-1797033717=:3321280--
+2.43.0
 
