@@ -2,38 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9EB606A31D
-	for <xen-devel@archiver.kernel.org>; Sun, 13 Dec 2026 16:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B16606A336
+	for <xen-devel@archiver.kernel.org>; Sun, 13 Dec 2026 16:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=tij3vhtxwva3hes457mzk4p2gm.protonmail2 header.b=R9En37FV
-Received: from list by lists.xenproject.org with outflank-mailman.1528558.1712096 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErW08mVQ
+Received: from list by lists.xenproject.org with outflank-mailman.1528584.1712106 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcm7j-0001mz-UP; Sun, 13 Dec 2026 16:08:31 +0000
+	id 1xcmRU-0004zE-Ea; Sun, 13 Dec 2026 16:28:56 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1528558.1712096; Sun, 13 Dec 2026 16:08:31 +0000
+Received: by outflank-mailman (output) from mailman id 1528584.1712106; Sun, 13 Dec 2026 16:28:56 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcm7j-0001ms-RV; Sun, 13 Dec 2026 16:08:31 +0000
-Received: by outflank-mailman (input) for mailman id 1528558;
- Sun, 13 Dec 2026 16:08:31 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xcmRU-0004z7-BY; Sun, 13 Dec 2026 16:28:56 +0000
+Received: by outflank-mailman (input) for mailman id 1528584;
+ Sun, 13 Dec 2026 16:28:55 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <uugzozefng@proton.me>) id 1xcm7h-0001mi-Ua
- for xen-devel@lists.xenproject.org; Sun, 13 Dec 2026 16:08:31 +0000
+ (envelope-from <andrey.misyrov@gmail.com>) id 1xcmRT-0004z1-Aa
+ for xen-devel@lists.xenproject.org; Sun, 13 Dec 2026 16:28:55 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcm7h-009tuV-3a
- for xen-devel@lists.xenproject.org; Sun, 13 Dec 2026 17:08:29 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xcmRS-00HPhF-O2
+ for xen-devel@lists.xenproject.org; Sun, 13 Dec 2026 17:28:54 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <uugzozefng@proton.me>)
- id 6b1ec29b-2eae-0a2a0a5409dd-0a2a45018e6e-34
- for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 17:08:28 +0100
-Received: from [185.70.43.166] (helo=mail-43166.protonmail.ch)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <uugzozefng@proton.me>)
- id 6b1ec2fc-5bcc-0a2a45010019-b9462ba6ac47-3
- for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 17:08:28 +0100
+ (envelope-from <andrey.misyrov@gmail.com>)
+ id 6b1ec794-2eae-0a2a0a5409dd-0a2a450cd2a0-32
+ for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 17:28:54 +0100
+Received: from [209.85.128.47] (helo=mail-wm1-f47.google.com)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <andrey.misyrov@gmail.com>)
+ id 6b1ec7c6-f479-0a2a450c0019-d155802fb1c4-3
+ for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 17:28:54 +0100
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-4bc39f8eb98so5116165e9.3
+ for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 08:28:54 -0800 (PST)
+Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd7f355eeesm42751155e9.2.2026.12.13.08.28.53
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 13 Dec 2026 08:28:53 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,175 +50,141 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=tij3vhtxwva3hes457mzk4p2gm.protonmail2 header.d=proton.me header.i="@proton.me" header.h="Date:To:From:Cc:Subject:Message-ID:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=tij3vhtxwva3hes457mzk4p2gm.protonmail2; t=1797178107;
-	x=1797437307; bh=N0qiEzK2DbeRriecWYEd21piX4vORKtNm5fnISKYQSg=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=R9En37FVFinTc+Gu/DjmLluxDFgb6hWwuVC/iGAtmuChwyKgiQSP5DsfOWoJwxRKA
-	 vuQSudS4qN1jqSfxzIg8tS8den+Xz8YG8mxV3Ko7D5qGj1Rvs0dtchUbOpvptInMWb
-	 wvm+HC9nFimK8UoIwSdLNq+e556xSa0q48o6/tYVX3i7D1nFR2O2sgzH3z5SQUZ6eV
-	 B0Mws8s6JREWZ/J08YVfuuZ1Z/o2Vr9Z5JtoFv5IPBqkNoBq696xKCGZE5wvsvt/cQ
-	 gP+XcZXuyhbEqcmaFtZlFQm5f1BlVkn/ZkUe7uILkqiERnAKdK9T03im1+g9CLIGdF
-	 AxoJMidRFoa5A==
-Date: Sun, 13 Dec 2026 15:38:18 +0000
-To: xen-devel@lists.xenproject.org
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Jan Beulich <jbeulich@suse.com>, Andrew Cooper <andrew.cooper3@citrix.com>, =?utf-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, Teddy Astie <teddy.astie@vates.tech>, Anthony PERARD <anthony.perard@vates.tech>, Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>, Stefano Stabellini <sstabellini@kernel.org>
-Subject: [RFC PATCH] x86/PoD: restrict MAX_ORDER bypass to control domain and coalesce chunks
-Message-ID: <179717629095.143140.6931142555598883112@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: d8addc3a79c086d4d6204e27ad5cd6d4cb682efe
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797179334; x=1797784134; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O3GXNa5GEMfPuh56wZrl9swh9PJIynpUWsxUMZDbqkE=;
+        b=ErW08mVQLgpW/2EfPhoav4hLReyj64DZaAwbtGNspQvvz5eD9aot3ttyrzetNs2330
+         4JlvUCSUTEnlN2gnrN7y0ffPDGwTz1b7sfiYa9VAuEOWhYF+lr/GzYqy6ydBtMUbZ5OC
+         UCocMdrRsqeF2wsTfvZVSFUj2tRtP1DFc0Gg1EPf8WejDVSrFcWEbCOQDMfDNpXX7GGH
+         trPe0P7UqsIJHm1evQxPDpImlNP50nAS7FjdYmu1y3YlP162+7waKdZa6aPEzODi2h01
+         uPgqVG870AznyNpN66lAzw6SvAfq/Sh6qI4oZHeD0rr72JWrCjkYgZfgupGrMJJtEybe
+         uCwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797179334; x=1797784134;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O3GXNa5GEMfPuh56wZrl9swh9PJIynpUWsxUMZDbqkE=;
+        b=HlKqi8NxAljm08oQmw/b7ACSXqNFtJmZwaVw+kaNbnUIBbxciUdWhZ4NpZO4hwGrVz
+         TdCk5VwT0UvMcVuLoL+sQSDDHyJSn3Mr9TMDn8XmNL1wjaQqkU1SxBK1V5xFS+HGrvcD
+         2FH4g27UTHSDfd9M48gt2jsxBnbfu550pwGEZPzNN7HeJp6aJjIMHgSwqzISCUSEYz1R
+         cAEiEFUMKBkWTNS1b/h+055YZq9DFZS6VwxOdSdX+1OcHYC5EC99cC0MP1/99a0iMR7N
+         DZxaRitLNn9VXrVxWaLs5Fzp5dlweDenh4Gn6/I32gUtuVyVhoVweDHqWK6PWb/dY/81
+         FTxA==
+X-Forwarded-Encrypted: i=1; AL+hErEYDUPdsFa1bpA1ikkDQu1V5gHNrOD0YtnlhugKAZNLoKNJpYWuvK/n1OHbgutK9WMkudZ4PM4jsg0=@lists.xenproject.org
+X-Gm-Message-State: APuU4Z8sJKlk24LogdG7ypjQGd2QOKCmO/NISt7aFq6sbWo0fwiCxj4Y
+	ybEwhovbjjdbK7e/rWPRTO96dITPRNBU8wy3jrBArnmSgeSaOAuAMF++
+X-Gm-Gg: AZFdTZdA+wEWuNbv7HR92IgFEyMxJ17NW1sUGqU376+vvb43VwQjPNn1sKStc+ApF3q
+	Fu9MoLZhkr8ucfvXAdsBcLoQYCims0t4JNp2gVLVR1YYRRveyOpuRFWovAwiP/lN9KB5DiKEveG
+	7J+Xt/T94fQM/OsJhR6kb7ch4rhSNMpRQbPUR8R9qMo8xhNImPl4VaSzq4dYcpYTK+YpmayhmFO
+	9Bw7lAuXV//ucJV3bl5qXyoAIdkWizA19/uEukEg302qdEPMV8JK/byT7F7tOK/3AYlgzz7yo3G
+	M+gf0wSwKWVHIxBSpEIXUvDDqEKcYT64UBK0ZdPQ+ZzEGi5VzAfK+XwYmKEkY6nK/lltGukWK2z
+	qzH0nBrwOX1oHKES+5YVnZbqCRjlkO7ZweAvIs6n9TvR2ZKC47+n6pog5PY3bvYy4IHI+Gw5sV3
+	6dRsBwZK3pugaQ7uk2MDwbG5iXLTLhPuXcSrpYn24MHWDRgwehIvGlr6jCJ4zWeCEuHUqlJtKy5
+	4LnyVvzbanKSuJtPit7QuKQZ55FwYIAeQt+h/F1K4WOV3g7PgCmtr3LC5zJH1BwvFxxaNsG2tQQ
+	HBAyPgE+TQuVZnZlOisdsiC6
+X-Received: by 2002:a05:600c:34cd:b0:4bc:e61:2011 with SMTP id 5b1f17b1804b1-4bc34cb7c81mr83142585e9.2.1797179334035;
+        Sun, 13 Dec 2026 08:28:54 -0800 (PST)
+From: Andrey Misiurov <andrey.misyrov@gmail.com>
+To: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	xen-devel@lists.xenproject.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] xen/gntdev: don't unlink another thread's map on -EFAULT
+Date: Sun, 13 Dec 2026 17:28:41 +0100
+Message-ID: <20261213162841.3746050-1-andrey.misyrov@gmail.com>
+X-Mailer: git-send-email 2.43.7
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-d62444/1797178108-4DD595FD-DA8A0CD9/0/0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-d25034/1797179334-02CDBA5B-28C2FA9D/0/0
 X-purgate-type: clean
-X-purgate-size: 5891
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 2738
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A device-model stubdomain can have Xen mark a whole 1 GiB range of its
-target as populate-on-demand in one XENMEM_populate_physmap extent.
-When the range is unaligned or already split into 4 KiB entries, that
-extent runs without a preemption check.  On the test machine, an
-order=3D18 extent at an odd GFN took 51-59 ms on a release build and
-297-376 ms with CONFIG_DEBUG=3Dy.
+Commit 7620a997e485 ("xen/gntdev: fix deadlock between map ioctl and
+mmap") drops priv->lock before copy_to_user(). If the copy fails, the
+ioctl re-takes the lock and looks its map up again by index and count.
 
-populate_physmap() raises the extent_order limit to MAX_ORDER (18 on
-x86_64, 1 GiB) whenever MEMF_populate_on_demand is set, whoever the
-caller is.  A non-control domain with XSM_TARGET permission over an
-HVM guest without passthrough devices, such as a device-model
-stubdomain, can therefore bypass max_order(curr_d) (9 by default,
-2 MiB).
+The index is not unique over time: gntdev_add_map() hands out the
+first free range. Another thread on the same fd can unmap the new map
+and map another one of the same size, which gets the same index:
 
-guest_physmap_mark_populate_on_demand() computes chunk_order once,
-from ffsl(gfn | left) - 1, before its loop.  With an odd GFN, an
-order=3D18 request becomes 262,144 single-page
-mark_populate_on_demand() calls.  Coalescing alone isn't enough: an
-aligned order=3D18 request over a range already split into 4 KiB
-entries still scans all 262,144 entries under gfn_lock(p2m) in
-mark_populate_on_demand().
+  ioctl thread                        other thread
+  gntdev_add_map()  /* index 0 */
+  mutex_unlock(&priv->lock)
+                                      IOCTL_GNTDEV_UNMAP_GRANT_REF(0)
+                                      IOCTL_GNTDEV_MAP_GRANT_REF
+                                        /* index 0 again */
+  copy_to_user() fails
+  gntdev_find_map_index(0)
+  list_del()  /* other thread's map */
 
-Allow MAX_ORDER for PoD only when curr_d is the control domain, reject
-order > PAGE_ORDER_1G in guest_physmap_mark_populate_on_demand(), and
-recompute chunk_order on each iteration from the GFN's alignment and
-the remaining page count, so a 1 GiB range needs at most 19 chunks.
+The other thread's map is gone, and its next unmap of that index
+fails with -ENOENT.
+
+Hold a reference on the map across copy_to_user(), and on failure
+unlink it only if this map is still on the list.
+
+Fixes: 7620a997e485 ("xen/gntdev: fix deadlock between map ioctl and mmap")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
 ---
-No Signed-off-by: I post under a pseudonym, and the DCO asks for a
-known identity.  If the change looks right, could a maintainer take it
-over and sign it off under their own name?  The patch was written with
-AI assistance.
+Reproduced in a Xen HVM guest (i3.large) on a Debian 6.1.192 kernel,
+with xen-gntdev built from 6.1.192 plus the stable backport of
+7620a997e485; the code of gntdev_ioctl_map_grant_ref() is the same as
+in mainline. The op struct sits on a userfaultfd write-protected page,
+so copy_to_user() blocks; meanwhile a second thread does UNMAP(0) and
+MAP(count 1) on the same fd, then the page is made read-only and the
+fault woken, so the copy fails with -EFAULT.
 
-Two points worth a look.  With the default memop-max-order
-(9,18,12,12 on x86), max_order() of the control domain is already 18,
-so the PoD exemption kept here only matters when ctldom is lowered on
-the command line.  Dropping the special case entirely would work too,
-unless something relies on that.
+ drivers/xen/gntdev.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Larger chunks also change one failure case.  mark_populate_on_demand()
-crashes the target domain when p2m_set_entry() fails for order > 0, so
-a request at an odd GFN that fails there now crashes the domain, where
-the old order-0 chunks returned the error.
-
-Sent to xen-devel only: on a release build the slowest single extent
-seen was 59 ms, and populate_physmap() checks for preemption between
-extents.
-
-Tested on Xen staging fd1959f8f6f5, CONFIG_DEBUG=3Dn and CONFIG_DEBUG=3Dy
-(gcc 13.3.0), running nested under KVM/QEMU (4 vCPUs, 2.70 GHz x86_64;
-KSM on in the outer host, off in dom0).  dom0 issues
-XENMEM_populate_physmap through privcmd.  The stubdomain is a PV64 XTF
-domain made the target's device model with XEN_DOMCTL_set_target.
-Also built for arm64, but not run there or on bare-metal Xen.
-
-dom0 (control domain), CONFIG_DEBUG=3Dn, one order=3D18 extent per call:
-
-                                       stock      patched
-  odd gfn 0x100001, unmarked range   51.003 ms    0.076 ms
-  aligned gfn 0x100000, same range    7.570 ms    0.031 ms
-  odd gfn 0x100001 again             58.923 ms   10.671 ms
-
-The last call is still slow with the patch because the range is one
-1 GiB PoD entry by then: the first order-0 chunk makes
-ept_split_super_page() split all of it down to 4 KiB entries, which
-isn't specific to PoD.
-
-Non-control XSM_TARGET stubdomain, CONFIG_DEBUG=3Dy (rc =3D extents done,
-TSC cycles at 2.7 GHz):
-
-                                stock                       patched
-  order=3D18, odd gfn             rc=3D1  820,883,052 (304 ms)  rc=3D0  5,8=
-48
-  order=3D18, aligned, pre-split  rc=3D1  304,216,450 (113 ms)  rc=3D0  3,5=
-42
-  order=3D9, aligned              rc=3D1  16,006                rc=3D1  14,=
-626
-
-On CONFIG_DEBUG=3Dn only the stubdomain's total run time was recorded
-(173 ms stock, 20 ms patched): release builds don't print its console
-output.
-
-A normal PoD HVM guest (memory=3D128, maxmem=3D512) running the XTF hvm64
-selftest passes stock and patched, on both builds.
-
-Full logs and test sources:
-https://github.com/faycalbaklouti/qubes-os-security-lab/blob/2176727090c46d=
-d9c1f535269ca7eb34623b7cd2/proofs/xenproject__xen__pod-order-and-chunk/READ=
-ME.md
-
-diff --git a/xen/arch/x86/mm/p2m-pod.c b/xen/arch/x86/mm/p2m-pod.c
-index ee5a7aa..0334be0 100644
---- a/xen/arch/x86/mm/p2m-pod.c
-+++ b/xen/arch/x86/mm/p2m-pod.c
-@@ -1385,17 +1385,21 @@ int
- guest_physmap_mark_populate_on_demand(struct domain *d, unsigned long gfn,
-                                       unsigned int order)
- {
--    unsigned long left =3D 1UL << order;
--    unsigned int chunk_order =3D ffsl(gfn | left) - 1;
-+    unsigned long left;
-     int rc;
-=20
--    if ( !paging_mode_translate(d) )
-+    if ( !paging_mode_translate(d) || order > PAGE_ORDER_1G )
-         return -EINVAL;
-=20
-     if ( has_arch_pdevs(d) || has_arch_io_resources(d) )
-         return -ENOTEMPTY;
-=20
-+    left =3D 1UL << order;
-     do {
-+        unsigned int align_order =3D gfn ? ffsl(gfn) - 1 : PAGE_ORDER_1G;
-+        unsigned int rem_order =3D flsl(left) - 1;
-+        unsigned int chunk_order =3D min(align_order, rem_order);
+diff --git a/drivers/xen/gntdev.c b/drivers/xen/gntdev.c
+index 385ba47..67d0017 100644
+--- a/drivers/xen/gntdev.c
++++ b/drivers/xen/gntdev.c
+@@ -670,19 +670,25 @@ static long gntdev_ioctl_map_grant_ref(struct gntdev_priv *priv,
+ 	mutex_lock(&priv->lock);
+ 	gntdev_add_map(priv, map);
+ 	op.index = map->index << PAGE_SHIFT;
++	refcount_inc(&map->users);
+ 	mutex_unlock(&priv->lock);
+ 
+ 	if (copy_to_user(u, &op, sizeof(op)) != 0) {
++		bool listed;
 +
-         rc =3D mark_populate_on_demand(d, gfn, chunk_order);
-=20
-         left -=3D 1UL << chunk_order;
-diff --git a/xen/common/memory.c b/xen/common/memory.c
-index 8f4561c..e5a978d 100644
---- a/xen/common/memory.c
-+++ b/xen/common/memory.c
-@@ -238,7 +238,8 @@ static void populate_physmap(struct memop_args *a)
-                                      a->nr_extents-1) )
-         return;
-=20
--    if ( a->extent_order > (a->memflags & MEMF_populate_on_demand ? MAX_OR=
-DER :
-+    if ( a->extent_order > ((a->memflags & MEMF_populate_on_demand) &&
-+                            is_control_domain(curr_d) ? MAX_ORDER :
-                             max_order(curr_d)) )
-         return;
-=20
---=20
-2.43.0
+ 		mutex_lock(&priv->lock);
+-		map = gntdev_find_map_index(priv, op.index >> PAGE_SHIFT,
+-					    op.count);
+-		if (map)
++		listed = gntdev_find_map_index(priv, op.index >> PAGE_SHIFT,
++					       op.count) == map;
++		if (listed)
+ 			list_del(&map->next);
+ 		mutex_unlock(&priv->lock);
++		if (listed)
++			gntdev_put_map(priv, map);
+ 		gntdev_put_map(priv, map);
+ 		return -EFAULT;
+ 	}
+ 
++	gntdev_put_map(priv, map);
+ 	return 0;
+ }
+ 
 
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
 
