@@ -2,48 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013C6606A31D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 06:01:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A74606A31D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 06:01:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=MNIAfFh8
-Received: from list by lists.xenproject.org with outflank-mailman.1529438.1712268 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B/PKGZAm
+Received: from list by lists.xenproject.org with outflank-mailman.1529446.1712277 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcz75-0000Md-J1; Mon, 14 Dec 2026 06:00:43 +0000
+	id 1xcz7x-0000pb-Uh; Mon, 14 Dec 2026 06:01:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1529438.1712268; Mon, 14 Dec 2026 06:00:43 +0000
+Received: by outflank-mailman (output) from mailman id 1529446.1712277; Mon, 14 Dec 2026 06:01:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xcz75-0000MV-Fr; Mon, 14 Dec 2026 06:00:43 +0000
-Received: by outflank-mailman (input) for mailman id 1529438;
- Mon, 14 Dec 2026 06:00:42 +0000
+	id 1xcz7x-0000pU-RZ; Mon, 14 Dec 2026 06:01:37 +0000
+Received: by outflank-mailman (input) for mailman id 1529446;
+ Mon, 14 Dec 2026 06:01:36 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <nishimura@valinux.co.jp>) id 1xcz73-0000MP-Oa
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 06:00:42 +0000
+ (envelope-from <xakep.amatop@gmail.com>) id 1xcz7w-0000pM-Bg
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 06:01:36 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xcz73-00BzHo-4G
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 07:00:41 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xcz7v-00BzWx-Od
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 07:01:35 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <nishimura@valinux.co.jp>)
- id 6b1f8601-bab6-0a2a0a5309dd-0a2a4505c464-12
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 07:00:40 +0100
-Received: from [52.101.125.104]
- (helo=TYVP286CU001.outbound.protection.outlook.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <nishimura@valinux.co.jp>)
- id 6b1f8605-4cb1-0a2a45050019-34657d68c233-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 07:00:39 +0100
-Received: from TYCP286MB2019.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:15b::9)
- by OS3P286MB2554.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:1eb::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Mon, 14 Dec
- 2026 06:00:34 +0000
-Received: from TYCP286MB2019.JPNP286.PROD.OUTLOOK.COM
- ([fe80::1150:c5cb:d781:8147]) by TYCP286MB2019.JPNP286.PROD.OUTLOOK.COM
- ([fe80::1150:c5cb:d781:8147%5]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 06:00:33 +0000
+ (envelope-from <xakep.amatop@gmail.com>)
+ id 6b1f8630-2eae-0a2a0a5409dd-0a2a4502e292-18
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 07:01:35 +0100
+Received: from [209.85.208.175] (helo=mail-lj1-f175.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <xakep.amatop@gmail.com>)
+ id 6b1f863f-4900-0a2a45020019-d155d0afdcb9-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 07:01:35 +0100
+Received: by mail-lj1-f175.google.com with SMTP id
+ 38308e7fff4ca-3b02ef6d489so30136661fa.0
+ for <xen-devel@lists.xenproject.org>; Sun, 13 Dec 2026 22:01:35 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,261 +45,294 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kqqv4bv7+rJc2ViBDfj9QFIpDRC0CUM2MUbs0g429ryQhSx2HnR+QqCYn8NyG4GBMApBAbI1DQ3vf2F4IBcSUAUExW5H6kVvhUhW+P+cDflV5GjULFBKkq29Or6zDU+VQFxGMA83e5IOREhNVovDBji9AUGBNPXZDdf0NAKIBTHEfYE2ciDzoDjebKHxfmV31Yf6JpsI94jLeEBTOGQ9LFgS6vtK6Rq25a5qZs9saZRkkEuxlbTFKUWO/1RwJCS6ppiqApgpaQKdnBYC0EyaAIlo7y7/opmF2Gm7dunxlbHopONc1AaOEs/Rx+wzmy0GyWko+2+vxwibygRd187hqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=W4HfMigg2EAPS1M/M5Z5KWd2BaWDQqBHfpZAk9k1rkU=;
- b=QaTFR0BLUHMHjuxqQ6ZtYnO0wmTnFw2Wj6gcKXIhnAntKS6lV5R/RURUbYbj8zogt8e8B4DgbY0hRRk/rzxKMJNRHiXA05pqPs8c6JRhzY3IV58AgcSeuMKY6bJwPobQQITXD7wXjr+WeWKLfF48pJxUyZjvBr7CnTtsHSgo6xnlyQlrMUeHlM3LYSimdmPE5pg82/L57op5hhaFARYa2EEeKOP4C69vLXcEHa4srhwGGZ5CHL55T2YHdSYZc/zwEeYrJQ9/tiBW5mU5jCr2POFJydd0KLJ0qK2UHLfg2ojFMyyOUt7bXIlAPt3AtiSbmbCMpoaIYblgNDlsXrSfNw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=W4HfMigg2EAPS1M/M5Z5KWd2BaWDQqBHfpZAk9k1rkU=;
- b=MNIAfFh8pxMQVgPSijwHXnKrxgaEIw6S+9Ah6eSelZ8ICXzuspS/eGaOFbRMNPxqmM284njWruLRMo0YB4QC+gBpj6IlvYndDNmerWBZ3902YqHImvilh78iD+3JPrq90CzKpEO5bTu0WMicPqc7eXrG3DVqj337Q/AZbp/kBZs=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-Date: Mon, 14 Dec 2026 15:00:30 +0900
-From: Daisuke Nishimura <nishimura@valinux.co.jp>
-To: Stefano Stabellini <sstabellini@kernel.org>
-Cc: xen-devel@lists.xenproject.org, Julien Grall <julien@xen.org>, Bertrand
- Marquis <bertrand.marquis@arm.com>, Michal Orzel <michal.orzel@amd.com>,
- Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, Leonid Komarianskyi
- <leonid_komarianskyi@epam.com>, Daisuke Nishimura <nishimura@valinux.co.jp>
-Subject: Re: [PATCH 2/2] xen/domain: Save PMU counters to mdcr_el2
-Message-ID: <20261214150030.000023eb@valinux.co.jp>
-In-Reply-To: <3e6de0ee-bf65-a4a7-17aa-b5eab683ff39@kernel.org>
-References: <20261110140828.00001529@valinux.co.jp>
-	<20261110143142.000049a1@valinux.co.jp>
-	<3e6de0ee-bf65-a4a7-17aa-b5eab683ff39@kernel.org>
-Organization: VA Linux Systems Japan K.K.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TY4P301CA0034.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:2be::11) To TYCP286MB2019.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:15b::9)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
+ARC-Seal: i=1; a=rsa-sha256; t=1797228095; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ewef3xDXB6iqhz0QiFfyOOZpw0dhMUJgsAcAcBBm7kKCOhOuiGWbh78ucPAoyYL0Bw
+         TM+rKlZBjco/mw5BAo8omIgM7hHFXPXxkjDUWRUyJLDZDlYMnAknGhDX5JUvUZsViQmR
+         9/pEwL6yU5MABsu/sbKIlJJJ1V1ARv4skPN24sAq/86GNqGpIeWM919dkaO8GXG/67s5
+         u2St85XcHjpIHZh9VoUUzWFmBo2wNhSqgUFE7jLWTUbAASzpJOh8Rs0fSUzInmmdv42O
+         VidiQ8aGrwD4la6KdG3sQ9SP5xWnekV7nDaxCrqxl+r8pK1i+5ntdjW5gyFdH5PFhDe4
+         R/Yw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1w+JVzGy4jQ/acGMAYzW9Lxb2IDfY9qY6EfJmS1mly4=;
+        fh=UyumE7oHCNmqTxkmpGSfgckhFC+Th+Z61Bbjubwtg10=;
+        b=ToDtrGULaLT+zCzr+DJepl/GIGs17GKGbY7n6iD+nSb9MzrVyxeTgWDfX/83QLVXWY
+         WVnfgptBUAE2qEyhf+QCQV8TUqCBYo3COEEpGeLvOeXI81WhD5Br/amvfw0zorV+9cUk
+         XUfdMv8WxTy3YMH2HfL2xh7Q02qKh48jseEu+tIVzd1GzU23i2BHy2xEMjsEaKQEOrrH
+         6Hs2ju9JFIxOhRKCzlCPgfqypL0aQQkqytg6rgSrFUrzMDSqWlxF26udoaIHSCS7l8Id
+         uC4jA5ihjzXUiwm/kXh8pJaVNkXX0v3uKWfmZ9KUofilUWtwXzR+rvloiGr0OGb9VoLF
+         I58g==;
+        darn=lists.xenproject.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797228095; x=1797832895; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1w+JVzGy4jQ/acGMAYzW9Lxb2IDfY9qY6EfJmS1mly4=;
+        b=B/PKGZAmLMamBmVsKycI0scrLRuG+iqnGn+QyhMQa3Y0gegnZl1mACOFZVDveONZY0
+         0lP2TR+RmsBGU7D0QOyJwDYMzIcWHPbcFxIOnB6MVbIZCL9iNMiT07KsjTZHPTyRUOlR
+         mn3jrZ3L+V3omOE3RhFdDBh8N8WtwV46uLVh53MfqxtPmKAm4SpG7j1SPnqGqItVNlWO
+         r3nT6rL48db7AdyW+GZMHL7BUba0sfa/xMPdwjza58iDTs8++wBKruKS3KOamit+qB9a
+         WVqon3DqIVuiN7YtzSlcVfAaanjnoy+L87ub0t3L19aw81fqrlmlhnAtWLG9dBlCVdno
+         uodQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797228095; x=1797832895;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1w+JVzGy4jQ/acGMAYzW9Lxb2IDfY9qY6EfJmS1mly4=;
+        b=vRxOb1USOt6+9f1Z42y7s3s3v8DNWNYG1tpeF1gLdnDYVZNt1NuZ+7NxtpyDaw5Abt
+         IXalbeqVYKoPaNxbCAug45Y1ysRMBbiz1khoNeMel6dFCPzbsbjFTdDQI/ef/q0aXLKU
+         bQVNA37KDvqT8fKXjAvCHfkYeYrv4SKrl2GlFTqP4ljyGYXIlnBghqIN5RFkxfpakxpC
+         pglQNVg7uRoq05SGZ0RgdF9oajpuXiCfUz0yPac1qvZ/veO0FU4GYgaMCNZFffcu1JY6
+         uuMAwjSQxoabFYJf4j4KuybLAXtNs9PurvuSPHN+VDNnz2Y2pCCtnOpArYDC/2RMfB7X
+         Revg==
+X-Forwarded-Encrypted: i=1; AL+hErEFmF8UdCXjcMR/qe9sVL/wWDP6u9G1/Hb6tQ9c0swoUbHUGlYMU23AL82Woftk3S4GT2MfCAdgxI0=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uGifmqoTdvocwKST9HIw2koE6rypeHWd1G4ZZ1qBdraNA733Vfu
+	NPvue4W/BGrJHokZ/ZScTpfRb8FiFU3IjUQtx8jINhGMBSlGtZCLLGxTU5RcGzfnnqoAjVMQxnU
+	jtOM8R6h17B/D3DcwFLLhKGA1ng7p8tU=
+X-Gm-Gg: AZFdTZf/nzxe0aH1Ou+uohHdvTG50zMOFoLN2SKbyskhX2tJ0mRSZAJd6qlV74gq45u
+	rpqSXFAgKMHe+6bR9cJsfbuFswgA5puv1nOT51JUiVuv/uSYD/tbkGRMGho+t0NH7UFV+6XqinQ
+	Q4zCny2DiC1gvGviuK7taQJKudKQ5H4EKXQGHh4B8sfjQWYNE/y+Pjwve03qJtnhe3aj9uvUwbF
+	CUqpFpwvIwFjjTwwEB3Ccaq4TutURiWFGGak3K1FAZADZv3MfIQx2bWxJSWRMlbOuE2GFDy9YkE
+	9Z3/tm69L6wvBldAsaxmTfZNq4qnVRW4BtXSqVnD01viUoed4xeICB0HhGO/d2VaC9xR0+pa0B4
+	lpG1Vbt7/G8w2kc/LIIKnF7Mrz6gbbwhY4hlD
+X-Received: by 2002:a2e:b8c2:0:b0:3b0:4980:a11b with SMTP id
+ 38308e7fff4ca-3b4c3309890mr11446231fa.28.1797228094850; Sun, 13 Dec 2026
+ 22:01:34 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYCP286MB2019:EE_|OS3P286MB2554:EE_
-X-MS-Office365-Filtering-Correlation-Id: 86bb81c5-1b5d-486f-3a61-08df59a790ff
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|18002099003|22082099003|10067099003|261022075727099003|261022115727099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|6133799003|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	RNekaqAhIiLSpZ5KSFw18HnXFI2Ky1agh808NIPqQyUwCKDSK1GKaF0WEKbKWEWJmCkmUi2xvTsAIQ+suX1UlLHk82sPj0KXdGthuvLT3+7IqjFtWMvaVPDiNd1Bb4V+uN2V2+SVf86EvP689rDHr0UwTVzabUtFkSLbAVt+nlTuivpNSTyWzGhEiPKBCgOXQKWvWY26UxcxLGmTyl9TCiMMWrqetSAkNW6sGI9dS0MGezGadQ3MsurpVbTVn4Vr5Et9lJ5ERqBEsKqUVe/BZnH7gdBSNTDJS7PuAtRxXxq3zvQkR+13+FpmUyoDSMfFmvCqEkjMBD1Kswib2xHNn9aUduS2G2PmqMP7NOc86S/XdrBhIOlNr9AzscywcGarCgHBCwgTuxedVeEeK9VP7K4D+Y6Eo78lPoaKtSgy+VOO66R5kiJGZEGEKYLLwmiYYSPkDC6N0Rz4eGJ8X9igzEZUwmJBzHj8mSTv2+FP9oFEFj/qTYSo3bPI6AfdLQTVTx1Mq16sgnOJUToGCfqYSrM/CAsszjl8KArnaY7tOvuE/knEPM/5FJEf4fmTpOBO8BgUHkBsT7GmoTiVKIxAmgg7LPXMqKI2hRqtbFKCSI9oRdWvrUAtnvT/gsCHON1naSz8hxmYIf7ngYPTFkK9YpMyi7VWgbQItuzfR7SRILY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYCP286MB2019.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261022075727099003)(261022115727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dmQ4K29MSjU4aExvNUJjRnhNWXlEZ2RHN096bEl5NGFUMzhMVVk2ems0Tng0?=
- =?utf-8?B?YUtVUmJmYThIWktYczdjZkdwbWw4aHI0eWFHL2pWR08vaWNPNXQxNzV2Z0Nx?=
- =?utf-8?B?UHRuSnA2Z0lHMGdwZ1B6TTJ3V1Q4ZHB5SW1WTXR1SkhlZ1d1dnE0V2xDTlRV?=
- =?utf-8?B?MDNBS01MeVVjWElPYTZzc01HdTYvRDgrNWYrQ3pacGlKUEdmSStjUDEzQkxS?=
- =?utf-8?B?NndwVEpGNVJudWpLNWRQWDNBR2hIa01tMXBubUZZRjdBNGRQUWM1OVhEa0pi?=
- =?utf-8?B?eUw2ODlXOElYVjVMSmY1TkVoMHNPc1hvcU84V3VzNkZpZDRFT3F2SjhWNHE5?=
- =?utf-8?B?d3NxVkJ5M2NYeHFsNzRvc2ZxMlI2T0ErZkwrdWVwV1lhaEg4NHFHQ2tDd3hE?=
- =?utf-8?B?eGpTMzd1OUJWTWg0Vnprd1M3UThEQS9WdFNuMEpuaXVzLzZjelp1NGllKzJa?=
- =?utf-8?B?enNPUGN2UktYeGlxQlRsSTJnaW9GR0lzcHJXK0czWG1SQml2ZzBqaWNMcXVv?=
- =?utf-8?B?aEZBenZzMk55aHpQeFFxVFpLdW1FNkFwc3pOM3lpekxDMGlrZndTSFczVTRX?=
- =?utf-8?B?d0tuOFVUN1JEZDVNQXJIUEFtRCtNK3dEeHBjcGNOdllIWVMvRnVxNG9uRi9E?=
- =?utf-8?B?T1RBZ0xvTFlxK1JsQlBoRkI2UDkxRkJmaytvNVhHZ0lrSE9VaVVPNmtZc0RS?=
- =?utf-8?B?Qk0zaVhYazFybG1tRU1XTEdHNlFzcEZEUWgzVFREZ1JTWlY3Z0kvaGoycUow?=
- =?utf-8?B?eml3dW9lLys0dnFHSFdkMW1TWVNscFB0aDU5ZWV0b3kvWmIvdGxOVUwwY2pC?=
- =?utf-8?B?SUFUaGRQdktpdmt5NlRYcWRqYy9xZ1VVZWNJTERVMjh2NVMrZXhyM0kyaTIv?=
- =?utf-8?B?dVk3TWg0RXhpYjlOaW9PWXJzQkRpdG1GTEtxNld6TldTOFVFUVlxTWx5bVU3?=
- =?utf-8?B?bE1vR20xZ0NRWXlJeGwxa1V4ZjFNelVnc010RC9LZ2FrUnhPR2h4YjhRWUJ0?=
- =?utf-8?B?VUluUGdhOUFLRVRHQS8ySW1lQ1NiaEM5bUV2NEllWjlWSTlOeGhXam1OOEpH?=
- =?utf-8?B?elkrVi9qYTZMcE5VSWFtTHQwV3RIQTNRNFdUT2liQ3NZd1NZSEVzV1k1Zm11?=
- =?utf-8?B?NDZtUldVNjhiOHpEUVJFQlgzSWpQZnJqT1BLYW1hbkNBRjYyNHh4ZHNvTFFv?=
- =?utf-8?B?NmdCNVlpUFpQNnhqVUFycWpRdmNaTkUwbzlVL09kZ3lweHhpZFNybnV3YmVo?=
- =?utf-8?B?eEl0Y0c4NU5PcmpJK3g4MFdrZmxmRytOVVRPNW45RU5ZaTdDWUxsOXNURDlQ?=
- =?utf-8?B?Qy9SWVgyNUxuSGlJQnJteS91d3RhWUozQVRtdnhSQ0dzbHZ5cU9ZcmhQbkJI?=
- =?utf-8?B?QW51dU1tTHlxTEgxU3oyVE5ZQmpBdUNUTm1FUDhCQmRlU1gxR1hDVWdWUkNs?=
- =?utf-8?B?eWNQVmIreE1YUzJ5RmRocENtMFMvWlpsbTZJQURCMUticUc1aEQ1K3VtR2Mz?=
- =?utf-8?B?ZkREYVVTUjNmcWs4dEsvU0xjWUlaKytVWTJSZUtZRW5pOFQ5M0xWMWx6dlM2?=
- =?utf-8?B?WFdUOWM5eDJkQloxL0FwQTJmM1hoVUllTC9GK0QxMW5hdXU5TUtTUkFGbXk3?=
- =?utf-8?B?ZVNnNCtLTzNoaTI1UXpJVlMwajl3YW5vaXAycHVEelpLZGZpV1hSRVgxeXhJ?=
- =?utf-8?B?STdrSWg3U21FTEg4WmkyVkpGWHhZUktvRXFCaDkyaUFUWmxmbyt3c2lvRVdF?=
- =?utf-8?B?RGpqQkFxdnF4YVdHL2pFdzhIWGkxWUVpNlBWalBZQjhlajlndjFML3F4eXZa?=
- =?utf-8?B?aVIwa0Qydzl1NVNSNS9jRkl6Mmtha240VHFyZmd0d2NKWFV0T1FvRktRU3k3?=
- =?utf-8?B?dTNXSGF1aVJvK0tDNFJ0ZElXOVVQOGZ3amIyME1xWjg1bHd6eUZsWWVtVHBP?=
- =?utf-8?B?d1pBN1FMMWszK242Y0ZidWZrZmwxRUxtVlU1ZmxyMXlrc2owQ2YxZlBRNzZL?=
- =?utf-8?B?SGM4UTVDVDNlUGJXRzNjRVZ2WG1KaVYzSkFBQTEvckFMY0gxd1RUeEFBYkZi?=
- =?utf-8?B?a2NFS2VNaTMybUN5SCsxQlNFK2JLbGFGalNzVENjdFk1OTFLckxNSzB0MVV6?=
- =?utf-8?B?L1ZyT05FZytnaVdIYTh5azBWN1Z6aXo4OGtOcUQzT1NNUkFHQ251NWl6YTNh?=
- =?utf-8?B?MW9FZGZDbnU4UFQramZMczBCZzZQWkhFNDJ3a0xkUjNjWGZhYVVmWXhhUHZi?=
- =?utf-8?B?Ky9PYUNvYmJNaUdGdGFqYXhtYlVtbGp0cEgwc1RoRGZxOGtvRjVMNld6WHdX?=
- =?utf-8?B?bFJGbHN0N1AyL1pRa0ZUenJIUlBYMW82b0IzMVVnSXgrdzQ5cHladz09?=
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 86bb81c5-1b5d-486f-3a61-08df59a790ff
-X-MS-Exchange-CrossTenant-AuthSource: TYCP286MB2019.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:00:33.8174
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZazQahkN0yBQ4aJIph6bxlvj8w71BJ2OmS7UO7iNejgIIm0dNNBmRWhXsrWYoyrnJuPc6xX4vvmfCxCPTW6PTw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3P286MB2554
-X-purgate-ID: tlsNG-c201ff/1797228039-F44A42A1-ABC13F97/0/0
+References: <cover.1793726692.git.milan_djokic@epam.com> <0488c1435bfadbbf95e0f17f3a2a62ea26d1aa85.1793726692.git.milan_djokic@epam.com>
+ <4c199306-a372-b083-c998-875f40805885@kernel.org>
+In-Reply-To: <4c199306-a372-b083-c998-875f40805885@kernel.org>
+From: Mykola Kvach <xakep.amatop@gmail.com>
+Date: Mon, 14 Dec 2026 08:01:23 +0200
+X-Gm-Features: Aa3M54rcBPYYfs80P8P8s7WyPgdZ4f5UC_zN34WCUm1oNx2xNewlEf2iYE6cLHA
+Message-ID: <CAGeoDV8VLKVZbz77i9E3jAiX_Cg6OaeQQ00eCxNQ-EOKCZqAXw@mail.gmail.com>
+Subject: Re: [PATCH v5 09/22] xen/arm: vsmmuv3: Add support for cmdqueue handling
+To: Stefano Stabellini <sstabellini@kernel.org>
+Cc: Milan Djokic <milan_djokic@epam.com>, 
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, Rahul Singh <rahul.singh@arm.com>, 
+	Julien Grall <julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, 
+	Michal Orzel <michal.orzel@amd.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-purgate-ID: tlsNG-720697/1797228095-F2D906C6-0D0D72DE/0/0
 X-purgate-type: clean
-X-purgate-size: 5139
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 6552
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, Stefano,
+Hi Stefano, Milan,
 
-Thanks for the review.
-
-> What do you think of the below so that we don't need patch #1?
-
-Your simplified version looks good to me =E2=80=94 I'll drop patch #1 and r=
-espin
-this as a single patch based on your sketch. Reading PMCR_EL0.N once on
-the boot CPU under the cpu_has_pmu guard is simpler and also sidesteps
-the UNDEFINED-access concern you raised on patch #1.
-
-(For the record, the minimum-tracking in patch #1 was meant for systems
- where PMU counter counts differ between cores. I had not realized at
- v1 time that Xen only supports homogeneous systems =E2=80=94 all CPUs whos=
-e
- MIDR differs from the boot CPU's are parked during boot. Under that
- current assumption your simpler approach is fine.)
-
-For the respin I will also:
-
-- use the xen/arm prefix and the suggested subject
-- name PMCR_EL0.N explicitly in the commit message
-- add Fixes: dbb948110a0e ("xen: Expose the PMU to the guests")
-- resend with git send-email to fix the whitespace damage you noted on
-  patch #1
-
-I'll post v2 later.
-
-Thanks,
-Daisuke Nishimura
-
-On Fri, 11 Dec 2026 17:48:37 -0800 (PST)
-Stefano Stabellini <sstabellini@kernel.org> wrote:
-
-> The change is Arm only (xen/arch/arm/domain.c), so the prefix should
-> be xen/arm, something like:
->=20
-> xen/arm: Set MDCR_EL2.HPMN for domains with vPMU enabled
->=20
-> > According to arm documentation
-> > "When EL2 is implemented and enabled for the current
-> >  Security state, reads of this field from EL1
-> >  and EL0 return the value of MDCR_EL2.HPMN."
->=20
-> Please say which field this is (PMCR_EL0.N).
->=20
-> > To be able to use PMU counters from guest domain, the
-> > counters should be read from pmcr_el0 register and saved
-> > to mdcr_el2.
->=20
-> This is a bug fix, so it also wants:
->=20
-> Fixes: dbb948110a0e ("xen: Expose the PMU to the guests")
->=20
-> What do you think of the below so that we don't need patch #1?
->=20
->=20
-> diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
-> index 4c34f616e9a7..589dd480028d 100644
-> --- a/xen/arch/arm/domain.c
-> +++ b/xen/arch/arm/domain.c
-> @@ -503,6 +503,8 @@ int arch_vcpu_create(struct vcpu *v)
->      v->arch.mdcr_el2 =3D HDCR_TDRA | HDCR_TDOSA | HDCR_TDA;
->      if ( !is_vpmu_domain(v->domain) )
->          v->arch.mdcr_el2 |=3D HDCR_TPM | HDCR_TPMCR;
-> +    else
-> +        v->arch.mdcr_el2 |=3D pmu_num_cntrs; /* MDCR_EL2.HPMN, bits [4:0=
-] */
-> =20
->      if ( (rc =3D vcpu_vgic_init(v)) !=3D 0 )
->          goto fail;
-> diff --git a/xen/arch/arm/include/asm/cpregs.h b/xen/arch/arm/include/asm=
-/cpregs.h
-> index 7e559253d77d..0c534be5bc38 100644
-> --- a/xen/arch/arm/include/asm/cpregs.h
-> +++ b/xen/arch/arm/include/asm/cpregs.h
-> @@ -480,6 +480,7 @@
->  #define MIDR_EL1                MIDR
->  #define MPIDR_EL1               MPIDR
->  #define PAR_EL1                 PAR
-> +#define PMCR_EL0                PMCR
->  #define SCTLR_EL1               SCTLR
->  #define SCTLR_EL2               HSCTLR
->  #define TCR_EL1                 TTBCR
-> diff --git a/xen/arch/arm/include/asm/cpufeature.h b/xen/arch/arm/include=
-/asm/cpufeature.h
-> index 1c5c6e022b80..3fa535a8d036 100644
-> --- a/xen/arch/arm/include/asm/cpufeature.h
-> +++ b/xen/arch/arm/include/asm/cpufeature.h
-> @@ -466,6 +466,9 @@ struct cpuinfo_arm {
-> =20
->  extern struct cpuinfo_arm system_cpuinfo;
-> =20
-> +/* Number of PMU event counters (PMCR_EL0.N) of the boot CPU. */
-> +extern unsigned int pmu_num_cntrs;
-> +
->  extern void identify_cpu(struct cpuinfo_arm *c);
-> =20
->  #ifdef CONFIG_ARM_64
-> diff --git a/xen/arch/arm/include/asm/processor.h b/xen/arch/arm/include/=
-asm/processor.h
-> index fe4125cd75be..c439dfa248b8 100644
-> --- a/xen/arch/arm/include/asm/processor.h
-> +++ b/xen/arch/arm/include/asm/processor.h
-> @@ -446,6 +446,10 @@
->  #define HDCR_TPM        (_AC(1,U)<<6)           /* Trap Performance Moni=
-tors accesses */
->  #define HDCR_TPMCR      (_AC(1,U)<<5)           /* Trap PMCR accesses */
-> =20
-> +/* PMCR_EL0/PMCR Number of event counters field, bits [15:11] */
-> +#define PMCR_N_SHIFT       11
-> +#define PMCR_N_MASK        0x1F
-> +
->  #define HSR_EC_SHIFT                26
-> =20
->  #define HSR_EC_UNKNOWN              0x00
-> diff --git a/xen/arch/arm/setup.c b/xen/arch/arm/setup.c
-> index c1aa06bd3191..318bbbabd6d7 100644
-> --- a/xen/arch/arm/setup.c
-> +++ b/xen/arch/arm/setup.c
-> @@ -59,6 +59,9 @@
+On Sat, Dec 12, 2026 at 4:47=E2=80=AFAM Stefano Stabellini
+<sstabellini@kernel.org> wrote:
+>
+> On Tue, 3 Nov 2026, Milan Djokic wrote:
+> > From: Rahul Singh <rahul.singh@arm.com>
+> >
+> > Add support for virtual cmdqueue handling for guests
+> >
+> > Signed-off-by: Rahul Singh <rahul.singh@arm.com>
+> > Signed-off-by: Milan Djokic <milan_djokic@epam.com>
+>
+> arm_vsmmu_handle_cmds() should handle at most VSMMU_CMDQ_BUDGET (256)
+> commands per call and leaves the rest in the queue. Otherwise one write
+> to CMDQ_PROD could run up to 2^19 commands inside Xen. Reads of
+> CMDQ_CONS should call arm_vsmmu_handle_cmds() too so that the queued
+> commands still make progress. See below.
+>
+> ---
+>
+> xen/arm: vsmmuv3: Add support for cmdqueue handling
+>
+> From: Rahul Singh <rahul.singh@arm.com>
+>
+> Add support for virtual cmdqueue handling for guests
+>
+> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
+> Signed-off-by: Milan Djokic <milan_djokic@epam.com>
+> [stefano: handle at most VSMMU_CMDQ_BUDGET commands per trap and
+>  continue on CMDQ_CONS reads, so a guest cannot keep a pCPU in Xen
+>  for a whole command queue]
+> Signed-off-by: Stefano Stabellini <stefano.stabellini@amd.com>
+> Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+> Link: https://lore.kernel.org/r/0488c1435bfadbbf95e0f17f3a2a62ea26d1aa85.=
+1793726692.git.milan_djokic@epam.com
+> ---
+>  xen/drivers/passthrough/arm/vsmmu-v3.c | 136 +++++++++++++++++++++++++
+>  1 file changed, 136 insertions(+)
+>
+> diff --git a/xen/drivers/passthrough/arm/vsmmu-v3.c b/xen/drivers/passthr=
+ough/arm/vsmmu-v3.c
+> index e471b3c44e68..d0ad8eebc711 100644
+> --- a/xen/drivers/passthrough/arm/vsmmu-v3.c
+> +++ b/xen/drivers/passthrough/arm/vsmmu-v3.c
+> @@ -8,6 +8,7 @@
+>   * This needs to be fully handled in the future.
 >   */
->  struct cpuinfo_arm __read_mostly system_cpuinfo;
-> =20
-> +/* Number of PMU event counters (PMCR_EL0.N) of the boot CPU. */
-> +unsigned int __ro_after_init pmu_num_cntrs;
+>
+> +#include <xen/guest_access.h>
+>  #include <xen/param.h>
+>  #include <xen/sched.h>
+>  #include <xen/domain-layout.h>
+> @@ -57,6 +58,56 @@
+>  #define SMMU_EVTQS          19
+>  #define DWORDS_BYTES        8
+>
+> +/*
+> + * SMMUv3 command definitions
+> + * Some commands are fully handled by the emulation layer, while others =
+are
+> + * currently treated as architectural no-ops because the required behavi=
+or
+> + * is either implicitly guaranteed by Xen or not yet modeled explicitly.
+> + *
+> + * Emulation handled commands:
+> + *
+> + * - CMD_CFGI_STE
+> + * - CMD_TLBI_NH_ASID
+> + * - CMD_TLBI_NSNH_ALL
+> + * - CMD_TLBI_NH_VA
+> + *
+> + * No-op/Implicitly handled commands:
+> + *
+> + * - CMD_SYNC
+> + * - CMD_PREFETCH_CFG
+> + * - CMD_CFGI_CD
+> + * - CMD_CFGI_CD_ALL
+> + * - CMD_CFGI_ALL
+> + *
+> + * TODO: Remaining architecture-defined commands are not supported (erro=
+r
+> + * produced), due to lack of support in SMMUv3 driver / emulation layer
+> + * TODO: Range / per-device invalidation not supported atm
+> + */
+> +#define CMDQ_OP_PREFETCH_CFG    0x1
+> +#define CMDQ_OP_CFGI_STE        0x3
+> +#define CMDQ_OP_CFGI_ALL        0x4
+> +#define CMDQ_OP_CFGI_CD         0x5
+> +#define CMDQ_OP_CFGI_CD_ALL     0x6
+> +#define CMDQ_OP_TLBI_NH_ASID    0x11
+> +#define CMDQ_OP_TLBI_NH_VA      0x12
+> +#define CMDQ_OP_TLBI_NSNH_ALL   0x30
+> +#define CMDQ_OP_CMD_SYNC        0x46
 > +
->  #ifdef CONFIG_ACPI
->  bool __read_mostly acpi_disabled;
->  #endif
-> @@ -435,6 +438,8 @@ void asmlinkage __init noreturn start_xen(unsigned lo=
-ng fdt_paddr)
-> =20
->      /* This should be done in a vpmu driver but we do not have one yet. =
-*/
->      vpmu_is_available =3D cpu_has_pmu;
-> +    if ( vpmu_is_available )
-> +        pmu_num_cntrs =3D (READ_SYSREG(PMCR_EL0) >> PMCR_N_SHIFT) & PMCR=
-_N_MASK;
-> =20
->      /*
->       * The IOMMU subsystem must be initialized before P2M as we need
+> +/*
+> + * Commands handled per trap. The rest stay queued and are handled on th=
+e
+> + * next CMDQ_PROD write or CMDQ_CONS read, which a guest waiting for its
+> + * commands to complete keeps doing.
+> + */
+> +#define VSMMU_CMDQ_BUDGET   256
+> +
+> +/* Queue Handling */
+> +#define Q_BASE(q)       ((q)->q_base & Q_BASE_ADDR_MASK)
+> +#define Q_CONS_ENT(q)   (Q_BASE(q) + Q_IDX(q, (q)->cons) * (q)->ent_size=
+)
+> +#define Q_PROD_ENT(q)   (Q_BASE(q) + Q_IDX(q, (q)->prod) * (q)->ent_size=
+)
+> +
+> +/* Helper Macros */
+> +#define smmu_cmd_get_command(x)     FIELD_GET(CMDQ_0_OP, x)
+> +
+>  /* virtual smmu queue */
+>  struct arm_vsmmu_queue {
+>      uint64_t    q_base; /* base register */
+> @@ -123,6 +174,84 @@ static inline bool smmu_get_evtq_enabled(struct virt=
+_smmu *smmu)
+>      spin_unlock(&smmu->cr0_lock);
+>
+>      return enabled;
+> +};
+> +
+> +/* Queue manipulation functions */
+> +static bool queue_empty(struct arm_vsmmu_queue *q)
+> +{
+> +    return Q_IDX(q, q->prod) =3D=3D Q_IDX(q, q->cons) &&
+> +           Q_WRP(q, q->prod) =3D=3D Q_WRP(q, q->cons);
+> +}
+> +
+> +static void queue_inc_cons(struct arm_vsmmu_queue *q)
+> +{
+> +    uint32_t cons =3D (Q_WRP(q, q->cons) | Q_IDX(q, q->cons)) + 1;
+> +    q->cons =3D Q_OVF(q->cons) | Q_WRP(q, cons) | Q_IDX(q, cons);
+> +}
+> +
+> +static void dump_smmu_command(uint64_t *command)
+> +{
+> +    gprintk(XENLOG_ERR, "cmd 0x%02llx: %016"PRIx64" %016"PRIx64"\n",
+> +             smmu_cmd_get_command(command[0]), command[0], command[1]);
+> +}
+> +static int arm_vsmmu_handle_cmds(struct virt_smmu *smmu)
+> +{
+> +    struct arm_vsmmu_queue *q =3D &smmu->cmdq;
+> +    struct domain *d =3D smmu->d;
+> +    uint64_t command[CMDQ_ENT_DWORDS];
+> +    paddr_t addr;
+> +    unsigned int budget =3D VSMMU_CMDQ_BUDGET;
+> +    int ret =3D 0;
+> +
+> +    if ( !smmu_get_cmdq_enabled(smmu) )
+> +        return 0;
 
+What if the guest fills the command queue before enabling it?
+
+Should we also call arm_vsmmu_handle_cmds() when CMDQEN
+changes from 0 to 1?
+
+See Arm IHI 0070 G.b, section 6.3.9.3.
+
+> +
+> +    while ( !queue_empty(q) && budget-- )
+> +    {
+> +        int ret;
+
+Could you please remove this declaration?
+It shadows the outer ret and violates MISRA C Rule 5.3.
+
+> +
+> +        addr =3D Q_CONS_ENT(q);
+> +        ret =3D access_guest_memory_by_gpa(d, addr, command,
+> +                                         sizeof(command), false);
+> +        if ( ret ) {
+> +            queue_inc_cons(q);
+> +            return ret;
+> +        }
+> +
+> +        switch ( smmu_cmd_get_command(command[0]) )
+> +        {
+> +        case CMDQ_OP_CFGI_STE:
+> +            break;
+> +        case CMDQ_OP_PREFETCH_CFG:
+> +        case CMDQ_OP_CFGI_CD:
+
+I see that CD runtime updates are listed as unsupported
+in the design document.
+
+However, even with S1CDMax=3D0, the physical SMMU can cache
+the CD.
+
+What happens if the guest updates the CD without changing
+its address, for example, when changing the ASID or TTBR?
+
+In this case, the STE may stay unchanged and the guest
+may only issue CMD_CFGI_CD followed by CMD_SYNC.
+
+How do we invalidate the cached CD in this case?
+
+See Arm IHI 0070 G.b, sections 4.3.3 and 4.3.7.
+
+Best regards,
+Mykola
 
