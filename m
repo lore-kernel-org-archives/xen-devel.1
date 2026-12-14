@@ -2,46 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C67606A31D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:05:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CEA606A31D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ElAIASqJ
-Received: from list by lists.xenproject.org with outflank-mailman.1529749.1712509 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=Q5P5HO+4
+Received: from list by lists.xenproject.org with outflank-mailman.1529793.1712606 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd2vx-0000h7-QV; Mon, 14 Dec 2026 10:05:29 +0000
+	id 1xd3DA-0004XB-1k; Mon, 14 Dec 2026 10:23:16 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1529749.1712509; Mon, 14 Dec 2026 10:05:29 +0000
+Received: by outflank-mailman (output) from mailman id 1529793.1712606; Mon, 14 Dec 2026 10:23:16 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd2vx-0000h0-NS; Mon, 14 Dec 2026 10:05:29 +0000
-Received: by outflank-mailman (input) for mailman id 1529749;
- Mon, 14 Dec 2026 10:05:28 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xd2vw-0000gu-E8
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 10:05:28 +0000
+	id 1xd3D9-0004X4-VM; Mon, 14 Dec 2026 10:23:15 +0000
+Received: by outflank-mailman (input) for mailman id 1529793;
+ Mon, 14 Dec 2026 10:23:15 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27413dc6e000289e@swg.vates.tech>)
+ id 1xd3D8-0004Wy-W1
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 10:23:15 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd2vv-00ETEE-FG
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 11:05:27 +0100
-Received: from [10.42.69.6] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b1fbf5f-2eae-0a2a0a5409dd-0a2a4506e632-44
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:05:27 +0100
-Received: from [209.85.221.41] (helo=mail-wr1-f41.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@suse.com>)
- id 6b1fbf66-195a-0a2a45060019-d155dd29b1e0-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:05:26 +0100
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4a357b1c649so1745755f8f.3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 02:05:26 -0800 (PST)
-Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
- [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64a1528b3sm9411235f8f.4.2026.12.14.02.05.25
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 02:05:25 -0800 (PST)
+ id 1xd3D8-00E0mg-8B
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 11:23:14 +0100
+Received: from [10.42.69.9] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27413dc6e000289e@swg.vates.tech>)
+ id 6b1fc390-e002-0a2a0a5209dd-0a2a4509e488-2
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:23:14 +0100
+Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27413dc6e000289e@swg.vates.tech>)
+ id 6b1fc390-be1a-0a2a45090019-b9ff1c23942f-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:23:12 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a27413dc6e000289e.006 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 14 Dec 2026 10:23:08 +0000
+Received: from [192.168.1.37] (lfbn-lyo-1-344-32.w2-7.abo.wanadoo.fr
+ [2.7.177.32]) (Authenticated sender: baptiste.le-duc)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 8265180D9F;
+ Mon, 14 Dec 2026 11:23:07 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,142 +53,362 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797242726; x=1797847526; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xta4VagQqhxhzbgXHAhHaSQlVW0lEOq4mHYzz74Cw+0=;
-        b=ElAIASqJlwQt2dDU63O2/TbP7s1Gu8t7JnLXL+fRTFW+M/FGwpVXeO7KbnPbTg879E
-         zAYuh91oC2u2jeRZj/B95ZQ9x9V+XnT8WQigbxmUC0hXik9RimSCNH2rade0zf/NjT+Z
-         71c59Ba0oGtr5rVfUb7hT+vTrLFXrm0F6cGXOgWdseS/14uFh0ipqLbsD9LBcVuqiPJl
-         t1YgOyTNLhpPP9IGlXOJVo4rwOG+MfHP2gpI9S0bevGfAHGjjbAg9qWOLseqwy+yCG4T
-         w8CLuVyHxAyD5qtO6Fxq4HtNemC6eZuFXEyQ/SioUlEkq15XqAhMTXYVASq/EoIxCYGG
-         iw8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797242726; x=1797847526;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xta4VagQqhxhzbgXHAhHaSQlVW0lEOq4mHYzz74Cw+0=;
-        b=orolQVOYAlTR25iy6+F4lbzmKqFjdPRaAcGDZbn+DsdxLRDXiaivQhIA83SUUo15/X
-         5Qk3nuwfwPVoyYMJoeJrHm+JRtSgmKd9uUUme3+WE5P/k9DzJscLdn9KAeTNA6G/k4Tf
-         bdo6Hh+4uAwTVw1JqiMDjKjn3tvmYCG3CpwMMahhoI2w6ozesdbg4ih+4x7VO7bC2PAg
-         g6VZyMeFQuTEqIg5o/Tz+SkaCvBv6tjVuW7KN9M9ZFX9zLqAo7Cb+v4iXqnLFhTseH01
-         qu9liCZw0SewUIragCWFPEspb27CFlLHWl+454Qjhe9Zdf6WT0UCAXylGql38TpaXG42
-         zOzg==
-X-Forwarded-Encrypted: i=1; AL+hErGoa7XgNpKUgQDPutxdy7zJaZQjR/Iq/RO7wiydiPtUPJg52LX6l9pvv48rnebAnd7L/wlZbX5k8DY=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uGe2O4QtWJa8TBdqLX+CbPJwiFTOx/toqCWCVzxdi6xWYVadxn2
-	PzdxTyqTDbD454zweexqH9IIARxw2g/82IqEyTajfbvaZTYpEfB3OIw9lU3cNlBE2Q==
-X-Gm-Gg: AZFdTZdnvefm8QlQc4IEedK/VsiKvfyaJVh8uEQ/a8jJOsuGMd1LYdIO5pU1Vo/+iOW
-	HLrj8TCG/RlFUgGY5+WqCq/UwSygDhC5mJ/eEcM1A7LtA7DGeTjkn/oUF5i0AMOqJFBw4mdiaNK
-	JZGTiLD/C7zMVH79FRO4HZwskkn4uSJewxb0ZCXMKXsa9ON61trM3YuRd6mVUmWzE+tzNM8fLnv
-	pseNUac9qE4bA33VD7hloDZYxa1IqxglWajWJ1D7VM9InUrFYcB+xVFXTc6+Oc4hYRJptkVq5Sm
-	XLLZckFjflLCe1VZdZrdyIkDhkn6tZe0MZA96ZVRvEi8By2AlczG+R7nfCFp5sFctrhsdlrQuWI
-	wg3DOksbwR74/BdqtVxLCVYM771/YIXvAl6qpCS6P+cDTm9eVoaAx4tHBZxVZ2Pw3qWWwArDbsU
-	a8sb0iCJ20azSuv1u9PRxluxl2xNkEEmYcM2Gz7suOqrqS4LQqg9z8NWweBu1HSb4xu4BgJG4Ou
-	nz5/PM23txaex4h1p1ewSu6r+kJGAawafJYszK/7qH4zsLCX+rExvW0N5w2YyjOzYrVj7+1jKE/
-	88+JEMq61gk99nJ21BA/m+Osq5DGPl9zMIBkfRcjj3yRIfS1v/aFz4zPyOrnY+ftDvYMXnUP6cb
-	9CtsL1IbqfGsmR8Uq
-X-Received: by 2002:a5d:5d87:0:b0:4ba:18fa:1187 with SMTP id ffacd0b85a97d-4e4e8474e78mr10514489f8f.46.1797242726125;
-        Mon, 14 Dec 2026 02:05:26 -0800 (PST)
-Message-ID: <8c6fa918-e27f-4c1f-9814-3d8824c4b67a@suse.com>
-Date: Mon, 14 Dec 2026 11:05:24 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=fkTCyu46ic7PfGW5mTyIkKcNiTRKb5+0sjzqCNRIxBo=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
+ b=Q5P5HO+4Qq66YBjOeLm/u6pQEjdyZA3oEtvhDjAuV0S+fRuTTb0XYhAqPhy6hNhszEnwTagEr
+ nj7bBRynFSQ8B1+gdVxWIy7y2aN5jr9bPWzfLN9d/VuVHHa61z2H4eOK/UtuXSyB73k//r/2SHf
+ 6h+2YrXIgPY7s+OLPCtJ2RiRersJh4EJEkGLzDoCnOYZvAZYHQ/9wtbGxZnPcX5CNkCdB49TIHA
+ oFKVU4cv2OtQTCThV9xbYyPesmzkARgCP4gpHocLkITe5Sz7Ht6/5w2KAUvwgIxdR/Bw998RDSH
+ quIA+xVJXM0L/eO3H3LbUF1VXcbHyVEU8r8OAK3Fc6lQ==
+X-Zone-Loop: c709ae52267c34844385c7bfd6311fd5ab388bc03acb
+x-campaign-type: default
+x-transaction-id: f0b84805-a07d-415a-9c15-dac26e6f0d52
+x-swg-uid: 01-8b0f7817-6255-4e56-b6a2-833cac1c6de7
+X-Mailer: Sweego
+Message-ID:
+ <1797243788.8631fc262581453bbf619ec5b2062170.1a27413dc6e000289e@vates.tech>
+x-swg-bid: 1797243788.8631fc262581453bbf619ec5b2062170.1a27413dc6e000289e
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] xen/riscv: implement udelay()
-To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- Baptiste Le Duc <baptiste.le-duc@vates.tech>,
- Connor Davis <connojdavis@gmail.com>,
- Oleksii Kurochko <oleksii.kurochko@gmail.com>,
- "andrew.cooper3@citrix.com" <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
- Stefano Stabellini <sstabellini@kernel.org>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-References: <MA0PR01MB92178019BB1BF6D05BB8C812FD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <MA0PR01MB9217A323B64DED3F56CCE22CFD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-Content-Language: en-US
-From: Jan Beulich <jbeulich@suse.com>
-Autocrypt: addr=jbeulich@suse.com; keydata=
- xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
- hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
- 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
- /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
- O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
- MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
- nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
- 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
- Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
- AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
- e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
- hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
- IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
- FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
- t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
- AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
- HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
- mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
- m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
- EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
- wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
- nAuWpQkjM1ASeQwSHEeAWPgskBQL
-In-Reply-To: <MA0PR01MB9217A323B64DED3F56CCE22CFD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-16d1c6/1797242726-F6C7777B-0D2005AB/0/0
+Subject: Re: [PATCH v4 09/42] xen/riscv: implement virtual APLIC MMIO
+ emulation
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ xen-devel@lists.xenproject.org, 
+ Romain Caritey <Romain.Caritey@microchip.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Connor Davis <connojdavis@gmail.com>, 
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
+ Julien Grall <julien@xen.org>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+ Stefano Stabellini <sstabellini@kernel.org>
+In-Reply-To: <bce82179-1b61-4d7e-abe1-1245f08e2ed5@gmail.com>
+References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
+ <9e6fbb0f0b4f5584ba7c71f4a84b726749267041.1794562488.git.oleksii.kurochko@gmail.com>
+ <1796397425.8631fc262581453bbf619ec5b2062170.1a241a162f6000feca@vates.tech>
+ <bce82179-1b61-4d7e-abe1-1245f08e2ed5@gmail.com>
+Date: Mon, 14 Dec 2026 11:23:02 +0100
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797243782; l=13009;
+ i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
+ bh=2RBRgC1AAdywKc4G/a4hoPiBmmCUbZvC8yDJx6XLVMU=;
+ b=oAi8EtI2kUP+/pjcRSBEEkvLyPKRxwGYCE8Rsmu/hRQaeBaDnnuFFwfKImJJlxBW+gYnXmNf3
+ 5l61aQ214+pCLJQNZS83lvwWF6NLuiC5cqaznP9Lqye9ASkQWYzlIOg
+X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
+ pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1797243787739
+X-purgate-ID: tlsNG-bad1c0/1797243794-BD0CD034-8886B732/0/0
 X-purgate-type: clean
-X-purgate-size: 1252
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 13009
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14.12.2026 07:14, Anandu Padinhare wrote:
-> udelay() is still a stub that hits BUG_ON(), so mdelay() can't be used
-> on RISC-V, for example to honour the delay in machine_restart().
+On 2026-12-11 15:31:57+01:00, Oleksii Kurochko wrote:
+> On 12/4/26 4:17 PM, Baptiste Le Duc wrote:
 > 
-> Implement udelay() by busy-waiting on the time CSR, as Linux's RISC-V
-> __delay() does. Convert the delay to timer ticks once, dividing cpu_khz
-> by 1000 first, as x86 does, to avoid overflow in the multiplication.
+> >> [ ... 242 lines skipped ... ]
+> > I think this is a leftover from your reordering, as we don't have any
+> > migration yet. ...
+> 
+> I will reword in the following way then:
+> 
+> /*
+>   * The target has to name the hart whose IMSIC holds the vCPU's guest
+>   * interrupt file, which is the pCPU recorded in vsfile_cpu. The caller has
+>   * to hold vsfile_lock until the result is written to the h/w, so that the
+>   * guest file id and that pCPU are read as a consistent pair.
+>   */
+> 
+> Is it better now?
+Yes perfect, thanks.
+> 
+> >> +uint32_t aplic_msi_target_gen(const struct vcpu *v, uint32_t base_val)
+> > ... same here.
+> 
+> The ASSERT() is still needed without migration: imsic_vsfile_attach()
+> sets vsfile_cpu when the vCPU first runs, which may race with a write
+> to target[] from another vCPU, so the guest file id and vsfile_cpu have
+> to be read under vsfile_lock as a pair.
+> 
+> >> +    ASSERT(vimsic_state->vsfile_cpu < NR_CPUS);
+> > What about having an inline helper for that, e.g. in asm/imsic.h next to
+> > vsfile_cpu:
+> > 
+> > static inline bool imsic_is_hw_vsfile(unsigned int vsfile_cpu)
+> > {
+> >      return vsfile_cpu < NR_CPUS;
+> > }
+> > 
+> > By the end of the series, the same check is open-coded in several places.
+> > It would best come with "xen/riscv: introduce per-vCPU IMSIC state",
+> > which adds vsfile_cpu.
+> 
+> Agree, it would be better: I didn't notice that I was open-coding it in
+> several places.
+> 
+> As "xen/riscv: introduce per-vCPU IMSIC state" is already in staging,
+> I'll introduce the helper in this patch, together with its first users,
+> and use it instead of the open-coded check in the later patches of the
+> series too.
+Ok noted, thanks.
+> 
+> [...]
+> 
+> >> +/*
+> > Also, the argument is an offset, not a register value: s/reg_val/offset/?
+> 
+> Agreed, it is better to use offset here.
+> 
+> >> [ ... 6 lines skipped ... ]
+> > I would add an ASSERT(irqn) here, because with irqn == 0 this would
+> > silently read domaincfg instead. It would also document the
+> > precondition.
+> 
+> Agree, I'll add it: nothing makes the function itself reject source 0.
+> In this patch irqn is derived from a target[] offset and can't be 0,
+> but later in the series it is also taken from a setie[] bitmap word,
+> where only the fact that vIRQ 0 is never reserved keeps it out.
+> 
+> > To be consistent with vaplic_target_write() and to say why the read uses
+> > only the shadow, I'd add a small docstring. What about:
+> > 
+> > /*
+> >   * Emulate a read of the shadowed target[@irqn], as the h/w register holds
+> >   * Xen's translated value and the guest shouldn't read it.
+> >   */
+> > 
+> > ...
+> > vaplic is only used to reach sources, so it can be const:
+> 
+> I'd rather keep it non-const in both: sources[] is owned by the vAPLIC,
+> and vaplic_target_write() updates src->target and both functions take
+> src->lock in there. The compiler accepts const only because sources is
+> a pointer member, but logically the object is modified. Let me know if 
+> you want to insist on it, I am okay at some with suggestion too.
+No I'm okay to keep it non-const here, it makes more thanks.
+> 
+> >      const struct vaplic *vaplic = to_vaplic(d);
+> > ...
+> > /*
+> >   * Emulate a write of @value to the shadowed target[@irqn] and, for a h/w
+> >   * source, of its translated value to the h/w register.
+> >   */
+> 
+> Thanks, I've taken both of your docstrings.
+> 
+> > Same here.
+> > vaplic_is_hw_source() already rejects irqn >= nr_virqs (and irqn == 0,
+> > as long as bit 0 of hw_irqs is never set), so this is fine as is. But
+> > _read() does the bounds check explicitly while _write() relies on the
+> > helper. Could both use the same pattern, so a reader doesn't have to
+> > check the helper to know an invalid irqn is handled?
+> 
+> Sure. I've made vaplic_target_read() check irqn with
+> vaplic_is_hw_source() too, which also makes the same check in its caller
+> in vaplic_emulate_load() redundant, so I've dropped it there.
+> 
+> Later in the series, "xen/riscv: emulate target[] of virtual vAPLIC
+> sources" switches both to vaplic_is_assigned(), so they keep following
+> the same pattern.
+> 
+> > Moreover, I would add a comment here, e.g.:
+> > 
+> >      /* Only a h/w source is emulated so far; otherwise, ignore the write. */
+> 
+> Added, together with a matching one in vaplic_target_read().
+> 
+> >> [ ... 48 lines skipped ... ]
+> > So as long as there is no h/w interrupt file, the h/w target[] is not
+> > updated: it keeps whatever it held. In that case, the guest is free to
+> > setie/setipnum the source and, per AIA, "If source i is changed from
+> > inactive to an active mode, ... the defined subfields of target[i] obtain
+> > UNSPECIFIED values". That's not a value Xen chose; in practice, it's what
+> > the previous owner left: Xen's own hart/EIID before route_irq_to_guest(),
+> > or another domain's hart + guest file.
+> > Couldn't this lead to unattended IRQs? If so, we might want to write the
+> > h/w target[] register to point to something harmless, like EIID 0.
+> 
+> Agree, it could. And not only here: as you quoted, target[i] becomes
+> UNSPECIFIED whenever a source is changed from inactive to an active
+> mode, so vaplic_sourcecfg_write() also has to write the h/w target[]
+> register when it activates a h/w source, from the guest's view if the
+> target vCPU has a h/w guest interrupt file and with something harmless
+> otherwise.
+> 
+> As for EIID 0, my understanding is that it doesn't keep the APLIC from
+> sending the MSI, it only guarantees that the IMSIC ignores it. So it
+> would still be a write on the bus, to whichever interrupt file Hart
+> Index and Guest Index name. Pointing it at Xen's own S-level file of a
+> hart it runs on keeps that write harmless, so I'm fine with using EIID 0
+> for such cases.
+You're right, in such case a memory write would happen. I'm not a big
+fan of that as it is unnecessary, so couldn't we, in that case where we
+don't have h/w guest interrupt file AND s/w guest interrupt file (not
+supported yet) clear the corresponding clrienum or clrie[k] bit to avoid
+sending MSIs at all?
+> 
+> >> [ ... 6 lines skipped ... ]
+> > Nit: nothing here needs the domain to be current, and the other helpers
+> > (vaplic_is_hw_source(), vaplic_target_read/write()) take a plain d. In Xen,
+> > currd is for a local variable caching current->domain, so s/currd/d/ here?
+> 
+> Agreed, nothing in generate_auth_mask() relies on the domain being
+> current; currd is right in vaplic_emulate_{load,store}(), where it 
+> caches curr->domain, but not as the name of the helper's parameter. I'll 
+> rename it to d in the next version, which also matches 
+> vaplic_is_hw_source() and the other helpers.
+> 
+> >> +{
+> > Nit: sizeof(uint32_t) * BITS_PER_BYTE is open-coded twice in this function, and
+> > a later patch of the series introduces IRQS_PER_WORD and vaplic_nr_words() for
+> > exactly this. Could they be introduced here instead, so this patch already uses
+> > them?
+> 
+> At the moment, of this patch it won't be clear why there is a need a 
+> separate function but I am okay with suggestion so let's try to 
+> introduce them in the current patch and just re-use later.
+> 
+> >> [ ... 9 lines skipped ... ]
+> > When none of the 32 sources this register covers is a h/w source of the
+> > domain, generate_auth_mask() returns 0, and the h/w is still accessed. I
+> > know it's harmless, but couldn't the callers return early when the mask
+> > is 0, and skip the h/w access? ...
+> 
+> 
+> 
+> >> +    }
+> > ... like:
+> >          *out = auth_mask ? (aplic_hw_read_reg(offset) & auth_mask) :
+> 
+> Agreed, and it's not only about the h/w access: aplic_hw_read_reg() and 
+> aplic_hw_write_reg() also take the global aplic.lock. I'll skip the h/w 
+> access in the next version when the mask is 0 on a load, and when 
+> nothing is left of the value after masking it on a store, as the 
+> {set,clr}i{p,e}num case already does.
+> 
+> >> [ ... 21 lines skipped ... ]
+> > Nit: vaplic_emulate_store() has the same remarks, "look at
+> > vaplic_emulate_load()". For readability, it would be better to keep all
+> > of these explanations in one place.
+> 
+> Agreed. I'll move the explanation of why sourcecfg[] and target[] are
+> indexed from APLIC_DOMAINCFG and APLIC_GENMSI to the comment above
+> regoffset_to_word_idx(), which already says it gives the source number 
+> for them, and drop the comments in both vaplic_emulate_load() and
+> vaplic_emulate_store():
+> 
+> /*
+>   * Convert a byte offset within a register group to a 32-bit index, either:
+>   * - the index of a register in a SETIP/CLRIP/SETIE/CLRIE group, each one
+>   *   covering 32 interrupt sources;
+>   * - the source number for SOURCECFG/TARGET. As there is no source 0, these
+>   *   are numbered from 1, the slot of source 0 being taken by domaincfg and
+>   *   genmsi respectively, so the offset is taken from APLIC_DOMAINCFG or
+>   *   APLIC_GENMSI rather than from APLIC_{SOURCECFG,TARGET}_BASE:
+>   *     0x0000 domaincfg        0x3000 genmsi
+>   *     0x0004 sourcecfg[1]     0x3004 target[1]
+>   *      ...                     ...
+>   *     0x0FFC sourcecfg[1023]  0x3FFC target[1023]
+>   */
+> #define regoffset_to_word_idx(offset) ((offset) / sizeof(uint32_t))
+> 
+> Does it look okay to you?
+Yes it's perfect, thanks.
+> 
+> >> [ ... 71 lines skipped ... ]
+> > 
+> > The region is APLIC_SIZE(0), and it has holes (e.g. 0x1000-0x1bbf,
+> > 0x2008-0x2fff). Those are reserved, i.e. read-only zero per AIA, as your own
+> > comment above says, and on v3 you agreed to do "read-only zeros instead of
+> > default". Here they abort, and with patch 15 that is domain_crash() ->
+> > arch_domain_shutdown() -> BUG_ON("unimplemented"), i.e. a guest takes the host
+> > down. It would be better to read zero / ignore writes in default:, and the same
+> > for the store side.
+> 
+> Agreed. In the next version, the default case of both
+> vaplic_emulate_load() and vaplic_emulate_store() reads zero and ignores
+> the write, logging it at debug level, and genmsi is handled the same way
+> until "xen/riscv: emulate the vAPLIC genmsi register" emulates it.
+> 
+> >> [ ... 3 lines skipped ... ]
+> > Nit: vaplic_emulate_load() and vaplic_emulate_store() are static and only
+> > called from vaplic_mmio_read() and vaplic_mmio_write(), which already
+> > ASSERT(curr == current). Is the ASSERT() needed again here?
+> 
+> Agreed, it's redundant: I'll drop it from vaplic_emulate_{load,store}() 
+> and keep it in vaplic_mmio_{read,write}() only.
+> 
+> >> [ ... 58 lines skipped ... ]
+> > Nit: the comment is misleading, this checks whether the source is a h/w
+> > source of the domain, not whether it is enabled. E.g.:
+> > 
+> >      /* Only a h/w source is emulated so far. */
+> 
+> Acked.
+> 
+> >> [ ... 9 lines skipped ... ]
+> > Nit: offset & APLIC_SETCLR_OFFSET_MASK isn't a bounds check: it gets the
+> > offset of the register within its group and relies on 128-byte aligned
+> > bases, which isn't obvious at the call sites. As the same expression is
+> > repeated five times in the aplic-imsic series, what about a helper,
+> > something like:
+> > 
+> > /*
+> >   * SET* and CLR* groups are 32 registers (128 bytes) each and start at 128-byte
+> >   * aligned bases, so the low 7 bits of an offset are the byte offset within its
+> >   * group. Masking them (offset % 128) drops the group base and gives the offset
+> >   * of the register within its group, for any SET* or CLR* group.
+> >   */
+> 
+> 
+> > static inline unsigned int setclr_regoffset(unsigned int offset)
+> > {
+> >      return offset & APLIC_SETCLR_OFFSET_MASK;
+> > }
+> > 
+> > Then the callers become:
+> > 
+> >          i = regoffset_to_word_idx(setclr_regoffset(offset));
+> 
+> Agreed. I'll add a helper in the next version, though one which returns 
+> the word index directly, as every caller converts the masked offset into 
+> one: setclr_word_idx(offset). Its comment also says that the bases are 
+> aligned to at least 128 bytes. Note that the mask is 0x7c rather than 
+> 0x7f, so it isn't exactly offset % 128: it drops bits 1:0 as well, which 
+> doesn't matter as regoffset_to_word_idx() divides by 4 anyway.
+> 
+> So it will look like:
+> 
+> /*
+>   * Index of the register an offset within any SET* or CLR* group names. 
+> Each
+>   * group is 32 registers (128 bytes) starting at a base aligned to at least
+>   * 128 bytes, so masking with APLIC_SETCLR_OFFSET_MASK drops the base 
+> of the
+>   * group.
+>   */
+> static inline unsigned int setclr_word_idx(unsigned int offset)
+> {
+>      return regoffset_to_word_idx(offset & APLIC_SETCLR_OFFSET_MASK);
+> }
+> 
+> Does it look okay to you?
+Yes! Thanks!
 
-This only reduces the risk. Big enough usecs will still cause overflow.
-Furthermore, ...
-
-> @@ -29,6 +31,21 @@ s_time_t get_s_time(void)
->      return ticks_to_ns(ticks);
->  }
->  
-> +void udelay(unsigned long usecs)
-> +{
-> +    cycles_t ticks, start;
-> +
-> +    if ( !cpu_khz )
-> +        return;
-> +
-> +    ticks = usecs * DIV_ROUND_UP(cpu_khz, 1000);
-
-... the multiplication is going to be a 32-bit one on RV32. Either operand
-wants casting to cycles_t to force 64-bit multiplication there.
-
-> +    start = get_cycles();
-> +
-> +    do {
-> +        cpu_relax();
-> +    } while ( get_cycles() - start < ticks );
-> +}
-
-Overall I'm also not quite convinced of the early return path: The same
-(unhelpful) effect will result without that if(), and then the function
-would be in line with Arm's and x86'es.
-
-Jan
+-- 
+Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
