@@ -2,46 +2,42 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2F2606A680
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:49:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D48606A327
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBNmPGQp
-Received: from list by lists.xenproject.org with outflank-mailman.1529815.1712624 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SM9aXZhK
+Received: from list by lists.xenproject.org with outflank-mailman.1529821.1712633 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd3ce-0008Pq-9R; Mon, 14 Dec 2026 10:49:36 +0000
+	id 1xd3eM-0001R6-JI; Mon, 14 Dec 2026 10:51:22 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1529815.1712624; Mon, 14 Dec 2026 10:49:36 +0000
+Received: by outflank-mailman (output) from mailman id 1529821.1712633; Mon, 14 Dec 2026 10:51:22 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd3ce-0008Pj-6K; Mon, 14 Dec 2026 10:49:36 +0000
-Received: by outflank-mailman (input) for mailman id 1529815;
- Mon, 14 Dec 2026 10:49:35 +0000
+	id 1xd3eM-0001Qz-Fg; Mon, 14 Dec 2026 10:51:22 +0000
+Received: by outflank-mailman (input) for mailman id 1529821;
+ Mon, 14 Dec 2026 10:51:20 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xd3cd-0008Pd-31
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 10:49:35 +0000
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 1xd3eK-0001Qr-RX
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 10:51:20 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd3cc-00Gw27-G5
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 11:49:34 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xd3eK-00GwqY-8F
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 11:51:20 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1fc9bc-8faa-0a2a0a5109dd-0a2a4502a3e6-20
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:49:34 +0100
-Received: from [209.85.221.44] (helo=mail-wr1-f44.google.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1fc9be-4900-0a2a45020019-d155dd2cd423-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:49:34 +0100
-Received: by mail-wr1-f44.google.com with SMTP id
- ffacd0b85a97d-4c4b8e58c9aso2080693f8f.0
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 02:49:34 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64d261772sm9646024f8f.51.2026.12.14.02.49.32
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 02:49:33 -0800 (PST)
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 6b1fca27-8faa-0a2a0a5109dd-0a2a45098246-6
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:51:20 +0100
+Received: from [209.85.218.45] (helo=mail-ej1-f45.google.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 6b1fca28-be1a-0a2a45090019-d155da2da926-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:51:20 +0100
+Received: by mail-ej1-f45.google.com with SMTP id
+ a640c23a62f3a-c5578d07096so408030966b.1
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 02:51:20 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,164 +46,98 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
+ARC-Seal: i=1; a=rsa-sha256; t=1797245480; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D3wXbN6pZ3ru5tmLZ8/l6z68VuKQVIxKtyjAgVaJU8P8dhdzaMJeROBofPUjMWIqan
+         ue1kiVxiWKE9rJ0bMMebeELDWAj9gWXpnYz4BKuMrm1rHaFsTvu5EUFyMFfSPhKj9QAl
+         Fauz7RBHy5Xbxo1LSGUEHiYfNeBGoUuAM9b0YIZvZKjKK5lonBLUqtruktq/btE9qej/
+         +DtnsJ8wjbbMSuIYDgd60llo1C13SzR02T2GLlg3ejoJEy0JmIytxSJQzqcKKbvar2fk
+         1OjofS4IfhchgB74g296QEK0YYwlach9YdisI+KteiKoNsP7ak+v4yzTc6n0foCBkvmT
+         A4gQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=C9OpFQMacH4pXC0sqBDVifN6U/3Cs1hJUX3iy28sPuw=;
+        fh=OnBsSA+IXqHb4Z94z4T0Wn2slNl6xEyInbaFk+NTonA=;
+        b=BGbS4Co1jA8HxBsHmUnc6fZLKGnlDgS+LgCgFgbWOFx3BAuoe2vYjNVu1/NMd8I3+J
+         I/NtozDpSQVHAnk63ou/EAO5Xb051vwwBVBG2cfcgBfUpTBLElU//MweFEX+uS61NpLW
+         u0HBWSl8cZv/xqIi3aE9SG/GZAULyM4fQ/oAefYGdXjm7ah3jV1w7XbYXKMYf1Jcf4Yd
+         D0qA0Tff8nwh53stKuHcj0xKN0GguktqRNiYX6gFl3UGzFlZ1JZWU+nglihsFG6xojt1
+         5lVnT7qAnM/59MadYCk1LD/9bOtFqFEQu6xLHB+BYO+XorF56X+ZLPdEJjXplXPUCWtP
+         fmpQ==;
+        darn=lists.xenproject.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797245374; x=1797850174; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797245480; x=1797850280; darn=lists.xenproject.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QW/t31bgNJodd45II3zvM+q0KEKIOZPA8QwE8rD/sNY=;
-        b=WBNmPGQp0L0QhTHW7OYcZk2iv4uUj3k+2R3VmRAffq/nUPD/aMvPM0R3dfw0mNuzq8
-         pzm7KPSOlKBOU/4LaDPsuPGKwhKtVS2SMp1jCDwjIUurqziBtWfGfwUeQvbALoURQjni
-         isONXs3XrPtvctAfiLfPwMN2yCXzrBU+4bbb5XUI0C3FMLTfVTnC8PMEJUrns9664fHS
-         CWjIhSlvG08JJxtCSYtS3y8sp8gAIX72ricQGGh59Kp1v8OjxSSHxpUJCSCfx0Va8qbl
-         QlEvKUxA0iLQD15GU2eKnBWvfZ/ZpU5eInuMbjV4DFnBDS0XFbjvYmQcaFOCqTRDR3CS
-         zNBA==
+        bh=C9OpFQMacH4pXC0sqBDVifN6U/3Cs1hJUX3iy28sPuw=;
+        b=SM9aXZhK1m6ph/iCamTS7RD0lVasTBNWFc08OCTFJtf3AhczmTQZa39K93SAnIwc9s
+         ISsTgVetCx9zF/nTcV5rTnrZ3coRo50O3nqmEGLQiFrqWDGz+jPsUUae0kr7LpxqoQWN
+         StdKAcA5OzZPSung8hoip42ueTFRHT3UrttviODfOSdM2911u6BgefuCUcohOYpWOUzb
+         Kiyom9ESCpwSLkwHb6zQbfDMiNFjb2MOPwvHiYiu3t4pf1yRM2ROosuPCqWul1LNcH2c
+         zGXSeT8TlJBVrgyVHxIx1DZsZ0bQnJoZgK+MT8VHBbdDgu2y6O4jR4KdSWnFXWKSHpxf
+         XIVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797245374; x=1797850174;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QW/t31bgNJodd45II3zvM+q0KEKIOZPA8QwE8rD/sNY=;
-        b=TU9psBHMMIdKpZFGx3X/JWCqcBIYCfW8yVgIvtdqw1ko/hEpGjrYYW1MrwK0kzIfov
-         1PoY9kJ22ybO4491IeQQw/x4nFhCKW6J37+3m6TsbEmkoSjZAY62MCFEhrIirgYJIPlb
-         DC6oBADknM6xJqyBxrl0ailZQ0q/4yKfGm2+zWohiA90IdoSWkM4samqJ7ju3+/HBB+/
-         2mJaLt3WaibauGCqUDAN9qG8NaNBULvXNaLS8mL4I9wx9Q6+FqpT7od1lUZ13mYUJAbA
-         mZJNMqmmxO7svVpfpBtFfqq+G8V6yGnNfmXGDAGYYp1lOc/eM9hDcdU2Kwhapo4F4ucZ
-         Y0mg==
-X-Gm-Message-State: AB4q+uFeDeuqYT7Jb3iAgLg9AheLIcIQyz3MQVPb0aiCC4wZg6o/LKeE
-	Jn9dEHtHJnRq0irEnAktG/5Jsn89bk9smhdD5TG3I0QDOTY0MFgIGoPN
-X-Gm-Gg: AZFdTZceHf5qyclHAOgPtUlQ/Fz8szRLAnAIPyio6pjhNAFdEtr1OFjmBbnKxCebXJD
-	bKRAARM1nVj2XqzLCF+HXf36qWvrjHqaSHHc4T+zRBNTV3oRQOUFA+x7AbypJuc/qYYhv6hedVp
-	1xIV6ObsftyOWuFX03Dp2Ve2l4vYfzHDcjzHp9l1SIJXLTL8ues+MvMo3hNKmvciEV2mdp5ALdW
-	+cmaHBTTsU1crVfhoXe2QjvuDdw6yv2npuNo4xBGQOyX4xO5wP7nEkqZJ2hSHwO4uMr9BC5zKq+
-	E4XqowTPpn6d1EnhUtJXF/ZCFrh+P3qrXdL42eodH1kSc4a/8oOhzOzsXMi1Bt8Rwzeo++voJow
-	fcrIuRWl6x0aa8Vy6CiUHMgUInnM7wCDzTRgPtmau6D4CSO7zRLYwmxuCPri2m63xBBPcShJimm
-	E1rKcGDYsazVq+IJr+WVf7FPSLs0yaY0lVKNoSsauUGeSA1S/o5UbtqS6DeWogXIGH9Y6d57szu
-	pPH/GN5IKhf8pMGdKZrHfIW2bgnm8x0ti32/rkdAt/Eo4PH+XwFAmQKKpUze9BkvJKxbYqt0OqV
-	kIMxPN7hat0pc6r1jjkdVsm3PCyc+GAlxZ86No4q3moOIOvnkX4w/NL9Gqy4FZoC6oP0X1+1wny
-	c/g==
-X-Received: by 2002:a05:6000:2287:b0:4a6:8012:197 with SMTP id ffacd0b85a97d-4e55710033cmr10056026f8f.2.1797245373703;
-        Mon, 14 Dec 2026 02:49:33 -0800 (PST)
-Message-ID: <958cda23-4296-4f2b-aefb-290fba7e383b@gmail.com>
-Date: Mon, 14 Dec 2026 11:49:31 +0100
+        d=1e100.net; s=20260707; t=1797245480; x=1797850280;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C9OpFQMacH4pXC0sqBDVifN6U/3Cs1hJUX3iy28sPuw=;
+        b=wGE21zQS41ZXevj6w/Rzv8b2I8G8yNQuap+xjuOd/CUOaa0q1jW028xWWM5qYtYBIv
+         XnHy/raF0WTbc4/a9jhOpbI+wHI0c+Izx1jnLMXhaPvKwWJI+rxVuN+IBncFO0U8q9rT
+         P6dxn5YIWvDoy2uexDGHJT0ULruBYsxskalJzrh3N6Ub34mzet2FT5xaWj3TTymQ/CN4
+         Ys/8h+/819Eesrm5fZkbIyGM9eZ7Tq5IQPKNvy23kj+xMyBDoujk8PDMl/oVwBkVyHUq
+         E/Y2cDp3PT6Y0MEzTny6cvw5eQjM21FgmJ6Ee/f5FCbTb0GvwoHcAhXxAgEkpSjYaTBq
+         aVdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWbuRtGyoW16iZXLm6Pkg5ZeIdvGLrcG+mjCC6oRMeSQL1nQ3c+6HFqPC4dOYpkYBY+HbMlnGEQxU=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uEwD8F7fGqtJi+aqxx5eJXDDdR4HlxvLHFdB96SauutB8iNk0GB
+	odMBVUtYU+IzUsjMp5kZZ0EA3Fd4/DYnVD6FW6CRu9QgYyeS9OXBUHysSYk8vtF+o1atrCJ2EEx
+	+qBtxVrg9abJw9rG4VIouLaRolsty5NfEEuAf
+X-Gm-Gg: AZFdTZfhvM4zCZO+TuqpKGHq9DoTssioejOmWtev8QWIzgNzAGnoMDzYEMTXfIENsVz
+	l7a6bHOTWNW2u43Arwi3+Ch+n3wlkZlmP047iJa9MCcf+bVupC+ARqMPzuNEbzYVpO+ecjgvMoF
+	gfNMecy3c61+33l2qAr1qBNtq9mDOXejul3XYLpvkINrPXbD4djkHQLRb0cDCYJZiMr5SHtYLgi
+	yJFObtb8pEft92MzXPOG99Zww4YXQ8NpD+tThU6E3kvtbV2EyuIP82thGw0kVqTS9WNDoBvOCwu
+	GGPa22uGprCCgNu7R5YveomeVhCLQHyF7nk3d9A91WQHG9MQ6Nu/Np5xEN1LVofI8yGR8Qd7re3
+	GroMV6M/h2BF6GqRf6gC/ysbPkfXKL3eKrr4W
+X-Received: by 2002:a17:907:c649:20b0:c52:6be9:86fc with SMTP id
+ a640c23a62f3a-c55e97aaefbmr267752066b.32.1797245479620; Mon, 14 Dec 2026
+ 02:51:19 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 15/42] xen/riscv: add guest page fault handling stub
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: xen-devel@lists.xenproject.org,
- Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <7bbd0bce42dcbff08ec4bb12c3831ae498196bfd.1794562488.git.oleksii.kurochko@gmail.com>
- <1796828447.8631fc262581453bbf619ec5b2062170.1a25b5242c600079ba@vates.tech>
-Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <1796828447.8631fc262581453bbf619ec5b2062170.1a25b5242c600079ba@vates.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-720697/1797245374-F33936C6-AB31EDE9/0/0
+References: <20261127222049.128481-1-balaandeguefrancoislionnel@gmail.com>
+ <20261203043613.238744-1-stephen.cheng@citrix.com> <CABqoPO4rgbLpfdEXsXBHMTOWh_noeSqRq5tQibW_gGi-UKAPHA@mail.gmail.com>
+In-Reply-To: <CABqoPO4rgbLpfdEXsXBHMTOWh_noeSqRq5tQibW_gGi-UKAPHA@mail.gmail.com>
+From: =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?= <balaandeguefrancoislionnel@gmail.com>
+Date: Mon, 14 Dec 2026 11:51:08 +0100
+X-Gm-Features: Aa3M54q4lvRgdqgtGwh2jpPajUZdVyUMVuIZOwkjbIMG83NglZe93hTk3TREKug
+Message-ID: <CABqoPO4vUdYr-wqa_HD2j5Zsm42TmnL5D==9pOVD8nuEwBA2UQ@mail.gmail.com>
+Subject: Re: [PATCH] tools/xenconsoled: fix detection of sscanf() failure in xs_gather()
+To: Stephen Cheng <stephen.cheng@citrix.com>
+Cc: anthony.perard@vates.tech, xen-devel@lists.xenproject.org
+Content-Type: text/plain; charset="UTF-8"
+X-purgate-ID: tlsNG-bad1c0/1797245480-BE6DA034-F1F48993/0/0
 X-purgate-type: clean
-X-purgate-size: 2760
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 308
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Anthony,
 
+Gentle ping on this patch, in case it got lost. It has a Reviewed-by
+from Stephen Cheng and still applies to current staging.
 
-On 12/9/26 4:00 PM, Baptiste Le Duc wrote:
->> [ ... 148 lines skipped ... ]
->> +/*
->> + * Is @htinst one of the special pseudoinstruction values, reported for a guest
->> + * page fault taken on an implicit memory access done for VS-stage address
->> + * translation?
->> + *
->> + * It is enough to check only bits[1:0] as according to the spec:
->> + *
->> + * The value is one of the special pseudoinstructions defined later, all of
->> + * which have bits 1:0 equal to 00.
->> + */
-> Nit: the second paragraph is copied from the spec, so "defined later"
-> refers to a later section of the spec, not to anything in this file,
-> and reads as dangling here. It also doesn't say why checking bits 1:0
-> is enough. What about:
-> 
-> /*
->   * Check whether @htinst holds a pseudoinstruction, which is reported when the
->   * guest page fault was taken on an implicit access for VS-stage address
->   * translation.
->   *
->   * Checking bits 1:0 is enough: per the spec, a transformed instruction or a
->   * custom value has bit 0 set, while every pseudoinstruction has bits 1:0 equal
->   * to 00. Zero means no information and is not a pseudoinstruction.
->   */
-> 
+It also carries an Assisted-by: tag, which is no longer wanted. Could
+you drop it when committing? I can also resend without it if you
+prefer.
 
-Acked.
-
->> [ ... 121 lines skipped ... ]
->> + out:
->> +    if ( rc )
->> +        domain_crash(current->domain,
->> +                     "unable to handle guest page fault (cause=%#lx) at gpa %#"PRIpaddr"\n",
->> +                     cause, gf.gpa);
-> 
-> I assume emulate_load()/emulate_store() will call do_mmio(), which
-> dispatches to the appropriate MMIO handler. In that case, what about a
-> guest doing a single-byte access to the vAPLIC, or touching a hole in
-> it? do_mmio() returns -EIO and, with the current code, we crash the
-> domain. Don't we want to inject an access fault for -EIO too, as Arm
-> does for IO_ABORT? Something like:
-> 
->      if ( rc == -EIO )
->      {
->          inject_access_fault(&gf);
->          return;
->      }
-
-Agree, it is what h/w will also do. I will add the following before 
-'out:' label:
-
-     /* The device rejected the access: inject an access fault, as h/w 
-does. */
-     if ( rc == -EIO )
-     {
-         inject_access_fault(&gf);
-         return;
-     }
-
-> 
->> [ ... 31 lines skipped ... ]
->> diff --git a/xen/arch/riscv/traps.c b/xen/arch/riscv/traps.c
->> index efeba0a9ce..db8873d1e4 100644
->> --- a/xen/arch/riscv/traps.c
->> +++ b/xen/arch/riscv/traps.c
->> @@ -14,6 +14,7 @@
->>   
->>   #include <asm/extable.h>
->>   #include <asm/cpufeature.h>
->> +#include <asm/emulate.h>
-> 
-> Nit: <asm/extable.h>, already upstream, isn't in alphabetical order
-> either; maybe you could fix it here too.
-> 
-
-I will take care of that and make it part of this patch.
-
-Thanks.
-
-~ Oleksii
+Thanks,
+Bala
 
