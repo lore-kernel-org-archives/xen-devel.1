@@ -2,49 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5C9606A31D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 15:51:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8C7606A327
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 15:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=JY34Qbrc
-Received: from list by lists.xenproject.org with outflank-mailman.1530216.1712912 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=QE4dwI0O
+Received: from list by lists.xenproject.org with outflank-mailman.1530214.1712902 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd8Kn-0006NG-MH; Mon, 14 Dec 2026 15:51:29 +0000
+	id 1xd8Ke-00068G-Ej; Mon, 14 Dec 2026 15:51:20 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1530216.1712912; Mon, 14 Dec 2026 15:51:29 +0000
+Received: by outflank-mailman (output) from mailman id 1530214.1712902; Mon, 14 Dec 2026 15:51:20 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd8Kn-0006N9-JA; Mon, 14 Dec 2026 15:51:29 +0000
-Received: by outflank-mailman (input) for mailman id 1530216;
- Mon, 14 Dec 2026 15:51:29 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xd8Ke-000689-C8; Mon, 14 Dec 2026 15:51:20 +0000
+Received: by outflank-mailman (input) for mailman id 1530214;
+ Mon, 14 Dec 2026 15:51:19 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a275406fcd000a182@swg.vates.tech>)
- id 1xd8Kn-0006My-6h
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 15:51:29 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a275404405000a182@swg.vates.tech>)
+ id 1xd8Kd-000681-52
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 15:51:19 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd8Km-00Fwo2-Jm
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 16:51:28 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xd8Kc-00F5m6-Hq
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 16:51:18 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a275406fcd000a182@swg.vates.tech>)
- id 6b20105b-bab6-0a2a0a5309dd-0a2a450a8bf0-48
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 16:51:28 +0100
-Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a275404405000a182@swg.vates.tech>)
+ id 6b20106a-2eae-0a2a0a5409dd-0a2a45049944-24
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 16:51:18 +0100
+Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a275406fcd000a182@swg.vates.tech>)
- id 6b201080-f2d2-0a2a450a0019-b9ff1c238afd-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 16:51:28 +0100
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a275404405000a182@swg.vates.tech>)
+ id 6b201076-b57f-0a2a45040019-b9ff1c12b3bd-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 16:51:18 +0100
 Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a275406fcd000a182.003 for <xen-devel@lists.xenproject.org>
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a275404405000a182.004 for <xen-devel@lists.xenproject.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 14 Dec 2026 15:51:26 +0000
+ Mon, 14 Dec 2026 15:51:15 +0000
 Received: from bazzite.gpn.vates.fr (88-188-240-210.subs.proxad.net
  [88.188.240.210]) (Authenticated sender: teddy.astie@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id 5D284835F3;
- Mon, 14 Dec 2026 16:51:26 +0100 (CET)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 0276A835F3;
+ Mon, 14 Dec 2026 16:51:14 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -55,21 +55,21 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=fg0FHKTrH5MMNKCIKAjzjqh6m9geMnVZ7BwvmBzxVNI=;
+ q=dns/txt; s=selector1; bh=vGezeJim43AJfWg3/A/zDNQElrePwT6fQyayVrqqXzs=;
  h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=JY34QbrcONmHnmKE6EQFuRQfXw8dIEN54+k1sI/ybN60aZyj40ALQL2A93Vv+nYCHEa6puu7b
- JXdmRjZW98p6W8jIeKVgUxAjH6TqEchyFXRRl0HpUoON8evWDiuglcPRbt4Uo6kv/yIMMn2n29K
- z7xPTD8I/PXKBjyKUJEHcKDmaw26gO6JzfesvuDnvtZE8pAR43rfkcJZQOx1MRYxEKMjRzp6j3G
- +BCXFfJuoofX9vQORnUT9Sr85yGGPS7aA+8bEoO7912mQ3BHlwsneJad4/O7SjB/DdldrAAfonu
- l56qqRHzI/Trute9AHyNIPaeDmrA2tzFgu+dfZJp2Ncw==
-X-Zone-Loop: db3cb05e6fefcb6c2679f20f3774ad470d029ec60442
+ b=QE4dwI0Ob+QFuAzmybcOUwWTYb4OBrynDLQyY5gbmjo4zAWFAT7Gs1RcnHDI7nGOMK87CrZ/R
+ K7NgoTttrci9rJ3b91eA3Sze8c+reYHT7aZ74rUDT8/pqB9QizPp37wq7izayDk0UQ+yo/MO9uf
+ J6xqe5LcjqbbvUTJDm2+oiNvTaLw2N8E6kPSh+XNH/q0PrJ24S+t4J2icINd3eKBaQuqPVt7xnG
+ F78UehVuqDb4mfx9WnfI2Lmh47QOAzV0eycwt6SEAf2SB/Ra54jFf8wPpeIexIe4LI8xT70N3P1
+ EPqLHMm3VNwWnakhrdTaug8IeW7nevWhR59LgGfJIOvg==
+X-Zone-Loop: 0d4d134beb7919241dc4e0f1f6b83643c8c46a41c606
 x-campaign-type: default
-x-transaction-id: 7ab5a1ed-5724-41e8-840b-293f60f4ef92
-x-swg-uid: 01-ccfebe66-2491-49a9-a951-7a78401a7dec
+x-transaction-id: d05e80a3-3fb4-4cfd-8b0d-0f238017d3f6
+x-swg-uid: 01-a9c7e07d-9e20-4caf-8d7c-bd33ca46fd84
 X-Mailer: Sweego
 Message-ID:
- <1797263486.8631fc262581453bbf619ec5b2062170.1a275406fcd000a182@vates.tech>
-x-swg-bid: 1797263486.8631fc262581453bbf619ec5b2062170.1a275406fcd000a182
+ <1797263475.8631fc262581453bbf619ec5b2062170.1a275404405000a182@vates.tech>
+x-swg-bid: 1797263475.8631fc262581453bbf619ec5b2062170.1a275404405000a182
 Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
 x-campaign-id: default
 x-client-id: 8631fc262581453bbf619ec5b2062170
@@ -78,20 +78,21 @@ To: xen-devel@lists.xenproject.org
 Cc: Teddy Astie <teddy.astie@vates.tech>,
 	Jan Beulich <jbeulich@suse.com>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>
-Subject: [PATCH 2/2] x86emul: Fix x86emul_read_xcr0 potentially reporting xcr0=0
-Date: Mon, 14 Dec 2026 16:51:18 +0100
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
+	=?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>
+Subject: [PATCH 1/2] x86: Use X86_XCR0_X87 as xcr0 reset value
+Date: Mon, 14 Dec 2026 16:51:08 +0100
 In-Reply-To: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
 References: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.621.1440afffab44e935.1a275406e29.42be84214faaccbb=-"
+Content-Type: multipart/alternative; boundary="-=Part.620.b1eb9a9d2206a1c7.1a2754041de.7954df2cd44bd949=-"
 X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797263486505
-X-purgate-ID: tlsNG-4011c0/1797263488-595C3CFC-F4FE78D7/0/0
+X-Bm-Transport-Timestamp: 1797263475166
+X-purgate-ID: tlsNG-ebf023/1797263478-508D9B50-6B322C0B/0/0
 X-purgate-type: clean
-X-purgate-size: 1321
+X-purgate-size: 3621
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -100,37 +101,100 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.621.1440afffab44e935.1a275406e29.42be84214faaccbb=-
+---=Part.620.b1eb9a9d2206a1c7.1a2754041de.7954df2cd44bd949=-
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-xcr0 can't be 0, yet, it can through this function can if xcr0 never
-previously got set by the guest through xsetbv=2E This could show up in
-a emulated xgetbv that returns 0 in this case=2E
+Xen was incorrectly considering xcr0 =3D 3 (X87 | SSE) as reset value
+while hardware one is actually 1 (X87)=2E
 
-Fix it by using the newly introduced vcpu_xcr0() helper=2E
+Fix this by using xcr0 =3D 1 (X87) instead=2E
+Introduce vcpu_xcr0() to avoid open-coding the internal xcr0 =3D=3D 0 case=
+=2E
 
-Fixes: 8ea908be6135 ("x86emul: abstract out XCRn accesses")
+Reported-by: Bala Andegue Fran=C3=A7ois Lionnel <balaandeguefrancoislionne=
+l@gmail=2Ecom>
+Fixes: fb7925518f22 ("vmx: add the support of XSAVE/XRSTOR to VMX guest")
 Signed-off-by: Teddy Astie <teddy=2Eastie@vates=2Etech>
 ---
- xen/arch/x86/x86_emulate/util-xen=2Ec | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ xen/arch/x86/domain=2Ec             | 2 +-
+ xen/arch/x86/i387=2Ec               | 8 ++++++--
+ xen/arch/x86/include/asm/xstate=2Eh | 9 +++++++++
+ 3 files changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/xen/arch/x86/x86_emulate/util-xen=2Ec b/xen/arch/x86/x86_emul=
-ate/util-xen=2Ec
-index 7bdb647e6a=2E=2Ed81a8a48a9 100644
---- a/xen/arch/x86/x86_emulate/util-xen=2Ec
-+++ b/xen/arch/x86/x86_emulate/util-xen=2Ec
-@@ -118,7 +118,7 @@ int cf_check x86emul_read_xcr(unsigned int reg, uint64=
-_t *val,
-     switch ( reg )
-     {
-     case 0:
--        *val =3D current->arch=2Excr0;
-+        *val =3D vcpu_xcr0(current);
-         return X86EMUL_OKAY;
+diff --git a/xen/arch/x86/domain=2Ec b/xen/arch/x86/domain=2Ec
+index 1b60046627=2E=2E16da9833ae 100644
+--- a/xen/arch/x86/domain=2Ec
++++ b/xen/arch/x86/domain=2Ec
+@@ -2146,7 +2146,7 @@ static void __context_switch(void)
+         memcpy(stack_regs, &n->arch=2Euser_regs, CTXT_SWITCH_STACK_BYTES)=
+;
+         if ( cpu_has_xsave )
+         {
+-            if ( !set_xcr0(n->arch=2Excr0 ?: XSTATE_FP_SSE) )
++            if ( !set_xcr0(vcpu_xcr0(n)) )
+                 BUG();
 =20
-     case 1:
+             if ( cpu_has_xsaves && is_hvm_vcpu(n) )
+diff --git a/xen/arch/x86/i387=2Ec b/xen/arch/x86/i387=2Ec
+index c6796bc97b=2E=2E1b1295c4f0 100644
+--- a/xen/arch/x86/i387=2Ec
++++ b/xen/arch/x86/i387=2Ec
+@@ -27,11 +27,13 @@ static inline void fpu_xrstor(struct vcpu *v, uint64_t=
+ mask)
+     /*
+      * XCR0 normally represents what guest OS set=2E In case of Xen itsel=
+f,
+      * we set the accumulated feature mask before doing save/restore=2E
++     * x87 and SSE state are always handled: the guest can use them
++     * whatever its own XCR0 says=2E
+      */
+     ok =3D set_xcr0(v->arch=2Excr0_accum | XSTATE_FP_SSE);
+     ASSERT(ok);
+     xrstor(v, mask);
+-    ok =3D set_xcr0(v->arch=2Excr0 ?: XSTATE_FP_SSE);
++    ok =3D set_xcr0(vcpu_xcr0(v));
+     ASSERT(ok);
+ }
+=20
+@@ -116,11 +118,13 @@ static inline void fpu_xsave(struct vcpu *v)
+     /*
+      * XCR0 normally represents what guest OS set=2E In case of Xen itsel=
+f,
+      * we set the accumulated feature mask before doing save/restore=2E
++     * x87 and SSE state are always handled: the guest can use them
++     * whatever its own XCR0 says=2E
+      */
+     ok =3D set_xcr0(v->arch=2Excr0_accum | XSTATE_FP_SSE);
+     ASSERT(ok);
+     xsave(v, XSTATE_ALL);
+-    ok =3D set_xcr0(v->arch=2Excr0 ?: XSTATE_FP_SSE);
++    ok =3D set_xcr0(vcpu_xcr0(v));
+     ASSERT(ok);
+ }
+=20
+diff --git a/xen/arch/x86/include/asm/xstate=2Eh b/xen/arch/x86/include/as=
+m/xstate=2Eh
+index dc0cd46f92=2E=2Ed4202ffd94 100644
+--- a/xen/arch/x86/include/asm/xstate=2Eh
++++ b/xen/arch/x86/include/asm/xstate=2Eh
+@@ -115,6 +115,15 @@ static inline uint64_t xgetbv(unsigned int index)
+     return lo | ((uint64_t)hi << 32);
+ }
+=20
++/*
++ * The guest's view of XCR0=2E v->arch=2Excr0 is 0 until the guest first =
+writes
++ * XCR0, in which case the architectural #RESET value applies=2E
++ */
++static inline uint64_t vcpu_xcr0(const struct vcpu *v)
++{
++    return v->arch=2Excr0 ?: X86_XCR0_X87;
++}
++
+ static inline bool __nonnull(1)
+ xsave_area_compressed(const struct xsave_struct *xsave_area)
+ {
 --=20
 2=2E56=2E1
 
@@ -143,5 +207,5 @@ XCP-ng & Xen Orchestra - Vates s=
 olutions
 
 web: https://vates=2Etech
----=Part.621.1440afffab44e935.1a275406e29.42be84214faaccbb=---
+---=Part.620.b1eb9a9d2206a1c7.1a2754041de.7954df2cd44bd949=---
 
