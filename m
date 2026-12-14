@@ -2,46 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31493606A33C
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20975606A31D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 09:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0U7CL95B
-Received: from list by lists.xenproject.org with outflank-mailman.1529716.1712482 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=PH+AFau8
+Received: from list by lists.xenproject.org with outflank-mailman.1529736.1712490 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd2bC-0004vh-MT; Mon, 14 Dec 2026 09:44:02 +0000
+	id 1xd2oO-0006sd-Rf; Mon, 14 Dec 2026 09:57:40 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1529716.1712482; Mon, 14 Dec 2026 09:44:02 +0000
+Received: by outflank-mailman (output) from mailman id 1529736.1712490; Mon, 14 Dec 2026 09:57:40 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd2bC-0004va-Jo; Mon, 14 Dec 2026 09:44:02 +0000
-Received: by outflank-mailman (input) for mailman id 1529716;
- Mon, 14 Dec 2026 09:44:01 +0000
+	id 1xd2oO-0006sW-Oo; Mon, 14 Dec 2026 09:57:40 +0000
+Received: by outflank-mailman (input) for mailman id 1529736;
+ Mon, 14 Dec 2026 09:57:39 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xd2bB-0004vU-Ir
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 09:44:01 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a273fc755b000289e@swg.vates.tech>)
+ id 1xd2oM-0006qi-O7
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 09:57:39 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd2bA-00DpbR-Vz
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 10:44:00 +0100
+ id 1xd2oM-00AtiJ-4d
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 10:57:38 +0100
 Received: from [10.42.69.8] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1fba5c-e002-0a2a0a5209dd-0a2a45089a54-16
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 10:44:00 +0100
-Received: from [209.85.128.48] (helo=mail-wm1-f48.google.com)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a273fc755b000289e@swg.vates.tech>)
+ id 6b1fbd8e-bab6-0a2a0a5309dd-0a2a4508bbb8-14
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 10:57:37 +0100
+Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
  by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1fba60-f659-0a2a45080019-d1558030a9f3-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 10:44:00 +0100
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4bbcb9bccf6so18919065e9.1
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 01:44:00 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd83bdd7e7sm53771365e9.7.2026.12.14.01.43.59
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 01:43:59 -0800 (PST)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a273fc755b000289e@swg.vates.tech>)
+ id 6b1fbd91-f659-0a2a45080019-b9ff1c128b9f-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 10:57:37 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a273fc755b000289e.008 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 14 Dec 2026 09:57:34 +0000
+Received: from [192.168.1.37] (lfbn-lyo-1-344-32.w2-7.abo.wanadoo.fr
+ [2.7.177.32]) (Authenticated sender: baptiste.le-duc)
+ by mail2.vates.fr (Postfix) with ESMTPSA id BD665834CD;
+ Mon, 14 Dec 2026 10:57:33 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,200 +53,84 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Content-Language:References:Cc:To:From:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797241440; x=1797846240; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U/HgVxlElLCC9Lw5DylFjJhCOjulClfj5ZtjRolFZRU=;
-        b=0U7CL95BLrhKvtQw21S81c0p2lHHGQe8wPPfwf0QXzL3uzOZIvJgik1IDh3C8F0mtO
-         Q4IUuL2CClojK/Z1MFmK4+Hk7WauSaxIv6XdJshQoLZW8MUPYPsJMa/eaAgL5gxvEjJo
-         eM7PMwHrpweqrJ9r4ewf8FFm/MDE8jN6zb3E+eCSdM1+XQcvr2Ba9v4pxQnXmoSQRBgp
-         JrpT+6h6efJbhkLFbUdst7502ZR1NYBucNGwAJaJBBwVEVV8PvFdH3fv1tD+smrN1sPS
-         Ci1zI5uZVBq+F/Tw2pnXGBuS7FBhbjarBFVFV5kuATd8Fellug7SpXnigSiqO0cu+iTb
-         zD0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797241440; x=1797846240;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U/HgVxlElLCC9Lw5DylFjJhCOjulClfj5ZtjRolFZRU=;
-        b=Ou7ZCTnTdCPHCWkeJJTHZwMruh9OAB8Sz5rVyw7H5eJthtsQxIslJEvTPIcy7/64M4
-         F5mZZu6nsrIsO/15AOquCWGwKEJpwBC+vo5qJZ6jW8fBnnj0mNzqZYDDMR0F6s9hmAaL
-         poG7PTJ2cwZrw62XQEpcvjA0Yg+kI7t/QhhIHqm1Qo+RBhQYPsolJXrNXQURo44uNt28
-         8+ShlmKgn3Ac+sQhyBM11MHS8XKeTL6EDDHBXTiAhAzxU9Jo0vp4jMoOgwD7nc/IYQ33
-         PBaZy2VmsDNSwmAqHSB8IR3w80hLqdUDWBGWwT2xOU9tRg4+WehGBPSShk43JJZSEj2K
-         SVeQ==
-X-Gm-Message-State: APuU4Z9VkeqJKrtmMYJYtcZCpxPT5EG3tsKWoR7v7BMiEhvcD8Zyd1cg
-	o2QnUDil54ipRjf71yqrTDge5XpnOxjjRSihBdcCOCvx9j8CGSvJCSRG
-X-Gm-Gg: AZFdTZenJm51YRyMuCfq4cqSp98jvhtpqBacUg3MLaet2fKK+nauJ4pl+mDg+GjprzU
-	7/DQT0npYvSiusFJb3e8BhWJksG74KXpXne8/12cdx01Sf+IKjQ0gxlpnXH4TesGCydZVz9NYH4
-	Hz9njJbu3qtZ14wS7vddNhPcsQj47rmN78jrfgVU/dxdQ6aoOP3AOUBx4rEgkC6mFcptRhFZ45O
-	5P9p6LWx0+6T7HmfGcAnx/+2DEBkIazb/b9SzKKWIXap7RyBJWO0JWSLIj/RuE3NGilZQ15Ri5a
-	iu+fApPsrReW8Eg1w1wXXpZDgr84v4gq9w/XY/xjs3mPm9xggQ/EMoAUsNGHfbhTwd17t5UuL5k
-	XGOKqknxYIV89lyNVmmTyu+zGoJQhCDT0Eigz83pmOwcJho1oJiXb1i+3F+UL3ED793FrWPWmIh
-	4oeLKVsT07N5L5KVOX80h8sUGVhPkDHsg8pWyc3sKQ1ZfteCyheSAaDCWdJ1MywKbrQr8TnYIIO
-	OPVZXR0IeHTQY9Sx1HtvHup1VqpUGDYZIS6blPLiQLNjYoqoqRgrPxZo1Voe8vQMAHiYk+b8gWF
-	hl9sTDIuVB5lENoXnqGXhv9Pb+pP+u6uUXZs0SDXVkXnRSie5VCqEULDKSOaoVZO+rGcAtn3XTS
-	ktg==
-X-Received: by 2002:a05:600c:8b04:b0:4bc:1be9:99bc with SMTP id 5b1f17b1804b1-4bc31c2b332mr137979235e9.12.1797241440203;
-        Mon, 14 Dec 2026 01:44:00 -0800 (PST)
-Message-ID: <889d0949-539e-4ffe-8699-542e84705cba@gmail.com>
-Date: Mon, 14 Dec 2026 10:43:57 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=PJeYEHtd92K32J+3LvnF96eAupGY/KCevV80gezSiJY=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
+ b=PH+AFau8r7LKeg8dxx/u4p2FP7qU0uqCv0U7L4ULXDEUJtlO/pXTGT57Y5SMDxGef08YVLxsc
+ xQQBLWtBzlC+BOgtKF8g/U2lT3QECEdhP9no5sMDlQlXfpiuRMzBH8qfLtLwQLKO5VPuFu1789E
+ qr7qbYorVWZ77mYF5QSyIRzGhdVTCHPRvw466FtjZND7DB3VAzKPfmJWZj5X9zHQ8qPGZZ5yAa+
+ JQ0iVkD0vaT7ECHQTT7z3VyxYfnwPDFbUhv2Gp3jfrKDjvj74pfc7blnocQm4JuGT1uWqk4uAy+
+ TX1Sgx4/dH0jAHqI5T4KBuNBlZbG8FBnt4+C78t0qdoA==
+X-Zone-Loop: 787204f04875d81eaa518ab78d61c9d0f9275a717c1a
+x-campaign-type: default
+x-transaction-id: 773db2e7-21e0-4de9-9762-a691ec4195b2
+x-swg-uid: 01-f393e508-b81e-45b6-9201-e407a69d611e
+X-Mailer: Sweego
+Message-ID:
+ <1797242254.8631fc262581453bbf619ec5b2062170.1a273fc755b000289e@vates.tech>
+x-swg-bid: 1797242254.8631fc262581453bbf619ec5b2062170.1a273fc755b000289e
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 14/42] xen/riscv: extend exception tables with type and
- data fields
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: xen-devel@lists.xenproject.org,
- Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <bd00ba03c1a8a0ba750c6e8402557c4fc5919161.1794562488.git.oleksii.kurochko@gmail.com>
- <1796750076.8631fc262581453bbf619ec5b2062170.1a256a668e6000ad91@vates.tech>
- <ba341803-726b-4168-b7cd-f13b9b43b9ed@gmail.com>
-Content-Language: en-US
-In-Reply-To: <ba341803-726b-4168-b7cd-f13b9b43b9ed@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-c1860d/1797241440-CD74B87B-7F45C258/0/0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 1/2] xen/riscv: implement udelay()
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+Cc: xen-devel@lists.xenproject.org, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ Connor Davis <connojdavis@gmail.com>, 
+ Oleksii Kurochko <oleksii.kurochko@gmail.com>, andrew.cooper3@citrix.com, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
+ Julien Grall <julien@xen.org>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
+ Stefano Stabellini <sstabellini@kernel.org>
+In-Reply-To: <MA0PR01MB9217A323B64DED3F56CCE22CFD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+References: <MA0PR01MB92178019BB1BF6D05BB8C812FD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+ <MA0PR01MB9217A323B64DED3F56CCE22CFD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+Date: Mon, 14 Dec 2026 10:57:26 +0100
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797242248; l=864;
+ i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
+ bh=v/swO9rLp4gmCmOZRUHbM/mrqeSYdiOJ+3uIJ83PhcM=;
+ b=9Cb1N2X0UNOgoZ/2F+UR1bdRztlSMGOtL1/+KwnyY7mKRZKeQD47rnWyaTnHpkCw057A5VhQE
+ IN2duxkxr9LDjCb2xH1Og2OFzHcDcXpk9h6FUFAFFkgZ4JAy8mLJp9E
+X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
+ pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1797242254042
+X-purgate-ID: tlsNG-c1860d/1797242257-CCD7087B-25160D6E/0/0
 X-purgate-type: clean
-X-purgate-size: 4598
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 864
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/9/26 12:49 PM, Oleksii Kurochko wrote:
+> udelay() is still a stub that hits BUG_ON(), so mdelay() can't be used
+> on RISC-V, for example to honour the delay in machine_restart().
 > 
+> Implement udelay() by busy-waiting on the time CSR, as Linux's RISC-V
+> __delay() does. Convert the delay to timer ticks once, dividing cpu_khz
+> by 1000 first, as x86 does, to avoid overflow in the multiplication.
+> Round the division up, so that a timebase below 1 MHz doesn't turn
+> every delay into zero ticks, then spin until that many ticks have
+> passed.
 > 
-> On 12/8/26 6:14 PM, Baptiste Le Duc wrote:
->>> [ ... 242 lines skipped ... ]
->>> diff --git a/xen/arch/riscv/include/asm/extable.h b/xen/arch/riscv/ 
->>> include/asm/extable.h
->>> index 0209b2f3bf..76dadb3b9b 100644
->>> --- a/xen/arch/riscv/include/asm/extable.h
->>> +++ b/xen/arch/riscv/include/asm/extable.h
->>> @@ -3,17 +3,24 @@
->>>   #ifndef RISCV_EXTABLE_H
->>>   #define RISCV_EXTABLE_H
->>> +#include <asm/gpr-num.h>
->>> +
->>> +#define EX_TYPE_FIXUP       0
->>> +#define EX_TYPE_TRAP_INFO   1
->>> +
->>>   #ifdef __ASSEMBLER__
->> I just realized: is this really needed at all? I don't see any .S file
->> which includes extable.h.
->>> [ ... 86 lines skipped ... ]
->>> diff --git a/xen/arch/riscv/include/asm/gpr-num.h b/xen/arch/riscv/ 
->>> include/asm/gpr-num.h
->>> new file mode 100644
->>> index 0000000000..6da5450c07
->>> --- /dev/null
->>> +++ b/xen/arch/riscv/include/asm/gpr-num.h
->>> @@ -0,0 +1,53 @@
->>> +/* SPDX-License-Identifier: GPL-2.0-only */
->>> +/*
->>> + * Based on Linux 6.16 arch/riscv/include/asm/gpr-num.h, with the
->>> + * register list turned into GPR_LIST() instead of being open-coded
->>> + * with .irp, so that it can also be used outside of assembly.
->>> + */
->>> +#ifndef RISCV_GPR_NUM_H
->>> +#define RISCV_GPR_NUM_H
->>> +
->>> +/*
->>> + * GPRs by ABI name, together with their register number (x0 .. x31).
->>> + *
->>> + * This is the single source of truth for the mapping; users expand 
->>> it with
->>> + * their own per-register macro. Among them, the layout of struct 
->>> cpu_user_regs
->>> + * is checked against this list at build time (see 
->>> build_assertions() in
->>> + * domain.c), so neither list can be changed without the other.
->>> + */
->>> +#define GPR_LIST(x)                                 \
->>> +    x(0,  zero) x(1,  ra)  x(2,  sp)  x(3,  gp)     \
->>> +    x(4,  tp)   x(5,  t0)  x(6,  t1)  x(7,  t2)     \
->>> +    x(8,  s0)   x(9,  s1)  x(10, a0)  x(11, a1)     \
->>> +    x(12, a2)   x(13, a3)  x(14, a4)  x(15, a5)     \
->>> +    x(16, a6)   x(17, a7)  x(18, s2)  x(19, s3)     \
->>> +    x(20, s4)   x(21, s5)  x(22, s6)  x(23, s7)     \
->>> +    x(24, s8)   x(25, s9)  x(26, s10) x(27, s11)    \
->>> +    x(28, t3)   x(29, t4)  x(30, t5)  x(31, t6)
->>> +
->>> +/* Number of GPRs described by GPR_LIST(). */
->>> +#define NR_GPRS 32
->>> +
->>> +#ifdef __ASSEMBLER__
->> Same here.
+> cpu_khz is only set by preinit_xen_time(). Before that it is 0, and
+> udelay() returns without waiting.
 > 
-> Lets then drop it for now.
+> Assisted-by: Claude
+Nit: this is not needed anymore since commit 5a6de28c70da ("docs: drop the
+Assisted-by: tag").
+Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
-Based on the response to the patch [1] lets keep __ASSEMBLER__ case.
-
-[1] 
-https://lore.kernel.org/xen-devel/2ac20b87-a7b2-4ab8-9509-6003f9bf3c9b@gmail.com/
-
-> 
->>> [ ... 89 lines skipped ... ]
->>> diff --git a/xen/arch/riscv/include/asm/riscv_encoding.h b/xen/arch/ 
->>> riscv/include/asm/riscv_encoding.h
->>> index 481ee2813b..887edce6b6 100644
->>> --- a/xen/arch/riscv/include/asm/riscv_encoding.h
->>> +++ b/xen/arch/riscv/include/asm/riscv_encoding.h
->>> @@ -903,8 +903,13 @@
->>>   #define REG_OFFSET(insn, pos)        \
->>>       (SHIFT_RIGHT((insn), (pos) - LOG_REGBYTES) & REG_MASK)
->>> +/*
->>> + * The x0..x31 block of struct cpu_user_regs is not required to sit 
->>> at the
->>> + * start of the structure, so anchor the offset at ->zero (x0) 
->>> rather than
->>> + * at the structure itself.
->>> + */
->>>   #define REG_PTR(insn, pos, regs)    \
->>> -    (unsigned long *)((unsigned long)(regs) + REG_OFFSET(insn, pos))
->>> +    (unsigned long *)((unsigned long)&(regs)->zero + 
->>> REG_OFFSET(insn, pos))
->>
->> You already explained your choice on v3, thanks for that, but I'm not
->> quite sure we should keep it as is.
->>
->> I agree REG_PTR() must not keep relying on x0..x31 sitting at offset 0,
->> but we now have duplicated logic: regs_gpr_ptr() is also anchored at
->> ->zero in struct cpu_user_regs, so the next layout change has to touch
->> both.
->>
->> Looking at the series, the only user REG_PTR() ever had was guest_gpr()
->> in v2's "add helpers for decoding a trapped load or store", and that
->> became regs_gpr_ptr() in v3. Nothing in the tree or in the rest of the
->> series uses REG_PTR(), GET_RS*(), GET_SP() or SET_RD(). So how about
->> dropping these macros (here or in a separate patch)?
->>
-> 
-> Lets drop them.
-> 
-This drop was already acked in [2].
-
-[2] 
-https://lore.kernel.org/xen-devel/1796822211.8631fc262581453bbf619ec5b2062170.1a25af31d4d00079ba@vates.tech/
-
-~ Oleksii
+-- 
+Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
