@@ -2,47 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2F5606A31D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B864606A31D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zok/p/f4
-Received: from list by lists.xenproject.org with outflank-mailman.1530467.1713138 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If5vQmru
+Received: from list by lists.xenproject.org with outflank-mailman.1530470.1713145 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd9pj-00060C-R1; Mon, 14 Dec 2026 17:27:31 +0000
+	id 1xd9pn-0006JP-5c; Mon, 14 Dec 2026 17:27:35 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1530467.1713138; Mon, 14 Dec 2026 17:27:31 +0000
+Received: by outflank-mailman (output) from mailman id 1530470.1713145; Mon, 14 Dec 2026 17:27:35 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd9pj-000603-M5; Mon, 14 Dec 2026 17:27:31 +0000
-Received: by outflank-mailman (input) for mailman id 1530467;
- Mon, 14 Dec 2026 17:27:29 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xd9pn-0006JH-22; Mon, 14 Dec 2026 17:27:35 +0000
+Received: by outflank-mailman (input) for mailman id 1530470;
+ Mon, 14 Dec 2026 17:27:33 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <visitorckw@gmail.com>) id 1xd9ph-0005xa-Kp
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 17:27:29 +0000
+ (envelope-from <visitorckw@gmail.com>) id 1xd9pl-0006FI-Hb
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 17:27:33 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd9ph-007kth-1X
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 18:27:29 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xd9pk-00FLtt-UN
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 18:27:32 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <visitorckw@gmail.com>)
- id 6b2026ee-2eae-0a2a0a5409dd-0a2a45088c24-42
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 18:27:29 +0100
-Received: from [209.85.214.175] (helo=mail-pl1-f175.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2026cf-e002-0a2a0a5209dd-0a2a450482bc-36
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 18:27:32 +0100
+Received: from [209.85.214.178] (helo=mail-pl1-f178.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <visitorckw@gmail.com>)
- id 6b2026ff-f659-0a2a45080019-d155d6afb90f-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 18:27:28 +0100
-Received: by mail-pl1-f175.google.com with SMTP id
- d9443c01a7336-2f4b1592265so11706415ad.3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 09:27:28 -0800 (PST)
+ id 6b202703-b57f-0a2a45040019-d155d6b2b47f-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 18:27:32 +0100
+Received: by mail-pl1-f178.google.com with SMTP id
+ d9443c01a7336-2f0481b35c9so18915495ad.0
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 09:27:32 -0800 (PST)
 Received: from visitorckw-work01.c.googlers.com.com
  (55.11.81.34.bc.googleusercontent.com. [34.81.11.55])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f4b307b73asm50098365ad.15.2026.12.14.09.27.22
+ d9443c01a7336-2f4b307b73asm50098365ad.15.2026.12.14.09.27.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 09:27:26 -0800 (PST)
+ Mon, 14 Dec 2026 09:27:30 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,43 +53,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269247; x=1797874047; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1797269251; x=1797874051; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QkmFcC3ZEgo6FCP+eGTaBYT9Kd71Jh155BOzixkEfkA=;
-        b=zok/p/f4Ma1TymyMsxER6CGfXvYIz4k6/0LRM67Q5HpYpTnhRvu3t+hG+BirTDn94M
-         nHcP5mJxncASekzB1rYj+bDehSRj+sKj+K/YnWEg4+A7vBV2s7HB1LdNJCOhjzJhD02H
-         XFGJj40Zj2b0qz8qK/capuLSQHM1Ca98cTt+eeEgFB3cczroYz36TtF4BPjwKWa3LADf
-         Z+8A9KZYYQEWuq0is0gtq6svhDIYDtP69731VTI0ipMGkyLt1/td8yHfEwaGwrN/QITm
-         je852eFxqM5neXLtrOB0b/3jhwLTNf3xOds52XupFmyi5LnKfuhSb6xLzHpzI+mY6Cph
-         /TNQ==
+        bh=b0U0JB0eQLj+16gXRhD7vuorTdZiPbutYezL3Wz4Mow=;
+        b=If5vQmrunf6fZeqVNGkoWw/17lkEiRIAKq05xYAKB5G9E2iGHDH7MXZHPZU8OhLQpl
+         JT30gQRo5ltocqS3NvuKi/Sp2oCy57uxX9G5B8shdFeWQj+8IZX6rLz1bqdfR0JM7NXA
+         TLbxRS3e501Jzs29l5Q8rrcGz335wHvPvVJNdAuBbm07Wwmren9vrLr97I3OQqK04YWv
+         /eN7WN8ZIjWmGykkHlbrX7eifrV/2nd4fw7GbW3pJ0pVd6MlzxREaeFLjE+IYPswIATy
+         Fp761KDXd7dqTq3YQ7A6G4WEn4oE6Bj0B2fZ9w7VT+erQBppv4+/x4TOChtL4PwDkz6g
+         ZkxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269247; x=1797874047;
+        d=1e100.net; s=20260707; t=1797269251; x=1797874051;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QkmFcC3ZEgo6FCP+eGTaBYT9Kd71Jh155BOzixkEfkA=;
-        b=NKmfEIjT4UeWGNsXGcSH8ISFzZdy4xu+jUXvbZmB9HMdvxsRIIlSjhmhr8KEfE5mtT
-         zs9v2I1l+LqLRb6FMPiIgIM5dg3V5nl7IADET4MLjdX11QRH6gObq80FN+dt9cKXIUIZ
-         S6QxmrbJbrM9m+Rw7wkpG/cbpKagKvYrrOGEV3/3Yaetxh5CQZqsYvsIkDql9CQD7VZC
-         8viiX+AxBczsovIYj7JEyuHQ5d+Z+wHeBgDOJ5gp7sFIMMAeLCfA25+FyXvFisk3hooZ
-         SLUdXOPK7m0DEBZWXNs5uk++u0n4KVgcXbxBfvYcvIGccoBwCrj21qPdcSXKaZZ3QwSW
-         DYAg==
-X-Gm-Message-State: AB4q+uHMJPQ9JGvi1G0Q69zkOlScgUndYeuhCENQPQNVB5hProBWWCfu
-	oufEaVc8PKd9n3VdfkSf+egGrYe8tTavrt8td5dqUUNVin0SjCxzx0ubEU3xZA==
-X-Gm-Gg: AZFdTZe0HZ+r5Nm4j1X83zCohoGp1+0IzlOqrC3xrrWhw6zQ+sxxSuyt8YkJ/w8T1oZ
-	jRfgmBzfP8v78VHF+63U1hfblXbCyaJmdSp7DWPGdTWNXFcpy783m8GFZQvw1M/deae2ZV4E7UT
-	lVI6noyS6M1UtxRY3jrgbXey+qV77T74AfR02FlkehP8GMgdj3XnfLYDcEQyLrtNmeDy4OBYOIC
-	8cymEomIZL0/Kc/KY9A6NxW9r7mqq9d1sk+h+5+aBS/VvqIRjbw4CLBzKXpnJtWiIiczGW7C7jB
-	b9i9t77DS2v6EnPLhbapShaSzAoWLD5szLDH8cDJr+rmI2uPC8WMtsmarx1UWubKwhBjo/17Yt/
-	7b1SyZ7SxTF9SBigCweKfl33QcZ18NruOzj4sMcO08EnguqWk7GwrVo8uLNgsvjtR2E670znpbH
-	/L7k7iLwUiBR4XGyIFMLQmCvdkvoNtxxzC0xkGnGs6HzdbUpkviPnujGVEaAGJGzWvz9EdEXk1W
-	zaK9KeRItEuPkQUbbKIE4S49BtPcyt1JJiUrpLqTOqFOh7neiH1+y06h9D4jyo6hXBX0RYJZ8tM
-	FuQ6m2zlHS5AV7ygaqNUiFA09Agu4xw5qltzMvcmSVFLwZIJG995EsBew7lnJ6IgQmWhr4yfUq0
-	IxLX9axYZDuH3Lt8fQfampYs=
-X-Received: by 2002:a17:902:e80e:b0:2f2:dc2:368c with SMTP id d9443c01a7336-2f49f389e31mr62637545ad.6.1797269246725;
-        Mon, 14 Dec 2026 09:27:26 -0800 (PST)
+        bh=b0U0JB0eQLj+16gXRhD7vuorTdZiPbutYezL3Wz4Mow=;
+        b=rKpvkGTmWyF19XjHEcjvaC5o2Y7oJSksSMNc8oqOwDSDkTBuDBLgR7bLHvgQ1qCU0Y
+         USm9CkqWZREv+v7PhEBHGH4wgx0Tx/XbB2hjuW018fZeTdFBVsFi2523f2ncTa9Eedmr
+         ZFq4NujptQlmbt3INfqXbWyEIeLIRkxxIRZ7R5MHGQP0MqXRKwMjCblKyDGnijhUiyr6
+         MW+qxnEAjDoftNBQUp7VsqI8WTLsraLpi2CIp8xL68wb0e3N/Jc/XseZZuZfhcchvyKc
+         ODB6Fsxl3dTTZ/TUGY+N/ZcxJyK1nmHTFc/4fZHOHSl4AiPgx3WzOgQLcE85GSQ0bZFQ
+         Tidw==
+X-Gm-Message-State: AB4q+uEEmngOSaaSgwAzjVq4f/QNwF8IcCNbSVK1XFjB1z8y1Oww6trD
+	4Bmcv8jFXQ3ucRCDpXvlPN0pXJ96YOzDO0hNv2Ct59xr+S8rLjLlOX9s1njERQ==
+X-Gm-Gg: AZFdTZccdr59as2J+YRpwOCx5PobaAUgUtcj2Eu/dNlXGKUyHFVKVTF8Sf6SAoGIi5C
+	x6W0gQD/BXg3xIg6/p2j7CKqnS78I2oHGz+wltRaCju8aAAnOrcjRHEFnlRMd0s/2cqYMc2mDEG
+	fNlJQ19qUYTTxfmytJboYNQdHssQe/cKD4WYAp+b3Zf/zfHKY2gWHuVv6MnXCUp4siR+3mbb7QM
+	qO+P3PfrQ2DYT8ouf/FlgKAHNlLC++/CIMQAQG+60+tlxxXUnj1gjcOPO8TcZwzxoLQbLHsyClq
+	UHI5Gj5tyOpc6kgH0SNhtle6ymtgy03lgNWfMMZHiJ/s3y2U6n7G73b5yAZNmDpj9Y34Nt3XRL0
+	iX58a9qsS+Wr51peLFASYjXj9EUZikNBKWIqrUkPbUyLLHXW71ijJR/5pIupMhz9RAe48MXGYHB
+	8n0SvJfeQcjpNBndzScbW7Bf85nHrUw7Kz8NzeJHioX8Jd5oH3w0TPj4LdqcGa3cH+SRtCmlckD
+	lkPMkCfuqQVFgo/jsAbMGXY6xKOUV8UN/2sTefES6phM87+Fj1DD/bcnNi3dzmkZVD6fOYqWWwd
+	Rzm1bu5Q031JZWJhWgWuBNo6IlPRLlTgExej6Rr9HOk/5aby2k6FIxMVb4z5ezt48Fdqc7O8jTW
+	OQuDaf4USjfXPuQ1EQGyLOks=
+X-Received: by 2002:a17:902:ce02:b0:2ef:e5a3:e5b9 with SMTP id d9443c01a7336-2f49f278f91mr55278485ad.0.1797269250714;
+        Mon, 14 Dec 2026 09:27:30 -0800 (PST)
 From: Kuan-Wei Chiu <visitorckw@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: andrew.cooper3@citrix.com,
@@ -103,18 +103,18 @@ Cc: andrew.cooper3@citrix.com,
 	marscheng@google.com,
 	eleanor15x@gmail.com,
 	visitorckw@gmail.com
-Subject: [PATCH 3/5] xen/sort: optimize heapsort with double-pop variation
-Date: Mon, 14 Dec 2026 17:27:06 +0000
-Message-ID: <20261214172708.1971765-4-visitorckw@gmail.com>
+Subject: [PATCH 4/5] xen/sort: optimize heapsort for handling final 2 or 3 elements
+Date: Mon, 14 Dec 2026 17:27:07 +0000
+Message-ID: <20261214172708.1971765-5-visitorckw@gmail.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261214172708.1971765-1-visitorckw@gmail.com>
 References: <20261214172708.1971765-1-visitorckw@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-c1860d/1797269249-D514E87B-A92EB8B5/0/0
+X-purgate-ID: tlsNG-ebf023/1797269252-C0AD8B50-8A545A23/0/0
 X-purgate-type: clean
-X-purgate-size: 3851
+X-purgate-size: 2364
 X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -124,89 +124,60 @@ X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instead of popping only the maximum element from the heap during each
-iteration, we now pop the two largest elements at once.  Although this
-introduces an additional comparison to determine the second largest
-element, it enables a reduction in the height of the tree by one during
-the heapify operations starting from root's left/right child.  This
-reduction in tree height by one leads to a decrease of one comparison and
-one swap.
+After building the heap, the code continuously pops two elements from the
+heap until only 2 or 3 elements remain, at which point it switches back to
+a regular heapsort with one element popped at a time.  However, to handle
+the final 2 or 3 elements, an additional else-if statement in the while
+loop was introduced, potentially increasing branch misses.  Moreover, when
+there are only 2 or 3 elements left, continuing with regular heapify
+operations is unnecessary as these cases are simple enough to be handled
+with a single comparison and 1 or 2 swaps outside the while loop.
 
-This optimization results in saving approximately 0.5 * n swaps without
-increasing the number of comparisons.  Additionally, the heap size during
-heapify is now one less than the original size, offering a chance for
-further reduction in comparisons and swaps.
+Eliminating the additional else-if statement and directly managing cases
+involving 2 or 3 elements outside the loop reduces unnecessary conditional
+branches resulting from the numerous loops and conditionals in heapify.
 
-The following experimental data is based on the array generated using
-get_random_u32().
+This optimization maintains consistent numbers of comparisons and swaps
+for arrays with even lengths while reducing swaps and comparisons for
+arrays with odd lengths from 2.5 swaps and 1 comparison to 1.5 swaps and 1
+comparison.
 
-| N     | swaps (old) | swaps (new) | comparisons (old) | comparisons (new) |
-|-------|-------------|-------------|-------------------|-------------------|
-| 1000  | 9054        | 8569        | 10328             | 10320             |
-| 2000  | 20137       | 19182       | 22634             | 22587             |
-| 3000  | 32062       | 30623       | 35833             | 35752             |
-| 4000  | 44274       | 42282       | 49332             | 49306             |
-| 5000  | 57195       | 54676       | 63300             | 63294             |
-| 6000  | 70205       | 67202       | 77599             | 77557             |
-| 7000  | 83276       | 79831       | 92113             | 92032             |
-| 8000  | 96630       | 92678       | 106635            | 106617            |
-| 9000  | 110349      | 105883      | 121505            | 121404            |
-| 10000 | 124165      | 119202      | 136628            | 136617            |
-
-
-Link: https://lkml.kernel.org/r/20240113031352.2395118-3-visitorckw@gmail.com
+Link: https://lkml.kernel.org/r/20240527203011.1644280-4-visitorckw@gmail.com
 Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>
 Cc: Ching-Chun (Jim) Huang <jserv@ccns.ncku.edu.tw>
-Cc: George Spelvin <lkml@sdf.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git 0e02ca29a563
-
-Use unsigned int with an explicit ternary for shift to comply with
-MISRA C rules.
-
+Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git 41ed78043508
 Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>
 ---
- xen/include/xen/sort.h | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ xen/include/xen/sort.h | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/xen/include/xen/sort.h b/xen/include/xen/sort.h
-index b020c9ac46..95568cb9b5 100644
+index 95568cb9b5..086d4f6d00 100644
 --- a/xen/include/xen/sort.h
 +++ b/xen/include/xen/sort.h
-@@ -30,6 +30,7 @@ void sort(void *base, size_t num, size_t size,
-     /* Pre-scale counters for performance. */
-     size_t n = num * size, a = (num / 2) * size;
-     const size_t lsbit = ISOLATE_LSB(size); /* Used to find parent */
-+    unsigned int shift = 0;
- 
-     if ( !a ) /* num < 2 || size == 0 */
-         return;
-@@ -45,14 +46,23 @@ void sort(void *base, size_t num, size_t size,
-     {
-         size_t b, c, d;
- 
--        if ( a )                /* Building heap: sift down --a */
--            a -= size;
--        else if ( n > size )    /* Sorting: extract root to --n */
-+        if ( a )                 /* Building heap: sift down a */
-+            a -= size << shift;
-+        else if ( n > 3 * size ) /* Sorting: extract two largest elements */
-+        {
-+            n -= size;
-+            swap(base, base + n);
-+            shift = cmp(base + size, base + 2 * size) <= 0 ? 1 : 0;
-+            a = size << shift;
-+            n -= size;
-+            swap(base + a, base + n);
-+        }
-+        else if ( n > size )     /* Sorting: extract root */
-         {
+@@ -57,11 +57,6 @@ void sort(void *base, size_t num, size_t size,
              n -= size;
-             swap(base, base + n);
+             swap(base + a, base + n);
          }
--        else                    /* Sort complete */
-+        else                     /* Sort complete */
+-        else if ( n > size )     /* Sorting: extract root */
+-        {
+-            n -= size;
+-            swap(base, base + n);
+-        }
+         else                     /* Sort complete */
              break;
  
-         /*
+@@ -104,6 +99,11 @@ void sort(void *base, size_t num, size_t size,
+             swap(base + b, base + c);
+         }
+     }
++
++    n -= size;
++    swap(base, base + n);
++    if ( n == size * 2 && cmp(base, base + size) > 0 )
++        swap(base, base + size);
+ }
+ 
+ #endif /* __XEN_SORT_H__ */
 
