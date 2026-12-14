@@ -2,60 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E809606A31D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B54606A32D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RqPscdeC
-Received: from list by lists.xenproject.org with outflank-mailman.1529957.1712742 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DvEjBcmk
+Received: from list by lists.xenproject.org with outflank-mailman.1529968.1712749 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd4up-0000mJ-TY; Mon, 14 Dec 2026 12:12:27 +0000
+	id 1xd4vx-0001T2-4m; Mon, 14 Dec 2026 12:13:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1529957.1712742; Mon, 14 Dec 2026 12:12:27 +0000
+Received: by outflank-mailman (output) from mailman id 1529968.1712749; Mon, 14 Dec 2026 12:13:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd4up-0000m9-Pb; Mon, 14 Dec 2026 12:12:27 +0000
-Received: by outflank-mailman (input) for mailman id 1529957;
- Mon, 14 Dec 2026 12:12:27 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xd4vx-0001Sv-1g; Mon, 14 Dec 2026 12:13:37 +0000
+Received: by outflank-mailman (input) for mailman id 1529968;
+ Mon, 14 Dec 2026 12:13:35 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Michal.Orzel@amd.com>) id 1xd4uo-0000lp-VR
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 12:12:27 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xd4vv-0001Se-Rd
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 12:13:35 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd4uo-00EN08-BC
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 13:12:26 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xd4vv-00DJ5o-0h
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 13:13:35 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Michal.Orzel@amd.com>)
- id 6b1fdd22-8faa-0a2a0a5109dd-0a2a4507eae2-28
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:12:25 +0100
-Received: from [40.93.201.70]
- (helo=CY3PR05CU001.outbound.protection.outlook.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Michal.Orzel@amd.com>)
- id 6b1fdd27-b4ea-0a2a45070019-285dc9469ed1-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:12:25 +0100
-Received: from CY8PR02CA0023.namprd02.prod.outlook.com (2603:10b6:930:4d::20)
- by CY5PR12MB6623.namprd12.prod.outlook.com (2603:10b6:930:41::20)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Mon, 14 Dec
- 2026 12:12:16 +0000
-Received: from PH3PEPF00059619.namprd05.prod.outlook.com
- (2603:10b6:930:4d:cafe::2b) by CY8PR02CA0023.outlook.office365.com
- (2603:10b6:930:4d::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 12:12:16 +0000
-Received: from satlexmb10.amd.com (165.204.84.17) by
- PH3PEPF00059619.mail.protection.outlook.com (10.167.243.23) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 12:12:15 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 06:12:15 -0600
-Received: from [192.168.31.141] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 06:12:14 -0600
+ (envelope-from <jbeulich@suse.com>)
+ id 6b1fdd5b-8faa-0a2a0a5109dd-0a2a4504981a-42
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:13:34 +0100
+Received: from [209.85.221.41] (helo=mail-wr1-f41.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b1fdd6e-b57f-0a2a45040019-d155dd29c926-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:13:34 +0100
+Received: by mail-wr1-f41.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so1898375f8f.3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 04:13:34 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd819962f1sm72112975e9.4.2026.12.14.04.13.33
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 14 Dec 2026 04:13:33 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -64,96 +50,107 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eFRjwEI8t1Ti5EaMMIR5QrXK35aCRvIHLqvB3qKpobT+swC42cE3U559H0Njdp16XPVe/3FEzcXBp4gG2jK9FeOogr9v7smS5DS2Y+aOxfzmEmNAxVdUmBwn8lw7f0UyeOz51DCcIwGOY7ePndIt56PvJoSBs3bGgTFfNWM25+tl76bf4/S+K2mzkonEdKdIHOb7zasusKPvBFJcNxYxf6rSLsYGn6HGBKh94WSO0Qn0BhSdyiYJgdWJgueADuust02ZSy1MxlbbE2ShBNwg90cdPolczvAfMWFIEd5dY9/548dXYe9nA9n9LpguIsdzigLJJE8tOAhM1fniWPOi/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=unAaC3r3XvJSUN8t4rc9pgA36rY93vOWHhnIOqq+SeY=;
- b=mKQUrI2LLc+HXvmJfAxVZra3dwRN2h2FxjUP/dMUc8ThjJN20r4K05GHrsVAKsY04tfxv7jNjuckDyfjXcb3wGlqMqhnw6IQ64nt+i1NqgpPCvfMOiHvHOs5/9t0LFadwC7FCucG0p1yx3y4z7gVQ5MsBkLgx7j5Aiil/kXlaORKek1nsf0lB6OSbGNoWfDX7Zvdnew847mZ3hAAfpXciMYfgaaxxpwmlTy4Jf9Pf9cVIR23xeScAg0jbWEpucERQLUafNrgEWaf9Omz6WGsrKNUGPN7LQ3vPhEFJIwcQdGB0EcmOmNKrXJpWw1tDX+lW7vulXCEtgocUXK62pLHyQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=epam.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=unAaC3r3XvJSUN8t4rc9pgA36rY93vOWHhnIOqq+SeY=;
- b=RqPscdeCehCALIXJsjLmUxyMAsvzUo4swyAYwQaHRmNL9ZZ6/MmuEdJk6ywlUh94UIa8W6oZ747SpkSWlpaho+eAxxaT6IIMgX+gN2KCp3WyVL6LG5S5VaFjV+62efQmeMg6ZN9b5wqPWi+p51HrN+Rehl91Bal6mQhPbM3fkd8=
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Message-ID: <9a85fe07-45d3-4aee-8a81-01f7be7ec9ab@amd.com>
-Date: Mon, 14 Dec 2026 13:12:13 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:Content-Language:References:Cc:To:From:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797250414; x=1797855214; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:references:cc:to:from:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bo/OmsNVmeFWMWZgkWqgkfcG0zeOyEmeEfK/1umF9Ho=;
+        b=DvEjBcmknwavvo07ejD5GKO+26Ar7oTHx9veqDDzF6fXZQmmecAFg0WMYu5xF830cC
+         h5BSQ+QDN2UYQYbj5EVqHHtTw7V6C4yTFXyyy6XOa7BZd3e0/5DGwuBhku+1epnFZV3Z
+         ETJSviCnJBOz0D1o98BLQSn/M1aLQW6pMN0bZGPPoqpZheq8FlUpx8R4PBrtLZFyj5br
+         im7li+wDoIOsxkatmAvWaXsUvuMZeif9mgymCT89BXTWF7cYzCqwyQYzYO0EdrdtCzCS
+         AvtcEHew42tUPlERVzLph7NiyPbOirgA7x9C29ofYjfZrYvLCHyufoMruNTvtpJGvHxn
+         fR9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797250414; x=1797855214;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:references:cc:to:from:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bo/OmsNVmeFWMWZgkWqgkfcG0zeOyEmeEfK/1umF9Ho=;
+        b=vgI4v7Ei4raPTreGaPsOObq0DIsKauDYZQcJV5q8fxTClMAmMBkdU1R9beoTzs7Vce
+         Ek6aDfNvaYvD6Kij99ZodmvbES057+RuL31uUX6TcA+vsCANcAJT/dWuJ/Xh+PbjTNEa
+         lR9YzcUoUsocnySlJ9MWB2cXVdvUvZV7P19jzAZUF9dPBSlHxJZNZhjSHI4e0Y8Llrkq
+         pIL3AYBO4RIAFLBtHTjAZh3sr8UNghUPjpLmvzdVnTN2UMa4VJFf+uqTiWprUrOkhrWZ
+         XhhfKIqWjr1wKcR2OWuL6pEdI5CgzBubTgTQnEH+1s/K/WvRb1W8nt3LF6l7uqyNyoyV
+         0TqA==
+X-Gm-Message-State: APuU4Z+TBQldFsGZf8Nh+5RhUd55FqTS/d9ls7hBdPub163R8eMtQrGr
+	6T97Od+OB/uAt7JDLR9ccCk52oCCQbV4qKl8U+FO3IaiwOJT6Tr7TE6piAfQnmuzjOLbMSSenIH
+	TNmk78Q==
+X-Gm-Gg: AZFdTZe5Y4/hlYrNdBKQBYtjCwd4CIgxX7bcK3NM4hIP3NLbY0ZGbQBpSbAGS3Xbz2n
+	cMjZo+TdA5wJl9UN3OvX2Ev/VfV3TPeJ5wCHfykUWpiYviNnjz4qIoHRaiF0y/Xjoe6s5P2KMg9
+	Zu1Y2ROiTgKbEF8iPAT5pYQBzac6GR0vISRYbE/wCxAzw8NUR261fRG6114kik68UjMMOjyNWCs
+	tpyibkIvqxlDkRK/1J1T1GA0GdGkVihkTbcvTPpOWqKlKNgrxi/LOW8IxhyP8q/XoSk1A9Rhd4j
+	Mbo+R/LECqTzNqGqLOpKIiFmJQnMSXojajOhnP2I4I9gb5FGKFqxWonCRWUSh7ENrit4L2ZmeN2
+	9AMjn6IxbtL4MX4mjVfpixZtWuo0Plthyvv1kigkeS707Cx4AE09aAV1ZijGIpyIOK6GGxgAA33
+	3MziGAx+uSvU0Wx+daWgm8ujAUVEiiw3YSQYRyss4Apaz4pTenligxBaBoAut74iy31rGHtjII+
+	b3n36qmqDtOSxS9rlf2ki4W0HyPZuurOsUdaoNbHxKOIz30fR+TpNZiCTmpfRAEVSX4KkVHdSNX
+	dThCfiR42+JtfRwHa2MsCbL0IzNCIHOE391ZisVEFxhA20t1ZVdlWu7bPia5bHozZv2WvltiZfU
+	hSOCJyB5e/CJo7efzEQ==
+X-Received: by 2002:a05:600c:548e:b0:4bc:28aa:96bf with SMTP id 5b1f17b1804b1-4bc34d43fdfmr128994355e9.23.1797250414149;
+        Mon, 14 Dec 2026 04:13:34 -0800 (PST)
+Message-ID: <bb9fc998-2b56-4c0b-877b-1a5d40c990f3@suse.com>
+Date: Mon, 14 Dec 2026 13:13:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] arm/pci: Unmap root ECAM window on child init failure
-To: Oleksandr Tyshchenko <Oleksandr_Tyshchenko@epam.com>,
-	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
-	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, Volodymyr
- Babchuk <Volodymyr_Babchuk@epam.com>
-References: <20261214091715.2026622-1-oleksandr_tyshchenko@epam.com>
- <20261214091715.2026622-4-oleksandr_tyshchenko@epam.com>
-From: "Orzel, Michal" <michal.orzel@amd.com>
+Subject: Re: [PATCH] x86emul: VPACK{S,U}SDW permit broadcast
+From: Jan Beulich <jbeulich@suse.com>
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>
+References: <cff52504-fecb-4e72-b6bd-44b83c720a24@suse.com>
 Content-Language: en-US
-In-Reply-To: <20261214091715.2026622-4-oleksandr_tyshchenko@epam.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH3PEPF00059619:EE_|CY5PR12MB6623:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9f8236d4-6fb4-4c08-c5db-08df59db7e2c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	UGZUf+uAThI/R+4tpySn1CkX1XxkZyfC3pTsqdLB7201paMmZhtsdUIDTDrJJFYJ1Vna7t3pjRUmXdjrK8KRlAedk9nj8m+M4/LstlD6M+A7ePSalPrGDLesY4K5F8VVEp25zUA5YGN5+c6aUSEDOG4L++mQ6cHhCY1+z2tO6u7+wOiZi4k+tva5mIzhdPDAsRU5PlIE5nv7mKpi+OMslOgr32VVl1jx1tFydTasMPatE3Lax2MI9rcU3RMkD4k9BkBXXVeU+//Z288twYVP1+7CCyBw0k52Pvpisla0j9+BdFebwPmtPRJCJgw/KqkbS7ee1oQNP7lE86ty9UvUfn5+/YoHUxaeCOoLGuMikNRDCeXDpY3aeWAnW9A3KGBm37b3/jM2AMFh1z7iDBxH35IDe8q/qYy+CDkapwoxTiAhMBpHdm268lMH3707GbQucdqgHlBRAB+vKEmfQyUblOhmhxuajb0p2IJjJwqUreDJB+S637bOqpTaXfoFyA1leDsJYfFm0TDe6+Yi6/DiKPeVghGBDfGIpSmURWuwx74S8zRsLXqHkTyazRwiiL9lpaTb9DjF6t+jG3etqlL85HIap0FMSXr7XVRdQsnOCgdcrvroCufenwXrtefpfn0EqQAheiSLhavO66x7vOfM2MX1C3OPSFK37raOfFOlY+WPYv9MNt0GOBJvBFIFT4Xx
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	FsK+I/pjXfGiUK6Yn/oIuxQz8aGjDQponxuN9xolH3/feJqPZFsF4Y1hJv/fsEdGFoo3a+c8JKcO0xPb2npt6m6bxAhFem3CsG4BpDqAUcUQZxrYTxKMxwg+Gx3dknFjiWIQ9d4OA+/VsCJAYMWwg8iivj5EvxtGmV4d8LK5yR5CEHye7xewayRVovkd0fZHBliWe5Js8bfOG04yNYGQEoTJ2EGYLL00KCvBxOzIYnS0D8xxK16uvlwVx9Fc0iYpFXln/mYMHoTLoIdyuAc5WUjAMwFQawcCOPuvBzgjsY70YJcFlyTf6NzfnG+2X08rJv3N7DnC1Gqpt8izqX4GmO9vWCg+OAUlpMhMfqOOJBWc/0EYfKaKz3U3daoi2q7HtAN1h/HbxKDsIB7LWfmyCRtj/GWTeXucGcKHlJKbM/xQ0sycgLxLgCm6DlAOFEVG
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:12:15.8362
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9f8236d4-6fb4-4c08-c5db-08df59db7e2c
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH3PEPF00059619.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6623
-X-purgate-ID: tlsNG-ef75cf/1797250345-A50CDAE4-BADDC984/0/0
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+In-Reply-To: <cff52504-fecb-4e72-b6bd-44b83c720a24@suse.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-ebf023/1797250414-C0AD8B50-92669111/0/0
 X-purgate-type: clean
-X-purgate-size: 499
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-purgate-size: 379
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 14-Dec-26 10:17, Oleksandr Tyshchenko wrote:
-> If gen_pci_init() fails for the child window, it frees that window
-> itself. pci_host_common_probe() then releases the already mapped root
-> window with xfree(), which leaks the ioremap.
+On 14.12.2026 13:03, Jan Beulich wrote:
+> Unlike VPACK{S,U}SWB, which don't.
 > 
-> Use pci_ecam_free(), which also unmaps it.
-> 
-> Fixes: fe4ca5630b1f ("xen/arm: add support for PCI child bus")
-> Signed-off-by: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
-Reviewed-by: Michal Orzel <michal.orzel@amd.com>
+> Fixes: 7520e6fc2f06 ("x86emul: support AVX512BW pack insns")
+> Reported-by: Roger Pau Monné <roger.pau@amd.com>
+> Signed-off-by: Jan Beulich <jbeulich@suse.com>
 
-~Michal
+I'm sorry, I sent this too early: The report also points out that the
+feature checking is wrong for these. v2 coming.
 
+Jan
 
