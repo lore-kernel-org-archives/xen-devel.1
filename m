@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A884B606A31D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 20:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AAF5606A31F
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 20:05:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=VDNICdqi
-Received: from list by lists.xenproject.org with outflank-mailman.1530649.1713227 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=C3Lbugin
+Received: from list by lists.xenproject.org with outflank-mailman.1530652.1713254 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdCI1-0001UU-JT; Mon, 14 Dec 2026 20:04:53 +0000
+	id 1xdCI6-00027G-Bd; Mon, 14 Dec 2026 20:04:58 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1530649.1713227; Mon, 14 Dec 2026 20:04:53 +0000
+Received: by outflank-mailman (output) from mailman id 1530652.1713254; Mon, 14 Dec 2026 20:04:58 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdCI1-0001UN-Fy; Mon, 14 Dec 2026 20:04:53 +0000
-Received: by outflank-mailman (input) for mailman id 1530649;
- Mon, 14 Dec 2026 20:04:52 +0000
+	id 1xdCI6-000271-8Y; Mon, 14 Dec 2026 20:04:58 +0000
+Received: by outflank-mailman (input) for mailman id 1530652;
+ Mon, 14 Dec 2026 20:04:56 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <dmytro_prokopchuk1@epam.com>) id 1xdCI0-0001UH-Nw
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 20:04:52 +0000
+ (envelope-from <dmytro_prokopchuk1@epam.com>) id 1xdCI4-0001m1-9T
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 20:04:56 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdCI0-000y6O-4Z
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 21:04:52 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xdCI3-000y6O-MF
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 21:04:55 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <dmytro_prokopchuk1@epam.com>)
- id 6b204bd7-bab6-0a2a0a5309dd-0a2a450cc354-14
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 21:04:52 +0100
-Received: from [52.101.69.139]
- (helo=AM0PR83CU005.outbound.protection.outlook.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b204be5-bab6-0a2a0a5309dd-0a2a4505d0ac-2
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 21:04:55 +0100
+Received: from [52.101.70.129]
+ (helo=AS8PR04CU009.outbound.protection.outlook.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <dmytro_prokopchuk1@epam.com>)
- id 6b204be3-f479-0a2a450c0019-3465458b8eb1-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 21:04:52 +0100
+ id 6b204be7-4cb1-0a2a45050019-346546811998-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 21:04:55 +0100
 Received: from AM9PR03MB7526.eurprd03.prod.outlook.com (2603:10a6:20b:3de::17)
- by PAVPR03MB10103.eurprd03.prod.outlook.com with HTTP via P2P;
- Mon, 14 Dec 2026 20:04:48 +0000
+ by AS8PR03MB7509.eurprd03.prod.outlook.com with HTTP via P2P;
+ Mon, 14 Dec 2026 20:04:54 +0000
 Received: from AM9PR03MB7526.eurprd03.prod.outlook.com
  ([fe80::904d:5820:80e1:41ba]) by AM9PR03MB7526.eurprd03.prod.outlook.com
  ([fe80::904d:5820:80e1:41ba%3]) with mapi id 15.21.0709.015; Mon, 14 Dec 2026
- 20:04:48 +0000
+ 20:04:54 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,100 +52,94 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M+c3DkjzmuEK1Xe1qprXckJt6BsUVPQ6M/K7u4SJtc2wV9T/GtCt0DMWATJEPRZDqlD8iLigphgwdbyiBhFNuWG959b+MKk2woR9nTszZMns1M0smgUt3bBRXKQ1s/vD+znUqAYwU0nICX3RusTg1VEFw8LNBTmaUKlAtTDJnjL1vFVfXgWx4HtZeIMN6gKuSxcSDbEw+ennT0D3rmoND/ZTUpvafkD6HtU/ZWlWRb+mqNu8SkH2uI1YeOJvVYjemT1MEZA9kU6lz5aRpVX4z0GdZ8wqiGXY1J/HpKNmkMVyoSXdzxpzzgDVXmoPoKngcw88OPETyVLm3J/BRy6AHQ==
+ b=fsw8wCsTTI4V3nTrA2/zW1ety1sFql7EEyxuI4q2sbJ/HLpVOdntZgXSCUUjOzA3ieSijt82sw6zfVo+eBp37PxWaFRVLuIjcCR8bwnl+Vg7M21Ra+g7jyv38i80m7yjGJJITEM515TkNehOIZaTpz67oTyWD3DiXQnfsnBY1iWoxYzuuH3Sx+VYiJKOHTOu61PBMcg7/4W7PaJLxPDyUf66PIzIolvCIwsfv9Wr5eDBOJE5+oHpW9cJUQoWT2fQroK/Dj1aLSP/M5/XaRQItTjwqXRE/95MZo6ZWjpFoBon84aag0kPiHsuzEoSQJulxgBpx1Qspq4HI9w/P+9Kmw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JWrKJkLHKiymT3lYA7sBbylj2FSJmrOSgEGev+SczrM=;
- b=qbwJAAjPepr9X5rDfi10DA8Y91GNgVRS6SAwkY5CasXdch1WGST7dS93aVcMlmSCuzc8yUWW2Jqf/Gu+D4mcDQx3iav0sVhyMAtHLiu4vmuwkzNC6S1Z4SKWKI2KtjSmICBIItiY3NwGJ0L6JHWicZwOnZII6Xp+xKBP7Oz6fxqWH4RIkZsJxoLkgkxZEjx47vtyipxtyh9TqwK/VbP15P9WFkpYc+0tf3VZ72HG0j4aB0RdvgoonORC8QzEqBIbfI2Hr3oOJ9ilvDKKe+tkUddpvsC1A9VB1YZFyQf7BgWaWxjmJ/t55qlHyCwqTotBN6KWkImgE4J/Ra8xDiDINw==
+ bh=xzNhBoi4YU7GhSeMGYu7WgTJ1MqxUYFyOkRwf+pTkvc=;
+ b=DgM9qCVjAU017dgjlYbIrOX5fLXMDqPtWbMH0N84Ph/w5T9yC1ahEo38+0+1Ytuh2/7Uck8wNn7fo40lg0IiZY6+Lo+yYK2bz5/F0jlOYjF1Bjax4KQZEGAoaU8goGGVGgHCPcUk1wVi6vMPdsTa0wA/C7DR65UGmjL8kMX59pQOsCiX2bWsfJ4hvJymVtzo8ycFHbaH1jbdRp1d9SoJr4SSaZNYUWoIACubEbPnAoShdWbnbn/m2LTRygQccxBByyKTRIYxw1L8cjlcIoq2NO31Zwn5xXwCriu00Kh9tDoChvntsA0cHSrpWKAvmS5DN6u2cD+rYKQ3dkvQ6Btdjw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
  dkim=pass header.d=epam.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JWrKJkLHKiymT3lYA7sBbylj2FSJmrOSgEGev+SczrM=;
- b=VDNICdqiTZZmjfFyKtTVIwFLDQi/Xtp3tNOKEN3dIcBXVacNyRVmXJWLYa6Brd1lZvBW+uvCQlMawoTvm6ce6PPaE/mYaKto+wYDfcuB6PEgLLE4DuuvHu3sQuq/f2Vg+wYU6YswuqBjzkQCho+vj1GqF1r/zmTO9oRL9GKKFNZY0Se5vGBhw9e8pgt5YShLh+Y/NFIB/PjnEAdsI3ovDyOri9iqRhvPcTPxiX/SyaZHlDtQ1P+utkBRQ5SNqhU6KPKTA+tWqz6tWaJcepay2ll6SplfeZS40v1s9TJPEAysmIqjJhPoi+je6CfpV1g0sYTnLDyPKy3I7tp+NUg1zQ==
+ bh=xzNhBoi4YU7GhSeMGYu7WgTJ1MqxUYFyOkRwf+pTkvc=;
+ b=C3Lbuginc7uKPdnKqNf5H76ffXl1NfR7TF84/kdYS1KRwepjixFutK/H8OpKjx7V2D4CGTZvjLcwUncBAfjlJpyClt48uP0ALLN2rgF0hg6TBMPhipETGcCjHnN/3tvWAcXpxEnZ3VEuXHgOPClBZO4jYniJpL6A6HXzSC7uKn3q/i7EbJsH98Nhq8rvceIxoHQxQKaQ2DWJH+dANTcC6RPeXzEH5ikndR8uKBHjV+hbacIv3ex4pXGIqXlmlH8nj0Dr4iQktZE/2eWry3SRVlLePopk4AoDrCs3WbayoZYlFxgTvxnZsrHEKlDhtkPbOhudHPdY/tYxWbz+HJ6Yjg==
 From: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>
 To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-CC: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>, Doug Goldstein
+CC: Nicola Vetrini <nicola.vetrini@bugseng.com>, Doug Goldstein
 	<cardoe@cardoe.com>, Stefano Stabellini <sstabellini@kernel.org>, Baptiste Le
- Duc <baptiste.le-duc@vates.tech>, Nicola Vetrini
-	<nicola.vetrini@bugseng.com>, Andrew Cooper <andrew.cooper3@citrix.com>,
-	Anthony PERARD <anthony.perard@vates.tech>, "michal.orzel | Guest"
-	<michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>, Julien Grall
-	<julien@xen.org>, =?utf-8?B?Um9nZXIgUGF1IE1vbm7DqQ==?= <roger.pau@amd.com>,
-	Bertrand Marquis <bertrand.marquis@arm.com>, Volodymyr Babchuk
-	<Volodymyr_Babchuk@epam.com>, Dario Faggioli <dfaggioli@suse.com>, Juergen
- Gross <jgross@suse.com>, George Dunlap <gwd@xenproject.org>, Teddy Astie
-	<teddy.astie@vates.tech>, Tim Deegan <tim@xen.org>, Jason Andryuk
-	<jason.andryuk@amd.com>
-Subject: [RFC PATCH 00/21] eclair: switch the analysis to version 3.15.0
-Thread-Topic: [RFC PATCH 00/21] eclair: switch the analysis to version 3.15.0
-Thread-Index: AQHdjAZecPcG+KzTOkajkvSj13qkLQ==
-Date: Mon, 14 Dec 2026 20:04:48 +0000
-Message-ID: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
+ Duc <baptiste.le-duc@vates.tech>, Dmytro Prokopchuk1
+	<dmytro_prokopchuk1@epam.com>
+Subject: [PATCH 04/21] eclair: update the Rule 20.7 deviation matchers
+Thread-Topic: [PATCH 04/21] eclair: update the Rule 20.7 deviation matchers
+Thread-Index: AQHdjAZiPDbTAQmsoEi5KGLLwCINZQ==
+Date: Mon, 14 Dec 2026 20:04:54 +0000
+Message-ID:
+ <0743798e5734c893d5255bc084f0941661df0d49.1797276215.git.dmytro_prokopchuk1@epam.com>
+References: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
+In-Reply-To: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
 Accept-Language: en-US, uk-UA, ru-RU
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=epam.com;
-x-ms-traffictypediagnostic: AM9PR03MB7526:EE_|PAVPR03MB10103:EE_
+x-ms-traffictypediagnostic: AM9PR03MB7526:EE_|AS8PR03MB7509:EE_
 x-ms-publictraffictype: Email
-client-request-id: 5e5a7c46-28c5-4526-84b2-5a2a2d2379d7
-request-id: b485bf78-0913-4ba9-5d26-08df5a1d8161
-x-ms-office365-filtering-correlation-id: b485bf78-0913-4ba9-5d26-08df5a1d8161
-x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
+client-request-id: 677c82b4-e1b4-4a76-87f4-a294cd38cf4c
+request-id: 7695a9b6-ef70-4d84-b03b-08df5a1d8516
+x-ms-office365-filtering-correlation-id: 7695a9b6-ef70-4d84-b03b-08df5a1d8516
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|23010399003|42112799006|376014|7416014|18002099003|38070700021|10067099003|260925022911599003|260925021911599003|260925021311599003|261021121427099003|261021123027099003|261026140227099003|261022075727099003|261026121527099003|261022105027099003|261009223027099003|261028144727099003|261021135927099003|261102123227099003|6133799003|11063799006|56012099006;
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|42112799006|18002099003|22082099003|38070700021|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261022105027099003|261026140227099003|261021121427099003|261021135927099003|261021123027099003|261009223027099003|11063799006;
 x-microsoft-antispam-message-info:
- IYtNjf50Z5bXEuIx+GGuhA25thY7wSwtuDP86WC7/ExHS7NM+B9O3bzgE8M2HpXRaWxHMaCAkovB+GNlm37WK/7pl/1Grsx6DYx4KdyuKknQd16DurApqfFLSAthHpi8aLPUyK+rpM9Yoc27UPSDhqK4RY0Kl995jcDLtabJ2EyX5WxLyC7HAaqnq67ifWbcLB6GgGMQLLJAR1uYuKHYW7qNwMJkIUKHrtRQkxeCRpRRlYK/lhYqec4gQhzv+lgru2S4PXzzdDSNMirtPW8qsWa7HGCusPFrjS9kvrhdQ5bJ8ULlWtR0n2RqAIacceOljdrACpDt6MesYIJWWXiawM9u3DDtfLI3+bHBYsPt6jzmTKeW19GoYDwpfX3GzWlvFdRH/yTcUOcg59Aax+sqSoawe4R7DtLvN+ACiqEt2euml+q7ksoDPKHcHyTfafBnc80Lrxj3Mo5TD6GVVhAO2bAjLlv8BWiVyVPijLNf3vrBR1bleVLXtFmN9EHXFeqmotFVFtktcVIeFGB4tiC9KR3qnkPXL4Bn0YfxHwTAwcsFT0h/I05BqnR5JdcuHz5rda0orpGq12NeNBgSLVstDGisnvX5LBhZkAk0dQE6/ZgTsrNGsv8yDSqjMZf3BI6Q6IeskmEafDSshQl6ECx549HW+qmo6dOo7MmJuZAqi2uvEb8qvkXBVrqFuq6Rl28GG3a2/2zYK3QhH6WKFxnF9i1xFjx/9DAlEHeR2S0Vqbs=
+ RdR2SliKaOdeJNXcV+Z9h7RGcpkbNxWT8gie+BSKs/D+KhAy4kslCOuwIys+P8PWEuaOsTpPKnwCvkW1Sz6JFl8BPUCV8MXHrSckqEGGPTOrdO3vLDkdwuSE18abu5ycvSE6vWh4Gd2BPPfLRKtMvz9ARvcMU0bFF6BnxDK4z619CMilEBZNUyyEaB85Geu4KnVD5UOpybMIR2d9siNFHWSI4XbyTQOyUyJxZV357TZvrWoqOw7am5Dpb/5OS0IE+uKn4L4QokFjHcV7SoAxZG8eAOYzC/vJQFmUsqSFaeYtIutuhngkolNRER7hUbifq21IhrBTWbIY9PcC2MmoX6hr9/liTtJFrjGIV03A+9Q3BmwiFbEUzgAo8qMQl16gWKCVmo4/je7CJt5RZYpHu9pVr5+ihKK0ZsQL1tYX4r43wI/l8DoDWz1qNhzhmWGtPrmjBDQR2IH5KHwht0VeDglOXA+/KPSpswRo2QDfXeMn1OKXclQf54/DNRsI2LtdCvXaA4nE9fvMhn2SYfV6f3PRd/WryKW87B0v8Gqe9rqOL9z21vAbNxMjpvDoQNXJCd1wfB1iQNOxHyNFEMCrmcfry9xVRXVW3pGEtABzcaan8lMUwHW4oadx0kTqOPVUWsQi65jiA7w7c5vQz1KyYpumtgegKXiT4ywO/7IzhfFmT0fiseHx3AKz+UGuIT14sl6jZEiOTSs3VpcoNChlsVczt4iZ1M9b+e1x9oSFQA8=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(42112799006)(376014)(7416014)(18002099003)(38070700021)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021121427099003)(261021123027099003)(261026140227099003)(261022075727099003)(261026121527099003)(261022105027099003)(261009223027099003)(261028144727099003)(261021135927099003)(261102123227099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(42112799006)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021121427099003)(261021135927099003)(261021123027099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?SStCWFBZOUY2VjBkbFJObHV0dU1LQml3MVp2WXZVY1ZSK0k4dGFtRFZ5Njlo?=
- =?utf-8?B?Ujl5NjlmTVp2UzhHNFBMdHFnYjhST2xpcVpwT2Q3QXNDLzVkT0pUaXF5WmdO?=
- =?utf-8?B?TVBxZ2g4WExIbFNycFhTKzZCU0lPNmo4OVlqQk4yaVV5RE1uMUt3aVNIdlQ4?=
- =?utf-8?B?M2VRNmwzWmYxOGE5MUp6VkpiWkhZcVpXUXA5dEdiaHUwak9qQ0N6Rm1lWm9o?=
- =?utf-8?B?VnBsNnZ6T1NZdWZLa3RVcnA0TFRwYVdOWmNPZGsxalN4RjJGL251TDFyV05J?=
- =?utf-8?B?VnJuZWRhSUd1SGRFSzJGbERXSnBhZ0c4R1FqeEl3cExQaWdMOTZQTExhYkRP?=
- =?utf-8?B?blF3L1gxTHVqdmsvVVN2aTVKditLclBHd0JnQVJYWEl0U2FiYWs3OW9rc0RG?=
- =?utf-8?B?RUI4N2tSMnBqK0ZRTWJqOWxjN0dSZE1scEdQUk02YnhrSXRSU0d2dzF3VGRq?=
- =?utf-8?B?RGZ1YUdTZlZiR3YwQ29ucytETmU1TnlOdEVXQjBlUkg2RW1mRFRGd3lkZ2VH?=
- =?utf-8?B?MTdndEpQcUhhUGpyaFZkWVk4SzlkeHZQN0dweVhOZHBuUkNaSkY3Wjc5ZU1C?=
- =?utf-8?B?WFFVbHhyY1NyeHVkbTVwdEFBWjNUZGF0bEUxcDNsTXZtRmRjVHY2eHFWU1Ew?=
- =?utf-8?B?Y3ZxaWJ1Ri9SOFdUeWZsQUFWU1p0cGsrZzZmMVFLMExIY1ZxMUorTm9kbGdQ?=
- =?utf-8?B?RGpUbXJVLzhQM1dFTkhzSVFpc0I4WnFJUGZPQTM2U2RGYVh2WVFLSGVBYVZP?=
- =?utf-8?B?L2xkU1RQaTRVNzhjdEpNYXhpTzQzekFnSiswbTk0VHJra1ZTcm5oOFpNcm1y?=
- =?utf-8?B?SnRweXVFaW80NlZSZEVSR29aZnVSdWlNd0l6QnkxTzJrR1JkRDVuZm13RmNm?=
- =?utf-8?B?WHFxak5qWURaUUEvaEdOczhqcW5JRFVQTU1mdzhwQWdRbHBYL3Z4dGF3aUxp?=
- =?utf-8?B?dlY3WkF4OFdCZFY1R0pyNXZaay9UaDZ5VmhmWWJDT3lFc1RudzV2R3RiRFhs?=
- =?utf-8?B?TTg2VGp5TVJZc1RGbk96VkJsSy82bnBadzh5TzdZVEY3T3FWY2xNRkhwWkRU?=
- =?utf-8?B?VFNwMldYTVdSTC9zU0dDVDhTMnF4aE9Kem0ydE9ocXNETzQ0T2dIWmpCOFBl?=
- =?utf-8?B?bVJUODhxT1NIaHNMa01CS0MwNWJPcVdxV2syT1lCcC9IcWVZKzFLREFYMGtB?=
- =?utf-8?B?T3VuUTBCdGFSN3BMYTJTUFBEbHA2aFJEU3krWmxtbmNxTEJSTkZPOXdneTFN?=
- =?utf-8?B?ZzNudGtERHZvOHFERVVLR1Arb0ROMGdFNjl1YkwwZjZGVllNYXRUOUhXSjlh?=
- =?utf-8?B?dmhyMnFnNitETWpCejBydk1GV0FDUTRxclBRc1dDeVFDSVVYcXM5M1NxbWxP?=
- =?utf-8?B?dlptRkROcUkvNDdHRDFjR0FENlBZaFBwQTBrMFZQN0JHVDREUS9adWZLUnFs?=
- =?utf-8?B?VUZwNVM4T1VnbEVkc3Z0bUJkUWZ0VnZNd1IxN3I0YzU3cjgzaFJudElMcWtD?=
- =?utf-8?B?dTFRNEFtcERUNVhtTjhJWlRGNm81clZ5YTZpeHovTUUxZ1dhTk85Tmp2c3Zz?=
- =?utf-8?B?TGVXSm1JTWsvVXZEWS9qODR3aXJxVVIrdjU5aktaSXo0K2NybURQbkFlRzl0?=
- =?utf-8?B?NHd0aXQyYVcwVzFLOHhicllob29WbzYxS2ducFRKSHlwSXRmZ2JnWlhORVIz?=
- =?utf-8?B?NEQvcCtuOWpycnpMRUFmUWY0YURTY2c5SUNwMTlnNW9Yci9IYXoydm5VbTJV?=
- =?utf-8?B?NUJ6cGFGRFNXSXY3SG9GamhOSUVZK0x3UkRlYmtKY0FRWHNsMXBOZCsyMXlQ?=
- =?utf-8?B?MUZ4VWMyZTc5Wlk0WGYwN0E2Mk9pVlVNckRsT3hOcEtONkIwY0tKMGs4TExk?=
- =?utf-8?B?V1pOQzdrYVZHWjdwbFh5SWI2QmFiOHlzRGRnR1UySEVidzJQcGQvcitEN1Nl?=
- =?utf-8?B?UjZkOXZ4ZnU0UGFWbzV2SS9JUWpjNEd0ODQ0MS9VMUgzU0dVcm9xQncwZE5E?=
- =?utf-8?B?YXIzS2MzQndRdG5OZjMrekFRbmtESUNGakxWWEk2bzIvVlFVYkhRenJKTGUr?=
- =?utf-8?B?bkJqMGhWdVkyeVlvRnZDb0QxcGtaaXdNQit3WFppa3lPVDZxS09xcmlzZHNn?=
- =?utf-8?B?ZVpwSjVVWnFRRlh1ejFNdzlYa3pWaTJQa3ZWbDNjYkVFampZRStvUGdPYlgx?=
- =?utf-8?B?TElmWEsxRk5VdjdkYjgwd2tvM1BhdkdBR0RZL0FvZDNyNnNuSkJpOUl2amMz?=
- =?utf-8?B?VXZ4Q0VBQjZXNGgrakNhVW9rMWJkTUM5VWJuQm5WKzRzWi9oSzZ1eElJZU8y?=
- =?utf-8?B?bU9KVWV6WGl2RTJUejFXTmgyVkg3MERkZnJlUG96TWNnYWJ6NFJpVEc0azZu?=
- =?utf-8?Q?JRz/UX/ac9ZHXvkk=3D?=
+ =?utf-8?B?ZlJHTktTL1FlRWs1SGdlSFM3VFlIRnRNNGFDVUhCRjJVQXVGTmdxWGtHTy9h?=
+ =?utf-8?B?R2x5c1FPdjNBcVZDRm8wcXBVYitYSjBqR1JjSjFRbDNYMmxaRGNXVzlxZUVV?=
+ =?utf-8?B?akp4RjJueWk4VjZFOE5pZS8rczZMWHlLeWhjMktSWXhobExvK3VmKzdXNm9S?=
+ =?utf-8?B?ZnJsQ01IWTlSL3RTTEtaUDdCN0gxTVN1QU9aK0JnOXdPRDErc3NjVXV2K0Zz?=
+ =?utf-8?B?NE1WYzNPWWNhaXBFWVFVSmtJbHI3a3Z0RFZYTVVuMk9yVG93dzRyZEVVS3R3?=
+ =?utf-8?B?NS9Dc0tHd2N5NUxQMVJ6M0NLQkJsMSthdWpLVmNRckd1WE1zM3NYRzNCSTUx?=
+ =?utf-8?B?NVg4VkpMR0NLT1RZR1UyQmpUWHV3YWljRlQvckR0MTdIWjAyREozVzVTTWQ3?=
+ =?utf-8?B?cStkSEU1Y3B6NWVEUzNzZHg1VGQ3bG1GcVk3VmFnVHp4Rkxta2JySk1FdGtq?=
+ =?utf-8?B?TjFQanVxR0NQdnkwMytvN09PbzhtY3JKNUJkME50MTQ4ZjFSN29rKzIxVFlR?=
+ =?utf-8?B?aURqVUFjYVRhazNaN0o3QVgvYk1xSVBHK3p5TzgzWlRVaDZKU1paZlVRakF1?=
+ =?utf-8?B?OWUyMWhoQmhOemRxM3d6R3hudGVGZHVUQnI4N2F5WGhLcVFGUFFEbnBZcnNC?=
+ =?utf-8?B?TE5GQzRwS0JkVmt1ZWd3aWpTdzJUM3I4bU5jdk1vVzdoZDVKWHhIaW52WkJY?=
+ =?utf-8?B?UU9SWGdOdGp2SXM5WU1mSFVUSmw5K1U3ZHFxSU1jUjhoek8vNmdpUlRGdGpW?=
+ =?utf-8?B?dnVFenl0Q1gyTldMYWFNNnVnYTZnODFUOFZTNkhaYzVRTmhuMndibkxQTEZl?=
+ =?utf-8?B?YlVlYXpXcXlRWC9qTjBIYnUyRDRvQmNxaWFZU2lFQjAzYW9uR2Zad3NQR0J5?=
+ =?utf-8?B?TEJNOGo2V2hJTU9xM0M1dWdqT0tSTGg3QS82dVdyS2hQMXVManFPZ3pqd3hL?=
+ =?utf-8?B?NzhKczUxUE04K01FcDRHVSszbDRvMlJKZ1FyL1JYSVdDTEU5VW0vc0pwSCtD?=
+ =?utf-8?B?U3lmS1IveVNIbDBsWldjc1QvVTFNN2JNbUNXY1ZkWFBpVGJXMTdPWnFlMXZx?=
+ =?utf-8?B?ZVRzczlEVXAzR0ZJSHIyRXhYU09YQkJLRzczZ1MrckFwS0RoOThDd3lpZStD?=
+ =?utf-8?B?NFN0OUo4R3h2ZHAwbUp5STAyK2hnek5nT3dsV0JoZWJTTVVwSS9yV3hKaTlw?=
+ =?utf-8?B?SGlJY2lReng3ZVNJRFZkM2pPMm1Zem1tbCtYWEk4Z0kvNktUQ1d3TnA5Zzgy?=
+ =?utf-8?B?b2hzOUQrOGZtVUoxQ05CREpmMFovcWlSdWloR2s0anVBdzUyZzh4RlFueSt2?=
+ =?utf-8?B?Z3BGdW5IVFRhNTR6OEVtVlJQaUR4YnNkb1grSGxGc1BEVkxXam1UUUVYL2Zi?=
+ =?utf-8?B?VVBSU0VUTVl1T0ZYVGg3d0R5MlhhYUpucHNtOStvN3c1Lyt0TC95dGFlZ25N?=
+ =?utf-8?B?L0wvK1JXaXF3NDQzQVdQZzlmelMydE5RdmNpZGlnVi9wRzhQZHZINFNSQU5n?=
+ =?utf-8?B?enhvRFdYVmFDcml6VlU3V3IxNDU2RXBweUhubHdqRUZhUEY4THFsVnMyT1pm?=
+ =?utf-8?B?RUdyUzFvb3M3bGNNRVpKRit1eHhnZjAzWVF5d2JDdDN4L3hxSWlzSnJrNDVa?=
+ =?utf-8?B?TzU2V005VXFDY2U0d3Y0VnVHeWpLaTJWbDMwZ2QrUVgzYmV5c0RpZjNMWXRZ?=
+ =?utf-8?B?TW8zZmR6T0loMHJ4N2NyYXorVkQ0L1ZsUE11WFFyY25XQlpkQ3cxOUFEVWFZ?=
+ =?utf-8?B?OVQ4Ti9tT2xKL0ZySlNTQmM3Y3ZqREdIUjduUHVQeFVKcHVuSVF5YjV1VlEr?=
+ =?utf-8?B?a3d2K3dvRnduREQ2RVhFVzZ1MFljT0Y0TUxSVVZOT3ZzQ3NxVmhJdjZVNVBC?=
+ =?utf-8?B?T0Nwc0R1bU83UzRza3hOOUdHUDVmdjBGWUF2Q2paQm5yaVN4UmJWSXlzZTJ0?=
+ =?utf-8?B?MVYwZ3J0S3czUmdTeHpxeVBPSkFwUzdhU3JXUmd1WWRORHZHc2VnWTVZenpR?=
+ =?utf-8?B?V2I5MUY2NGZLalQrQm5YV3VSZ2JydlBEM3NpVDhhYXYwa1RTRVFvRTg5Qjls?=
+ =?utf-8?B?Q09aeFo4Y0s3NldWVmhISCtyaWNKY3dmZkFHcHNibmxBMFNlWnNjL3d1S2xi?=
+ =?utf-8?B?M3o3R2VGeHFScitGV0Via3Nra1hGcXBOQjVtSWQzNm9kUEhneStJY2pkQ1JU?=
+ =?utf-8?B?NkFJaEtHakVsL2puTUtHdkxlc0NCWWhIRUxzc1ZzTm5JemFqVTZvUUZQd1Va?=
+ =?utf-8?B?WmFFUGpoYkFCQUkwNWduMkt3ZkE3Q0dYaUpYa2ozVnJKN2xJR3VnSGVDWEJP?=
+ =?utf-8?B?enpBYStDK0RGOFRSc00yS0toTFhXWVdoNUZQY3ZNcTQ3bHoyVnJNRW1RbWFX?=
+ =?utf-8?Q?XhafW/n6DbaYfiT4=3D?=
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
@@ -153,75 +147,58 @@ MIME-Version: 1.0
 X-OriginatorOrg: epam.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: AM9PR03MB7526.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b485bf78-0913-4ba9-5d26-08df5a1d8161
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 20:04:48.0523
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7695a9b6-ef70-4d84-b03b-08df5a1d8516
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 20:04:54.2554
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: luS5EKBrIea4pHjq+SyOvildTM0uq5QuolRnf38J/1wo00NwSWnR8/IoZDZNokmferOiqopcFllRtJRHnWjQ/Ys/mWU/jXncD9GEmZ6RL3w=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR03MB10103
-X-purgate-ID: tlsNG-d25034/1797278692-774D7A5B-1574FEAC/0/0
+X-MS-Exchange-CrossTenant-userprincipalname: SJLf9DBr1EeELfnzh8pmSeGOFIRV0TLMKlHxOfNqb5JZBONfuOeaVL4GoWCakfoUB8mJgjdKfTRi8CR3cLpZX/TzweWT6+4WWid++/+atiA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR03MB7509
+X-purgate-ID: tlsNG-c201ff/1797278695-F46A52A1-255E3E48/0/0
 X-purgate-type: clean
-X-purgate-size: 4090
+X-purgate-size: 2666
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhpcyBzZXJpZXMgaXMgdXNlZCB0byBzd2l0Y2ggdG8gRUNMQUlSIDMuMTUuMC4NCg0KUGF0Y2gg
-MSBzZWxlY3RzIHRoZSBlY2xhaXI6My4xNS4wIGNvbnRhaW5lciBmb3IgdGhlIGFuYWx5c2lzIGpv
-YnMuDQoNClBhdGNoZXMgMiB0byA2IGNhcnJ5IHRoZSBjb25maWd1cmF0aW9uIHVwZGF0ZXMgZnJv
-bSBOaWNvbGEgVmV0cmluaQ0KdGhhdCAzLjE1LjAgcmVxdWlyZXMuDQoNClBhdGNoZXMgNyB0byAy
-MSBjbGVhciB0aGUgUnVsZSAxMy4xIHJlcG9ydHMgcHJvZHVjZWQgYnkgMy4xNS4wLg0KRWFjaCBz
-dG9yZXMgdGhlIGNhbGwgcmVzdWx0IGluIGEgbG9jYWwgYW5kIHVzZXMgdGhhdCBpbiB0aGUgaW5p
-dGlhbGl6ZXIuDQoNClRlc3QgQ0kgcGlwZWxpbmU6DQpodHRwczovL2dpdGxhYi5jb20veGVuLXBy
-b2plY3QvcGVvcGxlL2RpbWFwcmtwNGsveGVuLy0vcGlwZWxpbmVzLzMxOTgyMzE0MDYNCg0KRG15
-dHJvIFByb2tvcGNodWsgKDE2KToNCiAgYXV0b21hdGlvbjogdXNlIHRoZSBFQ0xBSVIgdmVyc2lv
-biAzLjE1LjANCiAgYXJtL2RldmljZTogYWRkcmVzcyBNaXNyYSBDOjIwMTIgcnVsZSAxMy4xDQog
-IGFybS9kb21haW5fYnVpbGQ6IGFkZHJlc3MgTWlzcmEgQzoyMDEyIHJ1bGUgMTMuMQ0KICBrZXJu
-ZWw6IGFkZHJlc3MgTWlzcmEgQzoyMDEyIHJ1bGUgMTMuMQ0KICBkZXZpY2UtdHJlZS9ib290aW5m
-bzogYWRkcmVzcyBNaXNyYSBDOjIwMTIgcnVsZSAxMy4xDQogIGRldmljZS10cmVlL2RvbWFpbi1i
-dWlsZDogYWRkcmVzcyBNaXNyYSBDOjIwMTIgcnVsZSAxMy4xDQogIHNjaGVkOiBhZGRyZXNzIE1p
-c3JhIEM6MjAxMiBydWxlIDEzLjENCiAgeDg2L21tOiBhZGRyZXNzIE1pc3JhIEM6MjAxMiBydWxl
-IDEzLjEgaW4gUFRFIGhlbHBlcnMNCiAgeDg2L2VwdDogYWRkcmVzcyBNaXNyYSBDOjIwMTIgcnVs
-ZSAxMy4xDQogIHg4NjogYWRkcmVzcyBNaXNyYSBDOjIwMTIgcnVsZSAxMy4xIGZvciBBUElDIHJl
-YWRzDQogIHg4Ni9odm06IGFkZHJlc3MgTWlzcmEgQzoyMDEyIHJ1bGUgMTMuMQ0KICB4ODYvbW06
-IGFkZHJlc3MgTWlzcmEgQzoyMDEyIHJ1bGUgMTMuMSBpbiBtZW0tcGFnaW5nDQogIHg4Ni9zaGFk
-b3c6IGFkZHJlc3MgTWlzcmEgQzoyMDEyIHJ1bGUgMTMuMQ0KICB4ODY6IGFkZHJlc3MgTWlzcmEg
-QzoyMDEyIHJ1bGUgMTMuMSBpbiBjcmVhdGVfZG9tMA0KICB4ODYvaHZtOiBhZGRyZXNzIE1pc3Jh
-IEM6MjAxMiBydWxlIDEzLjEgaW4gc2F2ZSBhbmQgSExUDQogIEFNRC9JT01NVTogYWRkcmVzcyBN
-aXNyYSBDOjIwMTIgcnVsZSAxMy4xDQoNCk5pY29sYSBWZXRyaW5pICg1KToNCiAgZWNsYWlyOiBk
-cm9wIHJlZHVuZGFudCBtZW0qIGNvbmZpZ3VyYXRpb25zDQogIGVjbGFpcjogdXBkYXRlIHRoZSBS
-dWxlIDE2LjQgZW51bSBkZXZpYXRpb24NCiAgZWNsYWlyOiB1cGRhdGUgdGhlIFJ1bGUgMjAuNyBk
-ZXZpYXRpb24gbWF0Y2hlcnMNCiAgZWNsYWlyOiBzZXQgdGhlIFNURC5tYWNpZGVudCBsaW1pdA0K
-ICBlY2xhaXI6IGFkanVzdCB0aGUgUnVsZSAyMC43IHBhcmVudCBtYXRjaGVyDQoNCiAuLi4vZWNs
-YWlyX2FuYWx5c2lzL0VDTEFJUi9hbmFseXNpcy5lY2wgICAgICAgfCAgMTcgLS0tDQogLi4uL2Vj
-bGFpcl9hbmFseXNpcy9FQ0xBSVIvZGV2aWF0aW9ucy5lY2wgICAgIHwgIDEwICstDQogLi4uL2Vj
-bGFpcl9hbmFseXNpcy9FQ0xBSVIvdG9vbGNoYWluLmVjbCAgICAgIHwgICA1ICstDQogYXV0b21h
-dGlvbi9naXRsYWItY2kvYW5hbHl6ZS55YW1sICAgICAgICAgICAgIHwgICAxICsNCiBkb2NzL21p
-c3JhL0MtbGFuZ3VhZ2UtdG9vbGNoYWluLnJzdCAgICAgICAgICAgfCAgIDUgKw0KIHhlbi9hcmNo
-L2FybS9kZXZpY2UuYyAgICAgICAgICAgICAgICAgICAgICAgICB8ICAgNiArLQ0KIHhlbi9hcmNo
-L2FybS9kb21haW5fYnVpbGQuYyAgICAgICAgICAgICAgICAgICB8ICAxMSArLQ0KIHhlbi9hcmNo
-L3g4Ni9odm0vaHZtLmMgICAgICAgICAgICAgICAgICAgICAgICB8ICAxMSArLQ0KIHhlbi9hcmNo
-L3g4Ni9pbmNsdWRlL2FzbS9ndWVzdF9wdC5oICAgICAgICAgICB8ICAxNCArKy0NCiB4ZW4vYXJj
-aC94ODYvaW5jbHVkZS9hc20vcGFnZS5oICAgICAgICAgICAgICAgfCAxMDYgKysrKysrKysrKysr
-KystLS0tDQogeGVuL2FyY2gveDg2L2lvX2FwaWMuYyAgICAgICAgICAgICAgICAgICAgICAgIHwg
-IDEwICstDQogeGVuL2FyY2gveDg2L21tL21lbV9wYWdpbmcuYyAgICAgICAgICAgICAgICAgIHwg
-ICA2ICstDQogeGVuL2FyY2gveDg2L21tL3AybS1lcHQuYyAgICAgICAgICAgICAgICAgICAgIHwg
-ICA5ICstDQogeGVuL2FyY2gveDg2L21tL3NoYWRvdy9tdWx0aS5jICAgICAgICAgICAgICAgIHwg
-IDIwICsrKy0NCiB4ZW4vYXJjaC94ODYvbXBwYXJzZS5jICAgICAgICAgICAgICAgICAgICAgICAg
-fCAgIDMgKy0NCiB4ZW4vYXJjaC94ODYvc2V0dXAuYyAgICAgICAgICAgICAgICAgICAgICAgICAg
-fCAgIDMgKy0NCiB4ZW4vY29tbW9uL2RldmljZS10cmVlL2Jvb3RpbmZvLmMgICAgICAgICAgICAg
-fCAgMTMgKystDQogeGVuL2NvbW1vbi9kZXZpY2UtdHJlZS9kb21haW4tYnVpbGQuYyAgICAgICAg
-IHwgICAzICstDQogeGVuL2NvbW1vbi9rZXJuZWwuYyAgICAgICAgICAgICAgICAgICAgICAgICAg
-IHwgICA2ICstDQogeGVuL2NvbW1vbi9zY2hlZC9jcmVkaXQuYyAgICAgICAgICAgICAgICAgICAg
-IHwgICAzICstDQogeGVuL2NvbW1vbi9zY2hlZC9jcmVkaXQyLmMgICAgICAgICAgICAgICAgICAg
-IHwgIDEyICstDQogeGVuL2NvbW1vbi9zY2hlZC9udWxsLmMgICAgICAgICAgICAgICAgICAgICAg
-IHwgICAzICstDQogeGVuL2NvbW1vbi9zY2hlZC9ydC5jICAgICAgICAgICAgICAgICAgICAgICAg
-IHwgICA2ICstDQogeGVuL2RyaXZlcnMvcGFzc3Rocm91Z2gvYW1kL2lvbW11X2ludHIuYyAgICAg
-IHwgICA2ICstDQogMjQgZmlsZXMgY2hhbmdlZCwgMjAzIGluc2VydGlvbnMoKyksIDg2IGRlbGV0
-aW9ucygtKQ0KDQotLSANCjIuNDMuMA0K
+RnJvbTogTmljb2xhIFZldHJpbmkgPG5pY29sYS52ZXRyaW5pQGJ1Z3NlbmcuY29tPg0KDQpSZXBs
+YWNlIHNraXBfdG8oKSBhbmQgc3RtdF9jaGlsZCgpIHdpdGggc2tpcCgpLCBpcygpIGFuZCBwYXJl
+bnQoKQ0Kc28gbWFjcm8gYXJndW1lbnRzIHVzZWQgYXMgc3Vic2NyaXB0cywgYXNzaWdubWVudCB0
+YXJnZXRzLA0KaW5pdGlhbGl6ZXJzIGFuZCBjYXNlIGxhYmVscyBzdGF5IGNvdmVyZWQuDQoNClNp
+Z25lZC1vZmYtYnk6IE5pY29sYSBWZXRyaW5pIDxuaWNvbGEudmV0cmluaUBidWdzZW5nLmNvbT4N
+ClNpZ25lZC1vZmYtYnk6IERteXRybyBQcm9rb3BjaHVrIDxkbXl0cm9fcHJva29wY2h1azFAZXBh
+bS5jb20+DQotLS0NCiBhdXRvbWF0aW9uL2VjbGFpcl9hbmFseXNpcy9FQ0xBSVIvZGV2aWF0aW9u
+cy5lY2wgfCA4ICsrKystLS0tDQogMSBmaWxlIGNoYW5nZWQsIDQgaW5zZXJ0aW9ucygrKSwgNCBk
+ZWxldGlvbnMoLSkNCg0KZGlmZiAtLWdpdCBhL2F1dG9tYXRpb24vZWNsYWlyX2FuYWx5c2lzL0VD
+TEFJUi9kZXZpYXRpb25zLmVjbCBiL2F1dG9tYXRpb24vZWNsYWlyX2FuYWx5c2lzL0VDTEFJUi9k
+ZXZpYXRpb25zLmVjbA0KaW5kZXggODkyZDJhNjQ0YS4uMjhmZWFlNmQ0NCAxMDA2NDQNCi0tLSBh
+L2F1dG9tYXRpb24vZWNsYWlyX2FuYWx5c2lzL0VDTEFJUi9kZXZpYXRpb25zLmVjbA0KKysrIGIv
+YXV0b21hdGlvbi9lY2xhaXJfYW5hbHlzaXMvRUNMQUlSL2RldmlhdGlvbnMuZWNsDQpAQCAtNjQz
+LDEwICs2NDMsMTAgQEAgaW4gYXNzaWdubWVudHM7ICg1KSBhcyBpbml0aWFsaXplcnMsIHBvc3Np
+Ymx5IGRlc2lnbmF0ZWQsIGluIGluaXRhbGl6ZXIgbGlzdHM7DQogLWNvbmZpZz1NQzNBMi5SMjAu
+NyxleHBhbnNpb25fY29udGV4dD0NCiB7c2FmZSwgImNvbnRleHQoX19jYWxsX2V4cHJfYXJnX2Nv
+bnRleHRzKSJ9LA0KIHtzYWZlLCAibGVmdF9yaWdodCheWygsXFxbXSQsXlspLFxcXV0kKSJ9LA0K
+LXtzYWZlLCAiY29udGV4dChza2lwX3RvKF9fZXhwcl9ub25fc3ludGFjdGljX2NvbnRleHRzLCBz
+dG10X2NoaWxkKG5vZGUoYXJyYXlfc3Vic2NyaXB0X2V4cHIpLCBzdWJzY3JpcHQpKSkifSwNCi17
+c2FmZSwgImNvbnRleHQoc2tpcF90byhfX2V4cHJfbm9uX3N5bnRhY3RpY19jb250ZXh0cywgc3Rt
+dF9jaGlsZChvcGVyYXRvcihhc3NpZ24pLCBsaHMpKSkifSwNCi17c2FmZSwgImNvbnRleHQoc2tp
+cF90byhfX2V4cHJfbm9uX3N5bnRhY3RpY19jb250ZXh0cywgc3RtdF9jaGlsZChub2RlKGluaXRf
+bGlzdF9leHByfHxkZXNpZ25hdGVkX2luaXRfZXhwciksIGluaXQpKSkifSwNCi17c2FmZSwgImNv
+bnRleHQoc2tpcF90byhfX2V4cHJfbm9uX3N5bnRhY3RpY19jb250ZXh0cywgc3RtdF9jaGlsZChu
+b2RlKGNhc2Vfc3RtdCksIGxvd2VyfHx1cHBlcikpKSJ9DQore3NhZmUsICJjb250ZXh0KHNraXAo
+X19leHByX25vbl9zeW50YWN0aWNfY29udGV4dHMsIGlzKHN1YnNjcmlwdCkmJnBhcmVudChub2Rl
+KGFycmF5X3N1YnNjcmlwdF9leHByKSkpKSJ9LA0KK3tzYWZlLCAiY29udGV4dChza2lwKF9fZXhw
+cl9ub25fc3ludGFjdGljX2NvbnRleHRzLCBpcyhsaHMpJiZwYXJlbnQoc3RtdChvcGVyYXRvcihh
+c3NpZ24pKSkpKSJ9LA0KK3tzYWZlLCAiY29udGV4dChza2lwKF9fZXhwcl9ub25fc3ludGFjdGlj
+X2NvbnRleHRzLCBpcyhpbml0KSYmcGFyZW50KG5vZGUoaW5pdF9saXN0X2V4cHJ8fGRlc2lnbmF0
+ZWRfaW5pdF9leHByKSkpKSJ9LA0KK3tzYWZlLCAiY29udGV4dChza2lwKF9fZXhwcl9ub25fc3lu
+dGFjdGljX2NvbnRleHRzLCBpcyhsb3dlcnx8dXBwZXIpJiZwYXJlbnQobm9kZShjYXNlX3N0bXQp
+KSkpIn0NCiAtZG9jX2VuZA0KIA0KIC1kb2NfYmVnaW49IlZpb2xhdGlvbnMgaW52b2x2aW5nIHRo
+ZSBfX2NvbmZpZ19lbmFibGVkIG1hY3JvcyBjYW5ub3QgYmUgZml4ZWQgd2l0aG91dA0KLS0gDQoy
+LjQzLjANCg==
 
