@@ -2,49 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6F2606A31D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 20:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B27C9606A31D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 21:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=IBpkXTKG
-Received: from list by lists.xenproject.org with outflank-mailman.1530804.1713425 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q97JdKpf
+Received: from list by lists.xenproject.org with outflank-mailman.1530846.1713433 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdCSm-0005ui-AJ; Mon, 14 Dec 2026 20:16:00 +0000
+	id 1xdDQB-00011u-JC; Mon, 14 Dec 2026 21:17:23 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1530804.1713425; Mon, 14 Dec 2026 20:16:00 +0000
+Received: by outflank-mailman (output) from mailman id 1530846.1713433; Mon, 14 Dec 2026 21:17:23 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdCSm-0005ua-6v; Mon, 14 Dec 2026 20:16:00 +0000
-Received: by outflank-mailman (input) for mailman id 1530804;
- Mon, 14 Dec 2026 20:15:58 +0000
+	id 1xdDQB-00011n-GZ; Mon, 14 Dec 2026 21:17:23 +0000
+Received: by outflank-mailman (input) for mailman id 1530846;
+ Mon, 14 Dec 2026 21:17:22 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2763282060003d11@swg.vates.tech>)
- id 1xdCSj-0005uU-7T
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 20:15:58 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <xakep.amatop@gmail.com>) id 1xdDQA-00011h-Ac
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 21:17:22 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdCSi-003nPY-4a
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 21:15:56 +0100
-Received: from [10.42.69.6] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2763282060003d11@swg.vates.tech>)
- id 6b204e55-e002-0a2a0a5209dd-0a2a4506e236-28
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 21:15:55 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2763282060003d11@swg.vates.tech>)
- id 6b204e7b-195a-0a2a45060019-b9ff1c228b27-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 21:15:55 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a2763282060003d11.004 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 14 Dec 2026 20:15:51 +0000
-Received: from [192.168.1.18] (88-188-240-210.subs.proxad.net [88.188.240.210])
- (Authenticated sender: teddy.astie)
- by mail2.vates.fr (Postfix) with ESMTPSA id 6A8BD81DB3;
- Mon, 14 Dec 2026 21:15:50 +0100 (CET)
+ id 1xdDQ9-003vXW-NV
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 22:17:21 +0100
+Received: from [10.42.69.3] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <xakep.amatop@gmail.com>)
+ id 6b205cbd-2eae-0a2a0a5409dd-0a2a4503ce48-40
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 22:17:21 +0100
+Received: from [209.85.167.52] (helo=mail-lf1-f52.google.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <xakep.amatop@gmail.com>)
+ id 6b205ce1-fae8-0a2a45030019-d155a734dd37-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 22:17:21 +0100
+Received: by mail-lf1-f52.google.com with SMTP id
+ 2adb3069b0e04-5c3a343c47bso2537900e87.1
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:17:21 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,205 +45,239 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=xlb7uj73b8NyQeAeT49Dz4QKla2AW37BsNrcQdMfeQ0=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=IBpkXTKGabVdZiG1U/eSeqO2HuDJdQDbUFyRDdkW5xqYajPgZVBxnC6PlyPfYuWDINGYP0KVA
- IaaBqgBVfD9Zglg34HVE0kjTMh455KAGyS8AIIGwVbVzR/nKTQoTeh/6xbrHS70UI5SYS7ZWMUo
- azaD4RlaHBc8sk+w61BxMJfuDaPZxZm5t22tRL5YvwMFXQVn71E3BUtUHQlDSR+3RYltGUsN3Y5
- mtONht7ruA81ZPEJO3+qRS1qvVWLkg6YlXpV60C8WW4jQ7o8OrNmftQNvjESv1BbMm6PudJhaVS
- zM9rWE8bn3CwXjJ3HMbCQ8JNwXjq37gTPUPhWUqQiS8Q==
-X-Zone-Loop: 2537cc1ac6bed9c6476042bde2d9d730d346e1684155
-x-campaign-type: default
-x-transaction-id: 9005296c-50fc-41f1-a8f8-85200145967c
-x-swg-uid: 01-fd852c77-ccaa-42ba-8086-d2604f392ebb
-X-Mailer: Sweego
-Message-ID:
- <1797279351.8631fc262581453bbf619ec5b2062170.1a2763282060003d11@vates.tech>
-x-swg-bid: 1797279351.8631fc262581453bbf619ec5b2062170.1a2763282060003d11
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Mon, 14 Dec 2026 21:15:49 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
+ARC-Seal: i=1; a=rsa-sha256; t=1797283041; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bIhQUAn4MmuU2N77hO+pD6k96ijRUFLAZBONUXZVp09DzmuK+Kgf8e8OUJg4MdAx2z
+         Ry+SvRT9LBE7oJ5PL6vzNli8E8o37JcRT4vO/B77tH/nklrJRF23Zo1TinerJ1j3CP0h
+         XfzoNZEnzGfWRd4T1jvX6zHg8ixqRabJTbSIWkqoMBI9RXkZ7Y26gLf5w1t4NgjlcXXk
+         9pNb9g2oE2Aaj/VNCiyoJvxTkIifBMUqXk+584TDjvVAWdA4yL0t9lsnvT0vAJNZV9ki
+         6fw/OYyDtsrPs2BqpgxR9Z83VVnn5iIzbzF9InY7MVEoqy8CDUXMYSU0vbxteTtMpW9D
+         MitQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=LtM0hx46MKGxhfaWV4rrXUwXAbw/2kj2JFEMseNrU9Y=;
+        fh=UxCZ6uCGfNqfflZyr9hwkSQ3SfWOIPdMJDDZNTdE9qE=;
+        b=ZVY/VRF9d7j+9b4ez1H0zXYzIdySb0La0zqa9XLJusof4hJeLahnzepZK2qDOt8moX
+         oGvXXV8u5JH9FO5VuGjVKDpp7EMNkYY3RYg3ZUBpdPN0g9U9XG4pF3gNgZZWKCM0lnKr
+         dSV+EBYResUvvySfHVEm6jg2AIsCng6JawOcWGhlTfs4R8MZFU4FqdLd/74IdIR1JAdm
+         Vixw/rNg82wLKR9HsSkosORjLpuqfGF6sunj54mJdNU5ueywa9amZyOtSrutXKReN6Lk
+         TJn9LvLayyE0TKWT38b7jQUfyv79Z2wrM6EoAoacZWdBa9zZxOfKtq8cFPIn+LExsHTe
+         /TBQ==;
+        darn=lists.xenproject.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797283041; x=1797887841; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LtM0hx46MKGxhfaWV4rrXUwXAbw/2kj2JFEMseNrU9Y=;
+        b=Q97JdKpfZ/stihnkuIVLiclwJOqaykL6QQPEDobfSVWmlxrrr/m5+BgVgaiGSxl3jE
+         fqAdQBcp/kKdvqmUlfjmnMSTHPXyt5VFOY/vPJoopJb5hhM1BMtCZvDXw3nmTFZgcZ2n
+         GnbHzz2fV7Y78x0Vrl2BeAQJUbLQpfxbsjhbpu4z2c9+Ut7b+e3yDknqbT3J9hj81qjn
+         LtpHJV8RuErrvEPjJ2W3CeLp96BoJtwpAp/1qrfuiubJ0ex3O+0iiPeiZbYmcconmY7v
+         UskDsRJKbAFmpkVWNVbPQUxDxe67IhUm7llyo4B5TH12niBk6AKgtB+QV76BJwyNgh/U
+         ninA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283041; x=1797887841;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LtM0hx46MKGxhfaWV4rrXUwXAbw/2kj2JFEMseNrU9Y=;
+        b=R1+3S/5Sy+bradrMvsCACgfiIXZBI7AI93zaxLpxz0GpUxrk9+VsHQsTetSNH6sbE5
+         0T2SfQ90AZirFCtdtft/m/QFitNb7ioi7CxBAUqP3C1fRmG32kcxfoVx4vO1pXj6nbZ4
+         gk8IGEpQgdzTcgueCo24Zp98oKG1D21TOBx7EvFqdpt9ELwDbjBMuY4GXpodtWVFRPnz
+         toUcNtWbbNxF1pIJQQX9B2/MNSlectdg9G9B9RJ+kZvTvOkaQlH8c8kjQTo2T9rOawpJ
+         +TkuZi0eExBR4qwUnHjrztS0nNlThXIDtt2aaxX4nxZ+RhcWJwR3ZquTfdTzGBRIJpdG
+         /vMw==
+X-Forwarded-Encrypted: i=1; AL+hErFZLI2CS0u9qayTqq0UWXCYB0BL9ucBFtYkF1yQ5AMBDVAiXXBex8bTaeKTGblU9OrJXbl/q+tZJRg=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uG2Gwvm2KUtuTEXe3kn17bDqOAojjVSuoIaS5fQgaxOuCDJ3Kex
+	Eno79ni29Z6xEcPxup/KPrq6c6QHcb7AzdWVRr5j96LzOQvMZ1O04WFh8C086s0yx0jukIQKs+b
+	D5NIr89EKp+t1zAAwW6WFo0nw/p80ttg=
+X-Gm-Gg: AZFdTZfdJJPBeNTC/T9tZ83TaRr1l493KIRl8TEv3qMxHE6RiLVQXF1K2hxr5gftcI1
+	ZbrNW7GAi8FQunvkl+oPf7dIyOXczmTvVajwOa++cQwu3eZ4EqALWlRnBDzz4YLQmx4ozY5iKPH
+	GAjgIU/qtGV+NnvdPdWSmy6RzHoTIhzM7nlNX8bv89OsfvSaPghHw3C7iVRjbErg4/WUr8+5iqW
+	aVvXEhiZBXerA9tlreTnEyFl4tdy4gdUZQJaRxZdGEPvHZP+U/V3Kx4H+ot6K1Fp8Elg+qssSlj
+	IZepapx2UAPUsGnczhZNNwtT/EXmWaz6Gbj9fWfHrIIhfHMljI5BXWt5kJ1MwmqLyLb99WPKLI+
+	JxRp7SBijUzP9wD73DsaRCd49khS83r8XwEKABH8=
+X-Received: by 2002:a05:6512:10d2:b0:5c3:a253:222e with SMTP id
+ 2adb3069b0e04-5c518950812mr1992038e87.33.1797283040730; Mon, 14 Dec 2026
+ 13:17:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] x86: Use X86_XCR0_X87 as xcr0 reset value
-To: =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?=
- <balaandeguefrancoislionnel@gmail.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- xen-devel@lists.xenproject.org, Jan Beulich <jbeulich@suse.com>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
-References: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
- <1797263475.8631fc262581453bbf619ec5b2062170.1a275404405000a182@vates.tech>
- <8af5df29-3b65-4d2f-9610-3fe43fe70ecb@citrix.com>
- <1797268589.8631fc262581453bbf619ec5b2062170.1a2758e4c9f000a182@vates.tech>
- <CABqoPO5vH_+iktUJKJuuNF+7zA0Lu87mogQ1Fd_PO89Vukke8w@mail.gmail.com>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- xsDNBGn5sK8BDACuzSrrTjpVf4ay06OYB6yY0J1PqKffihoNMtrQRZjAHxoAPC7LTBVHV/XO
- Zw5HJc+9R71z1JV+iYg6z3jPziGKzX8Fj3ZXlzJPmpf1PuETH3KdbvtJT4ny+OGntnJntUoR
- KRPhTirr6yNeBk/637O3CQXjtqFUPZnko8OI/o1yawIBhJJAWicutjkkUgd28Bh6HV9EIumH
- tCBgn5/1A/fpm9624MMgYLsA8qjC4XsoovQvFCaO8HEhvfzrrTZHjn/nPeB9SigxIxXW8YaT
- VqMdqul07o72m3eA2mf+LMu9a04FX/d4wbxBLtELm+1jIrbtyaFZEMOLv/haSiS/Lj3btJH/
- EoucejoZ5SH49ksmVAmKOLktOaTQ8b2gEvP7iaKiIiszCCtOSRohr+2GvDsDeLvVZnlR3I+S
- PhHar7TPKjFz0G3DPNolyjXywNqOAMpomSPi8lSwjAFsxOtQbcck/qRGRSNk4DAmH70pA+89
- MXfQXZ3qt1Q01B1+sU0I8xsAEQEAAc0kVGVkZHkgQXN0aWUgPHRlZGR5LmFzdGllQHZhdGVz
- LnRlY2g+wsENBBMBCAA3FiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmn5sK8FCQWjmoACGwME
- CwkIBwUVCAkKCwUWAgMBAAAKCRBmD6nRAsvP0ID6DACGOktArFbLKHNzuyOVCskwfUZPla6Z
- pd3GZ8r61SrAKePIr2BnpgPkd0hV3bSRkRLIrgjzR2NRCzfp0x0HfuhcYfAYPR46XHTvjaJE
- v99sT/vGUG1BZguYDOScSEpgSNaNlYum3RKZbMuROxdK8G+YHccJY8PvWSq2K2yiae2KGiAv
- 1yjnZxug9/PtDfX8vQFUSg2w1ukRDf50wvDohN1zUQfFtofOP2xCRsDZiHAlQ0pF+aUjXQhP
- eP3IdpfWc8cyRLXF06Rk46YMYCytweGtGdHcqAfrVthl84129ZPN422k/voW0sm14gjYlGcT
- UwgnYlFRk2FLq0QeKEDcS0aj3o3EVAQCrayoGzi1pnlIKE3PRGUcUzjGVvzQ/po24gOjwba9
- Egr/Wmu3MQlx/7A8zT5QBzF/n+RYdLNQ0Eu6YnUwf0Z1uieqNaon+olyIRFiLb/hCZHO6ekN
- f5vrm2clHUbQAYaPQebknujoKBo6ZLHg0WM1gZS01Gz+aUpKsUfOwM0EafmwsAEMAKiQiZa3
- yQMmc/h3sDbfVHPSiBA4IMI/NAB7IotzPHq1GzCpsoVILAhF/INbWjxJ3DbVf+en3/FvdVZg
- 2S38xtnth0njNdlVKpyxm054phKjbdoFDwaknWolS4hrddTmetSG5/52AjtmPFtlXAk0NmLv
- fJnW3seXVQbgM7sW/MNXPP5UKDpkGnLhnvej+GU0s3109sJeXT5ImVdphFs9cvyZyBT9t1Pb
- Rowv58EgV0zE4hbAeVkULAbxFV5b/ExTjjGVHoX7CVhWxvCiTqCUoXZRkUE9C3FnkzEFRkKb
- Yu6NCfiHfEyB3Xyg9hfdrRgjMRq907zCof+nDtWxGz1MSEuvTj1g9GZ049Bennqzjc/Q+0ov
- XoK4jm+Py0FiUGUaA6yhexficjH+kCR/xDbVnWrMhSLB4AuTBT9HjfZI6gk3uYLhoT8Pig4/
- eVtR2Q1wZIJsFToR6ofGuyECwFcs+PUXN7fmGRSiPXgjAr/zIUBdW0VWCE3OGPNqtRk2E5s6
- IQARAQABwsD8BBgBCAAmFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmn5sLAFCQWjmoACGwwA
- CgkQZg+p0QLLz9DncQwAg76IehTemLIfrB8T9WIBZrI4kUV7G7a4rjiVoUiHYN5QwhnbZnsa
- JDlt+Ezoqy/510eo2bCSzvW5xXYPgyjcuOPwgQo1Qp764QxyX6rld2f2RcWkDuBHun55ZWXj
- by8o21ginPRwruBVYY5rVf3DV1iBu4NurUeHtyFk/dS0XTOQi2wVUb17sW/+ybCEokdVacZG
- zOqP/OmwHrF8ylXlXnhQq6e3r+J+T8fuoGJelm/CJiMwyP6cEWE8sxVqX/iqwjwUYkuOCpE+
- lOWSvdNHgoEkWR0RXBPQjnGmLKbfTl/QDXLk6NP2/r9uxm2HL6Ei3QJKSEdrp+XZaVnk/Off
- O485NOTKwGOxyWb006cTMh53xPkAJFQu4Tvdj+odsHz88jqw5wfPG0BYWx0I/FspYj7N9kZR
- 8ULR9nX0LvpzJ/kB4NgHIUt8YtIL6ZSfM2dbF7fKzvx1UqFfvozJZwFzfEieJLXa4nlGgR6D
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <CABqoPO5vH_+iktUJKJuuNF+7zA0Lu87mogQ1Fd_PO89Vukke8w@mail.gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------60VwOksvcuvZa63tmSpWXc6D"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797279350555
-X-purgate-ID: tlsNG-16d1c6/1797279355-F627077B-3AA1C102/0/0
+References: <20261210211712.552861-1-mykola_kvach@epam.com>
+ <20261210211712.552861-2-mykola_kvach@epam.com> <b33cd04b-07cb-48a4-89b7-5f1efb1c77a1@xen.org>
+In-Reply-To: <b33cd04b-07cb-48a4-89b7-5f1efb1c77a1@xen.org>
+From: Mykola Kvach <xakep.amatop@gmail.com>
+Date: Mon, 14 Dec 2026 23:17:09 +0200
+X-Gm-Features: Aa3M54rGxBETPpDc3tMeq-xf8h4ta_NeCx3RuHMYn3DqSDsEffybNrtTTh4-mbY
+Message-ID: <CAGeoDV-DBtemL64uRfJ1QcD3=Qt1EEhR4HEHfDJ=kxLzO2VLsw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] xen/arm: gic-v3: bound redistributor discovery by the
+ mapped region
+To: Julien Grall <julien@xen.org>
+Cc: Mykola Kvach <Mykola_Kvach@epam.com>, 
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
+	Stefano Stabellini <sstabellini@kernel.org>, Bertrand Marquis <bertrand.marquis@arm.com>, 
+	"michal.orzel | Guest" <michal.orzel@amd.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-purgate-ID: tlsNG-33051d/1797283041-6C2E04E9-E9826DC6/0/0
 X-purgate-type: clean
-X-purgate-size: 6990
-X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-purgate-size: 5685
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------60VwOksvcuvZa63tmSpWXc6D
-Content-Type: multipart/mixed; boundary="------------3lNWzJwul26T7eZkYtb0dIJD";
- protected-headers="v1"; hp="clear"
-Message-ID: <6907fb93-696e-48a9-b0f3-84636bee3991@vates.tech>
-Date: Mon, 14 Dec 2026 21:15:49 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] x86: Use X86_XCR0_X87 as xcr0 reset value
-To: =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?=
- <balaandeguefrancoislionnel@gmail.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- xen-devel@lists.xenproject.org, Jan Beulich <jbeulich@suse.com>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
-References: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
- <1797263475.8631fc262581453bbf619ec5b2062170.1a275404405000a182@vates.tech>
- <8af5df29-3b65-4d2f-9610-3fe43fe70ecb@citrix.com>
- <1797268589.8631fc262581453bbf619ec5b2062170.1a2758e4c9f000a182@vates.tech>
- <CABqoPO5vH_+iktUJKJuuNF+7zA0Lu87mogQ1Fd_PO89Vukke8w@mail.gmail.com>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- xsDNBGn5sK8BDACuzSrrTjpVf4ay06OYB6yY0J1PqKffihoNMtrQRZjAHxoAPC7LTBVHV/XO
- Zw5HJc+9R71z1JV+iYg6z3jPziGKzX8Fj3ZXlzJPmpf1PuETH3KdbvtJT4ny+OGntnJntUoR
- KRPhTirr6yNeBk/637O3CQXjtqFUPZnko8OI/o1yawIBhJJAWicutjkkUgd28Bh6HV9EIumH
- tCBgn5/1A/fpm9624MMgYLsA8qjC4XsoovQvFCaO8HEhvfzrrTZHjn/nPeB9SigxIxXW8YaT
- VqMdqul07o72m3eA2mf+LMu9a04FX/d4wbxBLtELm+1jIrbtyaFZEMOLv/haSiS/Lj3btJH/
- EoucejoZ5SH49ksmVAmKOLktOaTQ8b2gEvP7iaKiIiszCCtOSRohr+2GvDsDeLvVZnlR3I+S
- PhHar7TPKjFz0G3DPNolyjXywNqOAMpomSPi8lSwjAFsxOtQbcck/qRGRSNk4DAmH70pA+89
- MXfQXZ3qt1Q01B1+sU0I8xsAEQEAAc0kVGVkZHkgQXN0aWUgPHRlZGR5LmFzdGllQHZhdGVz
- LnRlY2g+wsENBBMBCAA3FiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmn5sK8FCQWjmoACGwME
- CwkIBwUVCAkKCwUWAgMBAAAKCRBmD6nRAsvP0ID6DACGOktArFbLKHNzuyOVCskwfUZPla6Z
- pd3GZ8r61SrAKePIr2BnpgPkd0hV3bSRkRLIrgjzR2NRCzfp0x0HfuhcYfAYPR46XHTvjaJE
- v99sT/vGUG1BZguYDOScSEpgSNaNlYum3RKZbMuROxdK8G+YHccJY8PvWSq2K2yiae2KGiAv
- 1yjnZxug9/PtDfX8vQFUSg2w1ukRDf50wvDohN1zUQfFtofOP2xCRsDZiHAlQ0pF+aUjXQhP
- eP3IdpfWc8cyRLXF06Rk46YMYCytweGtGdHcqAfrVthl84129ZPN422k/voW0sm14gjYlGcT
- UwgnYlFRk2FLq0QeKEDcS0aj3o3EVAQCrayoGzi1pnlIKE3PRGUcUzjGVvzQ/po24gOjwba9
- Egr/Wmu3MQlx/7A8zT5QBzF/n+RYdLNQ0Eu6YnUwf0Z1uieqNaon+olyIRFiLb/hCZHO6ekN
- f5vrm2clHUbQAYaPQebknujoKBo6ZLHg0WM1gZS01Gz+aUpKsUfOwM0EafmwsAEMAKiQiZa3
- yQMmc/h3sDbfVHPSiBA4IMI/NAB7IotzPHq1GzCpsoVILAhF/INbWjxJ3DbVf+en3/FvdVZg
- 2S38xtnth0njNdlVKpyxm054phKjbdoFDwaknWolS4hrddTmetSG5/52AjtmPFtlXAk0NmLv
- fJnW3seXVQbgM7sW/MNXPP5UKDpkGnLhnvej+GU0s3109sJeXT5ImVdphFs9cvyZyBT9t1Pb
- Rowv58EgV0zE4hbAeVkULAbxFV5b/ExTjjGVHoX7CVhWxvCiTqCUoXZRkUE9C3FnkzEFRkKb
- Yu6NCfiHfEyB3Xyg9hfdrRgjMRq907zCof+nDtWxGz1MSEuvTj1g9GZ049Bennqzjc/Q+0ov
- XoK4jm+Py0FiUGUaA6yhexficjH+kCR/xDbVnWrMhSLB4AuTBT9HjfZI6gk3uYLhoT8Pig4/
- eVtR2Q1wZIJsFToR6ofGuyECwFcs+PUXN7fmGRSiPXgjAr/zIUBdW0VWCE3OGPNqtRk2E5s6
- IQARAQABwsD8BBgBCAAmFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmn5sLAFCQWjmoACGwwA
- CgkQZg+p0QLLz9DncQwAg76IehTemLIfrB8T9WIBZrI4kUV7G7a4rjiVoUiHYN5QwhnbZnsa
- JDlt+Ezoqy/510eo2bCSzvW5xXYPgyjcuOPwgQo1Qp764QxyX6rld2f2RcWkDuBHun55ZWXj
- by8o21ginPRwruBVYY5rVf3DV1iBu4NurUeHtyFk/dS0XTOQi2wVUb17sW/+ybCEokdVacZG
- zOqP/OmwHrF8ylXlXnhQq6e3r+J+T8fuoGJelm/CJiMwyP6cEWE8sxVqX/iqwjwUYkuOCpE+
- lOWSvdNHgoEkWR0RXBPQjnGmLKbfTl/QDXLk6NP2/r9uxm2HL6Ei3QJKSEdrp+XZaVnk/Off
- O485NOTKwGOxyWb006cTMh53xPkAJFQu4Tvdj+odsHz88jqw5wfPG0BYWx0I/FspYj7N9kZR
- 8ULR9nX0LvpzJ/kB4NgHIUt8YtIL6ZSfM2dbF7fKzvx1UqFfvozJZwFzfEieJLXa4nlGgR6D
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <CABqoPO5vH_+iktUJKJuuNF+7zA0Lu87mogQ1Fd_PO89Vukke8w@mail.gmail.com>
+Hi Julien,
 
---------------3lNWzJwul26T7eZkYtb0dIJD
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Thank you for the review.
 
-TGUgMTQvMTIvMjAyNiDDoCAxOToyOCwgQmFsYSBBbmRlZ3VlIEZyYW7Dp29pcyBMaW9ubmVs
-IGEgw6ljcml0wqA6DQo+IE9uIE1vbiwgMTQgRGVjIDIwMjYgYXQgMTc6MjAsIEFuZHJldyBD
-b29wZXIgd3JvdGU6DQo+PiBUbyBzdGFydCB3aXRoLCB3aGVyZSBkb2VzIHRoZSAzIG1hbmlm
-ZXN0Pw0KPiANCj4gSW4gYSBVbmlrcmFmdCBQVkggZ3Vlc3QgYXQgYm9vdCwgYmVmb3JlIGFu
-eSBYU0VUQlYsIFhHRVRCVigwKSByZXR1cm5lZA0KPiAweDMgd2hpbGUgQ1BVSUQuKEVBWD0w
-eGQsRUNYPTApLkVCWCByZXR1cm5lZCAwLiBVbmlrcmFmdCBzaXplcyBpdHMNCj4gWFNBVkUg
-YXJlYSBmcm9tIHRoYXQgRUJYLCBzbyBib290IHN0b3BwZWQgb24gYW4gYXNzZXJ0aW9uLiBX
-aXRoIGFuDQo+IFhTRVRCVigweDMpIGFkZGVkIGp1c3QgYmVmb3JlIHRoZSBDUFVJRCwgRUJY
-IGJlY2FtZSA1NzYgYW5kIHRoZSBndWVzdA0KPiBib290ZWQuDQo+IA0KPiBUaGlzIHdhcyBh
-IGRlYnVnIGJ1aWxkIG9mIHN0YWdpbmcgZnJvbSAyNiBOb3ZlbWJlciAoNDU2NWFmMjE4MjFh
-KSwNCj4gcnVubmluZyBuZXN0ZWQgdW5kZXIgUUVNVS9LVk0gd2l0aCAtY3B1IGhvc3Qgb24g
-YW4gSW50ZWwgaTctNzgyMEhRLg0KPiANCj4+IEJlaGluZCB0aGUgc2NlbmVzIHdlIG5lZWQg
-eGNyMCA9IFg4NyB8IFNTRSBpbiBvcmRlciB0byBnZXQgWFNBVkUgdG8NCj4+IGJlaGF2ZSB0
-aGUgc2FtZSBhcyBGWFNBVkUuICBCdXQsIHRoaXMgc2hvdWxkIGJlIGV4cHJlc3NlZCBhcyB4
-Y3IwID0gWDg3LA0KPj4geGNyMF9hY2N1bSA9IFg4NyB8IFNTRS4NCj4gDQo+ICBGcm9tIHJl
-YWRpbmcgdGhlIHNlcmllcyAoSSBoYXZlbid0IHRlc3RlZCBpdCksIEVCWCB3b3VsZCBzdGls
-bCBiZSAwDQo+IHVudGlsIHRoZSBmaXJzdCBYU0VUQlY6IGd1ZXN0X2NwdWlkKCkgY29tcHV0
-ZXMgaXQgd2l0aA0KPiB4c3RhdGVfdW5jb21wcmVzc2VkX3NpemUodi0+YXJjaC54Y3IwKSwg
-d2hpY2ggcmV0dXJucyAwIHdoaWxlDQo+IHYtPmFyY2gueGNyMCBpcyAwLiBXaXRoIHhjcjAg
-PSBYODcgc3RvcmVkIGV4cGxpY2l0bHksIGl0IHdvdWxkIHJlcG9ydA0KPiA1NzYsIGFzIG9u
-IGhhcmR3YXJlIGFmdGVyIHJlc2V0Lg0KPiANCg0KSW5kZWVkLCB0aGF0J3MgYW5vdGhlciBj
-YXNlIEkgbmVlZCB0byBhZGQgdG8gdGhlIGZpeCwgYWx0ZXJuYXRpdmVseSwgDQptYXliZSB3
-ZSBjYW4ganVzdCBzdHJhaWdodCB1cCBzZXQgKGkuZSBPUi1pbmcpIHYtPmFyY2gueGNyMCB0
-byBhdCBsZWFzdCANClg4NywgYW5kIGFsc28gc2ltaWxhcmx5IHNldCB2LT5hcmNoLnhjcjBf
-YWNjdW0gdG8gYXQgbGVhc3QgWDg3IHwgU1NFOyBzbyANCndlIHdvbid0IGVuZCB1cCBpbiB0
-aGVzZSBzdHJhbmdlIHRyaWNreSBjYXNlcyBhbnltb3JlLg0KDQpUaGlzIGFtb25nIG90aGVy
-IGlzc3VlcyB0byBmaXggYWxvbmcgd2l0aCB0aGUgcHJvcG9zYWwgdG8gdXNlIGZ4c2F2ZSAN
-CnBhdGggd2hlbiBwb3NzaWJsZSB3aGljaCBJIHdpbGwgc2VuZCBmb3IgYSB2Mi4NCg0KPiBJ
-IGNhbiB0ZXN0IGEgdjIgd2l0aCB0aGUgc2FtZSBndWVzdC4NCj4gDQo+IEJhbGENCg0KVGVk
-ZHkNCg==
+On Fri, Dec 11, 2026 at 4:27=E2=80=AFAM Julien Grall <julien@xen.org> wrote=
+:
+>
+> Hi Mykola,
+>
+> On 10/12/2026 13:17, Mykola Kvach wrote:
+> > Redistributor discovery stops at GICR_TYPER.Last. If firmware describes
+> > a shorter region, the next TYPER read can fall outside the mapping. A
+> > matching redistributor also needs its adjacent SGI frame for local IRQ
+> > setup.
+>
+> Did you see an issue on real HW? I have checked Linux and they don't
+> seem to have such logic (see gic_iteratate_rdists()). So it makes me
+> wonder whether it is actually sane to continue to boot on such hardware.
 
---------------3lNWzJwul26T7eZkYtb0dIJD--
+No, I found this by inspecting the redistributor discovery code. I
+also checked Linux and couldn't find an equivalent bounds check in
+gic_iterate_rdists().
 
---------------60VwOksvcuvZa63tmSpWXc6D
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+I reproduced the problem on Arm FVP by describing two CPUs in the DT
+but limiting the redistributor region to 128 KiB, just enough for
+CPU0. GICR_TYPER.Last was clear on CPU0. No explicit stride was set.
+When Xen brought up CPU1, the next GICR_TYPER read caused a Data Abort
+at EL2.
 
------BEGIN PGP SIGNATURE-----
+The aim is to keep discovery within the region described by firmware.
+Xen can still look for a matching redistributor in another region. If
+none is found, the existing CPU bring-up policy applies. Xen panics
+if it cannot initialise the GIC on the boot CPU. A secondary CPU stays
+offline. On FVP, CPU1 reported -ENODEV from GIC initialisation and Xen
+continued with CPU0.
 
-wsD5BAABCAAjFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmsgTnYFAwAAAAAACgkQZg+p0QLLz9AH
-zwv7B0o7Dbjvo6tWn97hbvkCLP/jDssPl7GFYUdYKDqmNhEuyjC65/G/qeHCvTObUz6x1kl8e4UF
-f5Wha5KixPbsZ2i8jUHzdb/A1wfAf3SzGQ4QtRyc0Sc0CdncVFDVruEN4zlipQ4SaSgYw7ZKlamN
-bg6dH6tw+cw2G+GCN2zKkk3i/gHpbnXu8Sf2YPnkRRoCbYYnKYUqt5BWNC1SbUw9ucCnNzTwHZMx
-/3/Gg+WyomU9ShBbWE+jAEFyzEReV4YQl4kIVphjBxB7PlRbd3aszLzEALl7OYt4w7EWK+1bcU2o
-2AECNCPrY0KMBsfLCwKoPLxa/6JrbMFmy7x2p2wZakLpu03d+4OCxNtDJKqwUWykGmBNrO7G7vYJ
-yh0lyoJ+6n2kpzIe5dCpYVeKUyoBqgeyCt0eoGRFkiwmqoxOvoW/2KO27Dg9/BRAED68jmo1xP/f
-fzrkDnL/zudU6riHVktQNVOINN6rAMor9nd/U5m3fHTZnj6BIyW0UM1CYYW8
-=Ke+8
------END PGP SIGNATURE-----
+>
+> > Furthermore, an explicit DT stride smaller than the current
+> > redistributor's architectural frame size (128 KiB, or 256 KiB when
+> > GICR_TYPER.VLPIS is set) would step into the SGI or VLPI frame of the
+> > current redistributor rather than the next one.
+>
+> Similar question here. Overall, the logic is self-contained so I am not
+> against hardening the code. But it would be good to clarify in the
+> commit message the aim of this work.
 
---------------60VwOksvcuvZa63tmSpWXc6D--
+The same applies here. This is a defensive check in preparation
+for patch 2/2, which makes Xen honour the full 64-bit DT stride.
+
+I'll make this motivation clearer in the commit message in v2.
+
+> >
+> > Require an RD and SGI frame before the first access. Track the bytes
+> > remaining in each region, reject an explicit stride smaller than the
+> > current redistributor frame size, and advance only when the next frame
+> > pair fits inside the mapping. This covers both DT and ACPI redistributo=
+r
+> > regions.
+> >
+> > Fixes: bc183a0235e0 ("xen/arm: Add support for GIC v3")
+> > Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
+> > ---
+> >   xen/arch/arm/gic-v3.c | 28 ++++++++++++++++++++++------
+> >   1 file changed, 22 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/xen/arch/arm/gic-v3.c b/xen/arch/arm/gic-v3.c
+> > index 184209826d..322b9298dc 100644
+> > --- a/xen/arch/arm/gic-v3.c
+> > +++ b/xen/arch/arm/gic-v3.c
+> > @@ -917,6 +917,11 @@ static int gicv3_populate_rdist(void)
+> >       for ( i =3D 0; i < gicv3.rdist_count; i++ )
+> >       {
+> >           void __iomem *ptr =3D gicv3.rdist_regions[i].map_base;
+> > +        paddr_t remaining =3D gicv3.rdist_regions[i].size;
+> > +
+> > +        /* The RD and SGI frames must both fit in the mapping. */
+> > +        if ( remaining < SZ_128K )
+>
+> I think it would be worth printing an error message.
+
+I'll log the region base and size if the RD and SGI frames don't fit.
+
+>
+> > +            continue;
+> >
+> >           reg =3D readl_relaxed(ptr + GICR_PIDR2) & GIC_PIDR2_ARCH_MASK=
+;
+> >           if ( reg !=3D GIC_PIDR2_ARCH_GICv3 && reg !=3D GIC_PIDR2_ARCH=
+_GICv4 )
+> > @@ -928,6 +933,9 @@ static int gicv3_populate_rdist(void)
+> >           }
+> >
+> >           do {
+> > +            paddr_t min_stride;
+> > +            paddr_t stride =3D gicv3.rdist_stride;
+> > +
+> >               typer =3D readq_relaxed_non_atomic(ptr + GICR_TYPER);
+> >
+> >               if ( (typer >> 32) =3D=3D aff )
+> > @@ -972,15 +980,23 @@ static int gicv3_populate_rdist(void)
+> >               if ( gicv3.rdist_regions[i].single_rdist )
+> >                   break;
+> >
+> > -            if ( gicv3.rdist_stride )
+> > -                ptr +=3D gicv3.rdist_stride;
+> > -            else
+> > +            min_stride =3D (typer & GICR_TYPER_VLPIS) ? SZ_256K : SZ_1=
+28K;
+>
+> I would prefer if we keep the existing logic to compute the default
+> stride. It makes easier to match the size with the specification. The
+> code would look like:
+>
+> min_stride =3D SZ_64K * 2 /* RD_base + SGI_base */
+> if ( type & GICR_TYPER_VLPIS )
+>    min_stride +=3D ... /* VLPI_base + reserved page */
+
+Sure, I will switch to that form in v2.
+
+>
+>  > +            if ( !stride )> +                stride =3D min_stride;
+> > +            else if ( stride < min_stride )
+> >               {
+> > -                ptr +=3D SZ_64K * 2; /* Skip RD_base + SGI_base */
+> > -                if ( typer & GICR_TYPER_VLPIS )
+> > -                    ptr +=3D SZ_64K * 2; /* Skip VLPI_base + reserved =
+page */
+> > +                dprintk(XENLOG_ERR,
+> > +                        "GICv3: Redistributor stride %#"PRIpaddr" smal=
+ler than frame size %#"PRIpaddr"\n",
+> > +                        stride, min_stride);
+> > +                break;
+> >               }
+> >
+> > +            if ( stride > remaining - SZ_128K )
+>
+> A correctly defined redistributor range should finish with
+> GICR_TYPER.LAST. At minimum we should print an error if this is not the
+> case.
+
+Agreed. I'll check GICR_TYPER.Last before advancing and log an
+error if Last is clear and the next RD/SGI pair doesn't fit
+within the region.
+
+Best regards,
+Mykola
 
