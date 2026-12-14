@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E21606A31D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FD1606A31D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 12:05:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IYAzzYL+
-Received: from list by lists.xenproject.org with outflank-mailman.1529920.1712695 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=exwc5SfT
+Received: from list by lists.xenproject.org with outflank-mailman.1529926.1712706 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd4m4-0005m3-6n; Mon, 14 Dec 2026 12:03:24 +0000
+	id 1xd4nn-0006GF-Hh; Mon, 14 Dec 2026 12:05:11 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1529920.1712695; Mon, 14 Dec 2026 12:03:24 +0000
+Received: by outflank-mailman (output) from mailman id 1529926.1712706; Mon, 14 Dec 2026 12:05:11 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd4m4-0005lw-3j; Mon, 14 Dec 2026 12:03:24 +0000
-Received: by outflank-mailman (input) for mailman id 1529920;
- Mon, 14 Dec 2026 12:03:23 +0000
+	id 1xd4nn-0006G6-E9; Mon, 14 Dec 2026 12:05:11 +0000
+Received: by outflank-mailman (input) for mailman id 1529926;
+ Mon, 14 Dec 2026 12:05:10 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@suse.com>) id 1xd4m3-0005lq-4v
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 12:03:23 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xd4nm-0006G0-Hv
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 12:05:10 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd4m2-00Cbhr-9X
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 13:03:22 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xd4nl-006l3v-Qb
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 13:05:09 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b1fdb06-bab6-0a2a0a5309dd-0a2a4506a510-16
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:03:22 +0100
-Received: from [209.85.128.46] (helo=mail-wm1-f46.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b1fdb6c-e002-0a2a0a5209dd-0a2a4505bc74-26
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:05:09 +0100
+Received: from [209.85.218.47] (helo=mail-ej1-f47.google.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@suse.com>)
- id 6b1fdb09-195a-0a2a45060019-d155802ecc98-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:03:22 +0100
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4a1fbd52ab6so25851305e9.0
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 04:03:22 -0800 (PST)
+ id 6b1fdb75-4cb1-0a2a45050019-d155da2fe9c5-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 13:05:09 +0100
+Received: by mail-ej1-f47.google.com with SMTP id
+ a640c23a62f3a-c55e81a5ecbso367346566b.3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 04:05:09 -0800 (PST)
 Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
  [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64c6d92a3sm10771085f8f.21.2026.12.14.04.03.19
+ ffacd0b85a97d-4e64c2fdf75sm10234082f8f.15.2026.12.14.04.05.08
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 04:03:19 -0800 (PST)
+ Mon, 14 Dec 2026 04:05:08 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,47 +52,47 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:Autocrypt:Subject:From:Cc:To:Content-Language:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797249801; x=1797854601; darn=lists.xenproject.org;
+        d=suse.com; s=google; t=1797249909; x=1797854709; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
          :content-language:user-agent:mime-version:date:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=PQecVjVTET9sRGQOFJxHDBsRexPFdBMLl8qoGJMK1T8=;
-        b=IYAzzYL+w3r5Kv0P/y1TQYtmXxKXcBxpaS96aeam6qbZbzlYm5BzkPjRuIiVZ+GOU0
-         LkO0Ihq93wg+J7Nip7FYV1aY0BEDMqqf/KqgDgUn40OPA73/w7XxhA53k59UlJrcBWa3
-         GHiLvWVucPB/0+BzC26MQlGByKdevQaDaeCLCFoTO1h5Sk5tmJEIZ68uegfuYD+ErFSn
-         UGy9qfqlIFP5ho0X12wU3pB/rx9ey+jRUSHBq/O3zGrMuNOeVFBqONiQqyHXjyyNx1fl
-         Gmjbb/i08uxqK8CQKByWeCgdMaeN/Q6YM1Cpa++x6f+EngHCem9W41lQAo+wYFumbdjD
-         HDgQ==
+        bh=hOGOrVmidznDqO5h+pFRHd31z1naucodnqlKusD3ovQ=;
+        b=exwc5SfTUpwUvA9wvJLS5PHXHlzGkh3AQcIE3EooHMsm7P/PqWGUvEwqE8MbA77dfI
+         054h8zBZsy13fKVhKjLy5EJIMfSrDbLsIN3DqB3zLBKGiHyfV139zyrsoqbo/w3Hrj4X
+         Dgjo0eXjjkoco4JL12fMOYoVT/zhiPjuJqmJ0JHrhPv87+ODHMD8O3r23Tn81WXc/P5j
+         Q0gj96UJ+ExAeBCrt6AL0WnZJi+jriyhvqQvf4wBOvCvrA0XkRZpS62rinJUIlF/Hk0S
+         aLJ6XeiiWiuSM4obXr8YCBZg1k8ImAvpSiG3ghxhoWax3JvYF4CvtPYGbpa1crrBx88F
+         RNvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249801; x=1797854601;
+        d=1e100.net; s=20260707; t=1797249909; x=1797854709;
         h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
          :content-language:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PQecVjVTET9sRGQOFJxHDBsRexPFdBMLl8qoGJMK1T8=;
-        b=OSMMRWRPnMjTcUTg7T5VKyxJ7qYOUd88OB09nRH/QB9rtQMGNGKAZK54Nym7LTNgHV
-         CJ8ag83sQye3oV/eEAX063ERNHUnQuZH5oV5Dy1tDY8n3YV1L1XB6YRIXBe2f8aqEQPG
-         DQLqYyhmQ1lSpjU9wFQIZfaOQKq6c/OS9Pis2oBmsCPS4vvZ4sWVIG0XwFBzNDUvc4NR
-         uAC2T/xvt93Tq+CO71PgTuKvzBFMAvjjP2sMjpOXdz4urGpLpMMXmTFM82TTOdlX4hFR
-         1bEng1dU+EV9j7kezv7s+3lD7JT+lRits8846XtikDiXsNr4fFC+8s3nRLS0mvICz+rA
-         bBmw==
-X-Gm-Message-State: APuU4Z+G/zg2KqduayWP2vqzTjpa4SpdLX7jECc2NL1lILnoLkv1LLg7
-	64BjYMdCrnIRn3db/SrTGCeOfLxQWYqn6gb4qCIjcizdw/MtXsGNSImUPj4Zx8uCtDlENatJKYl
-	r/jkrxA==
-X-Gm-Gg: AZFdTZczwbF6gOJ27Z0wurZq/K1MHkfZm0T/HchPd4afc/5QQ4p22m/BsaPUY79IB0U
-	SfSworTSU2zjwkZhR8nXlwT31gXoZE499KHKKLqLqdSSE2qK3kKBdDfiDE/F3GeV+bKXfsgrOrJ
-	YZJsm6dEbFEt1PgC6rkjV4edb5bSjfAJmqZuP/Yit3xEv4/cHL/8DYK3UCbkY/QIfpsg6YkfAJf
-	Yjksl17l5QYmC9gYctCiEYSxXM4LVAqaWpkv8k29wivwdVmH+jZhGGrxoecKITnVtfUmhGLfjdg
-	di8AgvdrLYm02HPzQ3n7szD3tN7IA0nrrrqwLmM0/fkTm7ODpzENKm6Hx6ifZf12EbKGt/RKgdq
-	I3fSUEkSfkg6VX3fLLZH6GbA+NUxujAvzIHgQR6r8nh2ihoZPgYcV8bvcaRX+PigDjnnlbh+0sc
-	6nhxZVzdb6QGH3eA+N8EFmAqU1Yizd6fBdTMZl6mF7o0Uxkle7YBdEHvf5zadXE/aVJ2TZv8Rkx
-	3yI2+hSipcdz2QC+oGGQ2hUChBfCpp+fApUb4Hnw+yDDRFRiHvPCN97u5UWA5OG5RYaHCYATMER
-	27Up7X+XhixoRM5hZdhgXDR91jVsz2DoFkVN+EoMYHbggva8+JgMI+IvhgUvWA9EXIBX27Zq7vL
-	43LpG7xHiYP9gV7ut
-X-Received: by 2002:a05:600c:6304:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bc368bd0famr107778205e9.29.1797249800040;
-        Mon, 14 Dec 2026 04:03:20 -0800 (PST)
-Message-ID: <cff52504-fecb-4e72-b6bd-44b83c720a24@suse.com>
-Date: Mon, 14 Dec 2026 13:03:18 +0100
+        bh=hOGOrVmidznDqO5h+pFRHd31z1naucodnqlKusD3ovQ=;
+        b=nXQ/0cjqmEEa7v3PCgOcKr0dKRoyOGgNgbSzqaAKP8U46fXIari7MGgE3kFUkqaEak
+         ygCHCVXNvyvLNf8Qbjm9E/CyZWTeDs4fAoY7gbRY8bcL03TbD3XHkEdv7N+07ZaDL9LN
+         1kb7VcFewoUsj1e2LzzQ5E23BJCejzwDIZdaYZVtBMya9SYMX4MiW7v3yzFtZsTB6DbM
+         +TmitQXHkJV4ThcRunRDu4MpZK7jfyRwx1d2ADksGEj5m4QakXXaV4PxBM3baK1ejKjU
+         4OFcavj+ncc6rDRGpyWRKMF37dMrr8h9B+90DjYfwWwF7L/EJNdYLqqBBmSi18L0+5/S
+         tvEQ==
+X-Gm-Message-State: AB4q+uHZXPAPA/ReSJGuaaj1xifyOtZKYPqi5ia+Pb9mrxv3qNexPCqM
+	jPBc6HOUyqamHCb8Fb+OD8IC8Q1d8t2/oHac9roV8gwYzojNsoHaPPCSR5x+jhbEMy/q2MyxnhD
+	1/U4fsQ==
+X-Gm-Gg: AZFdTZcRkiUS8lPrOtWUWesGAv5ObT2xqGnqNsXk2IocApeybfIkfFWERkLgW1tiNeY
+	MamNUfB13DYaAUSxOXmwqeHUTI0YabF/0zLtD2Hyd/1mkYMDO27DPggv6q06bw0pVRqVkYNBh9G
+	XVeDTfQ+SJhU+cXGnVda27OqjNNvm9TUPfjGpEmLr2YKBnc/FBazGWpJxIsuJJsNcgJQLbUXvB2
+	kuuqkpSJQhroq23F3pgb2PUmg3BBNH3BApBLvV6vEB6jBYhrpC6LQrGVyjHn4eabgsbDEl21jN/
+	MYuixZuutuqXkKAtsAE1W3P5nTmSRQbELNOeA2msYP/28rVrGzRrbN6IUW4ipBKpm/CfcN7Q1Ix
+	RB44hNE+bPOvnuGv+ttMvD4HoUL0+SX+FwM7Sb05QwdGmsPIzr3UK4wuv8rSFcWstzOahPbe8Ie
+	DxuJTvALRPPBYA5DBOW5sbHMnEvJdkjJQNgtB6n/mOQGOjy9G4qloRfSJUWQKNoLvGhTVsUHtL0
+	O3ktbI9N2TIbbvXYc/pKq5KJzU1LTuN82QJ3RRsYmG15Q6K04+2RMbtaawj35DY5fNC1/mTRKZk
+	n4oN2YgCXH61Y1pyMI32mf6DDRvzkNfx1OvlMA3yrShoIaIex/AZVICFYAbdOWbs+4f7JCr9X+I
+	1EZw3MR9SyOCjpezkQw==
+X-Received: by 2002:a17:907:6096:b0:c55:a1b5:7782 with SMTP id a640c23a62f3a-c55f397ddadmr349886166b.19.1797249908780;
+        Mon, 14 Dec 2026 04:05:08 -0800 (PST)
+Message-ID: <d4b7826c-bcb3-48e2-85dc-0dd8d5742f48@suse.com>
+Date: Mon, 14 Dec 2026 13:05:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
@@ -102,7 +102,7 @@ Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
  Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
  <roger.pau@amd.com>
 From: Jan Beulich <jbeulich@suse.com>
-Subject: [PATCH] x86emul: VPACK{S,U}SDW permit broadcast
+Subject: [PATCH] x86emul: VPSH{L,R}D{,V}W don't permit broadcast
 Autocrypt: addr=jbeulich@suse.com; keydata=
  xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
  hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
@@ -128,9 +128,9 @@ Autocrypt: addr=jbeulich@suse.com; keydata=
  nAuWpQkjM1ASeQwSHEeAWPgskBQL
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-16d1c6/1797249802-F480577B-C740D290/0/0
+X-purgate-ID: tlsNG-c201ff/1797249909-F6CB02A1-FA19A7B0/0/0
 X-purgate-type: clean
-X-purgate-size: 1472
+X-purgate-size: 1338
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -139,35 +139,30 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unlike VPACK{S,U}SWB, which don't.
+Unlike VPSH{L,R}D{,V}{D,Q}, with which they otherwise share a path.
 
-Fixes: 7520e6fc2f06 ("x86emul: support AVX512BW pack insns")
+Fixes: b31b92314cb5 ("x86emul: support remaining AVX512_VBMI2 insns")
 Reported-by: Roger Pau Monné <roger.pau@amd.com>
 Signed-off-by: Jan Beulich <jbeulich@suse.com>
 
---- a/tools/tests/x86_emulator/evex-disp8.c
-+++ b/tools/tests/x86_emulator/evex-disp8.c
-@@ -377,9 +377,9 @@ static const struct test avx512bw_all[]
-     INSN(movdqu16,    f2,   0f, 7f,    vl,    w, vl),
-     INSN(pabsb,       66, 0f38, 1c,    vl,    b, vl),
-     INSN(pabsw,       66, 0f38, 1d,    vl,    w, vl),
--    INSN(packssdw,    66,   0f, 6b,    vl, d_nb, vl),
-+    INSN(packssdw,    66,   0f, 6b,    vl,    d, vl),
-     INSN(packsswb,    66,   0f, 63,    vl,    w, vl),
--    INSN(packusdw,    66, 0f38, 2b,    vl, d_nb, vl),
-+    INSN(packusdw,    66, 0f38, 2b,    vl,    d, vl),
-     INSN(packuswb,    66,   0f, 67,    vl,    w, vl),
-     INSN(paddb,       66,   0f, fc,    vl,    b, vl),
-     INSN(paddsb,      66,   0f, ec,    vl,    b, vl),
 --- a/xen/arch/x86/x86_emulate/x86_emulate.c
 +++ b/xen/arch/x86/x86_emulate/x86_emulate.c
-@@ -4389,7 +4389,7 @@ x86_emulate(
+@@ -6204,7 +6204,7 @@ x86_emulate(
  
-     case X86EMUL_OPC_EVEX_66(0x0f, 0x6b): /* vpackssdw [xyz]mm/mem,[xyz]mm,[xyz]mm{k} */
-     case X86EMUL_OPC_EVEX_66(0x0f38, 0x2b): /* vpackusdw [xyz]mm/mem,[xyz]mm,[xyz]mm{k} */
--        generate_exception_if(evex.w || evex.brs, X86_EXC_UD);
-+        generate_exception_if(evex.w, X86_EXC_UD);
-         fault_suppression = false;
-         goto avx512f_no_sae;
+     case X86EMUL_OPC_EVEX_66(0x0f38, 0x70): /* vpshldvw [xyz]mm/mem,[xyz]mm,[xyz]mm{k} */
+     case X86EMUL_OPC_EVEX_66(0x0f38, 0x72): /* vpshrdvw [xyz]mm/mem,[xyz]mm,[xyz]mm{k} */
+-        generate_exception_if(!evex.w, X86_EXC_UD);
++        generate_exception_if(!evex.w || evex.brs, X86_EXC_UD);
+         elem_bytes = 2;
+         /* fall through */
+     case X86EMUL_OPC_EVEX_66(0x0f38, 0x71): /* vpshldv{d,q} [xyz]mm/mem,[xyz]mm,[xyz]mm{k} */
+@@ -7670,7 +7670,7 @@ x86_emulate(
  
+     case X86EMUL_OPC_EVEX_66(0x0f3a, 0x70): /* vpshldw $imm8,[xyz]mm/mem,[xyz]mm,[xyz]mm{k} */
+     case X86EMUL_OPC_EVEX_66(0x0f3a, 0x72): /* vpshrdw $imm8,[xyz]mm/mem,[xyz]mm,[xyz]mm{k} */
+-        generate_exception_if(!evex.w, X86_EXC_UD);
++        generate_exception_if(!evex.w || evex.brs, X86_EXC_UD);
+         elem_bytes = 2;
+         /* fall through */
+     case X86EMUL_OPC_EVEX_66(0x0f3a, 0x71): /* vpshld{d,q} $imm8,[xyz]mm/mem,[xyz]mm,[xyz]mm{k} */
 
