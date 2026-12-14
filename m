@@ -2,46 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF11606A32F
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 15:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A3C606A31D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 16:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mq8OP8hk
-Received: from list by lists.xenproject.org with outflank-mailman.1530229.1712920 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=yaQHIbf1
+Received: from list by lists.xenproject.org with outflank-mailman.1530251.1712931 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd8SC-0007RP-Av; Mon, 14 Dec 2026 15:59:08 +0000
+	id 1xd8nQ-0003jB-0Y; Mon, 14 Dec 2026 16:21:04 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1530229.1712920; Mon, 14 Dec 2026 15:59:08 +0000
+Received: by outflank-mailman (output) from mailman id 1530251.1712931; Mon, 14 Dec 2026 16:21:03 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd8SC-0007RI-8A; Mon, 14 Dec 2026 15:59:08 +0000
-Received: by outflank-mailman (input) for mailman id 1530229;
- Mon, 14 Dec 2026 15:59:07 +0000
+	id 1xd8nP-0003j4-TJ; Mon, 14 Dec 2026 16:21:03 +0000
+Received: by outflank-mailman (input) for mailman id 1530251;
+ Mon, 14 Dec 2026 16:21:02 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xd8SA-0007RC-S0
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 15:59:07 +0000
+ (envelope-from <andrew.cooper@citrix.com>) id 1xd8nO-0003ix-Bd
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 16:21:02 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd8SA-00FgQU-8r
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 16:59:06 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xd8nN-00FjvZ-Gw
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 17:21:01 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b20122f-e002-0a2a0a5209dd-0a2a4506e6f0-28
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 16:59:06 +0100
-Received: from [209.85.128.48] (helo=mail-wm1-f48.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b20124a-195a-0a2a45060019-d1558030a8f4-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 16:59:06 +0100
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4bcb9d0f8c0so1607815e9.0
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 07:59:06 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd853ecdf7sm44906745e9.3.2026.12.14.07.59.04
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 07:59:05 -0800 (PST)
+ (envelope-from <andrew.cooper@citrix.com>)
+ id 6b201740-bab6-0a2a0a5309dd-0a2a45049b52-30
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 17:21:01 +0100
+Received: from [52.101.85.61]
+ (helo=BYAPR05CU005.outbound.protection.outlook.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <andrew.cooper@citrix.com>)
+ id 6b20176b-b57f-0a2a45040019-3465553da2fe-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 17:21:01 +0100
+Received: from CH8PR03MB8275.namprd03.prod.outlook.com (2603:10b6:610:2b9::7)
+ by DS7PR03MB5525.namprd03.prod.outlook.com (2603:10b6:5:2d3::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 14 Dec
+ 2026 16:20:57 +0000
+Received: from CH8PR03MB8275.namprd03.prod.outlook.com
+ ([fe80::a70d:dc32:bba8:ce37]) by CH8PR03MB8275.namprd03.prod.outlook.com
+ ([fe80::a70d:dc32:bba8:ce37%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 16:20:57 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,302 +52,189 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797263946; x=1797868746; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ux8fy7Mp2b6TWHCfdUFc0sXAIg+lz0LGdPiBBao9LSI=;
-        b=mq8OP8hkJiqL2AK8VcBRF6OYNP/0i2hso6g63FkdzCVbwzXrXXfyqCzlGXqowOlNGG
-         YPiPXTQxrAj/S99adReEm/tWr98NESZMXkK9ByguQJrf4Ikjqfc0gWQ4QFHn771UezLj
-         W4oFwvIK3Hch5gAcbg7rZSEeL/5sY+UiyNZ8RAVSLatRlGclM1YuuzAmVihTTa0PCLS5
-         fm4ytIsyYuktER+xUro42rPITTdWBNWq6Pnqcjqzj4fp/lWmpHPywa3FJC2/0fbIBqZo
-         luW2PKttjABjy7F2OStaXAi4kDFpid6lq8eT4xCEIaRAdObZn2+g94E8mOHpd5nyXV88
-         ct9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263946; x=1797868746;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ux8fy7Mp2b6TWHCfdUFc0sXAIg+lz0LGdPiBBao9LSI=;
-        b=HJvK/AkN/oky1V234tqMhRJs2RAL41Etf7zp5WETlnz+XCHx+6KCu9d16zpQWPBEIe
-         kInjaHKwzySVVXLZvehKvkCsylSHaOZ+KpZ5g0OXJb4iSNQJB/ugfqizVxN1/k5sSMqQ
-         h2CFrZnvPRGRCrpAv0Pasz5JdqvbFbWu7//DCnRSqbqzRCCE6IkzdYwXD1xKwF4VzwbD
-         /DoBOGLNgnjsmL3mS8eM8q1ACLqf1eo5i+mlF5+8nSNubJuVn73pKtvXq0i0zhJea9rD
-         Qq0j+BLPmXFvVUXdrkUJn8bD/BavHLtrw47bvKZZkSsCvEJzvGEEmxz/UKQrRTIZpvpm
-         yPJQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/exgMgJ5tVAqBxMA96uSSRPsrJ1BbRTEQT/kihoZBsrsi/LZ//QZMtlvcvzC9kQlDdK/HoMJdaCE=@lists.xenproject.org
-X-Gm-Message-State: APuU4Z8riK7lr+3REhYcC+a3YXblpXLhhSBADIn37NS1oRoHR2XR/JpV
-	A6+Ns8vx7vW+NqFiAdvIY+SIrRgRn7OAYX/rNPN4HJBPq6gbqZpDdER/
-X-Gm-Gg: AZFdTZdLaOfQRtwOPzYfeJUeD1+6nr+KCVItOrQwXGdJG7bYNF9w6RiIS3jbhZBKbW+
-	Gj/X5gpY8ESm65dyE50I7+MKhopD9is2bttvlejy4ayTVnz8jYvRrJxY9t3Pkxjy8XEEZSFeUqK
-	A8mm95rQe/a7nWekXCP5EFy0cbXG/fH4dWmOdWca6CQWl8iqoFv/bCUa3ne7Eg99y24KN5e5fuh
-	t2Sys8f3nL4VmHTP14W/1RVrqYJ2TRouj4ljQB9LjsBr/DIo2ZOxfS+612KnmGjb14svAvLaGYa
-	u7ZqlTdyMgVQvPxZ/N71o0DpyEct4F6NwnDSpBGvhMfG7d3uR9+tDHkGnT3+XJ4k8/iXm25yt5k
-	zC97xYgAAigUMzhMYomc1iTafMp9dyHXisqasCRDYydt6NX1KBBQmdadFm4ynQB6jiiO3QXbXQM
-	zGTVro6nWXUj7lKdgnL2EzGZTY6VmT9zDSZPNi97KdGZLAUkQQbYO4lBezrTZu+HLQnr9bx1ZLK
-	f6QHlha51l6G0yKLVDrRPbHHgL8gAoD/FaduEP031l0Nd1jG7ehRZNAv4poOqzwBT4B6/90tdJA
-	nuYSKCpC2+h6OlkLyCirntgXicY6qUlp0EQbA7bUOdHKIgXpBCivWlRaSTX9A9AKNznaMaNTMRF
-	pOw==
-X-Received: by 2002:a05:600c:630a:b0:4bd:8327:c400 with SMTP id 5b1f17b1804b1-4bd8967ae67mr8244805e9.9.1797263945418;
-        Mon, 14 Dec 2026 07:59:05 -0800 (PST)
-Message-ID: <02b1fb68-95c1-4e87-a5e4-e91a0039e38a@gmail.com>
-Date: Mon, 14 Dec 2026 16:59:04 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YiN5qW173d74cTIwDuM+2ov63ZhkR1GPc/khOGgpAVVW1UK+O74nbjlLyOx63u9vPZ6dlEtNsjeFoEylerhgHUR4ytssPY8N/UUtFoHY0hmTrQTb2+dv6ZiEIFaXm90KAtxEuXs7f+8kykDTNw69S5/aqr54WzSnrkKuNQSKyeC4es8TzUs5pS+X2XIjTpElG0OecTzDp2K3W7kg7Gyji4OdRopfe9OWtW/rYg82Po/rBa0dgj/kUr924snAl7mrMmsPxzu1rxF0OOTpv3JMX9wWa+sBcee84n5F5fHuRkO3vS7eThNfw6kk/Yq+OqSNATAio3TlI6sXk8YHrSpQSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pP+4hLoVgbMnm9wMvb5UEKJhb1tS3de2fxA1dLx8mMo=;
+ b=uQAbuRabz01tg20PNyzQaso8/QyK97qcoLuJeYLr8s7lPB0/KlXlTNlJM3ZhzF31c7O3AAm9E0rQPSadBU8NzXDfDE5t11aBztzG4jjdwotjqPMFPN+e+J2gjXglKGVrvf5+lmmaxInwHBpwN8fwSaLogd/k8jgy5JuIgWJkUNbwgEy1VeNILe8qMZ5YLKgJwmtObTGZ+G0Gn7ARSgtve3RAvytl4NLLljMJrbZNjD41X4VIFMg0tAHnbAwZCPjzFRRXOtTLJlCKBmnea7VHEuCOrqbOoPawhSE1G0eIU45A+Iz6LHpcyBn/7ClU5nGE2QoVZkuI211fSZ0RRASvyQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
+ dkim=pass header.d=citrix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pP+4hLoVgbMnm9wMvb5UEKJhb1tS3de2fxA1dLx8mMo=;
+ b=yaQHIbf1MW6ujUQmt8+PZtl30TjbdZSJaoaFsY4ElF0oTa1EVsQ2IuM60oLCVg1rEAI8Pz2XbYSYxCsSejoaHt6HGPcqSmSL+z7PRpR0FcQ+/q1TrE2ZtuhWzhPVU2kGRm2HnnNOYGOy+LrMNYhG/txZJh3/XtTgUk7Qb2q9wT0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=citrix.com;
+Message-ID: <8af5df29-3b65-4d2f-9610-3fe43fe70ecb@citrix.com>
+Date: Mon, 14 Dec 2026 16:20:53 +0000
+User-Agent: Mozilla Thunderbird
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>, Jan Beulich
+ <jbeulich@suse.com>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
+ =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?=
+ <balaandeguefrancoislionnel@gmail.com>
+Subject: Re: [PATCH 1/2] x86: Use X86_XCR0_X87 as xcr0 reset value
+To: Teddy Astie <teddy.astie@vates.tech>, xen-devel@lists.xenproject.org
+References: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
+ <1797263475.8631fc262581453bbf619ec5b2062170.1a275404405000a182@vates.tech>
+Content-Language: en-GB
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+Autocrypt: addr=andrew.cooper3@citrix.com; keydata=
+ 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
+ 6+ahAA==
+In-Reply-To: <1797263475.8631fc262581453bbf619ec5b2062170.1a275404405000a182@vates.tech>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: LO4P123CA0697.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:37b::12) To CH8PR03MB8275.namprd03.prod.outlook.com
+ (2603:10b6:610:2b9::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/riscv: reject IMSIC DT nodes with out-of-range index
- bits and shift
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>,
- xen-devel@lists.xenproject.org
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
-References: <1796646505.8631fc262581453bbf619ec5b2062170.1a2507a0d460009f0f@vates.tech>
-Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <1796646505.8631fc262581453bbf619ec5b2062170.1a2507a0d460009f0f@vates.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-16d1c6/1797263946-F7ACA77B-B1B335FC/0/0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH8PR03MB8275:EE_|DS7PR03MB5525:EE_
+X-MS-Office365-Filtering-Correlation-Id: 08fd5ed7-db9a-4793-9fe2-08df59fe3bcf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|18002099003|22082099003|10067099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261009223027099003|261009221227099003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	ZTLS7NQC8fUsr/CNCu8tCxCdW8HpURCF51ibdrLdxI2uzCenG1LkSbv0WN32S3ilH6K5Zf0vSVo+K+werKVc+VItmf1BdmlBBAgnhE5U48P05ILz12bYBHZJ4k8O9uyJE6/45ZRFa9NCRIYalHvXZaUBZcOaQMt123vOCxxZy1gxII/0CyoWk3dH2x1GFs2z/qSE9EoFBVOT01aRJKt6SfiijbeSffCBbK5MmjFWGIlHUs14gG1DTdFu2fYlaFWl+l7fEc7XGcDBedYeOuyrJhFyEwxoOXZCWIprnrnQPJzygs6SzXtZUV+H/02aFwcHOVD3/7z7jTTX3dy4+0orpoZg9bu2CQrr0ilsBd/WIjHaaDyY5aQLaEH9b8VGdS/X5k/VPaabHxn3Hsf+pLHfAb0A5gVYgSe/sz4UbljnurUqxRUJtefnmYzBPcfozIbk3I+b/ilB2iUsmi454mHFiTjWGupGr2UbCSIJXoMU7hpq+rJ3rsSjI2yo0pZ480gHRJvX+ldzqi7Hvu++OMdD/9OrM2NqKSztw4dYY6ZEywgmHUOO7a58HnEqFLzSswjGXZwzUbBAQm7pRydifb56lo5Ywb81ht4hafn5WEHPDal/f93sNbQOMQ80D92Jv4OdBB730mOtvoODLfCdyCKZEO+YXhP2JWwsnRRgQwv3OLs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR03MB8275.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(18002099003)(22082099003)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261009223027099003)(261009221227099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZzlxZXlWS2NiM2JkSHoyWTZnc2x0VTh5Sm5XMDZkNlhjS3pZeG00WTFaZjFw?=
+ =?utf-8?B?bGtyUEVhdU5DY29SN21KRU9pNTdBUGYxQlpUMVpSQSt5T2xZK2cybG11SW9H?=
+ =?utf-8?B?ZEQ4azJFTXNCNG1mZ1JsdEY1TThGUHlVQ28zb2JyRlJ0bXZNSzVtbU1qQXg4?=
+ =?utf-8?B?N0JycDlkN3dnZ28vdTFrYWpuMjB2SGZGNDVMMFhPMHllblN6RTlOa1h2RU1w?=
+ =?utf-8?B?dUp5S2FqY3BNRitJU0hUenRqTTJBT1lNZjVFSHhGZzhVcEJ6elVxcFFoU0FE?=
+ =?utf-8?B?S2RRaXRieFZkQUtrb2w2bmhjdGJiMGM5TFY5R2xiYzNTd0krTjQ3dG1WVXFP?=
+ =?utf-8?B?Y0NHQVhJYnFMeDdQRS85NnZXWVczdzBESUY3YTFEdGg0MDhXTHV4Zm41RklH?=
+ =?utf-8?B?SmVBUzZ5SnJxYlBFVEo0VVFxV29TSVFHM0pqczQrVkgyOGgyaWoyeGV3bEk5?=
+ =?utf-8?B?UjhVNURtSFFEVUt0VE10WFlLRkpNMit2SGZLbDVsTThWblNRNjZXelR2YS9K?=
+ =?utf-8?B?NFZ5YTc1WWdQMmxaRjlJMTcvSVRjdzkrclBZNEliMDRJTEY2WmlrMmw4US9x?=
+ =?utf-8?B?SjZoMmlPaFJYWCtJaGpYOUpwdjJ6Q0t2WW12RkxTcjd6M2Y0YlNhY3hodkhs?=
+ =?utf-8?B?emk4WjlRcDY0VjZTVk15Z1lWcTVwSHpjQXhhRjBLNUYvN2c1c1FsY2ZYK2FR?=
+ =?utf-8?B?QW96Qzd1Qy9VdVNlQzY2VWhNNGdYbFIySy9EQk1OeUFWakJ1YWFISmZqaTVO?=
+ =?utf-8?B?QnUwakZtU1UxaTFIZ3JWVTlKM2hsR09uMklkZGRjWDJDOVNnMVlad29qODVK?=
+ =?utf-8?B?WThmOWxhd211SllCZkV1czBpdFl5MnpHd1cxS2pUQWVNTkJOZ0JwdU1BU1JY?=
+ =?utf-8?B?V1NJZjhsdEtKTy8xTzgrdnBLQkJNUFUxZUFLMnpVOFNsOU5ONVNnNnEyRWQ2?=
+ =?utf-8?B?NlNpY2tzaVJSMldFR0xwOUVndXhpcXFVZU5kcW1VNUpMTGVmdjFvWkZLQW84?=
+ =?utf-8?B?TmFJUmlZTlFIRFdHNnJhTHJ1MzZ4WkhvdGF5UlkwV3ZhNE9YVnVqS1Rreldx?=
+ =?utf-8?B?RjVheFgwZjFCZkhsaW5Ld3Z1N1RxcXBKMkdEeWhFcE90RG90bXB4cWZRaHNF?=
+ =?utf-8?B?VHZBR0ZRclB6UFdkREo4YXVIaFpSeWtOTmJIWDBYUFRlWkdnckxrMWRQVlc1?=
+ =?utf-8?B?S3d4dHJ5eGpscUNoZFV2MGlCNE9keEo0US9TRlZoRXF2SzNkeTBqQzRybkYy?=
+ =?utf-8?B?YVZyV0ZMcUJ4cDBJbElTWkI3MVZNdElUcUcrTEZyS0xkdjVZZ1B3d0JheDNV?=
+ =?utf-8?B?dlNiSzZFOFRyZmJzT0tiTDl5bW5oRWRRYTNMUnA5Si9VdEhKb0JXV0JBUW1i?=
+ =?utf-8?B?RmFjdWN1R3JEa2llekZpN0h1N2pjZktHL1p5Z2tFOHpZMVY5UnpzU0gxQS9k?=
+ =?utf-8?B?ekZDNzkzUDZhQVNkMmFnMzVvS1V6Tkt2RWRXK2xqVVBIOGVNTFZtNTFWa2RC?=
+ =?utf-8?B?RHhVa2NTVll2OCswcnlZMkdOM3ZkMGV2SzJqYnV2NDYwV2txdFBJMXdxQjVP?=
+ =?utf-8?B?Mkh5NDBEblJMeVJwcytBbUJmS2JFOXFtMkxqRE54dFN4UENZU2N3SFhWSmFQ?=
+ =?utf-8?B?TnVFM1Q0TGVHcWZpNHdLZ2g4MndLWDBqaHh5b2NNanpCRko3a1ZneUMvVVNO?=
+ =?utf-8?B?Z1VxenRTc0l6VmM0QVBEdEZROWpPZ25mMU1KSGxLZzRGN1NmVWI2NTZibDV1?=
+ =?utf-8?B?bVVvdk1vTzNUVXVhbWdCSGxENHRzVU1COVZUTFV2dFdUb1E1RVRUQUhEMHlk?=
+ =?utf-8?B?S3RCVlh2UHVOQ1V6Y0I2VEd3UUd0SkNHNGY1Vm1EeW1BQTVsVzNIQitYOFhX?=
+ =?utf-8?B?ZkwreFdNbmdLQXppSEV4WG1kelhHN0JsWTlDQU45R1FHQ0tRTldaUC9hL2Nq?=
+ =?utf-8?B?M0FzdnNUUmlUbWZiR3NWOXFMci9Rd2gyT0FwTjlxTjlVT2pBbFNLQzNOUnBP?=
+ =?utf-8?B?bGQ3QkhHelB1Q3lQYlIyNmlhTkN1WmFieTVaekhLaTZtQVBlVGg2bHJEaStV?=
+ =?utf-8?B?ZDZua2tsbWZXdEFSei9WOHlKaFpGUm1DSEY4VmgwYkpHczBmVFppakM0cGJs?=
+ =?utf-8?B?TUo5WWlrRWxJaDJpTnNyOFg0L0l6WHFGNXJZWkNpRWUySk5KcUR0NnhBOXpj?=
+ =?utf-8?B?Mmlrc3FDMldlWGRaWEJGbHE3QzdSYlNNck03S1pEZzFhT0dtaU9jMC9XSzds?=
+ =?utf-8?B?WVpiSXVqWWU2M0tKV0dKN0hhdDE4N3E1dktVemZCOTVpV3VTSi8vS3k4VXpi?=
+ =?utf-8?B?bnFnZkNlUHJqSTU1ZEx5SllpTnN0S1YwQTZ2ZWRzWklkdlBqVkYwVGZEMENE?=
+ =?utf-8?Q?6Xk2seWL04Z6sgZk=3D?=
+X-OriginatorOrg: citrix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 08fd5ed7-db9a-4793-9fe2-08df59fe3bcf
+X-MS-Exchange-CrossTenant-AuthSource: CH8PR03MB8275.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:20:57.0880
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0FK8WVhVrH52tBdI9yWeSR6+SuLTf0Db8ty42sQ9HG2h6tzo7LHZPCarHx3s+79rPhHt+xotX967bSPP+jznNoUy15EiTk9TSpUJtM5iXqE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR03MB5525
+X-purgate-ID: tlsNG-ebf023/1797265261-528C9B50-EFD967AB/0/0
 X-purgate-type: clean
-X-purgate-size: 9856
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 1198
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 14/12/2026 3:51 pm, Teddy Astie wrote:
+> Xen was incorrectly considering xcr0 = 3 (X87 | SSE) as reset value
+> while hardware one is actually 1 (X87).
+>
+> Fix this by using xcr0 = 1 (X87) instead.
+> Introduce vcpu_xcr0() to avoid open-coding the internal xcr0 == 0 case.
+>
+> Reported-by: Bala Andegue François Lionnel <balaandeguefrancoislionnel@gmail.com>
+> Fixes: fb7925518f22 ("vmx: add the support of XSAVE/XRSTOR to VMX guest")
+> Signed-off-by: Teddy Astie <teddy.astie@vates.tech>
 
+I agree the behaviour is wrong, but I don't like this direction for the fix.
 
-On 12/7/26 1:28 PM, Baptiste Le Duc wrote:
-> imsic_parse_node() accepts index-bit and shift values that lead to
-> undefined or wrapping shifts later on:
-> 
-> 1. riscv,guest-index-bits up to 52 is accepted, but IMSIC_HART_SIZE()
->     shifts a 32-bit constant by it. Even as an unsigned long, 52 guest bits
->     make the hart size 2^64, which wraps to 0 and is then used as a divisor.
-> 2. guest + hart index bits of 52 are accepted, making the group size
->     BIT(64, UL), which is UB.
-> 3. group-index-bits + group-index-shift - 1 is computed in 32 bits, so a
->     group-index-shift close to UINT32_MAX wraps and passes the check.
-> 4. group-index-shift is only checked against the minimum of 24. The AIA
->     spec also recommends the group shift E to be >= k + D, i.e. hart index
->     bits + guest index bits + 12, so that the group field does not overlap
->     the hart field. OpenSBI's imsic_data_check() already enforces this, even
->     without groups, but its IMSIC driver only probes M-level nodes and its
->     APLIC parsing ignores the failure on the S-level node, so that node
->     reaches Xen unchanged.
-> 
-> Issues 1-3 rely on device tree nodes that do not conform to the
-> riscv,imsics binding, while issue 4 can also occur in a conforming one, as
-> the binding does not enforce the AIA spec layout recommendation.
+To start with, where does the 3 manifest?
 
-This description actually made me wonder whether the approach taken in
-the patch (and the approach which was originally introduced) is really 
-the right way to do these checks. Please see my comment [A] below.
+Behind the scenes we need xcr0 = X87 | SSE in order to get XSAVE to
+behave the same as FXSAVE.  But, this should be expressed as xcr0 = X87,
+xcr0_accum = X87 | SSE.
 
-> 
-> Therefore, use an unsigned long constant in IMSIC_HART_SIZE() and require
-> guest-index-bits (1) and guest + hart index bits (2) to be below
-> BITS_PER_LONG - IMSIC_MMIO_PAGE_SHIFT, i.e. 52. Check group-index-shift on
-> its own before adding group-index-bits to it (3), and reject a group shift
-> that overlaps the hart field when groups are in use (4).
-> 
-> While at it, compute the group size once before the MMIO regset loop
-> instead of on every iteration.
-> 
-> Fixes: c9bd8b322ecb ("xen/riscv: imsic_init() implementation")
-> Reported-by: Andrew Cooper <andrew.cooper3@citrix.com>
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-> ---
->   xen/arch/riscv/imsic.c | 37 ++++++++++++++++++++++++++-----------
->   1 file changed, 26 insertions(+), 11 deletions(-)
-> 
-> diff --git a/xen/arch/riscv/imsic.c b/xen/arch/riscv/imsic.c
-> index 13fd438bac..db4f886fff 100644
-> --- a/xen/arch/riscv/imsic.c
-> +++ b/xen/arch/riscv/imsic.c
-> @@ -27,7 +27,7 @@
->   
->   #include <asm/imsic.h>
->   
-> -#define IMSIC_HART_SIZE(guest_bits) (BIT(guest_bits, U) * IMSIC_MMIO_PAGE_SZ)
-> +#define IMSIC_HART_SIZE(guest_bits) (BIT(guest_bits, UL) * IMSIC_MMIO_PAGE_SZ)
+The downside is that there's now a double XCR0 write on the context
+switch path for every vCPU which doesn't enable XCR0.SSE.  I have
+pending requests with Intel and AMD to finally give us a split
+host/guest XCR0, but it doesn't exist in any hardware today.
 
-[B] With what is suggested in [A], an overflow here becomes impossible
-even with the current U constant: the binding limits 
-riscv,guest-index-bits to 7, so the worst case is:
+As an alternative, we could use the FXSAVE path for the non-SSE case. 
+That would at least avoid the double XCR0 write.
 
-   IMSIC_HART_SIZE(7) = BIT(7, U) * IMSIC_MMIO_PAGE_SZ = 2^7 * 2^12 = 2^19
-
-BIT(7, U) is a valid 32-bit shift, and the multiplication is done in
-unsigned long anyway, as IMSIC_MMIO_PAGE_SZ is (1UL << 12). So this
-change wouldn't be needed.
-
->   
->   struct imsic_mmios {
->       paddr_t base_addr;
-> @@ -245,7 +245,7 @@ static int __init imsic_parse_node(const struct dt_device_node *node,
->                                  &imsic_cfg.guest_index_bits) )
->           imsic_cfg.guest_index_bits = 0;
->       tmp = BITS_PER_LONG - IMSIC_MMIO_PAGE_SHIFT;
-> -    if ( tmp < imsic_cfg.guest_index_bits )
-> +    if ( tmp <= imsic_cfg.guest_index_bits )
-
-[A] I'll use this check as an example, but the same applies to the other
-ones, so I won't quote them.
-
-This check does protect against something, but I'm not convinced it
-checks what we actually want to check here. As your commit message
-says, at this point we have 52 free bits where we could technically put
-the guest index bits, and from that point of view everything is fine.
-What the check misses is that guest_index_bits = 8 still passes it,
-although it is already invalid according to the DT binding. The 52 bits
-budget only guarantees that the shifts don't overflow but it doesn't 
-tell whether the configuration is a valid one.
-
-So IMO it would be more correct to check against what the binding
-says. The binding limits are also the widths of the LHXS, LHXW, HHXW
-and HHXS fields of the APLIC {m,s}msiaddrcfgh registers. So IMO the 
-following will be better (note that i refactored other checks too):
-
-diff --git a/xen/arch/riscv/imsic.c b/xen/arch/riscv/imsic.c
---- a/xen/arch/riscv/imsic.c
-+++ b/xen/arch/riscv/imsic.c
-@@ -27,6 +27,13 @@
-
-  #include <asm/imsic.h>
-
-+/* Limits of the riscv,imsics DT binding. */
-+#define IMSIC_MAX_GUEST_INDEX_BITS  7
-+#define IMSIC_MAX_HART_INDEX_BITS   15
-+#define IMSIC_MAX_GROUP_INDEX_BITS  7
-+#define IMSIC_MIN_GROUP_INDEX_SHIFT (IMSIC_MMIO_PAGE_SHIFT * 2)
-+#define IMSIC_MAX_GROUP_INDEX_SHIFT 55
-+
-  #define IMSIC_HART_SIZE(guest_bits) (BIT(guest_bits, U) * 
-IMSIC_MMIO_PAGE_SZ)
-
-  struct imsic_mmios {
-@@ -241,11 +248,21 @@ static int __init imsic_parse_node(const struct 
-dt_device_node *node,
-
-      xvfree(irq_range);
-
-+    /*
-+     * The limits below are the ones of the riscv,imsics DT binding. They
-+     * match the widths of the LHXS, LHXW, HHXW and HHXS fields of the 
-APLIC
-+     * {m,s}msiaddrcfgh registers, and they keep every shift done with 
-these
-+     * values within an unsigned long.
-+     */
-+    BUILD_BUG_ON(IMSIC_MAX_GUEST_INDEX_BITS + IMSIC_MAX_HART_INDEX_BITS +
-+                 IMSIC_MMIO_PAGE_SHIFT >= BITS_PER_LONG);
-+    BUILD_BUG_ON(IMSIC_MAX_GROUP_INDEX_BITS + IMSIC_MAX_GROUP_INDEX_SHIFT >
-+                 BITS_PER_LONG);
-+
-      if ( !dt_property_read_u32(node, "riscv,guest-index-bits",
-                                 &imsic_cfg.guest_index_bits) )
-          imsic_cfg.guest_index_bits = 0;
--    tmp = BITS_PER_LONG - IMSIC_MMIO_PAGE_SHIFT;
--    if ( tmp < imsic_cfg.guest_index_bits )
-+    if ( imsic_cfg.guest_index_bits > IMSIC_MAX_GUEST_INDEX_BITS )
-      {
-          printk(XENLOG_ERR "%s: guest index bits too big\n",
-                 dt_node_name(node));
-@@ -257,8 +274,7 @@ static int __init imsic_parse_node(const struct 
-dt_device_node *node,
-                                 &imsic_cfg.hart_index_bits) )
-          /* Assume default value */
-          imsic_cfg.hart_index_bits = fls(*nr_parent_irqs - 1);
--    tmp -= imsic_cfg.guest_index_bits;
--    if ( tmp < imsic_cfg.hart_index_bits )
-+    if ( imsic_cfg.hart_index_bits > IMSIC_MAX_HART_INDEX_BITS )
-      {
-          printk(XENLOG_ERR "%s: HART index bits too big\n",
-                 dt_node_name(node));
-@@ -269,8 +285,7 @@ static int __init imsic_parse_node(const struct 
-dt_device_node *node,
-      if ( !dt_property_read_u32(node, "riscv,group-index-bits",
-                                 &imsic_cfg.group_index_bits) )
-          imsic_cfg.group_index_bits = 0;
--    tmp -= imsic_cfg.hart_index_bits;
--    if ( tmp < imsic_cfg.group_index_bits )
-+    if ( imsic_cfg.group_index_bits > IMSIC_MAX_GROUP_INDEX_BITS )
-      {
-          printk(XENLOG_ERR "%s: group index bits too big\n",
-                 dt_node_name(node));
-@@ -278,20 +293,28 @@ static int __init imsic_parse_node(const struct 
-dt_device_node *node,
-      }
-
-      /* Find first bit position of group index */
--    tmp = IMSIC_MMIO_PAGE_SHIFT * 2;
-      if ( !dt_property_read_u32(node, "riscv,group-index-shift",
-                                 &imsic_cfg.group_index_shift) )
--        imsic_cfg.group_index_shift = tmp;
--    if ( imsic_cfg.group_index_shift < tmp )
-+        imsic_cfg.group_index_shift = IMSIC_MIN_GROUP_INDEX_SHIFT;
-+    /* APLIC encodes the group shift as HHXS = E - 24, hence the 
-minimum. */
-+    if ( imsic_cfg.group_index_shift < IMSIC_MIN_GROUP_INDEX_SHIFT ||
-+         imsic_cfg.group_index_shift > IMSIC_MAX_GROUP_INDEX_SHIFT )
-      {
--        printk(XENLOG_ERR "%s: group index shift too small\n",
-+        printk(XENLOG_ERR "%s: group index shift out of range\n",
-                 dt_node_name(node));
-          return -ENOENT;
-      }
--    tmp = imsic_cfg.group_index_bits + imsic_cfg.group_index_shift - 1;
--    if ( tmp >= BITS_PER_LONG )
-+
-+    /*
-+     * With groups, the group index has to sit above the HART index:
-+     * E >= k + D in the terms of the AIA spec.
-+     */
-+    if ( imsic_cfg.group_index_bits &&
-+         imsic_cfg.group_index_shift < imsic_cfg.guest_index_bits +
-+                                       imsic_cfg.hart_index_bits +
-+                                       IMSIC_MMIO_PAGE_SHIFT )
-      {
--        printk(XENLOG_ERR "%s: group index shift too big\n",
-+        printk(XENLOG_ERR "%s: group index overlaps HART index\n",
-                 dt_node_name(node));
-          return -ENOENT;
-      }
-
-With these limits, the worst cases are:
-  - group size: BIT(7 + 15 + 12, UL) = BIT(34, UL);
-  - group mask: (BIT(7, UL) - 1) << 55, i.e. bits 55..61;
-  - the sum group-index-bits + group-index-shift is at most 62, so it
-    can't wrap anymore.
-
-None of them can overflow, and the BUILD_BUG_ON()s make sure it stays so
-if the limits are ever changed. Issues 1-3 then can't happen, and the
-budget arithmetic with tmp goes away. Moving group_size out of the loop
-is fine to keep, but the ASSERT() in imsic_init() becomes redundant: the
-values are already bounded by imsic_parse_node(), and the 
-BUILD_BUG_ON()s prove at build time that the maximum ones fit. The 
-overlap check for issue 4 is still needed, but I'd give it its own 
-message: "group index shift too small" is misleading when the shift is 
- >= 24.
-
-Any thoughts?
-
-Thanks for the patch!
-
-~ Oleksii
-
+~Andrew
 
