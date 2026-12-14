@@ -2,42 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D48606A327
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:51:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85EC606A31D
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 10:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SM9aXZhK
-Received: from list by lists.xenproject.org with outflank-mailman.1529821.1712633 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=e3HzH6yQ
+Received: from list by lists.xenproject.org with outflank-mailman.1529827.1712643 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd3eM-0001R6-JI; Mon, 14 Dec 2026 10:51:22 +0000
+	id 1xd3fY-0001ts-T2; Mon, 14 Dec 2026 10:52:36 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1529821.1712633; Mon, 14 Dec 2026 10:51:22 +0000
+Received: by outflank-mailman (output) from mailman id 1529827.1712643; Mon, 14 Dec 2026 10:52:36 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd3eM-0001Qz-Fg; Mon, 14 Dec 2026 10:51:22 +0000
-Received: by outflank-mailman (input) for mailman id 1529821;
- Mon, 14 Dec 2026 10:51:20 +0000
+	id 1xd3fY-0001tl-PM; Mon, 14 Dec 2026 10:52:36 +0000
+Received: by outflank-mailman (input) for mailman id 1529827;
+ Mon, 14 Dec 2026 10:52:35 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 1xd3eK-0001Qr-RX
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 10:51:20 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2742eb5e5000a182@swg.vates.tech>)
+ id 1xd3fW-0001td-UE
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 10:52:35 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd3eK-00GwqY-8F
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 11:51:20 +0100
-Received: from [10.42.69.9] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 6b1fca27-8faa-0a2a0a5109dd-0a2a45098246-6
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:51:20 +0100
-Received: from [209.85.218.45] (helo=mail-ej1-f45.google.com)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 6b1fca28-be1a-0a2a45090019-d155da2da926-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:51:20 +0100
-Received: by mail-ej1-f45.google.com with SMTP id
- a640c23a62f3a-c5578d07096so408030966b.1
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 02:51:20 -0800 (PST)
+ id 1xd3fV-00GxNX-QY
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 11:52:33 +0100
+Received: from [10.42.69.12] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2742eb5e5000a182@swg.vates.tech>)
+ id 6b1fca6a-e002-0a2a0a5209dd-0a2a450ca4b8-24
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:52:33 +0100
+Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2742eb5e5000a182@swg.vates.tech>)
+ id 6b1fca71-f479-0a2a450c0019-b9ff1c23b689-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 11:52:33 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a2742eb5e5000a182.006 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 14 Dec 2026 10:52:28 +0000
+Received: from [192.168.1.37] (lfbn-lyo-1-344-32.w2-7.abo.wanadoo.fr
+ [2.7.177.32]) (Authenticated sender: baptiste.le-duc)
+ by mail2.vates.fr (Postfix) with ESMTPSA id E46EA81EE2;
+ Mon, 14 Dec 2026 11:52:26 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -46,98 +53,162 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1797245480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D3wXbN6pZ3ru5tmLZ8/l6z68VuKQVIxKtyjAgVaJU8P8dhdzaMJeROBofPUjMWIqan
-         ue1kiVxiWKE9rJ0bMMebeELDWAj9gWXpnYz4BKuMrm1rHaFsTvu5EUFyMFfSPhKj9QAl
-         Fauz7RBHy5Xbxo1LSGUEHiYfNeBGoUuAM9b0YIZvZKjKK5lonBLUqtruktq/btE9qej/
-         +DtnsJ8wjbbMSuIYDgd60llo1C13SzR02T2GLlg3ejoJEy0JmIytxSJQzqcKKbvar2fk
-         1OjofS4IfhchgB74g296QEK0YYwlach9YdisI+KteiKoNsP7ak+v4yzTc6n0foCBkvmT
-         A4gQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=C9OpFQMacH4pXC0sqBDVifN6U/3Cs1hJUX3iy28sPuw=;
-        fh=OnBsSA+IXqHb4Z94z4T0Wn2slNl6xEyInbaFk+NTonA=;
-        b=BGbS4Co1jA8HxBsHmUnc6fZLKGnlDgS+LgCgFgbWOFx3BAuoe2vYjNVu1/NMd8I3+J
-         I/NtozDpSQVHAnk63ou/EAO5Xb051vwwBVBG2cfcgBfUpTBLElU//MweFEX+uS61NpLW
-         u0HBWSl8cZv/xqIi3aE9SG/GZAULyM4fQ/oAefYGdXjm7ah3jV1w7XbYXKMYf1Jcf4Yd
-         D0qA0Tff8nwh53stKuHcj0xKN0GguktqRNiYX6gFl3UGzFlZ1JZWU+nglihsFG6xojt1
-         5lVnT7qAnM/59MadYCk1LD/9bOtFqFEQu6xLHB+BYO+XorF56X+ZLPdEJjXplXPUCWtP
-         fmpQ==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797245480; x=1797850280; darn=lists.xenproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C9OpFQMacH4pXC0sqBDVifN6U/3Cs1hJUX3iy28sPuw=;
-        b=SM9aXZhK1m6ph/iCamTS7RD0lVasTBNWFc08OCTFJtf3AhczmTQZa39K93SAnIwc9s
-         ISsTgVetCx9zF/nTcV5rTnrZ3coRo50O3nqmEGLQiFrqWDGz+jPsUUae0kr7LpxqoQWN
-         StdKAcA5OzZPSung8hoip42ueTFRHT3UrttviODfOSdM2911u6BgefuCUcohOYpWOUzb
-         Kiyom9ESCpwSLkwHb6zQbfDMiNFjb2MOPwvHiYiu3t4pf1yRM2ROosuPCqWul1LNcH2c
-         zGXSeT8TlJBVrgyVHxIx1DZsZ0bQnJoZgK+MT8VHBbdDgu2y6O4jR4KdSWnFXWKSHpxf
-         XIVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797245480; x=1797850280;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=C9OpFQMacH4pXC0sqBDVifN6U/3Cs1hJUX3iy28sPuw=;
-        b=wGE21zQS41ZXevj6w/Rzv8b2I8G8yNQuap+xjuOd/CUOaa0q1jW028xWWM5qYtYBIv
-         XnHy/raF0WTbc4/a9jhOpbI+wHI0c+Izx1jnLMXhaPvKwWJI+rxVuN+IBncFO0U8q9rT
-         P6dxn5YIWvDoy2uexDGHJT0ULruBYsxskalJzrh3N6Ub34mzet2FT5xaWj3TTymQ/CN4
-         Ys/8h+/819Eesrm5fZkbIyGM9eZ7Tq5IQPKNvy23kj+xMyBDoujk8PDMl/oVwBkVyHUq
-         E/Y2cDp3PT6Y0MEzTny6cvw5eQjM21FgmJ6Ee/f5FCbTb0GvwoHcAhXxAgEkpSjYaTBq
-         aVdQ==
-X-Forwarded-Encrypted: i=1; AL+hErEWbuRtGyoW16iZXLm6Pkg5ZeIdvGLrcG+mjCC6oRMeSQL1nQ3c+6HFqPC4dOYpkYBY+HbMlnGEQxU=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uEwD8F7fGqtJi+aqxx5eJXDDdR4HlxvLHFdB96SauutB8iNk0GB
-	odMBVUtYU+IzUsjMp5kZZ0EA3Fd4/DYnVD6FW6CRu9QgYyeS9OXBUHysSYk8vtF+o1atrCJ2EEx
-	+qBtxVrg9abJw9rG4VIouLaRolsty5NfEEuAf
-X-Gm-Gg: AZFdTZfhvM4zCZO+TuqpKGHq9DoTssioejOmWtev8QWIzgNzAGnoMDzYEMTXfIENsVz
-	l7a6bHOTWNW2u43Arwi3+Ch+n3wlkZlmP047iJa9MCcf+bVupC+ARqMPzuNEbzYVpO+ecjgvMoF
-	gfNMecy3c61+33l2qAr1qBNtq9mDOXejul3XYLpvkINrPXbD4djkHQLRb0cDCYJZiMr5SHtYLgi
-	yJFObtb8pEft92MzXPOG99Zww4YXQ8NpD+tThU6E3kvtbV2EyuIP82thGw0kVqTS9WNDoBvOCwu
-	GGPa22uGprCCgNu7R5YveomeVhCLQHyF7nk3d9A91WQHG9MQ6Nu/Np5xEN1LVofI8yGR8Qd7re3
-	GroMV6M/h2BF6GqRf6gC/ysbPkfXKL3eKrr4W
-X-Received: by 2002:a17:907:c649:20b0:c52:6be9:86fc with SMTP id
- a640c23a62f3a-c55e97aaefbmr267752066b.32.1797245479620; Mon, 14 Dec 2026
- 02:51:19 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=AI8hTKSHb/CrfNRh2KB9y/+A9RWnHLbUqhmWwZdm5t8=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
+ b=e3HzH6yQge//E4A9sjdKnAYJxcrf+KBBLUrdubf4FSbJ1M4BaHP5n8oat4wMyu4XYns29TVtv
+ 6IB02zUUAPyurxYIbleT/3do5Q3WIeaVeMTQqJv/p4+SQdBhJoQ9ESaHlp6SpSnHHGx8e5SvWMh
+ 8o1yprT2I6SXH2kIkAKZ3/CoHe9/wbssiLzfykiMaoe2ddZ7HJ9KxrIp7U8O3mRZZbpJkfx6gs+
+ hhU3cighzTCExLGRLMoGeAqZDqgF3zuNbr9QJQg3yy8hLPWuzDB3aIGqQf0D18PMPMwqyIqRxC+
+ b+RF4jj0U1BL0msZjhgP4Uf2Z8tRtOjFdiINi7m21Twg==
+X-Zone-Loop: 236033a1d232ebcbdf99708a82f2903ed11b4dbdc3a6
+x-campaign-type: default
+x-transaction-id: b1c95fbf-acef-47ec-a262-0730a0b73d9f
+x-swg-uid: 01-8ef31ed8-1ea7-4dbe-8bd8-823a7884ba1f
+X-Mailer: Sweego
+Message-ID:
+ <1797245548.8631fc262581453bbf619ec5b2062170.1a2742eb5e5000a182@vates.tech>
+x-swg-bid: 1797245548.8631fc262581453bbf619ec5b2062170.1a2742eb5e5000a182
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261127222049.128481-1-balaandeguefrancoislionnel@gmail.com>
- <20261203043613.238744-1-stephen.cheng@citrix.com> <CABqoPO4rgbLpfdEXsXBHMTOWh_noeSqRq5tQibW_gGi-UKAPHA@mail.gmail.com>
-In-Reply-To: <CABqoPO4rgbLpfdEXsXBHMTOWh_noeSqRq5tQibW_gGi-UKAPHA@mail.gmail.com>
-From: =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?= <balaandeguefrancoislionnel@gmail.com>
-Date: Mon, 14 Dec 2026 11:51:08 +0100
-X-Gm-Features: Aa3M54q4lvRgdqgtGwh2jpPajUZdVyUMVuIZOwkjbIMG83NglZe93hTk3TREKug
-Message-ID: <CABqoPO4vUdYr-wqa_HD2j5Zsm42TmnL5D==9pOVD8nuEwBA2UQ@mail.gmail.com>
-Subject: Re: [PATCH] tools/xenconsoled: fix detection of sscanf() failure in xs_gather()
-To: Stephen Cheng <stephen.cheng@citrix.com>
-Cc: anthony.perard@vates.tech, xen-devel@lists.xenproject.org
-Content-Type: text/plain; charset="UTF-8"
-X-purgate-ID: tlsNG-bad1c0/1797245480-BE6DA034-F1F48993/0/0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 10/42] xen/riscv: leave the h/w source of an IRQ
+ routed to a guest inactive
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ xen-devel@lists.xenproject.org, 
+ Romain Caritey <Romain.Caritey@microchip.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Connor Davis <connojdavis@gmail.com>, 
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
+ Julien Grall <julien@xen.org>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+ Stefano Stabellini <sstabellini@kernel.org>
+In-Reply-To: <44bd9736-eb45-42ae-a69d-8dbdc88cf142@gmail.com>
+References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
+ <246887fb9762b1897dd81504f891fce84bef5f16.1794562488.git.oleksii.kurochko@gmail.com>
+ <1796659282.8631fc262581453bbf619ec5b2062170.1a2513d02440001970@vates.tech>
+ <44bd9736-eb45-42ae-a69d-8dbdc88cf142@gmail.com>
+Date: Mon, 14 Dec 2026 11:52:21 +0100
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797245541; l=4198;
+ i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
+ bh=7MO5c5keqPBzsgtjcTPZv5BesGcm0jfj7YlELnkK4Wc=;
+ b=0ulT2TDUZXv7woLQVOX8FVM58ao6hfSfwsfzCskcS+L2jzIzKnZjYSbgnW0IDS+KY6KrbhT21
+ FMeRrkD7DxvB0efqE8RicrahxCa033EAiAMnOVxoOlOSgFvA1fy8KV9
+X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
+ pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1797245547140
+X-purgate-ID: tlsNG-d25034/1797245553-00CCBA5B-B3E98C37/0/0
 X-purgate-type: clean
-X-purgate-size: 308
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
+X-purgate-size: 4198
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Anthony,
+On 2026-12-11 17:03:27+01:00, Oleksii Kurochko wrote:
+> [ ... 31 lines skipped ... ]
+> Agreed, I'll reorder the commit message along these lines.
+> 
+> > 
+> > Btw, why don't we also reset the h/w source when an IRQ is released?
+> 
+> Because we don't have real release cases what probably isn't the best 
+> option to leave as ->shutdown() of aplic_guest_irq_type is
+> a stub that hits BUG_ON("unimplemented"), so releasing such an IRQ, as
+> domain destruction does, brings the host down. And a ->shutdown() doing
+> nothing would leave the h/w source as the guest left it: active,
+> possibly enabled, and with target[] still naming the guest interrupt
+> file of one of the former owner's vCPUs. Once that file is given to a
+> vCPU of another domain, an interrupt still raised by the line would be
+> delivered there. Making the source inactive on release closes that, and
+> it also clears ie and ip, which are read-only zero for an inactive
+> source. I'll add a separate patch in v5 which makes ->shutdown() of
+> aplic_guest_irq_type do that:
+> 
+> ok@fedora:/run/media/ok/blue_disk/work/xen$ git show e89f4a04140c
+> commit e89f4a04140c5a04cd0438cc507b6c18b84c4822
+> Author: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+> Date:   Fri Dec 11 16:49:16 2026 +0100
+> 
+>      xen/riscv: leave the h/w source of an IRQ released by a guest inactive
+> 
+>      When the last action of an IRQ routed to a guest goes away,
+>      release_guest_irq() calls ->shutdown() of aplic_guest_irq_type. That is
+>      a stub hitting BUG_ON("unimplemented"), so destroying a domain an IRQ
+>      is routed to brings the host down.
+> 
+>      A ->shutdown() doing nothing wouldn't be right either: the h/w source
+>      would stay as the guest has configured it, active, possibly enabled,
+>      and with target[] naming the guest interrupt file of one of the guest's
+>      vCPUs. Once that file is given to a vCPU of another domain, an
+>      interrupt still signalled on the line would be delivered to it.
+> 
+>      Implement ->shutdown() by putting the h/w source into Inactive, its
+>      reset state, by IRQ_TYPE_NONE, as intc_route_irq_to_guest() does when
+>      the IRQ is routed. An inactive source sends no MSI, and its enable and
+>      pending bits are read-only zero. desc->arch.type stays as it is.
+> 
+>      Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+>      ---
+>      Changes in v5:
+>       - New patch.
+>      ---
+> 
+> diff --git a/xen/arch/riscv/aplic.c b/xen/arch/riscv/aplic.c
+> index 3b90f0a4fba7..ca2e1c424af8 100644
+> --- a/xen/arch/riscv/aplic.c
+> +++ b/xen/arch/riscv/aplic.c
+> @@ -464,9 +464,18 @@ static unsigned int cf_check 
+> aplic_guest_irq_startup(struct irq_desc *desc)
+>   }
+> 
+>   /*
+> - * Shared by ->shutdown(), ->enable(), ->disable() and ->end(), which have
+> - * no state.
+> + * Put the h/w source back into its reset state, Inactive, so that 
+> nothing of
+> + * the guest's configuration of it is left for whoever gets the IRQ 
+> next: an
+> + * active source could still send MSIs to the guest interrupt file target[]
+> + * names, which may by then belong to a vCPU of another domain. An inactive
+> + * source has its enable and pending bits read-only zero.
+>    */
+> +static void cf_check aplic_guest_irq_shutdown(struct irq_desc *desc)
+> +{
+> +    aplic_set_irq_type(desc, IRQ_TYPE_NONE);
+> +}
+> +
+> +/* Shared by ->enable(), ->disable() and ->end(), which have no state. */
+>   static void cf_check aplic_guest_irq_stub(struct irq_desc *desc)
+>   {
+>       BUG_ON("unimplemented");
+> @@ -481,7 +490,7 @@ static void cf_check 
+> aplic_guest_set_irq_affinity(struct irq_desc *desc,
+>   static const hw_irq_controller aplic_guest_irq_type = {
+>       .typename     = "aplic-guest",
+>       .startup      = aplic_guest_irq_startup,
+> -    .shutdown     = aplic_guest_irq_stub,
+> +    .shutdown     = aplic_guest_irq_shutdown,
+>       .enable       = aplic_guest_irq_stub,
+>       .disable      = aplic_guest_irq_stub,
+>       .end          = aplic_guest_irq_stub,
+> 
+> Does it look okay to you?
+Yeah, really better thanks.
 
-Gentle ping on this patch, in case it got lost. It has a Reviewed-by
-from Stephen Cheng and still applies to current staging.
-
-It also carries an Assisted-by: tag, which is no longer wanted. Could
-you drop it when committing? I can also resend without it if you
-prefer.
-
-Thanks,
-Bala
+-- 
+Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
