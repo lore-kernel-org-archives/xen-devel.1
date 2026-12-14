@@ -2,41 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0239C606A685
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:07:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06017606A690
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 17:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hjL+UkAF
-Received: from list by lists.xenproject.org with outflank-mailman.1530386.1713055 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=hSi7YnFy
+Received: from list by lists.xenproject.org with outflank-mailman.1530415.1713064 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd9Vg-0007nJ-Bm; Mon, 14 Dec 2026 17:06:48 +0000
+	id 1xd9fA-0001RL-6J; Mon, 14 Dec 2026 17:16:36 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1530386.1713055; Mon, 14 Dec 2026 17:06:48 +0000
+Received: by outflank-mailman (output) from mailman id 1530415.1713064; Mon, 14 Dec 2026 17:16:36 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd9Vg-0007nC-93; Mon, 14 Dec 2026 17:06:48 +0000
-Received: by outflank-mailman (input) for mailman id 1530386;
- Mon, 14 Dec 2026 17:06:47 +0000
+	id 1xd9fA-0001RD-3e; Mon, 14 Dec 2026 17:16:36 +0000
+Received: by outflank-mailman (input) for mailman id 1530415;
+ Mon, 14 Dec 2026 17:16:35 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xd9Vf-0007n6-CD
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 17:06:47 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2758e4c9f000a182@swg.vates.tech>)
+ id 1xd9f9-0001R7-EX
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 17:16:35 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd9Ve-007iCy-Hp
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 18:06:46 +0100
-Received: from [10.42.69.4] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b202216-2eae-0a2a0a5409dd-0a2a45049632-40
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 18:06:46 +0100
-Received: from [209.85.208.172] (helo=mail-lj1-f172.google.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b202226-b57f-0a2a45040019-d155d0acf192-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 18:06:46 +0100
-Received: by mail-lj1-f172.google.com with SMTP id
- 38308e7fff4ca-3b03fc6c85aso22930231fa.3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 09:06:46 -0800 (PST)
+ id 1xd9f8-00EJ1g-IW
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 18:16:34 +0100
+Received: from [10.42.69.9] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2758e4c9f000a182@swg.vates.tech>)
+ id 6b202443-bab6-0a2a0a5309dd-0a2a4509b198-46
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 18:16:34 +0100
+Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2758e4c9f000a182@swg.vates.tech>)
+ id 6b202472-be1a-0a2a45090019-b9ff1c22a979-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 18:16:34 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a2758e4c9f000a182.004 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 14 Dec 2026 17:16:29 +0000
+Received: from [192.168.1.18] (88-188-240-210.subs.proxad.net [88.188.240.210])
+ (Authenticated sender: teddy.astie)
+ by mail2.vates.fr (Postfix) with ESMTPSA id BF82383550;
+ Mon, 14 Dec 2026 18:16:28 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,164 +53,202 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1797268006; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CZRC0I7Uclt5N5U0YDWUp1RK7+wnBftRNdCbmwLLFwZwwoibD+FqOa5Ep7+70+f/U/
-         pS8E6Wcz1/Yb1+7lMJ5Un7VUs1h8T9eGfYMuwrplullX9Wfp/Ov3GE2hhZeEOW0awai+
-         5ygB6JR2S0tYMYDM1Xf88dVGP/wDJT1GqP4Kk3UAoWw4ykDtw5qO8PJP1LiXrxfLPHS+
-         TKCBoexnKxQ/LJ/gCksAcn6nyU8W9n1xdKU+4SHsmKsKL5UJQlZ8j/BcJWlrDPKYDOmd
-         nVF9N/unFBZ6JPgu1ctAKRHd+oVaVlMG10O9Vbg9Pvw8C1GcVsHxX6q/Jqzljcvy5TnY
-         70AQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=T3ogIZsFk0MlSg+ksEJwvP9CUViLdXr9g3/ASDjnWas=;
-        fh=ehYQvGVISBPaJ81d+4KOyzYlRMDrBfRe5sqPEGWdZUw=;
-        b=DaesK1SPsgIssFA8mm78qYTSdRkf3LqMB17n7fXRhiBZa0EoQMdWnjnBwjKyJB6X6M
-         N+jUNMaSdNMspuekNJqTDmCZMSXtGxddLOvSrl/HRb6BMYleEup41jkd1lDrWXjzgaWu
-         Q/tZx/t+ZABEqv2Q4T2hfxq1VjL5Ti+aiguFJtY+Dm/hbzV+LDHnHoR3YkbPQn5j+UGk
-         B1lwRmG2VNwIFotKaS0m5Wo+5VnIibErfi4+whkJ768hmSYZJF1537Nhku7lpl5HR/EB
-         PkJdnOgRUMsBlDMeWjbvBG8U5I6hrQ/L5v12+bdC1y3TwlMRpcucO8i6lYMwZKZ4/S1f
-         OHtw==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797268006; x=1797872806; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T3ogIZsFk0MlSg+ksEJwvP9CUViLdXr9g3/ASDjnWas=;
-        b=hjL+UkAF8cjrVEUIpyAuxCaQqK5TjhbfM5X6REEK7Q3Ipj0GF8wETH20+A6Wro2J4s
-         27q5EXQqFxdc9DdfPV6X3aImvBz61E0xMCF7EiTj1pq47CrwR95z/E7n9JANKJp6+Qkn
-         tutTkYuXmUGWy1TxiQPxPVAN3tdCkWI8/AGVbZF9ISKf3TTNDr1HT2EPtJ7ME3zE3Hb8
-         nvCj7fuq3X8jUwIqjs1MNlmGed2Uk6Tx5Ye7DGG8/8yf1SwX4K5DGy3W40jsQ43kP3fV
-         a+rwQhx6MlLEG4E7GvoZkdlsGxPapZ4qZyI6R93AW1/y0InMJ0B4st9g9QUiOvKIomGb
-         QJLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268006; x=1797872806;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T3ogIZsFk0MlSg+ksEJwvP9CUViLdXr9g3/ASDjnWas=;
-        b=S6nZ5PFfApQQYT6kAOGScqnojPWOPc9qzToC5swEahuPF+Ihd5/AKF6SPbkAPEd5Su
-         r20YXAxuRxAJcSF1qZh80dVLVPsuSPs1SCxMg3G+UA6ILZu3unklfdrQDa76ItRqMtve
-         R/godi+aG/fklGjIJD+bKdAydwWlHslUtJCrq1X60RIzVtw6YsoZhyRw/aqd9n1W77Nr
-         4OKjmkud9W+7gz7ocLxXObGeHfYWUcZyP0dfzG7+EqbHENt213fCYdDctxR64abLKg32
-         KyCoXIZyyjfLzTjoD3KJQMKVxLiEPcyCHzU/LKXbmLOjC98WulrjTG/q+uWp/pCV3Wsm
-         ZSlQ==
-X-Forwarded-Encrypted: i=1; AL+hErG8Mr1h44mH85pDaI6EcWAUfBKowtoZ8ZzJ2RY8vBsrNeyCt/YI8je3k1KYbKWqEoT6ZTaMFQK2aD8=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uFGr62xugYEgC6Wn9XSCbRmzRQb0CQ9i0HdxIMunooevI4+IXIS
-	YcqsKsIS2FZX4tHCbaSq8aAzfHShltD6d9zaM6Gz8lRyHI+zdZHwkx4rC0/yCuT1ExtRjr2kAvs
-	ALNu9Bed7pa9JroIJegsurfhGB4Qs3/g=
-X-Gm-Gg: AZFdTZf/WeTvEcPYXcbf9aywqTZJQobm9kZgJ1bS6yFP+PY8sveVNiriQJEj+4THg1L
-	tORpUcXwCcrict9OS++ciMi8Wr8nOXkv4fbQ3r58xVsieqv/CSmyb/EnT3UWnBXYfOHT6nCwIM4
-	dgpCAeflmdwUFfU6CQS5JfW2J2XBEktsxONoYD496epnrlbSH2KMAnn+2Z+A5s3g9Oq5vP7QxJF
-	muazDRfJ+ZQAYtD/qd2V1VJdN0ZrpKdjTZFB7P+5xiREDsamnAuYh1l4liTxFiS+mZ+2NQ3YtX5
-	o5V/PrUF5dzr32k7V7ATjdBLXVZ6yxoqcoL4/oPZ+W+HMLOvdkrOCHd+9rv6oFMunAQPAoqfGts
-	Y1J8nyGxajtvdk3FJDKZB2fwSaup+KtasklHMTqNggUS4M2VCXoQi08TPvUk=
-X-Received: by 2002:a05:651c:b24:b0:3b0:2810:8c4e with SMTP id
- 38308e7fff4ca-3b4c294e0ddmr16671051fa.19.1797268005540; Mon, 14 Dec 2026
- 09:06:45 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=/a/PGLDw9G8TFR1uIDyNhpkc5sdfYqRp+cgCd7ieTIQ=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
+ b=hSi7YnFyuANsb1cCN+4iJDr6emRaIMRCSkh4rE1ulkdgAxKxNC6LpXZRF+CRB7+BWbQFWGVz2
+ 0mX+4uaXNEXGAh18l5TwPxhJeRgp9PRXiIiMZ5f6bDxHAjNRAWU4471SrSoDfcIaHPXsQjjRcmj
+ wU3IPlpHnBl2e9vS3ZAFhA1ihAz42bgYFWBgtiqyJO0wTY1URomfMuMimj8aMv6o9Ex8FaPfdbo
+ S96XaV0JFzvn4ey2pPMZ3L9OxMeICa2vR6ATA3zRVfNBfSNblzeCT+3gsl96d6xLGVvK2oUmhBU
+ tXbwktK8ck9qTY4DGMWyllA1NAo0Jb5wwyuHHQCny7rQ==
+X-Zone-Loop: c6254c74d42f2998bab6d18600123c8fe9f94167425a
+x-campaign-type: default
+x-transaction-id: c4b2ba34-7159-43a2-8f7a-6dd9fe956464
+x-swg-uid: 01-33b56beb-642f-4177-9669-89a39843f91d
+X-Mailer: Sweego
+Message-ID:
+ <1797268589.8631fc262581453bbf619ec5b2062170.1a2758e4c9f000a182@vates.tech>
+x-swg-bid: 1797268589.8631fc262581453bbf619ec5b2062170.1a2758e4c9f000a182
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+Date: Mon, 14 Dec 2026 18:16:28 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210191952.382937-1-mykola_kvach@epam.com> <532e0f2e-b3d6-4525-b08f-bb8e144c9f95@xen.org>
-In-Reply-To: <532e0f2e-b3d6-4525-b08f-bb8e144c9f95@xen.org>
-From: Mykola Kvach <xakep.amatop@gmail.com>
-Date: Mon, 14 Dec 2026 19:06:33 +0200
-X-Gm-Features: Aa3M54rp-R_v5EULsfezrqExzo_HOXNEjm04SBlOJKRUT8AqzK0c4MZBAhB7dhA
-Message-ID: <CAGeoDV-h0d5jLmb=ARyQJyrUn70m=kOjqfhiYV=6mfDoM-169Q@mail.gmail.com>
-Subject: Re: [PATCH] xen/arm: vITS: process queued commands when enabling the ITS
-To: Julien Grall <julien@xen.org>
-Cc: Mykola Kvach <Mykola_Kvach@epam.com>, 
-	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
-	Stefano Stabellini <sstabellini@kernel.org>, Bertrand Marquis <bertrand.marquis@arm.com>, 
-	"michal.orzel | Guest" <michal.orzel@amd.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-ebf023/1797268006-585C7B50-AECC5A33/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] x86: Use X86_XCR0_X87 as xcr0 reset value
+To: Andrew Cooper <andrew.cooper3@citrix.com>, xen-devel@lists.xenproject.org
+Cc: Jan Beulich <jbeulich@suse.com>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>,
+ =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?=
+ <balaandeguefrancoislionnel@gmail.com>
+References: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
+ <1797263475.8631fc262581453bbf619ec5b2062170.1a275404405000a182@vates.tech>
+ <8af5df29-3b65-4d2f-9610-3fe43fe70ecb@citrix.com>
+Content-Language: en-US
+From: Teddy Astie <teddy.astie@vates.tech>
+Autocrypt: addr=teddy.astie@vates.tech; keydata=
+ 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
+ x9fhaZEsniw8/bYgC3igkk5YJiOa
+In-Reply-To: <8af5df29-3b65-4d2f-9610-3fe43fe70ecb@citrix.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------yrillom3QTfwdfCniZyyuoBe"
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1797268588898
+X-purgate-ID: tlsNG-bad1c0/1797268594-BE4DB034-FF6F5DE2/0/0
 X-purgate-type: clean
-X-purgate-size: 3033
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
-	version=4.0.1
+X-purgate-size: 6904
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Julien,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------yrillom3QTfwdfCniZyyuoBe
+Content-Type: multipart/mixed; boundary="------------0wiltvB4bWOza16xBPNK3P9q";
+ protected-headers="v1"; hp="clear"
+Message-ID: <5911b83d-0bef-488e-96fd-cee687cd0f90@vates.tech>
+Date: Mon, 14 Dec 2026 18:16:28 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] x86: Use X86_XCR0_X87 as xcr0 reset value
+To: Andrew Cooper <andrew.cooper3@citrix.com>, xen-devel@lists.xenproject.org
+Cc: Jan Beulich <jbeulich@suse.com>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>,
+ =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?=
+ <balaandeguefrancoislionnel@gmail.com>
+References: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
+ <1797263475.8631fc262581453bbf619ec5b2062170.1a275404405000a182@vates.tech>
+ <8af5df29-3b65-4d2f-9610-3fe43fe70ecb@citrix.com>
+Content-Language: en-US
+From: Teddy Astie <teddy.astie@vates.tech>
+Autocrypt: addr=teddy.astie@vates.tech; keydata=
+ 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
+ x9fhaZEsniw8/bYgC3igkk5YJiOa
+In-Reply-To: <8af5df29-3b65-4d2f-9610-3fe43fe70ecb@citrix.com>
 
-On Fri, Dec 11, 2026 at 5:27=E2=80=AFAM Julien Grall <julien@xen.org> wrote=
-:
->
-> Hi Mykola,
->
-> On 10/12/2026 11:20, Mykola Kvach wrote:
-> > Software may program CWRITER while the ITS is disabled. Under Arm IHI
-> > 0069H.b section 12.19.4, setting GITS_CTLR.Enabled to 1 means "the
-> > command queue is processed". Previously, two issues broke this flow:
-> >
-> > - GITS_CTLR reads only set Quiescent when CWRITER =3D=3D CREADR. With q=
-ueued
-> >    commands in a disabled ITS, Quiescent stayed 0 indefinitely, even
-> >    though section 12.19.4 requires Quiescent =3D=3D 1 before changing E=
-nabled
-> >    from 0 to 1.
->
-> Reading the specification, it is not clear to me that the ITS should be
-> considered quiescent when there are still commands in flight. Also,
+--------------0wiltvB4bWOza16xBPNK3P9q
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-I agree that outstanding operations must complete first. In my test,
-I posted both commands *after* the ITS had reported Quiescent =3D=3D 1.
+TGUgMTQvMTIvMjAyNiDDoCAxNzoyMywgQW5kcmV3IENvb3BlciBhIMOpY3JpdMKgOg0KPiBP
+biAxNC8xMi8yMDI2IDM6NTEgcG0sIFRlZGR5IEFzdGllIHdyb3RlOg0KPj4gWGVuIHdhcyBp
+bmNvcnJlY3RseSBjb25zaWRlcmluZyB4Y3IwID0gMyAoWDg3IHwgU1NFKSBhcyByZXNldCB2
+YWx1ZQ0KPj4gd2hpbGUgaGFyZHdhcmUgb25lIGlzIGFjdHVhbGx5IDEgKFg4NykuDQo+Pg0K
+Pj4gRml4IHRoaXMgYnkgdXNpbmcgeGNyMCA9IDEgKFg4NykgaW5zdGVhZC4NCj4+IEludHJv
+ZHVjZSB2Y3B1X3hjcjAoKSB0byBhdm9pZCBvcGVuLWNvZGluZyB0aGUgaW50ZXJuYWwgeGNy
+MCA9PSAwIGNhc2UuDQo+Pg0KPj4gUmVwb3J0ZWQtYnk6IEJhbGEgQW5kZWd1ZSBGcmFuw6dv
+aXMgTGlvbm5lbCA8YmFsYWFuZGVndWVmcmFuY29pc2xpb25uZWxAZ21haWwuY29tPg0KPj4g
+Rml4ZXM6IGZiNzkyNTUxOGYyMiAoInZteDogYWRkIHRoZSBzdXBwb3J0IG9mIFhTQVZFL1hS
+U1RPUiB0byBWTVggZ3Vlc3QiKQ0KPj4gU2lnbmVkLW9mZi1ieTogVGVkZHkgQXN0aWUgPHRl
+ZGR5LmFzdGllQHZhdGVzLnRlY2g+DQo+IA0KPiBJIGFncmVlIHRoZSBiZWhhdmlvdXIgaXMg
+d3JvbmcsIGJ1dCBJIGRvbid0IGxpa2UgdGhpcyBkaXJlY3Rpb24gZm9yIHRoZSBmaXguDQo+
+IA0KPiBUbyBzdGFydCB3aXRoLCB3aGVyZSBkb2VzIHRoZSAzIG1hbmlmZXN0Pw0KPiANCj4g
+QmVoaW5kIHRoZSBzY2VuZXMgd2UgbmVlZCB4Y3IwID0gWDg3IHwgU1NFIGluIG9yZGVyIHRv
+IGdldCBYU0FWRSB0bw0KPiBiZWhhdmUgdGhlIHNhbWUgYXMgRlhTQVZFLsKgIEJ1dCwgdGhp
+cyBzaG91bGQgYmUgZXhwcmVzc2VkIGFzIHhjcjAgPSBYODcsDQo+IHhjcjBfYWNjdW0gPSBY
+ODcgfCBTU0UuDQo+IA0KPiBUaGUgZG93bnNpZGUgaXMgdGhhdCB0aGVyZSdzIG5vdyBhIGRv
+dWJsZSBYQ1IwIHdyaXRlIG9uIHRoZSBjb250ZXh0DQo+IHN3aXRjaCBwYXRoIGZvciBldmVy
+eSB2Q1BVIHdoaWNoIGRvZXNuJ3QgZW5hYmxlIFhDUjAuU1NFLsKgIEkgaGF2ZQ0KPiBwZW5k
+aW5nIHJlcXVlc3RzIHdpdGggSW50ZWwgYW5kIEFNRCB0byBmaW5hbGx5IGdpdmUgdXMgYSBz
+cGxpdA0KPiBob3N0L2d1ZXN0IFhDUjAsIGJ1dCBpdCBkb2Vzbid0IGV4aXN0IGluIGFueSBo
+YXJkd2FyZSB0b2RheS4NCj4gDQoNCkludGVyZXN0aW5nbHksIHN1Y2ggdGhpbmcgZXhpc3Qg
+b24gQU1EIGJ1dCBvbmx5IHdpdGggU0VWLUVTIChhbmQgDQpwcm9iYWJseSBURFgpLCBidXQg
+bm90IG91dHNpZGUgb2YgaXQuDQoNCj4gQXMgYW4gYWx0ZXJuYXRpdmUsIHdlIGNvdWxkIHVz
+ZSB0aGUgRlhTQVZFIHBhdGggZm9yIHRoZSBub24tU1NFIGNhc2UuDQo+IFRoYXQgd291bGQg
+YXQgbGVhc3QgYXZvaWQgdGhlIGRvdWJsZSBYQ1IwIHdyaXRlLg0KPiANCg0KQ291bGQgYmUg
+aW50ZXJlc3RpbmcsIGJ1dCBJIGRvbid0IHRoaW5rIGl0J3MgYXMgc2ltcGxlIGFzIHJlcm91
+dGluZyANCnZjcHVfc2F2ZV9mcHUoKSBpbnRvIGNhbGxpbmcgZnB1X2Z4c2F2ZSgpIGluIHRo
+aXMgc3BlY2lmaWMgY2FzZS4gR2l2ZW4gDQp0aGF0IHdlIHdvdWxkIG5lZWQgdG8gbWFrZSBm
+eHNhdmUvZnhyc3RvciBiZWhhdmUgImxpa2UiIHhzYXZlL3hyc3Rvci4NCg0KPiB+QW5kcmV3
+DQoNClRlZGR5DQo=
 
-Using a small AArch64 Dom0 on QEMU virt, I disabled the ITS with an
-empty queue, verified Enabled =3D=3D 0 and Quiescent =3D=3D 1, then queued
-MAPC and SYNC and wrote 0x40 to CWRITER. CREADR was still zero.
+--------------0wiltvB4bWOza16xBPNK3P9q--
 
-On unpatched Xen, Quiescent stayed clear for the entire 100 ms poll.
-I stopped there in that run because enabling the ITS with Quiescent
-clear is UNPREDICTABLE.
+--------------yrillom3QTfwdfCniZyyuoBe
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-With just the CTLR read change, Quiescent read as 1. I enabled the ITS,
-but CREADR stayed at zero for 100 ms. Rewriting 0x40 to CWRITER advanced
-CREADR to 0x40. With both changes, CREADR reached 0x40 on enable alone.
+-----BEGIN PGP SIGNATURE-----
 
-My reading of sections 5.6.2 and 12.19.4 is that quiescence requires
-outstanding operations to complete and mapping data to be consistent
-with memory. Xen serializes command processing and disable with
-vcmd_lock. Neither command could have started while the ITS was
-disabled, so I would expect Quiescent to remain set in this case.
+wsD5BAABCAAjFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmsgJGwFAwAAAAAACgkQZg+p0QLLz9BP
+KAv/cWD9fzIuUJJQ3JfFlWnXj47dPySAGiiE/JzQFj1ocIAsMegrvPts7ctJKicuxOmNs/sgQgKx
+Aj2WEqgD4b3b+2ITv1wpEsQ8N7rCC8pWR1PRJfvX4jawRXmvbqnIQD9K0Vza8IhzMQq5qqmPmpJg
+9aeC8W6U5CHTQERQVZlVnEgqNl2C1/CZCdQLofnh+vf3EFfCAQm8nNkmRHSihgOjyM9M2FYn+XiP
+YuXXirGYBrxZFTmjCFkaY+OTPe802CpD1ZUQM4Xpt/IASIqvnlneSPj6ysHP1upoxnQDRYpSZo70
+CviR473SVQOHE5cC9H8CSuzgDe0+TJ7bsI8BDjLcoF+dy7KnzE7oBhKoai+f2hc+9UT+rA/jAvfG
+3L/PbLpJw90WMsaJXpLq56NjCwnYLB4oZXYKSdtH4i02N6svcXHDo2Epgp64n0+7LzhyaXwW4ET7
+GsPhEh/pB/k/wQ6r+6iNcqpZhLdj4QW9YH96wGtleCe8ApMC5AWml1XZXlBy
+=iPFK
+-----END PGP SIGNATURE-----
 
-> looking at the vGIC in Linux they don't seem to check for enable.
-
-I see the same in KVM's vgic_mmio_read_its_ctlr(). It checks pointer
-equality regardless of Enabled, so I'd expect the same polling
-behaviour in KVM.
-
-On the write side, KVM already handles the case addressed by the
-second hunk of this patch. Commit
-a5e1e6ca94a8 ("KVM: arm/arm64: VGIC: Fix command handling while ITS
-being disabled")
-explicitly accounts for CWRITER advancing while the ITS is disabled
-and the need to process those commands when it is enabled.
-
-In particular, vgic_mmio_write_its_ctlr() calls
-vgic_its_process_commands(), which checks its->enabled before
-processing the command queue.
-
->
-> Can you provide some details on how you discovered the problem you are
-> trying to fix?
-
-I spotted this while reviewing Xen's vITS code against Arm IHI 0069H.b.
-The CWRITER handler was the only caller of vgic_its_handle_cmds(), and
-it only called it when the ITS was enabled.
-
-I haven't seen a Linux resume failure. Linux's its_restore_enable()
-writes zero to CWRITER after restoring CBASER and before restoring CTLR.
-
-Best regards,
-Mykola
+--------------yrillom3QTfwdfCniZyyuoBe--
 
