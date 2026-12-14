@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30345606A68D
-	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF800606A33A
+	for <xen-devel@archiver.kernel.org>; Mon, 14 Dec 2026 11:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCwAgRZ/
-Received: from list by lists.xenproject.org with outflank-mailman.1529878.1712660 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bcXDMVE5
+Received: from list by lists.xenproject.org with outflank-mailman.1529896.1712678 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd46K-0006vu-9D; Mon, 14 Dec 2026 11:20:16 +0000
+	id 1xd4HJ-0000kl-FG; Mon, 14 Dec 2026 11:31:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1529878.1712660; Mon, 14 Dec 2026 11:20:16 +0000
+Received: by outflank-mailman (output) from mailman id 1529896.1712678; Mon, 14 Dec 2026 11:31:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xd46K-0006vn-5m; Mon, 14 Dec 2026 11:20:16 +0000
-Received: by outflank-mailman (input) for mailman id 1529878;
- Mon, 14 Dec 2026 11:20:14 +0000
+	id 1xd4HJ-0000kd-Bn; Mon, 14 Dec 2026 11:31:37 +0000
+Received: by outflank-mailman (input) for mailman id 1529896;
+ Mon, 14 Dec 2026 11:31:36 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xd46I-0006vh-Cw
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 11:20:14 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xd4HI-0000kX-64
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 11:31:36 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xd46H-00D7uQ-I7
- for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 12:20:13 +0100
+ id 1xd4HH-00D9yx-Is
+ for xen-devel@lists.xenproject.org; Mon, 14 Dec 2026 12:31:35 +0100
 Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1fd0ed-e002-0a2a0a5209dd-0a2a4501b18c-2
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 12:20:13 +0100
-Received: from [209.85.221.50] (helo=mail-wr1-f50.google.com)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b1fd392-e002-0a2a0a5209dd-0a2a4501b352-18
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 12:31:35 +0100
+Received: from [209.85.221.51] (helo=mail-wr1-f51.google.com)
  by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b1fd0ed-5bcc-0a2a45010019-d155dd32adb1-3
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 12:20:13 +0100
-Received: by mail-wr1-f50.google.com with SMTP id
- ffacd0b85a97d-4a9be758734so1675881f8f.1
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 03:20:13 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64c6d9166sm10272357f8f.24.2026.12.14.03.20.11
+ (envelope-from <jbeulich@suse.com>)
+ id 6b1fd397-5bcc-0a2a45010019-d155dd33c5f9-3
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 12:31:35 +0100
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-4c8fef0a906so1829460f8f.1
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 03:31:35 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e64c2093d2sm10995093f8f.14.2026.12.14.03.31.34
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 03:20:12 -0800 (PST)
+ Mon, 14 Dec 2026 03:31:34 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,135 +50,125 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:Autocrypt:Subject:From:Cc:To:Content-Language:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797247213; x=1797852013; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P+eQg1ALqt5bhR0brtxRsdFKb8eNbuSG7hMgII4StHw=;
-        b=OCwAgRZ/JLi518fPw/pjXzs4qLNUVhFoZAM19FeDfiWplRgmhOEFjufkyXzhS+TL0f
-         Ff2XB+b5Ii+GyGgG3BaDbA6Wo/E6ZKBBorBhHbhvNlhCpeXXbPjwL+VLP9GwetwlPMD0
-         pfnKwwvph0rDeLeJIjmZzreP/d63fDypOaU6q23c+e6xXoSdVslYktU1IQitgB4Iy1bh
-         JMC8rRVjUM+hmDgpiInxnXcY0T/Y9wPtU4l0hiD74T9YyGaX0NLdOO5HrcvUHhNze0Zc
-         Ke79bc193wyz9pvWYOf9oSrifl6xZpMBOjGDxlOeeu4EQhhGoB65x0+rF6QtBq5c4pA8
-         JzXA==
+        d=suse.com; s=google; t=1797247895; x=1797852695; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mMv/07PPS9dvSE/cHaMpQqXin9Tpe2oCbfbDDN+vDa8=;
+        b=bcXDMVE5Pn7FJTzUDIw+gNGRloyJjqZ5YW0uUieHG03AhMp/a3yP0+iMh5++Pbg7mH
+         69P6spLizTo8x9nuT0GUpUtNWxbyZQWKD6s1nlc2jnMGWzpgWtcgunNxVTDh6ZgGSGBi
+         4678OpCyFFVNKEiL7atmVItQaUantPkDROUwP6KFCB6QfwnA9fTo9BBVmge0ITdegfeq
+         s75JnmYzU8UkOslJAHHBA2vOdb9mU9Kc5MealDgU8WtEaf5yxdWVvlYOUP/h6Xhw2/oF
+         A1/xgC4DcWjrPZi4Sk+lhTLArim6uaWkX5yTrHmeIYvB8eyguotsfY6BKBDUeOwSCEJH
+         V7WQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247213; x=1797852013;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P+eQg1ALqt5bhR0brtxRsdFKb8eNbuSG7hMgII4StHw=;
-        b=EvIZJioDV3spOTdLUkXXzhBah9nFBBHFCr3Ndk8yPw5ZJ3Fy0CNmaXsCQJe95S+7Je
-         Skj2Cph15mu4HArorh47oEaD6rsLyoGdxDt45vB79LdDYiGYRvucCrEPCb2yfv6mMmxL
-         cnXdMuba2XqbVy8LUP0yLRKI4UMz3NsIjA8s1V3Jin8C/lIotRsBRuCHScaSEwuP+p7M
-         gAPKddvQaTNeExdZ1DKPVput+GcVAzr8/VA2CIDzLK0AlfYnAwEQIQ3We7oNZ/a7h4Oj
-         F8E6leMKbvUlztg52kEmYv0/RCnhBaUzX6A6zQ5lDf/s64+sPMZ8y3l4NMO3e4xI5qXt
-         Jjkw==
-X-Gm-Message-State: AB4q+uGkUlW9VS4Oq40ty7+J/xhUA207hlGmDjM+tQrtL7VrP+nTdJcK
-	RAMQ39klPJH57FZgtFKFydWpeqdF6wQuUyLgmQp5Mxo0FOjiFR9JlP48
-X-Gm-Gg: AZFdTZfXeQ8YLwP5PR9v8sRGBiTtQPiPQeX9d0fZPoIOQfUs7INjC9rrzjpJ6vdOv2h
-	V1qOLJuU8QEfZ8hfkoTudQEqEuDvd0GYnnNyl0ryfIMIsDWu4/EyWR5t2IdUTxSe/SEogSHiRrB
-	Qo8ysIlKm/vGH6QBPuF5/ZqfqDSu0oXEszNaDi/yn0r5kbe1l7pYZuSGPBpWqSaqGNrfSB8woKI
-	2/r6LfltVii6u25GJyVNlecQP4z5P1XQ9N0BetAlza9DUubAQktJaDdBO5Q9JoSnJm9P10Ed8ri
-	fi0bQtCy11svTQ7o4pI5pCwDk1oF1bn/YYme+HEKuRY1pHgiBD4RQr+yIFo3rS4OAY8Fsabme1q
-	C9TKFCLmRjRDbLyhBunKlOMAPmeucyj3Gf3f4u4K+RjzUobHlRrw/qc+BFICWGEneddgbqMrktd
-	sFCbFpXs3ef+Z/th5uptoIqECck2GSNyUWlvIhUT28ZGI5cMcNEbtH6KclkJ8IMSCXHmRD8xD0z
-	oeLQz61cRsHWuSW97IkS28b9NZ2XAo/4fWqtHIQVJLwaXOmDO4uWF09owrvbxwv0XBtox2cFwxh
-	aVgvg4VNjcnMaunrBL2rfuUQQkxG5t9kARffmGSrw3l33+EAZEYep85C0zgeVxLts+JrQgqUvHJ
-	AlQ==
-X-Received: by 2002:a05:6000:29d7:b0:492:b5e9:4916 with SMTP id ffacd0b85a97d-4e4e723d667mr8325555f8f.24.1797247212653;
-        Mon, 14 Dec 2026 03:20:12 -0800 (PST)
-Message-ID: <4c960bfe-6ee3-4483-a8de-5bfdcd54a9b9@gmail.com>
-Date: Mon, 14 Dec 2026 12:20:11 +0100
+        d=1e100.net; s=20260707; t=1797247895; x=1797852695;
+        h=content-transfer-encoding:content-type:autocrypt:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mMv/07PPS9dvSE/cHaMpQqXin9Tpe2oCbfbDDN+vDa8=;
+        b=bykSmKOFM974Oa+E8xOjxtXRHXtfTIAkZkOYnH6WCZPJ14KBRGA7O2gO4L/kTEt+pj
+         b55asHSo+gSYM5SOAc0BLefDXmcqHP0m5MDBhYKj4+Z+0XW2c0sGlk9ba5nz8cVvJTpx
+         6TCqSizOHXp/JbQTcDZipfVq+uIfV2D9GHzbOpakwFLTUihTYgMujtEWsuL8yW8r+158
+         1kz23FC4+8eEdI1/4XGiRxmajU2yEiMr3H18kD5dhs/vESpgpU8ys0I3/rlSKVmS5gAb
+         MaQBK1mYI95/ovQqZq9lGdH/TaCJFxpdZ74n+kYyvt/NQtF6yofnm9cQpZoxaNxCGgZZ
+         TI8A==
+X-Gm-Message-State: AB4q+uGgvZdMy0xQxdhgBB/AJlBzt+GqFZpCTinrqMa5aIkPPX/uAPmj
+	skf6kwC1dC7RLPggG9U+JB/LUpIaTt9ZRgunCeL6CGJFIudbF7mwPYZBMLOpeyHkzULywDbYL5+
+	zw+VhZQ==
+X-Gm-Gg: AZFdTZdYt0+0cSIpHuI5RymU3J/+xlhGKq48Pq0LoF4GFcqKJHumGLXg2gQz1phUHMq
+	6ge7YyTuOBL0Nsn7QHLXxT2nhssVEmjJIo39+MHU+ryHx/xQPJ8V29elXtikm8givoAiEwPOy1y
+	iM5E+4os0Rcs+yuKFwDVBojqW2O/h9ZMfewz5n7GMllsGfsYhew6Y8XFCL4Y3HXiOAfIdYYzHyj
+	WTieuLgBTbo12muIodaqPJDJOUTTQfQgLALzPhrnboK3gx8O6TtGrHGJfLdHm6HuZl34mXMCqxN
+	e5zCs3Wh9tbtJkCaISw82odGwTCCSHet8b5AdP4zbmO6KeRFOFlkACYodAdvQkw6l+vYvityE2X
+	b/p5CtYABwamzNZ4tTKVqI+mC8BEfcDvUkSm0059/Yxwdw6uycYaNiFc/1jM0kmkmaET5k2u8uw
+	UatH17BeUd4+AkwApF5PHFaBdlvAqy7PCR9SChPO8Y+zwL/HUdqBhjxHwT5LSUAbgzAQQBgujnm
+	UhZ31jvU2VGUiOiKZS4T2hb0Xvjd2PUG9DF166wurbq8O+4g0kCzFpKK6uMIHHPoyAAK8JVwpcu
+	fmrQQ8jB66SQEMAABJDwdVdEuODGtvFOI9TYSM9hBQR6U9qJb/EggNCa6RSCObNXpZryUsNCJ/R
+	jtWTPaSES7gbqqOyJ
+X-Received: by 2002:a05:6000:4713:b0:4a7:518f:bebc with SMTP id ffacd0b85a97d-4e4e6e6a9c1mr11457427f8f.25.1797247894860;
+        Mon, 14 Dec 2026 03:31:34 -0800 (PST)
+Message-ID: <53c782e8-f480-4877-980c-b5ca1a6b56d8@suse.com>
+Date: Mon, 14 Dec 2026 12:31:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 09/42] xen/riscv: implement virtual APLIC MMIO
- emulation
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: xen-devel@lists.xenproject.org,
- Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <9e6fbb0f0b4f5584ba7c71f4a84b726749267041.1794562488.git.oleksii.kurochko@gmail.com>
- <1796397425.8631fc262581453bbf619ec5b2062170.1a241a162f6000feca@vates.tech>
- <bce82179-1b61-4d7e-abe1-1245f08e2ed5@gmail.com>
- <1797243788.8631fc262581453bbf619ec5b2062170.1a27413dc6e000289e@vates.tech>
 Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <1797243788.8631fc262581453bbf619ec5b2062170.1a27413dc6e000289e@vates.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Teddy Astie <teddy.astie@vates.tech>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>
+From: Jan Beulich <jbeulich@suse.com>
+Subject: [PATCH] x86emul: don't treat reg forms of 3DNow! PREFETCH as NOP on
+ AMD
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-d62444/1797247213-4E7445FD-57A9ADEF/0/0
+X-purgate-ID: tlsNG-d62444/1797247895-CB3425FD-059A8995/0/0
 X-purgate-type: clean
-X-purgate-size: 2976
-X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
+X-purgate-size: 1285
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+These are documented (and observable) to raise #UD instead.
 
+As cp is now reliably used, drop __maybe_unused from its declaration.
 
-On 12/14/26 11:23 AM, Baptiste Le Duc wrote:
->>>> [ ... 48 lines skipped ... ]
->>> So as long as there is no h/w interrupt file, the h/w target[] is not
->>> updated: it keeps whatever it held. In that case, the guest is free to
->>> setie/setipnum the source and, per AIA, "If source i is changed from
->>> inactive to an active mode, ... the defined subfields of target[i] obtain
->>> UNSPECIFIED values". That's not a value Xen chose; in practice, it's what
->>> the previous owner left: Xen's own hart/EIID before route_irq_to_guest(),
->>> or another domain's hart + guest file.
->>> Couldn't this lead to unattended IRQs? If so, we might want to write the
->>> h/w target[] register to point to something harmless, like EIID 0.
->> Agree, it could. And not only here: as you quoted, target[i] becomes
->> UNSPECIFIED whenever a source is changed from inactive to an active
->> mode, so vaplic_sourcecfg_write() also has to write the h/w target[]
->> register when it activates a h/w source, from the guest's view if the
->> target vCPU has a h/w guest interrupt file and with something harmless
->> otherwise.
->>
->> As for EIID 0, my understanding is that it doesn't keep the APLIC from
->> sending the MSI, it only guarantees that the IMSIC ignores it. So it
->> would still be a write on the bus, to whichever interrupt file Hart
->> Index and Guest Index name. Pointing it at Xen's own S-level file of a
->> hart it runs on keeps that write harmless, so I'm fine with using EIID 0
->> for such cases.
-> You're right, in such case a memory write would happen. I'm not a big
-> fan of that as it is unnecessary, so couldn't we, in that case where we
-> don't have h/w guest interrupt file AND s/w guest interrupt file (not
-> supported yet) clear the corresponding clrienum or clrie[k] bit to avoid
-> sending MSIs at all?
+Fixes: 4c5eeec98349 ("bitkeeper revision 1.1236.18.1 (422f27c9EveZXnXhkLBg8iYwaAffoQ)")
+Reported-by: Teddy Astie <teddy.astie@vates.tech>
+Signed-off-by: Jan Beulich <jbeulich@suse.com>
+---
+Should we further check CPU features? Those checks would also be vendor-
+dependent then.
 
-With s/w guest interrupt files, the MSIs of a vCPU using one are
-legitimate and have to be received by Xen on its behalf, so the h/w
-target[] will point at a file of Xen's with a real EIID then, not at
-the dummy one. What's left for the dummy target is a vCPU which hasn't
-been given a file yet, i.e. one which hasn't run yet, and a target[]
-naming no vCPU at all.
-
-Masking the h/w enable bit instead would be possible without the
-guest noticing, as setie[] already reads back from the shadowed
-regs.ie[] (that's how domaincfg.IE = 0 is handled), and it would keep
-an edge interrupt pending rather than losing it. But the h/w bit would
-then depend on the state of the target vCPU too, on the setie[],
-domaincfg and target[] paths, and it would have to be restored when the
-vCPU is given its file. I don't think it's worth complicating the logic
-that much for such a small window, which a guest only hits by targeting
-a vCPU it hasn't started yet, so I'd rather keep EIID 0: the MSI write
-goes to Xen's own S-level file and is dropped by the IMSIC. If it turns
-out to matter, this can be reworked later.
-
-~ Oleksii
+--- a/xen/arch/x86/x86_emulate/x86_emulate.c
++++ b/xen/arch/x86/x86_emulate/x86_emulate.c
+@@ -1263,7 +1263,7 @@ x86_emulate(
+ {
+     /* Shadow copy of register state. Committed on successful emulation. */
+     struct cpu_user_regs _regs = *ctxt->regs;
+-    const struct cpu_policy *__maybe_unused cp = ctxt->cpu_policy;
++    const struct cpu_policy *cp = ctxt->cpu_policy;
+     struct x86_emulate_state state;
+     int rc;
+     uint8_t b, d, *opc = NULL;
+@@ -3211,6 +3211,8 @@ x86_emulate(
+         generate_exception(X86_EXC_UD);
+ 
+     case X86EMUL_OPC(0x0f, 0x0d): /* GrpP (prefetch) */
++        generate_exception_if(ea.type != OP_MEM && _amd_like(cp), X86_EXC_UD);
++        fallthrough;
+     case X86EMUL_OPC(0x0f, 0x18): /* Grp16 (prefetch/nop) */
+     case X86EMUL_OPC(0x0f, 0x19) ... X86EMUL_OPC(0x0f, 0x1f): /* nop */
+         break;
 
