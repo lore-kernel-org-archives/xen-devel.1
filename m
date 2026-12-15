@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6BAB606A31D
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 01:39:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BD606A31D
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 01:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZSyHyve
-Received: from list by lists.xenproject.org with outflank-mailman.1531168.1713735 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1rUJjnk
+Received: from list by lists.xenproject.org with outflank-mailman.1531178.1713743 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdHVR-0002KI-Sd; Tue, 15 Dec 2026 01:39:05 +0000
+	id 1xdHZp-0004Ll-CG; Tue, 15 Dec 2026 01:43:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1531168.1713735; Tue, 15 Dec 2026 01:39:05 +0000
+Received: by outflank-mailman (output) from mailman id 1531178.1713743; Tue, 15 Dec 2026 01:43:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdHVR-0002KB-P6; Tue, 15 Dec 2026 01:39:05 +0000
-Received: by outflank-mailman (input) for mailman id 1531168;
- Tue, 15 Dec 2026 01:39:04 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xdHZp-0004Le-9B; Tue, 15 Dec 2026 01:43:37 +0000
+Received: by outflank-mailman (input) for mailman id 1531178;
+ Tue, 15 Dec 2026 01:43:36 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xdHVQ-0002Jq-CN
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 01:39:04 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xdHZo-0004LY-6R
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 01:43:36 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdHVP-00GJ3A-Eb
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 02:39:03 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xdHZn-004OZG-Jq
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 02:43:35 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b209989-8faa-0a2a0a5109dd-0a2a4503edc0-38
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 02:39:03 +0100
-Received: from [172.105.4.254] (helo=tor.source.kernel.org)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b209ae5-2eae-0a2a0a5409dd-0a2a4504e31e-30
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 02:43:35 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b209a36-fae8-0a2a45030019-ac6904fec7e4-3
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 02:39:03 +0100
+ id 6b209b45-b57f-0a2a45040019-aceafc1feaf2-3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 02:43:35 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9DFCF60148;
- Tue, 15 Dec 2026 01:39:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807861F00936;
- Tue, 15 Dec 2026 01:39:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 47CAD448EE;
+ Tue, 15 Dec 2026 01:43:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FD591F00936;
+ Tue, 15 Dec 2026 01:43:31 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,33 +49,38 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298741;
-	bh=g3VHZAB6WBUzW4R2Rj4gU556Yb9Z8+9ARKV6L7NeDFk=;
+	s=k20260515; t=1797299013;
+	bh=Rp+iNVhi0iUQtRFSCEYvb3GTWXv0IWGhieARPDPUyWU=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=bZSyHyveGsRNQyOw8zi1mXdOwNhyFZmhYtEgzqVnbxq7fshXX7O0ISMSXU5M0C+MT
-	 9ityHxbXT1ofI8FZz0hiL3niddaTgI6ACciIzpc+QL7KgmqJJJcRO9WQJejVJbD7ip
-	 i7N0SVCsDDZGR8qj6m19l0aa78wBbSnpkpqpdA+sLsIMeFvyoZ14U5hINUFf5OXH91
-	 43LrxrjmGk8wP5tfXvpyPlx6xinfE2TJjrQ5YM1pUm9ntP5rCg0SR4l8bitkTYoXHH
-	 eQJIHq+JxCb7zUK5JNvPBbMnOyXLyDppWi/4uMefjaH3WJCxXuAzf3m7ReMK4ENFkn
-	 K5NjmRAlGtXbg==
-Date: Mon, 14 Dec 2026 17:38:59 -0800 (PST)
+	b=g1rUJjnkrL6KH8eeTqF6B9bQHfwJU7L3D4CyzpLIkBSvE8W2qs65pV56CCO3EfCzP
+	 xsYKP/W4lFd6g2NgAzQ+TFUs+z6FH/Y/Q9On+mqPwPcvW9QzRB92Kf0NJ75wtH6ppo
+	 2voU7pGd5RASge/npwJVUdwT5Twknt609dlk5KS7h9GNNszfsp1fvneWbijJyHqJ5F
+	 Sl6CzCWwUGBN3XtWevICEphPhm5mAaoiBIqm/uJjE7J27xE2gkl24kML/Kky4rEThv
+	 obEOOfWM9sAKI3XCihn+gu4+0qTV4eBEbXdP9LNGiAu4RnpipcsXg2hzojz8ppjVis
+	 9v1x4uFCd+w/A==
+Date: Mon, 14 Dec 2026 17:43:30 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
 To: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>
 cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
     Nicola Vetrini <nicola.vetrini@bugseng.com>, 
     Doug Goldstein <cardoe@cardoe.com>, 
     Stefano Stabellini <sstabellini@kernel.org>, 
-    Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Subject: Re: [PATCH 04/21] eclair: update the Rule 20.7 deviation matchers
-In-Reply-To: <0743798e5734c893d5255bc084f0941661df0d49.1797276215.git.dmytro_prokopchuk1@epam.com>
-Message-ID: <b47ce443-48c4-0a40-2c87-f372c464e73b@kernel.org>
-References: <cover.1797276215.git.dmytro_prokopchuk1@epam.com> <0743798e5734c893d5255bc084f0941661df0d49.1797276215.git.dmytro_prokopchuk1@epam.com>
+    Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+    Andrew Cooper <andrew.cooper3@citrix.com>, 
+    Anthony PERARD <anthony.perard@vates.tech>, 
+    "michal.orzel | Guest" <michal.orzel@amd.com>, 
+    Jan Beulich <jan@xenproject.org>, Julien Grall <julien@xen.org>, 
+    =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
+Subject: Re: [PATCH 05/21] eclair: set the STD.macident limit
+In-Reply-To: <1e035e95fe5fc2d042bcb4a372f125e65fadd3d3.1797276215.git.dmytro_prokopchuk1@epam.com>
+Message-ID: <31c494b2-4f6d-39c0-4bed-3d2f3085f33b@kernel.org>
+References: <cover.1797276215.git.dmytro_prokopchuk1@epam.com> <1e035e95fe5fc2d042bcb4a372f125e65fadd3d3.1797276215.git.dmytro_prokopchuk1@epam.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-33051d/1797298743-7488A4E9-9EA8C220/0/0
+X-purgate-ID: tlsNG-ebf023/1797299015-C32CCB50-7DC7478D/0/0
 X-purgate-type: clean
-X-purgate-size: 2009
+X-purgate-size: 2173
 X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -87,35 +92,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On Mon, 14 Dec 2026, Dmytro Prokopchuk1 wrote:
 > From: Nicola Vetrini <nicola.vetrini@bugseng.com>
 > 
-> Replace skip_to() and stmt_child() with skip(), is() and parent()
-> so macro arguments used as subscripts, assignment targets,
-> initializers and case labels stay covered.
+> Give ARM64 and x86_64 an 8192 limit on macros defined in one
+> translation unit, and document it. This replaces the placeholder
+> STD.ppifnest entry.
 > 
 > Signed-off-by: Nicola Vetrini <nicola.vetrini@bugseng.com>
 > Signed-off-by: Dmytro Prokopchuk <dmytro_prokopchuk1@epam.com>
 
-Acked-by: Stefano Stabellini <sstabellini@kernel.org>
+Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
 
 
 > ---
->  automation/eclair_analysis/ECLAIR/deviations.ecl | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
+>  automation/eclair_analysis/ECLAIR/toolchain.ecl | 5 +++--
+>  docs/misra/C-language-toolchain.rst             | 5 +++++
+>  2 files changed, 8 insertions(+), 2 deletions(-)
 > 
-> diff --git a/automation/eclair_analysis/ECLAIR/deviations.ecl b/automation/eclair_analysis/ECLAIR/deviations.ecl
-> index 892d2a644a..28feae6d44 100644
-> --- a/automation/eclair_analysis/ECLAIR/deviations.ecl
-> +++ b/automation/eclair_analysis/ECLAIR/deviations.ecl
-> @@ -643,10 +643,10 @@ in assignments; (5) as initializers, possibly designated, in initalizer lists;
->  -config=MC3A2.R20.7,expansion_context=
->  {safe, "context(__call_expr_arg_contexts)"},
->  {safe, "left_right(^[(,\\[]$,^[),\\]]$)"},
-> -{safe, "context(skip_to(__expr_non_syntactic_contexts, stmt_child(node(array_subscript_expr), subscript)))"},
-> -{safe, "context(skip_to(__expr_non_syntactic_contexts, stmt_child(operator(assign), lhs)))"},
-> -{safe, "context(skip_to(__expr_non_syntactic_contexts, stmt_child(node(init_list_expr||designated_init_expr), init)))"},
-> -{safe, "context(skip_to(__expr_non_syntactic_contexts, stmt_child(node(case_stmt), lower||upper)))"}
-> +{safe, "context(skip(__expr_non_syntactic_contexts, is(subscript)&&parent(node(array_subscript_expr))))"},
-> +{safe, "context(skip(__expr_non_syntactic_contexts, is(lhs)&&parent(stmt(operator(assign)))))"},
-> +{safe, "context(skip(__expr_non_syntactic_contexts, is(init)&&parent(node(init_list_expr||designated_init_expr))))"},
-> +{safe, "context(skip(__expr_non_syntactic_contexts, is(lower||upper)&&parent(node(case_stmt))))"}
+> diff --git a/automation/eclair_analysis/ECLAIR/toolchain.ecl b/automation/eclair_analysis/ECLAIR/toolchain.ecl
+> index 153e96f2b2..e4a54bac5f 100644
+> --- a/automation/eclair_analysis/ECLAIR/toolchain.ecl
+> +++ b/automation/eclair_analysis/ECLAIR/toolchain.ecl
+> @@ -186,8 +186,9 @@ ext_sizeof_alignof_void_type"
+>  -config=STD.inclnest,behavior+={c99, GCC_X86_64, 32}
 >  -doc_end
+>  
+> --doc_begin="FIXME: why is C90 used?"
+> --config=STD.ppifnest,behavior+={c90, GCC_X86_64, 32}
+> +-doc_begin="See Section \"11.2 Implementation limits\" of "CPP_MANUAL"."
+> +-config=STD.macident,behavior+={c99, GCC_ARM64, 8192}
+> +-config=STD.macident,behavior+={c99, GCC_X86_64, 8192}
+>  -doc_end
+>  
+>  -doc_begin="See Section \"4.12 Statements\" of "GCC_MANUAL"."
+> diff --git a/docs/misra/C-language-toolchain.rst b/docs/misra/C-language-toolchain.rst
+> index 982c5c6676..6ffd104437 100644
+> --- a/docs/misra/C-language-toolchain.rst
+> +++ b/docs/misra/C-language-toolchain.rst
+> @@ -298,6 +298,11 @@ The table columns are as follows:
+>       - 63
+>       - See Section "4.3 Identifiers" of GCC_MANUAL.
+>  
+> +   * - Number of macros simultaneously defined in a single translation unit
+> +     - ARM64, X86_64
+> +     - 8192
+> +     - As stated in Section "11.2 Implementation limits" of CPP_MANUAL the only limit is available memory, but an arbitrary threshold is established to avoid unchecked growth.
+> +
+>  
+>  Implementation-Defined Behaviors
+>  ________________________________
+> -- 
+> 2.43.0
+> 
 
