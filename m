@@ -2,44 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5AB606A31D
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:04:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9708D606A31D
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:11:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xen.org header.i=@xen.org header.a=rsa-sha256 header.s=20200302mail header.b=Xd6XLMai
-Received: from list by lists.xenproject.org with outflank-mailman.1531841.1714454 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pDfnuLRt
+Received: from list by lists.xenproject.org with outflank-mailman.1532319.1714520 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdRGT-0008K5-Df; Tue, 15 Dec 2026 12:04:17 +0000
+	id 1xdRNQ-00037s-2p; Tue, 15 Dec 2026 12:11:28 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1531841.1714454; Tue, 15 Dec 2026 12:04:16 +0000
+Received: by outflank-mailman (output) from mailman id 1532319.1714520; Tue, 15 Dec 2026 12:11:28 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdRGQ-0008CW-Vt; Tue, 15 Dec 2026 12:04:15 +0000
-Received: by outflank-mailman (input) for mailman id 1531841;
- Tue, 15 Dec 2026 12:04:01 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xdRNP-00037h-Vx; Tue, 15 Dec 2026 12:11:27 +0000
+Received: by outflank-mailman (input) for mailman id 1532319;
+ Tue, 15 Dec 2026 12:11:27 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <security@xen.org>)
- id 1xdRG9-0005Az-9h; Tue, 15 Dec 2026 12:03:57 +0000
+ (envelope-from <haseebashraf091@gmail.com>) id 1xdRNO-00036E-To
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 12:11:27 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdRG8-000TTJ-GY; Tue, 15 Dec 2026 13:03:56 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xdRNO-000ztw-AA
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 13:11:26 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <security@xen.org>)
- id 6b212ca4-8faa-0a2a0a5109dd-0a2a4504e1a6-44
- for <multiple-recipients>; Tue, 15 Dec 2026 13:03:56 +0100
-Received: from [104.130.215.37] (helo=mail.xenproject.org)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <security@xen.org>)
- id 6b212cab-b57f-0a2a45040019-6882d725b914-3
- for <multiple-recipients>; Tue, 15 Dec 2026 13:03:56 +0100
-Received: from xenbits.xenproject.org ([104.239.192.120])
- by mail.xenproject.org with esmtp (Exim 4.98.2)
- (envelope-from <security@xen.org>) id 1xdRG5-0000000GZMd-0OO1;
- Tue, 15 Dec 2026 12:03:53 +0000
-Received: from andrewcoop by xenbits.xenproject.org with local (Exim 4.98.2)
- (envelope-from <security@xen.org>) id 1xdRG5-0000000Cimw-0EBK;
- Tue, 15 Dec 2026 12:03:53 +0000
+ (envelope-from <haseebashraf091@gmail.com>)
+ id 6b212e64-bab6-0a2a0a5309dd-0a2a4505b580-36
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 13:11:26 +0100
+Received: from [209.85.221.51] (helo=mail-wr1-f51.google.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <haseebashraf091@gmail.com>)
+ id 6b212e6e-4cb1-0a2a45050019-d155dd33c005-3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 13:11:26 +0100
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-4cf418d85bbso422987f8f.2
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 04:11:26 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([39.36.64.209])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e95edc6b55sm3244554f8f.37.2026.12.15.04.11.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 04:11:24 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -48,252 +50,581 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20200302mail header.d=xen.org header.i="@xen.org" header.h="Date:Message-Id:Subject:CC:From:To:MIME-Version:Content-Transfer-Encoding:Content-Type"
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=xen.org;
-	s=20200302mail; h=Date:Message-Id:Subject:CC:From:To:MIME-Version:
-	Content-Transfer-Encoding:Content-Type;
-	bh=0gYm0tI3S0Xij1fDcCEZJRWE9JHOHHGXleD/7jgD3is=; b=Xd6XLMaiMNWJdxN79ZrNaH7Cey
-	5m9VP4Gya0BFswwvkvcVSUDS2EsE53VTHSrQcxnEN6NfKzu9PPFQtgiWZf9KEbSn26b0hj/wVukCv
-	9Ht69+mOW0SfpAK5BxFL5bPgwepNv8vEGOaSDDIxjE2kFg0xEIUP2sLWqrL1fuuz6jKs=;
-Content-Type: multipart/mixed; boundary="=separator"; charset="utf-8"
-Content-Transfer-Encoding: binary
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797336686; x=1797941486; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LshkuQA7YJD9nNNOcPIWZ1dOL4sVNvFNhoKz+85YEFs=;
+        b=pDfnuLRtjv4oQKsfsa/XikmmxiXbHI8mPsCpTibWeLyzeB8in+KUbf3CQ4Izc4nyPs
+         FNULsmvXSO6/xMogoEW90kxAhzu2QQWYyaLOr3WZiNNcAHeNlnJQOHZQWVaexu9zwE20
+         q1TGWKDVWWFayEcgQY3Al0fJq7Nh8ntq3swnPTPZ0r10paK1RQsHFu2Bdn134+wMg6EU
+         KWf2K0aDqixFhN+h/eYr8Esfw6uCa9JeFNF1XX/OcAbid/Ax+ygT+WApk2UYX1EM+AqP
+         vSYg/j862HlGy265d0zoKK4Y2vZesz9GFOBtIXPmjZbHyVdsL1Q1+zYhU4gzO+kLwr0f
+         M+sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797336686; x=1797941486;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LshkuQA7YJD9nNNOcPIWZ1dOL4sVNvFNhoKz+85YEFs=;
+        b=ocKd7npl44OGw+HXWlLiy/s9QgJwR9WLczJ9abVW/Z5cHT+Iw7pKrJImEXKtTuyhpD
+         v0qKXyO5gwGNFWR9UiKx26ThASQf71uvt4sTtt+wZ0LbvVsH8chSMPYeYUDlDAkqPCn9
+         EcHn1se36fZoNkfrgI2eKT2XkTT7azV64DGGnyvL9OqlTUbqRLxZfBdzZHsyxExe4zQF
+         N3edkOHONAG8YHwe8Ii7C+fTvxkR4URWhe85NBRrBH9QvsZJp1wTtgamTnh5SbUQSPUH
+         zOAml+5XT9MQqM/JIEaUJucQLCoSIm3qKWHJpAPt6UTXXVIBFvkRxppqkUm6Ay1NodVh
+         JXlw==
+X-Gm-Message-State: AB4q+uFs+8u9gv+IIypmJaj30rJ2StyzfQZRTTo35iP7f2QT56SMjUSU
+	je8qtkJH9Sz/qIg5Yjd82TYzCRk6pfOVWaM1PQ6UAgPYJeBMlKFgBsxZ+PPZ3Q==
+X-Gm-Gg: AZFdTZc9tkc1COjIxpcWo3O5lNylwYeAszK7PawmcWOzizSTDxQIaBZ98iAR+4ABrLR
+	AEYgtQ/c1/HhJ1BSEmAvRkrKnFxLHjUxkjky6FmY9lsXh/InIB76UsBe8ybYlHTrrlJqjbtYn1X
+	B7bU4bf/tYOMlWXDsrOWbkkvKhqf1xJehhDrDmFvR4cI7zrcCgynYRXQEUTcxdFvDZyUZupfhTX
+	cQB1Q8iPU/WK2wjYPbuAD6ZNthovZixJWjKCKLPbKbCWVtukI/IUsowZYgU4Yg70lpBsexo6eFu
+	GndEAEA9TY3rXh+YSmiS0VFq2C+n5NUqH1+E9YGI/3GoCnQB1JI/XV8cv7qrlGa98+9dkXzvwH5
+	h+e5hIv6C+GnfOKeGsQwu2XsDMsd9eFt2ge9nZBUJZ7l5NNUnWuMFB6kLM+A+py+7KWxBQbPxFT
+	6/00zhgB1YbjcxmV9JAggXxJjfgXufBmczggQVJzy1Pp6s0pjoT41FjMcSVY0NhuphtXYVSNUBN
+	BmSCEDrhJSLHPA3kABYbYRzfCNRRYZT+Dvnl0z2IqPCLwR2pRIU6dPBezJfcluw/Y9MtL+TqWR/
+	Tvi6g8o1yPokCc9l9KPHxKrSg8SH2Ui+Sl8ia34E6kcNYeIsjt2TI+r3zpof1snU6s/sz6QOc3t
+	JgD2ZvgHLgUc4mED4pOW9FW2nfmGoNYZzDbq8rd8vxmTTAw==
+X-Received: by 2002:a05:6000:178a:b0:4bc:9b4e:62a0 with SMTP id ffacd0b85a97d-4e9240c7e5bmr3814206f8f.32.1797336685288;
+        Tue, 15 Dec 2026 04:11:25 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: haseeb.ashraf@siemens.com,
+	sstabellini@kernel.org,
+	julien@xen.org,
+	bertrand.marquis@arm.com,
+	michal.orzel@amd.com,
+	Volodymyr_Babchuk@epam.com,
+	andrew.cooper3@citrix.com,
+	anthony.perard@vates.tech,
+	jbeulich@suse.com,
+	roger@xenproject.org,
+	oleksii.kurochko@gmail.com,
+	community.manager@xenproject.org,
+	dpsmith@apertussolutions.com
+Subject: [XEN][PATCH v7 1/2] xen/memory: add XENMEM_remove_from_physmap_batch
+Date: Tue, 15 Dec 2026 17:11:12 +0500
+Message-ID: <97423e5278c6418e7759ddf7f111808c12db5f8c.1797310505.git.haseeb.ashraf@siemens.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797310505.git.haseeb.ashraf@siemens.com>
+References: <cover.1797310505.git.haseeb.ashraf@siemens.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: MIME-tools 5.515 (Entity 5.515)
-To: xen-announce@lists.xen.org, xen-devel@lists.xen.org,
- xen-users@lists.xen.org, oss-security@lists.openwall.com
-From: Xen.org security team <security@xen.org>
-CC: Xen.org security team <security-team-members@xen.org>
-Subject: Xen Security Advisory 541 v2 (CVE-2026-142562) - Arm: incorrect
- unmap of grants
-Message-Id: <E1xdRG5-0000000Cimw-0EBK@xenbits.xenproject.org>
-Date: Tue, 15 Dec 2026 12:03:53 +0000
-X-purgate-ID: tlsNG-ebf023/1797336236-C24CBB50-48023E4E/0/0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-c201ff/1797336686-243112A1-B8AFFFE6/0/0
 X-purgate-type: clean
-X-purgate-size: 11442
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+X-purgate-size: 18191
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=separator
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA256
+Removing guest pages one per hypercall costs a p2m lock round trip and a
+TLB invalidation per page. This is expensive when Xen runs under another
+hypervisor, where invalidations trap, and it prevents use of range TLBI.
 
-           Xen Security Advisory CVE-2026-142562 / XSA-541
-                              version 2
+Add XENMEM_remove_from_physmap_batch to remove several pages from a
+domain with one hypercall. Each entry receives the result of
+XENMEM_remove_from_physmap. As with XENMEM_add_to_physmap_batch, errors
+are reported per entry in errs[] and the operation is not transactional,
+so -EFAULT can follow removals that completed. Entries are staged in
+chunks of up to 256, and the hypercall can be preempted between chunks.
 
-                    Arm: incorrect unmap of grants
+On Arm, each chunk is looked up, referenced and unmapped under one p2m
+write lock; a missing or duplicate GFN gives -ENOENT. The range from the
+lowest to the highest removed GFN is then invalidated with one call of
+the range helper. A chunk thus costs one stage-1 invalidation and, with
+FEAT_TLBIRANGE, at most four range operations. Without that feature the
+helper uses one IPA TLBI per page below 512 pages, and a full-VMID
+flush beyond that and on Arm32. The page references are dropped after
+the invalidation. p2m_get_page_from_gfn() gets a variant for callers
+holding the p2m lock.
 
-UPDATES IN VERSION 2
-====================
+The interface includes a zero-required padding field. Architectures that
+do not select HAS_PHYSMAP_REMOVE_BATCH return -EOPNOTSUPP; older
+hypervisors return -ENOSYS. The XSM check matches single-page removal.
 
-Public release.
+Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+---
+Changes in v7:
+- Invalidate the range from the lowest to the highest removed GFN with
+  one call of the range helper, instead of one call per run of GFNs
+  (Stefano Stabellini).
+- Add a zero-required padding field to the interface (Stefano
+  Stabellini).
+- State in CHANGELOG.md that Arm with an MPU returns -EOPNOTSUPP
+  (Stefano Stabellini).
 
-ISSUE DESCRIPTION
-=================
+Changes in v6:
+- Combine the Arm helper and the hypercall in one patch (Stefano
+  Stabellini).
+- Hold the p2m write lock across lookup, reference and removal (Jan
+  Beulich). Use the same gfn_t conversion for removal and invalidation
+  and avoid runs across gfn_t wraparound (Stefano Stabellini).
+- Return -EOPNOTSUPP where the hypercall is not implemented, including
+  compat guests (Jan Beulich). Use a pointer to const, xvfree() and a
+  single unlock path.
+- Document that entries remove the mappings present when processed and
+  chunks are not atomic; move the next free subop number to 30.
 
-On Arm, Xen does not check that the address given to
-GNTTABOP_unmap_grant_ref is where the grant is mapped.  This allows a
-domain to keep a granted page mapped in its second stage translation
-after the grant has been released.
+New in v5.
 
-No reference to the page is held for such a left-over mapping, so the
-page can be freed and re-used while the domain still has access to it.
+ CHANGELOG.md                 |    4 +
+ xen/arch/arm/Kconfig         |    1 
+ xen/arch/arm/p2m.c           |   93 +++++++++++++++++++++++++++---
+ xen/common/Kconfig           |    3 +
+ xen/common/compat/memory.c   |    4 +
+ xen/common/memory.c          |  130 ++++++++++++++++++++++++++++++++++++++++++
+ xen/include/public/memory.h  |   46 +++++++++++++++
+ xen/include/xen/p2m-common.h |   20 ++++++
+ 8 files changed, 290 insertions(+), 11 deletions(-)
 
-IMPACT
-======
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 110925bc74..e161b9c549 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -25,6 +25,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+ ### Added
+  - On Arm:
+    - R-Car Gen5 PCI host controller support.
++   - XENMEM_remove_from_physmap_batch, which removes several pages from the
++     physical address space of a domain with one hypercall, instead of one
++     hypercall per page. Arm with an MPU and other architectures return
++     -EOPNOTSUPP for it.
+ 
+ ### Removed
+  - On Arm:
+diff --git a/xen/arch/arm/Kconfig b/xen/arch/arm/Kconfig
+index 9b744e5012..11da9d6a56 100644
+--- a/xen/arch/arm/Kconfig
++++ b/xen/arch/arm/Kconfig
+@@ -89,6 +89,7 @@ config MMU
+ 	bool "MMU"
+ 	select ARCH_PAGING_MEMPOOL
+ 	select HAS_LLC_COLORING if !NUMA && ARM_64
++	select HAS_PHYSMAP_REMOVE_BATCH
+ 	select HAS_PMAP
+ 	select HAS_VMAP
+ 	select HAS_PASSTHROUGH
+diff --git a/xen/arch/arm/p2m.c b/xen/arch/arm/p2m.c
+index a39351ede9..839c3bb529 100644
+--- a/xen/arch/arm/p2m.c
++++ b/xen/arch/arm/p2m.c
+@@ -50,25 +50,24 @@ mfn_t p2m_lookup(struct domain *d, gfn_t gfn, p2m_type_t *t)
+     return mfn;
+ }
+ 
+-struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+-                                        p2m_type_t *t)
++/*
++ * Get a reference on the page mapped at @gfn, if it is RAM. The caller must
++ * hold the p2m lock, for reading or for writing.
++ */
++static struct page_info *p2m_get_page_from_gfn_locked(
++    struct domain *d, struct p2m_domain *p2m, gfn_t gfn, p2m_type_t *t)
+ {
+-    struct p2m_domain *p2m = p2m_get_hostp2m(d);
+     struct page_info *page;
+     p2m_type_t p2mt;
+     mfn_t mfn;
+ 
+-    p2m_read_lock(p2m);
+     mfn = p2m_get_entry(p2m, gfn, &p2mt, NULL, NULL, NULL);
+ 
+     if ( t )
+         *t = p2mt;
+ 
+     if ( !p2m_is_any_ram(p2mt) || !mfn_valid(mfn) )
+-    {
+-        p2m_read_unlock(p2m);
+         return NULL;
+-    }
+ 
+     page = mfn_to_page(mfn);
+ 
+@@ -80,8 +79,6 @@ struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+     {
+         const struct domain *fdom = page_get_owner_and_reference(page);
+ 
+-        p2m_read_unlock(p2m);
+-
+         if ( fdom )
+         {
+             if ( fdom != d )
+@@ -92,9 +89,20 @@ struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+         return NULL;
+     }
+ 
++    return get_page(page, d) ? page : NULL;
++}
++
++struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
++                                        p2m_type_t *t)
++{
++    struct p2m_domain *p2m = p2m_get_hostp2m(d);
++    struct page_info *page;
++
++    p2m_read_lock(p2m);
++    page = p2m_get_page_from_gfn_locked(d, p2m, gfn, t);
+     p2m_read_unlock(p2m);
+ 
+-    return get_page(page, d) ? page : NULL;
++    return page;
+ }
+ 
+ int guest_physmap_mark_populate_on_demand(struct domain *d,
+@@ -181,6 +189,71 @@ static inline int p2m_remove_mapping(struct domain *d,
+     return rc;
+ }
+ 
++#ifdef CONFIG_HAS_PHYSMAP_REMOVE_BATCH
++void guest_physmap_remove_page_batch(struct domain *d,
++                                     const xen_pfn_t *gpfns,
++                                     struct page_info **pages,
++                                     int *errs,
++                                     unsigned int count)
++{
++    struct p2m_domain *p2m = p2m_get_hostp2m(d);
++    gfn_t lowest = INVALID_GFN, highest = _gfn(0);
++    unsigned int i;
++
++    p2m_write_lock(p2m);
++
++    /* A flush that is still pending covers more than this batch. */
++    p2m_tlb_flush_sync(p2m);
++
++    /*
++     * Look the page up and remove its mapping without dropping the p2m lock,
++     * so that the mapping cannot change in between. The reference keeps the
++     * page from being freed until the TLBs have been invalidated.
++     * __p2m_set_entry() only sets p2m->need_flush for a removed entry.
++     */
++    for ( i = 0; i < count; i++ )
++    {
++        pages[i] = p2m_get_page_from_gfn_locked(d, p2m, _gfn(gpfns[i]), NULL);
++        if ( !pages[i] )
++        {
++            errs[i] = -ENOENT;
++            continue;
++        }
++
++        errs[i] = p2m_set_entry(p2m, _gfn(gpfns[i]), 1, INVALID_MFN,
++                                p2m_invalid, p2m_access_rwx);
++
++        /* The entry may have changed, even if its removal failed. */
++        lowest = gfn_min(lowest, _gfn(gpfns[i]));
++        highest = gfn_max(highest, _gfn(gpfns[i]));
++    }
++
++    /*
++     * Invalidate with one call the range from the lowest to the highest GFN
++     * that may have changed, which are those that had a page. The GFNs in
++     * between are invalidated too, which is harmless. The range helper
++     * selects the method: range TLBI with FEAT_TLBIRANGE, one IPA TLBI per
++     * page below TLBI_MAX_PAGE_OPS pages without it, and a full-VMID flush
++     * beyond these limits and on Arm32.
++     */
++    if ( p2m->need_flush )
++    {
++        ASSERT(gfn_x(lowest) <= gfn_x(highest));
++
++        p2m_force_tlb_flush_range_sync(p2m, gfn_to_gaddr(lowest),
++                                       gfn_x(highest) - gfn_x(lowest) + 1);
++        p2m->need_flush = false;
++    }
++
++    p2m_write_unlock(p2m);
++
++    /* The TLBs are invalidated and the lock is dropped, the pages may go. */
++    for ( i = 0; i < count; i++ )
++        if ( pages[i] )
++            put_page(pages[i]);
++}
++#endif /* CONFIG_HAS_PHYSMAP_REMOVE_BATCH */
++
+ int map_regions_p2mt(struct domain *d,
+                      gfn_t gfn,
+                      unsigned long nr,
+diff --git a/xen/common/Kconfig b/xen/common/Kconfig
+index 7707048032..4abc11edf5 100644
+--- a/xen/common/Kconfig
++++ b/xen/common/Kconfig
+@@ -161,6 +161,9 @@ config HAS_KEXEC
+ config HAS_LLC_COLORING
+ 	bool
+ 
++config HAS_PHYSMAP_REMOVE_BATCH
++	bool
++
+ config HAS_PIRQ
+ 	bool
+ 
+diff --git a/xen/common/compat/memory.c b/xen/common/compat/memory.c
+index aff7934549..1461c42df8 100644
+--- a/xen/common/compat/memory.c
++++ b/xen/common/compat/memory.c
+@@ -344,6 +344,10 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+             break;
+         }
+ 
++        case XENMEM_remove_from_physmap_batch:
++            /* Not available to 32-bit guests. */
++            return -EOPNOTSUPP;
++
+         case XENMEM_access_op:
+             if ( copy_from_guest(&cmp.mao, arg, 1) )
+                 return -EFAULT;
+diff --git a/xen/common/memory.c b/xen/common/memory.c
+index 8f4561cd2d..671c791a3d 100644
+--- a/xen/common/memory.c
++++ b/xen/common/memory.c
+@@ -1160,6 +1160,92 @@ static int xenmem_add_to_physmap_batch(struct domain *d,
+     return 0;
+ }
+ 
++#ifdef CONFIG_HAS_PHYSMAP_REMOVE_BATCH
++/*
++ * Number of entries processed under one p2m write lock.
++ * Entries are staged in per hypercall buffers because the guest handles
++ * cannot be accessed with the p2m lock held: the target may be the caller.
++ * The buffers stay within PAGE_SIZE so that they come from the xmalloc pool:
++ * a vmalloc area is unmapped, and flushed from the TLBs, when it is freed.
++ */
++#define XENMEM_RFPB_CHUNK 256U
++
++static int xenmem_remove_from_physmap_batch(
++    struct domain *d, const struct xen_remove_from_physmap_batch *xrfpb,
++    unsigned int extent)
++{
++    struct page_info **pages = NULL;
++    xen_pfn_t *gpfns = NULL;
++    int *errs = NULL;
++    unsigned int chunk;
++    int rc = 0;
++
++    BUILD_BUG_ON(XENMEM_RFPB_CHUNK * sizeof(*pages) > PAGE_SIZE);
++    BUILD_BUG_ON(XENMEM_RFPB_CHUNK * sizeof(*gpfns) > PAGE_SIZE);
++    BUILD_BUG_ON(XENMEM_RFPB_CHUNK * sizeof(*errs) > PAGE_SIZE);
++
++    if ( unlikely(xrfpb->size < extent) )
++        return -EILSEQ;
++
++    if ( unlikely(xrfpb->size == extent) )
++        return extent ? -EILSEQ : 0;
++
++    if ( !guest_handle_subrange_okay(xrfpb->gpfns, extent, xrfpb->size - 1) ||
++         !guest_handle_subrange_okay(xrfpb->errs, extent, xrfpb->size - 1) )
++        return -EFAULT;
++
++    chunk = min_t(unsigned int, xrfpb->size - extent, XENMEM_RFPB_CHUNK);
++
++    pages = xvmalloc_array(struct page_info *, chunk);
++    gpfns = xvmalloc_array(xen_pfn_t, chunk);
++    errs = xvmalloc_array(int, chunk);
++    if ( !pages || !gpfns || !errs )
++    {
++        rc = -ENOMEM;
++        goto out;
++    }
++
++    while ( xrfpb->size > extent )
++    {
++        unsigned int n = min_t(unsigned int, xrfpb->size - extent, chunk);
++
++        if ( __copy_from_guest_offset(gpfns, xrfpb->gpfns, extent, n) )
++        {
++            rc = -EFAULT;
++            goto out;
++        }
++
++        /*
++         * The pages are looked up, their mappings removed and the TLBs
++         * invalidated with the p2m locked, see the helper.
++         */
++        guest_physmap_remove_page_batch(d, gpfns, pages, errs, n);
++
++        if ( __copy_to_guest_offset(xrfpb->errs, extent, errs, n) )
++        {
++            rc = -EFAULT;
++            goto out;
++        }
++
++        extent += n;
++
++        /* Ask for a continuation if there is more work to do. */
++        if ( xrfpb->size > extent && hypercall_preempt_check() )
++        {
++            rc = extent;
++            goto out;
++        }
++    }
++
++ out:
++    xvfree(errs);
++    xvfree(gpfns);
++    xvfree(pages);
++
++    return rc;
++}
++#endif /* CONFIG_HAS_PHYSMAP_REMOVE_BATCH */
++
+ static int construct_memop_from_reservation(
+                const struct xen_memory_reservation *r,
+                struct memop_args *a)
+@@ -1800,6 +1886,50 @@ long do_memory_op(unsigned long cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+         break;
+     }
+ 
++#ifdef CONFIG_HAS_PHYSMAP_REMOVE_BATCH
++    case XENMEM_remove_from_physmap_batch:
++    {
++        struct xen_remove_from_physmap_batch xrfpb;
++
++        BUILD_BUG_ON((typeof(xrfpb.size))-1 >
++                     (UINT_MAX >> MEMOP_EXTENT_SHIFT));
++
++        /* Check for malicious or buggy input. */
++        if ( start_extent != (typeof(xrfpb.size))start_extent )
++            return -EDOM;
++
++        if ( copy_from_guest(&xrfpb, arg, 1) )
++            return -EFAULT;
++
++        if ( xrfpb.pad )
++            return -EINVAL;
++
++        d = rcu_lock_domain_by_any_id(xrfpb.domid);
++        if ( !d )
++            return -ESRCH;
++
++        rc = paging_mode_translate(d)
++             ? xsm_remove_from_physmap(XSM_TARGET, curr_d, d)
++             : -EACCES;
++        if ( !rc )
++            rc = xenmem_remove_from_physmap_batch(d, &xrfpb, start_extent);
++        else
++            ASSERT(rc < 0);
++
++        rcu_unlock_domain(d);
++
++        if ( rc > 0 )
++            rc = hypercall_create_continuation(
++                    __HYPERVISOR_memory_op, "lh",
++                    op | (rc << MEMOP_EXTENT_SHIFT), arg);
++
++        return rc;
++    }
++#else
++    case XENMEM_remove_from_physmap_batch:
++        return -EOPNOTSUPP;
++#endif /* CONFIG_HAS_PHYSMAP_REMOVE_BATCH */
++
+     case XENMEM_access_op:
+         rc = mem_access_memop(cmd, guest_handle_cast(arg, xen_mem_access_op_t));
+         break;
+diff --git a/xen/include/public/memory.h b/xen/include/public/memory.h
+index bd9fc37b52..37ccf08876 100644
+--- a/xen/include/public/memory.h
++++ b/xen/include/public/memory.h
+@@ -302,6 +302,50 @@ struct xen_remove_from_physmap {
+ typedef struct xen_remove_from_physmap xen_remove_from_physmap_t;
+ DEFINE_XEN_GUEST_HANDLE(xen_remove_from_physmap_t);
+ 
++/*
++ * A batched version of XENMEM_remove_from_physmap: remove several pages from
++ * the guest physical address space of a domain with a single hypercall.
++ * Each entry gets the result XENMEM_remove_from_physmap would have returned.
++ *
++ * The entries are processed in order, a chunk at a time. A chunk is processed
++ * with the p2m of the domain locked, so each entry removes the mapping that
++ * is present at its GPFN when the entry is processed. The interface carries
++ * GPFNs only, it does not check that a mapping is the one the caller saw
++ * earlier, and the chunks are not processed atomically with respect to other
++ * changes of the p2m.
++ *
++ * The return value is 0 if the list was processed, and then errs[] holds the
++ * per entry results, or a negative error. -EOPNOTSUPP is returned where the
++ * operation is not implemented, and callers can fall back to
++ * XENMEM_remove_from_physmap. A hypervisor that predates the operation
++ * returns -ENOSYS, so callers should handle both.
++ * Processing is not transactional: a negative return may follow completed
++ * removals, including a chunk whose result copy failed.
++ *
++ * arg == addr of xen_remove_from_physmap_batch_t.
++ */
++#define XENMEM_remove_from_physmap_batch 29
++struct xen_remove_from_physmap_batch {
++    /* IN */
++    /* Which domain to change the mapping for. */
++    domid_t domid;
++
++    /* Number of pages to unmap. */
++    uint16_t size;
++
++    /* Must be zero. */
++    uint32_t pad;
++
++    /* GPFNs of the current mappings of the pages. */
++    XEN_GUEST_HANDLE(xen_pfn_t) gpfns;
++
++    /* OUT */
++    /* Per entry error code, 0 on success. */
++    XEN_GUEST_HANDLE(int) errs;
++};
++typedef struct xen_remove_from_physmap_batch xen_remove_from_physmap_batch_t;
++DEFINE_XEN_GUEST_HANDLE(xen_remove_from_physmap_batch_t);
++
+ /*** REMOVED ***/
+ /*#define XENMEM_translate_gpfn_list  8*/
+ 
+@@ -740,7 +784,7 @@ struct xen_vnuma_topology_info {
+ typedef struct xen_vnuma_topology_info xen_vnuma_topology_info_t;
+ DEFINE_XEN_GUEST_HANDLE(xen_vnuma_topology_info_t);
+ 
+-/* Next available subop number is 29 */
++/* Next available subop number is 30 */
+ 
+ #endif /* __XEN_PUBLIC_MEMORY_H__ */
+ 
+diff --git a/xen/include/xen/p2m-common.h b/xen/include/xen/p2m-common.h
+index 0eb0619912..6fab762554 100644
+--- a/xen/include/xen/p2m-common.h
++++ b/xen/include/xen/p2m-common.h
+@@ -12,6 +12,26 @@ int __must_check
+ guest_physmap_remove_page(struct domain *d, gfn_t gfn, mfn_t mfn,
+                           unsigned int page_order);
+ 
++#ifdef CONFIG_HAS_PHYSMAP_REMOVE_BATCH
++struct page_info;
++
++/*
++ * Remove a batch of pages from a domain's p2m table.
++ *
++ * gpfns[] lists the frames. For each of them, in order, the page that is
++ * mapped there is looked up and its mapping removed, with the p2m write lock
++ * held all along. errs[] receives a result per entry, -ENOENT if there is no
++ * page. The TLBs are invalidated before the lock is dropped. pages[] is
++ * scratch space for count entries, it holds the references taken on the pages
++ * until they are dropped, after the invalidation, before this returns.
++ */
++void guest_physmap_remove_page_batch(struct domain *d,
++                                     const xen_pfn_t *gpfns,
++                                     struct page_info **pages,
++                                     int *errs,
++                                     unsigned int count);
++#endif
++
+ /* Map MMIO regions in the p2m: start_gfn and nr describe the range in
+  *  * the guest physical address space to map, starting from the machine
+  *   * frame number mfn. */
+-- 
+2.43.0
 
-A domain can retain access to memory it's no longer supposed to access.
-This can lead to privilege escalation, Denial of Service (DoS) affecting
-the entire host, and information leaks.
-
-VULNERABLE SYSTEMS
-==================
-
-All Xen versions from 4.3 onwards are vulnerable.  Xen versions 4.2 and
-earlier are not vulnerable.
-
-Only Arm systems are vulnerable.  x86 systems are not vulnerable.
-
-MITIGATION
-==========
-
-There is no known mitigation.
-
-CREDITS
-=======
-
-This issue was discovered by Michal Orzel of AMD.
-
-RESOLUTION
-==========
-
-Applying the appropriate attached patch resolves this issue.
-
-Note that patches for released versions are generally prepared to
-apply to the stable branches, and may not apply cleanly to the most
-recent release tarball.  Downstreams are encouraged to update to the
-tip of the stable branch before applying these patches.
-
-xsa541.patch           xen-unstable - Xen 4.18.x
-xsa541-4.17.patch      Xen 4.17.x
-
-$ sha256sum xsa541*
-ae5b917a17fd9f5cf06858c4e7895c4eda408a870defc65b4f9300af0476b71c  xsa541.patch
-0e0be48254b45264eb74e7722ce46413466e9724a55b4c98fb3ebb84498da440  xsa541-4.17.patch
-$
-
-DEPLOYMENT DURING EMBARGO
-=========================
-
-Deployment of the patches and/or mitigations described above (or
-others which are substantially similar) is permitted during the
-embargo, even on public-facing systems with untrusted guest users and
-administrators.
-
-But: Distribution of updated software is prohibited (except to other
-members of the predisclosure list).
-
-Predisclosure list members who wish to deploy significantly different
-patches and/or mitigations, please contact the Xen Project Security
-Team.
-
-(Note: this during-embargo deployment notice is retained in
-post-embargo publicly released Xen Project advisories, even though it
-is then no longer applicable.  This is to enable the community to have
-oversight of the Xen Project Security Team's decisionmaking.)
-
-For more information about permissible uses of embargoed information,
-consult the Xen Project community's agreed Security Policy:
-  http://www.xenproject.org/security-policy.html
------BEGIN PGP SIGNATURE-----
-
-iQFABAEBCAAqFiEEI+MiLBRfRHX6gGCng/4UyVfoK9kFAmshLGsMHHBncEB4ZW4u
-b3JnAAoJEIP+FMlX6CvZjboH/2Milw52Dp3EX1t4KQLDQrOAI101sPkbZ6/eGUcZ
-JnixJqO5Qgg4kui59CtNzkTAmW89JvHF/QCK7NYmE5gHPBHqG9sMDBI7L8iRQOKA
-XVeZOvXWUPJxHV/6M5XTojzY3LVu+a2Oo0Mrs/3oQEOeD6k3zmLGRJTa9LQbZwCX
-ITnh7BZyKbttwfU4dhCrHkBE6We4V0/IQnNrzsWwZWuEaQNuYdYEsoZzeXNQrrO4
-rsCpiLn/YMhltoMgmg3CJ0+quLAq9CQqXtFYGrfqbNHvovycgdE5bbtG6UaeE1rP
-4Yae43fC9rHZErm/cQMg14IJ5tjTx+ONLR01IdJ4rFLnLag=
-=K2fn
------END PGP SIGNATURE-----
-
---=separator
-Content-Type: application/octet-stream; name="xsa541.patch"
-Content-Disposition: attachment; filename="xsa541.patch"
-Content-Transfer-Encoding: base64
-
-RnJvbTogTWljaGFsIE9yemVsIDxtaWNoYWwub3J6ZWxAYW1kLmNvbT4KRGF0ZTogVGh1LCAzIERl
-YyAyMDI2IDEyOjExOjI3ICswMTAwClN1YmplY3Q6IFtQQVRDSF0geGVuL2FybTogUHJvcGVybHkg
-dmFsaWRhdGUgdGhlIGdmbiBpbgogcmVwbGFjZV9ncmFudF9ob3N0X21hcHBpbmcoKQpNSU1FLVZl
-cnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVu
-dC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdAoKVW5saWtlIHg4Niwgb24gQXJtIHdlIGRvbid0IGNo
-ZWNrIHRoZSBnZm4gcHJvdmlkZWQgYnkgdGhlIGd1ZXN0IGlmCml0IGNvbnRhaW5zIGEgZ3JhbnQg
-bWFwcGluZyBvciBub3QgYW5kIGlmIHRoZSBjb3JyZXNwb25kaW5nIG1mbiBlcXVhbHMgdGhlCmJh
-Y2tpbmcgbWZuLiBwMm1fcmVtb3ZlX21hcHBpbmcoKSBvbmx5IGNvbXBhcmVzIHRoZSBtZm4gY3Vy
-cmVudGx5IG1hcHBlZAp3aXRoIHRoZSBvbmUgcHJvdmlkZWQgaWYgdGhlIGdmbiBpcyBSQU0sIGdy
-YW50IG9yIGZvcmVpZ24gbWFwcGluZy4gSWYgdGhlCmdmbiBtYXBzIGFueXRoaW5nIGVsc2UgKGUu
-Zy4gZW1wdHkgb3IgTU1JTyksIHAybV9zZXRfZW50cnkoKSByZW1vdmVzIHRoZQptYXBwaW5nICh1
-bmxlc3MgZW1wdHkpIHdoaWNoIGlzIG5vdCB0aGUgYWN0dWFsIGdyYW50IG1hcHBpbmcuIFRoZSBn
-cmFudAp1bm1hcCBvcGVyYXRpb24gc3VjY2VlZHMsIFhlbiByZWxlYXNlcyB0aGUgZ3JhbnQgYW5k
-IGRyb3BzIHRoZSBwYWdlCnJlZmVyZW5jZSBidXQgdGhlIGdyYW50ZWUgaXMgc3RpbGwgYWJsZSB0
-byBhY2Nlc3MgdGhlIGdyYW50ZWQgcGFnZQphZnRlcndhcmRzIHRoYXQgY291bGQgYmUgcmUtdXNl
-ZCBieSBYZW4gb3IgYW5vdGhlciBkb21haW4uCgpBbHNvIGNoZWNrIHRoYXQgdGhlIHR5cGUgb2Yg
-dGhlIG1hcHBpbmcgKHJlYWQtb25seSB2cyByZWFkLXdyaXRlKSBtYXRjaGVzCnRoZSBvbmUgdGhl
-IGdyYW50IHdhcyBtYXBwZWQgd2l0aC4KClRoaXMgaXMgWFNBLTU0MSAvIENWRS0yMDI2LTE0MjU2
-Mi4KCkZpeGVzOiBjNjZhZjBlYTVkZDYgKCJ4ZW4vYXJtOiBpbXBsZW1lbnQgcGFnZSByZWZlcmVu
-Y2UgYW5kIGdudHRhYiBmdW5jdGlvbnMgbmVlZGVkIGJ5IGdyYW50X3RhYmxlLmMiKQpTaWduZWQt
-b2ZmLWJ5OiBNaWNoYWwgT3J6ZWwgPG1pY2hhbC5vcnplbEBhbWQuY29tPgpSZXZpZXdlZC1ieTog
-SnVsaWVuIEdyYWxsIDxqZ3JhbGxAYW1hem9uLmNvbT4KW0FkanVzdCB0byBhdm9pZCBpbnRyb2R1
-Y2luZyBYU0EtNTQzIHRvIEFSTV0KU2lnbmVkLW9mZi1ieTogUm9nZXIgUGF1IE1vbm7DqSA8cm9n
-ZXJAeGVucHJvamVjdC5vcmc+ClJldmlld2VkLWJ5OiBBbmRyZXcgQ29vcGVyIDxhbmRyZXcuY29v
-cGVyM0BjaXRyaXguY29tPgotLS0KIHhlbi9hcmNoL2FybS9tbS5jIHwgMjAgKysrKysrKysrKysr
-KysrKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCAxOSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0p
-CgpkaWZmIC0tZ2l0IGEveGVuL2FyY2gvYXJtL21tLmMgYi94ZW4vYXJjaC9hcm0vbW0uYwppbmRl
-eCA3NTFmMmY0MmZiLi42Y2M3YTg0NWRiIDEwMDY0NAotLS0gYS94ZW4vYXJjaC9hcm0vbW0uYwor
-KysgYi94ZW4vYXJjaC9hcm0vbW0uYwpAQCAtNDM5LDExICs0MzksMjkgQEAgaW50IHJlcGxhY2Vf
-Z3JhbnRfaG9zdF9tYXBwaW5nKHVpbnQ2NF90IGdwYWRkciwgbWZuX3QgZnJhbWUsCiAgICAgZ2Zu
-X3QgZ2ZuID0gZ2FkZHJfdG9fZ2ZuKGdwYWRkcik7CiAgICAgc3RydWN0IGRvbWFpbiAqZCA9IGN1
-cnJlbnQtPmRvbWFpbjsKICAgICBpbnQgcmM7CisgICAgbWZuX3Qgb2xkX21mbjsKKyAgICBwMm1f
-dHlwZV90IHR5cGUsIGV4cF90eXBlID0gKGZsYWdzICYgR05UTUFQX3JlYWRvbmx5KSA/IHAybV9n
-cmFudF9tYXBfcm8KKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICA6IHAybV9ncmFudF9tYXBfcnc7CisgICAgc3RydWN0IHAybV9kb21haW4g
-KnAybSA9IHAybV9nZXRfaG9zdHAybShkKTsKIAogICAgIGlmICggbmV3X2dwYWRkciAhPSAwIHx8
-IChmbGFncyAmIEdOVE1BUF9jb250YWluc19wdGUpICkKICAgICAgICAgcmV0dXJuIEdOVFNUX2dl
-bmVyYWxfZXJyb3I7CiAKLSAgICByYyA9IGd1ZXN0X3BoeXNtYXBfcmVtb3ZlX3BhZ2UoZCwgZ2Zu
-LCBmcmFtZSwgMCk7CisgICAgcDJtX3dyaXRlX2xvY2socDJtKTsKKworICAgIG9sZF9tZm4gPSBw
-Mm1fZ2V0X2VudHJ5KHAybSwgZ2ZuLCAmdHlwZSwgTlVMTCwgTlVMTCwgTlVMTCk7CisgICAgaWYg
-KCB0eXBlICE9IGV4cF90eXBlIHx8ICFtZm5fZXEob2xkX21mbiwgZnJhbWUpICkKKyAgICB7Cisg
-ICAgICAgIHAybV93cml0ZV91bmxvY2socDJtKTsKKyAgICAgICAgZ2RwcmludGsoWEVOTE9HX1dB
-Uk5JTkcsCisgICAgICAgICAgICAgICAgICJPbGQgbWFwcGluZyBpbnZhbGlkICh0eXBlICVkLCBt
-Zm4gJSJQUklfbWZuIiwgZnJhbWUgJSJQUklfbWZuIilcbiIsCisgICAgICAgICAgICAgICAgIHR5
-cGUsIG1mbl94KG9sZF9tZm4pLCBtZm5feChmcmFtZSkpOworICAgICAgICByZXR1cm4gR05UU1Rf
-Z2VuZXJhbF9lcnJvcjsKKyAgICB9CisKKyAgICByYyA9IHAybV9zZXRfZW50cnkocDJtLCBnZm4s
-IDEsIElOVkFMSURfTUZOLCBwMm1faW52YWxpZCwgcDJtX2FjY2Vzc19yd3gpOworCisgICAgcDJt
-X3dyaXRlX3VubG9jayhwMm0pOwogCiAgICAgcmV0dXJuIHJjID8gR05UU1RfZ2VuZXJhbF9lcnJv
-ciA6IEdOVFNUX29rYXk7CiB9Ci0tIAoyLjQ3LjMKCg==
-
---=separator
-Content-Type: application/octet-stream; name="xsa541-4.17.patch"
-Content-Disposition: attachment; filename="xsa541-4.17.patch"
-Content-Transfer-Encoding: base64
-
-RnJvbTogTWljaGFsIE9yemVsIDxtaWNoYWwub3J6ZWxAYW1kLmNvbT4KRGF0ZTogVGh1LCAzIERl
-YyAyMDI2IDEyOjExOjI3ICswMTAwClN1YmplY3Q6IFtQQVRDSF0geGVuL2FybTogUHJvcGVybHkg
-dmFsaWRhdGUgdGhlIGdmbiBpbgogcmVwbGFjZV9ncmFudF9ob3N0X21hcHBpbmcoKQpNSU1FLVZl
-cnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVu
-dC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdAoKVW5saWtlIHg4Niwgb24gQXJtIHdlIGRvbid0IGNo
-ZWNrIHRoZSBnZm4gcHJvdmlkZWQgYnkgdGhlIGd1ZXN0IGlmCml0IGNvbnRhaW5zIGEgZ3JhbnQg
-bWFwcGluZyBvciBub3QgYW5kIGlmIHRoZSBjb3JyZXNwb25kaW5nIG1mbiBlcXVhbHMgdGhlCmJh
-Y2tpbmcgbWZuLiBwMm1fcmVtb3ZlX21hcHBpbmcoKSBvbmx5IGNvbXBhcmVzIHRoZSBtZm4gY3Vy
-cmVudGx5IG1hcHBlZAp3aXRoIHRoZSBvbmUgcHJvdmlkZWQgaWYgdGhlIGdmbiBpcyBSQU0sIGdy
-YW50IG9yIGZvcmVpZ24gbWFwcGluZy4gSWYgdGhlCmdmbiBtYXBzIGFueXRoaW5nIGVsc2UgKGUu
-Zy4gZW1wdHkgb3IgTU1JTyksIHAybV9zZXRfZW50cnkoKSByZW1vdmVzIHRoZQptYXBwaW5nICh1
-bmxlc3MgZW1wdHkpIHdoaWNoIGlzIG5vdCB0aGUgYWN0dWFsIGdyYW50IG1hcHBpbmcuIFRoZSBn
-cmFudAp1bm1hcCBvcGVyYXRpb24gc3VjY2VlZHMsIFhlbiByZWxlYXNlcyB0aGUgZ3JhbnQgYW5k
-IGRyb3BzIHRoZSBwYWdlCnJlZmVyZW5jZSBidXQgdGhlIGdyYW50ZWUgaXMgc3RpbGwgYWJsZSB0
-byBhY2Nlc3MgdGhlIGdyYW50ZWQgcGFnZQphZnRlcndhcmRzIHRoYXQgY291bGQgYmUgcmUtdXNl
-ZCBieSBYZW4gb3IgYW5vdGhlciBkb21haW4uCgpBbHNvIGNoZWNrIHRoYXQgdGhlIHR5cGUgb2Yg
-dGhlIG1hcHBpbmcgKHJlYWQtb25seSB2cyByZWFkLXdyaXRlKSBtYXRjaGVzCnRoZSBvbmUgdGhl
-IGdyYW50IHdhcyBtYXBwZWQgd2l0aC4KClRoaXMgaXMgWFNBLTU0MSAvIENWRS0yMDI2LTE0MjU2
-Mi4KCkZpeGVzOiBjNjZhZjBlYTVkZDYgKCJ4ZW4vYXJtOiBpbXBsZW1lbnQgcGFnZSByZWZlcmVu
-Y2UgYW5kIGdudHRhYiBmdW5jdGlvbnMgbmVlZGVkIGJ5IGdyYW50X3RhYmxlLmMiKQpTaWduZWQt
-b2ZmLWJ5OiBNaWNoYWwgT3J6ZWwgPG1pY2hhbC5vcnplbEBhbWQuY29tPgpSZXZpZXdlZC1ieTog
-SnVsaWVuIEdyYWxsIDxqZ3JhbGxAYW1hem9uLmNvbT4KW0FkanVzdCB0byBhdm9pZCBpbnRyb2R1
-Y2luZyBYU0EtNTQzIHRvIEFSTV0KU2lnbmVkLW9mZi1ieTogUm9nZXIgUGF1IE1vbm7DqSA8cm9n
-ZXJAeGVucHJvamVjdC5vcmc+ClJldmlld2VkLWJ5OiBBbmRyZXcgQ29vcGVyIDxhbmRyZXcuY29v
-cGVyM0BjaXRyaXguY29tPgotLS0KIHhlbi9hcmNoL2FybS9tbS5jIHwgMjAgKysrKysrKysrKysr
-KysrKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCAxOSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0p
-CgpkaWZmIC0tZ2l0IGEveGVuL2FyY2gvYXJtL21tLmMgYi94ZW4vYXJjaC9hcm0vbW0uYwppbmRl
-eCA5MzMxM2Q1NWE4Li5lYWZkMWIyMWM0IDEwMDY0NAotLS0gYS94ZW4vYXJjaC9hcm0vbW0uYwor
-KysgYi94ZW4vYXJjaC9hcm0vbW0uYwpAQCAtMTU5NSwxMSArMTU5NSwyOSBAQCBpbnQgcmVwbGFj
-ZV9ncmFudF9ob3N0X21hcHBpbmcodW5zaWduZWQgbG9uZyBhZGRyLCBtZm5fdCBtZm4sCiAgICAg
-Z2ZuX3QgZ2ZuID0gZ2FkZHJfdG9fZ2ZuKGFkZHIpOwogICAgIHN0cnVjdCBkb21haW4gKmQgPSBj
-dXJyZW50LT5kb21haW47CiAgICAgaW50IHJjOworICAgIG1mbl90IG9sZF9tZm47CisgICAgcDJt
-X3R5cGVfdCB0eXBlLCBleHBfdHlwZSA9IChmbGFncyAmIEdOVE1BUF9yZWFkb25seSkgPyBwMm1f
-Z3JhbnRfbWFwX3JvCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgOiBwMm1fZ3JhbnRfbWFwX3J3OworICAgIHN0cnVjdCBwMm1fZG9tYWlu
-ICpwMm0gPSBwMm1fZ2V0X2hvc3RwMm0oZCk7CiAKICAgICBpZiAoIG5ld19hZGRyICE9IDAgfHwg
-KGZsYWdzICYgR05UTUFQX2NvbnRhaW5zX3B0ZSkgKQogICAgICAgICByZXR1cm4gR05UU1RfZ2Vu
-ZXJhbF9lcnJvcjsKIAotICAgIHJjID0gZ3Vlc3RfcGh5c21hcF9yZW1vdmVfcGFnZShkLCBnZm4s
-IG1mbiwgMCk7CisgICAgcDJtX3dyaXRlX2xvY2socDJtKTsKKworICAgIG9sZF9tZm4gPSBwMm1f
-Z2V0X2VudHJ5KHAybSwgZ2ZuLCAmdHlwZSwgTlVMTCwgTlVMTCwgTlVMTCk7CisgICAgaWYgKCB0
-eXBlICE9IGV4cF90eXBlIHx8ICFtZm5fZXEob2xkX21mbiwgbWZuKSApCisgICAgeworICAgICAg
-ICBwMm1fd3JpdGVfdW5sb2NrKHAybSk7CisgICAgICAgIGdkcHJpbnRrKFhFTkxPR19XQVJOSU5H
-LAorICAgICAgICAgICAgICAgICAiT2xkIG1hcHBpbmcgaW52YWxpZCAodHlwZSAlZCwgbWZuICUi
-UFJJX21mbiIsIGZyYW1lICUiUFJJX21mbiIpXG4iLAorICAgICAgICAgICAgICAgICB0eXBlLCBt
-Zm5feChvbGRfbWZuKSwgbWZuX3gobWZuKSk7CisgICAgICAgIHJldHVybiBHTlRTVF9nZW5lcmFs
-X2Vycm9yOworICAgIH0KKworICAgIHJjID0gcDJtX3NldF9lbnRyeShwMm0sIGdmbiwgMSwgSU5W
-QUxJRF9NRk4sIHAybV9pbnZhbGlkLCBwMm1fYWNjZXNzX3J3eCk7CisKKyAgICBwMm1fd3JpdGVf
-dW5sb2NrKHAybSk7CiAKICAgICByZXR1cm4gcmMgPyBHTlRTVF9nZW5lcmFsX2Vycm9yIDogR05U
-U1Rfb2theTsKIH0KLS0gCjIuNDcuMwoK
-
---=separator--
 
