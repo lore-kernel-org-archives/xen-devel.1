@@ -2,41 +2,40 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 438DA606A31D
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:44:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qw0OfO5l
-Received: from list by lists.xenproject.org with outflank-mailman.1531435.1713888 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBDA606A326
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:44:35 +0000 (UTC)
+Received: from list by lists.xenproject.org with outflank-mailman.1531437.1713895 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdNCn-0004sr-De; Tue, 15 Dec 2026 07:44:13 +0000
+	id 1xdNCw-00057J-JC; Tue, 15 Dec 2026 07:44:22 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1531435.1713888; Tue, 15 Dec 2026 07:44:13 +0000
+Received: by outflank-mailman (output) from mailman id 1531437.1713895; Tue, 15 Dec 2026 07:44:22 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdNCn-0004sk-A5; Tue, 15 Dec 2026 07:44:13 +0000
-Received: by outflank-mailman (input) for mailman id 1531435;
- Tue, 15 Dec 2026 07:44:11 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xdNCw-00057C-G1; Tue, 15 Dec 2026 07:44:22 +0000
+Received: by outflank-mailman (input) for mailman id 1531437;
+ Tue, 15 Dec 2026 07:44:21 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xdNCl-0004sd-8E
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 07:44:11 +0000
+ (envelope-from <nicola.vetrini@bugseng.com>) id 1xdNCv-00056f-6T
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 07:44:21 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdNCk-00E3YV-L4
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:44:10 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xdNCu-005A4M-JL
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:44:20 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b20efbc-bab6-0a2a0a5309dd-0a2a4505c98e-38
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:44:10 +0100
-Received: from [209.85.167.45] (helo=mail-lf1-f45.google.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b20efc9-4cb1-0a2a45050019-d155a72de8e9-3
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:44:09 +0100
-Received: by mail-lf1-f45.google.com with SMTP id
- 2adb3069b0e04-5c3a76cd7f5so259314e87.2
- for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 23:44:09 -0800 (PST)
+ (envelope-from <nicola.vetrini@bugseng.com>)
+ id 6b20efc9-2eae-0a2a0a5409dd-0a2a4503cb04-24
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:44:20 +0100
+Received: from [162.55.131.47] (helo=support.bugseng.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <nicola.vetrini@bugseng.com>)
+ id 6b20efd4-fae8-0a2a45030019-a237832fe536-3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:44:20 +0100
+Received: from support.bugseng.com (support.bugseng.com [162.55.131.47])
+ (Authenticated sender: nicola)
+ by support.bugseng.com (Postfix) with ESMTPA id 2FD024EE0151;
+ Tue, 15 Dec 2026 08:44:20 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,150 +44,105 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1797320649; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SY03+z943F4+pzxDFXco//h7GqRUAOOXcm5h5f0xysEr2np5vLdbSAeleP2E16bOrk
-         Js6ag85laUF6GsbamQIA3xo/esUhiTXZsq4tG2BWBpw/bf9ILxc4dNddEULEb58NARir
-         GjsJ07RpfpX7PE/CjDskWgPuV7eyX28WqgQ6e7v9Wv0Q1paO+MPxPFC+faJU1WhKTB8L
-         KX/vBlVbObau09Dnhm7VWk/zCm9rc5fHBfmCQD/HXDMDXQ7hH6iUBI8wJkDqvPzIYK+v
-         K9dxm2fEo4PJFyy4+MH8RKcXueDBxkRLWagK9+rhzjAxhY0PJLNcAoob8ez88wLn0VfR
-         DyFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YJhOJdbmS+HiRkuhmdP0ZWFtsDXMYhgZsP/TKBp1UhI=;
-        fh=VBSYzMbDafXX/YgPoX4NSzPY7qT1idaedZ1kMDSfkm4=;
-        b=gHxT3MhiD7+ra+FnjAAl17zYJ60jpfTanoSy/2u/mS6lV5swakhxGZ8AUsN5bZfUfL
-         qt4D/cvAgCpkGVObFqvSvylFgdc+Se+21rQ3G0kubl0W6NjYjk9CHd6XGXx20/mpHyu1
-         G34+oIfjx1ZMcWKvjVpM1wRaYDm0qZBjxsDUPvFM10UaS1NyUZoefgDoth6KEZxKHGYs
-         b3euTC9/e5r2qrSczlJlvaeBvIbeVKjak5D/WAW0XzQhm52u6y/sdZ7dEKW5xlyRT7L3
-         vR9YSxjHxIXDxz326PnDgH9RuAHNZncvbzLZCpGtDh54kOI+VxdEGYXMSmv4HDtHOsBb
-         pymw==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797320649; x=1797925449; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YJhOJdbmS+HiRkuhmdP0ZWFtsDXMYhgZsP/TKBp1UhI=;
-        b=qw0OfO5l7cmQmXgilHe9jscSQVqG4MYwIGXoN+D1+GMNk8w+2P6qlTRTQZ9+yfsZWx
-         XqEyoD11g8SlNW1aWCgSNeJfUOlA0VZf8fgz4SyHzeNNXkItbv5p+ubIvw2Yp5qiFcjI
-         B+PTbUdgo1735ljRBp4Lr+3puuZ6KNtDgC9IFV6UH5GD4HyO0Pel3mbYfChCvKcyeIVP
-         Ti3/UD4TxU5sdVFhs+awuqjFDy5fa/xGawnB5i5CavfXpA1vFovJ0xajj03Kd7A+Et2C
-         WrR/dEU6iJw+5DHVBUCqzDimMdhV5eSLuwuldeBBcf3doc89JepozDpLAglePNXHtPWL
-         hK3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797320649; x=1797925449;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YJhOJdbmS+HiRkuhmdP0ZWFtsDXMYhgZsP/TKBp1UhI=;
-        b=2Tjy4JGp9pQ0ceXtSInvUvG/RCEozPcFk2YpGFS+MNGPPHnnQWErLXAAGFIthtp3+E
-         yIqoDzNp0wPAf15CJQFEE0YltskZXX54qkMgwWFLO4wrA6ZkLP36UvQ9tT4riOMheTP1
-         N5aMmaTfKjYSVq4mmzU9rqyznRZ7w8qwKh0suCQtltnkr+YHBsrossY0cmzV/9jyLpJn
-         vS1SXM+C9OKCgUOjnZqBjyAtcqkbAszJalo4UT0Hofn8tGXTLMyqHN/HCaFZ70yFdnTe
-         2h9QxzUCvdZvPhYbrZjzwYoGCe1tB8uyxXFxQK1Nu1M+DqwKFYZ+DmYyKOtpLuCyNSLN
-         Ye0w==
-X-Forwarded-Encrypted: i=1; AL+hErEP9/jESvL0tOSBrhPBRPKzeFGStxV5mxkUzP6p1o1HgH41rI1bIgsIcM1diQb1HeEJ2ZsWS/AbH8c=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uH98AY3/PSmosyIQasCF79a8IG5Vcxv7PVGG8wOo6tZ/brirE0t
-	GaJxL8Lac5bYPhWpN3hnmi8Qe1L/OFJTu37qRkOwWGF7wMmomSezN1/TfrjIZ0GuV2rChM8Kmuj
-	if7TPgOXiBTeUkvmmmlZCfsndcvgG/HA=
-X-Gm-Gg: AZFdTZcSWdgJTTjXLimPMzWvXDqEy0Q6MW+0o+tcRyqHbybM+SDgSZamzLfB1VuqBCN
-	K6ctWIB/TJ+vstflxz6DLsWZxiMlOC0bAyvYT5gMovtDm5/beAj+aj3IHoRfTu0HYsdncQWQUBy
-	s/MXQAm5iZAyf1J0KBynAOgx5lhg8Lvbzb6hxtWwCXwIhrH6rna+m78c4/k+QsiWdjo5n2r+V4V
-	MCkWzc4A2rNDAvxQKunOXyNd5LpD/6N/Zp0w1OXQZctJ9VRgB5bB8LCiQCBcpdP1qUfcu060rmD
-	822In1MA8Fq1mEIleOjp0e4eDEN9t2hEF8HSt8jwgUp3zR36TRwCvs1pdG6vKhXRpiHF+L+fqbu
-	qrTswwNUnbZCI9/A1gD9fqp9PYbhLBlRRkAWzBJm1tpqRVZ0keCU9HNwnrc8ldHZnu3h1EvOMg7
-	naC+oeoWLLr+mt/fXDHH4=
-X-Received: by 2002:a05:6512:682:b0:5c1:5978:863e with SMTP id
- 2adb3069b0e04-5c51897d907mr2709945e87.61.1797320648986; Mon, 14 Dec 2026
- 23:44:08 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; none
+Authentication-Results: bugseng.com; arc=none smtp.remote-ip=162.55.131.47
+ARC-Seal: i=1; d=bugseng.com; s=openarc; a=rsa-sha256; cv=none; t=1797320660;
+	b=wriD400vXwmPbFQowqH7c+A391aith5zgkpeQG6wAf5BOtzeFOQgv1NzzepI1Z5m2UhN
+	 lHheIUAKEgy2N0wD/U3xShjOceC9GIfOi0wVk7V727GbPXizd8vINIQQbo+NXeoGtGH5+
+	 12IMwucohucSYYWhKx0cJOjBSl2ScArtieF74DXI//ndbWeltEArrn8XOcBEyXeu5J7Cf
+	 RsjA3Uka/GtKhoRcfW8A3hc6wrwziJRtDIyMPlwQsrE6VenIh3vQapHT9l7sj5Ljj6LH0
+	 guRMNursAYj4I+OFD5W46EM0wve6HciJEOx31Vg84qkpIXOkysMvMztpGvldFzzCUYyg9
+	 c+e+4PMpDOUOreRdWvJ4Cbs6ZjrCeLzVHsH+K9mttjjkoDNX9ReuDvaLwC4gxVFUcj9CL
+	 PQW2JGptC4irWwlcSL8al/3OoyoFlM1k5ODE3e/1E4GH/m6Rc8YHI7cYcck2aH+W0jsRD
+	 pTvfBVf0xRN8e8Ys0180HHrMiTqs597asBZ35IdF3dmNOCwmz3U4IpqJYvc6X96bf0Ran
+	 jOkgBSmVhD13nBbmQE+e+AJiZV/mZczhORZwMFAmrGdpW8GPZ/3ZqZfMLj0W+TPIYDktO
+	 fQTbpgpC8MEnhK2oGdlkzYSvKPEZeKXmM/0+UzA8cJGNNeHsH4wmf578s2c/Yq8=
+ARC-Message-Signature: i=1; d=bugseng.com; s=openarc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797320660;
+	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Organization:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3TwUUjGQbF1pejP/+N5U3ZcntsOA4fnPVsCxqsDjr2Q=;
+	b=GfbMjtkFWA+SkE3WRprkXbzMQlvDjnBqMQGs4Xk5PinSbo9hSZfN8LNicvXAZuxqzCs1
+	 4GkPl6GnlUFgZrosDYoY88weT+FGTRloqTfSJbj4ix3weBSaQ5SpUa+8jnVEFXOSe3kBX
+	 GG5QiX6uq3mMfcfabEwVxSRVQ1BZpaG0tjcGG7iPbxF4w/dbPMC3jIlkZ+EqpGniJKYx8
+	 s8uRcI3otbzEi7UBkEBxSbhyMnD+AhmzSL48CyIPb52jDwwfkD9fP3tsBcnNNCRXAQkJs
+	 t4H0YmxgtW7rbsor1RwChRc1ueRfiKq4JYkCjoTK+cfxA+dPYbVWp1uiAJeOkOogxGv2i
+	 WszdM71mzqdU6Pg/Oafj/WTTMVOf1s2xnrfVHZ2Mmb8QllcEEDxzZBK4J9eN319AnhwKr
+	 z4cPe19Kw+ut9NjEVhMnRsMPTbuEP58vTrwFCbHNZ5PikJabwgtp0B/VC5r0soR+wvN4o
+	 8Mqdiiq//46iu3a8TUNQ4Dz34rmFrSrZlfYzuY6WODggU0QsVz9GGpiUehSfyb0mxVO9e
+	 6nwKME5Xf71qT8zvpistIoe7EmLyv51bnhCstCpDMo42UFVfYR9yOARQVK8wVXlOH22FE
+	 dZTwanTCFVMy2xvwW+Q5a6GhmSNFHkHFuaGAe1wQUGVPKxQ2v2cvm2E8ZDCY9OA=
+ARC-Authentication-Results: i=1; bugseng.com; arc=none smtp.remote-ip=162.55.131.47
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214230142.177925-1-mykola_kvach@epam.com>
- <20261214230142.177925-3-mykola_kvach@epam.com> <ec33e372-3f6a-4d15-8d4b-1d3d29dd94e2@xen.org>
-In-Reply-To: <ec33e372-3f6a-4d15-8d4b-1d3d29dd94e2@xen.org>
-From: Mykola Kvach <xakep.amatop@gmail.com>
-Date: Tue, 15 Dec 2026 09:43:57 +0200
-X-Gm-Features: Aa3M54qAYRjrEXrnZTu9uzKHqRsVDSQ2V12K61Af47y3SRgLSffYFVp0VZIImY4
-Message-ID: <CAGeoDV9CXMr-33PR7ZcrKMQUFWX_SVyN9ta=f5zAhOt+xePAYQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] SUPPORT.md: document Arm64 host Suspend-to-RAM support
-To: Julien Grall <julien@xen.org>
-Cc: Mykola Kvach <Mykola_Kvach@epam.com>, 
-	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, Andrew Cooper <andrew.cooper3@citrix.com>, 
-	Anthony PERARD <anthony.perard@vates.tech>, "michal.orzel | Guest" <michal.orzel@amd.com>, 
-	Jan Beulich <jan@xenproject.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
-	Stefano Stabellini <sstabellini@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-c201ff/1797320649-F6AB72A1-DEC8A156/0/0
+Date: Tue, 15 Dec 2026 08:44:20 +0100
+From: Nicola Vetrini <nicola.vetrini@bugseng.com>
+To: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>
+Cc: xen-devel@lists.xenproject.org, Doug Goldstein <cardoe@cardoe.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, Baptiste Le Duc
+ <baptiste.le-duc@vates.tech>
+Subject: Re: [PATCH 01/21] automation: use the ECLAIR version 3.15.0
+In-Reply-To: <8e777e0a47de1b98e7e6ac3f9373174d2bab81c2.1797276215.git.dmytro_prokopchuk1@epam.com>
+References: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
+ <8e777e0a47de1b98e7e6ac3f9373174d2bab81c2.1797276215.git.dmytro_prokopchuk1@epam.com>
+Message-ID: <41e3d88b3b6d4e1e0c698c4b670242bc@bugseng.com>
+X-Sender: nicola.vetrini@bugseng.com
+Organization: BUGSENG s.r.l.
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-33051d/1797320660-6E4CF4E9-E9A73F73/0/0
 X-purgate-type: clean
-X-purgate-size: 1718
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-purgate-size: 1561
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Julien,
+On 2026-12-14 21:04, Dmytro Prokopchuk1 wrote:
+> Run the analysis jobs in the eclair:3.15.0 container which
+> has installed the ECLAIR version 3.15.0.
+> 
+> Signed-off-by: Dmytro Prokopchuk <dmytro_prokopchuk1@epam.com>
+> ---
+>  automation/gitlab-ci/analyze.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/automation/gitlab-ci/analyze.yaml 
+> b/automation/gitlab-ci/analyze.yaml
+> index 2f782c38c8..72ba3dbe4f 100644
+> --- a/automation/gitlab-ci/analyze.yaml
+> +++ b/automation/gitlab-ci/analyze.yaml
+> @@ -1,5 +1,6 @@
+>  .eclair-analysis:
+>    stage: analyze
+> +  image: eclair:3.15.0
+>    tags:
+>      - eclair-analysis
+>    variables:
 
-Thank you for the review.
+Hi Dmytro,
 
-On Tue, Dec 15, 2026 at 5:35=E2=80=AFAM Julien Grall <julien@xen.org> wrote=
-:
->
-> Hi Mykola,
->
-> On 14/12/2026 15:02, Mykola Kvach wrote:
-> > Add an Experimental entry for Arm64 host Suspend-to-RAM under
-> > "Host hardware support". The feature uses PSCI SYSTEM_SUSPEND and is
-> > currently guarded by CONFIG_SYSTEM_SUSPEND under UNSUPPORTED.
-> >
-> > Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
-> > Acked-by: Stefano Stabellini <sstabellini@kernel.org>
-> > ---
-> > Changes in v2:
-> > - No change; add Acked-by from Stefano Stabellini.
-> > ---
-> >   SUPPORT.md | 6 ++++++
-> >   1 file changed, 6 insertions(+)
-> >
-> > diff --git a/SUPPORT.md b/SUPPORT.md
-> > index b090533912..735282951e 100644
-> > --- a/SUPPORT.md
-> > +++ b/SUPPORT.md
-> > @@ -132,6 +132,12 @@ Arm64 domains can use Scalable Vector Extension (S=
-VE/SVE2).
-> >
-> >       Status: Tech Preview
-> >
-> > +### ARM: Host Suspend-to-RAM
->
-> AFAIK suspend-to-RAM is also supported for x86. I would expect it will
-> be supported by RISC-V at some point in the future. I think it would be
-> better if the section name is generic and then we state the support for
-> both x86 and Arm64 (I assume both should be supported).
+aside from what Stefano said, I have some notes about this patch:
 
-Agreed. For v3 I would suggest the following:
+- Is this image the one already present on the runner(s)? That image was 
+created some months ago, and while I believe its content is correct, I 
+did not run extensive testing on it. It also contains some unnecessary 
+stuff related to code coverage which is not strictly needed, if I 
+remember correctly.
+- I would propose to upstream the definition of the Dockerfile to 
+generate the image, so that downstreams may benefit from it and it is 
+better documented.
+- Would you be open to update to the latest ECLAIR release 16.0.0 
+instead? That could have, aside from more bugs fixed, some nice features 
+that Xen developers may benefit from having.
 
-### Host Suspend-to-RAM
-
-Xen uses ACPI S3 on x86 and PSCI SYSTEM_SUSPEND on Arm64.
-
-    Status, x86 PV: Supported
-    Status, Arm64: Experimental
-
-I've followed the existing "Host ACPI (via Domain 0)" entry for x86.
-On Arm64, the feature still depends on UNSUPPORTED.
-
-Jan, Andrew, Roger, could you please confirm the status for x86?
-Should this also cover PVH Dom0?
-
-Best regards,
-Mykola
+-- 
+Nicola Vetrini, B.Sc.
+Software Engineer
+BUGSENG (https://bugseng.com)
+LinkedIn: https://www.linkedin.com/in/nicola-vetrini-a42471253
 
