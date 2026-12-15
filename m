@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC28606A6A6
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 00:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A12D606A32D
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 01:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=Yc86PKIt
-Received: from list by lists.xenproject.org with outflank-mailman.1531091.1713635 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=HY1yeYgn
+Received: from list by lists.xenproject.org with outflank-mailman.1531099.1713644 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdGmt-0006uh-Al; Tue, 15 Dec 2026 00:53:03 +0000
+	id 1xdGu1-0008Il-1o; Tue, 15 Dec 2026 01:00:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1531091.1713635; Tue, 15 Dec 2026 00:53:03 +0000
+Received: by outflank-mailman (output) from mailman id 1531099.1713644; Tue, 15 Dec 2026 01:00:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdGmt-0006ua-7u; Tue, 15 Dec 2026 00:53:03 +0000
-Received: by outflank-mailman (input) for mailman id 1531091;
- Tue, 15 Dec 2026 00:53:02 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xdGu0-0008ID-Um; Tue, 15 Dec 2026 01:00:24 +0000
+Received: by outflank-mailman (input) for mailman id 1531099;
+ Tue, 15 Dec 2026 01:00:22 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Volodymyr_Babchuk@epam.com>) id 1xdGms-0006uU-53
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 00:53:02 +0000
+ (envelope-from <milan_djokic@epam.com>) id 1xdGty-0007Lp-Ik
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 01:00:22 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdGmr-00DDLi-I0
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 01:53:01 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xdGtx-00H5x4-SE
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 02:00:21 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Volodymyr_Babchuk@epam.com>)
- id 6b208f0d-e002-0a2a0a5209dd-0a2a4508e618-14
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 01:53:01 +0100
-Received: from [40.107.162.82]
- (helo=PA4PR04CU001.outbound.protection.outlook.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Volodymyr_Babchuk@epam.com>)
- id 6b208f6c-f659-0a2a45080019-286ba252b40d-3
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 01:53:01 +0100
-Received: from MI7PR03MB022160.eurprd03.prod.outlook.com
- (2603:10a6:290:110::17) by PAVPR03MB9703.eurprd03.prod.outlook.com with HTTP
- via P2P; Tue, 15 Dec 2026 00:52:58 +0000
-Received: from MI7PR03MB022160.eurprd03.prod.outlook.com
- ([fe80::1e8e:c69d:3e76:259f]) by MI7PR03MB022160.eurprd03.prod.outlook.com
- ([fe80::1e8e:c69d:3e76:259f%7]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 00:52:58 +0000
+ (envelope-from <milan_djokic@epam.com>)
+ id 6b2090e0-bab6-0a2a0a5309dd-0a2a450a998a-48
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 02:00:21 +0100
+Received: from [52.101.70.102]
+ (helo=AS8PR04CU009.outbound.protection.outlook.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <milan_djokic@epam.com>)
+ id 6b209125-f2d2-0a2a450a0019-346546668dfc-3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 02:00:21 +0100
+Received: from AS2PR03MB9587.eurprd03.prod.outlook.com (2603:10a6:20b:595::7)
+ by WA4PR03MB658258.eurprd03.prod.outlook.com with HTTP via P2P;
+ Tue, 15 Dec 2026 01:00:19 +0000
+Received: from AS2PR03MB9587.eurprd03.prod.outlook.com
+ ([fe80::daa7:3b97:acb3:67d5]) by AS2PR03MB9587.eurprd03.prod.outlook.com
+ ([fe80::daa7:3b97:acb3:67d5%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 01:00:18 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,179 +50,511 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ikjc7VwYPNZwkCCLReqS5dcgOZcNYRl6rCrXJysMTb40kE00BsJ9BqXFIJihuTJjm1rg9hFR4ON9xT+eBiq27v9bewod1FFPfs5p+dgPo+cDP06WzePpFaSLUuGIbLDZWGF0/H3Ni5STJaGU3GvnNJoTa6bW25JSrp/jJKW2QiVbOEBMzhf/8u0jz1KnT2VytzfG+JpR4ORdpWDAH07LGnyLDWugK6rmT1NMMFont5z4Rt+PyDYyRw0s2ihul/gcY2vQ1+zX6l5vVITWuwej3E+u0eobZgBSckWdj4jnxswG7LxXFGdt8H0oAJvR8NCLbI8Doe/DvtL9JrOE0oB9Ug==
+ b=XY2i9X6nG0L3g0bhpRHWzrjmw89v6W6JsxVlqKlu/jPHIX9+3AF5VAICJa1VwlAyMFQ+xp/dtjU6aiw2odXESj4Ca7gkEdArBO9e839iRPNOLTQtjlVgm+TcOvJxcw5LypmyDpHSdOfWeC99uIIJNbK4rFgBfFF5ODfTLWgDIPPRbbdzksZspdK92eL6HyqEldyNqchwJFVDJEuU0S/cfNniiNzUDc44oJwbiPu/MJLwFXu75A5YPFny/Ccc1LAhpyAdGEY1Kr2WabDVFVpJaWMeNQdsKsl5zkBhe3ksQ5jSUioARliMI8bjbMRctpzOFh473CID3uuBYXv3zDeXYQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PSUgN3PV0DpwZ02n0eROMIwCNRIA2F40qDfkGmOg7/A=;
- b=Ln3ecP75aU5BlGGXR1AI53zH5iTrBm+8A4eFGcLHefNx9H3XgaesyeOO0jzFhfbUwD1k2Zcy6yNRcb0t8veof+3WVcE4dzpEL2AguAfWFsbgPO906aq9Ru7YWmFvs4wPYfYWS03aGKavtqkV9sdvbvCh1yxJzcy6lG+50/4L6LNkXAWHHC7g0RhyBclOcCGx5XLpK+y48blJtiDF+5zuYfLyOlkPgoe6eBNlMczfa2+EEvebjvbWlPE+xG2MWy8K5v64h4vA2Um8AE18m7t+7iAo6Jk93izp4ReE3+PKCGYwsSB9OfEmU9l46sf4QNGPoMyh0wwJ1FrJkLZ+nsIdcg==
+ bh=gR2sOTBr6w+C4zEoqHdO2FzaIDMY5qDCZNkSNww8/Ug=;
+ b=bSVMAspZJedblnndX2wOKRRt7HZTdeGL87Gt4K1nROV7A2NygvTI5Gqj30t0I7lrSuduK14ltw2Ebp06K/ToN3q3VE4u5BeD9YZZ3gf1xlYC5rsOIbtpOEBUPlNmcOlCipoLxcioUZMa+/b/AkWJMqDoY7WA9MqwswT7YuVYeSZvM2H2ofghaaLVHZbUeKhYUnorr9qrFVE/hjdmnuEEGsJad16zlIfpVF/PmRYkEZe/AFHIGOr7nfZ9tL2CdSRB0ayPe5CEg6Ehu/hY2i+Q1aryjwpDiIndZStU7vgTv5997DxTOW6FMM64JqmMDFqOGqo6iSCWPzku03bL7TAoyQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
  dkim=pass header.d=epam.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PSUgN3PV0DpwZ02n0eROMIwCNRIA2F40qDfkGmOg7/A=;
- b=Yc86PKItJ7SmYTDhEbB7iQtG8kOP3dhkVtLvzkoCLIvSuyscF0Nqm2IpMACep4PrTgt1B+X96eKj2I6Uwi4QySr/mybnIRHlgL8qboKa4z7HGzJrwujUStdnATiEfpbjnQE3+1dtfoUIO5WXaUDF/JF27f9wYIj/+/YfqIC0LlXjnw4/WLxEbpYOIir+VnUPQWeomc7v0GLJJ8k59MIaMblBS+MJX4oredTwjQQXnr1mQxqbitGXjZ7+Xm3Vj2t+TQnuTJ7L6TyhwpAPp08raFOAxcgbjYgv9HZW/zMAwMK6RtMFZragzWc9x24YtNqqMahWWFBvv9EjnOZN1nmJ3Q==
-From: Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-To: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>
-CC: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, Andrew
- Cooper <andrew.cooper3@citrix.com>, Anthony PERARD
-	<anthony.perard@vates.tech>, "michal.orzel | Guest" <michal.orzel@amd.com>,
-	Jan Beulich <jan@xenproject.org>, Julien Grall <julien@xen.org>,
-	=?iso-8859-1?Q?Roger_Pau_Monn=E9?= <roger.pau@amd.com>, Stefano Stabellini
-	<sstabellini@kernel.org>
-Subject: Re: [PATCH 09/21] kernel: address Misra C:2012 rule 13.1
-Thread-Topic: [PATCH 09/21] kernel: address Misra C:2012 rule 13.1
-Thread-Index: AQHdjAZ1U0ye61vF/ES5kM7AhcmbC7ddRTKA
-Date: Tue, 15 Dec 2026 00:52:58 +0000
-Message-ID: <87o6ancql2.fsf@epam.com>
-References: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
-	<91dd518d3ca7d4be704dc3355dbecfd229145563.1797276215.git.dmytro_prokopchuk1@epam.com>
-In-Reply-To:
- <91dd518d3ca7d4be704dc3355dbecfd229145563.1797276215.git.dmytro_prokopchuk1@epam.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: mu4e 1.14.4; emacs 31.1
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ bh=gR2sOTBr6w+C4zEoqHdO2FzaIDMY5qDCZNkSNww8/Ug=;
+ b=HY1yeYgnzvCj+H0/NXHqDubn6DYWneefZfq7nwVQp90YXdECJbEE9q5sFOjJ2ntmlMJpgBcbbFGMRj962vLiu3VFQNHgtCeJS2hpgq24bpfIVWB+GLqjtoBXfku7wezIdpX1sgto7B/ajBk0DjLoNvnB+xpWi4BXge6qneqtk5ExgxqX+Na9ZvD4F/YPBDnFTXIXqwGCuIN8/Yjh7tok+RS7ChfsnciGCd7Jg7aZ/IXhfkLuFiJ1M9qfcM8448PoqnAf0paJf2yuvmb45pvTpX1l/mV5Mh1iVz/XTxxDHkvESmDnSUI3gD2r3RG7bscAAGZM4+F7hTEkjz8iJkqyrg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=epam.com;
-x-ms-traffictypediagnostic: MI7PR03MB022160:EE_|PAVPR03MB9703:EE_
-x-ms-publictraffictype: Email
-client-request-id: c0951dff-0c7a-4daf-bf7d-ce0149dbe1d8
-request-id: 3a7cd418-faf9-4f16-d71e-08df5a45c312
-x-ms-office365-filtering-correlation-id: 3a7cd418-faf9-4f16-d71e-08df5a45c312
-x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|42112799006|10067099003|3023799007|261102123227099003|261022105027099003|261021121427099003|261021123027099003|261028144727099003|261026121527099003|261009221227099003|261009221727099003|261009223027099003|261026140227099003|261009223327099003|261009220027099003|11063799006|4143699003|38070700021|56012099006|18002099003|22082099003;
-x-microsoft-antispam-message-info:
- EtuafBh9xKA89ltHi2s4raXLES5EGFqxcwlVcejf+jp/zG+k3qrxSG+HZgu9kDcXo4FtY6dmtbw4r1DOUAYcTXQ5SZzYpZPME+YmuESq9o2inf/b1hwAEONtTKjoAI95G7Ort0LTt9mYsxuFuqC9sV7LJ/ou0wL2IU1yXaFglr4Y6lWZkFEBg8wVixegKdjBtEcMkfDAGNMpzCBbLn7VbPG2Ot5Z9j4KC+/pF3Jj4oEfj83HzKT/Cmc1K0jAe9mGsW9EiQulNnM9jQEfIet+og9lNWSSc0q9uEVYovCx22xtk3VkqZHY5SSD7JmhFEh41DtAg3vgEMMMPRhZPyq7q62EC46+bCxjaQSN7iDQDAc0jIcBHxUVR0wcPe1zJBF4EiEn8DTGQDAAx3ctt/T6IdYQZIiKkLgaRAZGW+mYLh2s2xl6zzcFgiUUp4jm2N4C4XdgZfHBKKMtIb2q3/YiUt9Np8LaY1bB7nbtvEmC5DS7H4YB+RBWztkY2fThw1Rx/jLjB6DAfxtJrgWireH7DqgjSecpQ4+gznMkCjf3NcsgUljhL6lKhR0VSjPbXnkNCPw3hvyHimAyWiRyPXUNRbWOl3Z2+POy1FqwB+76ig5S+lWLMzjEkFUPc3Qc2Mj25LuDU+Q27Lq9V1RZX2CdkhhRuXhoWydj1+oq9HyCN87kyMsSzswmgnX30qD2tHqcXFu0vY6gLpq4IaBYXwB9Wo8JsYQAYPwotRz2SoIAaWc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(42112799006)(10067099003)(3023799007)(261102123227099003)(261022105027099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026121527099003)(261009221227099003)(261009221727099003)(261009223027099003)(261026140227099003)(261009223327099003)(261009220027099003)(11063799006)(4143699003)(38070700021)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?sr3l9tPaGre0wOAaVI1SgMNkbFZi29Mxo1G0jc6kzgRMWLskE5SfCta1mm?=
- =?iso-8859-1?Q?jUIaRZsS14nMy8KXjCN00GZg4A9n2BR0JGmIwBozVPZrqAXtcUGowSj6Jf?=
- =?iso-8859-1?Q?4Lpj2NxcFSlzrqrdxk/JrIppKw01sJbEpM3249aeOSjaOIt0gCmJeaTNnf?=
- =?iso-8859-1?Q?5K5DcagSEX6zKpv3opZsB61+GN3zgheVAXkcIthxb19pJY3aCn/nXN1Uik?=
- =?iso-8859-1?Q?0WbR5DJRP21N0ozEjfaEPT5+mvjdnlzvr1fQ3iKxDk/ZskXknY5F19sb2O?=
- =?iso-8859-1?Q?IG/qoWnrADmsJNn+bsGqT+lhQJ+gG09JQK9a6wJhXTBK+dkqyb33QGzBwm?=
- =?iso-8859-1?Q?u1zz10+sDvC31rl0Rh7khuJ+0WbcS6PS8G3U7iu8vbCRhN0IOMdJXukqyA?=
- =?iso-8859-1?Q?aH4lal2ZsbeDrnVUjeapQyqvnHCOsWGKOXs/RhiBQdROSnApkMIVOvcfMx?=
- =?iso-8859-1?Q?qPSHJJBlJfUPrJ9Rep0d5SFzFmOZgjXAdlo/zbEqTdVCFpXp413mfobk5s?=
- =?iso-8859-1?Q?QiTbD7prTj4EFc8hkWVXHfxHRwuEnjIHRuMC84T7DLg2Nt1odsannEah9+?=
- =?iso-8859-1?Q?Lv8s/aTPJZH7LSRpqhc95YwbuDPwKQpInkXkmV1x7IfXTKe/qaN1Tkej0R?=
- =?iso-8859-1?Q?pEcNUpTXerHsiTSDMZb5Sdj48f5i8xJJIyD4Cr8WQasuj9SbEOT1xS1C7Q?=
- =?iso-8859-1?Q?+1rnkn8D0jELb3+KFtRae6Qi7LKNKU1SQNeKxmTt0snoJTDbTaRnD3Bw/B?=
- =?iso-8859-1?Q?nR6C+1bho+D+SC+CFaNyBQ/SYRulaB8p+zyhUoB0Wp9CaoKp3OoItiZY8b?=
- =?iso-8859-1?Q?mDDjQ0WCsxD3V3uCY9yCJEEbvdjUNqCQsv8Mm75mf+Xv2Cub9ytWJa2RkT?=
- =?iso-8859-1?Q?tdtlMDubBkQHuVsKs7ijrkExgHIuqF/wjUMJQfywVy/o3UbmxzmoTqU0Y0?=
- =?iso-8859-1?Q?ygb87bkqCtJ7YvBwanhrdR/KxK7v8Dbs2tHV4vxgNAMZNwL9huxstIg7dL?=
- =?iso-8859-1?Q?1dHYnzXuANSmUiEup9An81r1WEquv7fuNZUsl8EidYIIw4xDP2byHZhxRp?=
- =?iso-8859-1?Q?KXLo+yh+Y7qZFEYVKKyYIvfCp5i2fItXur3rwdpjkcQtn+1Y/t0ax15Sl+?=
- =?iso-8859-1?Q?b9dzzFJIjfJ/Na8CM2B134VAFXwurpY9/jxIxol8Ga7GMCiTdSENYWn73O?=
- =?iso-8859-1?Q?nZsTwuacUgW7HQSCfjbs///43Hq0eLHHMv5GE2CH+YEQ0jDjxuvW17DJWD?=
- =?iso-8859-1?Q?WmhgrlUjWZEbvI4OdusiX4oUT0dVBeelUU5vrNOwCzD3STqbojU250a2+X?=
- =?iso-8859-1?Q?Myyo3QIUlUB2TsBsrcJOHZ3Q1tGJKvkX+i+7toGKb4MngIMfW6CZPYiq2H?=
- =?iso-8859-1?Q?82lwrq34cORWhYIJVgRP5aBHjwstJBVEOV5hnFLzjBXl03kXu2PKZTPCoS?=
- =?iso-8859-1?Q?lV3gSZ1nUO8QBzjiY0qYRExodO+tLIP4e5IvonI862hB9B+qu2ZAnOb28/?=
- =?iso-8859-1?Q?X5Zh4Sr1hmcrXCMyEhyHWUt3rGTj7qmAxnckpvitXLnNoLyZaI3jiowOBJ?=
- =?iso-8859-1?Q?UC+zu/E0aypwsWLGR4lXm+3E8YG/DfKvF8iA02WesxkHCiTcf/gdXfsLZB?=
- =?iso-8859-1?Q?fP9TizP2XMsfq3B84EsO4Xxe+d3WjzLOdvDD0lYJPvkCSOSuN5lUn8K+gw?=
- =?iso-8859-1?Q?hPJF8Vnwk5H6FFZ3agqHUZpQizIjmyPbLNnhsSGYHEoywLKrE/s8QYABhU?=
- =?iso-8859-1?Q?MxAk6hNHQu/AbQ5NxSP6p80lwogVS5yJUylMsJmGAqoQgEZBgB1jKG9bjb?=
- =?iso-8859-1?Q?8PbD+ycA6YTgP3V8cyxWKVc79g8yaYI=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Message-ID: <6f039ce3-af8c-4f6d-add7-881f0483a8cd@epam.com>
+Date: Tue, 15 Dec 2026 02:00:16 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 01/22] xen/arm: smmuv3: Maintain a SID->device
+ structure
+To: Stefano Stabellini <sstabellini@kernel.org>
+Cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
+ Jean-Philippe Brucker <jean-philippe@linaro.org>,
+ Bertrand Marquis <bertrand.marquis@arm.com>,
+ Rahul Singh <rahul.singh@arm.com>, Julien Grall <julien@xen.org>,
+ Michal Orzel <michal.orzel@amd.com>,
+ Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+ Joerg Roedel <jroedel@suse.de>, Nicolin Chen <nicolinc@nvidia.com>,
+ Will Deacon <will@kernel.org>
+References: <cover.1793726692.git.milan_djokic@epam.com>
+ <9a738e6cf9c913131239a2518cda3fa9b3b3f53f.1793726692.git.milan_djokic@epam.com>
+ <ce70a196-0fa3-2d9b-59f1-d1abd784d440@kernel.org>
+Content-Language: en-US
+From: Milan Djokic <milan_djokic@epam.com>
+In-Reply-To: <ce70a196-0fa3-2d9b-59f1-d1abd784d440@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ClientProxiedBy: VIVP296CA0124.AUTP296.PROD.OUTLOOK.COM
+ (2603:10a6:800:358::11) To AS2PR03MB9587.eurprd03.prod.outlook.com
+ (2603:10a6:20b:595::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AS2PR03MB9587:EE_|WA4PR03MB658258:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 23e91e4d-ee50-4f27-8fe7-f35902c408a4
+request-id: b9346f07-05af-4282-c277-08df5a46c999
+X-MS-Office365-Filtering-Correlation-Id: b9346f07-05af-4282-c277-08df5a46c999
+X-LD-Processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|10067099003|260925021311599003|260925022911599003|260925021911599003|261022075727099003|261021121427099003|261022113327099003|261021130227099003|261026140227099003|261026135527099003|261026121527099003|261022105027099003|261021135927099003|261021133027099003|261026130827099003|261021123027099003|261022115727099003|261102123227099003|261028144727099003|261009223027099003|6133799003|11063799006|56012099006|4143699003|13003099007|4133799003;
+X-Microsoft-Antispam-Message-Info:
+ 36zFVGVVVB+wG9jYXNZIn8YLdiqEs2E5wHl0HVEJ3P9M1h2Il/nUo5g72FzPurA75QuSnz5Y2VHwwEM3dNsaDzPVpN1Wcu8gVNHbA6GEroIjOj+0lF9RxQ167u1p1BaQT2JCpAmxtPToR6mxZC3sM95QLxXtjtHmlB/wu86QABi/963ZEX4rHcpkdNa8HZzg0DrbICsk5BsZurk1gfyz0uedH7+sDLMo+05MwkIUuv/xJjBkeGMzwrccfgwD3XKqSJPRyNOXGjB02mOnXq9WNQ1FJo3S/zRDntkhirZaYAmqrtzlcLtU67h/DGZZy2z8Ce3HFysXUxlaF9oWxTeO4yYFZf0nR3XwoYEmo/+zt7mso3/ymL2TE3VeokpJTNnVev+BRmzCPDUqxbkbyqQ4U9DHeqBw8Vds6fw1/v/q7ygBaz5YrJPr5o8zu+lNFu5LK8fMFDn1g4FoHFIgO2i84GqBxf1DeyhHrKty/dwHJ9y0DwMnVUQXnJHhdW3F3+xu016yXhQ2eEXOBbEy/3f2v71orhMt3+BuZmnistkSmqMg+ERlfV7qj573cjzgzRK4W38YG2fReS3hFf+Gm4bPl0mAgdX89c2tgzQHe+Th79FgL5mTu6ttDNOoqYmOB2Zn
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(260925021311599003)(260925022911599003)(260925021911599003)(261022075727099003)(261021121427099003)(261022113327099003)(261021130227099003)(261026140227099003)(261026135527099003)(261026121527099003)(261022105027099003)(261021135927099003)(261021133027099003)(261026130827099003)(261021123027099003)(261022115727099003)(261102123227099003)(261028144727099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003)(13003099007)(4133799003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?MWtIcHl4MEoxejNKWEZZbjNqQXhhS0wvdUYxWFdHSElmY3h5VlJodGZpWFhp?=
+ =?utf-8?B?RGdPM1QrenNVYnJFUEIzdmNtcVVMVXNCQURsUzV6VEM0OXFaUVhMWUlxdEpt?=
+ =?utf-8?B?M2pXV0hzSjZJekxJaHpKRy9CdWYyamkwbG96TmRtU1loWnlFWjBObFhuSm1F?=
+ =?utf-8?B?NGtOdkxNWFpyc2t1UUcrSG4wakZyd0FGV21ZYmhQbXkzb1NwNDFnek9pa3dk?=
+ =?utf-8?B?MFBPRkhtbmd2OEVSd1BpcUxNZEEvem5wWXkvL25Wd0llOXhHcVJzZCt1VkNO?=
+ =?utf-8?B?YzhpeG95cWk3Z1pXV2FON3N3bW5hOFA1ajl3ZWxIdVphV3piZlFCRThBVms2?=
+ =?utf-8?B?cm9tOFZVeExRWjFmLzRnL1dtaWNUcks1N0JKOXFEL1N0U2V0dU5xcEdPMG1R?=
+ =?utf-8?B?enNFdUJMSi9nUTlxUGUrdWp0dVZIbmExZmtuNk4ramp5cEIrZ3RYditCdUN6?=
+ =?utf-8?B?RWozd2VBYWxnTHJiR01qUXJYVFB1TnhIYWtDT2VxN3FMZG04VkxJMGp5NWx1?=
+ =?utf-8?B?YzhpbHJJMlR4NmtYcVcvVHcyS1ZqYnR4MXNxWXlxTTg0eHdjblJjcUwrSklU?=
+ =?utf-8?B?Q1FEUG1wY0pxaEdsRkE2LzVpWnA0dHNQVkZjdW1HTXhxMmNUSXRPVUlVWUcv?=
+ =?utf-8?B?U3Yzamw3SGFoeENJMWNpRGtHYjA2VWg2WnFMeUF4WjFGL0xmbEZwejUraUJz?=
+ =?utf-8?B?YkhjeE5TWGdaUThXeDhSSmpqaFA4L01Tb3FYYVlHemJFcWFlUTQ2T0F4U3lk?=
+ =?utf-8?B?R3lIYjQ0RmFvV01zZWFhMkgvcitpS0ZYUDRCZ3p0dlZZdElVTXhyWjY4OVll?=
+ =?utf-8?B?UkQzSHZYVTRNNm9SUFNWSWQyVnJScU1uaFFWNUl2RGMrelBSZUdya1NSUkR0?=
+ =?utf-8?B?WVl4N0l0YUF6eHlqbUtWNDEwWjA5eVBZT1FHbkNRYU5sNXA0dC9lT0FSd0NT?=
+ =?utf-8?B?R3l5bTBydFA0eENONk1EZ3hqT0VaY1RGeTZxM2R4Q3poTHNDb3p3TG5qOGlQ?=
+ =?utf-8?B?dWN2dGZUMnFKUzh2bnNBQmdaUW02UnB0dHBoVXZPT0M3aUJnbFl5UXpBNm1u?=
+ =?utf-8?B?RUVnRDRHVG11c2hiL3ljNGNzdU9lblZ3YlpXV0loeEhjMmlTcGpHbGNFRnZY?=
+ =?utf-8?B?MFljekFCajA1MUJ0M1hiN3hQOWgxSnVyZUpwT1BBbWd4djZoVC9rZE5rdndC?=
+ =?utf-8?B?VFFBSFdzbHkxZmtLWWNncDR0ZUw0cnI2QkxhL2VtaVQwNlhwcUZhUmlRMmZv?=
+ =?utf-8?B?cGNLZUZuWEp6VS9NNHEyWmtCQkFpNURzSFVoTmNmL2RSbXZGS2s3ZENkNkxG?=
+ =?utf-8?B?ZlNZN0hRSURhNUU1T3I2YmVVVmJnemh3K1AySFQwMDNibStLanlGNEl4ZU12?=
+ =?utf-8?B?ZGUvOUxILzZ4dEFrSTJwVDk1SE1uSXFCVGtGRzE2ck1VaU1ESEFqbDIvNmsr?=
+ =?utf-8?B?ZndobGJHa3RJbHBmVjc1S1g3cGdENWpMMDVTb2RDOVpUK2ZoeXdlOXkrSXFF?=
+ =?utf-8?B?WkpDNUlpY1k0WUxzd044dHE1VWswSE5PV0NlOGk1S1dzZHJCakZVM3hTSjhC?=
+ =?utf-8?B?Z2dUSXhBMExNZGhyQytHekVPMHU1cWtFUU1qNkhQVlI4MkY4dnNVTFBPaFY4?=
+ =?utf-8?B?Tmp5d2E5WEkwcFg2cTVKTnNSSzU3SXJIUXpKWUhvUk9lWmgya0ZKUGhYemZG?=
+ =?utf-8?B?Q3J2dTJUUFRwNjdNMUpwTGVpQjNmTGt4RFBBMUhJOWtUWm52dDBiVTBDVkh1?=
+ =?utf-8?B?N3hxS2p5MXJGZnJYakkzRjIwZVZKM2tpb0N2TkJUK05RaW4rdnB2cTNjMnRz?=
+ =?utf-8?B?TEV2VDJzeDh1L0tpK0lXKzcyd2NPNFNiaTVaNElVYmxhZEVFbStyWjQ0S2lX?=
+ =?utf-8?B?OVpkdHBwVmJod3hRS2RuMFNTb1BvQzk3K21BYWVVM1hrS3V1Zm5ra1I5YWNP?=
+ =?utf-8?B?MXVDMHBOMGt5NmU2aWphRHI5cm0rYVRWTGp3RmY0N2NITUtjOXFOT0V0RXdZ?=
+ =?utf-8?B?KzVjRXY2bXU0VGV4N0YyYnZOSDMzMENzVU8rNlNUZ3ZsSlE1bk1EVUJOK2V4?=
+ =?utf-8?B?MloveGNMejc4S1hnQ3NiKzVvZWpCNGJtNStzWVlpR0szMGFMaVNPUDNINFVT?=
+ =?utf-8?B?ZFA0L2dvOXVUbTAwZzJNVzA5bmxxbEpDQXZmMTZNVXdNWXptT0JlUDdJYjdz?=
+ =?utf-8?B?VjBnbThieVlTaXRKR2swMDNxcW41V0VXakovTFRXTExnbGJ0c2wyNjZKNUFn?=
+ =?utf-8?B?dUdwMk5ubjFLSzV0V09vbnM1UHdIcXdicFM1d0dOblpVQWxUQWpRWHZhYm1v?=
+ =?utf-8?B?ZEtTemxjNnRtd3Fpa0hHeGZBdm5mTVlLYkpIRDA2MStNd2dndlUxQT09?=
 X-OriginatorOrg: epam.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b9346f07-05af-4282-c277-08df5a46c999
+X-MS-Exchange-CrossTenant-AuthSource: AS2PR03MB9587.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MI7PR03MB022160.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3a7cd418-faf9-4f16-d71e-08df5a45c312
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 00:52:58.1374
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 01:00:18.7862
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: GcuSjqFXYYrkjooF9NdMmnV4s3Ze6ZgJAD7LhY4wboJLKKWt4ByC92iHtGDrESmvtgWPprthcJ8UlZPh0bcieftzdTp/ihM33/kY46Jb3as=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR03MB9703
-X-purgate-ID: tlsNG-c1860d/1797295981-D534D87B-FA536F6A/0/0
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GsMhXBauLUwFu8mJteRlyKr0s6ObgIZN1MCPvmodjdrXRgugaiqtgpHXlPdeCCH9t7KGwAS8sjmvZ5lUMqeTkA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR03MB658258
+X-purgate-ID: tlsNG-4011c0/1797296421-528DDCFC-5CB5BEE7/0/0
 X-purgate-type: clean
-X-purgate-size: 2331
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 13183
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dmytro,
+Hi Stefano,
 
-Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com> writes:
+Thanks a lot for your review and for updating the patches.
+I'll include your fixes in this and the remaining patches.
 
-> The initializer lists of params in do_xen_version()'s
-> XENVER_platform_parameters handling call is_pv_vcpu(), which is
-> covered by Misra C:2012 rule 13.1 ("Initializer lists shall not
-> contain persistent side effects"). Use an intermediate variable in
-> both the compat and native branches to overcome this.
+BR,
+Milan
 
-Thinking of it... is_pv_vcpu() is a pure function, i.e. it has no side
-effects. Shall it me exempt from this rule? Actually, the same stands
-true for patches 7/21 and 8/21 as well.
-
->
-> No functional changes.
->
-> Signed-off-by: Dmytro Prokopchuk <dmytro_prokopchuk1@epam.com>
+On 12/12/26 00:46, Stefano Stabellini wrote:
+> On Tue, 3 Nov 2026, Milan Djokic wrote:
+>> From: Jean-Philippe Brucker <jean-philippe@linaro.org>
+>>
+>> Backport Linux commits cdf315f907d4 and b00d24997a11, adapted to the Xen
+>> SMMUv3 implementation.
+>>
+>> When handling faults from the event or PRI queue, we need to find the
+>> struct device associated with a SID. Add an rb_tree to keep track of
+>> SIDs.
+>>
+>> Also handle duplicate SIDs, as bridged PCI devices may have multiple
+>> streams with the same SID.
+>>
+>> The backport is adapted to Xen's SMMUv3 driver structure and types.
+>> Fixes are also included in the master insertion rollback
+>> and teardown paths to correctly handle partially
+>> inserted stream entries and avoid leaving stale rb_tree nodes.
+>>
+>> Linux commits:
+>>
+>>    cdf315f907d4 ("iommu/arm-smmu-v3: Maintain a SID->device structure")
+>>    b00d24997a11 ("iommu/arm-smmu-v3: Fix iommu_device_probe bug due to duplicated stream ids")
+>>
+>> Link: https://lore.kernel.org/r/20210401154718.307519-8-jean-philippe@linaro.org
+>> Link: https://lore.kernel.org/r/20250415185620.504299-1-nicolinc@nvidia.com
+>> Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git cdf315f907d4
+>> Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git b00d24997a11
+>>
+>> Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+>> Signed-off-by: Joerg Roedel <jroedel@suse.de>
+>> Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
+>> Signed-off-by: Will Deacon <will@kernel.org>
+>> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
+>> Signed-off-by: Milan Djokic <milan_djokic@epam.com>
+> 
+> Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+> 
+> with the a small change to call arm_smmu_remove_master() from
+> arm_smmu_remove_device(), so that a removed device does not leave its
+> streams in the SID tree
+> 
+> 
 > ---
->  xen/common/kernel.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
->
-> diff --git a/xen/common/kernel.c b/xen/common/kernel.c
-> index 499023fae6..777ce3f958 100644
-> --- a/xen/common/kernel.c
-> +++ b/xen/common/kernel.c
-> @@ -617,8 +617,9 @@ long do_xen_version(int cmd, XEN_GUEST_HANDLE_PARAM(v=
-oid) arg)
->  #ifdef CONFIG_COMPAT
->          if ( curr->hcall_compat )
->          {
-> +            bool is_pv =3D is_pv_vcpu(curr);
->              compat_platform_parameters_t params =3D {
-> -                .virt_start =3D is_pv_vcpu(curr)
-> +                .virt_start =3D is_pv
->                              ? HYPERVISOR_COMPAT_VIRT_START(curr->domain)
->                              : 0,
->              };
-> @@ -629,6 +630,7 @@ long do_xen_version(int cmd, XEN_GUEST_HANDLE_PARAM(v=
-oid) arg)
->          else
->  #endif
->          {
-> +            bool is_pv =3D is_pv_vcpu(curr);
->              xen_platform_parameters_t params =3D {
->                  /*
->                   * Out of an abundance of caution, retain the useless re=
-turn
-> @@ -638,7 +640,7 @@ long do_xen_version(int cmd, XEN_GUEST_HANDLE_PARAM(v=
-oid) arg)
->                   * the developer impacted will be the one best suited to=
- fix
->                   * the caller not to issue this hypercall.
->                   */
-> -                .virt_start =3D !IS_ENABLED(CONFIG_DEBUG) && is_pv_vcpu(=
-curr)
-> +                .virt_start =3D !IS_ENABLED(CONFIG_DEBUG) && is_pv
->                                ? HYPERVISOR_VIRT_START
->                                : 0,
->              };
+> xen/arm: smmuv3: Maintain a SID->device structure
+> 
+> From: Jean-Philippe Brucker <jean-philippe@linaro.org>
+> 
+> Backport Linux commits cdf315f907d4 and b00d24997a11, adapted to the Xen
+> SMMUv3 implementation.
+> 
+> When handling faults from the event or PRI queue, we need to find the
+> struct device associated with a SID. Add an rb_tree to keep track of
+> SIDs.
+> 
+> Also handle duplicate SIDs, as bridged PCI devices may have multiple
+> streams with the same SID.
+> 
+> The backport is adapted to Xen's SMMUv3 driver structure and types.
+> Fixes are also included in the master insertion rollback
+> and teardown paths to correctly handle partially
+> inserted stream entries and avoid leaving stale rb_tree nodes.
+> 
+> Linux commits:
+> 
+>    cdf315f907d4 ("iommu/arm-smmu-v3: Maintain a SID->device structure")
+>    b00d24997a11 ("iommu/arm-smmu-v3: Fix iommu_device_probe bug due to duplicated stream ids")
+> 
+> Link: https://lore.kernel.org/r/20210401154718.307519-8-jean-philippe@linaro.org
+> Link: https://lore.kernel.org/r/20250415185620.504299-1-nicolinc@nvidia.com
+> Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git cdf315f907d4
+> Origin: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git b00d24997a11
+> 
+> Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+> Signed-off-by: Joerg Roedel <jroedel@suse.de>
+> Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
+> Signed-off-by: Will Deacon <will@kernel.org>
+> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
+> Signed-off-by: Milan Djokic <milan_djokic@epam.com>
+> [stefano: call arm_smmu_remove_master() from arm_smmu_remove_device(),
+>   so that a removed device does not leave its streams in the SID tree]
+> Signed-off-by: Stefano Stabellini <stefano.stabellini@amd.com>
+> Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+> Link: https://lore.kernel.org/r/9a738e6cf9c913131239a2518cda3fa9b3b3f53f.1793726692.git.milan_djokic@epam.com
+> ---
+>   xen/drivers/passthrough/arm/smmu-v3.c | 178 ++++++++++++++++++++++----
+>   xen/drivers/passthrough/arm/smmu-v3.h |  13 +-
+>   2 files changed, 164 insertions(+), 27 deletions(-)
+> 
+> diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthrough/arm/smmu-v3.c
+> index c5c8c90375d3..c7f9ed93940e 100644
+> --- a/xen/drivers/passthrough/arm/smmu-v3.c
+> +++ b/xen/drivers/passthrough/arm/smmu-v3.c
+> @@ -819,6 +819,27 @@ static int arm_smmu_init_l2_strtab(struct arm_smmu_device *smmu, u32 sid)
+>   	return 0;
+>   }
+>   
+> +__maybe_unused
+> +static struct arm_smmu_master *
+> +arm_smmu_find_master(struct arm_smmu_device *smmu, u32 sid)
+> +{
+> +	struct rb_node *node;
+> +	struct arm_smmu_stream *stream;
+> +
+> +	node = smmu->streams.rb_node;
+> +	while (node) {
+> +		stream = rb_entry(node, struct arm_smmu_stream, node);
+> +		if (stream->id < sid)
+> +			node = node->rb_right;
+> +		else if (stream->id > sid)
+> +			node = node->rb_left;
+> +		else
+> +			return stream->master;
+> +	}
+> +
+> +	return NULL;
+> +}
+> +
+>   /* IRQ and event handlers */
+>   static void arm_smmu_evtq_tasklet(void *dev)
+>   {
+> @@ -1060,8 +1081,8 @@ static int arm_smmu_atc_inv_master(struct arm_smmu_master *master,
+>   	if (!master->ats_enabled)
+>   		return 0;
+>   
+> -	for (i = 0; i < master->num_sids; i++) {
+> -		cmd->atc.sid = master->sids[i];
+> +	for (i = 0; i < master->num_streams; i++) {
+> +		cmd->atc.sid = master->streams[i].id;
+>   		arm_smmu_cmdq_issue_cmd(master->smmu, cmd);
+>   	}
+>   
+> @@ -1295,13 +1316,13 @@ static void arm_smmu_install_ste_for_dev(struct arm_smmu_master *master)
+>   	int i, j;
+>   	struct arm_smmu_device *smmu = master->smmu;
+>   
+> -	for (i = 0; i < master->num_sids; ++i) {
+> -		u32 sid = master->sids[i];
+> +	for (i = 0; i < master->num_streams; ++i) {
+> +		u32 sid = master->streams[i].id;
+>   		__le64 *step = arm_smmu_get_step_for_sid(smmu, sid);
+>   
+>   		/* Bridged PCI devices may end up with duplicated IDs */
+>   		for (j = 0; j < i; j++)
+> -			if (master->sids[j] == sid)
+> +			if (master->streams[j].id == sid)
+>   				break;
+>   		if (j < i)
+>   			continue;
+> @@ -1510,6 +1531,123 @@ static bool arm_smmu_sid_in_range(struct arm_smmu_device *smmu, u32 sid)
+>   
+>   	return sid < limit;
+>   }
+> +
+> +static int arm_smmu_insert_master(struct arm_smmu_device *smmu,
+> +				  struct arm_smmu_master *master)
+> +{
+> +	int i;
+> +	int ret = 0;
+> +	struct arm_smmu_stream *new_stream, *cur_stream;
+> +	struct rb_node **new_node, *parent_node = NULL;
+> +	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(master->dev);
+> +	bool *insert;
+> +
+> +	master->streams = _xzalloc_array(sizeof(*master->streams), sizeof(void *),
+> +					fwspec->num_ids);
+> +	if (!master->streams)
+> +		return -ENOMEM;
+> +
+> +	insert = _xzalloc_array(sizeof(bool), sizeof(bool *),
+> +					fwspec->num_ids);
+> +	if (!insert) {
+> +		xfree(master->streams);
+> +		master->streams = NULL;
+> +		return -ENOMEM;
+> +	}
+> +
+> +	master->num_streams = fwspec->num_ids;
+> +
+> +	mutex_lock(&smmu->streams_mutex);
+> +	for (i = 0; i < fwspec->num_ids; i++) {
+> +		u32 sid = fwspec->ids[i];
+> +		insert[i] = false;
+> +
+> +		new_stream = &master->streams[i];
+> +		new_stream->id = sid;
+> +		new_stream->master = master;
+> +		RB_CLEAR_NODE(&new_stream->node);
+> +
+> +		/*
+> +		 * Check the SIDs are in range of the SMMU and our stream table
+> +		 */
+> +		if (!arm_smmu_sid_in_range(smmu, sid)) {
+> +			ret = -ERANGE;
+> +			break;
+> +		}
+> +
+> +		/* Ensure l2 strtab is initialised */
+> +		if (smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB) {
+> +			ret = arm_smmu_init_l2_strtab(smmu, sid);
+> +			if (ret)
+> +				break;
+> +		}
+> +
+> +		/* Insert into SID tree */
+> +		insert[i] = true;
+> +		new_node = &(smmu->streams.rb_node);
+> +		while (*new_node) {
+> +			cur_stream = rb_entry(*new_node, struct arm_smmu_stream,
+> +					      node);
+> +			parent_node = *new_node;
+> +			if (cur_stream->id > new_stream->id) {
+> +				new_node = &((*new_node)->rb_left);
+> +			} else if (cur_stream->id < new_stream->id) {
+> +				new_node = &((*new_node)->rb_right);
+> +			} else if (cur_stream->master == master) {
+> +				/* Bridged PCI devices may end up with duplicated IDs */
+> +				insert[i] = false;
+> +				break;
+> +			}
+> +			else {
+> +				dev_warn(master->dev,
+> +					 "stream %u already in tree\n",
+> +					 cur_stream->id);
+> +				ret = -EINVAL;
+> +				insert[i] = false;
+> +				break;
+> +			}
+> +		}
+> +		if (ret)
+> +			break;
+> +
+> +		if(insert[i]) {
+> +			rb_link_node(&new_stream->node, parent_node, new_node);
+> +			rb_insert_color(&new_stream->node, &smmu->streams);
+> +		}
+> +	}
+> +
+> +	if (ret) {
+> +		for (i--; i >= 0; i--)
+> +			if (insert[i])
+> +				rb_erase(&master->streams[i].node, &smmu->streams);
+> +		xfree(master->streams);
+> +		master->streams = NULL;
+> +	}
+> +	mutex_unlock(&smmu->streams_mutex);
+> +
+> +	xfree(insert);
+> +
+> +	return ret;
+> +}
+> +
+> +static void arm_smmu_remove_master(struct arm_smmu_master *master)
+> +{
+> +	int i;
+> +	struct arm_smmu_device *smmu = master->smmu;
+> +	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(master->dev);
+> +
+> +	if (!smmu || !master->streams)
+> +		return;
+> +
+> +	mutex_lock(&smmu->streams_mutex);
+> +	for (i = 0; i < fwspec->num_ids; i++)
+> +		if(!RB_EMPTY_NODE(&master->streams[i].node))
+> +			rb_erase(&master->streams[i].node, &smmu->streams);
+> +	mutex_unlock(&smmu->streams_mutex);
+> +
+> +	xfree(master->streams);
+> +}
+> +
+>   /* Forward declaration */
+>   static struct arm_smmu_device *arm_smmu_get_by_dev(const struct device *dev);
+>   static int arm_smmu_assign_dev(struct domain *d, u8 devfn, struct device *dev,
+> @@ -1562,6 +1700,7 @@ static int arm_smmu_remove_device(uint8_t devfn, struct device *dev)
+>   	dev_info(dev, "Removed master device (SMMUv3 %s StreamIds %u)\n",
+>   		 dev_name(fwspec->iommu_dev), fwspec->num_ids);
+>   
+> +	arm_smmu_remove_master(master);
+>   	xfree(master);
+>   
+>   	/*
+> @@ -1576,7 +1715,7 @@ static int arm_smmu_remove_device(uint8_t devfn, struct device *dev)
+>   
+>   static int arm_smmu_add_device(u8 devfn, struct device *dev)
+>   {
+> -	int i, ret;
+> +	int ret;
+>   	struct arm_smmu_device *smmu;
+>   	struct arm_smmu_master *master;
+>   	struct iommu_fwspec *fwspec;
+> @@ -1585,7 +1724,6 @@ static int arm_smmu_add_device(u8 devfn, struct device *dev)
+>   	if ( dev_is_pci(dev) )
+>   	{
+>   		struct pci_dev *pdev = dev_to_pci(dev);
+> -		int ret;
+>   				
+>   		/* Ignore calls for phantom functions */
+>   		if ( devfn != pdev->devfn )
+> @@ -1613,26 +1751,11 @@ static int arm_smmu_add_device(u8 devfn, struct device *dev)
+>   
+>   	master->dev = dev;
+>   	master->smmu = smmu;
+> -	master->sids = fwspec->ids;
+> -	master->num_sids = fwspec->num_ids;
+>   	dev_iommu_priv_set(dev, master);
+>   
+> -	/* Check the SIDs are in range of the SMMU and our stream table */
+> -	for (i = 0; i < master->num_sids; i++) {
+> -		u32 sid = master->sids[i];
+> -
+> -		if (!arm_smmu_sid_in_range(smmu, sid)) {
+> -			ret = -ERANGE;
+> -			goto err_free_master;
+> -		}
+> -
+> -		/* Ensure l2 strtab is initialised */
+> -		if (smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB) {
+> -			ret = arm_smmu_init_l2_strtab(smmu, sid);
+> -			if (ret)
+> -				goto err_free_master;
+> -		}
+> -	}
+> +	ret = arm_smmu_insert_master(smmu, master);
+> +	if (ret)
+> +		goto err_free_master;
+>   
+>   	/*
+>   	 * Note that PASID must be enabled before, and disabled after ATS:
+> @@ -1679,6 +1802,8 @@ static int arm_smmu_add_device(u8 devfn, struct device *dev)
+>   	return 0;
+>   
+>   err_free_master:
+> +	arm_smmu_disable_pasid(master);
+> +	arm_smmu_remove_master(master);
+>   	xfree(master);
+>   	dev_iommu_priv_set(dev, NULL);
+>   	return ret;
+> @@ -1877,6 +2002,9 @@ static int __init arm_smmu_init_structures(struct arm_smmu_device *smmu)
+>   {
+>   	int ret;
+>   
+> +	mutex_init(&smmu->streams_mutex);
+> +	smmu->streams = RB_ROOT;
+> +
+>   	ret = arm_smmu_init_queues(smmu);
+>   	if (ret)
+>   		return ret;
+> diff --git a/xen/drivers/passthrough/arm/smmu-v3.h b/xen/drivers/passthrough/arm/smmu-v3.h
+> index 93986886f28d..484483322178 100644
+> --- a/xen/drivers/passthrough/arm/smmu-v3.h
+> +++ b/xen/drivers/passthrough/arm/smmu-v3.h
+> @@ -640,6 +640,15 @@ struct arm_smmu_device {
+>   	struct tasklet		evtq_irq_tasklet;
+>   	struct tasklet		priq_irq_tasklet;
+>   	struct tasklet		combined_irq_tasklet;
+> +
+> +	struct rb_root		streams;
+> +	struct mutex		streams_mutex;
+> +};
+> +
+> +struct arm_smmu_stream {
+> +	u32							id;
+> +	struct arm_smmu_master		*master;
+> +	struct rb_node				node;
+>   };
+>   
+>   /* SMMU private data for each master */
+> @@ -648,8 +657,8 @@ struct arm_smmu_master {
+>   	struct device			*dev;
+>   	struct arm_smmu_domain		*domain;
+>   	struct list_head		domain_head;
+> -	u32				*sids;
+> -	unsigned int			num_sids;
+> +	struct arm_smmu_stream		*streams;
+> +	unsigned int				num_streams;
+>   	bool				ats_enabled;
+>   };
+>   
 
---=20
-WBR, Volodymyr=
 
