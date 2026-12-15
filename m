@@ -2,40 +2,40 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBDA606A326
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:44:35 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1531437.1713895 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0495C606A31D
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:54:18 +0000 (UTC)
+Received: from list by lists.xenproject.org with outflank-mailman.1531447.1713905 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdNCw-00057J-JC; Tue, 15 Dec 2026 07:44:22 +0000
+	id 1xdNMK-00076S-FH; Tue, 15 Dec 2026 07:54:04 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1531437.1713895; Tue, 15 Dec 2026 07:44:22 +0000
+Received: by outflank-mailman (output) from mailman id 1531447.1713905; Tue, 15 Dec 2026 07:54:04 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdNCw-00057C-G1; Tue, 15 Dec 2026 07:44:22 +0000
-Received: by outflank-mailman (input) for mailman id 1531437;
- Tue, 15 Dec 2026 07:44:21 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xdNMK-00076L-Cj; Tue, 15 Dec 2026 07:54:04 +0000
+Received: by outflank-mailman (input) for mailman id 1531447;
+ Tue, 15 Dec 2026 07:54:03 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <nicola.vetrini@bugseng.com>) id 1xdNCv-00056f-6T
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 07:44:21 +0000
+ (envelope-from <nicola.vetrini@bugseng.com>) id 1xdNMJ-00076F-Hp
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 07:54:03 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdNCu-005A4M-JL
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:44:20 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xdNMI-00G48e-RB
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:54:02 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <nicola.vetrini@bugseng.com>)
- id 6b20efc9-2eae-0a2a0a5409dd-0a2a4503cb04-24
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:44:20 +0100
+ id 6b20f21a-e002-0a2a0a5209dd-0a2a450293da-2
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:54:02 +0100
 Received: from [162.55.131.47] (helo=support.bugseng.com)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <nicola.vetrini@bugseng.com>)
- id 6b20efd4-fae8-0a2a45030019-a237832fe536-3
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:44:20 +0100
+ id 6b20f21a-4900-0a2a45020019-a237832f854a-3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:54:02 +0100
 Received: from support.bugseng.com (support.bugseng.com [162.55.131.47])
  (Authenticated sender: nicola)
- by support.bugseng.com (Postfix) with ESMTPA id 2FD024EE0151;
- Tue, 15 Dec 2026 08:44:20 +0100 (CET)
+ by support.bugseng.com (Postfix) with ESMTPA id 5CB374EE0151;
+ Tue, 15 Dec 2026 08:54:02 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -46,55 +46,56 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; none
 Authentication-Results: bugseng.com; arc=none smtp.remote-ip=162.55.131.47
-ARC-Seal: i=1; d=bugseng.com; s=openarc; a=rsa-sha256; cv=none; t=1797320660;
-	b=wriD400vXwmPbFQowqH7c+A391aith5zgkpeQG6wAf5BOtzeFOQgv1NzzepI1Z5m2UhN
-	 lHheIUAKEgy2N0wD/U3xShjOceC9GIfOi0wVk7V727GbPXizd8vINIQQbo+NXeoGtGH5+
-	 12IMwucohucSYYWhKx0cJOjBSl2ScArtieF74DXI//ndbWeltEArrn8XOcBEyXeu5J7Cf
-	 RsjA3Uka/GtKhoRcfW8A3hc6wrwziJRtDIyMPlwQsrE6VenIh3vQapHT9l7sj5Ljj6LH0
-	 guRMNursAYj4I+OFD5W46EM0wve6HciJEOx31Vg84qkpIXOkysMvMztpGvldFzzCUYyg9
-	 c+e+4PMpDOUOreRdWvJ4Cbs6ZjrCeLzVHsH+K9mttjjkoDNX9ReuDvaLwC4gxVFUcj9CL
-	 PQW2JGptC4irWwlcSL8al/3OoyoFlM1k5ODE3e/1E4GH/m6Rc8YHI7cYcck2aH+W0jsRD
-	 pTvfBVf0xRN8e8Ys0180HHrMiTqs597asBZ35IdF3dmNOCwmz3U4IpqJYvc6X96bf0Ran
-	 jOkgBSmVhD13nBbmQE+e+AJiZV/mZczhORZwMFAmrGdpW8GPZ/3ZqZfMLj0W+TPIYDktO
-	 fQTbpgpC8MEnhK2oGdlkzYSvKPEZeKXmM/0+UzA8cJGNNeHsH4wmf578s2c/Yq8=
+ARC-Seal: i=1; d=bugseng.com; s=openarc; a=rsa-sha256; cv=none; t=1797321242;
+	b=DwLdklBtMa4ucNPnx8UKcf9rwscvaF1fPKmbfpn41CJI7KRXOa6WXdJ/UbQuW0/ouliS
+	 AT0Q2XEwInKVXebCTuDAf1UdCxZjbNA95TMnFrJpzqdxJmZ4Cf3AX44MDW19C/oEOH771
+	 O4Ant48Pyx35MiWEoImpS2kDxWA2tRKM05K2NF6ceM0seVnY5mzQfrs40qvtYApDtHKp3
+	 A7u6q5tzf68TMdehPRFwwP1Lb6CSUBWdGsLIlOizsvKiogfvy2W7Z6N5VoWOwUCNjnEEp
+	 y/OcdlxeTcKyMpFisMwH0wXX9oreRWFChyup6ZNjjEQxGUZBxAqXcpZVA7Kr1Wt3bethW
+	 Ecc2c3E+1gf//yMginAAg0p9P+t+1d5k1iR/jX3rKnWs/xF0t52xn/Oe0s+VTpiui0nZ7
+	 jUSwyC7NaN9NRVOFdasNINiF7JyDflHU4QN+PpFUxWZUTA/gBufxRu/CAQVCNoaEMWPTQ
+	 ORGfqGFF9w5wTDRTnYZrE8/YuKhK4LuRzHkC64nQgX6NRrzSxJSEzyRd32fPjomOm5mJ1
+	 p5bT3T5qdry3IQ5X9MvTJueTVATV4De4DBaWeLyUkbaB/VjkMgrqAVgpt6Y/TFOJXghUv
+	 dWA9zdVPVaywEwgI7VEQ0eEa7GxJ/qzzizk1OnZGdlpH15C43Rk9BRZl8wcOp6E=
 ARC-Message-Signature: i=1; d=bugseng.com; s=openarc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797320660;
+	c=relaxed/relaxed; t=1797321242;
 	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
 	 Message-ID:X-Sender:Organization:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3TwUUjGQbF1pejP/+N5U3ZcntsOA4fnPVsCxqsDjr2Q=;
-	b=GfbMjtkFWA+SkE3WRprkXbzMQlvDjnBqMQGs4Xk5PinSbo9hSZfN8LNicvXAZuxqzCs1
-	 4GkPl6GnlUFgZrosDYoY88weT+FGTRloqTfSJbj4ix3weBSaQ5SpUa+8jnVEFXOSe3kBX
-	 GG5QiX6uq3mMfcfabEwVxSRVQ1BZpaG0tjcGG7iPbxF4w/dbPMC3jIlkZ+EqpGniJKYx8
-	 s8uRcI3otbzEi7UBkEBxSbhyMnD+AhmzSL48CyIPb52jDwwfkD9fP3tsBcnNNCRXAQkJs
-	 t4H0YmxgtW7rbsor1RwChRc1ueRfiKq4JYkCjoTK+cfxA+dPYbVWp1uiAJeOkOogxGv2i
-	 WszdM71mzqdU6Pg/Oafj/WTTMVOf1s2xnrfVHZ2Mmb8QllcEEDxzZBK4J9eN319AnhwKr
-	 z4cPe19Kw+ut9NjEVhMnRsMPTbuEP58vTrwFCbHNZ5PikJabwgtp0B/VC5r0soR+wvN4o
-	 8Mqdiiq//46iu3a8TUNQ4Dz34rmFrSrZlfYzuY6WODggU0QsVz9GGpiUehSfyb0mxVO9e
-	 6nwKME5Xf71qT8zvpistIoe7EmLyv51bnhCstCpDMo42UFVfYR9yOARQVK8wVXlOH22FE
-	 dZTwanTCFVMy2xvwW+Q5a6GhmSNFHkHFuaGAe1wQUGVPKxQ2v2cvm2E8ZDCY9OA=
+	bh=ESrZ2cpNiA7+mzXlY38FyNBfjvqb+3soyw+ewPiv1Jw=;
+	b=ZrAjSx8knfv0OZkEnBHdxI0ObQ2kqXMqIJgEz3RaxZumhjtr1Iyj/+LjvdcGpn8QBU4+
+	 w3NMIUToMuoI5cbvxIfPHzU17yf1BzW18L+W1v58eYGJWwoN2ggGciTsGCRagOcLipPkX
+	 HyXsRmXzNStzbDpKxwXSHsYCUmOvuGAUbdhOQ56yFfF+Qr/r95AnhRQAG9Jxr8oxH6/Ca
+	 tV4HXrSWHig0lKfioPm96UifKE7HWj+E6E9aZPwER4HvqElEggHzT89FM6CoojeJIlBzV
+	 qwlAay+IpfuqQVlW0L9cvmSxkhfR9y0LxS2hYH9Kwu4EPVu28jG6BqOzVWq3nIOJcf08J
+	 BFb5aXmBYu55lRZum5wIN8BFVoPjj3aCFIX5j4L28PMhdGmIMkEoZFdSs9JppIK7lKpfk
+	 KVSq9WVLI9CSBFPcHFMudsgp7x3+j6ZjdNBUdLrHIdx4FwLM4M6W+0W9AgdL0PsPBD458
+	 WY/AhejyWjNdfjzntIe+2AB+xfaX5oaTVzmvGyEUolu9qaMS/3Ap0aEdrsADvzS3LhhD/
+	 pvLrjlTYmM9ec/39Vau9VBkvJBe9/+tk/iSLz2pzvScP0v2w+pWuLk8yROkpvxoVZSi5w
+	 Oyeyx/fdtdajERVitu1+bLn8pqf+eJGroDdeU7KNFy369b8OpK/LIcXoQUoNhfk=
 ARC-Authentication-Results: i=1; bugseng.com; arc=none smtp.remote-ip=162.55.131.47
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:44:20 +0100
+Date: Tue, 15 Dec 2026 08:54:02 +0100
 From: Nicola Vetrini <nicola.vetrini@bugseng.com>
-To: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>
-Cc: xen-devel@lists.xenproject.org, Doug Goldstein <cardoe@cardoe.com>,
- Stefano Stabellini <sstabellini@kernel.org>, Baptiste Le Duc
- <baptiste.le-duc@vates.tech>
-Subject: Re: [PATCH 01/21] automation: use the ECLAIR version 3.15.0
-In-Reply-To: <8e777e0a47de1b98e7e6ac3f9373174d2bab81c2.1797276215.git.dmytro_prokopchuk1@epam.com>
+To: Stefano Stabellini <sstabellini@kernel.org>
+Cc: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>,
+ xen-devel@lists.xenproject.org, Doug Goldstein <cardoe@cardoe.com>, Baptiste
+ Le Duc <baptiste.le-duc@vates.tech>
+Subject: Re: [PATCH 02/21] eclair: drop redundant mem* configurations
+In-Reply-To: <ad261f7d-7c1c-7b89-7571-3605e5052d0b@kernel.org>
 References: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
- <8e777e0a47de1b98e7e6ac3f9373174d2bab81c2.1797276215.git.dmytro_prokopchuk1@epam.com>
-Message-ID: <41e3d88b3b6d4e1e0c698c4b670242bc@bugseng.com>
+ <fbf41167425f41152778330218cd7926ca9a456a.1797276215.git.dmytro_prokopchuk1@epam.com>
+ <ad261f7d-7c1c-7b89-7571-3605e5052d0b@kernel.org>
+Message-ID: <528dbe87ae0133d26860726b138f49e8@bugseng.com>
 X-Sender: nicola.vetrini@bugseng.com
 Organization: BUGSENG s.r.l.
 Content-Type: text/plain; charset=US-ASCII;
  format=flowed
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-33051d/1797320660-6E4CF4E9-E9A73F73/0/0
+X-purgate-ID: tlsNG-720697/1797321242-F2B976C6-31C985E9/0/0
 X-purgate-type: clean
-X-purgate-size: 1561
+X-purgate-size: 2627
 X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
@@ -102,43 +103,71 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-14 21:04, Dmytro Prokopchuk1 wrote:
-> Run the analysis jobs in the eclair:3.15.0 container which
-> has installed the ECLAIR version 3.15.0.
+On 2026-12-15 02:34, Stefano Stabellini wrote:
+> On Mon, 14 Dec 2026, Dmytro Prokopchuk1 wrote:
+>> From: Nicola Vetrini <nicola.vetrini@bugseng.com>
+>> 
+>> Drop the MC3A2.R21.14, R21.15 and R21.16 settings that mapped the
+>> mem* macros onto the Standard Library checks. ECLAIR 3.15.0 does
+>> not need them.
 > 
-> Signed-off-by: Dmytro Prokopchuk <dmytro_prokopchuk1@epam.com>
-> ---
->  automation/gitlab-ci/analyze.yaml | 1 +
->  1 file changed, 1 insertion(+)
+> Why 3.15.0 doesn't need them?
 > 
-> diff --git a/automation/gitlab-ci/analyze.yaml 
-> b/automation/gitlab-ci/analyze.yaml
-> index 2f782c38c8..72ba3dbe4f 100644
-> --- a/automation/gitlab-ci/analyze.yaml
-> +++ b/automation/gitlab-ci/analyze.yaml
-> @@ -1,5 +1,6 @@
->  .eclair-analysis:
->    stage: analyze
-> +  image: eclair:3.15.0
->    tags:
->      - eclair-analysis
->    variables:
+> Did you check that the three rules still report on mem* calls with
+> 3.15.0? They aren't clean guidelines, so CI wouldn't notice if they
+> went quiet.
+> 
 
-Hi Dmytro,
+Basically it became the default and does not need to be spelled out 
+anymore (it would actually be a syntax error to do so)
 
-aside from what Stefano said, I have some notes about this patch:
-
-- Is this image the one already present on the runner(s)? That image was 
-created some months ago, and while I believe its content is correct, I 
-did not run extensive testing on it. It also contains some unnecessary 
-stuff related to code coverage which is not strictly needed, if I 
-remember correctly.
-- I would propose to upstream the definition of the Dockerfile to 
-generate the image, so that downstreams may benefit from it and it is 
-better documented.
-- Would you be open to update to the latest ECLAIR release 16.0.0 
-instead? That could have, aside from more bugs fixed, some nice features 
-that Xen developers may benefit from having.
+> Also, if patch 1 moves to the end, this patch must move with it.
+> 
+> 
+>> Signed-off-by: Nicola Vetrini <nicola.vetrini@bugseng.com>
+>> Signed-off-by: Dmytro Prokopchuk <dmytro_prokopchuk1@epam.com>
+>> ---
+>>  automation/eclair_analysis/ECLAIR/analysis.ecl | 17 -----------------
+>>  1 file changed, 17 deletions(-)
+>> 
+>> diff --git a/automation/eclair_analysis/ECLAIR/analysis.ecl 
+>> b/automation/eclair_analysis/ECLAIR/analysis.ecl
+>> index 6d51cb15a8..4130ebc154 100644
+>> --- a/automation/eclair_analysis/ECLAIR/analysis.ecl
+>> +++ b/automation/eclair_analysis/ECLAIR/analysis.ecl
+>> @@ -17,23 +17,6 @@ setq(analysis_kind,getenv("ANALYSIS_KIND"))
+>> 
+>>  -enable=B.EXPLAIN
+>> 
+>> --doc_begin="These configurations serve the purpose of recognizing the 
+>> 'mem*' macros as
+>> -their Standard Library equivalents."
+>> -
+>> --config=MC3A2.R21.14,call_select+=
+>> -{"macro(^memcmp$)&&any_arg(1..2, 
+>> skip(__non_syntactic_paren_cast_stmts, node(string_literal)))",
+>> - "any()", violation, "%{__callslct_any_base_fmt()}", {{arg, 
+>> "%{__callslct_arg_fmt()}"}}}
+>> -
+>> --config=MC3A2.R21.15,call_args+=
+>> -{"macro(^mem(cmp|move|cpy)$)", {1, 2}, "unqual_pointee_compatible",
+>> - "%{__argscmpr_culprit_fmt()}", "%{__argscmpr_evidence_fmt()}"}
+>> -
+>> --config=MC3A2.R21.16,call_select+=
+>> -{"macro(^memcmp$)&&any_arg(1..2, skip(__non_syntactic_paren_stmts, 
+>> type(canonical(__memcmp_pte_types))))",
+>> - "any()", violation, "%{__callslct_any_base_fmt()}", 
+>> {{arg,"%{__callslct_arg_type_fmt()}"}}}
+>> -
+>> --doc_end
+>> -
+>>  -doc_begin="Do not analyze intermediate linking artifacts, as they do 
+>> not differ from their final
+>>  counterparts for the purposes of MISRA C static analysis."
+>>  -file_tag+={xen_efi_tmp, "^xen/\\.xen\\.efi\\.([01]|alt\\..*)$"}
+>> --
+>> 2.43.0
+>> 
 
 -- 
 Nicola Vetrini, B.Sc.
