@@ -2,41 +2,60 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C321C606A31D
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894AC606A31D
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rHzSFehA
-Received: from list by lists.xenproject.org with outflank-mailman.1531550.1714016 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=A/+GTLQj
+Received: from list by lists.xenproject.org with outflank-mailman.1531551.1714021 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdOMZ-0005os-OG; Tue, 15 Dec 2026 08:58:23 +0000
+	id 1xdOMa-0005rE-0Q; Tue, 15 Dec 2026 08:58:24 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1531550.1714016; Tue, 15 Dec 2026 08:58:23 +0000
+Received: by outflank-mailman (output) from mailman id 1531551.1714021; Tue, 15 Dec 2026 08:58:23 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdOMZ-0005ol-LW; Tue, 15 Dec 2026 08:58:23 +0000
-Received: by outflank-mailman (input) for mailman id 1531550;
+	id 1xdOMZ-0005r5-T1; Tue, 15 Dec 2026 08:58:23 +0000
+Received: by outflank-mailman (input) for mailman id 1531551;
  Tue, 15 Dec 2026 08:58:22 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xdOMY-0005oU-38
+ (envelope-from <Michal.Orzel@amd.com>) id 1xdOMY-0005oT-3A
  for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:58:22 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdOMX-000HNh-G7
+ id 1xdOMX-00GKOL-Fg
  for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 09:58:21 +0100
-Received: from [10.42.69.12] (helo=localhost)
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b21011b-2eae-0a2a0a5409dd-0a2a450cee06-48
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 09:58:21 +0100
-Received: from [209.85.167.49] (helo=mail-lf1-f49.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b21012d-f479-0a2a450c0019-d155a731dc18-3
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 09:58:21 +0100
-Received: by mail-lf1-f49.google.com with SMTP id
- 2adb3069b0e04-5c0a520df2eso287687e87.0
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 00:58:21 -0800 (PST)
+ (envelope-from <Michal.Orzel@amd.com>)
+ id 6b21012b-bab6-0a2a0a5309dd-0a2a4501953a-6
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 09:58:20 +0100
+Received: from [52.101.201.35]
+ (helo=PH7PR06CU001.outbound.protection.outlook.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Michal.Orzel@amd.com>)
+ id 6b21012b-5bcc-0a2a45010019-3465c923c0a8-3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 09:58:20 +0100
+Received: from BYAPR06CA0011.namprd06.prod.outlook.com (2603:10b6:a03:14b::46)
+ by SA1PR12MB9515.namprd12.prod.outlook.com (2603:10b6:806:45a::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 08:58:13 +0000
+Received: from MW1PEPF00018892.namprd03.prod.outlook.com
+ (2603:10b6:a03:14b:cafe::82) by BYAPR06CA0011.outlook.office365.com
+ (2603:10b6:a03:14b::46) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 08:58:06 +0000
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ MW1PEPF00018892.mail.protection.outlook.com (10.167.249.169) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 08:58:05 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
+ 2026 02:58:05 -0600
+Received: from [192.168.31.141] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 15 Dec 2026 02:58:03 -0600
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,212 +64,125 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1797325101; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PQ98XUWP87RIKk6DvNgIqO9pqRg0g4FRROPabaZoQyKX6YxcyLxTZxKaseCpLVQhmy
-         WjnQcZLoUqPPjgeCNhTLDUhwrGTvYc5HbOPOQAG4bpb0FbcUd8ZmIKExOzT6hGWrtqu0
-         sk+PMCBKJN8eCFnwUQ58xdIsxQAfECj3zdhFD/LJhh+sWXZs6PhCszdSvuvsFihPLqYJ
-         yIvRU87XrUY/pdtHcbL8Mxk0wu2TFVNMKrFRcvqI/c6YipN8f4tiZ1Jpf4PZ2LFdhnL8
-         OyzAtgE9NhWQ61wRJi9WsBq1MmXw0K+xo4Pu9KSYfzyviRHePawKXgQ3dc0K7xd2We1Y
-         cwXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rsIpTOVmXbLBHdOppVHpfGaixoCugmVuqdxewi7BlYI=;
-        fh=tLgg9VBiM+tH11zAo+fZK64ZkUSPl/VxpU5+Ybt/MrA=;
-        b=MyCKhqPxXTwfWaIS8A/v+PcnHkqcabKnXL1wq8u4axt39LsW9os7mQ7QSPCg7XBYZm
-         ehVGjTXJAouZUwXCjRJIRgzgWveJvUVzkOTAhsZaDT7p5c38yvoxWEXpx+jotHYuMOQ5
-         TCKLECSYNw9R8m6y/4uzCgonH3ckp4deHFgkqOw0qQ2mgq5IOodEUPisj1ZXZj4HCSh5
-         kfJKpzNmmzpWYeZzPYwz7LoL/3lffvxoXt+LEILS6M5pMuTEPyNUazXew1s2iuxW6+1p
-         5Pei1hGKLtaJRbEzDhDSoGagh90Q9JpTZkic8OF6aLXzNZ0co7KIqcX4mSTSux1L/ZlJ
-         H+SA==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797325101; x=1797929901; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rsIpTOVmXbLBHdOppVHpfGaixoCugmVuqdxewi7BlYI=;
-        b=rHzSFehAvLnT9MR18g81ybQRNvb6tYe6meZObFwKQQPt31EZOwpFNyVrgDvz04S3kn
-         zyrvLRQObyDj1G2yaSBH+Q4TloSun3ZCIHdzmPPtg6wWWhBiXYTVcHm8E4cCdgEpfPEe
-         mMK8lvM6nMSCZuL+fh7IWw87la6Otl48OsVGwmPFfZKa2SoOaeibOJC+4pmUOMTbbnu4
-         1yLwk/tMOmbQouw3HEDIODYTVCvIRBtelazuArJg4/UMI4ZRne923pzVFFKoanRDdTOL
-         U7dIGn+UUmiZIhJRXi/mrkQEeZ8LENRhZr2/0zha07MRC6z00CIQHe10tu5cFpmEAXnf
-         Bnww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797325101; x=1797929901;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rsIpTOVmXbLBHdOppVHpfGaixoCugmVuqdxewi7BlYI=;
-        b=ZPopFWhm/TagMpFv8gq+MPoeKENayk6BbVI5HD3/SHHcTO6AED2gvMAbxMC6cyVqOe
-         VmpeX4yfD4XIelOVEfROE2nDa0aypFK01U3dj0/GJqa/3y6Fz7ckNXFQbLkcqxnTQXPX
-         lFDpeq1qSuarNrTFe5+Um54srvp3f0bCdO7Rx77cPFF2kMXYtVXx0Y8PmioHudtHJUJA
-         2Od+twOQ5VgJ6c0dq3npS1zwNCb1Ap3n+SxmPLekIYqzrJGMJQv27zYl+Rfd1OtOZNG0
-         Pp7e5YmpFBeQXPd86ZyCp79/z5smYIXqYGWHNcJEFwsLAECwSqqVk+uj83JqwPAYIusR
-         hC7g==
-X-Forwarded-Encrypted: i=1; AL+hErEjNjxgpYjsI1NcJjB8kQ7aDz7lBHD5L7klsdjxNbKgsgdk9gzu/+4FtkYMQQc8RWA0e6AgQNcqUWA=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uHkoJ73KjjAuuiCnw1zVcRlJvH1a4aDfjk+9QYPCf7A7MnriOA7
-	LwP63q/zMutLFEw2qri0nlzvxHwVcIV0Sskt/YRTsN0lB68OxZHSnb7M6Iq27rxf4aD/J17pYz+
-	1Hex5l/BQgdSkqs+YaOUwTZAjV2WCyM8=
-X-Gm-Gg: AZFdTZcS8S54t+2jjGMyHTPd/X/mmXkDSO2evN2MVGu4xYS9SRjEjfrnyet/rOCwdoH
-	XXRImVRs4UyZYMLTy+JsKm3B8L/PTzkionLy25xj4cgIZxDorDxxmLIL5QbdG5yLpLgHeWte9iC
-	+C9jxvJRceZrHjIebrBnqTTS1V/I1UPw87AmDxKEcbe6Pv+XBsK0rq0EjYmmIqJEwE56huCb8IY
-	ahTvqJOZAzZG3J/gnWFyGdLmY/i3mh5tpZQPPVFUeClF4oasfXjB9YJUSeCUQfpKDd96pwmyhca
-	bXrG1Nsac5jv/XPATqCWh2XgO2rNL4qD4uaujjAwbR6FEnbc6wHEMqXlmxFWGziWQVnPKbcJVLO
-	tIosdt51X90aP31LrWzr3qUNX0dKZrGKfArETccJi1N/tR80UGOJTV1VvzS7AwY5xavTi39X3Wa
-	E=
-X-Received: by 2002:ac2:5b11:0:b0:5c5:3c6f:72c6 with SMTP id
- 2adb3069b0e04-5c53c6f74bcmr529742e87.66.1797325100641; Tue, 15 Dec 2026
- 00:58:20 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VeIqtClhogFdiB7xforYhZjy/AeIB4IXVgeQ1MihwNYOWhnzqTGmMWtL3htPnizCuHQNH4Yw3W16FIrtWFzjPgEU1M6ch4t/68jLSvX08yPAyVnKkaFsoxRTrFpmxAo00ieIMELVSI8Yyz3TtD4nu7ihb5LxuRSuaIMh88retVARfIviPTxBN73etBxsfXMeziLIzwRdJWrh/+IC/2OYMZ22iFEobtNV335pcrVXOdUtFoQTg/LWqDPf/72GRrkFsEvKcAwS3DK+KEhx0s5TWWaPfLdsCp+EGLOU3b16Y9Q5DCoc3oH0zweaLrqSaa5io3QTB2dzgrwbfmCYf9/OZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tRPBG8UseGpSHaVkspG1umuYwflhumyBm6L7R1I1laQ=;
+ b=xl9WyIJPIReBi0Zj/0eZxm94dHI9OtUFj0BZ10fMMounAaKe/jLo+2gF0Dq8Lrr5CyNkpCQcCaAzFgZiKU5YP2aDOopH1RvMPpqdpNeAdPh3rTdWdngA+ktZWgi8bitCk6gxyHuWbdhPViosT1pBntVNt7HGmxM4/RQ35ggOjojbz942TYLW6cj750KVYtL3AmC82xVwHhKjzAGSPnx1Xz2jzwaBsUeTDAZAiftE02uhBqjstT2yT9aBb/qdxM1n+cMaQUfbMh38JjFJbDLlZXhdIBohe73X3LC5l2HPOTfHGExypsD5BmPr7LM1GMgXU65rZZTkXIsPgndwmyjyWg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=electrifex.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tRPBG8UseGpSHaVkspG1umuYwflhumyBm6L7R1I1laQ=;
+ b=A/+GTLQji2Fx9tBKB6QaI9tuFl5LY96Oq5TLDJ6bG3VJQxlmiAqpNMOQYEO0KzTS6ZjH9xbXs9o6s/FtWJXPzAP+qpgYHaamB4gfNazAJLa8O/gQUa62JKZ8PFqj3aWYb6MgezBXvIzW9zfj8FLqbbyt0bczaPGuACQPQdRgbfQ=
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Message-ID: <93ca2c37-0e6e-4170-8d53-f734948ec138@amd.com>
+Date: Tue, 15 Dec 2026 09:57:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120160804.230032-1-mykola_kvach@epam.com>
- <23166d22-4d96-41c0-8da5-789fdc8b3cd7@suse.com> <CAGeoDV9wpYtgQJvL_ajGT8eZCzCt_BVm+niCXkps2WtdqoaCaw@mail.gmail.com>
- <237340f5-a75f-48d6-baf8-daebd8083968@suse.com>
-In-Reply-To: <237340f5-a75f-48d6-baf8-daebd8083968@suse.com>
-From: Mykola Kvach <xakep.amatop@gmail.com>
-Date: Tue, 15 Dec 2026 10:58:08 +0200
-X-Gm-Features: Aa3M54pHfjkPsNC4eaLVGT2vGZnS-cIE6V3zg1HPKNvHzzCHfuFDiB20ehYWOMc
-Message-ID: <CAGeoDV8J6dxwOP9ZzAZ2FVUR_S26jcpDDU72EMmtCcNRQs_Mpw@mail.gmail.com>
-Subject: Re: [PATCH v2] xen: handle domain_shutdown() return values
-To: Jan Beulich <jbeulich@suse.com>
-Cc: Mykola Kvach <Mykola_Kvach@epam.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Julien Grall <julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, 
-	Michal Orzel <michal.orzel@amd.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
-	Andrew Cooper <andrew.cooper3@citrix.com>, Anthony PERARD <anthony.perard@vates.tech>, 
-	=?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
-	Teddy Astie <teddy.astie@vates.tech>, Dario Faggioli <dfaggioli@suse.com>, 
-	Juergen Gross <jgross@suse.com>, George Dunlap <gwd@xenproject.org>, 
+User-Agent: Mozilla Thunderbird
+Subject: Re: drivers/char: imx-lpuart: add i.MX95 compatible
+To: Edwin Thankachan <Edwin.Thankachan@electrifex.com>,
 	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
+	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, Volodymyr
+ Babchuk <volodymyr_babchuk@epam.com>, John Ernberg <john.ernberg@actia.se>,
+	Peng Fan <peng.fan@nxp.com>
+References: <PN7PR01MB79105120034FE2DBFC070BC3F8EC5F2@PN7PR01MB791051.INDPRD01.PROD.OUTLOOK.COM>
+From: "Orzel, Michal" <michal.orzel@amd.com>
+Content-Language: en-US
+In-Reply-To: <PN7PR01MB79105120034FE2DBFC070BC3F8EC5F2@PN7PR01MB791051.INDPRD01.PROD.OUTLOOK.COM>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-d25034/1797325101-5290EA5B-26CE7CC2/0/0
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW1PEPF00018892:EE_|SA1PR12MB9515:EE_
+X-MS-Office365-Filtering-Correlation-Id: fc67b649-06f0-479e-ad64-08df5a8988af
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|22082099003|18002099003|261102123227099003|10067099003|56012099006|261026121527099003|261021121427099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	NMdONjoQW5JQdxjmGbt5lgquOBADwU/AgJ8xy1AXeZasgXb3fzcgDnBdMO48Izi3E+U4d8AsPl/SmnT7cMSLI2y+QMxYjtLp3LRPjJ4ILxoX0pPfH8GWedyozvavOaiYnnqlzkEYHulyvK7SFZImtj8yyFCprF4Bl2Re3gQW0y5DDOtU95zAs+XYgufYl2xaNnb9M1+gTL9UoYCThuP++2YN1FkGmHfPceeM9QrhxS+jhEEIkHdetjPcyg4K+dXwB4Yy77tRGPKc+H0h1OI7W9re7j8ecn9LEzYmLABJ/w/JLppc7FDTVnKzZtULh/5R2wLvL5yxEdTWV+s6lK48xKJdmuJwIoJkeeTtgofmvBsHPfXmc3QvbU2MJB0GDn/ofR0drg/IowfRyG1pSMexyvna40IRX7Ge9coKbrdNbwUYZxFosMMbI2q9G2tD5OkJlZvBiFCd/B0CooRqON+8iWI588jlKIUbDvWrqtuvno9TDXu4cdgJ/HSskzReY2u/bCjj1e2vsokYiOqj1V4xNguB/5jbN46FYMjhZc1rWXQyoFfUTSeNG5w705fxToBLlqwF/rHwuF/Ivu2xPv3rY5tTrXzEuPa/PgIEb78PTFlivTW+9nW3jq2M+gahjdzAw9ZTOcCxlMEgNQJVqmcQhaIyFomlzZ0DkRLWZ6qICra6mQUrE+4CZrRXsExUPEYaVSXkLew6RGuKrdd54PQ5Kw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(22082099003)(18002099003)(261102123227099003)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	6s5GYCKyjAIJicAahZGhiihfn41AgM+v+gw8nEOlpmX8NkWzT/MOHvmfNVb77342mfFtmWNzCM2xTuL82rFSsw0RMTgTqs/RJm1GCSY/hUA3GzBumHF9wTdDr/JXaP4J5oRmk4kqZZJdF4rvaX+5bD+ktLgzN/PGVFM4H2zqbqbiHMhIo0Rf/Fx+caT9yw7VFSvYgf/SUci9DZ3d/+swzfS9XO8mtd1r+zi+jvu6D8G6LAVz9yNxVGEu/UV7RJQt2ICkM0AZAdDJ+2Uef89Lmxw6r8ynDj1j1fsPFupu7atU/powwgC16rqKH0Sdlr+bJ3idLLry1eP4Lr1CKkSFf/zCCEBHRv7+k6Db3+EfeWoMfe+0z7HsVCloJBHE/to4furlROvTCs6VuRXPGozknYV7ln8/qaX1EPaWFX7JA8jHoPQUXcaLSCN9TZOn4CK6
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:58:05.9233
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc67b649-06f0-479e-ad64-08df5a8988af
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MW1PEPF00018892.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB9515
+X-purgate-ID: tlsNG-d62444/1797325100-CBF485FD-BCF437D3/0/0
 X-purgate-type: clean
-X-purgate-size: 4126
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+X-purgate-size: 1632
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
 
-Gentle ping.
 
-On Wed, Dec 2, 2026 at 9:20=E2=80=AFAM Jan Beulich <jbeulich@suse.com> wrot=
-e:
->
-> On 01.12.2026 21:21, Mykola Kvach wrote:
-> > On Mon, Nov 23, 2026 at 10:19=E2=80=AFAM Jan Beulich <jbeulich@suse.com=
-> wrote:
-> >> On 20.11.2026 17:08, Mykola Kvach wrote:
-> >>> --- a/xen/arch/x86/compat.c
-> >>> +++ b/xen/arch/x86/compat.c
-> >>> @@ -39,14 +39,11 @@ long do_sched_op_compat(int cmd, unsigned long ar=
-g)
-> >>>      case SCHEDOP_shutdown:
-> >>>          TRACE_TIME(TRC_SCHED_SHUTDOWN,
-> >>>                     current->domain->domain_id, current->vcpu_id, arg=
-);
-> >>> -        domain_shutdown(current->domain, (u8)arg);
-> >>> -        break;
-> >>> +        return domain_shutdown(current->domain, (u8)arg);
-> >>>
-> >>>      default:
-> >>>          return -ENOSYS;
-> >>>      }
-> >>> -
-> >>> -    return 0;
-> >>>  }
-> >>
-> >> I'm not quite sure whether we ought to alter the behavior of this (ver=
-y)
-> >> legacy hypercall. The case you mention in the description (shim) post-
-> >> dates this hypercall's replacement by many years.
-> >
-> > I tested a cancelled suspend through the legacy hypercall with PV32
-> > and PV64 test guests. Without the shim, both saw 1. With the shim,
-> > they saw 0 before v2 and 1 with v2. I haven't found a released guest
-> > that relies on this, so the change is only for consistency: the newer
-> > sched_op already returns this value in shim mode.
-> >
-> > If you prefer, I can drop this hunk, or limit it to passing through
-> > the result for SHUTDOWN_suspend.
->
-> Well, personally I'd prefer (as said) that this hypercall wouldn't be
-> altered in behavior. Yet both here and ...
->
-> >>> @@ -1750,12 +1754,16 @@ void hvm_triple_fault(void)
-> >>>      struct vcpu *v =3D current;
-> >>>      struct domain *d =3D v->domain;
-> >>>      u8 reason =3D d->arch.hvm.params[HVM_PARAM_TRIPLE_FAULT_REASON];
-> >>> +    int rc;
-> >>>
-> >>>      gprintk(XENLOG_ERR,
-> >>>              "Triple fault - invoking HVM shutdown action %d\n",
-> >>>              reason);
-> >>>      vcpu_show_execution_state(v);
-> >>> -    domain_shutdown(d, reason);
-> >>> +    rc =3D domain_shutdown(d, reason);
-> >>> +    if ( unlikely(rc < 0) )
-> >>> +        gprintk(XENLOG_ERR, "Failed to shut down after triple fault:=
- %d\n",
-> >>> +                rc);
-> >>>  }
-> >>
-> >> Here and ...
-> >>
-> >>> --- a/xen/common/sched/core.c
-> >>> +++ b/xen/common/sched/core.c
-> >>> @@ -1588,6 +1588,7 @@ static void cf_check domain_watchdog_timeout(vo=
-id *data)
-> >>>       */
-> >>>      struct domain *d =3D _p((unsigned long)data & PAGE_MASK);
-> >>>      unsigned int id =3D (unsigned long)data & ~PAGE_MASK;
-> >>> +    int rc;
-> >>>
-> >>>      BUILD_BUG_ON(alignof(*d) < PAGE_SIZE);
-> >>>
-> >>> @@ -1595,7 +1596,10 @@ static void cf_check domain_watchdog_timeout(v=
-oid *data)
-> >>>          return;
-> >>>
-> >>>      printk("Watchdog timer %u fired for %pd\n", id, d);
-> >>> -    domain_shutdown(d, SHUTDOWN_watchdog);
-> >>> +    rc =3D domain_shutdown(d, SHUTDOWN_watchdog);
-> >>> +    if ( unlikely(rc) )
-> >>> +        printk(XENLOG_G_ERR "Watchdog timer %u failed to shut down %=
-pd: %d\n",
-> >>> +               id, d, rc);
-> >>>  }
-> >>
-> >> ... here I wonder whether we shouldn't go farther than merely logging =
-a
-> >> message. If the domain can't be "shut down", maybe it should be crashe=
-d?
-> >
-> > domain_shutdown() can only fail in PV shim mode, where it forwards the
-> > request to L0. domain_crash() calls domain_shutdown() with
-> > SHUTDOWN_crash, which uses the same forwarding. So it would be a retry,
-> > not a separate fallback.
-> >
-> > For the watchdog, I agree that a failed shutdown can leave the guest
-> > running. But a crash would make xl use on_crash instead of
-> > on_watchdog.
-> >
-> > So I'd keep the log. If you still prefer a crash here, I'll add it.
->
-> ... here other REST maintainers will want to voice an opinion, I think.
+On 15-Dec-26 09:50, Edwin Thankachan wrote:
+> The LPUART on i.MX95 uses the same registers as the one on i.MX8QXP
+> for everything this driver does. Add the compatible used in the Linux
+> device tree, "fsl,imx95-lpuart", so that the driver can be used on
+> i.MX95.
+> 
+> Signed-off-by: Edwin Thankachan <edwin.thankachan@electrifex.com>
+> ---
+> Tested on an i.MX95 board with a Xen 4.21-based tree that carries the
+> same line (as does NXP's tree): Xen, dom0 and the guests boot with the
+> console on the LPUART. Build-tested on staging for arm64.
+> 
+> Linux binds these nodes through "fsl,imx8ulp-lpuart". I added the
+> i.MX95 compatible because i.MX95 is the only SoC I could test. If
+> preferred, I can match "fsl,imx8ulp-lpuart" instead, which would also
+> cover i.MX8ULP, i.MX93 and i.MX94.
+Reading the DT binding, `fsl,imx95-lpuart` always comes with
+`fsl,imx8ulp-lpuart`, so I'd prefer to match Linux and bind through the latter
+instead. With that:
+Reviewed-by: Michal Orzel <michal.orzel@amd.com>
 
-Could the other REST maintainers please share their thoughts
-on the points raised by Jan before I prepare v3?
+~Michal
 
-Best regards,
-Mykola
+> 
+>  xen/drivers/char/imx-lpuart.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/xen/drivers/char/imx-lpuart.c b/xen/drivers/char/imx-lpuart.c
+> index 469d791894bd..3a141fa27e4d 100644
+> --- a/xen/drivers/char/imx-lpuart.c
+> +++ b/xen/drivers/char/imx-lpuart.c
+> @@ -239,6 +239,7 @@
+>  static const struct dt_device_match imx_lpuart_dt_compat[] __initconst =
+>  {
+>      DT_MATCH_COMPATIBLE("fsl,imx8qxp-lpuart"),
+> +    DT_MATCH_COMPATIBLE("fsl,imx95-lpuart"),
+>      { /* sentinel */ },
+>  };
+>  
+> 
+> base-commit: e1b61f9f54f747f54d9e22de7eb3b0dad59ed1c0
+
 
