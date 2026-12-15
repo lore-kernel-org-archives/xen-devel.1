@@ -2,40 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0495C606A31D
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:54:18 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1531447.1713905 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C3C606A31D
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 07:54:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PjidbwK+
+Received: from list by lists.xenproject.org with outflank-mailman.1531449.1713913 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdNMK-00076S-FH; Tue, 15 Dec 2026 07:54:04 +0000
+	id 1xdNMV-0007Ms-Nz; Tue, 15 Dec 2026 07:54:15 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1531447.1713905; Tue, 15 Dec 2026 07:54:04 +0000
+Received: by outflank-mailman (output) from mailman id 1531449.1713913; Tue, 15 Dec 2026 07:54:15 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdNMK-00076L-Cj; Tue, 15 Dec 2026 07:54:04 +0000
-Received: by outflank-mailman (input) for mailman id 1531447;
- Tue, 15 Dec 2026 07:54:03 +0000
+	id 1xdNMV-0007Mk-LF; Tue, 15 Dec 2026 07:54:15 +0000
+Received: by outflank-mailman (input) for mailman id 1531449;
+ Tue, 15 Dec 2026 07:54:14 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <nicola.vetrini@bugseng.com>) id 1xdNMJ-00076F-Hp
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 07:54:03 +0000
+ (envelope-from <jbeulich@suse.com>) id 1xdNMU-0007LZ-Iz
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 07:54:14 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdNMI-00G48e-RB
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:54:02 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xdNMT-00G4FA-WD
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:54:14 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <nicola.vetrini@bugseng.com>)
- id 6b20f21a-e002-0a2a0a5209dd-0a2a450293da-2
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:54:02 +0100
-Received: from [162.55.131.47] (helo=support.bugseng.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <nicola.vetrini@bugseng.com>)
- id 6b20f21a-4900-0a2a45020019-a237832f854a-3
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:54:02 +0100
-Received: from support.bugseng.com (support.bugseng.com [162.55.131.47])
- (Authenticated sender: nicola)
- by support.bugseng.com (Postfix) with ESMTPA id 5CB374EE0151;
- Tue, 15 Dec 2026 08:54:02 +0100 (CET)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b20f1f6-2eae-0a2a0a5409dd-0a2a45059bd0-38
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:54:13 +0100
+Received: from [209.85.221.54] (helo=mail-wr1-f54.google.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@suse.com>)
+ id 6b20f224-4cb1-0a2a45050019-d155dd36b555-3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 08:54:13 +0100
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4c84abcb549so340934f8f.1
+ for <xen-devel@lists.xenproject.org>; Mon, 14 Dec 2026 23:54:13 -0800 (PST)
+Received: from [10.156.60.236] (ip-037-024-206-209.um08.pools.vodafone-ip.de.
+ [37.24.206.209]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e95f2952fcsm1740968f8f.49.2026.12.14.23.54.11
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 14 Dec 2026 23:54:12 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -44,134 +50,119 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; none
-Authentication-Results: bugseng.com; arc=none smtp.remote-ip=162.55.131.47
-ARC-Seal: i=1; d=bugseng.com; s=openarc; a=rsa-sha256; cv=none; t=1797321242;
-	b=DwLdklBtMa4ucNPnx8UKcf9rwscvaF1fPKmbfpn41CJI7KRXOa6WXdJ/UbQuW0/ouliS
-	 AT0Q2XEwInKVXebCTuDAf1UdCxZjbNA95TMnFrJpzqdxJmZ4Cf3AX44MDW19C/oEOH771
-	 O4Ant48Pyx35MiWEoImpS2kDxWA2tRKM05K2NF6ceM0seVnY5mzQfrs40qvtYApDtHKp3
-	 A7u6q5tzf68TMdehPRFwwP1Lb6CSUBWdGsLIlOizsvKiogfvy2W7Z6N5VoWOwUCNjnEEp
-	 y/OcdlxeTcKyMpFisMwH0wXX9oreRWFChyup6ZNjjEQxGUZBxAqXcpZVA7Kr1Wt3bethW
-	 Ecc2c3E+1gf//yMginAAg0p9P+t+1d5k1iR/jX3rKnWs/xF0t52xn/Oe0s+VTpiui0nZ7
-	 jUSwyC7NaN9NRVOFdasNINiF7JyDflHU4QN+PpFUxWZUTA/gBufxRu/CAQVCNoaEMWPTQ
-	 ORGfqGFF9w5wTDRTnYZrE8/YuKhK4LuRzHkC64nQgX6NRrzSxJSEzyRd32fPjomOm5mJ1
-	 p5bT3T5qdry3IQ5X9MvTJueTVATV4De4DBaWeLyUkbaB/VjkMgrqAVgpt6Y/TFOJXghUv
-	 dWA9zdVPVaywEwgI7VEQ0eEa7GxJ/qzzizk1OnZGdlpH15C43Rk9BRZl8wcOp6E=
-ARC-Message-Signature: i=1; d=bugseng.com; s=openarc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797321242;
-	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-ID:X-Sender:Organization:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ESrZ2cpNiA7+mzXlY38FyNBfjvqb+3soyw+ewPiv1Jw=;
-	b=ZrAjSx8knfv0OZkEnBHdxI0ObQ2kqXMqIJgEz3RaxZumhjtr1Iyj/+LjvdcGpn8QBU4+
-	 w3NMIUToMuoI5cbvxIfPHzU17yf1BzW18L+W1v58eYGJWwoN2ggGciTsGCRagOcLipPkX
-	 HyXsRmXzNStzbDpKxwXSHsYCUmOvuGAUbdhOQ56yFfF+Qr/r95AnhRQAG9Jxr8oxH6/Ca
-	 tV4HXrSWHig0lKfioPm96UifKE7HWj+E6E9aZPwER4HvqElEggHzT89FM6CoojeJIlBzV
-	 qwlAay+IpfuqQVlW0L9cvmSxkhfR9y0LxS2hYH9Kwu4EPVu28jG6BqOzVWq3nIOJcf08J
-	 BFb5aXmBYu55lRZum5wIN8BFVoPjj3aCFIX5j4L28PMhdGmIMkEoZFdSs9JppIK7lKpfk
-	 KVSq9WVLI9CSBFPcHFMudsgp7x3+j6ZjdNBUdLrHIdx4FwLM4M6W+0W9AgdL0PsPBD458
-	 WY/AhejyWjNdfjzntIe+2AB+xfaX5oaTVzmvGyEUolu9qaMS/3Ap0aEdrsADvzS3LhhD/
-	 pvLrjlTYmM9ec/39Vau9VBkvJBe9/+tk/iSLz2pzvScP0v2w+pWuLk8yROkpvxoVZSi5w
-	 Oyeyx/fdtdajERVitu1+bLn8pqf+eJGroDdeU7KNFy369b8OpK/LIcXoQUoNhfk=
-ARC-Authentication-Results: i=1; bugseng.com; arc=none smtp.remote-ip=162.55.131.47
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797321252; x=1797926052; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2Ob5Aej0NCcWx5q35eE0XWglU0dfVEPXwZKAO5AJ+kw=;
+        b=PjidbwK+8JHAEn6kgU8RKwEQAbTXdGTlw7nh7GGUUmRWHVax7Fla+4PF8TxFZ6dV3x
+         HhCch6i6rULBkWszO9O8wGzdZIjwmDEMIEfcadolwddnz1jU7U2NiYiI43RBHnw8W/zn
+         4yG88LZe/HULFQgJhffeeqODYFqFnw+PEfIJEijWoMVXIGAUEU5LEDwZ14qyvl7ANqW9
+         Kre+2tWDj8tYcackftFQBoTaG2PlXWxt0RWL/KdK58DkSWB4dUxNQLdk13HDY68J1zFt
+         A3y5DhmBPrU3aVQTzYnkQmk0pi8iqnZ3Tb/q1x5/3CdQebQvtQUs0i4VunNVZe9u48oL
+         sjjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797321252; x=1797926052;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2Ob5Aej0NCcWx5q35eE0XWglU0dfVEPXwZKAO5AJ+kw=;
+        b=ENEfdPKxo+n6m2gQb26JIB6dJuS+B70cJ5kxkbX/LUJSgjkdrQ7iH9ci4TTrUPgjEN
+         JgjkIxQCzspaWqPJNBaIYdEXmhsHKGaaWCY/aZBFyVhzAghI3twS6d4hH7Q0I6YVmLQA
+         XvnJZikhOkOoIdFfypEdSODlMGUQgyWAUGqBkU2HAPltWZCZ6wzIC+0UqS4FfmmpHf0Y
+         4OLF+rgy3+Hkp1S2W1QryA4srZfN3UdeEImn/LNqM76x2acCVlLktVlToqATl07r/6O0
+         pbWeTPiwlJ7pUIXGnYOjuuygVzT3ayAAyhFxC7ykLHjkprDPgI8GLu6hq1O3SrwwV7rj
+         Mt/w==
+X-Forwarded-Encrypted: i=1; AL+hErEBKWeGM4xWolqLTSf4fTwF+teZz1gmp4x39EKQ9koCZZ1ofQsVrg/Sv1FOm0WVID4pXIfuK8sUlZM=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uHQhGIlB9sWVAdlXpOT4GEX8LJ2v26PflF48JDm7OzIvzNEYSJG
+	+xGDJX5psq7/DXix5N4KPnjcSZn0iWPIH224XZmcEFMi8gWTkzG4/KVSCz8swrf3pg==
+X-Gm-Gg: AZFdTZexhcXnKlmaFtzqS689VJrCp/Vs9dVb2d79xGs0Y1c9vcMRcqw7qF2EeIAZPmW
+	PDZ20Lw/h3WxpQnLWXmglNE4tF/5UmYvI2WsvMK0zGPN9Rfj262Wbi7UWV2im3fU2ve4jcmSs2n
+	JwUOuIYOOBJMYX/YL00xi+qknE6K+v3XKMfFbNZNccSbnXyLk8/EDQveiHYSyA/uNCRp2U61xtb
+	6wbTVQHzPsRcySKPQSN/uVu5DA/u6BuHzhr71gDVROUWfwxHpXwEvvxCd9WONP4il9x0pjg+FZ9
+	WlVXItGahTsl+DZWhF3b9lDqqD/4VZ4u8qbWXjdE0wadXkFado9Pjt8lrllMRs3tjnLHVFPTTs3
+	3PU0tRfBhoU5TPQ6LzuyrHhY3canugm5XhNsCbPQ4CNYGTrHDLZb179tNhXm7DRbkqUTLQ1kUnd
+	1WYCXJG61yd7MBY6WEiXkP02ZJBfrfR4ushanNSjx5YxlCPjrWTL80EuwRrLE41MaB3r08qQG8d
+	zciwge+bkqINjuV+Ii/1YrDUb3MzUGACSzlkSDWJQp6Dk7BRsX3Naopm78CV+sW9BNznlOjsWgB
+	4wzt+VMABbTu0w8xnQeOJRyLa9rLye4DIV12ijNuqE15nTHHGC0wl75yaHHqUuLhoRHmu6khpDm
+	3++sOX91fe+JSNd0sHo6JDkXRq8i9bjJPYJLmsQ==
+X-Received: by 2002:a5d:5f4e:0:b0:493:f3f2:2241 with SMTP id ffacd0b85a97d-4e9243ab307mr1817386f8f.23.1797321252558;
+        Mon, 14 Dec 2026 23:54:12 -0800 (PST)
+Message-ID: <7826109a-1a54-4dd6-8e90-65d9f6715178@suse.com>
+Date: Tue, 15 Dec 2026 08:54:10 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:54:02 +0100
-From: Nicola Vetrini <nicola.vetrini@bugseng.com>
-To: Stefano Stabellini <sstabellini@kernel.org>
-Cc: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>,
- xen-devel@lists.xenproject.org, Doug Goldstein <cardoe@cardoe.com>, Baptiste
- Le Duc <baptiste.le-duc@vates.tech>
-Subject: Re: [PATCH 02/21] eclair: drop redundant mem* configurations
-In-Reply-To: <ad261f7d-7c1c-7b89-7571-3605e5052d0b@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 00/21] eclair: switch the analysis to version 3.15.0
+To: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>
+Cc: Doug Goldstein <cardoe@cardoe.com>,
+ Stefano Stabellini <sstabellini@kernel.org>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+ Nicola Vetrini <nicola.vetrini@bugseng.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ "michal.orzel | Guest" <michal.orzel@amd.com>,
+ Jan Beulich <jan@xenproject.org>, Julien Grall <julien@xen.org>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
+ Bertrand Marquis <bertrand.marquis@arm.com>,
+ Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+ Dario Faggioli <dfaggioli@suse.com>, Juergen Gross <jgross@suse.com>,
+ George Dunlap <gwd@xenproject.org>, Teddy Astie <teddy.astie@vates.tech>,
+ Tim Deegan <tim@xen.org>, Jason Andryuk <jason.andryuk@amd.com>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
 References: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
- <fbf41167425f41152778330218cd7926ca9a456a.1797276215.git.dmytro_prokopchuk1@epam.com>
- <ad261f7d-7c1c-7b89-7571-3605e5052d0b@kernel.org>
-Message-ID: <528dbe87ae0133d26860726b138f49e8@bugseng.com>
-X-Sender: nicola.vetrini@bugseng.com
-Organization: BUGSENG s.r.l.
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
+Content-Language: en-US
+From: Jan Beulich <jbeulich@suse.com>
+Autocrypt: addr=jbeulich@suse.com; keydata=
+ xsDiBFk3nEQRBADAEaSw6zC/EJkiwGPXbWtPxl2xCdSoeepS07jW8UgcHNurfHvUzogEq5xk
+ hu507c3BarVjyWCJOylMNR98Yd8VqD9UfmX0Hb8/BrA+Hl6/DB/eqGptrf4BSRwcZQM32aZK
+ 7Pj2XbGWIUrZrd70x1eAP9QE3P79Y2oLrsCgbZJfEwCgvz9JjGmQqQkRiTVzlZVCJYcyGGsD
+ /0tbFCzD2h20ahe8rC1gbb3K3qk+LpBtvjBu1RY9drYk0NymiGbJWZgab6t1jM7sk2vuf0Py
+ O9Hf9XBmK0uE9IgMaiCpc32XV9oASz6UJebwkX+zF2jG5I1BfnO9g7KlotcA/v5ClMjgo6Gl
+ MDY4HxoSRu3i1cqqSDtVlt+AOVBJBACrZcnHAUSuCXBPy0jOlBhxPqRWv6ND4c9PH1xjQ3NP
+ nxJuMBS8rnNg22uyfAgmBKNLpLgAGVRMZGaGoJObGf72s6TeIqKJo/LtggAS9qAUiuKVnygo
+ 3wjfkS9A3DRO+SpU7JqWdsveeIQyeyEJ/8PTowmSQLakF+3fote9ybzd880fSmFuIEJldWxp
+ Y2ggPGpiZXVsaWNoQHN1c2UuY29tPsJgBBMRAgAgBQJZN5xEAhsDBgsJCAcDAgQVAggDBBYC
+ AwECHgECF4AACgkQoDSui/t3IH4J+wCfQ5jHdEjCRHj23O/5ttg9r9OIruwAn3103WUITZee
+ e7Sbg12UgcQ5lv7SzsFNBFk3nEQQCACCuTjCjFOUdi5Nm244F+78kLghRcin/awv+IrTcIWF
+ hUpSs1Y91iQQ7KItirz5uwCPlwejSJDQJLIS+QtJHaXDXeV6NI0Uef1hP20+y8qydDiVkv6l
+ IreXjTb7DvksRgJNvCkWtYnlS3mYvQ9NzS9PhyALWbXnH6sIJd2O9lKS1Mrfq+y0IXCP10eS
+ FFGg+Av3IQeFatkJAyju0PPthyTqxSI4lZYuJVPknzgaeuJv/2NccrPvmeDg6Coe7ZIeQ8Yj
+ t0ARxu2xytAkkLCel1Lz1WLmwLstV30g80nkgZf/wr+/BXJW/oIvRlonUkxv+IbBM3dX2OV8
+ AmRv1ySWPTP7AAMFB/9PQK/VtlNUJvg8GXj9ootzrteGfVZVVT4XBJkfwBcpC/XcPzldjv+3
+ HYudvpdNK3lLujXeA5fLOH+Z/G9WBc5pFVSMocI71I8bT8lIAzreg0WvkWg5V2WZsUMlnDL9
+ mpwIGFhlbM3gfDMs7MPMu8YQRFVdUvtSpaAs8OFfGQ0ia3LGZcjA6Ik2+xcqscEJzNH+qh8V
+ m5jjp28yZgaqTaRbg3M/+MTbMpicpZuqF4rnB0AQD12/3BNWDR6bmh+EkYSMcEIpQmBM51qM
+ EKYTQGybRCjpnKHGOxG0rfFY1085mBDZCH5Kx0cl0HVJuQKC+dV2ZY5AqjcKwAxpE75MLFkr
+ wkkEGBECAAkFAlk3nEQCGwwACgkQoDSui/t3IH7nnwCfcJWUDUFKdCsBH/E5d+0ZnMQi+G0A
+ nAuWpQkjM1ASeQwSHEeAWPgskBQL
+In-Reply-To: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-720697/1797321242-F2B976C6-31C985E9/0/0
+X-purgate-ID: tlsNG-c201ff/1797321253-F7ABF2A1-FC6D949A/0/0
 X-purgate-type: clean
-X-purgate-size: 2627
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 367
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-15 02:34, Stefano Stabellini wrote:
-> On Mon, 14 Dec 2026, Dmytro Prokopchuk1 wrote:
->> From: Nicola Vetrini <nicola.vetrini@bugseng.com>
->> 
->> Drop the MC3A2.R21.14, R21.15 and R21.16 settings that mapped the
->> mem* macros onto the Standard Library checks. ECLAIR 3.15.0 does
->> not need them.
+On 14.12.2026 21:04, Dmytro Prokopchuk1 wrote:
+> This series is used to switch to ECLAIR 3.15.0.
 > 
-> Why 3.15.0 doesn't need them?
+> Patch 1 selects the eclair:3.15.0 container for the analysis jobs.
 > 
-> Did you check that the three rules still report on mem* calls with
-> 3.15.0? They aren't clean guidelines, so CI wouldn't notice if they
-> went quiet.
-> 
+> Patches 2 to 6 carry the configuration updates from Nicola Vetrini
+> that 3.15.0 requires.
 
-Basically it became the default and does not need to be spelled out 
-anymore (it would actually be a syntax error to do so)
+Can these really be separate? I.e. do things work this way at every patch
+boundary?
 
-> Also, if patch 1 moves to the end, this patch must move with it.
-> 
-> 
->> Signed-off-by: Nicola Vetrini <nicola.vetrini@bugseng.com>
->> Signed-off-by: Dmytro Prokopchuk <dmytro_prokopchuk1@epam.com>
->> ---
->>  automation/eclair_analysis/ECLAIR/analysis.ecl | 17 -----------------
->>  1 file changed, 17 deletions(-)
->> 
->> diff --git a/automation/eclair_analysis/ECLAIR/analysis.ecl 
->> b/automation/eclair_analysis/ECLAIR/analysis.ecl
->> index 6d51cb15a8..4130ebc154 100644
->> --- a/automation/eclair_analysis/ECLAIR/analysis.ecl
->> +++ b/automation/eclair_analysis/ECLAIR/analysis.ecl
->> @@ -17,23 +17,6 @@ setq(analysis_kind,getenv("ANALYSIS_KIND"))
->> 
->>  -enable=B.EXPLAIN
->> 
->> --doc_begin="These configurations serve the purpose of recognizing the 
->> 'mem*' macros as
->> -their Standard Library equivalents."
->> -
->> --config=MC3A2.R21.14,call_select+=
->> -{"macro(^memcmp$)&&any_arg(1..2, 
->> skip(__non_syntactic_paren_cast_stmts, node(string_literal)))",
->> - "any()", violation, "%{__callslct_any_base_fmt()}", {{arg, 
->> "%{__callslct_arg_fmt()}"}}}
->> -
->> --config=MC3A2.R21.15,call_args+=
->> -{"macro(^mem(cmp|move|cpy)$)", {1, 2}, "unqual_pointee_compatible",
->> - "%{__argscmpr_culprit_fmt()}", "%{__argscmpr_evidence_fmt()}"}
->> -
->> --config=MC3A2.R21.16,call_select+=
->> -{"macro(^memcmp$)&&any_arg(1..2, skip(__non_syntactic_paren_stmts, 
->> type(canonical(__memcmp_pte_types))))",
->> - "any()", violation, "%{__callslct_any_base_fmt()}", 
->> {{arg,"%{__callslct_arg_type_fmt()}"}}}
->> -
->> --doc_end
->> -
->>  -doc_begin="Do not analyze intermediate linking artifacts, as they do 
->> not differ from their final
->>  counterparts for the purposes of MISRA C static analysis."
->>  -file_tag+={xen_efi_tmp, "^xen/\\.xen\\.efi\\.([01]|alt\\..*)$"}
->> --
->> 2.43.0
->> 
-
--- 
-Nicola Vetrini, B.Sc.
-Software Engineer
-BUGSENG (https://bugseng.com)
-LinkedIn: https://www.linkedin.com/in/nicola-vetrini-a42471253
+Jan
 
