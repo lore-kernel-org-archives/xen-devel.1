@@ -2,41 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07454606A31D
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABC2606A31D
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 08:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJJOw3/C
-Received: from list by lists.xenproject.org with outflank-mailman.1531536.1713998 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=brBs7tVN
+Received: from list by lists.xenproject.org with outflank-mailman.1531545.1714008 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdOI8-0004ZU-0H; Tue, 15 Dec 2026 08:53:48 +0000
+	id 1xdOLj-00058m-Gn; Tue, 15 Dec 2026 08:57:31 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1531536.1713998; Tue, 15 Dec 2026 08:53:47 +0000
+Received: by outflank-mailman (output) from mailman id 1531545.1714008; Tue, 15 Dec 2026 08:57:31 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdOI7-0004ZN-TF; Tue, 15 Dec 2026 08:53:47 +0000
-Received: by outflank-mailman (input) for mailman id 1531536;
- Tue, 15 Dec 2026 08:53:47 +0000
+	id 1xdOLj-00058f-DI; Tue, 15 Dec 2026 08:57:31 +0000
+Received: by outflank-mailman (input) for mailman id 1531545;
+ Tue, 15 Dec 2026 08:57:30 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xdOI7-0004ZH-5D
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:53:47 +0000
+ (envelope-from <xakep.amatop@gmail.com>) id 1xdOLi-00058Z-0j
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 08:57:30 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdOI6-000GCj-Al
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 09:53:46 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xdOLh-005Rrx-Dl
+ for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 09:57:29 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <xakep.amatop@gmail.com>)
- id 6b210019-8faa-0a2a0a5109dd-0a2a4501ec36-8
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 09:53:46 +0100
-Received: from [209.85.208.178] (helo=mail-lj1-f178.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2100ef-2eae-0a2a0a5409dd-0a2a4505bdd2-18
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 09:57:29 +0100
+Received: from [209.85.208.180] (helo=mail-lj1-f180.google.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <xakep.amatop@gmail.com>)
- id 6b21001a-5bcc-0a2a45010019-d155d0b2b04b-3
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 09:53:46 +0100
-Received: by mail-lj1-f178.google.com with SMTP id
- 38308e7fff4ca-3ace304021eso4530691fa.2
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 00:53:46 -0800 (PST)
+ id 6b2100f9-4cb1-0a2a45050019-d155d0b4c1c4-3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 09:57:29 +0100
+Received: by mail-lj1-f180.google.com with SMTP id
+ 38308e7fff4ca-3b0399a8e99so5051521fa.3
+ for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 00:57:29 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -46,177 +46,239 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1797324825; cv=none;
+ARC-Seal: i=1; a=rsa-sha256; t=1797325049; cv=none;
         d=google.com; s=arc-20260327;
-        b=msQUt56o6FDkSCSfCwAUMaoSSnGfB1doc8oBwciNSlNE7kNimIcRi37v9iVp44TjH3
-         eJV2TQn/Qd8+LnEufa1i4Qk0ndz4ZavAibmnhdSgdhpgqptE5Xe1eEQ2Es3yRY1yphxk
-         n1Qd/Ntcl+tpPUsAV6DB93250iCBEZk1X+eLM68izl6jYGgIQur+4uJnATF1FHeng81E
-         NAXgIjLxneuYmhH+x0Q7IAx5JxABoFhPFJk+1x+fbqN8BCDZL+BgKsjgoKTNUJ20tQVH
-         H5HYastya+iTXQBvQSqmXvQftqA7LSBcXg1tPhUsoG4giK76WfLicaEVFaZD3gbkaM3Z
-         2lLg==
+        b=on+TbLguPCLg/nB+s0gqzObAstvDEKEX2MQqYaZqJbGsVjxsTTENZj3HN9hdvbqHCW
+         aheVpkIu+UQZoO2t9jzvUjmbIFsLDq4xpG7QfA3Wo8P9OKGT4hxnmPgeAZo6tiqzPmtn
+         2rp5nl2o/+lgSk0iuZhjmZN2Pd1Sg7rTQPXvSUeRDWLL4nChvaeF3kczmD5VjceaBGpz
+         osgcvx0xzxEfrvgoTurBqPp6YArkLNj0s9YQrlzQMgUZnSZEgApKsG1C6gexs8NF/djr
+         gdErNmXiV8v1sS/kDSUZYD1bF6wEQVDWK2CcBQGT4PTW3UwD5319YERbIL4xKpTDe2iT
+         N6Rg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=xqLEqlLO7N/IWx7pdREZieVjlk3r1ZE7LL46O+wbMMs=;
-        fh=xECv3R1h6vpa3D8L17vc9eeY/9GVym7taXGDltM39mo=;
-        b=FbpmwpWDCoDEyUmlYVlZ8ey9z06s7mtk96pZ46E7pKDnIiKfTXlOmzQS+iEIF0Egkc
-         sThCVv1E9mB3dxIwouJSCH6kUVG8wbCYATP1PX6DeRFhhDbq3rCVmKkzIeWzMvgVxYA7
-         M7qFubiKEzNmD1um5aub74kIFX+Fo3HEXxxG0Q98VbIe69rX47UsxwOFCJUJDRvT8b2s
-         qKkOsTtTRYqqvIT8i8xep40B/sm3OmWc8HsDis4rq57fI8cl3SPy2wobboXkNT0tRAw2
-         vPt7FzwRWDwQ6E+KQSGSdWlRks/621t+tX3hVSeIZg2xYVfRFi7+lgxcLwDpV1StK73z
-         hkWw==;
+        bh=Vw3PM1qusBby8AgaLW2v63Rtn/IkMd2MaCMJNJhw4Ns=;
+        fh=RrI9oxzleEzgkRau8+dtKWa6MwfmxNItUkR9DZ7/YzU=;
+        b=TFj/5XcTPbxZTxLefCRQ/7rA9bZzDxUOp/bA8RKwK6W/rTb9v7CRTsrznJUOrvnTS6
+         h3q5U+e55rxDMTfPhwUt3D1lz97J9rH8EXS4inUkmeVxgn3Rw94YAWG3QcCpeaULjSWg
+         i8qKJosiX/8bPg2w90lPv6k6U2OySUrkRUXlAgJv0eOsP90AWwj4bJ+5lt6qCQ1Hf2tQ
+         awtnSHBwaV9CVckEWcbVid8nvnU73tsmm1TePLliipamsB4DdiCbMtx6B7kyErZEBOes
+         DCKGiApERs5P4s5DvNcHn3l9NTcJLTFsFQYxgAwOxsL6u/VfQwOuUUAli3x1acrAmlsf
+         e+3g==;
         darn=lists.xenproject.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797324825; x=1797929625; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1797325049; x=1797929849; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xqLEqlLO7N/IWx7pdREZieVjlk3r1ZE7LL46O+wbMMs=;
-        b=jJJOw3/C8LCGH6kDNdv9hoHcuaksxMIx3jrLox82tdLRfawbr84MLsE9Q6bx9xgyr/
-         gcSmZeBFD/4zLHGponX6FqJzB1+wwvv74thWtSmze3F6ebT2PmXtOhNJaLcfUIYio2XR
-         jLsbvWLOvalLI9x8RRI4XBdseY3jLZjPOhkEdWYAaLFmwRCmp8u+10M4TrS9RD8c3ce2
-         emu2O/UBdpHXNuPvZAi+x9C1BGhKhJp/ivAKE1b+vYwl94UvMePjR1k6Yr/+GPbLUtPo
-         sE/haJyfgtbTBxZzQxiiwJzrqWjO37a6qeUOqSVDU7x/Hb9wXvKm0lBOJhtE40x2jMOS
-         2JYQ==
+        bh=Vw3PM1qusBby8AgaLW2v63Rtn/IkMd2MaCMJNJhw4Ns=;
+        b=brBs7tVNrFhgib7sveUSED15jaxhxo4cFztLBP4/dkQnJ1xyQ7eFWfXraHkbQWhvvN
+         sD9+NxL9moXhcId2Jy6VJmuGiAXYz2yQb9jldvb33O5UbXvNLMMts7nvyC7Rmx3nQ2aL
+         5CqDPW845AITv4dJmoyFXkaPz70XF5XhB7EEud/vGVP52t1+avVOQ7GpzvuDETndR8lw
+         MKyyY1avdRU8OXybi/B5SecPwoUqxqGTCUqvDGnWGR3OeAkucWryFLLda55DQxUy6xEg
+         9jo9+M+Mhx+50bD/TAolKkeiUBg4vhk4xKHJ7yBamS0VewIWkBhwH7GA0zsaXBdxijOk
+         h2JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324825; x=1797929625;
+        d=1e100.net; s=20260707; t=1797325049; x=1797929849;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xqLEqlLO7N/IWx7pdREZieVjlk3r1ZE7LL46O+wbMMs=;
-        b=kNhe9IJg+uHqBHYDcJb5xh31A9bFxCtNuNCQ0PkeYqh68elQmOb4EiLhSQR14rbXS3
-         FZ0++sN5gab62sX68l1fIKUN2bAmBF4dm/G6ADVpeSGdqSO9GEMTERwu5U5Gq9BHxMsR
-         nwRhW/lbqlulfixmm/K5mBeRgA/mYbTSc/mmSSPQFWX1yQEy/4fg4oljrJ2kcXQU9Xzk
-         Iw+rDaQK9yVEvRtbn4BRYc2rb+LimaJN8HO6h7aggdZy78ndtl7XOccjOh1ZEVHBEcFH
-         MNDG0FqWr2kx9EsYfucTmRIyCRdBlZqS5BZm4cOq7l20HZzCNaJuqSHqyuEvCZ9kkvCb
-         uOgw==
-X-Gm-Message-State: AB4q+uE04pbxB51UBDLAS5GgZI8eHweP6MblyA3IGCTNxc93WLmRlZ5e
-	9QIgwJrRfkImiZebwehYGF7Rc0M80pAu8x3O3cd50q2qMu03wQq67zkPr08fCA6RgEoEiKKR5Hl
-	XONyTrJgUQYm9VhtKLU5JwRu2Q0QZA9w=
-X-Gm-Gg: AZFdTZcz8dyaS0aqAbWtgXmoatbN8OH+vMGgEA8/DiVnV4je9sZ3lL/cQq5/geAu03D
-	WyRxb+rtROz5bmZ7REoaiDioB9YYoQY4jrXx1i3EAB2KmGw2tWWpOsWdNMBwoW0iCvPnr+ofv0b
-	eob3VVNn5lCzvADoUYbX/C66WskmM2SQXfFNzEEFmMZnfr+L6I0brl+BVYqKY7iPGn6QiMGcH33
-	9BHWQ7CENCe//CliTeWQ6UHGWamRHs48dtTnK72IBTZV25D3GxU+JS6j7oQwlCOHztecI5fO5hW
-	gctQj4NFrH1kleoxUGeYQBUTdogrvfvUACDE/5iW+uXr3RvNZ4ObEnql1Q+soZlkcdNhg5OYq4/
-	+WKeb/47B8OH/ZVGOuCNxEZtAAOKqw0N4VaR+GgbQBg/kOiMjyqT8SElLNs+y9fw76zCbSlWBBx
-	c=
-X-Received: by 2002:a2e:b8c3:0:b0:3b0:3fac:36d6 with SMTP id
- 38308e7fff4ca-3b875c0b653mr5619501fa.14.1797324825269; Tue, 15 Dec 2026
- 00:53:45 -0800 (PST)
+        bh=Vw3PM1qusBby8AgaLW2v63Rtn/IkMd2MaCMJNJhw4Ns=;
+        b=XJhwLwWU/cL7/+ex3BpmBrX+aJLeBoacHHNSzZGYsgebSxB2lTl0OGJ3iccLdf+ns2
+         TGakJ0Q/pAl9+Eo0YMyBgWTXlchm9Hi+t76zZsl32CTB9sPW6m7D7ZCnnpayWjM7yYDp
+         Bnq82GVJvpOcTT4F4w9s1AL/Cr4dPx9WyNasRtkNInDOeTNmCnnB3ay7CZK4lTRJt32O
+         nriRVuRXofktIPgsFXLcRYy8al/M/uFeu3ez6tgllpT7d6VLpidxWrLmYGi9XTe42PMP
+         xqWbgwZ26EVE4TWMTh36sClom+VQWU2Io+Y/lylQXdx7On7f2BvFqdIkhiyjBL7G95wT
+         QM8g==
+X-Gm-Message-State: AB4q+uFF6Y4Ky8KjXUef1klaZG0Sz5Htr8OTwHQGHComq96e1DdW0+zo
+	RzT3TGbJAk2jdjo96g4nF/3pfKwNYO/qSFw/9CIfij4uMQsBa8AKa2OKXpVb5FQ3TtEX1y4kiFl
+	yYaidY7OzPvHGTJMoqyXRc76g5Nm9hp0=
+X-Gm-Gg: AZFdTZc2LnxWXYmrrzX9WCYQLbGy5BOkB4PE/NFg7YxysKNwpRNV9DT6WShUYQMfn6V
+	fPmDI9ZmEJOGsk/nXOym1P9YisB5ByWE3apRV3vjg0o7MQQvxWaITdhPxgbGouvMkZu5k0It6Nq
+	Yp6+rDNJ5IjkoE3JrNcIyKRFXQYdFalATQHCTYwNczjObmQHxG5gTQUL5/iMXqrOEVgNahR11NC
+	htx2Cb2IwbYlxxQy7/WvLLfYdmuaTtRaTyUqASgSnMgxgcQGvglmJ4gSn+e+wsCdPzhfWByuAU9
+	nyUeSKzQ/UXmi3ebFsP8dwj7J8h1AspIKD2eDwYy+iE2+S7AtyDE6id/qtpPl2mwUhSn8MX4qUN
+	kI6hYmeIuuxe+cNFuCz9ywq8p0Z0RDTa2rg0LCQ0SbRN7KlSG8w3Okh6P5n9OcO0epAFnI+WKmG
+	k=
+X-Received: by 2002:a05:6512:318d:b0:5c0:b5c:4052 with SMTP id
+ 2adb3069b0e04-5c53e8f3bddmr509068e87.2.1797325048548; Tue, 15 Dec 2026
+ 00:57:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204005128.236457-1-mykola_kvach@epam.com>
-In-Reply-To: <20261204005128.236457-1-mykola_kvach@epam.com>
+References: <20261120143631.145677-1-mykola_kvach@epam.com>
+In-Reply-To: <20261120143631.145677-1-mykola_kvach@epam.com>
 From: Mykola Kvach <xakep.amatop@gmail.com>
-Date: Tue, 15 Dec 2026 10:53:33 +0200
-X-Gm-Features: Aa3M54rXt-2ZQ7rdO7YB1h1sVWZthARXv4tRPNJ41CkUib_VMizxJZdyIOvILgo
-Message-ID: <CAGeoDV8v9JoGoJPUZUFKMyCzMCLL72jJnCiCEsBW2r2r+dAsiA@mail.gmail.com>
-Subject: Re: [PATCH] xen/arm: vgic: fix INTID calculation in GICv2 SGIPENDR handlers
+Date: Tue, 15 Dec 2026 10:57:17 +0200
+X-Gm-Features: Aa3M54q3jeVeiBzm0OGFCy74ljHkZHaJHAd5J1Hks1DAFOZypY2Al37hykPAAOM
+Message-ID: <CAGeoDV_fd+FpY7c+cjwLg-AZpBe0a9eD7b5hjyM8+c8iE6cjGQ@mail.gmail.com>
+Subject: Re: [RFC PATCH] xen/domctl: require a completed shutdown before
+ resuming a domain
 To: Mykola Kvach <Mykola_Kvach@epam.com>
 Cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
-	Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>, 
-	Bertrand Marquis <bertrand.marquis@arm.com>, Michal Orzel <michal.orzel@amd.com>, 
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+	Andrew Cooper <andrew.cooper3@citrix.com>, Anthony PERARD <anthony.perard@vates.tech>, 
+	Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, Julien Grall <julien@xen.org>, 
+	=?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+	Stefano Stabellini <sstabellini@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-d62444/1797324826-4ED415FD-325D0571/0/0
+X-purgate-ID: tlsNG-c201ff/1797325049-F50A22A1-22244E18/0/0
 X-purgate-type: clean
-X-purgate-size: 2925
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 4959
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi all,
 
 Gentle ping.
-
-Could one of the Arm maintainers please review this patch?
+Any feedback on the proposed approach would be appreciated.
 
 Best regards,
 Mykola
 
 
-On Fri, Dec 4, 2026 at 2:52=E2=80=AFAM Mykola Kvach <Mykola_Kvach@epam.com>=
- wrote:
+
+On Fri, Nov 20, 2026 at 4:37=E2=80=AFPM Mykola Kvach <Mykola_Kvach@epam.com=
+> wrote:
 >
-> GICD_CPENDSGIR (0xf10) and GICD_SPENDSGIR (0xf20) are 16-byte aligned
-> regions for SGIs 0..15. However, vgic_mmio_read_sgipend(),
-> vgic_mmio_write_sgipendc(), and vgic_mmio_write_sgipends() use
-> VGIC_ADDR_TO_INTID(addr, 8), which masks addr with 0x3ff. Because addr
-> is a full guest physical address, this gives INTIDs 784..815 instead
-> of 0..15.
+> XEN_DOMCTL_resumedomain can clear a reason set with SCHEDOP_shutdown_code
+> before shutdown starts. It can also undo a shutdown while a vCPU is
+> still deferring it.
 >
-> As a result, any guest access hits ASSERT(intid < VGIC_NR_SGIS) in
-> debug builds, or accesses wrong or out-of-bounds entries in
-> d->arch.vgic.spis[] in release builds.
+> Check for completed shutdown under shutdown_lock before changing the
+> domain state. Return -EINVAL if shutdown has not started or is still in
+> progress. A repeated resume therefore also returns -EINVAL.
 >
-> Mask addr with 0x0fU instead (as in Linux KVM) and check
-> intid + len <=3D VGIC_NR_SGIS in the assertions.
+> Soft reset already checks the vCPUs before resetting domain resources.
+> After a successful reset, clear the old shutdown state and release the
+> shutdown pauses without calling arch_domain_resume(). This also works
+> with on_reboot=3D"soft-reset", where the shutdown reason is reboot.
 >
-> Fixes: a11452f2d330 ("ARM: new VGIC: Add SGIPENDR register handlers")
-> Assisted-by: Antigravity:gemini-4-neon
 > Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
 > ---
->  xen/arch/arm/vgic/vgic-mmio-v2.c | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
+> Follow-up to the v2 discussion of "xen/domain: make shutdown state explic=
+it":
+> https://lore.kernel.org/xen-devel/a0de8496-66cb-4e7f-854e-fcc0053bd666@su=
+se.com/
+> ---
+>  xen/common/domain.c         | 22 +++++++++++++++++++---
+>  xen/common/domctl.c         |  2 +-
+>  xen/include/public/domctl.h |  1 +
+>  xen/include/xen/sched.h     |  2 +-
+>  4 files changed, 22 insertions(+), 5 deletions(-)
 >
-> diff --git a/xen/arch/arm/vgic/vgic-mmio-v2.c b/xen/arch/arm/vgic/vgic-mm=
-io-v2.c
-> index fc04741ca1..c1bf7da04d 100644
-> --- a/xen/arch/arm/vgic/vgic-mmio-v2.c
-> +++ b/xen/arch/arm/vgic/vgic-mmio-v2.c
-> @@ -183,11 +183,11 @@ static void vgic_mmio_write_target(struct vcpu *vcp=
-u,
->  static unsigned long vgic_mmio_read_sgipend(struct vcpu *vcpu,
->                                              paddr_t addr, unsigned int l=
-en)
+> diff --git a/xen/common/domain.c b/xen/common/domain.c
+> index f3a2634d5f985e094236f81c49acbf6f9ebc8d58..470406af22725b150a308923e=
+63a60cf26822168 100644
+> --- a/xen/common/domain.c
+> +++ b/xen/common/domain.c
+> @@ -1425,9 +1425,10 @@ int domain_shutdown(struct domain *d, u8 reason)
+>      return 0;
+>  }
+>
+> -void domain_resume(struct domain *d)
+> +static int domain_leave_shutdown_state(struct domain *d, bool resume)
 >  {
-> -    uint32_t intid =3D VGIC_ADDR_TO_INTID(addr, 8);
-> +    uint32_t intid =3D addr & 0x0fU;
->      uint32_t val =3D 0;
->      unsigned int i;
+>      struct vcpu *v;
+> +    int rc =3D 0;
 >
-> -    ASSERT(intid < VGIC_NR_SGIS);
-> +    ASSERT(intid + len <=3D VGIC_NR_SGIS);
+>      /*
+>       * Some code paths assume that shutdown status does not get reset un=
+der
+> @@ -1437,9 +1438,16 @@ void domain_resume(struct domain *d)
 >
->      for ( i =3D 0; i < len; i++ )
->      {
-> @@ -205,11 +205,11 @@ static void vgic_mmio_write_sgipendc(struct vcpu *v=
-cpu,
->                                       paddr_t addr, unsigned int len,
->                                       unsigned long val)
->  {
-> -    uint32_t intid =3D VGIC_ADDR_TO_INTID(addr, 8);
-> +    uint32_t intid =3D addr & 0x0fU;
->      unsigned int i;
->      unsigned long flags;
+>      spin_lock(&d->shutdown_lock);
 >
-> -    ASSERT(intid < VGIC_NR_SGIS);
-> +    ASSERT(intid + len <=3D VGIC_NR_SGIS);
+> +    if ( resume && !domain_shutdown_completed(d) )
+> +    {
+> +        rc =3D -EINVAL;
+> +        goto out_unlock;
+> +    }
+> +
+>      d->shutdown_state =3D DOMSHUTDOWN_none;
 >
->      for ( i =3D 0; i < len; i++ )
->      {
-> @@ -230,11 +230,11 @@ static void vgic_mmio_write_sgipends(struct vcpu *v=
-cpu,
->                                       paddr_t addr, unsigned int len,
->                                       unsigned long val)
->  {
-> -    uint32_t intid =3D VGIC_ADDR_TO_INTID(addr, 8);
-> +    uint32_t intid =3D addr & 0x0fU;
->      unsigned int i;
->      unsigned long flags;
+> -    arch_domain_resume(d);
+> +    if ( resume )
+> +        arch_domain_resume(d);
 >
-> -    ASSERT(intid < VGIC_NR_SGIS);
-> +    ASSERT(intid + len <=3D VGIC_NR_SGIS);
+>      d->shutdown_code =3D SHUTDOWN_CODE_INVALID;
 >
->      for ( i =3D 0; i < len; i++ )
->      {
-> --
-> 2.53.0
+> @@ -1450,9 +1458,17 @@ void domain_resume(struct domain *d)
+>          v->paused_for_shutdown =3D 0;
+>      }
+>
+> + out_unlock:
+>      spin_unlock(&d->shutdown_lock);
+>
+>      domain_unpause(d);
+> +
+> +    return rc;
+> +}
+> +
+> +int domain_resume(struct domain *d)
+> +{
+> +    return domain_leave_shutdown_state(d, true);
+>  }
+>
+>  int vcpu_start_shutdown_deferral(struct vcpu *v)
+> @@ -1804,7 +1820,7 @@ int domain_soft_reset(struct domain *d, bool resumi=
+ng)
+>
+>      rc =3D arch_domain_soft_reset(d);
+>      if ( !rc )
+> -        domain_resume(d);
+> +        rc =3D domain_leave_shutdown_state(d, false);
+>      else
+>          domain_crash(d);
+>
+> diff --git a/xen/common/domctl.c b/xen/common/domctl.c
+> index 83405a766a54cc45d34cd1f5797778d7e20c3528..2420ad17213ce05e2a78f99b9=
+e386e944661e1cd 100644
+> --- a/xen/common/domctl.c
+> +++ b/xen/common/domctl.c
+> @@ -672,7 +672,7 @@ long do_domctl(XEN_GUEST_HANDLE_PARAM(xen_domctl_t) u=
+_domctl)
+>          if ( d =3D=3D current->domain ) /* no domain_pause() */
+>              ret =3D -EINVAL;
+>          else
+> -            domain_resume(d);
+> +            ret =3D domain_resume(d);
+>          break;
+>
+>      case XEN_DOMCTL_createdomain:
+> diff --git a/xen/include/public/domctl.h b/xen/include/public/domctl.h
+> index 4ca8a2d7ca65e21c3c1020d9428d6f180f7fe783..974c9327e74d2288e582708e2=
+eb6b62d9cc3cbac 100644
+> --- a/xen/include/public/domctl.h
+> +++ b/xen/include/public/domctl.h
+> @@ -1311,6 +1311,7 @@ struct xen_domctl {
+>  #define XEN_DOMCTL_settimeoffset                 24
+>  #define XEN_DOMCTL_getvcpuaffinity               25
+>  #define XEN_DOMCTL_real_mode_area                26 /* Obsolete PPC only=
+ */
+> +/* Return -EINVAL unless the domain has completed shutdown. */
+>  #define XEN_DOMCTL_resumedomain                  27
+>  #define XEN_DOMCTL_sendtrigger                   28
+>  #define XEN_DOMCTL_subscribe                     29
+> diff --git a/xen/include/xen/sched.h b/xen/include/xen/sched.h
+> index ce1fa636db368d0e5c65fac1b13f9f6d908216d9..fd19bd075eb3af6e0ed67b9e7=
+6f9f28d5cb3ec69 100644
+> --- a/xen/include/xen/sched.h
+> +++ b/xen/include/xen/sched.h
+> @@ -849,7 +849,7 @@ static inline void put_pg_owner(struct domain *pg_own=
+er)
+>  void domain_destroy(struct domain *d);
+>  int domain_kill(struct domain *d);
+>  int domain_shutdown(struct domain *d, u8 reason);
+> -void domain_resume(struct domain *d);
+> +int domain_resume(struct domain *d);
+>
+>  int domain_soft_reset(struct domain *d, bool resuming);
+>
 
