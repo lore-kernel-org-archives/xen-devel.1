@@ -2,49 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7484606A334
-	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40FE606A32C
+	for <xen-devel@archiver.kernel.org>; Tue, 15 Dec 2026 12:37:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=tJCfdDRM
-Received: from list by lists.xenproject.org with outflank-mailman.1532424.1714603 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=xen.org header.i=@xen.org header.a=rsa-sha256 header.s=20200302mail header.b=hqDR0jtd
+Received: from list by lists.xenproject.org with outflank-mailman.1532438.1714622 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdRjn-00040P-QD; Tue, 15 Dec 2026 12:34:35 +0000
+	id 1xdRmY-0005k9-HM; Tue, 15 Dec 2026 12:37:26 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1532424.1714603; Tue, 15 Dec 2026 12:34:35 +0000
+Received: by outflank-mailman (output) from mailman id 1532438.1714622; Tue, 15 Dec 2026 12:37:26 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdRjn-00040I-Mw; Tue, 15 Dec 2026 12:34:35 +0000
-Received: by outflank-mailman (input) for mailman id 1532424;
- Tue, 15 Dec 2026 12:34:35 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a279b27e12000ad00@swg.vates.tech>)
- id 1xdRjm-00040C-81
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 12:34:35 +0000
+	id 1xdRmY-0005jr-At; Tue, 15 Dec 2026 12:37:26 +0000
+Received: by outflank-mailman (input) for mailman id 1532438;
+ Tue, 15 Dec 2026 12:37:25 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <security@xen.org>)
+ id 1xdRmW-0005h0-Vk; Tue, 15 Dec 2026 12:37:25 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdRjl-003QfO-L4
- for xen-devel@lists.xenproject.org; Tue, 15 Dec 2026 13:34:33 +0100
-Received: from [10.42.69.6] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a279b27e12000ad00@swg.vates.tech>)
- id 6b2133cc-2eae-0a2a0a5409dd-0a2a4506af4e-12
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 13:34:33 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a279b27e12000ad00@swg.vates.tech>)
- id 6b2133d9-195a-0a2a45060019-b9ff1c2283a3-3
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 13:34:33 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a279b27e12000ad00.001 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 15 Dec 2026 12:34:30 +0000
-Received: from [192.168.1.72] (areims-651-1-80-194.w90-18.abo.wanadoo.fr
- [90.18.187.194]) (Authenticated sender: baptiste.le-duc)
- by mail2.vates.fr (Postfix) with ESMTPSA id BADC69208ED
- for <xen-devel@lists.xenproject.org>; Tue, 15 Dec 2026 12:34:29 +0000 (UTC)
+ id 1xdRmW-000a7T-52; Tue, 15 Dec 2026 13:37:24 +0100
+Received: from [10.42.69.9] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <security@xen.org>)
+ id 6b21347c-8faa-0a2a0a5109dd-0a2a4509c814-8
+ for <multiple-recipients>; Tue, 15 Dec 2026 13:37:24 +0100
+Received: from [104.130.215.37] (helo=mail.xenproject.org)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <security@xen.org>)
+ id 6b2130fd-be1a-0a2a45090019-6882d725ca96-3
+ for <multiple-recipients>; Tue, 15 Dec 2026 13:22:22 +0100
+Received: from xenbits.xenproject.org ([104.239.192.120])
+ by mail.xenproject.org with esmtp (Exim 4.98.2)
+ (envelope-from <security@xen.org>) id 1xdRXv-0000000GZkw-05L8;
+ Tue, 15 Dec 2026 12:22:19 +0000
+Received: from andrewcoop by xenbits.xenproject.org with local (Exim 4.98.2)
+ (envelope-from <security@xen.org>) id 1xdRXu-0000000D7Yg-40no;
+ Tue, 15 Dec 2026 12:22:18 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,292 +48,253 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=YGPge0EhSlQm24T3YlyxOtheQTOo2l3JifuBuD80o/g=;
- h=from:subject:date:message-id:to:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
- b=tJCfdDRM4ILFgTyVDeS2bNYvR9dgyiJM9uL7Kl4F/sDxCokqAX5DxVFMZw4+b3bL6cvBLbBOe
- CuZImaUl8PAr39bIlBqyhiyyXwrjSL3LODmQKAApMkiX8pkxDMVjmgW9khGwN4laoDGCb351ubz
- SgBfcXDFYupYVkMDMDFSVBOk+dRBFXOr9NYJ0yJ6UQew3jJUilfuQjF6sekmORcwAu+EhkliGTp
- jcm9V6Nmrp3/yUbz7aqYmb2eI8veYdcsoYB66FU+zmJDa6FeBHO0ax3Sz74YV0JJpM76jmpMNAN
- axIxKeEmEwSlCtRKrZEcBlnBlV15RFdVerOLvJNDpfuQ==
-X-Zone-Loop: 051fc92d3e4264c233acd6163c1e9521d3a591ba4ef7
-x-campaign-type: default
-x-transaction-id: 2aff5160-37dc-4206-8c19-226cd269d7e9
-x-swg-uid: 01-31228443-ef14-4207-9cd3-ec25ab9d4c76
-X-Mailer: Sweego
-Message-ID:
- <1797338070.8631fc262581453bbf619ec5b2062170.1a279b27e12000ad00@vates.tech>
-x-swg-bid: 1797338070.8631fc262581453bbf619ec5b2062170.1a279b27e12000ad00
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Tue, 15 Dec 2026 13:34:29 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20200302mail header.d=xen.org header.i="@xen.org" header.h="Date:Message-Id:Subject:CC:From:To:MIME-Version:Content-Transfer-Encoding:Content-Type"
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=xen.org;
+	s=20200302mail; h=Date:Message-Id:Subject:CC:From:To:MIME-Version:
+	Content-Transfer-Encoding:Content-Type;
+	bh=HFYWv+Ng41P1gNds0oB0sv8G69Vd0idGtfEReIgia6g=; b=hqDR0jtdgUrkqlhSwFTNfUSTY6
+	HE2m0BslbsVy5vFgDn4/ZnXomrBkn2wRuxJzc0hGxaOTCsWmURsieWY4m+ODt7ZdGpDZM1DmJrdSG
+	6LE2rRkH1X7dR9xIUnQV2tMNG57y/Td0dNJ1mwNWrXHAgF/J4wHNH8l/kPtCYpTXeY3w=;
+Content-Type: multipart/mixed; boundary="=separator"; charset="utf-8"
+Content-Transfer-Encoding: binary
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v4 1/2] xen/riscv: implement udelay()
-To: xen-devel@lists.xenproject.org
-References: <MA0PR01MB92178019BB1BF6D05BB8C812FD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <MA0PR01MB9217A323B64DED3F56CCE22CFD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <c50b0cb4-87f6-78ff-6dde-b4033eb5d7c2@kernel.org>
-From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Content-Language: en-US
-Autocrypt: addr=baptiste.le-duc@vates.tech; keydata=
- xsBNBGoPSX8BCADSuTikqW3FD4mscQugY1thRaKlIhcJ2G9YCWYXAlp+xosvTlzfIftOZZim
- 750MLvyKtLPkQzB6TZtFZBiexSraaF/MdDKRTT5DcVa3r7ZnHgqMclWlPa4ioysS4yFcJanL
- cyNOT7HUFvIdirMMqiViedfYtS0GORPBBPVISD6ClMz3ecHIxqllfq9CHYQn4amKEfHmh6tm
- Rufo4Gjl6x8cUFZZlRQf+aCmUzdSPA0P5u3sueYH1uEz4w/jbD53MlKqzCvxUeOsfS2swTQA
- 6mS9jIgOjNadpUTOzKfDHMgFirtG+HFpm45Nwp6KQizxgDVOfTnOfVHm5Gwqm3ETl9y5ABEB
- AAHNPEJhcHRpc3RlIExlIER1YyAoVmF0ZXMgWXViaWtleSkgPGJhcHRpc3RlLmxlLWR1Y0B2
- YXRlcy50ZWNoPsLAjgQTAQoAOBYhBGiSJ6HgW88MgT/gfu2Cu2XL9M6QBQJqD0l/AhsDBQsJ
- CAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEO2Cu2XL9M6QuMcH/ihiy/Nrxp919AmY0ENnc0NK
- r/2LDvW/hrX4FfbpxAmrGmQ7MU1aQTk0JDbfcsG8OYH6wO5sqnXb1gz50YrEdpfVSbHz5YTZ
- EhDIxE4g7NrvJZh3Qc0m0CAyjYTNHen7J6olVaCMjrOH7uRHUYZ7Pl3am9mZosfLmez/aWJO
- a6ihQxBXHI75brlk1teIURkep2kP7P0Flmfl4cA//saREoTF7GXCtjOSQk/xg8PP0Sswqp5G
- TdJptn3FQn6lAzfz0eFSYqkaoX2c2k1MDa7o+UX9cfGPL8ybMKnYkasLxck6eOWGJWf+YTrm
- ga/r0kBaftmqNDgt5nI2jNTDwZcT9g3OwE0Eag9JfwEIAM6IWbuBSvz+erv27oGDDpo8M6Fp
- dGUvft7v+WceHUfxiXpYFx9qgIU6XGy6y+3lJMAvNcltS8DuhioqMlfKRSYGKZlpliY65dNP
- 557IuM4ctVJ+I9CVclvv9eahARQKgF5auLJAAlvGSmU+ufNvlwTUmLIRcrPviTmB6X5jJYc+
- fiNeyI0HcsgcN21C0r62tUCypuZ+vgEJXw2bx1V8mVGZKxdGJPh58QF6kRK+xmd4kEComLGV
- BeM6BcVOtEjDcGNC0tLhXb0p9g1Ys55iA8sd6s4WacyolW2J6rwmcOkjiWexWw1caYgIWAV1
- 004M3gwUaOz0dGq2i7HQ0AiVfVkAEQEAAcLAdgQYAQoAIBYhBGiSJ6HgW88MgT/gfu2Cu2XL
- 9M6QBQJqD0l/AhsMAAoJEO2Cu2XL9M6QovYH/RjstyL5o/V5K74ylBtz0j5t3pLX5JKbwApi
- 656rGgDdqElImyvvZppNMl/mgHNzvxmfFAhJXnSX9f1fqVEQKOGEhLUastnl/ssBiE5x7btM
- V0GAffxXbXJZbVv4b/DI+gVrOPc2YXlVwruapvTZNtD3hqPrkjrmq5WTtGR2loIVSe62hmh0
- BGD2Fy79b/hYWyBqhayPBEjwGW75u4/yn+Yqy1PgG3hIcvg7GSuT3akhHZSB2Mbguzcoyf9Q
- DJl6t33JxPRkkNrEdkPPmRlQCTSiUkVjKqMDF3jlINWsJ5t4jKFsNF91ksdw7aQgiX+tQIpE
- ugMC1NuNi5dDGip66bw=
-In-Reply-To: <c50b0cb4-87f6-78ff-6dde-b4033eb5d7c2@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797338069822
-X-purgate-ID: tlsNG-16d1c6/1797338073-FC60277B-C762E64A/0/0
+X-Mailer: MIME-tools 5.515 (Entity 5.515)
+To: xen-announce@lists.xen.org, xen-devel@lists.xen.org,
+ xen-users@lists.xen.org, oss-security@lists.openwall.com
+From: Xen.org security team <security@xen.org>
+CC: Xen.org security team <security-team-members@xen.org>
+Subject: Xen Security Advisory 541 v3 (CVE-2026-142562) - Arm: incorrect
+ unmap of grants
+Message-Id: <E1xdRXu-0000000D7Yg-40no@xenbits.xenproject.org>
+Date: Tue, 15 Dec 2026 12:22:18 +0000
+X-purgate-ID: tlsNG-bad1c0/1797337343-FCA16034-6A7A3AF1/0/0
 X-purgate-type: clean
-X-purgate-size: 7380
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 11508
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--=separator
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
 
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
 
-On 12/15/26 12:48 AM, Stefano Stabellini wrote:
-> On Mon, 14 Dec 2026, Anandu Padinhare wrote:
->> udelay() is still a stub that hits BUG_ON(), so mdelay() can't be used
->> on RISC-V, for example to honour the delay in machine_restart().
->>
->> Implement udelay() by busy-waiting on the time CSR, as Linux's RISC-V
->> __delay() does. Convert the delay to timer ticks once, dividing cpu_khz
->> by 1000 first, as x86 does, to avoid overflow in the multiplication.
->> Round the division up, so that a timebase below 1 MHz doesn't turn
->> every delay into zero ticks, then spin until that many ticks have
->> passed.
->>
->> cpu_khz is only set by preinit_xen_time(). Before that it is 0, and
->> udelay() returns without waiting.
->>
->> Assisted-by: Claude
->> Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
->> ---
->> Changes in v4:
->> - Divide cpu_khz by 1000 before multiplying, rounding up, to avoid
->>    overflow in the tick calculation, and use do/while so that
->>    cpu_relax() runs between any two get_cycles() calls, as x86 does
->>    (Jan).
->> - Baptiste's v3 Reviewed-by isn't carried over, as the code changed.
->>
->> Changes in v3:
->> - Move udelay() into time.c (Baptiste).
->>
->> Changes in v2:
->> - Reword the commit message and return early when cpu_khz is
->>    0 (Baptiste).
->>
->>   xen/arch/riscv/stubs.c |  7 -------
->>   xen/arch/riscv/time.c  | 17 +++++++++++++++++
->>   2 files changed, 17 insertions(+), 7 deletions(-)
->>
->> diff --git a/xen/arch/riscv/stubs.c b/xen/arch/riscv/stubs.c
->> index 3a7953593d..98231e39cc 100644
->> --- a/xen/arch/riscv/stubs.c
->> +++ b/xen/arch/riscv/stubs.c
->> @@ -240,13 +240,6 @@ int guest_physmap_remove_page(struct domain *d, gfn_t gfn, mfn_t mfn,
->>       BUG_ON("unimplemented");
->>   }
->>   
->> -/* delay.c */
->> -
->> -void udelay(unsigned long usecs)
->> -{
->> -    BUG_ON("unimplemented");
->> -}
->> -
->>   /* guest_access.h */
->>   
->>   static inline unsigned long raw_clear_guest(void *to, unsigned int len)
->> diff --git a/xen/arch/riscv/time.c b/xen/arch/riscv/time.c
->> index 97ebe402ae..1d0ba41fd8 100644
->> --- a/xen/arch/riscv/time.c
->> +++ b/xen/arch/riscv/time.c
->> @@ -1,5 +1,6 @@
->>   /* SPDX-License-Identifier: GPL-2.0-only */
->>   #include <xen/acpi.h>
->> +#include <xen/delay.h>
->>   #include <xen/device_tree.h>
->>   #include <xen/init.h>
->>   #include <xen/lib.h>
->> @@ -9,6 +10,7 @@
->>   
->>   #include <asm/cpufeature.h>
->>   #include <asm/csr.h>
->> +#include <asm/processor.h>
->>   
->>   unsigned long __ro_after_init cpu_khz; /* CPU clock frequency in kHz. */
->>   uint64_t __ro_after_init boot_clock_cycles;
->> @@ -29,6 +31,21 @@ s_time_t get_s_time(void)
->>       return ticks_to_ns(ticks);
->>   }
->>   
->> +void udelay(unsigned long usecs)
->> +{
->> +    cycles_t ticks, start;
->> +
->> +    if ( !cpu_khz )
->> +        return;
-> 
-> As Jan wrote, this can go
-> 
-> 
->> +    ticks = usecs * DIV_ROUND_UP(cpu_khz, 1000);
-> 
-> This rounds up the ticks per microsecond, not the total. Round up only
-> the remainder:
-> 
->    ticks = (cycles_t)usecs * (cpu_khz / 1000) +
->            DIV_ROUND_UP((cycles_t)usecs * (cpu_khz % 1000), 1000);
->              
-> 
->> +    start = get_cycles();
->> +
->> +    do {
->> +        cpu_relax();
->> +    } while ( get_cycles() - start < ticks );
->> +}
->> +
->>   /* Set up the timer on the boot CPU (early init function) */
->>   static void __init preinit_dt_xen_time(void)
-> 
-> 
-> This is what I have in mind, let me know what you think.
-> 
-> 
-> ---
-> xen/riscv: implement udelay()
-> 
-> From: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-> 
-> udelay() is still a stub that hits BUG_ON(), so mdelay() can't be used
-> on RISC-V, for example to honour the delay in machine_restart().
-> 
-> Implement udelay() by busy-waiting on the time CSR, as Linux's RISC-V
-> __delay() does. Convert the delay to timer ticks once, then spin until
-> that many ticks have passed.
-> 
-> The conversion rounds up the total, ceil(usecs * cpu_khz / 1000), so
-> that a short delay on a slow timebase doesn't become zero ticks and a
-> timebase below 1 MHz doesn't wait a whole tick per microsecond. As x86
-> does, cpu_khz is split into whole MHz and the remaining kHz to keep the
-> products small, and the multiplications are done in cycles_t, so they
-> are 64-bit on RV32 too.
-> 
-> cpu_khz is only set by preinit_xen_time(). Before that it is 0, so the
-> tick count is 0 and udelay() returns without waiting, as on Arm and
-> x86.
-> 
-> Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-> Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-> Link: https://lore.kernel.org/r/MA0PR01MB9217A323B64DED3F56CCE22CFD502@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
-> [stefano: round up the total rather than the ticks per microsecond,
->   multiply in cycles_t, drop the cpu_khz == 0 early return, drop
->   Assisted-by, reword commit message]
-> Signed-off-by: Stefano Stabellini <stefano.stabellini@amd.com>
-> ---
->   xen/arch/riscv/stubs.c |  7 -------
->   xen/arch/riscv/time.c  | 19 +++++++++++++++++++
->   2 files changed, 19 insertions(+), 7 deletions(-)
-> 
-> diff --git a/xen/arch/riscv/stubs.c b/xen/arch/riscv/stubs.c
-> index 3a7953593d93..98231e39cc49 100644
-> --- a/xen/arch/riscv/stubs.c
-> +++ b/xen/arch/riscv/stubs.c
-> @@ -240,13 +240,6 @@ int guest_physmap_remove_page(struct domain *d, gfn_t gfn, mfn_t mfn,
->       BUG_ON("unimplemented");
->   }
->   
-> -/* delay.c */
-> -
-> -void udelay(unsigned long usecs)
-> -{
-> -    BUG_ON("unimplemented");
-> -}
-> -
->   /* guest_access.h */
->   
->   static inline unsigned long raw_clear_guest(void *to, unsigned int len)
-> diff --git a/xen/arch/riscv/time.c b/xen/arch/riscv/time.c
-> index 97ebe402ae41..dfa2dac8c67b 100644
-> --- a/xen/arch/riscv/time.c
-> +++ b/xen/arch/riscv/time.c
-> @@ -1,5 +1,6 @@
->   /* SPDX-License-Identifier: GPL-2.0-only */
->   #include <xen/acpi.h>
-> +#include <xen/delay.h>
->   #include <xen/device_tree.h>
->   #include <xen/init.h>
->   #include <xen/lib.h>
-> @@ -9,6 +10,7 @@
->   
->   #include <asm/cpufeature.h>
->   #include <asm/csr.h>
-> +#include <asm/processor.h>
->   
->   unsigned long __ro_after_init cpu_khz; /* CPU clock frequency in kHz. */
->   uint64_t __ro_after_init boot_clock_cycles;
-> @@ -29,6 +31,23 @@ s_time_t get_s_time(void)
->       return ticks_to_ns(ticks);
->   }
->   
-> +void udelay(unsigned long usecs)
-> +{
-> +    cycles_t ticks, start;
-> +
-> +    /*
-> +     * ceil(usecs * cpu_khz / 1000), with cpu_khz split into MHz and the
-> +     * remaining kHz to keep the products small, as x86 does.
-> +     */
-> +    ticks = (cycles_t)usecs * (cpu_khz / 1000) +
-> +            DIV_ROUND_UP((cycles_t)usecs * (cpu_khz % 1000), 1000);
+           Xen Security Advisory CVE-2026-142562 / XSA-541
+                              version 3
 
-Nit: x86 doesn't keep the remaining part of the division so the comment 
-is not very true. Btw, isn't a problem as we could wait less than expected?
+                    Arm: incorrect unmap of grants
 
-Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-> +    start = get_cycles();
-> +
-> +    do {
-> +        cpu_relax();
-> +    } while ( get_cycles() - start < ticks );
-> +}
-> +
->   /* Set up the timer on the boot CPU (early init function) */
->   static void __init preinit_dt_xen_time(void)
->   {
-> 
-> base-commit: fd1959f8f6f5c9a7cb056eaae65884d9fa4824e4
+UPDATES IN VERSION 3
+====================
 
+Add a missing credit.
+
+ISSUE DESCRIPTION
+=================
+
+On Arm, Xen does not check that the address given to
+GNTTABOP_unmap_grant_ref is where the grant is mapped.  This allows a
+domain to keep a granted page mapped in its second stage translation
+after the grant has been released.
+
+No reference to the page is held for such a left-over mapping, so the
+page can be freed and re-used while the domain still has access to it.
+
+IMPACT
+======
+
+A domain can retain access to memory it's no longer supposed to access.
+This can lead to privilege escalation, Denial of Service (DoS) affecting
+the entire host, and information leaks.
+
+VULNERABLE SYSTEMS
+==================
+
+All Xen versions from 4.3 onwards are vulnerable.  Xen versions 4.2 and
+earlier are not vulnerable.
+
+Only Arm systems are vulnerable.  x86 systems are not vulnerable.
+
+MITIGATION
+==========
+
+There is no known mitigation.
+
+CREDITS
+=======
+
+This issue was discovered by Michal Orzel of AMD.  It was also
+independently discovered by Yasuaki Torimaru.
+
+RESOLUTION
+==========
+
+Applying the appropriate attached patch resolves this issue.
+
+Note that patches for released versions are generally prepared to
+apply to the stable branches, and may not apply cleanly to the most
+recent release tarball.  Downstreams are encouraged to update to the
+tip of the stable branch before applying these patches.
+
+xsa541.patch           xen-unstable - Xen 4.18.x
+xsa541-4.17.patch      Xen 4.17.x
+
+$ sha256sum xsa541*
+ae5b917a17fd9f5cf06858c4e7895c4eda408a870defc65b4f9300af0476b71c  xsa541.patch
+0e0be48254b45264eb74e7722ce46413466e9724a55b4c98fb3ebb84498da440  xsa541-4.17.patch
+$
+
+DEPLOYMENT DURING EMBARGO
+=========================
+
+Deployment of the patches and/or mitigations described above (or
+others which are substantially similar) is permitted during the
+embargo, even on public-facing systems with untrusted guest users and
+administrators.
+
+But: Distribution of updated software is prohibited (except to other
+members of the predisclosure list).
+
+Predisclosure list members who wish to deploy significantly different
+patches and/or mitigations, please contact the Xen Project Security
+Team.
+
+(Note: this during-embargo deployment notice is retained in
+post-embargo publicly released Xen Project advisories, even though it
+is then no longer applicable.  This is to enable the community to have
+oversight of the Xen Project Security Team's decisionmaking.)
+
+For more information about permissible uses of embargoed information,
+consult the Xen Project community's agreed Security Policy:
+  http://www.xenproject.org/security-policy.html
+-----BEGIN PGP SIGNATURE-----
+
+iQFABAEBCAAqFiEEI+MiLBRfRHX6gGCng/4UyVfoK9kFAmshMPEMHHBncEB4ZW4u
+b3JnAAoJEIP+FMlX6CvZXeoIALjiswksX8MDDEqiRMoAvZRFhj7Mx1vKxJyKkeTk
+Eps9FxxtDfmUMDD70gQo7JvjDiJYSsuz3mvDLfA014cwSHSwIu0V7xexNhcsSjWP
+cedqkffmLZxtlseKRzfEBPd2/jOWxYBhsKln/ZP9OZtmoG1zaG/18z21E1DjGLIx
+UxbtMfCi0pBgcHtvSCcFl4OH7U+W9O4MGlIrSFFy7LfRjH2o8QXHY6nxizNq6vlP
+cijtu09xbOenzZVXlPqG7QAaGrDb9WRjEWb89Sh5kwkNCqZpetccNXIwc01dJMyU
+RfmUSbTNuQ/12zHuWcenrOH0pD7PWvTAwtbUHLvF0GXjiw8=
+=uTkD
+-----END PGP SIGNATURE-----
+
+--=separator
+Content-Type: application/octet-stream; name="xsa541.patch"
+Content-Disposition: attachment; filename="xsa541.patch"
+Content-Transfer-Encoding: base64
+
+RnJvbTogTWljaGFsIE9yemVsIDxtaWNoYWwub3J6ZWxAYW1kLmNvbT4KRGF0ZTogVGh1LCAzIERl
+YyAyMDI2IDEyOjExOjI3ICswMTAwClN1YmplY3Q6IFtQQVRDSF0geGVuL2FybTogUHJvcGVybHkg
+dmFsaWRhdGUgdGhlIGdmbiBpbgogcmVwbGFjZV9ncmFudF9ob3N0X21hcHBpbmcoKQpNSU1FLVZl
+cnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVu
+dC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdAoKVW5saWtlIHg4Niwgb24gQXJtIHdlIGRvbid0IGNo
+ZWNrIHRoZSBnZm4gcHJvdmlkZWQgYnkgdGhlIGd1ZXN0IGlmCml0IGNvbnRhaW5zIGEgZ3JhbnQg
+bWFwcGluZyBvciBub3QgYW5kIGlmIHRoZSBjb3JyZXNwb25kaW5nIG1mbiBlcXVhbHMgdGhlCmJh
+Y2tpbmcgbWZuLiBwMm1fcmVtb3ZlX21hcHBpbmcoKSBvbmx5IGNvbXBhcmVzIHRoZSBtZm4gY3Vy
+cmVudGx5IG1hcHBlZAp3aXRoIHRoZSBvbmUgcHJvdmlkZWQgaWYgdGhlIGdmbiBpcyBSQU0sIGdy
+YW50IG9yIGZvcmVpZ24gbWFwcGluZy4gSWYgdGhlCmdmbiBtYXBzIGFueXRoaW5nIGVsc2UgKGUu
+Zy4gZW1wdHkgb3IgTU1JTyksIHAybV9zZXRfZW50cnkoKSByZW1vdmVzIHRoZQptYXBwaW5nICh1
+bmxlc3MgZW1wdHkpIHdoaWNoIGlzIG5vdCB0aGUgYWN0dWFsIGdyYW50IG1hcHBpbmcuIFRoZSBn
+cmFudAp1bm1hcCBvcGVyYXRpb24gc3VjY2VlZHMsIFhlbiByZWxlYXNlcyB0aGUgZ3JhbnQgYW5k
+IGRyb3BzIHRoZSBwYWdlCnJlZmVyZW5jZSBidXQgdGhlIGdyYW50ZWUgaXMgc3RpbGwgYWJsZSB0
+byBhY2Nlc3MgdGhlIGdyYW50ZWQgcGFnZQphZnRlcndhcmRzIHRoYXQgY291bGQgYmUgcmUtdXNl
+ZCBieSBYZW4gb3IgYW5vdGhlciBkb21haW4uCgpBbHNvIGNoZWNrIHRoYXQgdGhlIHR5cGUgb2Yg
+dGhlIG1hcHBpbmcgKHJlYWQtb25seSB2cyByZWFkLXdyaXRlKSBtYXRjaGVzCnRoZSBvbmUgdGhl
+IGdyYW50IHdhcyBtYXBwZWQgd2l0aC4KClRoaXMgaXMgWFNBLTU0MSAvIENWRS0yMDI2LTE0MjU2
+Mi4KCkZpeGVzOiBjNjZhZjBlYTVkZDYgKCJ4ZW4vYXJtOiBpbXBsZW1lbnQgcGFnZSByZWZlcmVu
+Y2UgYW5kIGdudHRhYiBmdW5jdGlvbnMgbmVlZGVkIGJ5IGdyYW50X3RhYmxlLmMiKQpTaWduZWQt
+b2ZmLWJ5OiBNaWNoYWwgT3J6ZWwgPG1pY2hhbC5vcnplbEBhbWQuY29tPgpSZXZpZXdlZC1ieTog
+SnVsaWVuIEdyYWxsIDxqZ3JhbGxAYW1hem9uLmNvbT4KW0FkanVzdCB0byBhdm9pZCBpbnRyb2R1
+Y2luZyBYU0EtNTQzIHRvIEFSTV0KU2lnbmVkLW9mZi1ieTogUm9nZXIgUGF1IE1vbm7DqSA8cm9n
+ZXJAeGVucHJvamVjdC5vcmc+ClJldmlld2VkLWJ5OiBBbmRyZXcgQ29vcGVyIDxhbmRyZXcuY29v
+cGVyM0BjaXRyaXguY29tPgotLS0KIHhlbi9hcmNoL2FybS9tbS5jIHwgMjAgKysrKysrKysrKysr
+KysrKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCAxOSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0p
+CgpkaWZmIC0tZ2l0IGEveGVuL2FyY2gvYXJtL21tLmMgYi94ZW4vYXJjaC9hcm0vbW0uYwppbmRl
+eCA3NTFmMmY0MmZiLi42Y2M3YTg0NWRiIDEwMDY0NAotLS0gYS94ZW4vYXJjaC9hcm0vbW0uYwor
+KysgYi94ZW4vYXJjaC9hcm0vbW0uYwpAQCAtNDM5LDExICs0MzksMjkgQEAgaW50IHJlcGxhY2Vf
+Z3JhbnRfaG9zdF9tYXBwaW5nKHVpbnQ2NF90IGdwYWRkciwgbWZuX3QgZnJhbWUsCiAgICAgZ2Zu
+X3QgZ2ZuID0gZ2FkZHJfdG9fZ2ZuKGdwYWRkcik7CiAgICAgc3RydWN0IGRvbWFpbiAqZCA9IGN1
+cnJlbnQtPmRvbWFpbjsKICAgICBpbnQgcmM7CisgICAgbWZuX3Qgb2xkX21mbjsKKyAgICBwMm1f
+dHlwZV90IHR5cGUsIGV4cF90eXBlID0gKGZsYWdzICYgR05UTUFQX3JlYWRvbmx5KSA/IHAybV9n
+cmFudF9tYXBfcm8KKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICA6IHAybV9ncmFudF9tYXBfcnc7CisgICAgc3RydWN0IHAybV9kb21haW4g
+KnAybSA9IHAybV9nZXRfaG9zdHAybShkKTsKIAogICAgIGlmICggbmV3X2dwYWRkciAhPSAwIHx8
+IChmbGFncyAmIEdOVE1BUF9jb250YWluc19wdGUpICkKICAgICAgICAgcmV0dXJuIEdOVFNUX2dl
+bmVyYWxfZXJyb3I7CiAKLSAgICByYyA9IGd1ZXN0X3BoeXNtYXBfcmVtb3ZlX3BhZ2UoZCwgZ2Zu
+LCBmcmFtZSwgMCk7CisgICAgcDJtX3dyaXRlX2xvY2socDJtKTsKKworICAgIG9sZF9tZm4gPSBw
+Mm1fZ2V0X2VudHJ5KHAybSwgZ2ZuLCAmdHlwZSwgTlVMTCwgTlVMTCwgTlVMTCk7CisgICAgaWYg
+KCB0eXBlICE9IGV4cF90eXBlIHx8ICFtZm5fZXEob2xkX21mbiwgZnJhbWUpICkKKyAgICB7Cisg
+ICAgICAgIHAybV93cml0ZV91bmxvY2socDJtKTsKKyAgICAgICAgZ2RwcmludGsoWEVOTE9HX1dB
+Uk5JTkcsCisgICAgICAgICAgICAgICAgICJPbGQgbWFwcGluZyBpbnZhbGlkICh0eXBlICVkLCBt
+Zm4gJSJQUklfbWZuIiwgZnJhbWUgJSJQUklfbWZuIilcbiIsCisgICAgICAgICAgICAgICAgIHR5
+cGUsIG1mbl94KG9sZF9tZm4pLCBtZm5feChmcmFtZSkpOworICAgICAgICByZXR1cm4gR05UU1Rf
+Z2VuZXJhbF9lcnJvcjsKKyAgICB9CisKKyAgICByYyA9IHAybV9zZXRfZW50cnkocDJtLCBnZm4s
+IDEsIElOVkFMSURfTUZOLCBwMm1faW52YWxpZCwgcDJtX2FjY2Vzc19yd3gpOworCisgICAgcDJt
+X3dyaXRlX3VubG9jayhwMm0pOwogCiAgICAgcmV0dXJuIHJjID8gR05UU1RfZ2VuZXJhbF9lcnJv
+ciA6IEdOVFNUX29rYXk7CiB9Ci0tIAoyLjQ3LjMKCg==
+
+--=separator
+Content-Type: application/octet-stream; name="xsa541-4.17.patch"
+Content-Disposition: attachment; filename="xsa541-4.17.patch"
+Content-Transfer-Encoding: base64
+
+RnJvbTogTWljaGFsIE9yemVsIDxtaWNoYWwub3J6ZWxAYW1kLmNvbT4KRGF0ZTogVGh1LCAzIERl
+YyAyMDI2IDEyOjExOjI3ICswMTAwClN1YmplY3Q6IFtQQVRDSF0geGVuL2FybTogUHJvcGVybHkg
+dmFsaWRhdGUgdGhlIGdmbiBpbgogcmVwbGFjZV9ncmFudF9ob3N0X21hcHBpbmcoKQpNSU1FLVZl
+cnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVu
+dC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdAoKVW5saWtlIHg4Niwgb24gQXJtIHdlIGRvbid0IGNo
+ZWNrIHRoZSBnZm4gcHJvdmlkZWQgYnkgdGhlIGd1ZXN0IGlmCml0IGNvbnRhaW5zIGEgZ3JhbnQg
+bWFwcGluZyBvciBub3QgYW5kIGlmIHRoZSBjb3JyZXNwb25kaW5nIG1mbiBlcXVhbHMgdGhlCmJh
+Y2tpbmcgbWZuLiBwMm1fcmVtb3ZlX21hcHBpbmcoKSBvbmx5IGNvbXBhcmVzIHRoZSBtZm4gY3Vy
+cmVudGx5IG1hcHBlZAp3aXRoIHRoZSBvbmUgcHJvdmlkZWQgaWYgdGhlIGdmbiBpcyBSQU0sIGdy
+YW50IG9yIGZvcmVpZ24gbWFwcGluZy4gSWYgdGhlCmdmbiBtYXBzIGFueXRoaW5nIGVsc2UgKGUu
+Zy4gZW1wdHkgb3IgTU1JTyksIHAybV9zZXRfZW50cnkoKSByZW1vdmVzIHRoZQptYXBwaW5nICh1
+bmxlc3MgZW1wdHkpIHdoaWNoIGlzIG5vdCB0aGUgYWN0dWFsIGdyYW50IG1hcHBpbmcuIFRoZSBn
+cmFudAp1bm1hcCBvcGVyYXRpb24gc3VjY2VlZHMsIFhlbiByZWxlYXNlcyB0aGUgZ3JhbnQgYW5k
+IGRyb3BzIHRoZSBwYWdlCnJlZmVyZW5jZSBidXQgdGhlIGdyYW50ZWUgaXMgc3RpbGwgYWJsZSB0
+byBhY2Nlc3MgdGhlIGdyYW50ZWQgcGFnZQphZnRlcndhcmRzIHRoYXQgY291bGQgYmUgcmUtdXNl
+ZCBieSBYZW4gb3IgYW5vdGhlciBkb21haW4uCgpBbHNvIGNoZWNrIHRoYXQgdGhlIHR5cGUgb2Yg
+dGhlIG1hcHBpbmcgKHJlYWQtb25seSB2cyByZWFkLXdyaXRlKSBtYXRjaGVzCnRoZSBvbmUgdGhl
+IGdyYW50IHdhcyBtYXBwZWQgd2l0aC4KClRoaXMgaXMgWFNBLTU0MSAvIENWRS0yMDI2LTE0MjU2
+Mi4KCkZpeGVzOiBjNjZhZjBlYTVkZDYgKCJ4ZW4vYXJtOiBpbXBsZW1lbnQgcGFnZSByZWZlcmVu
+Y2UgYW5kIGdudHRhYiBmdW5jdGlvbnMgbmVlZGVkIGJ5IGdyYW50X3RhYmxlLmMiKQpTaWduZWQt
+b2ZmLWJ5OiBNaWNoYWwgT3J6ZWwgPG1pY2hhbC5vcnplbEBhbWQuY29tPgpSZXZpZXdlZC1ieTog
+SnVsaWVuIEdyYWxsIDxqZ3JhbGxAYW1hem9uLmNvbT4KW0FkanVzdCB0byBhdm9pZCBpbnRyb2R1
+Y2luZyBYU0EtNTQzIHRvIEFSTV0KU2lnbmVkLW9mZi1ieTogUm9nZXIgUGF1IE1vbm7DqSA8cm9n
+ZXJAeGVucHJvamVjdC5vcmc+ClJldmlld2VkLWJ5OiBBbmRyZXcgQ29vcGVyIDxhbmRyZXcuY29v
+cGVyM0BjaXRyaXguY29tPgotLS0KIHhlbi9hcmNoL2FybS9tbS5jIHwgMjAgKysrKysrKysrKysr
+KysrKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCAxOSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0p
+CgpkaWZmIC0tZ2l0IGEveGVuL2FyY2gvYXJtL21tLmMgYi94ZW4vYXJjaC9hcm0vbW0uYwppbmRl
+eCA5MzMxM2Q1NWE4Li5lYWZkMWIyMWM0IDEwMDY0NAotLS0gYS94ZW4vYXJjaC9hcm0vbW0uYwor
+KysgYi94ZW4vYXJjaC9hcm0vbW0uYwpAQCAtMTU5NSwxMSArMTU5NSwyOSBAQCBpbnQgcmVwbGFj
+ZV9ncmFudF9ob3N0X21hcHBpbmcodW5zaWduZWQgbG9uZyBhZGRyLCBtZm5fdCBtZm4sCiAgICAg
+Z2ZuX3QgZ2ZuID0gZ2FkZHJfdG9fZ2ZuKGFkZHIpOwogICAgIHN0cnVjdCBkb21haW4gKmQgPSBj
+dXJyZW50LT5kb21haW47CiAgICAgaW50IHJjOworICAgIG1mbl90IG9sZF9tZm47CisgICAgcDJt
+X3R5cGVfdCB0eXBlLCBleHBfdHlwZSA9IChmbGFncyAmIEdOVE1BUF9yZWFkb25seSkgPyBwMm1f
+Z3JhbnRfbWFwX3JvCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgOiBwMm1fZ3JhbnRfbWFwX3J3OworICAgIHN0cnVjdCBwMm1fZG9tYWlu
+ICpwMm0gPSBwMm1fZ2V0X2hvc3RwMm0oZCk7CiAKICAgICBpZiAoIG5ld19hZGRyICE9IDAgfHwg
+KGZsYWdzICYgR05UTUFQX2NvbnRhaW5zX3B0ZSkgKQogICAgICAgICByZXR1cm4gR05UU1RfZ2Vu
+ZXJhbF9lcnJvcjsKIAotICAgIHJjID0gZ3Vlc3RfcGh5c21hcF9yZW1vdmVfcGFnZShkLCBnZm4s
+IG1mbiwgMCk7CisgICAgcDJtX3dyaXRlX2xvY2socDJtKTsKKworICAgIG9sZF9tZm4gPSBwMm1f
+Z2V0X2VudHJ5KHAybSwgZ2ZuLCAmdHlwZSwgTlVMTCwgTlVMTCwgTlVMTCk7CisgICAgaWYgKCB0
+eXBlICE9IGV4cF90eXBlIHx8ICFtZm5fZXEob2xkX21mbiwgbWZuKSApCisgICAgeworICAgICAg
+ICBwMm1fd3JpdGVfdW5sb2NrKHAybSk7CisgICAgICAgIGdkcHJpbnRrKFhFTkxPR19XQVJOSU5H
+LAorICAgICAgICAgICAgICAgICAiT2xkIG1hcHBpbmcgaW52YWxpZCAodHlwZSAlZCwgbWZuICUi
+UFJJX21mbiIsIGZyYW1lICUiUFJJX21mbiIpXG4iLAorICAgICAgICAgICAgICAgICB0eXBlLCBt
+Zm5feChvbGRfbWZuKSwgbWZuX3gobWZuKSk7CisgICAgICAgIHJldHVybiBHTlRTVF9nZW5lcmFs
+X2Vycm9yOworICAgIH0KKworICAgIHJjID0gcDJtX3NldF9lbnRyeShwMm0sIGdmbiwgMSwgSU5W
+QUxJRF9NRk4sIHAybV9pbnZhbGlkLCBwMm1fYWNjZXNzX3J3eCk7CisKKyAgICBwMm1fd3JpdGVf
+dW5sb2NrKHAybSk7CiAKICAgICByZXR1cm4gcmMgPyBHTlRTVF9nZW5lcmFsX2Vycm9yIDogR05U
+U1Rfb2theTsKIH0KLS0gCjIuNDcuMwoK
+
+--=separator--
 
