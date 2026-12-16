@@ -2,43 +2,61 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C201606A31F
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:02:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B545606A31D
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 08:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=f2ghokwg
-Received: from list by lists.xenproject.org with outflank-mailman.1533891.1715507 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=c/bZuRjE;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=c/bZuRjE
+Received: from list by lists.xenproject.org with outflank-mailman.1533893.1715517 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdjxh-00039v-85; Wed, 16 Dec 2026 08:02:09 +0000
+	id 1xdjy6-0003VI-K6; Wed, 16 Dec 2026 08:02:34 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1533891.1715507; Wed, 16 Dec 2026 08:02:09 +0000
+Received: by outflank-mailman (output) from mailman id 1533893.1715517; Wed, 16 Dec 2026 08:02:34 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdjxh-00039n-5B; Wed, 16 Dec 2026 08:02:09 +0000
-Received: by outflank-mailman (input) for mailman id 1533891;
- Wed, 16 Dec 2026 08:02:08 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xdjy6-0003VA-FF; Wed, 16 Dec 2026 08:02:34 +0000
+Received: by outflank-mailman (input) for mailman id 1533893;
+ Wed, 16 Dec 2026 08:02:32 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xdjxg-00039e-0I
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 08:02:08 +0000
+ (envelope-from <Bertrand.Marquis@arm.com>) id 1xdjy4-0003TL-1R
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 08:02:32 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdjxf-0090c0-CT
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 09:02:07 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xdjy3-002PaQ-74
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 09:02:31 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b224578-bab6-0a2a0a5309dd-0a2a4505c27a-40
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 09:02:06 +0100
-Received: from [74.6.128.82] (helo=sonic312-20.consmr.mail.bf2.yahoo.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b22457d-4cb1-0a2a45050019-4a068052af03-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 09:02:06 +0100
-Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic312.consmr.mail.bf2.yahoo.com with HTTP; Wed, 16 Dec 2026 08:02:05 +0000
-Received: by hermes--production-ir2-7c4859dc89-v5pln (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID 0f29dd4935c4efd5601cc8b3c2d6c365; 
- Wed, 16 Dec 2026 08:02:02 +0000 (UTC)
+ (envelope-from <Bertrand.Marquis@arm.com>)
+ id 6b224594-bab6-0a2a0a5309dd-0a2a450497a6-14
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 09:02:30 +0100
+Received: from [52.101.70.49]
+ (helo=AS8PR04CU009.outbound.protection.outlook.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Bertrand.Marquis@arm.com>)
+ id 6b224596-b57f-0a2a45040019-34654631fffb-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 09:02:30 +0100
+Received: from DB8P191CA0011.EURP191.PROD.OUTLOOK.COM (2603:10a6:10:130::21)
+ by AM9PR08MB6132.eurprd08.prod.outlook.com (2603:10a6:20b:2d7::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
+ 2026 08:02:26 +0000
+Received: from DB1PEPF000509E2.eurprd03.prod.outlook.com
+ (2603:10a6:10:130:cafe::7) by DB8P191CA0011.outlook.office365.com
+ (2603:10a6:10:130::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 08:02:25 +0000
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ DB1PEPF000509E2.mail.protection.outlook.com (10.167.242.52) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Wed, 16 Dec 2026 08:02:25 +0000
+Received: from PAWPR08MB9518.eurprd08.prod.outlook.com (2603:10a6:102:2ed::19)
+ by DB9PR08MB7745.eurprd08.prod.outlook.com with HTTP via P2P;
+ Wed, 16 Dec 2026 08:01:52 +0000
+Received: from PAWPR08MB9518.eurprd08.prod.outlook.com
+ ([fe80::9494:f5fe:7804:ebe0]) by PAWPR08MB9518.eurprd08.prod.outlook.com
+ ([fe80::9494:f5fe:7804:ebe0%3]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
+ 08:01:51 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,290 +65,560 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1797408125; bh=5ecxSu0mIs/Hh3dzLM/8/gf+IV27n8wuQPd4DBRo1jA=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=f2ghokwgPX7mkVmg1+Zs+7XJFWOtpJkBACEIM6vUis8GcKeLkwwowpd81Q0q+y5dcJ1zfKqSZ7M
- ZkTb9a0VkdDJWQEfG1+wmx9SSqNx8o6v2L46eaJNYfh126HzbjNtt6AIywgLMY9Xzn3gsh5f1dDwQ
- fQqjzsLyFPFGYL3GwycDiTtccjSwszezc7m4IVVezKgZ7U6VnJXjs40Rxl4jCWmo/FI2WYrV3M3rd
- P3gtPOsxNXxYj1+DjxU4eIXq3FD/qEpYzDQyK+/NSLm5hV89VWyiWO5hklOZTGUvquRjpowd18NJV
- p8Oqhn4AlTgKOGrkXz9x1q7jD4kyTnUuiuZw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797408125; bh=ozBJChgAdNMWcpEYrmiY7a9JiyPAnnHj1tKU+UsP+j2=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=rwAvTH9ztSw44rSN2sLCMQHAfLX
- gW9vQB02ArEJMTESPFsqLPsS4xd9gSCaqxIMDo8GWxWOOp4OFHldU7XLIPj87Gf9D7Vfo0NC8xwPo
- kncnJwa3l88UWRsGf4PJkYx0MQ/NrdEa2bge7z2O0ULwiABcFVRRShfjN8Uxmj0xHbBGPqpwOLkCY
- A6R6GbGYcX4fWiF7J8QrrTFWl8hPhBja+WAACA8D5bmoF2YAWrH0i/uuYItU4iHND3NvyXkibr8z8
- bhsWEEqjc8oJnJDojSzM2dJ+njtPOCv6whz0bz2rfMr84kUbf58iqDPgHpnvaEOiImLUg5D4aQloq
- 5ALEWSg==
-X-YMail-OSG: AO4CK7sVM1mdt1.PmLS5uA37vcLWIRYD5kh3zYirZlavEAnL8jH6kN5Fc7OkwFY
- 0ZG1xrMJ04jwWyCWXmk1JUTSC9Dr8l4ypLCxt84NM37m9Hqq_hAPHeCj2StblIJHXtTKHDf7aL3W
- dbv3gaous8Ckcjk7kp5qqKgKIGkYNCPVFlAtJMujzCdzp4RRKLyIkneuJJR.nnEwzA9aNsj2aF0c
- UFn8PuHcs_YSHaWd0_RFkKUNLnbpbi7lA.9y1bBs7g_n2RL5UqIv2Fte.arXcR_sdCcn.MZkMP7o
- n84QJQSV42II2x62Y.TI7tQvyNPebYhpjLV.RFhLPRScnx9Nu8et4vYRPVxKbNpD6Ph09teDMjcA
- Ylmm50zSgafarTUjfovElrvtvXhevx3wFuIqJ5fepnEE3MOwaFwig97VuMDbbIz402.bCkpXwpuw
- .ZFtwQ2mIfyFdUA_TyTxEjNn7N4k4wdP2ghDfwuZy9ePnM4bUYPIJKNypBq80XMinVtxLsdPQo3H
- F8Fb2haOGw54nazF8.1QjYkOYAYT66XBDM.pAurYANIrEMdfo9ClOLuyOtX_OAR0kvFqT_jPQnx6
- 5T7kmGrrZUjWvLnKq6OZrcSw_brnSfVrpcojuO_R4Fiotj0d.nDI_9S0AdFUuo9oUbA8P7wO.IET
- 7KPW7e4qTum0Z8nIx_VxRJRLU41slvmur1Qti2Iz70QyBtoxU5Ap4dKVISwto6tgBsMCyE7hYy3C
- sujVFYhTS6yrRkdPE3XYhKGvRdwXpnUn6g5IulYHuPKQLJH9J0Ug4RNVWj4zMEeiFGRGvr_WxjsN
- nCG2Qm9daUtrIYdE1a.MI7ahOVX6zovVq0BixvuYmYHa53V9lHySGsk.d0JYIC6YX9ndRr046oWL
- qM3rL7ekVlRtogN2Rxh6imlVFf47jgOvDHG0ImgLJ.P2hpGvWkEHFzfl6OHDx63j3V58adfAyP_U
- bepSfBWob6zBzEkkV0IOb5DM2BN_AoheW16TmNlgRgDwJkhMVKgqG5MMvRmK8nkldPqvQ80Xo.SU
- vIwwL8vxdf2rZrtdvUNcJxA49IKOvJQchCoCtAv0._GEYXd1aRSCpoPoT3WNWVvCwjxZl6fQWp0I
- gL9Zh5I3Wy9v9I7BPopZQMcCK3sO8mkAcLeELCXiZk.pqyZ8Tua2GgsNQjGmhyCM6SMV1gQMMhL.
- NCYB67yivGDueb3sBtESWvQv9JaGrtLmrBlnHBay1CUVvcjvOsDBGC32SetWu13FO_CRcJ__KaHF
- 05.TQXnXKvIut5ZsIZUFlP5imWVj8yXaPRTHftlEi8PHK_IYubw4G.KyAYK0UIZVeAM_Ihu6lfvc
- QiYM28CAFQWP38lYKJ3pvO8I2CJ2FYu6BuKpbs822tJxJ9YHdl7GQGnFHBhD3mxhV_m.vebGi2Th
- xQRzkOLnH4mNqif2et_z24HIGr8CCNcmShzv2Q2rx6e6yIBo3qmQv0s3Pp3SMa7wTKB6S7jc6daO
- Yp2H2GvWFxQy_3ii5_a_XMWTbSIqp5iY7zt8wOoQw1M4kdQ_liCxUhW.vr4OnGURq0qqpZXrhFoh
- T6x1A3PTowCURwJ7RDqK39DmhwaPZ8eDKxnGLUY2SJXDO76UDVmjp8pisoan7Ghw395E8FuBGHlX
- 76sSN4eCgt16Lr6dmvzNCoKWGsn4eimY1Smc7jxzN2iEEx7iYYGdsRRV82.Q79FteGkHtl0N7.BP
- C9Omd0njVd7xp15zrOhmVE7pvt06lsbjOx8HFcfF5k6BMwAh3A3pgiJ2UYOjeG1iNL.KF7OTbIjW
- oT0e2dQwiEiXWItN0hcztwA8tV3ZUlEJjv2n7bcFrgXtzw78iKiN5bytypJNKdmhR1u3zxea1d8h
- x1YB83HR8sOiP30calkYpFgZ33hKNujTcTEL3KpS_tLkT0OSxpiLE2Q_98M9lj0HdG0gcRdYTrqB
- YJMVpyGUPM4QAoz7bipIWitQHKOsQyHrorCAqiDBsACKcOpjo0kYsTFUvnudTLrosFp3mL89RrQ8
- o.qBr4N6Jt_sYxb2a8BggczyG0vhJOD6PvmxY.NXeoUqixZXydptruyPlCMEGbMYTK.4UovBH2V6
- byW2Pjs000DaxJQk6zrsWpuIaWccn1yizBd0hRzXSkBCFLC4GSUK03Le27KtVyVj1bunq2YWqE1E
- IDwvbT6QSAsBL3WfsoCFWABkw9YvdFM3yk.ZshN6U9tf3prUfqVRphYMNIMNUM9ef_CAK1deUuzA
- _gcEKnLq_33HaN6t0yK2xcKTW4HUv0qTMgeQ6Wrsr1n4bHtuOtXsfJzfyMO8y0a4qBDM-
-X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 0680e041-2d47-4390-859c-ac9be79601b9
-Message-ID: <e5aa0e14-bc83-4fb8-81fa-2938dcf74ea5@aol.com>
-Date: Wed, 16 Dec 2026 09:02:00 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=arm.com header.i="@arm.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"; dkim=pass header.s=selector1 header.d=arm.com header.i="@arm.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=C8APsK84W1Y7vI9p/s6PuuI3CAIwS8UayeUBw3npvGOUrudnQBsASdeDiPcDpSj1IA+vxXE8L1//A3dq/jhE4L/VxbU7R+7ibSknOQJbNCXXhkcUf7yfVWM7QCYw9DD7iEElg7oTInI1xDHONWY33q3cxfrZIcub2BvQDzRjUd9anmrdCo7BkY6eXMPw2H00T0y/OLQ3hSMT+vuZ8WpxOEwXakBP5nrnoyVm8tBYCigV2R/TMvYO+R1XNjD4O5FwzrheOSxS2m+pT/AHxyk/JUfts4yDvrenYuIUDYAJ3cGs0D/BRthXZlPk0lNkHE36+WX0n5gZ2T3F1CLJ1gXdLw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2RDcEaeXCPkfvjAdoTQqJXSBBPSAMQL8/yC2PB8u/5Q=;
+ b=njzR3VumPWuspWtmtB7usTyo89rRMwhMi8Wi3EsQUiaTTqWboa1Rq25RD71XwccFoBslZxc1aSQQHM2MrIYJjfPcabM7B1ijWEyS/YtRzRqzAUtseW17aHCswDqb1xTAONVON/r5achlPNP4TMT3npLlHB3e2Sezc9OAebS0ebvAEpB/Xv+Cf8Aqpz8Qs6i/PX/0uE65Fj57TGmYIc+Dan7xAryfoHdHd1UiR4j+9v9KaxTf7/p3lFuW9fjc4C3JRPAdYpPVQZ5FQwKQqyJHiIapZohziNPg3i+tHxz/DU9AFP8W5HoyRqDoB70blpMQJgrb3IJBBOphEu/JfK29ow==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=epam.com smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2RDcEaeXCPkfvjAdoTQqJXSBBPSAMQL8/yC2PB8u/5Q=;
+ b=c/bZuRjEH7NLPMrOmpgSoM9Oh3EXU7uU7OmD0BKwxf6N9hQfiolPJP1lYhjtQh6AXS48/p1eMTCFP9foMMOx5zh71fwWdjaiLvzbP3OmNzsldfk76sYKHaMU0zreqCXoKdfIoDRWMbqFy4navYcvMrDk8/PRs7H9nE5EEC8fJ5E=
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=m+U3DgRgmim6NkgEUtMunxs4XeKc5Ch/P/cKWzNkS7HqqfnzlbAsv8GR8IvApd4f1sdqLVMyfS0/+BsEwkGadpX7Hvf8yyVadJ822+KqIeWUJ9LsNJHtX0ehvEPpF+5l6bNQ7BnQNDQuAjKiKLfHsdPwCwuKC6IKl1yfak/le+7p+WI3otgRdpyFPsVwdzV6xsVffGgfOQwsiO8T6N63cnNAzCdKYB4c6m9gMGG4+sP1rnTzH71Bq0JJ4bi4yqL8dp+XgyrW8m3sZKZTfQLhL/vJPmho6r2UMg0dvCq+yumbAdGN3cYdJfsBNkNfjdgeOozrf2o9+MKVXXuIe7QPAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2RDcEaeXCPkfvjAdoTQqJXSBBPSAMQL8/yC2PB8u/5Q=;
+ b=xdK6PsEbD60v01bZezFSacQ8OSt4vfL2qtFu0MMruRxejwXw0J4E3r5QX19y+7TMN8EOjoSFE4Y/GlFGrRIUedV0SdEO0MqQjSaRIIGy/Mu0NjvnDpbYoKZVfr+vJu97kzKOKsjHdSWFDKmbEl8MqFwOzkcIAT55nsn2GDtiQ7TdoFesXCYr8Q9DRkm/+d9KxdV7/GHSBsOpXcyEjXlzt7Eg2ykdkk4JF5AC8GIsyzHX/bn1dwizls3qkGAVjmZTr6oYScEfI0rRsk1QpJS2a9sIu4bt9IXg6Eyr4VlJTmlO4RJKtoWyDKDv9gjrNtNGtXz3veL6sp/B8S60dEDsrw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2RDcEaeXCPkfvjAdoTQqJXSBBPSAMQL8/yC2PB8u/5Q=;
+ b=c/bZuRjEH7NLPMrOmpgSoM9Oh3EXU7uU7OmD0BKwxf6N9hQfiolPJP1lYhjtQh6AXS48/p1eMTCFP9foMMOx5zh71fwWdjaiLvzbP3OmNzsldfk76sYKHaMU0zreqCXoKdfIoDRWMbqFy4navYcvMrDk8/PRs7H9nE5EEC8fJ5E=
+From: Bertrand Marquis <Bertrand.Marquis@arm.com>
+To: Mykola Kvach <mykola_kvach@epam.com>
+CC: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, Rahul
+ Singh <Rahul.Singh@arm.com>, Stefano Stabellini <sstabellini@kernel.org>,
+	Julien Grall <julien@xen.org>, Michal Orzel <michal.orzel@amd.com>, Volodymyr
+ Babchuk <Volodymyr_Babchuk@epam.com>, Oleksandr Tyshchenko
+	<Oleksandr_Tyshchenko@epam.com>
+Subject: Re: [PATCH v3] arm/smmuv3: clean stream tables for non-coherent
+ hardware
+Thread-Topic: [PATCH v3] arm/smmuv3: clean stream tables for non-coherent
+ hardware
+Thread-Index: AQHdgzQ1vuJGlfBptEy6U9vhdiiBPrdfYPWA
+Date: Wed, 16 Dec 2026 08:01:51 +0000
+Message-ID: <6B6EA393-297B-4BBF-9F14-D8D9AAE25BA5@arm.com>
+References: <20261203144001.15642-1-mykola_kvach@epam.com>
+In-Reply-To: <20261203144001.15642-1-mykola_kvach@epam.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-mailer: Apple Mail (2.3864.700.51.1.4)
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic:
+	PAWPR08MB9518:EE_|DB9PR08MB7745:EE_|DB1PEPF000509E2:EE_|AM9PR08MB6132:EE_
+client-request-id: a1e226f9-a1b8-4e6d-9591-e90ce83d751b
+request-id: 02049392-1d8f-4b87-a7e9-08df5b4ad7f1
+X-MS-Office365-Filtering-Correlation-Id: 42bdf355-8746-4abf-fd9b-08df5b4aebe3
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10070799003|22082099003|18002099003|38070700021|10067099003|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261009223027099003|261022075727099003|261028144727099003|261102123227099003|261102124527099003|6133799003|56012099006|11063799006|8096899003;
+X-Microsoft-Antispam-Message-Info-Original:
+ 0X5Bh0O5fQ3x5yelLNvuDdrNVTJEvDr7lxV3/K40dbOaMVz+Eja0YDiAs/nsx4ce+Jl7lsAS45RbJ4Z/aq0BBoWef7pqE+eK7erZd6pD76IPMINJqfw3q1OH/Mz7v4wS7dSm+ah5rUzL4FsIxRnh7FPWsjw4z+6BHy7RUDtfEfGbWlVHPJW+gM2N1bGo4r53Hsb0VUeqbAB4izxE7sNgZ3WODPwEARpCfEjx3HeQhn72bMtko/1uxrpWHOgzflCemlo6lx0VKBmPqJqgCt5jjaq8tkmkadsegtj7LwAZwcVcv5YK1CPddVSDtNneadJz93vnkHCSFH+qX9EwlwypUckjgQCUVRQfm33CJWWJqCC7NX4h1WmwGukug3bEVaLryVDOgMHfrp4dvzxx8F3bp/C95uzCndCgOQkB9TNb7a++Y2NENdSuAgbkKu0EOYx7WJN5gpeafSjFp0T8TQyhzy32+Cqi/TLWZmGTa9BwESb496G4WvuByAkEX3gulyzmRuvIUhc9zkbW6r8ZRDqnQZv0uCT/oP4Qpr2qW1WNqm4FcjsgWlkbF9JOj7Tjw0Prf2o/idJ1Dx7xs6kfJMx8WoHHwluzToekwI1qBAyyAkCIPqJgA1PqpTTZezTejwdL1pUzPedJ6s3ShffFGjlh38fK7YuQOlO/NSOR0z2rFgUpVQke7CM/FdhIekb1KWoG7YqDF2R762VzHElT+pCzjFmEZwuCohOrzb+xQaT/F8M=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10070799003)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261009223027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261102124527099003)(6133799003)(56012099006)(11063799006)(8096899003);DIR:OUT;SFP:1101;
+Content-Type: multipart/alternative;
+	boundary="_000_6B6EA393297B4BBF9F14D8D9AAE25BA5armcom_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [XEN][PATCH v7 1/2] xen/memory: add
- XENMEM_remove_from_physmap_batch
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: haseeb.ashraf@siemens.com, sstabellini@kernel.org, julien@xen.org,
- bertrand.marquis@arm.com, michal.orzel@amd.com, Volodymyr_Babchuk@epam.com,
- andrew.cooper3@citrix.com, anthony.perard@vates.tech, jbeulich@suse.com,
- roger@xenproject.org, oleksii.kurochko@gmail.com,
- community.manager@xenproject.org, dpsmith@apertussolutions.com,
- xen-devel@lists.xenproject.org
-References: <cover.1797310505.git.haseeb.ashraf@siemens.com>
- <97423e5278c6418e7759ddf7f111808c12db5f8c.1797310505.git.haseeb.ashraf@siemens.com>
-Content-Language: en-US
-From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <97423e5278c6418e7759ddf7f111808c12db5f8c.1797310505.git.haseeb.ashraf@siemens.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-c201ff/1797408126-F6AB72A1-9F5EFFA0/0/0
+X-Exchange-RoutingPolicyChecked:
+ LhSfsPkKGqIRZpwwkhdT7Uz2vZm1nC0ViawAjvbUh8Es/PtbuwZs2GaWs9UmjN/ZpaKuVaYcVJ0fVLxW7W3m9hGL1FTgz1Zmups15+pardxB8CuzNopJJloA16ETimtDQD2vxOTUeBMfPjMsWNj+uyjc8THGkkrh43BsDkhCEQ8SMkERZLRJoqVSFRnJ/SwqUiETL/jaVuLiszYxF2BrfnGyKdhNUbOr0pPcKGGnKsHMbIhLbdmixwrqNrOcp1TOsLODT3RiAijYM+ccBn7oYfKHDpmqG+2DPwWpOXkzVSbkpjlSlK/Piy3bywGKDy99vKNgyyYAm9JQ3bH1PHyPwg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR08MB7745
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ DB1PEPF000509E2.eurprd03.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	02049392-1d8f-4b87-a7e9-08df5b4ad7f1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|35042699022|1800799024|14060799003|376014|82310400026|18002099003|22082099003|10067099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261102124527099003|261028144727099003|261021123027099003|261009223027099003|6133799003|11063799006|56012099006|8096899003;
+X-Microsoft-Antispam-Message-Info:
+	hcAfqB0vg+N3XywyFxpBDaopIdA7WXOBdgYP3+D3DUjFHlr4xiRfYehWfeIn6Ay5u4Rl2m+C3uyS6FQQMAuyhNwGfmML3XbBoPKddXHx8cdl+mlmS6wgk8I73sHEf7OlW9ubOcehYt5/L14tBCxMnMn3M+d2LMCc18Ul38gwgI6ZfMNgOOzEZI0HkXZ65ESzIYEvDp+4ftBhuharL1+ElJj4bw1Sc0x18zoB4yfyL4mJXPcMv9c3C1nj9ZmuBXU7O0oCT6/G9toxnrd9i0PO+s5OLGBfN19nnToMh4XIkotlwc8o6naNVo9KntkSrlPWPRaHOMbq6olOBNgZEQQQeBzU8vd5vnGO4LN56qttoGTH57NoUH6b4RSy9jFUSFRPKcdb+kanf9W7dsKrRgSbrskGRrBuMoJu+BBzTQNDcaZYfG0ppW7DAljxM7GG30HtsKyapaO+9jqDc1h39UEJ6XYJ4rZZaGw/jgdFllensBT/1mWUxD2reB8CZQW7w+AINnf+iZaMGTHE34+HpLZ2z3wXZrwcO4CVgUWcANaYJxTVKcwqzkHACHlJdRM8C51TrFpov7ORW3DKF40bfLqm5d94LZDcoiWntPY82ptMUXLjG75w6JOcsw0mCxEIii0qVR2jKVpMBg1Dv+RjnRBagRXkNkrCHqGQ+RyT8LehRdrJSd6esusC1ra5WVEoJ/9ElCmA6on34LyYqiLirOhFWA==
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(35042699022)(1800799024)(14060799003)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261102124527099003)(261028144727099003)(261021123027099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(8096899003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	q2PM70DDNN65RYC+I97EUufO17NjmAuVh30mqDDpkq4p06Dr+wth/T8cmahpdaa+iVxnPt58MURClK4AxD2avZtLXVC+Pq1bkEDKRBKEz0hbEXK5hJJ4IddVudhm+JuKEvfIAIBZz6XkPPDKpiMkSfYE1Wl1RGIO63zX0k9fqYD797vimWJmqsoaLLLd3Kd2neUSlJeBeW/8JP2Cm7PS+OPFDFT66Esi4vJCQ1dcwC79NW1epHP3+sibtAgR5T2Gzf+fKjsUcJPP8R36JLOBH2DGsUWiYcZGLb7WtH5YSh7wVaHi2w/Cyym34DL6U20YX4Ilm6AX3L55EjR8q5XsRvPtQ6y90RWbB+ci1QjuySttYW/nc/S0OOSM6FjOy3b+SqQRZjB3U3r8UWAeavEPMaPU1ExZNelPp9eiVmmZ+vEWkOv4Ogxx8n/zU2V7H23T
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 08:02:25.2058
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 42bdf355-8746-4abf-fd9b-08df5b4aebe3
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509E2.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR08MB6132
+X-purgate-ID: tlsNG-ebf023/1797408150-526CAB50-6E5FA113/0/0
 X-purgate-type: clean
-X-purgate-size: 7638
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 17763
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 15.12.2026 13:11, Haseeb Ashraf wrote:
-> --- a/xen/common/compat/memory.c
-> +++ b/xen/common/compat/memory.c
-> @@ -344,6 +344,10 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
->              break;
->          }
->  
-> +        case XENMEM_remove_from_physmap_batch:
-> +            /* Not available to 32-bit guests. */
-> +            return -EOPNOTSUPP;
-> +
->          case XENMEM_access_op:
->              if ( copy_from_guest(&cmp.mao, arg, 1) )
->                  return -EFAULT;
+--_000_6B6EA393297B4BBF9F14D8D9AAE25BA5armcom_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-Is this change really needed? We'll get back the same error when we invoke
-do_memory_op(), won't we? IOW I think merely adding another case label next
-to the ones handling XENMEM_current_reservation etc would do here (for now).
+Hi Mykola,
 
-> --- a/xen/common/memory.c
-> +++ b/xen/common/memory.c
-> @@ -1160,6 +1160,92 @@ static int xenmem_add_to_physmap_batch(struct domain *d,
->      return 0;
->  }
->  
-> +#ifdef CONFIG_HAS_PHYSMAP_REMOVE_BATCH
-> +/*
-> + * Number of entries processed under one p2m write lock.
-> + * Entries are staged in per hypercall buffers because the guest handles
-> + * cannot be accessed with the p2m lock held: the target may be the caller.
-> + * The buffers stay within PAGE_SIZE so that they come from the xmalloc pool:
-> + * a vmalloc area is unmapped, and flushed from the TLBs, when it is freed.
-> + */
-> +#define XENMEM_RFPB_CHUNK 256U
-> +
-> +static int xenmem_remove_from_physmap_batch(
-> +    struct domain *d, const struct xen_remove_from_physmap_batch *xrfpb,
-> +    unsigned int extent)
-> +{
-> +    struct page_info **pages = NULL;
-> +    xen_pfn_t *gpfns = NULL;
-> +    int *errs = NULL;
-> +    unsigned int chunk;
-> +    int rc = 0;
-> +
-> +    BUILD_BUG_ON(XENMEM_RFPB_CHUNK * sizeof(*pages) > PAGE_SIZE);
-> +    BUILD_BUG_ON(XENMEM_RFPB_CHUNK * sizeof(*gpfns) > PAGE_SIZE);
-> +    BUILD_BUG_ON(XENMEM_RFPB_CHUNK * sizeof(*errs) > PAGE_SIZE);
-> +
-> +    if ( unlikely(xrfpb->size < extent) )
-> +        return -EILSEQ;
-> +
-> +    if ( unlikely(xrfpb->size == extent) )
-> +        return extent ? -EILSEQ : 0;
-> +
-> +    if ( !guest_handle_subrange_okay(xrfpb->gpfns, extent, xrfpb->size - 1) ||
-> +         !guest_handle_subrange_okay(xrfpb->errs, extent, xrfpb->size - 1) )
-> +        return -EFAULT;
-> +
-> +    chunk = min_t(unsigned int, xrfpb->size - extent, XENMEM_RFPB_CHUNK);
-> +
-> +    pages = xvmalloc_array(struct page_info *, chunk);
-> +    gpfns = xvmalloc_array(xen_pfn_t, chunk);
-> +    errs = xvmalloc_array(int, chunk);
-> +    if ( !pages || !gpfns || !errs )
-> +    {
-> +        rc = -ENOMEM;
-> +        goto out;
-> +    }
+On 3 Dec 2026, at 15:40, Mykola Kvach <mykola_kvach@epam.com> wrote:
 
-I'm surprised Stefano didn't comment on this: It is my understanding that for
-certification purposes a goal is to avoid such runtime allocations. Here we
-gain a whopping three.
+Xen's dmam_alloc_coherent() returns cacheable memory. A non-coherent
+SMMU cannot see writes that remain in the CPU cache.
 
-> +    while ( xrfpb->size > extent )
-> +    {
-> +        unsigned int n = min_t(unsigned int, xrfpb->size - extent, chunk);
-> +
-> +        if ( __copy_from_guest_offset(gpfns, xrfpb->gpfns, extent, n) )
-> +        {
-> +            rc = -EFAULT;
-> +            goto out;
-> +        }
-> +
-> +        /*
-> +         * The pages are looked up, their mappings removed and the TLBs
-> +         * invalidated with the p2m locked, see the helper.
-> +         */
-> +        guest_physmap_remove_page_batch(d, gpfns, pages, errs, n);
-> +
-> +        if ( __copy_to_guest_offset(xrfpb->errs, extent, errs, n) )
-> +        {
-> +            rc = -EFAULT;
-> +            goto out;
-> +        }
-> +
-> +        extent += n;
-> +
-> +        /* Ask for a continuation if there is more work to do. */
-> +        if ( xrfpb->size > extent && hypercall_preempt_check() )
-> +        {
-> +            rc = extent;
-> +            goto out;
-> +        }
-> +    }
+On Orange Pi 5 (RK3588S), NVMe initialization failed with C_BAD_STREAMID
+for SID 0x4100 while the CPU saw a populated L1 descriptor.
 
-So pages[] is allocated here just for guest_physmap_remove_page_batch();
-I can't spot any actual use right here. That certainly feels a little odd.
-It further looks as if guest_physmap_remove_page_batch() could do without,
-by re-using the gpfns[] slots accordingly. One less runtime allocation
-then.
+Clean new stream tables before use. Clean updated STE data in
+arm_smmu_sync_ste_for_sid() before issuing CFGI_STE and CMD_SYNC.
+Keep both sync points around the dst[0] update.
 
-> @@ -1800,6 +1886,50 @@ long do_memory_op(unsigned long cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
->          break;
->      }
->  
-> +#ifdef CONFIG_HAS_PHYSMAP_REMOVE_BATCH
-> +    case XENMEM_remove_from_physmap_batch:
-> +    {
-> +        struct xen_remove_from_physmap_batch xrfpb;
-> +
-> +        BUILD_BUG_ON((typeof(xrfpb.size))-1 >
-> +                     (UINT_MAX >> MEMOP_EXTENT_SHIFT));
-> +
-> +        /* Check for malicious or buggy input. */
-> +        if ( start_extent != (typeof(xrfpb.size))start_extent )
-> +            return -EDOM;
-> +
-> +        if ( copy_from_guest(&xrfpb, arg, 1) )
-> +            return -EFAULT;
-> +
-> +        if ( xrfpb.pad )
-> +            return -EINVAL;
-> +
-> +        d = rcu_lock_domain_by_any_id(xrfpb.domid);
-> +        if ( !d )
-> +            return -ESRCH;
-> +
-> +        rc = paging_mode_translate(d)
-> +             ? xsm_remove_from_physmap(XSM_TARGET, curr_d, d)
-> +             : -EACCES;
-> +        if ( !rc )
-> +            rc = xenmem_remove_from_physmap_batch(d, &xrfpb, start_extent);
-> +        else
-> +            ASSERT(rc < 0);
-> +
-> +        rcu_unlock_domain(d);
-> +
-> +        if ( rc > 0 )
-> +            rc = hypercall_create_continuation(
-> +                    __HYPERVISOR_memory_op, "lh",
-> +                    op | (rc << MEMOP_EXTENT_SHIFT), arg);
-> +
-> +        return rc;
-> +    }
-> +#else
-> +    case XENMEM_remove_from_physmap_batch:
+Clean the L2 table before writing its L1 pointer, then clean the pointer.
+Skip these cache operations on coherent SMMUs.
 
-Why would the case label need repeating? Just put it outside of the
-#ifdef. Furthermore, can this perhaps better use IS_ENABLED(), to have
-the code at least parsed on all architectures?
+See Arm IHI 0070G.b, sections 3.15 and 3.21.3.1.
 
-> --- a/xen/include/public/memory.h
-> +++ b/xen/include/public/memory.h
-> @@ -302,6 +302,50 @@ struct xen_remove_from_physmap {
->  typedef struct xen_remove_from_physmap xen_remove_from_physmap_t;
->  DEFINE_XEN_GUEST_HANDLE(xen_remove_from_physmap_t);
->  
-> +/*
-> + * A batched version of XENMEM_remove_from_physmap: remove several pages from
-> + * the guest physical address space of a domain with a single hypercall.
-> + * Each entry gets the result XENMEM_remove_from_physmap would have returned.
-> + *
-> + * The entries are processed in order, a chunk at a time. A chunk is processed
-> + * with the p2m of the domain locked, so each entry removes the mapping that
-> + * is present at its GPFN when the entry is processed. The interface carries
-> + * GPFNs only, it does not check that a mapping is the one the caller saw
-> + * earlier, and the chunks are not processed atomically with respect to other
-> + * changes of the p2m.
-> + *
-> + * The return value is 0 if the list was processed, and then errs[] holds the
-> + * per entry results, or a negative error. -EOPNOTSUPP is returned where the
-> + * operation is not implemented, and callers can fall back to
-> + * XENMEM_remove_from_physmap. A hypervisor that predates the operation
-> + * returns -ENOSYS, so callers should handle both.
-> + * Processing is not transactional: a negative return may follow completed
-> + * removals, including a chunk whose result copy failed.
-> + *
-> + * arg == addr of xen_remove_from_physmap_batch_t.
-> + */
-> +#define XENMEM_remove_from_physmap_batch 29
-> +struct xen_remove_from_physmap_batch {
-> +    /* IN */
-> +    /* Which domain to change the mapping for. */
-> +    domid_t domid;
-> +
-> +    /* Number of pages to unmap. */
-> +    uint16_t size;
+Fixes: 452ddbe3592b ("xen/arm: smmuv3: Add support for SMMUv3 driver")
+Assisted-by: Codex:GPT-6.1
+Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
+Reviewed-by: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
 
-"size" as a name here doesn't really fit what the comment says the argument
-represents.
+Acked-by: Bertrand Marquis <bertrand.marquis@arm.com<mailto:bertrand.marqui=
+s@arm.com>>
 
-Jan
+Cheers
+Bertrand
+
+---
+Changes in v3:
+- Reuse l1size in arm_smmu_init_strtab_2lvl() to clean the L1 table
+ after arm_smmu_init_l1_strtab() succeeds.
+
+Changes in v2:
+- Rename arm_smmu_clean_strtab() to arm_smmu_clean_dcache().
+- Pass the STE pointer and clean size to arm_smmu_sync_ste_for_sid().
+ Clean the given range there before CFGI_STE and CMD_SYNC. Keep the
+ original clean ranges, both sync points around dst[0], and the
+ explicit cleaning during table initialisation.
+---
+xen/drivers/passthrough/arm/smmu-v3.c | 30 ++++++++++++++++++++++-----
+1 file changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthroug=
+h/arm/smmu-v3.c
+index 232df2421c..472dd96ada 100644
+--- a/xen/drivers/passthrough/arm/smmu-v3.c
++++ b/xen/drivers/passthrough/arm/smmu-v3.c
+@@ -637,6 +637,14 @@ static int arm_smmu_cmdq_issue_sync(struct arm_smmu_de=
+vice *smmu)
+}
+
+/* Stream table manipulation functions */
++static void arm_smmu_clean_dcache(struct arm_smmu_device *smmu,
++ const void *ptr, size_t size)
++{
++ /* Xen's dmam_alloc_coherent() returns cacheable memory. */
++ if (!(smmu->features & ARM_SMMU_FEAT_COHERENCY))
++ (void)clean_dcache_va_range(ptr, size);
++}
++
+static void
+arm_smmu_write_strtab_l1_desc(__le64 *dst, struct arm_smmu_strtab_l1_desc *=
+desc)
+{
+@@ -649,7 +657,8 @@ arm_smmu_write_strtab_l1_desc(__le64 *dst, struct arm_s=
+mmu_strtab_l1_desc *desc)
+write_atomic(dst, cpu_to_le64(val));
+}
+
+-static void arm_smmu_sync_ste_for_sid(struct arm_smmu_device *smmu, u32 si=
+d)
++static void arm_smmu_sync_ste_for_sid(struct arm_smmu_device *smmu, u32 si=
+d,
++      const __le64 *dst, size_t size)
+{
+struct arm_smmu_cmdq_ent cmd =3D {
+.opcode =3D CMDQ_OP_CFGI_STE,
+@@ -659,6 +668,7 @@ static void arm_smmu_sync_ste_for_sid(struct arm_smmu_d=
+evice *smmu, u32 sid)
+},
+};
+
++ arm_smmu_clean_dcache(smmu, dst, size);
+arm_smmu_cmdq_issue_cmd(smmu, &cmd);
+arm_smmu_cmdq_issue_sync(smmu);
+}
+@@ -736,7 +746,8 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_m=
+aster *master, u32 sid,
+* the STE regardless of whether the old value was live.
+*/
+if (smmu)
+- arm_smmu_sync_ste_for_sid(smmu, sid);
++ arm_smmu_sync_ste_for_sid(smmu, sid, dst,
++  STRTAB_STE_DWORDS << 3);
+return;
+}
+
+@@ -762,9 +773,9 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_m=
+aster *master, u32 sid,
+dst[1] |=3D cpu_to_le64(FIELD_PREP(STRTAB_STE_1_EATS,
+STRTAB_STE_1_EATS_TRANS));
+
+- arm_smmu_sync_ste_for_sid(smmu, sid);
++ arm_smmu_sync_ste_for_sid(smmu, sid, dst, STRTAB_STE_DWORDS << 3);
+write_atomic(&dst[0], cpu_to_le64(val));
+- arm_smmu_sync_ste_for_sid(smmu, sid);
++ arm_smmu_sync_ste_for_sid(smmu, sid, dst, sizeof(*dst));
+
+/* It's likely that we'll want to use the new STE soon */
+if (!(smmu->options & ARM_SMMU_OPT_SKIP_PREFETCH))
+@@ -805,7 +816,10 @@ static int arm_smmu_init_l2_strtab(struct arm_smmu_dev=
+ice *smmu, u32 sid)
+}
+
+arm_smmu_init_bypass_stes(desc->l2ptr, 1 << STRTAB_SPLIT);
++ /* Clean the L2 table before writing the L1 pointer. */
++ arm_smmu_clean_dcache(smmu, desc->l2ptr, size);
+arm_smmu_write_strtab_l1_desc(strtab, desc);
++ arm_smmu_clean_dcache(smmu, strtab, STRTAB_L1_DESC_DWORDS << 3);
+return 0;
+}
+
+@@ -1765,6 +1779,7 @@ static int arm_smmu_init_strtab_2lvl(struct arm_smmu_=
+device *smmu)
+void *strtab;
+u64 reg;
+u32 size, l1size;
++ int ret;
+struct arm_smmu_strtab_cfg *cfg =3D &smmu->strtab_cfg;
+
+/* Calculate the L1 size, capped to the SIDSIZE. */
+@@ -1795,7 +1810,11 @@ static int arm_smmu_init_strtab_2lvl(struct arm_smmu=
+_device *smmu)
+reg |=3D FIELD_PREP(STRTAB_BASE_CFG_SPLIT, STRTAB_SPLIT);
+cfg->strtab_base_cfg =3D reg;
+
+- return arm_smmu_init_l1_strtab(smmu);
++ ret =3D arm_smmu_init_l1_strtab(smmu);
++ if (!ret)
++ arm_smmu_clean_dcache(smmu, strtab, l1size);
++
++ return ret;
+}
+
+static int arm_smmu_init_strtab_linear(struct arm_smmu_device *smmu)
+@@ -1823,6 +1842,7 @@ static int arm_smmu_init_strtab_linear(struct arm_smm=
+u_device *smmu)
+cfg->strtab_base_cfg =3D reg;
+
+arm_smmu_init_bypass_stes(strtab, cfg->num_l1_ents);
++ arm_smmu_clean_dcache(smmu, strtab, size);
+return 0;
+}
+
+--
+2.53.0
+
+
+--_000_6B6EA393297B4BBF9F14D8D9AAE25BA5armcom_
+Content-Type: text/html; charset="us-ascii"
+Content-ID: <95B72DED9ECA514A9A3CBE3AF694703F@eurprd08.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
+
+<html aria-label=3D"message body">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+</head>
+<body style=3D"overflow-wrap: break-word; -webkit-nbsp-mode: space; line-br=
+eak: after-white-space;">
+Hi Mykola,<br id=3D"lineBreakAtBeginningOfMessage">
+<div><br>
+<blockquote type=3D"cite">
+<div>On 3 Dec 2026, at 15:40, Mykola Kvach &lt;mykola_kvach@epam.com&gt; wr=
+ote:</div>
+<br class=3D"Apple-interchange-newline">
+<div>
+<div>Xen's dmam_alloc_coherent() returns cacheable memory. A non-coherent<b=
+r>
+SMMU cannot see writes that remain in the CPU cache.<br>
+<br>
+On Orange Pi 5 (RK3588S), NVMe initialization failed with C_BAD_STREAMID<br=
+>
+for SID 0x4100 while the CPU saw a populated L1 descriptor.<br>
+<br>
+Clean new stream tables before use. Clean updated STE data in<br>
+arm_smmu_sync_ste_for_sid() before issuing CFGI_STE and CMD_SYNC.<br>
+Keep both sync points around the dst[0] update.<br>
+<br>
+Clean the L2 table before writing its L1 pointer, then clean the pointer.<b=
+r>
+Skip these cache operations on coherent SMMUs.<br>
+<br>
+See Arm IHI 0070G.b, sections 3.15 and 3.21.3.1.<br>
+<br>
+Fixes: 452ddbe3592b (&quot;xen/arm: smmuv3: Add support for SMMUv3 driver&q=
+uot;)<br>
+Assisted-by: Codex:GPT-6.1<br>
+Signed-off-by: Mykola Kvach &lt;mykola_kvach@epam.com&gt;<br>
+Reviewed-by: Oleksandr Tyshchenko &lt;oleksandr_tyshchenko@epam.com&gt;<br>
+</div>
+</div>
+</blockquote>
+<div><br>
+</div>
+<div>Acked-by: Bertrand Marquis &lt;<a href=3D"mailto:bertrand.marquis@arm.=
+com">bertrand.marquis@arm.com</a>&gt;</div>
+<div><br>
+</div>
+<div>Cheers</div>
+<div>Bertrand</div>
+<br>
+<blockquote type=3D"cite">
+<div>
+<div>---<br>
+Changes in v3:<br>
+- Reuse l1size in arm_smmu_init_strtab_2lvl() to clean the L1 table<br>
+&nbsp;after arm_smmu_init_l1_strtab() succeeds.<br>
+<br>
+Changes in v2:<br>
+- Rename arm_smmu_clean_strtab() to arm_smmu_clean_dcache().<br>
+- Pass the STE pointer and clean size to arm_smmu_sync_ste_for_sid().<br>
+&nbsp;Clean the given range there before CFGI_STE and CMD_SYNC. Keep the<br=
+>
+&nbsp;original clean ranges, both sync points around dst[0], and the<br>
+&nbsp;explicit cleaning during table initialisation.<br>
+---<br>
+xen/drivers/passthrough/arm/smmu-v3.c | 30 ++++++++++++++++++++++-----<br>
+1 file changed, 25 insertions(+), 5 deletions(-)<br>
+<br>
+diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthroug=
+h/arm/smmu-v3.c<br>
+index 232df2421c..472dd96ada 100644<br>
+--- a/xen/drivers/passthrough/arm/smmu-v3.c<br>
++++ b/xen/drivers/passthrough/arm/smmu-v3.c<br>
+@@ -637,6 +637,14 @@ static int arm_smmu_cmdq_issue_sync(struct arm_smmu_de=
+vice *smmu)<br>
+}<br>
+<br>
+/* Stream table manipulation functions */<br>
++static void arm_smmu_clean_dcache(struct arm_smmu_device *smmu,<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple=
+-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple-tab-span" =
+style=3D"white-space:pre"></span>const void *ptr,
+ size_t size)<br>
++{<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>/* Xen's =
+dmam_alloc_coherent() returns cacheable memory. */<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>if (!(smm=
+u-&gt;features &amp; ARM_SMMU_FEAT_COHERENCY))<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span>(void)clean_dcache_v=
+a_range(ptr, size);<br>
++}<br>
++<br>
+static void<br>
+arm_smmu_write_strtab_l1_desc(__le64 *dst, struct arm_smmu_strtab_l1_desc *=
+desc)<br>
+{<br>
+@@ -649,7 +657,8 @@ arm_smmu_write_strtab_l1_desc(__le64 *dst, struct arm_s=
+mmu_strtab_l1_desc *desc)<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>write_atomi=
+c(dst, cpu_to_le64(val));<br>
+}<br>
+<br>
+-static void arm_smmu_sync_ste_for_sid(struct arm_smmu_device *smmu, u32 si=
+d)<br>
++static void arm_smmu_sync_ste_for_sid(struct arm_smmu_device *smmu, u32 si=
+d,<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple=
+-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple-tab-span" =
+style=3D"white-space:pre"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const __le64
+ *dst, size_t size)<br>
+{<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>struct arm_=
+smmu_cmdq_ent cmd =3D {<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>.opcode<span class=3D"=
+Apple-tab-span" style=3D"white-space:pre">
+</span>=3D CMDQ_OP_CFGI_STE,<br>
+@@ -659,6 +668,7 @@ static void arm_smmu_sync_ste_for_sid(struct arm_smmu_d=
+evice *smmu, u32 sid)<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>},<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>};<br>
+<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>arm_smmu_=
+clean_dcache(smmu, dst, size);<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>arm_smmu_cm=
+dq_issue_cmd(smmu, &amp;cmd);<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>arm_smmu_cm=
+dq_issue_sync(smmu);<br>
+}<br>
+@@ -736,7 +746,8 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_m=
+aster *master, u32 sid,<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>* the STE regardless o=
+f whether the old value was live.<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>*/<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>if (smmu)<br>
+-<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple=
+-tab-span" style=3D"white-space:pre"></span>arm_smmu_sync_ste_for_sid(smmu,=
+ sid);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple=
+-tab-span" style=3D"white-space:pre"></span>arm_smmu_sync_ste_for_sid(smmu,=
+ sid, dst,<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple=
+-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple-tab-span" =
+style=3D"white-space:pre"></span><span class=3D"Apple-tab-span" style=3D"wh=
+ite-space:pre"></span><span class=3D"Apple-tab-span" style=3D"white-space:p=
+re"></span>&nbsp;STRTAB_STE_DWORDS
+ &lt;&lt; 3);<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>return;<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>}<br>
+<br>
+@@ -762,9 +773,9 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_m=
+aster *master, u32 sid,<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>dst[1] |=3D cpu_to_le6=
+4(FIELD_PREP(STRTAB_STE_1_EATS,<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple-t=
+ab-span" style=3D"white-space:pre"></span><span class=3D"Apple-tab-span" st=
+yle=3D"white-space:pre"></span><span class=3D"Apple-tab-span" style=3D"whit=
+e-space:pre"></span><span class=3D"Apple-tab-span" style=3D"white-space:pre=
+"></span>STRTAB_STE_1_EATS_TRANS));<br>
+<br>
+-<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>arm_smmu_=
+sync_ste_for_sid(smmu, sid);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>arm_smmu_=
+sync_ste_for_sid(smmu, sid, dst, STRTAB_STE_DWORDS &lt;&lt; 3);<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>write_atomi=
+c(&amp;dst[0], cpu_to_le64(val));<br>
+-<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>arm_smmu_=
+sync_ste_for_sid(smmu, sid);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>arm_smmu_=
+sync_ste_for_sid(smmu, sid, dst, sizeof(*dst));<br>
+<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>/* It's lik=
+ely that we'll want to use the new STE soon */<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>if (!(smmu-=
+&gt;options &amp; ARM_SMMU_OPT_SKIP_PREFETCH))<br>
+@@ -805,7 +816,10 @@ static int arm_smmu_init_l2_strtab(struct arm_smmu_dev=
+ice *smmu, u32 sid)<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>}<br>
+<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>arm_smmu_in=
+it_bypass_stes(desc-&gt;l2ptr, 1 &lt;&lt; STRTAB_SPLIT);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>/* Clean =
+the L2 table before writing the L1 pointer. */<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>arm_smmu_=
+clean_dcache(smmu, desc-&gt;l2ptr, size);<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>arm_smmu_wr=
+ite_strtab_l1_desc(strtab, desc);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>arm_smmu_=
+clean_dcache(smmu, strtab, STRTAB_L1_DESC_DWORDS &lt;&lt; 3);<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>return 0;<b=
+r>
+}<br>
+<br>
+@@ -1765,6 +1779,7 @@ static int arm_smmu_init_strtab_2lvl(struct arm_smmu_=
+device *smmu)<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>void *strta=
+b;<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>u64 reg;<br=
+>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>u32 size, l=
+1size;<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>int ret;<=
+br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>struct arm_=
+smmu_strtab_cfg *cfg =3D &amp;smmu-&gt;strtab_cfg;<br>
+<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>/* Calculat=
+e the L1 size, capped to the SIDSIZE. */<br>
+@@ -1795,7 +1810,11 @@ static int arm_smmu_init_strtab_2lvl(struct arm_smmu=
+_device *smmu)<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>reg |=3D FI=
+ELD_PREP(STRTAB_BASE_CFG_SPLIT, STRTAB_SPLIT);<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>cfg-&gt;str=
+tab_base_cfg =3D reg;<br>
+<br>
+-<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>return ar=
+m_smmu_init_l1_strtab(smmu);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>ret =3D a=
+rm_smmu_init_l1_strtab(smmu);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>if (!ret)=
+<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span>arm_smmu_clean_dcach=
+e(smmu, strtab, l1size);<br>
++<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>return re=
+t;<br>
+}<br>
+<br>
+static int arm_smmu_init_strtab_linear(struct arm_smmu_device *smmu)<br>
+@@ -1823,6 +1842,7 @@ static int arm_smmu_init_strtab_linear(struct arm_smm=
+u_device *smmu)<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>cfg-&gt;str=
+tab_base_cfg =3D reg;<br>
+<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>arm_smmu_in=
+it_bypass_stes(strtab, cfg-&gt;num_l1_ents);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>arm_smmu_=
+clean_dcache(smmu, strtab, size);<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>return 0;<b=
+r>
+}<br>
+<br>
+-- <br>
+2.53.0<br>
+</div>
+</div>
+</blockquote>
+</div>
+<br>
+</body>
+</html>
+
+--_000_6B6EA393297B4BBF9F14D8D9AAE25BA5armcom_--
 
