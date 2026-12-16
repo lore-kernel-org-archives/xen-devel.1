@@ -2,41 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70300606A685
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F4A606A321
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:08:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=P/2cI0Nq
-Received: from list by lists.xenproject.org with outflank-mailman.1534672.1715953 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=Uo+IiSor
+Received: from list by lists.xenproject.org with outflank-mailman.1534677.1715969 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdrXn-0007FQ-Kz; Wed, 16 Dec 2026 16:07:55 +0000
+	id 1xdrXo-0007W4-G5; Wed, 16 Dec 2026 16:07:56 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1534672.1715953; Wed, 16 Dec 2026 16:07:55 +0000
+Received: by outflank-mailman (output) from mailman id 1534677.1715969; Wed, 16 Dec 2026 16:07:56 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdrXn-0007FF-Fr; Wed, 16 Dec 2026 16:07:55 +0000
-Received: by outflank-mailman (input) for mailman id 1534672;
- Wed, 16 Dec 2026 15:58:33 +0000
+	id 1xdrXo-0007UU-8p; Wed, 16 Dec 2026 16:07:56 +0000
+Received: by outflank-mailman (input) for mailman id 1534677;
+ Wed, 16 Dec 2026 15:58:36 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xdrOi-0003wv-Q1
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 15:58:33 +0000
+ (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xdrOm-0003xS-3a
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 15:58:36 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdrOi-0049c0-6m
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 16:58:32 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xdrOl-0049h3-GT
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 16:58:35 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b22b525-2eae-0a2a0a5409dd-0a2a450adb0e-10
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 16:58:31 +0100
+ id 6b22b522-2eae-0a2a0a5409dd-0a2a450cd196-22
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 16:58:35 +0100
 Received: from [213.182.54.12] (helo=mailo.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b22b526-f2d2-0a2a450a0019-d5b6360c83dc-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 16:58:31 +0100
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ id 6b22b52b-f479-0a2a450c0019-d5b6360cc142-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 16:58:35 +0100
+Received: by be1-6.in.mailobj.net [192.168.91.16] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Wed, 16 Dec 2026 16:58:24 +0100 (CET)
+ Wed, 16 Dec 2026 16:58:21 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,24 +47,24 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mailo header.d=bernhard.kaindl.dev header.i="@bernhard.kaindl.dev" header.h="X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:X-Mailer"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bernhard.kaindl.dev;
-	s=mailo; t=1797436705;
-	bh=Zyhw9FoVc9rgNA6rYzYV1gb2b9D3KA0TB7nrgh9OzNw=;
+	s=mailo; t=1797436701;
+	bh=GuRyDtg6/+ooNsKyB30gQvCNXdOCigQ35Wng6YZ89Ms=;
 	h=X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	b=P/2cI0NqVYXBx0uloisgk8caF/3ypFUs+zR8exeDbKlRM/oE/rv3Z7UQCIlvsX31i
-	 fZvZ5nR6w+yoTwO5kVjyBwhTl6uQVnQITNEo0OoC05bS37TSbdhyzrJAP/vDUMJsQA
-	 mNmpFrr5lhkoFDzBj87aaKyKnp7ln6DQq6h/hbqA=
-X-EA-Auth: L6vVfDu3NWHQaGafrRYYcyWaEjzw4YPWvWz8xStGqATsiS+ky4Y2UiS/s1cC42VC5si5vrLgd+76kSusJgdZRykeiw5iCKSnqBxnjZsjU9rTd/JDiHzefQ==
+	b=Uo+IiSorBuiGo1xpugyAH79dnHIvlz35JJQpXyGAhAhY7ImIDmcMsG8BzpDJoZdQW
+	 2Ep+FlTc55HKBdT5NPPhFRR5QLUjXrQ0+vjO5TC4AaPah7hLI8AOOiMhPGe0OShcIc
+	 jf8JBqCLZU++cSUHUx1M0xNtFEmu+KH3zUPE0OT4=
+X-EA-Auth: GOXRoYy6/JunH9oIlWewnJXsjjCacCZdeR5MfJUb6aDNjXYiZfdn/Lca45oEAKtNDJXxRHyaiywOncNqeB3vcGPOgG9V9KEX5wlsPL1tnhwfB7kBuwOnQw==
 From: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
-Date: Wed, 16 Dec 2026 16:58:07 +0100
-Subject: [PATCH 4/8] docs: Switch to the PyData theme with light and dark
- mode
+Date: Wed, 16 Dec 2026 16:58:04 +0100
+Subject: [PATCH 1/8] docs: Include Markdown design docs in the Sphinx doc
+ site
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-claims-docs-v8-v1-4-1bd2471c83f7@bernhard.kaindl.dev>
+Message-Id: <20261216-claims-docs-v8-v1-1-1bd2471c83f7@bernhard.kaindl.dev>
 References: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev>
 In-Reply-To: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev>
 To: xen-devel@lists.xenproject.org
@@ -79,466 +79,283 @@ Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
  Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>, 
  Bernhard Kaindl <bernhard.kaindl@citrix.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436697; l=16093;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436697; l=8576;
  i=xen-devel@bernhard.kaindl.dev; s=20261024; h=from:subject:message-id;
- bh=lx63Y7JsC7oMcxMq64O00uvKNwIlRSo6yU8+cRy/mYs=;
- b=QsZ7aywB9aN2UHHuEoIg47HPiwuwZmI74NC8phbyXxG4za7/nQ0XI4fYzDCZGmvbZ68VS5PUo
- plLa3Kh+TfPCebGqoGvsuc1r4OyVoddMo/Ph+Nfh15zpXnv9smnmBzb
+ bh=7ZYrQbxIdDYtHma8R9wpJw7Ptq5ouyO9VtFdyVOrAlg=;
+ b=X52gh3tW3OC50lR47r8ZY/9JmTrbBPAlAs+te2AqwuR1T8Fw2HpTYylHO+ZgYmxQ3VC8QmQHE
+ Hx2dZ+rTfLuDwX2JxDXcNRMI0+APTTD3MZGsqV97E1rvAyI9ScFE0O0
 X-Developer-Key: i=xen-devel@bernhard.kaindl.dev; a=ed25519;
  pk=oIjnI/us0Uh5d/WP18V5IQq/FrLPUp+W0JAhJ9QCQIs=
-X-purgate-ID: tlsNG-4011c0/1797436711-587CACFC-A525C430/0/0
+X-purgate-ID: tlsNG-d25034/1797436715-77ED2A5B-DF0A5CF2/0/0
 X-purgate-type: clean
-X-purgate-size: 16153
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 8636
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Bernhard Kaindl <bernhard.kaindl@citrix.com>
 
-Enable a modern Sphinx theme with light and dark mode using a
-clean design based on the widely used PyData theme:
-https://pydata-sphinx-theme.readthedocs.io
+Most design docs were written in Markdown. With m2r2, the Sphinx site
+gets Markdown support including alerts and mermaid diagram blocks with
+the Mermaid extension.
+
+The Hyperlaunch Design Documents needed rearranging.
+Rearrange them inside the Hypervisor Guide and fix the bug where one
+got the title "1 Hypervisor Design Document".
 
 Assisted-by: Copilot:claude-sonnet, Copilot:claude-haiku # updates for v8, review
 Signed-off-by: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
 ---
- docs/_static/pydata-custom.css     |  32 ++++++
- docs/_static/rtd-versions.js       |  79 +++++++++++++
- docs/_static/version-switcher.json |   1 +
- docs/conf.py                       | 229 ++++++++++++++++++++++++++++++++++++-
- docs/requirements.txt              |   3 +-
- 5 files changed, 340 insertions(+), 4 deletions(-)
+ .readthedocs.yaml                                     |  9 +++++----
+ docs/conf.py                                          |  8 ++++++++
+ docs/designs/index.rst                                | 19 +++++++++++++++++++
+ docs/designs/launch/hyperlaunch.rst                   |  4 ++--
+ docs/designs/launch/index.rst                         | 10 ++++++++++
+ .../{nested-svm-cpu-features.md => nested-svm.md}     |  8 +++++---
+ docs/designs/non-cooperative-migration.md             |  4 ++--
+ docs/designs/qemu-deprivilege.md                      |  7 ++++---
+ docs/hypervisor-guide/index.rst                       | 12 ++++++++++--
+ docs/index.rst                                        |  2 --
+ docs/requirements.txt                                 |  2 ++
+ 11 files changed, 67 insertions(+), 18 deletions(-)
 
-diff --git a/docs/_static/pydata-custom.css b/docs/_static/pydata-custom.css
-new file mode 100644
-index 0000000000..59f7ccb00f
---- /dev/null
-+++ b/docs/_static/pydata-custom.css
-@@ -0,0 +1,32 @@
-+/* Customisations for the PyData theme. */
-+
-+/* Disable default header spacing */
-+.bd-header .bd-header__inner {
-+    padding-top: 0;
-+    padding-bottom: 0;
-+}
-+
-+/* Xen logo revision styling below the main Xen version string */
-+.xen-logo-revision {
-+    display: block;
-+    font-size: 0.6em;
-+    line-height: 1.1;
-+}
-+
-+/* Center the Xen revision (git hash) below the Xen version string */
-+.navbar-brand .logo__title {
-+    text-align: center;
-+    line-height: 1.1;
-+}
-+
-+/* Disable the automatic hyperlink underline decoration on logo hover */
-+a.navbar-brand.logo:hover {
-+    text-decoration: none;
-+}
-+
-+/* Update the currently active version's background color */
-+.bd-header .dropdown-menu .dropdown-item.active,
-+.bd-header .dropdown-menu .dropdown-item[aria-current="true"] {
-+    background-color: #444 !important; /* Use dark gray background */
-+    color: #fff !important; /* Ensure the text remains white */
-+}
-diff --git a/docs/_static/rtd-versions.js b/docs/_static/rtd-versions.js
-new file mode 100644
-index 0000000000..2160d8e841
---- /dev/null
-+++ b/docs/_static/rtd-versions.js
-@@ -0,0 +1,79 @@
-+/*
-+ * Populate the version switcher in the PyData Sphinx Theme
-+ * when hosted on Read the Docs. It reads the documentation versions
-+ * and updates the Theme's dropdown menu with the provided versions.
-+ *
-+ * It subscribes for the "readthedocs-addons-data-ready" event emitted by
-+ * the readthedocs-addon and dynamically populates the version switcher
-+ * dropdown with the correct versions and URLs provided by Read the Docs.
-+ */
-+(function () {
-+    const ADDONS_API_VERSION = "1";
-+
-+    const updateSwitcher = (data) => {
-+        if (!data) return;
-+
-+        const versions = data.versions?.active || [];
-+        const currentVersion = data.versions?.current?.slug;
-+        const switcherMenus = document.querySelectorAll(".version-switcher__menu");
-+
-+        if (!switcherMenus.length) return;
-+
-+        switcherMenus.forEach(menu => menu.replaceChildren());
-+        versions.forEach(v => {
-+            const item = document.createElement("a");
-+            item.classList.add("dropdown-item");
-+
-+            if (v.slug === currentVersion) {
-+                item.classList.add("active");
-+                /* Update the main button text with the active version */
-+                document.querySelectorAll(".version-switcher__button").forEach(btn => {
-+                    const textCont = btn.querySelector(".btn__text-container");
-+                    if (textCont) textCont.textContent = v.slug;
-+                    else btn.textContent = v.slug;
-+                });
-+            }
-+            item.href = v.urls.documentation;
-+            item.textContent = v.slug;
-+            switcherMenus.forEach(menu => menu.appendChild(item.cloneNode(true)));
-+        });
-+    };
-+
-+    const init = () => {
-+        /* 1. Add the API meta tag */
-+        if (!document.querySelector('meta[name="readthedocs-addons-api-version"]')) {
-+            const meta = document.createElement('meta');
-+            meta.name = "readthedocs-addons-api-version";
-+            meta.content = ADDONS_API_VERSION;
-+            document.head.appendChild(meta);
-+        }
-+
-+        /* 2. Listen for the dynamic event */
-+        document.addEventListener("readthedocs-addons-data-ready", (event) => {
-+            try {
-+                const data = event.detail.data();
-+                updateSwitcher(data);
-+            } catch (err) {
-+                console.error("[RTD-Switcher] Error calling event.detail.data():", err);
-+            }
-+        });
-+
-+        /* 3. In case RTD fired the event before this script loaded, catch up */
-+        const addonsDataConfig = document.querySelector('#readthedocs-addons-data');
-+        if (addonsDataConfig) {
-+            try {
-+                const data = JSON.parse(addonsDataConfig.textContent);
-+                updateSwitcher(data);
-+            } catch (err) {
-+                /* Ignore parsing errors, the event listener handles it later */
-+            }
-+        }
-+    };
-+
-+    /* 4. Run safely when DOM is ready */
-+    if (document.readyState === "loading") {
-+        document.addEventListener("DOMContentLoaded", init);
-+    } else {
-+        init();
-+    }
-+})();
-diff --git a/docs/_static/version-switcher.json b/docs/_static/version-switcher.json
-new file mode 100644
-index 0000000000..0967ef424b
---- /dev/null
-+++ b/docs/_static/version-switcher.json
-@@ -0,0 +1 @@
-+{}
+diff --git a/.readthedocs.yaml b/.readthedocs.yaml
+index d3aff7662e..edf79dc3d4 100644
+--- a/.readthedocs.yaml
++++ b/.readthedocs.yaml
+@@ -9,10 +9,11 @@ build:
+   tools:
+     python: "latest"
+ 
+-  jobs:
+-    post_install:
+-      # Instead of needing a separate requirements.txt
+-      - python -m pip install --upgrade --no-cache-dir sphinx-rtd-theme
++python:
++  install:
++    # Avoids fragmentation of the dependencies across multiple files,
++    # and makes it easier to maintain the dependencies in one place.
++    - requirements: docs/requirements.txt
+ 
+ sphinx:
+   configuration: docs/conf.py
 diff --git a/docs/conf.py b/docs/conf.py
-index c5c249626f..53b7f28b09 100644
+index 2fb8bafe65..b8299d2203 100644
 --- a/docs/conf.py
 +++ b/docs/conf.py
-@@ -7,8 +7,11 @@
- # https://www.sphinx-doc.org/en/master/usage/configuration.html
+@@ -63,6 +63,14 @@ needs_sphinx = '1.4'
+ # ones.
+ extensions = []
  
- import importlib
-+import json
- import os
- import sys
-+from html import escape
-+from urllib.parse import quote, urlsplit
++# Markdown to reStructuredText conversion using M2R2
++try:
++    import m2r2
++
++    extensions.append("m2r2")
++except ImportError:
++    pass
++
+ # Add any paths that contain templates here, relative to this directory.
+ templates_path = ['_templates']
  
- # -- Path setup --------------------------------------------------------------
+diff --git a/docs/designs/index.rst b/docs/designs/index.rst
+new file mode 100644
+index 0000000000..58dceb359c
+--- /dev/null
++++ b/docs/designs/index.rst
+@@ -0,0 +1,19 @@
++.. SPDX-License-Identifier: CC-BY-4.0
++
++Design documents
++================
++
++Design documents and implementation details for the Xen hypervisor.
++
++These are intended for developers working on the Xen hypervisor,
++and for those interested in the internal workings of Xen.
++
++.. toctree::
++   :maxdepth: 2
++   :numbered: 4
++
++   nested-svm
++   launch/index
++   non-cooperative-migration
++   qemu-deprivilege
++   xenstore-migration
+diff --git a/docs/designs/launch/hyperlaunch.rst b/docs/designs/launch/hyperlaunch.rst
+index 3bed36f976..aa7c2798a3 100644
+--- a/docs/designs/launch/hyperlaunch.rst
++++ b/docs/designs/launch/hyperlaunch.rst
+@@ -2,8 +2,6 @@
+ Hyperlaunch Design Document
+ ###########################
  
-@@ -28,7 +31,7 @@ import sphinx
- project = u'Xen'
- copyright = u'2019-%Y, The Xen development community'
- author = u'The Xen development community'
--theme = os.environ.get("XEN_SPHINX_THEME", "rtd")
-+theme = os.environ.get("XEN_SPHINX_THEME", "pydata")
- 
- if sphinx.version_info < (8, 1):
-     from datetime import datetime
-@@ -54,6 +57,108 @@ finally:
-     else:
-         version = release = u"unknown version"
- 
-+
-+def git_branch():
-+    identifier = os.environ.get("READTHEDOCS_GIT_IDENTIFIER")
-+    if identifier:
-+        return identifier
-+
-+    try:
-+        import git
-+    except ImportError:
-+        sys.stderr.write("Warning: Could not load the git module.\n")
-+        return "master"
-+
-+    try:
-+        repo = git.Repo(search_parent_directories=True)
-+        return repo.active_branch.name
-+    except git.InvalidGitRepositoryError:
-+        return "master"
-+    except TypeError:
-+        sys.stderr.write("Warning: Git HEAD is in a detached state.\n")
-+        return "master"
-+
-+
-+def source_repository():
-+    """Get the source repository URL for the edit button on Read the Docs."""
-+    url = os.environ.get("READTHEDOCS_GIT_CLONE_URL")
-+    if not url:
-+        try:
-+            import git
-+        except ImportError:
-+            return None
-+
-+        else:
-+            try:
-+                repo = git.Repo(search_parent_directories=True)
-+                tracking = repo.active_branch.tracking_branch()
-+                if tracking and tracking.remote_name != ".":
-+                    url = repo.remote(tracking.remote_name).url
-+            except (git.InvalidGitRepositoryError, ValueError, TypeError):
-+                pass
-+
-+    if not url:
-+        return None
-+
-+    if "://" not in url and "@" in url and ":" in url:
-+        host, path = url.split(":", 1)
-+        url = f"ssh://{host}/{path}"
-+
-+    parsed = urlsplit(url)
-+    if parsed.scheme not in ("https", "ssh"):
-+        return None
-+
-+    parts = parsed.path.strip("/").removesuffix(".git").split("/")
-+    provider = None
-+    prefix = ""
-+    for candidate in ("github", "gitlab"):
-+        if parsed.hostname and candidate in parsed.hostname.split("."):
-+            provider = candidate
-+            break
-+        if candidate in parts[:-2]:
-+            index = parts.index(candidate) + 1
-+            prefix = "/" + "/".join(parts[:index])
-+            parts = parts[index:]
-+            provider = candidate
-+            break
-+
-+    if (
-+        provider in ("github", "gitlab")
-+        and parsed.hostname
-+        and len(parts) >= 2
-+        and all(parts)
-+    ):
-+        port = (
-+            f":{parsed.port}"
-+            if parsed.port and parsed.scheme == "https"
-+            else ""
-+        )
-+        return {
-+            "provider": provider,
-+            "url": f"https://{parsed.hostname}{port}{prefix}",
-+            "user": "/".join(parts[:-1]),
-+            "repo": parts[-1],
-+        }
-+
-+    return None
-+
-+
-+def git_commit():
-+    commit = os.environ.get("READTHEDOCS_GIT_COMMIT_HASH")
-+    if commit:
-+        return commit[:7]
-+
-+    try:
-+        import git
-+    except ImportError:
-+        return None
-+
-+    try:
-+        return git.Repo(search_parent_directories=True).head.commit.hexsha[:7]
-+    except (git.InvalidGitRepositoryError, ValueError):
-+        return None
-+
-+
- # -- General configuration ---------------------------------------------------
- # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
- 
-@@ -131,6 +236,7 @@ html_static_path = []
- html_logo_bright_mode = "_static/logo-xen.svg"
- html_logo_dark_mode = "_static/logo-xen-reverse.svg"
- html_favicon = "_static/favicon-xen-32x32.png"
-+html_js_files = []
- 
- # The theme to use for HTML and HTML Help pages.  See the documentation for
- # a list of builtin themes.
-@@ -155,9 +261,111 @@ try:
-     # see the documentation of that theme. e.g. for sphinx_book_theme, see
-     # https://sphinx-book-theme.readthedocs.io/en/latest/configure.html#options
- 
-+    # Include custom CSS and JS files for the version switcher
-+    if html_theme in ("sphinx_book_theme", "pydata_sphinx_theme"):
-+        html_css_files = ['pydata-custom.css']
-+        html_js_files.extend(["rtd-versions.js"])
-+        html_static_path.append("_static")
-+
-+    version_switcher_json = "version-switcher.json"
-+    docs_version = os.environ.get("READTHEDOCS_VERSION") or git_branch()
-+    xen_release = f"Xen {escape(release.removesuffix('-unstable'))}"
-+    commit = git_commit()
-+    if commit:
-+        xen_release += (
-+            f'<span class="xen-logo-revision">(git{escape(commit)})</span>')
-+    pydata_common_options = {
-+        "logo": {
-+            "text": xen_release,
-+            "image_light": html_logo_bright_mode,
-+            "image_dark": html_logo_dark_mode,
-+        },
-+        "icon_links": [
-+            {
-+                "name": "Xen Project",
-+                "url": "https://xenproject.org/",
-+                "icon": html_favicon,
-+                "type": "local"
-+            },
-+            {
-+                "name": "GitHub",
-+                "url": "https://github.com/xen-project/xen",
-+                "icon": "fa-brands fa-square-github",
-+                "type": "fontawesome",
-+            },
-+            {
-+                "name": "GitLab",
-+                "url": "https://gitlab.com/xen-project/xen",
-+                "icon": "fa-brands fa-square-gitlab",
-+                "type": "fontawesome",
-+            },
-+        ],
-+        "switcher": {
-+            "json_url": "data:application/json," + quote(json.dumps([
-+                {"name": docs_version, "version": docs_version, "url": "/"}
-+            ])),
-+            "version_match": docs_version
-+        },
-+        "show_toc_level": 3,
-+        "check_switcher": False,
-+        "use_edit_page_button": True,
-+    }
-+    if os.environ.get("READTHEDOCS_VERSION"):
-+        pydata_common_options.pop("switcher")
-+
-+    repository = source_repository()
-+    repository_url = (
-+        f"{repository['url']}/{repository['user']}/{repository['repo']}"
-+        if repository
-+        else None
-+    )
-+    pydata_common_options["use_edit_page_button"] = (
-+        repository is not None and
-+        os.environ.get("READTHEDOCS_VERSION_TYPE") != "external")
-     if html_theme == "sphinx_rtd_theme":
-         html_logo = html_logo_dark_mode  # Logo is on a darker background in rtd
+-.. sectnum:: :depth: 4
 -
-+    elif html_theme == 'sphinx_book_theme':
-+        html_theme_options = {
-+            "home_page_in_toc": True,
-+            "path_to_docs": "docs",
-+            "repository_url": repository_url,
-+            "repository_branch": git_branch(),
-+            "use_repository_button": repository is not None,
-+            "use_source_button": repository is not None,
-+            "navbar_center": ["navbar-nav.html"],
-+            "navbar_end": [
-+                "version-switcher.html",
-+                "navbar-icon-links",
-+            ],
-+            "navbar_persistent": [],
-+        }
-+        html_theme_options.update(pydata_common_options)
-+        html_sidebars = {
-+            "**": [
-+                "navbar-logo",
-+                "sbt-sidebar-nav",
-+                "indices"
-+            ],
-+        }
-+    elif html_theme == "pydata_sphinx_theme":
-+        html_theme_options = {
-+            "navbar_center": ["navbar-nav"],
-+            "navbar_end": [
-+                "search-button",
-+                "version-switcher",
-+                "theme-switcher"
-+            ],
-+        }
-+        html_theme_options.update(pydata_common_options)
-+        if repository:
-+            provider = repository["provider"]
-+            html_context = {  # Edit button
-+                f"{provider}_url": repository["url"],
-+                f"{provider}_user": repository["user"],
-+                f"{provider}_repo": repository["repo"],
-+                f"{provider}_version": git_branch(),
-+                "doc_path": "docs"
-+            }
- except ImportError:
-     sys.stderr.write(
-         f"{theme_mod} was not found, falling back to the default theme.\n"
-@@ -177,7 +385,7 @@ def on_build_finished(app, exception):
-     theme_pip = theme_mod.replace('_', '-')
-     common_install = f"""\n
-         Alternatively, you can use pipx to install sphinx and the needed
--        extras in an isolated environment with:{theme_mod}\n
-+        extras in an isolated environment with:\n
-             pipx install sphinx
-             pipx runpip sphinx install -r docs/requirements.txt {theme_pip}\n
-         Or, use `make -C docs sphinx-build` to build the documentation
-@@ -186,6 +394,21 @@ def on_build_finished(app, exception):
-     # See https://sphinx-book-theme.readthedocs.io for more info:
-     if sys.modules.get(theme_mod):
-         print(f"Using the `{html_theme}` HTML theme for rendering the docs.")
-+        if (app.builder.format == "html" and
-+                html_theme in ("pydata_sphinx_theme", "sphinx_book_theme")):
-+            switcher_data = [
-+                {
-+                    "name": (os.environ.get("READTHEDOCS_VERSION_NAME") or
-+                             docs_version),
-+                    "version": docs_version,
-+                    # Local autobuild serves at /; RTD replaces this URL.
-+                    # Other deployment roots are not known at build time.
-+                    "url": "/"
-+                }
-+            ]
-+            out = os.path.join(app.outdir, "_static", version_switcher_json)
-+            with open(out, "w") as f:
-+                json.dump(switcher_data, f)
-     else:
-         sys.stderr.write(f"""
-         To fix rendering the HTML theme, install `{theme_pip}` in
+ This post is a Request for Comment on the included v4 of a design document that
+ describes Hyperlaunch: a new method of launching the Xen hypervisor, relating
+ to dom0less and work from the Hyperlaunch project. We invite discussion of this
+@@ -13,6 +11,8 @@ Xen Development mailing list.
+ 
+ 
+ .. contents:: :depth: 3
++   :backlinks: entry
++   :local:
+ 
+ 
+ Introduction
+diff --git a/docs/designs/launch/index.rst b/docs/designs/launch/index.rst
+new file mode 100644
+index 0000000000..afd845296d
+--- /dev/null
++++ b/docs/designs/launch/index.rst
+@@ -0,0 +1,10 @@
++.. SPDX-License-Identifier: CC-BY-4.0
++
++Hyperlaunch
++===========
++
++.. toctree::
++   :maxdepth: 2
++
++   hyperlaunch
++   hyperlaunch-devicetree
+diff --git a/docs/designs/nested-svm-cpu-features.md b/docs/designs/nested-svm.md
+similarity index 98%
+rename from docs/designs/nested-svm-cpu-features.md
+rename to docs/designs/nested-svm.md
+index ce168e68e1..4a1971ec84 100644
+--- a/docs/designs/nested-svm-cpu-features.md
++++ b/docs/designs/nested-svm.md
+@@ -1,4 +1,4 @@
+-# Nested SVM (AMD) CPUID requirements
++# Nested SVM
+ 
+ The first step in making nested SVM production-ready is to make sure
+ that all features are implemented and well-tested.  To make this
+@@ -7,10 +7,12 @@ nested virt to a specific subset of host and guest features.  This
+ document describes the criteria for deciding on features, and the
+ rationale behind each feature.
+ 
++## CPUID requirements
++
+ For AMD, all virtualization-related features can be found in CPUID
+ leaf 8000000A:edx
+ 
+-# Criteria
++### Criteria
+ 
+ - Processor support: At a minimum we want to support processors from
+   the last 5 years.  All things being equal, we'd prefer to cover
+@@ -36,7 +38,7 @@ leaf 8000000A:edx
+   L0 / L1 CPUID bits that are faster than slower.
+ 
+ 
+-# Bits
++### Bits
+ 
+ - 0 `NP` *Nested Paging*: Required both for L0 and L1.
+ 
+diff --git a/docs/designs/non-cooperative-migration.md b/docs/designs/non-cooperative-migration.md
+index 54496892ed..5d19e2cfe0 100644
+--- a/docs/designs/non-cooperative-migration.md
++++ b/docs/designs/non-cooperative-migration.md
+@@ -1,4 +1,4 @@
+-# Non-Cooperative Migration of Guests on Xen
++# Non-Coop Migration
+ 
+ ## Background
+ 
+@@ -231,7 +231,7 @@ and then restore it after migration. Thus to avoid the need for such
+ explicit action by the guest, one or more new save records will be required
+ to migrate the contents of the grant table.
+ 
+-# Outline Proposal
++## Outline Proposal
+ 
+ * PV backend drivers will be modified to unilaterally re-establish
+ connection to a frontend if the backend state node is restored with value 4
+diff --git a/docs/designs/qemu-deprivilege.md b/docs/designs/qemu-deprivilege.md
+index d593fe8e37..0d44d128a3 100644
+--- a/docs/designs/qemu-deprivilege.md
++++ b/docs/designs/qemu-deprivilege.md
+@@ -1,4 +1,5 @@
+-# Introduction
++# Unprivileged Qemu
++## Introduction
+ 
+ The goal of deprilvileging qemu is this: Even if there is a bug (for
+ example in qemu) which permits a domain to gain control of the device
+@@ -13,7 +14,7 @@ vectors which they close); others are "just in case" (that is, there
+ are no known attack vectors, but we perform the restrictions to reduce
+ the possibility of unknown attack vectors).
+ 
+-# Restrictions done
++## Restrictions done
+ 
+ The following restrictions are currently implemented.
+ 
+@@ -203,7 +204,7 @@ Since this will kill all other `reaper_uid` processes as well, we must
+ either allocate a separate `reaper_uid` per domain, or use locking to
+ ensure that only one killing process is active at a time.
+ 
+-# Restrictions / improvements still to do
++## Restrictions / Improvements still to do
+ 
+ This lists potential restrictions still to do.  It is meant to be
+ listed in order of ease of implementation, with low-hanging fruit
+diff --git a/docs/hypervisor-guide/index.rst b/docs/hypervisor-guide/index.rst
+index 520fe01554..9c80333055 100644
+--- a/docs/hypervisor-guide/index.rst
++++ b/docs/hypervisor-guide/index.rst
+@@ -1,11 +1,19 @@
+ .. SPDX-License-Identifier: CC-BY-4.0
+ 
+-Hypervisor documentation
+-========================
++Hypervisor Guide
++================
++
++The Hypervisor Guide provides an overview of the Xen hypervisor's
++architecture and design, covering its core components, features,
++and how it manages resources for :term:`guest` domains.
++
++It serves as a comprehensive reference for developers and users interested
++in understanding the inner workings of the Xen hypervisor.
+ 
+ .. toctree::
+    :maxdepth: 2
+ 
++   ../designs/index
+    code-coverage
+ 
+    x86/index
+diff --git a/docs/index.rst b/docs/index.rst
+index 57da8c2708..32c4dcdcae 100644
+--- a/docs/index.rst
++++ b/docs/index.rst
+@@ -62,8 +62,6 @@ Documents in need of some rearranging.
+ .. toctree::
+    :maxdepth: 2
+ 
+-   designs/launch/hyperlaunch
+-   designs/launch/hyperlaunch-devicetree
+    misc/xen-makefiles/makefiles
+    misra/index
+    fusa/index
 diff --git a/docs/requirements.txt b/docs/requirements.txt
-index 243d89a306..d72880f32e 100644
---- a/docs/requirements.txt
+new file mode 100644
+index 0000000000..46304f71c8
+--- /dev/null
 +++ b/docs/requirements.txt
-@@ -1,3 +1,4 @@
-+gitpython==3.1.49
- m2r2==2.1.0
--sphinx-rtd-theme==3.1.0
-+pydata-sphinx-theme==0.23.0
- sphinx-autobuild==2025.08.25
+@@ -0,0 +1,2 @@
++m2r2==2.1.0
++sphinx-rtd-theme==3.1.0
 
 -- 
 2.43.0
