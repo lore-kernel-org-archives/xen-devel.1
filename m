@@ -2,61 +2,61 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57D8606A320
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049D2606A31F
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 09:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hXfIOrIy;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hXfIOrIy
-Received: from list by lists.xenproject.org with outflank-mailman.1533993.1715562 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=E9y7tCjT;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=E9y7tCjT
+Received: from list by lists.xenproject.org with outflank-mailman.1533992.1715553 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdlMb-0004kh-N4; Wed, 16 Dec 2026 09:31:57 +0000
+	id 1xdlMV-0004WN-CL; Wed, 16 Dec 2026 09:31:51 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1533993.1715562; Wed, 16 Dec 2026 09:31:57 +0000
+Received: by outflank-mailman (output) from mailman id 1533992.1715553; Wed, 16 Dec 2026 09:31:51 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdlMb-0004ka-JQ; Wed, 16 Dec 2026 09:31:57 +0000
-Received: by outflank-mailman (input) for mailman id 1533993;
- Wed, 16 Dec 2026 09:31:57 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xdlMV-0004WG-8x; Wed, 16 Dec 2026 09:31:51 +0000
+Received: by outflank-mailman (input) for mailman id 1533992;
+ Wed, 16 Dec 2026 09:31:49 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Bertrand.Marquis@arm.com>) id 1xdlMa-0004kP-Se
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 09:31:57 +0000
+ (envelope-from <Bertrand.Marquis@arm.com>) id 1xdlMT-0004WA-1z
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 09:31:49 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdlMa-00Dlkk-94
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 10:31:56 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xdlMS-006acE-Ev
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 10:31:48 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <Bertrand.Marquis@arm.com>)
- id 6b225a86-8faa-0a2a0a5109dd-0a2a4504e902-30
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 10:31:56 +0100
-Received: from [40.107.159.63]
- (helo=OSPPR02CU001.outbound.protection.outlook.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b225a81-bab6-0a2a0a5309dd-0a2a450ce260-8
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 10:31:47 +0100
+Received: from [52.101.72.35]
+ (helo=AM0PR02CU008.outbound.protection.outlook.com)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <Bertrand.Marquis@arm.com>)
- id 6b225a8b-b57f-0a2a45040019-286b9f3fbf7c-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 10:31:56 +0100
-Received: from PR1P264CA0173.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:344::19)
- by AM0PR08MB083641.eurprd08.prod.outlook.com (2603:10a6:20b:80b::22)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
- 2026 09:31:53 +0000
-Received: from MI3PEPF0000855F.eurprd05.prod.outlook.com
- (2603:10a6:102:344:cafe::7b) by PR1P264CA0173.outlook.office365.com
- (2603:10a6:102:344::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 09:31:53 +0000
+ id 6b225a80-f479-0a2a450c0019-34654823248a-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 10:31:47 +0100
+Received: from FR3P281CA0028.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:1c::19)
+ by AS8PR08MB9814.eurprd08.prod.outlook.com (2603:10a6:20b:615::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 09:31:36 +0000
+Received: from ZR1PEPF0000E6B1.eurprd05.prod.outlook.com
+ (2603:10a6:d10:1c:cafe::51) by FR3P281CA0028.outlook.office365.com
+ (2603:10a6:d10:1c::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Wed, 16
+ Dec 2026 09:31:36 +0000
 Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MI3PEPF0000855F.mail.protection.outlook.com (10.167.240.27) with Microsoft
+ ZR1PEPF0000E6B1.mail.protection.outlook.com (10.167.241.88) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Wed, 16 Dec 2026 09:31:52 +0000
+ via Frontend Transport; Wed, 16 Dec 2026 09:31:35 +0000
 Received: from PAWPR08MB9518.eurprd08.prod.outlook.com (2603:10a6:102:2ed::19)
- by AS8PR08MB7837.eurprd08.prod.outlook.com with HTTP via P2P;
- Wed, 16 Dec 2026 09:31:18 +0000
+ by VE1PR08MB5712.eurprd08.prod.outlook.com with HTTP via P2P;
+ Wed, 16 Dec 2026 09:31:00 +0000
 Received: from PAWPR08MB9518.eurprd08.prod.outlook.com
  ([fe80::9494:f5fe:7804:ebe0]) by PAWPR08MB9518.eurprd08.prod.outlook.com
  ([fe80::9494:f5fe:7804:ebe0%3]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
- 09:31:16 +0000
+ 09:31:00 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -67,12 +67,12 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=arm.com header.i="@arm.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"; dkim=pass header.s=selector1 header.d=arm.com header.i="@arm.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=SN8NCexC+ciWz3faJg54eY3+OxTOQaKdiywvy9RmmIbD/nNRN1/U+WkWQeNH4K2aF3wwHtw3sCqn1GXF1l+kgJVLUrCJYwhQnu3L7rGa7acSeCIOoIwi8eU6f4ATp0uZuIJNzIyWPVweBs6pOx5HVgn7P49GD8Pj6SPk0+ZNufcfIVeOhNAZp8h46jRsSZA1tsQRB8O8AmavLQD9ChK5gJCYXLcRAM44+xBFbS2WF/bhJKAcbP6Yy3JSiX5wnyZLE5jxWWA+QH+6By1fefK71O+BGfu21rjCMhDxP6rmhq8dO6FcN5C4+cBrDVYPmwr4/iyZBTpVxhHLe44d8GXaGg==
+ b=xVDwX8HJea/yRPcw9Nhnr/5RxbQxbW3r99jKhSMfNGoOZrDjPo/EBBVQQ9UdTUuTPcpwX9nVSYOScw9VB6mdGmWdDf0ZDeFm/RgZiu6dqXN6Q4RxB5rtYg0nAvs/CNSL03H8BRTwdVgWLFKtHWYTf0iW/UiZj3ExdUdewY1dmPjfwpNXhe3dZFfXasLYNQ+Xw/TVxvms7IbhR0vh24eMcNE/yhbEp3NZVXES2A4Ol5Obka/QdRhZb9MN1z9sBRKjUy6WmqplA59pcucCrMh0IwppNAfxlvtKepfcWPB+ntygUTEijc3cFNOcTwG29c7N3+OEFBkQo/mJSiQG6sC1nw==
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SnKh3N/laKI3FM5M2H20tCHo9z8W4X53gFcCzi1zi1Y=;
- b=dbEpZojMxuyKrnd19ijf4uQ9FgW6878b4wvRcIbG03FCXFeii5HKvY+AIt4zaZ8E0PJNBJy5ByBAiBO442bTOLBNAtWG++R9aw3vtk3r72371gOfSRfT2d5D+5nLQEK4dQblNG/owQ897/lA+0VzEPkiif08ChAg+yma4DvRdN4TO1JUEncy4nZzD1V9LHBSkCv+7mGWL6woqK6GB0haW1oLQwL5vTeHb85/qFpTU05UPP6Fib2BpyN18+0UFS9N2ggS2UBN/zxtrEp9Q14NUXiIjoHRILve9XQDYLl7Xa8Zo/KZHa8O3fGtvPc7p1aHTfUmuea7BDKqqVc5BSrXyw==
+ bh=dpp5qQ9deHs2m5zqUTIZb+9yasPEo9lJcn9JZUwIsA8=;
+ b=AEOKvRAf9LRjf6ATZtmD+6e+adcW/Q2atZ6uOGOUNbuHX2wtiE97vv0kaPDhKr3a0RuNXQUAHDx+wZAePFI2EBfKiYTUOENVVodQInXajyxGJSWTY6vs6eejytzR65tmSsvyAMkJrT9Xk7hEQPmocTG9f7IqlhP4b+/3aQpUefeyZwkM1wfQ2A2Y4pjeRg+Knh3kbyLlnacrxo+H976u322p1AD+l/Uguendux2cfTvDLxTs7GBpUFvcTiNJIophcqW6Wvic6BTZoOr1NCJSj3Hdr8O7eRt/QKQ3c/ww9FFGO+52W/mamzuY0sOnD/2kw3Nm/FtoMT5tVitAisTSOg==
 ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  4.158.2.129) smtp.rcpttodomain=epam.com smtp.mailfrom=arm.com; dmarc=pass
  (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
@@ -81,8 +81,8 @@ ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
  dmarc=[1,1,header.from=arm.com])
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SnKh3N/laKI3FM5M2H20tCHo9z8W4X53gFcCzi1zi1Y=;
- b=hXfIOrIyKMx5Bf58P3N4AF2b+OA1kuFsh85YmTOIJjcXuLJ/NTEFc7QhKhREwPXY+f+7u6xc2r9Bg0bKRyQe6f42IsW4NaGTdLIwt7gHE/UBi8T3A15r19Z3FuFb/8kYsVFY5TaFnd6pHypxR/lXULCqG8+Cg1fmpn0Np1EDRmo=
+ bh=dpp5qQ9deHs2m5zqUTIZb+9yasPEo9lJcn9JZUwIsA8=;
+ b=E9y7tCjThwm2DdFxFmEqdyfQ2rZt0+cF64dFRTnYh3eusV5N+lrTqkBBGs8Hko32q37T7RgUJniJvoDe6rOS8XKiu/NtZb00fZ00FPAVqeshUVyBPQ/7oqJVvwOSe9lm1tbq/zHoJYrTaHlscdIuik4XhBquW1Ww2TY+qIzm6TM=
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
  header.d=arm.com;dmarc=pass action=none header.from=arm.com;
@@ -90,35 +90,33 @@ Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
  4.158.2.129 as permitted sender) receiver=protection.outlook.com;
  client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AKxDwuVokibL96fM/Lnko3gFSxW0e/Ky8Hdm0KQOEmhiTqp39lX7LuBaw3ebuxpmTyxRtjbSLVGPZRPpVooZxf6hU0lrZeXqL3gP5ck95zYoWjydZDkrCKpvE09Vh/Wa3nrJO/I6RaW5uG0NsHkrnCJv4LkzGTZdYTc3dSy+Tz8ZxEdjd5c9E/q5YpXq7JBLfkl5Ma8Mtl5jprzJr3gmIsZUU3Oi9GsJ+Py+17AvUjk1DXOz4zaM4hJgQ/2jPsKl2bX2XzI4GpEXragqbqzwJG0w7zSH1fal99r06KsuKx9TN8b85l+z0LgIVOgitP19IdiSQQ13cPhGW3Ier8tOAg==
+ b=kMeC4T6ATvuGyfnXX2XHwLIwC6/TT3ko71K1b3pni38qQShICt7Swwwx1bdxCz3UV2xZujXNr1CkMSb6JPaFV45bNKxCHtp9G/YyJpNwzvXKxgXVV7Jv3tOHmShl9XyC0DksMgy41DPqmxRzXKcjzBRW288/1h4A1SUSOApQBQ4YPwo7F1WI6S1wNxx5x7nfTWn7X6zMzrGxIZeEPG2IN7rVIBrVisgogbAYowbpmy5dEbtts4SxFhv8QWaOa6voOsTjWu+4ejElQD/+PhR3K3l1FYDzZexpFW132wEdMeg9FBJBqIjKTx/0MYxxRN/yCiJfNmHI0AMiQzbWcC3Uww==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SnKh3N/laKI3FM5M2H20tCHo9z8W4X53gFcCzi1zi1Y=;
- b=r6bOgMfHLWcdvSMVy1cAfmHnN5aF9j0F0N3aP8BEWw+YsDd44onmBVb0cMPy9voqhvxbvamtmmkaxV1Ks+7OxCHwyBuC+o9rpl9oUBJ2Mn+SLrBedvovA/ltr+IkulTXdAsk8iJ2b6/dCA/vmaoEY441cmsFpt9UeZ7esaFeLB4vTRS0+7fJx+xubizF4M5Svrt3Bv0/L2k71NKrS2WlORWC0dctxvCUc6p72NZJ6hXZaqGKqVAAbKXpB+66CDGaGy7nD+Fs9DRNii8vUv4sj5i8mA97if4//yC+4a0EA4uWmiit8asAytYLRTQzeOD9RAUbOshRZPuT3u4I97ZDBg==
+ bh=dpp5qQ9deHs2m5zqUTIZb+9yasPEo9lJcn9JZUwIsA8=;
+ b=aMBrNp0B2WMR9aYmQJWfwxOzi9WSauCvmec0dWmnZN5XP3+Kfx6muRgmMfM6KG1qtsjxdAkKINYs22xgGXoNgx+LNbWZhVKgojcpRfPxiYHske3t1fulYXsXLchNwEIU8ukWAQ1VDj0bwBdw+Bo8rfLJ2pMH5NbPQCI0nf+YD8VKCeyVc0p0N6FW6K3asqddwXU2B4tCuRL04NhsWje4yCZge6i8KKTHH0bSPZl3pcTItQepQuehHc02M3rRASLNiX3Q3kBUH2C2YO/x/MjzhI7LL+vf+MPa/Z3RBGDn5JNzKcztcEpprk5U0JBkCLSvSzOwVQFzslk21mJvPZX1Iw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
  header.d=arm.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SnKh3N/laKI3FM5M2H20tCHo9z8W4X53gFcCzi1zi1Y=;
- b=hXfIOrIyKMx5Bf58P3N4AF2b+OA1kuFsh85YmTOIJjcXuLJ/NTEFc7QhKhREwPXY+f+7u6xc2r9Bg0bKRyQe6f42IsW4NaGTdLIwt7gHE/UBi8T3A15r19Z3FuFb/8kYsVFY5TaFnd6pHypxR/lXULCqG8+Cg1fmpn0Np1EDRmo=
+ bh=dpp5qQ9deHs2m5zqUTIZb+9yasPEo9lJcn9JZUwIsA8=;
+ b=E9y7tCjThwm2DdFxFmEqdyfQ2rZt0+cF64dFRTnYh3eusV5N+lrTqkBBGs8Hko32q37T7RgUJniJvoDe6rOS8XKiu/NtZb00fZ00FPAVqeshUVyBPQ/7oqJVvwOSe9lm1tbq/zHoJYrTaHlscdIuik4XhBquW1Ww2TY+qIzm6TM=
 From: Bertrand Marquis <Bertrand.Marquis@arm.com>
 To: Oleksandr Tyshchenko <Oleksandr_Tyshchenko@epam.com>
 CC: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, Rahul
  Singh <Rahul.Singh@arm.com>, Stefano Stabellini <sstabellini@kernel.org>,
 	Julien Grall <julien@xen.org>, "michal.orzel | Guest" <michal.orzel@amd.com>,
 	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: Re: [PATCH 2/2] xen/arm: smmuv3: Avoid double iounmap() on probe
- failure
-Thread-Topic: [PATCH 2/2] xen/arm: smmuv3: Avoid double iounmap() on probe
- failure
-Thread-Index: AQHdi9rmlO6MxZYO+kOprx9vjexQ3bdfaKKA
-Date: Wed, 16 Dec 2026 09:31:16 +0000
-Message-ID: <66A593B6-D8B4-495F-A88D-A16ADC57FDF5@arm.com>
+Subject: Re: [PATCH 1/2] xen/arm: smmuv3: Fix ioremap failure detection
+Thread-Topic: [PATCH 1/2] xen/arm: smmuv3: Fix ioremap failure detection
+Thread-Index: AQHdi9rv+erVaQwDY0uzJXvd45ybybdfaJAA
+Date: Wed, 16 Dec 2026 09:31:00 +0000
+Message-ID: <174C794C-E26F-4BA6-9C15-CD13095DA8AE@arm.com>
 References: <20261214145336.2173339-1-oleksandr_tyshchenko@epam.com>
- <20261214145336.2173339-3-oleksandr_tyshchenko@epam.com>
-In-Reply-To: <20261214145336.2173339-3-oleksandr_tyshchenko@epam.com>
+ <20261214145336.2173339-2-oleksandr_tyshchenko@epam.com>
+In-Reply-To: <20261214145336.2173339-2-oleksandr_tyshchenko@epam.com>
 Accept-Language: en-GB, en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -127,56 +125,56 @@ x-mailer: Apple Mail (2.3864.700.51.1.4)
 Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
  signed) header.d=none;dmarc=none action=none header.from=arm.com;
 x-ms-traffictypediagnostic:
-	PAWPR08MB9518:EE_|AS8PR08MB7837:EE_|MI3PEPF0000855F:EE_|AM0PR08MB083641:EE_
-client-request-id: 9d415113-26e7-4526-93c0-b3513de8bead
-request-id: ca29de0f-33d5-491f-4a55-08df5b575554
-X-MS-Office365-Filtering-Correlation-Id: 4ce16e4e-d438-4124-6894-08df5b576aea
+	PAWPR08MB9518:EE_|VE1PR08MB5712:EE_|ZR1PEPF0000E6B1:EE_|AS8PR08MB9814:EE_
+client-request-id: 6b4a993f-a79f-43a4-bee2-3b6d89c1f9b3
+request-id: 0d18ee77-e810-419e-57f6-08df5b574bed
+X-MS-Office365-Filtering-Correlation-Id: f42552a2-3e3a-43ab-5911-08df5b57610f
 x-checkrecipientrouted: true
 nodisclaimer: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|10070799003|23010399003|376014|1800799024|366016|56012099006|11063799006|4143699003|261009223027099003|6133799003|38070700021|18002099003|22082099003|8096899003|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
+ BCL:0;ARA:13230040|376014|10070799003|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|6133799003|8096899003|38070700021|18002099003|22082099003|261028144727099003|261102123227099003|261021123027099003|261026140227099003|261021121427099003|261022105027099003|10067099003;
 X-Microsoft-Antispam-Message-Info-Original:
- c097siFFYUtKdCl2O3yXGhxvbaplkwNCI1o12ncl4HEx8QlQt3rEgiJwGV6Yvq2fP08V0h6GZorm5lsCQxCtgYipGFYFwYG/shymDywmLnVUfOWXCZBNcbTTmSW20DK8XV10ES76uqu8Skfc5LAZ2hHYb2e/WY4P5XdPUdMh0u/BUMsV1P9pG3ffbmbzYFYnFkUyrY6O/e8M7t+D+iqNG1XMg1YZYJ4o1t7tdRGGTPTxSnVusrR73TYLI9/M8V0b8kRTySrcz+3hV8Iqrx42oTAFLoupUxxbG81RGPwviWPpJQRqFXgtYZPzfspXyWXeu73Fmjn1P+9YwrmlsGp8A2WHjOUN79U6nElI6v85kX/gtMpQJhJhJ7JFV2xep/OhCXKGCT2AoeeqkoVvjln2tlvee5Yh0LiTW1zSkf9sO/llfOozEUoni00iqMoRmnGWtTzwA0gCNSyqf6nEvxB046BuMiXQ7JARyNfo2yQ0jQ7uyyluV37F5yODZFagoIczxQE/tanLRypVIej8b3gUmcoQMSk4FIk/4JYKWUNDOS0D5SUyjnoH8tniWkx4lbbgKG3XDGSdA/F+JhpfhBpaup4F08tV1W2VKcd4386hV9C4+ggc+N32sEq8byuVuFDb0nUnONqEdlA+aHWjCXMys4LLPTfcRlZoZ9/qT6C6nig1oj68PJyMo057nUS2qa10mNOmvOAPYWEEqXP9k6X+zWMkbIUPcGD/CIvYtNNckd4=
+ U6WhW3FGokS77IycPg6h7R29xMGwTQ0JC1KQ1X09Z5L/zn9s9uHb2eheYngCU8k7pfe5hRGFZiAaG3yIZov8SKaDJJN637rGQozdLYV1eCuDIczwqKHS+Pfoq6p1wV+He32LMU4tGsQB9yH8Lb9XJfvJQdfprXiUd0jdK0ww5We/+nKAMtlJ40U3H/8jiBR9OWpzdDWLRNBDsQUr9kB2I4zks/oQSthYPDbcyd+svbIfKog6jenHI9bGOsIjWTM0BkpWzbIMV4f2ogBHk1U7N8kghQtzx7y5WXPaAKDqOdRs1xBarx7YdS9Bm/7i7BXhnmWXy1XlVtcjWHjyQ9r3+OHZE95i71yRJ2OlA3QUCKc1+EhoUaDDrH58ZKPTb0C2CW3UqHqmM/kPRmg6f4qsvx5nMZNVBpxpZAoqqWXbljc63EUgU5ucVbdPq81tCasPQ3ThJlyIbN9KBR6ddyjLen0A0AdjUFHKqXxyFPhbz8wDHdFc5fziBhmajnFiGqZ3J+hDucjIWRMuTfKspVRiqmKDoW3gQw+KFUtQ7COdVIAjmLXZwnAuEBSXdcD8kW3lq9lDQL32lqalCYcvDttERFPY64yuQe8agrCdpaSYE44nqb+i3+l1AZ9Bdbxv/Ma0OCBV/RLE9ZRCKZhtZ0TcuafDrzypUFEN0DsxD5UVoMJCooEUy7Z0EM996kbT4rquah7gW0XjA90xnBhSNReneTTWmIUegK3TEhVMqSiiBRQ=
 X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(376014)(1800799024)(366016)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(38070700021)(18002099003)(22082099003)(8096899003)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(8096899003)(38070700021)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261021123027099003)(261026140227099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
 Content-Type: multipart/alternative;
-	boundary="_000_66A593B6D8B4495FA88DA16ADC57FDF5armcom_"
+	boundary="_000_174C794CE26F4BA69C15CD13095DA8AEarmcom_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
- BSL7s9drvjytj87V3ZTAXqNtAHO/IAMP5fujXhYrCtQds17iRbqNhYeZjLgYeY00lfuyQyA+WmPU3y+mfkJ4YXyTj/GJC5YsWfJxbUEJFLau9Ho+CaxuXC2eMrNHrt0jE+WkczbKO1gbj4cbdCt9VtDkJ/Kt9WX+eNewiIzC42MKW4Yan+S8NbWPwPzOtYvA5XPaC3/53xW9qwycRpFaGtZYbGT+EBId7VILC8OxSQJHq/YXQ5a2L6SI4bIBOrcbSQXacRnx/Rwf7IIDDWP0Qc+1cFgh7PF4wQJhyiQ5/gWOHLINSa1Vs/xXitkREhRAlzlV+HjZlE1yWZd1a8Hkpw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB7837
+ XKZFq5bpx/hhXdnjmYkcSPSGZVrovUux+ZRwIXAkwlz1lvTd4Z5Yn6jsm/+6a006etMKdGBOBXdxJLP/+r36EnKu/P2fcx/x6fXuhVAUkbMFmVSFX5uuVS7ZXuQH5qKWtjERYx2zZPSgjyXtnXJWApMFw1G6mjUyi02no5YJlDMDfDswIXjQhI0wm4PFotG+hIxHsX+b2V7H40T4U6xtG7VZ71rMaCqzQhvkKZTmYXBz+LOmp1cWK7KbjCbUC/HYcYTWWyB+/eMCfQNA4IuvmvRDUV4LsEuo8EKsgH2k7+SvujJJMXsGq9zAQQovw8jv5mWlVs9+E0E8bdUUOZ3HFQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR08MB5712
 X-EOPAttributedMessage: 0
 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- MI3PEPF0000855F.eurprd05.prod.outlook.com
+ ZR1PEPF0000E6B1.eurprd05.prod.outlook.com
 X-MS-PublicTrafficType: Email
 X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	ca29de0f-33d5-491f-4a55-08df5b575554
+	0d18ee77-e810-419e-57f6-08df5b574bed
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|14060799003|36860700016|376014|35042699022|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261009223027099003|6133799003|4143699003|11063799006|56012099006|8096899003;
+	BCL:0;ARA:13230040|1800799024|35042699022|14060799003|23010399003|82310400026|376014|36860700016|18002099003|22082099003|10067099003|261022105027099003|261021123027099003|261026140227099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|6133799003|4143699003|56012099006|11063799006|8096899003;
 X-Microsoft-Antispam-Message-Info:
-	LJ7wPdGq0I+cGAwLJnvohplu+s4W+T7MhGLpHOHTgQIdTi5ffHfNprwQPKNwCpn8+EiJ9+XmNKAxme8AeIfIi39pKRW0AApI8W/Rl9zPdCKOvPBGWgoi6njwMOLlKpKRF6KWfEtqMEOv3dqxkx91A5L12/9CZhuQ2p0E5PqGhquKFXCe1cxyCqiLQwke/mHZmMUy9eI+OljxUrfi0lTCNpnxUbly+gk7U164lW9LKATVNcr0DCXTuIO36rFg6IDgRRLKSm4z4ggPUuyEXSTLhM0oC02ex6D5Jh/g5VuSqpI7jJpraxnLxRdGg1HjzgDx4IRZPZp9rzXis7XCQlVzxXcpbSAiF9dbVZvY+uBlkx3WaP0gWD+tgFInoWjgiUbFsDle6mqlrrDK9kP75g6iud4VgHT7LoYU7X/oIm0cGxBiGO3FlrmHTI1Kqlk4flMqw9QsyqLTyaLWJkCLZOUtd0W2jqb2h08R9iQYPaYhPbSD2rfTiwSxykSe55psP5D7zx0Tv5FkWSGshV4895Wth0H61TMtnBbXVF15NkiOclrxFzH1Nkj+8UT2jHzZIgx3uqzRUGbbjHX/AIUd9qHDt40+WxOPxbTE2UPvgsRvTVGQeN3dBMA35sq/gJNL3M6FtzmmYcsf+dc6mpE2fF9aQo9mLrUG0HPyU8wT15p2HhVfRPjm0pJfSrDIcTjIM3Ebn1i+FkN+hFHjvTNlZ+FONA==
+	piMvrYZ/CbQqnwD+vBeL4BTOqr5VI/9UDzEc/nvlTWihXxIlUTBjWEO6mJzidb1DdopuJ4oh62InfW5CBeycRbN6oLG71HPh7mWRSffvGclMm1Z6jPfViwno0WD3NitqYVXdp2rRKzw6Zzw1VIA/+umHlhdU+NXO+Cjd39KEkc59N6khmDElT6A+Wn91kSYIBqDQr0MWnnX/SNV/1ltuR5LbIBIW4dJm+nOY62snMNo1bkOp9Sivn/m0Tke6rdBpWExjZ+5gCAPBTjQzM6+KSVEVI4qzak0I7eeBq9dvGewSupFEfHrFFv08uhdt0jLa2Rn5hLRGN1LgcY+FpQETBsl2cyCfVHkPpTznkdMhIkb6DtJX6V6MvZnGbb9N77iWFlR5uJkf4tzGJHkqwtlft9GIA8h2MKUN/4R3r2twkJxwMHHZpOGoi/2cDiFW0u1UGIVvnfgt7Q1Ve61qx1oSFvQIZfCLp5gg7/m1llKBdWq+Mh97kpdTN9bPPWp3lusWtoPGODTJkSxbipvxmsukAFgPUxQFE6hwxsHVPZWEDB3/lfQ41IrTtqvPVl3BVB7V7yABHttkhGBg6AOuM4WBtLvM/cMTQ2A9MzdACQJ0KHHBk3/CReUQXT7FnkD1/zaCyMhpRIkebsSFh/lE7NEvX00JPFgBJqzFYNMernvj2l+WhvCj1jsubE+ryB5WFLmvDdPUAX78xZjQW1U817wKHA==
 X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(14060799003)(36860700016)(376014)(35042699022)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261009223027099003)(6133799003)(4143699003)(11063799006)(56012099006)(8096899003);DIR:OUT;SFP:1101;
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(35042699022)(14060799003)(23010399003)(82310400026)(376014)(36860700016)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021123027099003)(261026140227099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(56012099006)(11063799006)(8096899003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	C7ar6r56YQ6QQCfBvVRqgWzCRfGmPyjAd04Msl2Tg1fCV6CKQr56e8YHGBMoQP3A7N1SYtmqYUWQ0xSvRcEYiPHbGbtNOZxTWwA5eBCoOLx/ZylB57Js2njSk1qVlmt2Wj5v1OynlRGdUrNkRitE4GkwIPBTtQcAN7KK3y7iHL/OiIvMeG910kdFXNncxuGEmgHWOYhbX2YNgmX+g6iwAraiEsI3ks1pRE9Ba9HGSde2JVy3vayAOPIEiynyDYs/VAT4Dib6MucygG2eIiSfgTC9FhLs6bD390tD+UYntXZISAznZQmyl56kGBh70txu+liPCz6xPrN05oyQFIpbFnlhwPMW36q7ZDGet4wy0cXqKxe3U01Nym3tO7SVbAggUqV861e56XcC1VBDmvO3jp3dMeK7eHgYqf/m3/Yu8ZsIedCk+ZAtlMcZhGHKTEd6
+	kV03FVj1e/PDF0uMaxZ4InTR+KL/RUeTxb77DqiXR+fP+Q+fEevDoy32h2C1xjUqvmmhuw9GndIrrTDFougXA9rFy5OEzSCqWD7nxgLZ5coVsageQ2JPpzyYnL3rgjUi2ydYBH/OrblVuTUEGb767sdO5pTcL3h+KFt4kySJ9qcyjLklMmOq+6Icu9wwEG5CwZ6SYhyaezk8oJQYKnOjV4EodhkuQ5gpxW5pcv4i/W1j2RNqagpM1/TZbwYTfzZkPKdIoNs9vw/fX1EIool+8gGfIrW3BL2H/mVsyEtSo5XURR5gKRZlPe/FiK36L38EpPBwEGSTo4mstjYZV9AcJBCjiYiKB0aHvkbj2z2T9UdZ4O45EVP5OnJTpwv4SgVoYHGJ8JtuCb9WB9q8qE6NVXS0dV9r+XICac/h8amrH9zP4UOZ+Jum4qodk8ESXJ3O
 X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:31:52.2146
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:31:35.6863
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ce16e4e-d438-4124-6894-08df5b576aea
+X-MS-Exchange-CrossTenant-Network-Message-Id: f42552a2-3e3a-43ab-5911-08df5b57610f
 X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF0000855F.eurprd05.prod.outlook.com
+	ZR1PEPF0000E6B1.eurprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR08MB083641
-X-purgate-ID: tlsNG-ebf023/1797413516-526CAB50-F1F3E503/0/0
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB9814
+X-purgate-ID: tlsNG-d25034/1797413507-51737A5B-9C54575B/0/0
 X-purgate-type: clean
-X-purgate-size: 4301
+X-purgate-size: 6773
 X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -185,19 +183,18 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---_000_66A593B6D8B4495FA88DA16ADC57FDF5armcom_
+--_000_174C794CE26F4BA69C15CD13095DA8AEarmcom_
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
-Hi
+Hi Oleksandr,
 
 On 14 Dec 2026, at 15:53, Oleksandr Tyshchenko <Oleksandr_Tyshchenko@epam.c=
 om> wrote:
 
-When the SMMU register region is not larger than 64K, page1 is set to
-base. If probing fails afterwards, the error path calls iounmap() twice
-on the same mapping. The second call triggers a WARN in vm_free().
-Skip the page1 unmap when it aliases base.
+ioremap_nocache() returns NULL on failure, not an ERR_PTR, so the
+IS_ERR() checks in arm_smmu_device_probe() never trigger and probing
+continues with a NULL register base. Check for NULL instead.
 
 Fixes: 452ddbe3592b ("xen/arm: smmuv3: Add support for SMMUv3 driver")
 Signed-off-by: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
@@ -210,31 +207,43 @@ Cheers
 Bertrand
 
 ---
-xen/drivers/passthrough/arm/smmu-v3.c | 2 +-
-1 file changed, 1 insertion(+), 1 deletion(-)
+xen/drivers/passthrough/arm/smmu-v3.c | 8 ++++----
+1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthroug=
 h/arm/smmu-v3.c
-index eb8ced636f..2a3e9f9e5f 100644
+index c5c8c90375..eb8ced636f 100644
 --- a/xen/drivers/passthrough/arm/smmu-v3.c
 +++ b/xen/drivers/passthrough/arm/smmu-v3.c
-@@ -2719,7 +2719,7 @@ static int __init arm_smmu_device_probe(struct platfo=
-rm_device *pdev)
+@@ -2643,16 +2643,16 @@ static int __init arm_smmu_device_probe(struct plat=
+form_device *pdev)
+* the PMCG registers which are optional and currently not supported.
+*/
+smmu->base =3D ioremap_nocache(ioaddr, ARM_SMMU_REG_SZ);
+- if (IS_ERR(smmu->base)) {
+- ret =3D PTR_ERR(smmu->base);
++ if (!smmu->base) {
++ ret =3D -ENOMEM;
+goto out_free_smmu;
+}
 
-out_free:
-arm_smmu_free_structures(smmu);
-- if (smmu->page1)
-+ if (smmu->page1 && smmu->page1 !=3D smmu->base)
-iounmap(smmu->page1);
-if (smmu->base)
-iounmap(smmu->base);
+if (iosize > SZ_64K) {
+smmu->page1 =3D ioremap_nocache(ioaddr + SZ_64K,
+      ARM_SMMU_REG_SZ);
+- if (IS_ERR(smmu->page1)) {
+- ret =3D PTR_ERR(smmu->page1);
++ if (!smmu->page1) {
++ ret =3D -ENOMEM;
+goto out_free;
+}
+} else {
 --
 2.34.1
 
 
---_000_66A593B6D8B4495FA88DA16ADC57FDF5armcom_
+--_000_174C794CE26F4BA69C15CD13095DA8AEarmcom_
 Content-Type: text/html; charset="us-ascii"
-Content-ID: <B7913BC1552ACC45A2500F17997E5665@eurprd08.prod.outlook.com>
+Content-ID: <A6A220D0A12AA34F8EB83CAD264C5BF5@eurprd08.prod.outlook.com>
 Content-Transfer-Encoding: quoted-printable
 
 <html aria-label=3D"message body">
@@ -244,18 +253,16 @@ Content-Transfer-Encoding: quoted-printable
 </head>
 <body style=3D"overflow-wrap: break-word; -webkit-nbsp-mode: space; line-br=
 eak: after-white-space;">
-Hi<br id=3D"lineBreakAtBeginningOfMessage">
+Hi Oleksandr,<br id=3D"lineBreakAtBeginningOfMessage">
 <div><br>
 <blockquote type=3D"cite">
 <div>On 14 Dec 2026, at 15:53, Oleksandr Tyshchenko &lt;Oleksandr_Tyshchenk=
 o@epam.com&gt; wrote:</div>
 <br class=3D"Apple-interchange-newline">
 <div>
-<div>When the SMMU register region is not larger than 64K, page1 is set to<=
-br>
-base. If probing fails afterwards, the error path calls iounmap() twice<br>
-on the same mapping. The second call triggers a WARN in vm_free().<br>
-Skip the page1 unmap when it aliases base.<br>
+<div>ioremap_nocache() returns NULL on failure, not an ERR_PTR, so the<br>
+IS_ERR() checks in arm_smmu_device_probe() never trigger and probing<br>
+continues with a NULL register base. Check for NULL instead.<br>
 <br>
 Fixes: 452ddbe3592b (&quot;xen/arm: smmuv3: Add support for SMMUv3 driver&q=
 uot;)<br>
@@ -267,44 +274,76 @@ Reviewed-by: Stefano Stabellini &lt;sstabellini@kernel.org&gt;<br>
 </blockquote>
 <div><br>
 </div>
-<div>
 <div>Acked-by: Bertrand Marquis &lt;<a href=3D"mailto:bertrand.marquis@arm.=
 com">bertrand.marquis@arm.com</a>&gt;</div>
 <div><br>
 </div>
 <div>Cheers</div>
 <div>Bertrand</div>
-</div>
 <br>
 <blockquote type=3D"cite">
 <div>
 <div>---<br>
-xen/drivers/passthrough/arm/smmu-v3.c | 2 +-<br>
-1 file changed, 1 insertion(+), 1 deletion(-)<br>
+xen/drivers/passthrough/arm/smmu-v3.c | 8 ++++----<br>
+1 file changed, 4 insertions(+), 4 deletions(-)<br>
 <br>
 diff --git a/xen/drivers/passthrough/arm/smmu-v3.c b/xen/drivers/passthroug=
 h/arm/smmu-v3.c<br>
-index eb8ced636f..2a3e9f9e5f 100644<br>
+index c5c8c90375..eb8ced636f 100644<br>
 --- a/xen/drivers/passthrough/arm/smmu-v3.c<br>
 +++ b/xen/drivers/passthrough/arm/smmu-v3.c<br>
-@@ -2719,7 +2719,7 @@ static int __init arm_smmu_device_probe(struct platfo=
-rm_device *pdev)<br>
+@@ -2643,16 +2643,16 @@ static int __init arm_smmu_device_probe(struct plat=
+form_device *pdev)<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>* the PMCG =
+registers which are optional and currently not supported.<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>*/<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>smmu-&gt;ba=
+se =3D ioremap_nocache(ioaddr, ARM_SMMU_REG_SZ);<br>
+-<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>if (IS_ER=
+R(smmu-&gt;base)) {<br>
+-<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span>ret =3D PTR_ERR(smmu=
+-&gt;base);<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>if (!smmu=
+-&gt;base) {<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span>ret =3D -ENOMEM;<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>goto out_free_smmu;<br=
+>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>}<br>
 <br>
-out_free:<br>
-<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>arm_smmu_fr=
-ee_structures(smmu);<br>
--<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>if (smmu-=
-&gt;page1)<br>
-+<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span>if (smmu-=
-&gt;page1 &amp;&amp; smmu-&gt;page1 !=3D smmu-&gt;base)<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>if (iosize =
+&gt; SZ_64K) {<br>
 <span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
-=3D"Apple-tab-span" style=3D"white-space:pre"></span>iounmap(smmu-&gt;page1=
-);<br>
-<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>if (smmu-&g=
-t;base)<br>
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>smmu-&gt;page1 =3D ior=
+emap_nocache(ioaddr + SZ_64K,<br>
 <span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
-=3D"Apple-tab-span" style=3D"white-space:pre"></span>iounmap(smmu-&gt;base)=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple-t=
+ab-span" style=3D"white-space:pre"></span><span class=3D"Apple-tab-span" st=
+yle=3D"white-space:pre"></span><span class=3D"Apple-tab-span" style=3D"whit=
+e-space:pre"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ARM_SMMU_REG_SZ);<b=
+r>
+-<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span>if (IS_ERR(smmu-&gt;=
+page1)) {<br>
+-<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple=
+-tab-span" style=3D"white-space:pre"></span>ret =3D PTR_ERR(smmu-&gt;page1)=
 ;<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span>if (!smmu-&gt;page1)=
+ {<br>
++<span class=3D"Apple-tab-span" style=3D"white-space:pre"> </span><span cla=
+ss=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple=
+-tab-span" style=3D"white-space:pre"></span>ret =3D -ENOMEM;<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=3D"Apple-t=
+ab-span" style=3D"white-space:pre"></span>goto out_free;<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span><span class=
+=3D"Apple-tab-span" style=3D"white-space:pre"></span>}<br>
+<span class=3D"Apple-tab-span" style=3D"white-space:pre"></span>} else {<br=
+>
 -- <br>
 2.34.1<br>
 </div>
@@ -315,5 +354,5 @@ t;base)<br>
 </body>
 </html>
 
---_000_66A593B6D8B4495FA88DA16ADC57FDF5armcom_--
+--_000_174C794CE26F4BA69C15CD13095DA8AEarmcom_--
 
