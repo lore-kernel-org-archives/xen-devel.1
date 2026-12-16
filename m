@@ -2,46 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E668606A687
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:25:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FA6606A31D
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bQykF0hW
-Received: from list by lists.xenproject.org with outflank-mailman.1535173.1716205 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v/jbcbu+
+Received: from list by lists.xenproject.org with outflank-mailman.1535226.1716214 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdvYi-0000dj-4G; Wed, 16 Dec 2026 20:25:08 +0000
+	id 1xdw5S-00078f-HO; Wed, 16 Dec 2026 20:58:58 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1535173.1716205; Wed, 16 Dec 2026 20:25:08 +0000
+Received: by outflank-mailman (output) from mailman id 1535226.1716214; Wed, 16 Dec 2026 20:58:58 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdvYi-0000dc-1d; Wed, 16 Dec 2026 20:25:08 +0000
-Received: by outflank-mailman (input) for mailman id 1535173;
- Wed, 16 Dec 2026 20:25:06 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xdw5S-00078Y-En; Wed, 16 Dec 2026 20:58:58 +0000
+Received: by outflank-mailman (input) for mailman id 1535226;
+ Wed, 16 Dec 2026 20:58:58 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <bp@alien8.de>) id 1xdvYf-0000dW-Ry
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 20:25:06 +0000
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 1xdw5R-00078S-W1
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 20:58:58 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdvYf-002Uon-7T
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 21:25:05 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xdw5R-00BSuv-5J
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 21:58:57 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <bp@alien8.de>)
- id 6b22f354-8faa-0a2a0a5109dd-0a2a4501c8e0-34
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 21:25:05 +0100
-Received: from [65.109.113.108] (helo=mail.alien8.de)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <bp@alien8.de>)
- id 6b22f3a0-5bcc-0a2a45010019-416d716ccfd8-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 21:25:05 +0100
-Received: from localhost (localhost.localdomain [127.0.0.1])
- by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0C9A240E01B4; 
- Wed, 16 Dec 2026 20:25:04 +0000 (UTC)
-Received: from mail.alien8.de ([127.0.0.1])
- by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id UNUHZ9G92FbN; Wed, 16 Dec 2026 20:25:01 +0000 (UTC)
-Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
- id 00BA840E021D; Wed, 16 Dec 2026 20:25:00 +0000 (UTC)
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 6b22fb4b-8faa-0a2a0a5109dd-0a2a450be1e6-20
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 21:58:57 +0100
+Received: from [209.85.218.47] (helo=mail-ej1-f47.google.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <balaandeguefrancoislionnel@gmail.com>)
+ id 6b22fb91-b7e8-0a2a450b0019-d155da2fe00d-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 21:58:57 +0100
+Received: by mail-ej1-f47.google.com with SMTP id
+ a640c23a62f3a-c559930c761so12571766b.2
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 12:58:57 -0800 (PST)
+Received: from bala-Latitude-5580.. ([102.245.6.109])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c5670eb1a2csm109902966b.36.2026.12.16.12.58.53
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 12:58:56 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,88 +51,93 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=alien8 header.d=alien8.de header.i="@alien8.de" header.h="Date:From:To:Cc:Subject:References:In-Reply-To"
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797452701; bh=URVNjfsls3XjTxIp1pnnRZ+pLrdUPwcc5tJ5h1ix+3Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bQykF0hWMtUegribgsqZrxKqbr0ESks+9puDTCKcu0K4RVYtpDn6EY/Hjnp5Ktf40
-	 iLiKRrZSkZ0q9RyyOHDqtt3Jjl3irAyv0iMW/Y+rBXLdnYQbMFzzjf6OGwr1V9t78Z
-	 nN37rQkZeXc8YbzyEuBJ7aB2FjEZzJtBzgl/WE07oxOeye+Q7xhPhUxDfColMAW6Qm
-	 DInZ7AcS+w3UX0NKit4gQVmONNaAXfPEt+wQ2bru6a1UQ1Q3qRaqUtZ7vdxm4WPPCb
-	 KGq581bAaIpMFHwXW8TJnfnj0l2CQxyEXeEkrdw2ZjAiwRkvaq1pYPUPcIFrFonUHt
-	 lcHBnD89UIuNUWbPLtF72tYnkZF69/H3rSD3N21/ILX+dFtpj2PrPUBtWiw0CuNYIm
-	 CnECfrTyrIvM2rYRQ7+pCZuANOgdLWedU4PjNrf9/LwhuHdZPzbig6fGjcLW9TasgV
-	 f8ig+hfMuDlbWUzp7m4qHKuTZQ52L/C1oVl67K6CsqTyBoRqqFa6jpQ0ydjNm/9cCL
-	 XmpnS7yG7PVQr70+uCRhBwZ1Un1gcF/NDpEJF70vXZdPbwZAqHsxcZF9LHsS2+ksNs
-	 +mv0XA6mbhQsUWVVtPUIqm9w/om0BMTml/R2KrWPk2yatWeswzwLWXfqcvd9N1FdGZ
-	 hB25SgDFNXc4Rvro+LvxGZP4=
-Date: Wed, 16 Dec 2026 20:25:00 +0000
-From: Borislav Petkov <bp@alien8.de>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Sean Christopherson <seanjc@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	"K. Y. Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>,
-	Ajay Kaher <ajay.kaher@broadcom.com>,
-	Alexey Makhalov <alexey.makhalov@broadcom.com>,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797454737; x=1798059537; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nfg5Rf7AzNcFtJSvIpd/irQi0f9NDUEKD2NkIQJuhJI=;
+        b=v/jbcbu+eBHW6QyXcoAKFZq6FExScvfAJpph0t02guIE8oPl6NiUYCDsqRvyktaVbJ
+         0NYMDuyQlvQ7Zk5OdlFIKX/9ghrECZHHQsqI8l8QJq+1vphO+a4UwHF+/adf44RLD4/G
+         FlTb2whZFFo/okbP3tEu4NT6ApuzM4MoRRpebo49rSqCPj13JMFLPN5tFluuofR9QkWQ
+         HyS+5WF1o6wL7fDDej49MDfooBTyoppC5w3fx20Ol45M+gbiHj2SEccbMGYHwJpw5Lmg
+         EW4DNq8BRPKrV9zXQ+SOuvnraGeg6fmWvw5lsmqdMG1W64qCaSV+Zh7//TzC/Q7dLG2u
+         0cJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797454737; x=1798059537;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nfg5Rf7AzNcFtJSvIpd/irQi0f9NDUEKD2NkIQJuhJI=;
+        b=cJmThvt8V0NLJkN5pVe+GPhKMXkmRlAFNoo1nWvzx/POkTce6gSFYRBF2ZDzAFGP3G
+         Q1aigjAlu29/Rem39dCAeluM4g48zaAB5ZDW34YV/CE1YL7TAKbh2fwJ7f7nQ/RILl27
+         FXXj/tRlsOStAc/A+vZBn101edwxWk3x71rRT9D0wkpeJSfE8GlRzfsOLQplIoz/JsWG
+         pyQPbkCkBnkEQyaNUBiyLFsGdO5PS9oVb1vsNvXLf430g88XNqZrGVPaO/ZuH82tGCt5
+         zXFDQ1CFrfCaKfWK7AfbKjSx+iGGBWcRAONvh3WuVTNfhZQUQ95h88bx30MO9Q8SaaCe
+         C6HQ==
+X-Gm-Message-State: AB4q+uGEq0fJCcVcyDG1gDg2B9rqTvwYbScKJ4J8bigLv+BHYL2k3a40
+	+OfY1FaRtyVdz2y4PPv1h6kkqXeQcufjPbQdAgnJB9jvC4egOL5cRl30+ekvaA==
+X-Gm-Gg: AZFdTZcAUKNsCftE7HoJkaw+nwwU0EbDkTTDVZCDIxJ1y5/PUrEktTCw3aJtZIr5S94
+	PvZHUcm0BCIaJw0pQ/QpLOkMN/s5EEaCG9d0kLfHyfjckMVpiWdoXyXQdQDQkOOJUDUhbVabZ70
+	5vbCsgHJaWrI4CRrRN6HaA7qZ2h8CbAUWQYAbrVcyBFm1SFKzXh6hqZtuTFhBbk+mPdB8vm3HV1
+	dRHSulxsdkh9fVq1mF/0SUy8En7PhX1vdfeRJG6ToLX4hOkViY88cUyX9fs3ZWINasRK9RB8wLP
+	eECuNVHaBa78g0+fhAutDT5xdw9XXMxXtBMdvC+0H2Fvhf/6TW+AYSpGlgT+HT4VlSqW8e2LQbJ
+	HpEt9YEV40Vqzij9OnD6sGIBT3+nwzUJvM5/SMt/F4JRSTz+l9VB4zQoQIlH6beluCdhWhc3rta
+	Hy+Kbb0D+B3f8V0cY0hh94RBNDlSz3fdLDLSNcShxIBU+qCfGlHRMF2W3OIVEJzWfEBFcK1rpPG
+	0K0qLCpj6/hsbHhUpiWWJAgK8JhBilzC3IJTc5dTPDySHmFMiKRBHYA3y/cF4NT4MssxsOl1/Fx
+	eyvdoYUivi6rfY+0rLi6tjeVTHNwMIdpZlSseHkYDlox+b4Uc64zb9UBx5dGjPW/3+Br6UPH+sk
+	Bk9sKoA==
+X-Received: by 2002:a17:907:86a4:b0:c55:854c:3735 with SMTP id a640c23a62f3a-c5674fd9a60mr259560066b.9.1797454736352;
+        Wed, 16 Dec 2026 12:58:56 -0800 (PST)
+From: =?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: =?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>,
 	Juergen Gross <jgross@suse.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
-	Michael Kelley <mhklinux@outlook.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Nikunj A Dadhania <nikunj@amd.com>,
-	Thomas Gleixner <tglx@linutronix.de>
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-Message-ID: <20261216202500.GAayLznB8JjUQS647o@fat_crate.local>
-References: <20260806233609.212337-1-seanjc@google.com>
- <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com>
- <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
- <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
- <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
+	Anthony PERARD <anthony.perard@vates.tech>
+Subject: [PATCH 0/2] tools/9pfsd: support syncing files
+Date: Wed, 16 Dec 2026 21:58:04 +0100
+Message-Id: <20261216205806.214280-1-balaandeguefrancoislionnel@gmail.com>
+X-Mailer: git-send-email 2.39.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
-X-purgate-ID: tlsNG-d62444/1797452705-BC8E15FD-65DEA997/0/0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-42698a/1797454737-18CCF9EA-4410B68C/0/0
 X-purgate-type: clean
-X-purgate-size: 426
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+X-purgate-size: 996
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 11:32:05AM -0800, Dave Hansen wrote:
-> I honestly can't think of another way forward. Maybe Thomas or Boris has
-> some other ideas.
+xen-9pfsd doesn't support the wstat request, which 9P2000.u clients can
+use for syncing a file. This makes fsync() fail in Unikraft guests.
 
-Looking at how overworked we all are, I don't see any solution besides
-splitting this. I have had Sean's series on my to-review list for a while now
-and it just keeps getting pushed back by other urgent sh*t.
+Patch 1 is a preparation, adding the parsing of 2 byte integers. Patch 2
+adds the wstat support, limited to syncing a file. Modifying a file via
+wstat (e.g. truncating it) is still rejected, as today.
 
-Unfortunately, I don't have a better idea here...
+Tested with a Unikraft PV guest opening, reading and closing a file:
+without the series the sync done on close fails and the guest hits an
+assertion at shutdown, with the series it shuts down cleanly. Syncing a
+fid which isn't open has been build tested only.
+
+Built on x86_64 with debug=y and debug=n.
+
+Bala Andegue François Lionnel (2):
+  tools/9pfsd: add 2 byte integer format to fill_data()
+  tools/9pfsd: support syncing a file via wstat request
+
+ tools/9pfsd/io.c | 89 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+
+
+base-commit: c6e99f52654e12a2e8ebc55b2e1b5d2954c48010
+-- 
+2.39.2
+
 
