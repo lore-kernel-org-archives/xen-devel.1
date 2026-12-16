@@ -2,45 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A994606A32D
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:02:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70300606A685
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Apg5Dwbc
-Received: from list by lists.xenproject.org with outflank-mailman.1534689.1715938 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=P/2cI0Nq
+Received: from list by lists.xenproject.org with outflank-mailman.1534672.1715953 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdrSZ-0006Fs-Qy; Wed, 16 Dec 2026 16:02:31 +0000
+	id 1xdrXn-0007FQ-Kz; Wed, 16 Dec 2026 16:07:55 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1534689.1715938; Wed, 16 Dec 2026 16:02:31 +0000
+Received: by outflank-mailman (output) from mailman id 1534672.1715953; Wed, 16 Dec 2026 16:07:55 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdrSZ-0006Fl-NY; Wed, 16 Dec 2026 16:02:31 +0000
-Received: by outflank-mailman (input) for mailman id 1534689;
- Wed, 16 Dec 2026 16:02:29 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xdrXn-0007FF-Fr; Wed, 16 Dec 2026 16:07:55 +0000
+Received: by outflank-mailman (input) for mailman id 1534672;
+ Wed, 16 Dec 2026 15:58:33 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <visitorckw@gmail.com>) id 1xdrSX-0006Ff-ES
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 16:02:29 +0000
+ (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xdrOi-0003wv-Q1
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 15:58:33 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdrSW-007xvt-Jj
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 17:02:28 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xdrOi-0049c0-6m
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 16:58:32 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <visitorckw@gmail.com>)
- id 6b22b612-2eae-0a2a0a5409dd-0a2a450292be-12
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:02:28 +0100
-Received: from [209.85.216.44] (helo=mail-pj1-f44.google.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <visitorckw@gmail.com>)
- id 6b22b613-4900-0a2a45020019-d155d82ced8d-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:02:28 +0100
-Received: by mail-pj1-f44.google.com with SMTP id
- 98e67ed59e1d1-3b4cd193b50so1099916a91.1
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 08:02:27 -0800 (PST)
-Received: from google.com ([118.150.148.19]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b957abb34esm2842305a91.4.2026.12.16.08.02.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 08:02:24 -0800 (PST)
+ (envelope-from <xen-devel@bernhard.kaindl.dev>)
+ id 6b22b525-2eae-0a2a0a5409dd-0a2a450adb0e-10
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 16:58:31 +0100
+Received: from [213.182.54.12] (helo=mailo.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <xen-devel@bernhard.kaindl.dev>)
+ id 6b22b526-f2d2-0a2a450a0019-d5b6360c83dc-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 16:58:31 +0100
+Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ via ip-206.mailobj.net [213.182.55.206]
+ Wed, 16 Dec 2026 16:58:24 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,170 +45,504 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="In-Reply-To:Content-Transfer-Encoding:Content-Disposition:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797436946; x=1798041746; darn=lists.xenproject.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tlQj3hj1SF/L1JNUhu6eSW7xpAMsXlO3Y4TzLDWgtuQ=;
-        b=Apg5Dwbc10O8Q9Mghoa57PDzURPxV0OQRpwNbLRQNlPhYys980Wz9EFqhaFSD2blEr
-         iAX+2fn6qhYTVOu/i8GF6QpRfrRW3RlhUvK4hHfUDTcCd+dITuK8B+fSQ8AMwdxDJPEy
-         8R7TmF3TL+px/+O9u+G03bpssLfq8oW9Ws4Ze5kU6PwuxfGWtbaGVkJI/hz5rpBNyRkK
-         nXJm3eywZRvikDDdeFTKkqu7uV+yeqtmn4swPvr/ufBQ++KDSpu/7vKxw+JbMQY1r+wf
-         Iar2koYEmZICi1CzFqlk4+ulUAwwHV5VsXygCtUDVD2RXIaZFhpPCU4lPe8Nmlwf5YLO
-         wOHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436946; x=1798041746;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tlQj3hj1SF/L1JNUhu6eSW7xpAMsXlO3Y4TzLDWgtuQ=;
-        b=PT3/9cuVmcWff5/6DgREz1jAU81k5Ev1wPwAuy9ngMyDkMMy8yfttla0l0tNq4CyHN
-         yKjJ+XBSvEhHiQ4tAOKFhhbbEe7Yb9NDu958f4ztg8UEU5WlLwDTrrRt9+4mNVOlYwaB
-         WIW6vCFeGfxxyerGDXtpDRmGNgLWpg2kqn6vsVTqOpuTAujKbdXyfSb/JhonWNnb9JHF
-         MbFaU3MAs4cVC6JKDM8YEl4mPgu/JezA06iaVZ4IELfOxsUDuv0Xia4RwVLjBXDiU4zl
-         SaCbJaiPV5OdCyxtst6kcSctg3IgxRD6xTGf25QABX4z+O5hZckT8sJuzYnjScicB5p9
-         zyPg==
-X-Forwarded-Encrypted: i=1; AL+hErGEkVJ4EJ95qQ/qMaGSOA7xAR1GLR0NpsfTVOh4KGAqLjqoge6tKRz1VB0jOqlqrxBpC9TSMN1WOMg=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uEwCizwoxZs8r0BG4S5pT0dbRZaAu+HcV210HaEZ32YagGw5sN/
-	wUdTXTkzOoBpS8oPkPAaZzGLNWnfYr4DbiPM4Q5hDwrDSj1U8BbtVO1e
-X-Gm-Gg: AZFdTZedlwRI6xzEQOk3HJDlpfOwcOAR9mYsIdrtTMb+0zIIbw48ItYejPbEleGK0j+
-	rDSF6qzfo1sgKaEZ+4xwC+2SFC6H3qxsoSaWuZbRxkNc1Pra8flbru3H1p3AXlizLSjtHF+gwJV
-	PCrmmWHSNBWrOIYDGNbwGPvRniRMSCjqwqnNTMSjR2JfBwymLHJ9osDcqqOkJFfO6uOXtPxbvi2
-	I6K5feMKSuwCloAvQOG7qNMv8WNXslT8uJqXli1XfQOrnTcVV0whP/lLEyLdN4POKCJZEVDWHW1
-	g3nzynXiyKWtPOJzdDNu365904i+M5vr+TsF2hR8irRI8cTMCa2/vFlP9BBq3DM20lgwx57kd6Y
-	t2pUkV35Wt9ji8Autzj/ToRXjQ4DeboMdTTk7/8HEowjRgXzm3W2Mjj7pSYO5AgxnUpdV15sqRb
-	k+wjGvqxWh4FNntg5PgW5P/HHDAFewBrZq2XCS+VUdEzGHmsuNJeTpZTy5Gxr6VC92XdYmvBmNo
-	3L7FrITLhq3y/rvs+VKswIEwUSA4hiIzISjv2AhZGdBvlF0kn0pO9TUrOJ+Bn2bQcru3FCH5CvA
-	oRfyL14zGt3ztyzEiKzxz7bauzUq6t/KPsJwUF83dOIvJZErB+34zuZp0WXjtBejeRKAfACh
-X-Received: by 2002:a17:90b:5487:b0:3b0:bc3c:3e7 with SMTP id 98e67ed59e1d1-3b94c8ce5eamr2539368a91.10.1797436945273;
-        Wed, 16 Dec 2026 08:02:25 -0800 (PST)
-Date: Thu, 17 Dec 2026 00:02:20 +0800
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-To: Andrew Cooper <andrew.cooper3@citrix.com>
-Cc: Stefano Stabellini <sstabellini@kernel.org>,
-	xen-devel@lists.xenproject.org, anthony.perard@vates.tech,
-	michal.orzel@amd.com, jan@xenproject.org, julien@xen.org,
-	roger.pau@amd.com, jserv@ccns.ncku.edu.tw, marscheng@google.com,
-	eleanor15x@gmail.com
-Subject: Re: [PATCH 0/5] xen/sort: sync with Linux
-Message-ID: <ayK2DN5dmieaVOdR@google.com>
-References: <20261214172708.1971765-1-visitorckw@gmail.com>
- <255a4581-e525-96d7-aa94-ca660eef44ce@kernel.org>
- <9b205cb4-0f1e-4f7e-9dfb-be9be7f61ffe@citrix.com>
- <ayKpakal9_3Xo0YW@google.com>
- <b78d3c43-b7fe-496f-801f-ae20289851de@citrix.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mailo header.d=bernhard.kaindl.dev header.i="@bernhard.kaindl.dev" header.h="X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:X-Mailer"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bernhard.kaindl.dev;
+	s=mailo; t=1797436705;
+	bh=Zyhw9FoVc9rgNA6rYzYV1gb2b9D3KA0TB7nrgh9OzNw=;
+	h=X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	b=P/2cI0NqVYXBx0uloisgk8caF/3ypFUs+zR8exeDbKlRM/oE/rv3Z7UQCIlvsX31i
+	 fZvZ5nR6w+yoTwO5kVjyBwhTl6uQVnQITNEo0OoC05bS37TSbdhyzrJAP/vDUMJsQA
+	 mNmpFrr5lhkoFDzBj87aaKyKnp7ln6DQq6h/hbqA=
+X-EA-Auth: L6vVfDu3NWHQaGafrRYYcyWaEjzw4YPWvWz8xStGqATsiS+ky4Y2UiS/s1cC42VC5si5vrLgd+76kSusJgdZRykeiw5iCKSnqBxnjZsjU9rTd/JDiHzefQ==
+From: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+Date: Wed, 16 Dec 2026 16:58:07 +0100
+Subject: [PATCH 4/8] docs: Switch to the PyData theme with light and dark
+ mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <b78d3c43-b7fe-496f-801f-ae20289851de@citrix.com>
-X-purgate-ID: tlsNG-720697/1797436948-F952D6C6-DCDD253B/0/0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-claims-docs-v8-v1-4-1bd2471c83f7@bernhard.kaindl.dev>
+References: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev>
+In-Reply-To: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev>
+To: xen-devel@lists.xenproject.org
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
+ Julien Grall <julien@xen.org>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+ Stefano Stabellini <sstabellini@kernel.org>, 
+ "Daniel P. Smith" <dpsmith@apertussolutions.com>, 
+ Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>, 
+ Bernhard Kaindl <bernhard.kaindl@citrix.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436697; l=16093;
+ i=xen-devel@bernhard.kaindl.dev; s=20261024; h=from:subject:message-id;
+ bh=lx63Y7JsC7oMcxMq64O00uvKNwIlRSo6yU8+cRy/mYs=;
+ b=QsZ7aywB9aN2UHHuEoIg47HPiwuwZmI74NC8phbyXxG4za7/nQ0XI4fYzDCZGmvbZ68VS5PUo
+ plLa3Kh+TfPCebGqoGvsuc1r4OyVoddMo/Ph+Nfh15zpXnv9smnmBzb
+X-Developer-Key: i=xen-devel@bernhard.kaindl.dev; a=ed25519;
+ pk=oIjnI/us0Uh5d/WP18V5IQq/FrLPUp+W0JAhJ9QCQIs=
+X-purgate-ID: tlsNG-4011c0/1797436711-587CACFC-A525C430/0/0
 X-purgate-type: clean
-X-purgate-size: 4236
-X-Spam-Status: No, score=-9.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 16153
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 03:42:55PM +0000, Andrew Cooper wrote:
-> On 16/12/2026 3:08 pm, Kuan-Wei Chiu wrote:
-> > Hi Andrew,
-> >
-> > On Wed, Dec 16, 2026 at 02:13:16PM +0000, Andrew Cooper wrote:
-> >> On 16/12/2026 12:16 am, Stefano Stabellini wrote:
-> >>> On Mon, 14 Dec 2026, Kuan-Wei Chiu wrote:
-> >>>> Sync Xen's sort() implementation with upstream Linux to pick up
-> >>>> bottom-up heapsort, the double-pop and final element optimizations, and
-> >>>> the comparison function documentation.
-> >>>>
-> >>>> Build tested per patch on x86, arm64, arm32, and riscv64.
-> >>>>
-> >>>> Below are comparison and swap counts sorting 10000 elements:
-> >>>>
-> >>>>   pattern    old cmps   new cmps   delta   old swaps   new swaps   delta
-> >>>>   random       235468     136712  -41.9%      124239      119219   -4.0%
-> >>>>   sorted       244460     137425  -43.8%      131957      126872   -3.9%
-> >>>>   reverse      226682     140687  -37.9%      116697      112047   -4.0%
-> >>>>
-> >>>> On arm64 hardware with -O2, calling sort() out of line on 10000 random
-> >>>> elements dropped from 7643.3 us to 6485.7 us, a 15.1% reduction.
-> >>>>
-> >>>> George Spelvin (1):
-> >>>>   xen/sort: use more efficient bottom-up heapsort variant
-> >>>>
-> >>>> Kuan-Wei Chiu (4):
-> >>>>   xen/sort: optimize heapsort for equal elements in sift-down path
-> >>>>   xen/sort: optimize heapsort with double-pop variation
-> >>>>   xen/sort: optimize heapsort for handling final 2 or 3 elements
-> >>>>   xen/sort: clarify comparison function requirements in sort()
-> >>> Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
-> >> I'm committing this, but there are some corrections I'm making too.
-> > Thanks for the review.
-> >
-> >> I get a sneaking suspicion they crept in because of the new AGENTS.md,
-> >> and I'll be submitting corrections to Xen's docs later.
-> > I started with a manual version, messed up a few times while splitting
-> > the patches, and ended up using AI to help adjust things and run a few
-> > review passes to make sure it was ready before sending. So yeah,
-> > changes like ISOLATE_LSB() were suggested by AI. Sorry it looks like
-> > still didn't quite meet upstream expectations.
-> 
-> Yeah... IMO AGENTS.md was committed prematurely.
-> 
-> >
-> >> Mostly its around the handling of the Origin tag, but patch 1 uses a xen
-> > Would you mind pointing out what I missed with the origin tag so I can
-> > get it right next time?
-> >
-> >> macro which wants undoing (the rest of the function uses bithacks
-> >> everywhere so abstracting only one away interferes with readability),
-> >> and there's some inter-patch indentation changes which have come about
-> >> because of the tabs->space conversion, which I'll take out to reduce the
-> >> churn.
-> > Sorry about that.
-> > I'll try to be more careful in the future.
-> 
-> No problem.  This is good debugging for AGENTS.md.
-> 
-> This is what I intend to commit, with all the cleanup, now running
-> pre-push testing:
-> 
-> https://gitlab.com/xen-project/hardware/xen-staging/-/pipelines/3208435123
-> 
-> 
-> The main thing with the origin tags is that git:// URLs are about the
-> worst possible option to use.  HTTP(S) are far more useful, and Linux
-> has a shortener scheme, so e.g. patch one should be:
-> 
-> https://git.kernel.org/torvalds/c/22a241ccb2c19962a0fb02c98154aa93d3fc1862
-> 
-> (Full details in https://korg.docs.kernel.org/git-url-shorteners.html)
-> 
-> It needs to use the full SHA because it doesn't come with a matching
-> name, and 12 digits will become ambiguous in the future.
+From: Bernhard Kaindl <bernhard.kaindl@citrix.com>
 
-Thanks for the explanation. Maybe we should update the example in [1]
-since IIRC several other commits in git log use git:// Origin tags too.
-I'll also make that adjustment when respinning the list-sort patches.
+Enable a modern Sphinx theme with light and dark mode using a
+clean design based on the widely used PyData theme:
+https://pydata-sphinx-theme.readthedocs.io
 
-> 
-> 
-> Finally, for everything like this, the maintainers do get prerogative on
-> how to structure the imports when the source isn't clean.  It's more
-> important to have clean history than to be identical to the source.
-> 
-Got it, thanks.
-Also, thanks for taking the time to clean up the series
+Assisted-by: Copilot:claude-sonnet, Copilot:claude-haiku # updates for v8, review
+Signed-off-by: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+---
+ docs/_static/pydata-custom.css     |  32 ++++++
+ docs/_static/rtd-versions.js       |  79 +++++++++++++
+ docs/_static/version-switcher.json |   1 +
+ docs/conf.py                       | 229 ++++++++++++++++++++++++++++++++++++-
+ docs/requirements.txt              |   3 +-
+ 5 files changed, 340 insertions(+), 4 deletions(-)
 
-[1]: https://xenbits.xen.org/docs/unstable/process/sending-patches.html#origin
+diff --git a/docs/_static/pydata-custom.css b/docs/_static/pydata-custom.css
+new file mode 100644
+index 0000000000..59f7ccb00f
+--- /dev/null
++++ b/docs/_static/pydata-custom.css
+@@ -0,0 +1,32 @@
++/* Customisations for the PyData theme. */
++
++/* Disable default header spacing */
++.bd-header .bd-header__inner {
++    padding-top: 0;
++    padding-bottom: 0;
++}
++
++/* Xen logo revision styling below the main Xen version string */
++.xen-logo-revision {
++    display: block;
++    font-size: 0.6em;
++    line-height: 1.1;
++}
++
++/* Center the Xen revision (git hash) below the Xen version string */
++.navbar-brand .logo__title {
++    text-align: center;
++    line-height: 1.1;
++}
++
++/* Disable the automatic hyperlink underline decoration on logo hover */
++a.navbar-brand.logo:hover {
++    text-decoration: none;
++}
++
++/* Update the currently active version's background color */
++.bd-header .dropdown-menu .dropdown-item.active,
++.bd-header .dropdown-menu .dropdown-item[aria-current="true"] {
++    background-color: #444 !important; /* Use dark gray background */
++    color: #fff !important; /* Ensure the text remains white */
++}
+diff --git a/docs/_static/rtd-versions.js b/docs/_static/rtd-versions.js
+new file mode 100644
+index 0000000000..2160d8e841
+--- /dev/null
++++ b/docs/_static/rtd-versions.js
+@@ -0,0 +1,79 @@
++/*
++ * Populate the version switcher in the PyData Sphinx Theme
++ * when hosted on Read the Docs. It reads the documentation versions
++ * and updates the Theme's dropdown menu with the provided versions.
++ *
++ * It subscribes for the "readthedocs-addons-data-ready" event emitted by
++ * the readthedocs-addon and dynamically populates the version switcher
++ * dropdown with the correct versions and URLs provided by Read the Docs.
++ */
++(function () {
++    const ADDONS_API_VERSION = "1";
++
++    const updateSwitcher = (data) => {
++        if (!data) return;
++
++        const versions = data.versions?.active || [];
++        const currentVersion = data.versions?.current?.slug;
++        const switcherMenus = document.querySelectorAll(".version-switcher__menu");
++
++        if (!switcherMenus.length) return;
++
++        switcherMenus.forEach(menu => menu.replaceChildren());
++        versions.forEach(v => {
++            const item = document.createElement("a");
++            item.classList.add("dropdown-item");
++
++            if (v.slug === currentVersion) {
++                item.classList.add("active");
++                /* Update the main button text with the active version */
++                document.querySelectorAll(".version-switcher__button").forEach(btn => {
++                    const textCont = btn.querySelector(".btn__text-container");
++                    if (textCont) textCont.textContent = v.slug;
++                    else btn.textContent = v.slug;
++                });
++            }
++            item.href = v.urls.documentation;
++            item.textContent = v.slug;
++            switcherMenus.forEach(menu => menu.appendChild(item.cloneNode(true)));
++        });
++    };
++
++    const init = () => {
++        /* 1. Add the API meta tag */
++        if (!document.querySelector('meta[name="readthedocs-addons-api-version"]')) {
++            const meta = document.createElement('meta');
++            meta.name = "readthedocs-addons-api-version";
++            meta.content = ADDONS_API_VERSION;
++            document.head.appendChild(meta);
++        }
++
++        /* 2. Listen for the dynamic event */
++        document.addEventListener("readthedocs-addons-data-ready", (event) => {
++            try {
++                const data = event.detail.data();
++                updateSwitcher(data);
++            } catch (err) {
++                console.error("[RTD-Switcher] Error calling event.detail.data():", err);
++            }
++        });
++
++        /* 3. In case RTD fired the event before this script loaded, catch up */
++        const addonsDataConfig = document.querySelector('#readthedocs-addons-data');
++        if (addonsDataConfig) {
++            try {
++                const data = JSON.parse(addonsDataConfig.textContent);
++                updateSwitcher(data);
++            } catch (err) {
++                /* Ignore parsing errors, the event listener handles it later */
++            }
++        }
++    };
++
++    /* 4. Run safely when DOM is ready */
++    if (document.readyState === "loading") {
++        document.addEventListener("DOMContentLoaded", init);
++    } else {
++        init();
++    }
++})();
+diff --git a/docs/_static/version-switcher.json b/docs/_static/version-switcher.json
+new file mode 100644
+index 0000000000..0967ef424b
+--- /dev/null
++++ b/docs/_static/version-switcher.json
+@@ -0,0 +1 @@
++{}
+diff --git a/docs/conf.py b/docs/conf.py
+index c5c249626f..53b7f28b09 100644
+--- a/docs/conf.py
++++ b/docs/conf.py
+@@ -7,8 +7,11 @@
+ # https://www.sphinx-doc.org/en/master/usage/configuration.html
+ 
+ import importlib
++import json
+ import os
+ import sys
++from html import escape
++from urllib.parse import quote, urlsplit
+ 
+ # -- Path setup --------------------------------------------------------------
+ 
+@@ -28,7 +31,7 @@ import sphinx
+ project = u'Xen'
+ copyright = u'2019-%Y, The Xen development community'
+ author = u'The Xen development community'
+-theme = os.environ.get("XEN_SPHINX_THEME", "rtd")
++theme = os.environ.get("XEN_SPHINX_THEME", "pydata")
+ 
+ if sphinx.version_info < (8, 1):
+     from datetime import datetime
+@@ -54,6 +57,108 @@ finally:
+     else:
+         version = release = u"unknown version"
+ 
++
++def git_branch():
++    identifier = os.environ.get("READTHEDOCS_GIT_IDENTIFIER")
++    if identifier:
++        return identifier
++
++    try:
++        import git
++    except ImportError:
++        sys.stderr.write("Warning: Could not load the git module.\n")
++        return "master"
++
++    try:
++        repo = git.Repo(search_parent_directories=True)
++        return repo.active_branch.name
++    except git.InvalidGitRepositoryError:
++        return "master"
++    except TypeError:
++        sys.stderr.write("Warning: Git HEAD is in a detached state.\n")
++        return "master"
++
++
++def source_repository():
++    """Get the source repository URL for the edit button on Read the Docs."""
++    url = os.environ.get("READTHEDOCS_GIT_CLONE_URL")
++    if not url:
++        try:
++            import git
++        except ImportError:
++            return None
++
++        else:
++            try:
++                repo = git.Repo(search_parent_directories=True)
++                tracking = repo.active_branch.tracking_branch()
++                if tracking and tracking.remote_name != ".":
++                    url = repo.remote(tracking.remote_name).url
++            except (git.InvalidGitRepositoryError, ValueError, TypeError):
++                pass
++
++    if not url:
++        return None
++
++    if "://" not in url and "@" in url and ":" in url:
++        host, path = url.split(":", 1)
++        url = f"ssh://{host}/{path}"
++
++    parsed = urlsplit(url)
++    if parsed.scheme not in ("https", "ssh"):
++        return None
++
++    parts = parsed.path.strip("/").removesuffix(".git").split("/")
++    provider = None
++    prefix = ""
++    for candidate in ("github", "gitlab"):
++        if parsed.hostname and candidate in parsed.hostname.split("."):
++            provider = candidate
++            break
++        if candidate in parts[:-2]:
++            index = parts.index(candidate) + 1
++            prefix = "/" + "/".join(parts[:index])
++            parts = parts[index:]
++            provider = candidate
++            break
++
++    if (
++        provider in ("github", "gitlab")
++        and parsed.hostname
++        and len(parts) >= 2
++        and all(parts)
++    ):
++        port = (
++            f":{parsed.port}"
++            if parsed.port and parsed.scheme == "https"
++            else ""
++        )
++        return {
++            "provider": provider,
++            "url": f"https://{parsed.hostname}{port}{prefix}",
++            "user": "/".join(parts[:-1]),
++            "repo": parts[-1],
++        }
++
++    return None
++
++
++def git_commit():
++    commit = os.environ.get("READTHEDOCS_GIT_COMMIT_HASH")
++    if commit:
++        return commit[:7]
++
++    try:
++        import git
++    except ImportError:
++        return None
++
++    try:
++        return git.Repo(search_parent_directories=True).head.commit.hexsha[:7]
++    except (git.InvalidGitRepositoryError, ValueError):
++        return None
++
++
+ # -- General configuration ---------------------------------------------------
+ # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
+ 
+@@ -131,6 +236,7 @@ html_static_path = []
+ html_logo_bright_mode = "_static/logo-xen.svg"
+ html_logo_dark_mode = "_static/logo-xen-reverse.svg"
+ html_favicon = "_static/favicon-xen-32x32.png"
++html_js_files = []
+ 
+ # The theme to use for HTML and HTML Help pages.  See the documentation for
+ # a list of builtin themes.
+@@ -155,9 +261,111 @@ try:
+     # see the documentation of that theme. e.g. for sphinx_book_theme, see
+     # https://sphinx-book-theme.readthedocs.io/en/latest/configure.html#options
+ 
++    # Include custom CSS and JS files for the version switcher
++    if html_theme in ("sphinx_book_theme", "pydata_sphinx_theme"):
++        html_css_files = ['pydata-custom.css']
++        html_js_files.extend(["rtd-versions.js"])
++        html_static_path.append("_static")
++
++    version_switcher_json = "version-switcher.json"
++    docs_version = os.environ.get("READTHEDOCS_VERSION") or git_branch()
++    xen_release = f"Xen {escape(release.removesuffix('-unstable'))}"
++    commit = git_commit()
++    if commit:
++        xen_release += (
++            f'<span class="xen-logo-revision">(git{escape(commit)})</span>')
++    pydata_common_options = {
++        "logo": {
++            "text": xen_release,
++            "image_light": html_logo_bright_mode,
++            "image_dark": html_logo_dark_mode,
++        },
++        "icon_links": [
++            {
++                "name": "Xen Project",
++                "url": "https://xenproject.org/",
++                "icon": html_favicon,
++                "type": "local"
++            },
++            {
++                "name": "GitHub",
++                "url": "https://github.com/xen-project/xen",
++                "icon": "fa-brands fa-square-github",
++                "type": "fontawesome",
++            },
++            {
++                "name": "GitLab",
++                "url": "https://gitlab.com/xen-project/xen",
++                "icon": "fa-brands fa-square-gitlab",
++                "type": "fontawesome",
++            },
++        ],
++        "switcher": {
++            "json_url": "data:application/json," + quote(json.dumps([
++                {"name": docs_version, "version": docs_version, "url": "/"}
++            ])),
++            "version_match": docs_version
++        },
++        "show_toc_level": 3,
++        "check_switcher": False,
++        "use_edit_page_button": True,
++    }
++    if os.environ.get("READTHEDOCS_VERSION"):
++        pydata_common_options.pop("switcher")
++
++    repository = source_repository()
++    repository_url = (
++        f"{repository['url']}/{repository['user']}/{repository['repo']}"
++        if repository
++        else None
++    )
++    pydata_common_options["use_edit_page_button"] = (
++        repository is not None and
++        os.environ.get("READTHEDOCS_VERSION_TYPE") != "external")
+     if html_theme == "sphinx_rtd_theme":
+         html_logo = html_logo_dark_mode  # Logo is on a darker background in rtd
+-
++    elif html_theme == 'sphinx_book_theme':
++        html_theme_options = {
++            "home_page_in_toc": True,
++            "path_to_docs": "docs",
++            "repository_url": repository_url,
++            "repository_branch": git_branch(),
++            "use_repository_button": repository is not None,
++            "use_source_button": repository is not None,
++            "navbar_center": ["navbar-nav.html"],
++            "navbar_end": [
++                "version-switcher.html",
++                "navbar-icon-links",
++            ],
++            "navbar_persistent": [],
++        }
++        html_theme_options.update(pydata_common_options)
++        html_sidebars = {
++            "**": [
++                "navbar-logo",
++                "sbt-sidebar-nav",
++                "indices"
++            ],
++        }
++    elif html_theme == "pydata_sphinx_theme":
++        html_theme_options = {
++            "navbar_center": ["navbar-nav"],
++            "navbar_end": [
++                "search-button",
++                "version-switcher",
++                "theme-switcher"
++            ],
++        }
++        html_theme_options.update(pydata_common_options)
++        if repository:
++            provider = repository["provider"]
++            html_context = {  # Edit button
++                f"{provider}_url": repository["url"],
++                f"{provider}_user": repository["user"],
++                f"{provider}_repo": repository["repo"],
++                f"{provider}_version": git_branch(),
++                "doc_path": "docs"
++            }
+ except ImportError:
+     sys.stderr.write(
+         f"{theme_mod} was not found, falling back to the default theme.\n"
+@@ -177,7 +385,7 @@ def on_build_finished(app, exception):
+     theme_pip = theme_mod.replace('_', '-')
+     common_install = f"""\n
+         Alternatively, you can use pipx to install sphinx and the needed
+-        extras in an isolated environment with:{theme_mod}\n
++        extras in an isolated environment with:\n
+             pipx install sphinx
+             pipx runpip sphinx install -r docs/requirements.txt {theme_pip}\n
+         Or, use `make -C docs sphinx-build` to build the documentation
+@@ -186,6 +394,21 @@ def on_build_finished(app, exception):
+     # See https://sphinx-book-theme.readthedocs.io for more info:
+     if sys.modules.get(theme_mod):
+         print(f"Using the `{html_theme}` HTML theme for rendering the docs.")
++        if (app.builder.format == "html" and
++                html_theme in ("pydata_sphinx_theme", "sphinx_book_theme")):
++            switcher_data = [
++                {
++                    "name": (os.environ.get("READTHEDOCS_VERSION_NAME") or
++                             docs_version),
++                    "version": docs_version,
++                    # Local autobuild serves at /; RTD replaces this URL.
++                    # Other deployment roots are not known at build time.
++                    "url": "/"
++                }
++            ]
++            out = os.path.join(app.outdir, "_static", version_switcher_json)
++            with open(out, "w") as f:
++                json.dump(switcher_data, f)
+     else:
+         sys.stderr.write(f"""
+         To fix rendering the HTML theme, install `{theme_pip}` in
+diff --git a/docs/requirements.txt b/docs/requirements.txt
+index 243d89a306..d72880f32e 100644
+--- a/docs/requirements.txt
++++ b/docs/requirements.txt
+@@ -1,3 +1,4 @@
++gitpython==3.1.49
+ m2r2==2.1.0
+-sphinx-rtd-theme==3.1.0
++pydata-sphinx-theme==0.23.0
+ sphinx-autobuild==2025.08.25
 
-Regards,
-Kuan-Wei
+-- 
+2.43.0
+
+
+
 
