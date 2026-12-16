@@ -2,46 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A90D9606A31D
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A83606A327
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 00:57:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=mci9h0Lk
-Received: from list by lists.xenproject.org with outflank-mailman.1533502.1715381 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=BqUbmirF
+Received: from list by lists.xenproject.org with outflank-mailman.1533510.1715389 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xddFe-0008H7-II; Wed, 16 Dec 2026 00:52:14 +0000
+	id 1xddKp-0000VC-6H; Wed, 16 Dec 2026 00:57:35 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1533502.1715381; Wed, 16 Dec 2026 00:52:14 +0000
+Received: by outflank-mailman (output) from mailman id 1533510.1715389; Wed, 16 Dec 2026 00:57:35 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xddFe-0008H0-Ez; Wed, 16 Dec 2026 00:52:14 +0000
-Received: by outflank-mailman (input) for mailman id 1533502;
- Wed, 16 Dec 2026 00:52:13 +0000
+	id 1xddKp-0000V5-2w; Wed, 16 Dec 2026 00:57:35 +0000
+Received: by outflank-mailman (input) for mailman id 1533510;
+ Wed, 16 Dec 2026 00:57:33 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Volodymyr_Babchuk@epam.com>) id 1xddFc-0008GY-Mp
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 00:52:13 +0000
+ (envelope-from <takakura@valinux.co.jp>) id 1xddKm-0000Ts-5a
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 00:57:33 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xddFb-003CW0-NW
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 01:52:11 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xddKl-005IxQ-9W
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 01:57:31 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Volodymyr_Babchuk@epam.com>)
- id 6b21e071-8faa-0a2a0a5109dd-0a2a450abcc2-28
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 01:52:11 +0100
-Received: from [52.101.66.119]
- (helo=DUZPR83CU001.outbound.protection.outlook.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Volodymyr_Babchuk@epam.com>)
- id 6b21e0bb-f2d2-0a2a450a0019-346542773177-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 01:52:11 +0100
-Received: from MI7PR03MB022160.eurprd03.prod.outlook.com
- (2603:10a6:290:110::17) by DU6PR03MB10943.eurprd03.prod.outlook.com with HTTP
- via P2P; Wed, 16 Dec 2026 00:52:08 +0000
-Received: from MI7PR03MB022160.eurprd03.prod.outlook.com
- ([fe80::1e8e:c69d:3e76:259f]) by MI7PR03MB022160.eurprd03.prod.outlook.com
- ([fe80::1e8e:c69d:3e76:259f%7]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 00:52:08 +0000
+ (envelope-from <takakura@valinux.co.jp>)
+ id 6b21e1ea-bab6-0a2a0a5309dd-0a2a4509b594-14
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 01:57:30 +0100
+Received: from [52.101.228.126]
+ (helo=OS0P286CU011.outbound.protection.outlook.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <takakura@valinux.co.jp>)
+ id 6b21e1f7-be1a-0a2a45090019-3465e47ea2a4-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 01:57:29 +0100
+Received: from TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:403:511::19) by OSCP286MB875638.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:606::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 00:57:23 +0000
+Received: from TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::5f8d:a6bf:3b84:5a82]) by TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::5f8d:a6bf:3b84:5a82%6]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 00:57:23 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,272 +52,280 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=r7ZqhWikUouYRD9T++KroUs7SIWicolmKQ0Xy8JhMql+1KHceNJgxdSCNO6a+6EfM9RKLBVDhJYguWoL6FhtULyEvJtYQFJdouWyietDvXGwpEGx1iqSNnNjxZ6znvav4ix0wwiaHzm8sYSzqjGzJ6AKMKigM9QQA92+IS79JLPeJ/wTpobPPOIhhIM5wrheaAKX+UYGyr6wP7dgER9zSEY8RrNSCP8l0hE9feKzsDa0xWlhuY2RpuUpslJkpmVnTBSlJigiw0jLvz9PsD3LacMO0qY5t53Y3YJh7msQQm2/F19OPP8Dy37z/3TZTTGyhKSdMC0YzlbT0Cq0GtLaAw==
+ b=n3cW+L3yDKkrOPSdZmQGTfKV2g4314IYfVH8UMFKefR7JQV141qer6yLyTfk+JPUS1Np0SXKWglzjxwNXY8WgP6FQ1fk2yJHme53+9sUZLRvXld1u0jDAJBM+JrtjMI6kLZ6jHynIBSzUlUOBDEyU+1xxNMKJzfBwjjkFFlZKOvHmUtL/nQDZPGt1fS5wzgYt2YYI2eL/8kSNRM9gCLgHbcYsq9hmzEypGz8lAVD1ulPoEAOJw+xAqHg16kzaxzt+gA9f4Q/qeB8DGHPiBw0FVrLlE8SayOP1Tboy1Prc0r8BJHiaEbtZmCkjXL5tAcaQt++fjh02d3eGrLo/t0suw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y8FcunjjhDePuaxfQ1LEttz4Hq4Je6Cf8crbvuPM/8g=;
- b=l0gkl3EX902gHoFRaXx7/e42JK/ggFuYKP7axC5ZrzABjdjFMs4qY88M0xY1MbzkAvQXO9XXG/YQg9bfGcLbT1z4rqtwZ7/hTcAPRq0tvi30+2W2osvM3e4mNZtfRUYNJunR5yUX28xYWRA7MnM6FZfeHxt+Fj25SgKN1N+HEBWyWhP97hP5Hjx9ufSP+um4vHecnpNNzlwCdSYJeDvXtL6K4QePzZ/0WypMbVvhnipqp5vdlo8J7QD2Hz7gx3C78v27jcPORZvbcZvi9+LkXnkRk1hrSwwqz0vT/4WyHqWy/DS9kF/w7YwCxpYqg3JnAJElNx5bvEATG1M3WUJysA==
+ bh=P6P85r2MhwGjldwYyQQZInwPkzclRjxd2MlNfM+MUVc=;
+ b=gAX5bdK6iTysVRBHe2JfYEiYofPTK411/aGevC9jI55zMSX70rdEWQ0W3QOFxlqjSYEPmGuCu0hQoWT6Owau8AtOzajfGHm1zJ5g9w08JKUg6tmT5moj40RPnn/006H5Vtw4K8Cwddw6WcJzd7/rn8dCtaiI5p9oPG+qmyvDVuSbuYWkS4X3WnyY1zd+fuSB9rV70gldvlBbc5aummWAww14GsmdeID0qUir4fZAWO1s1+/mX+bmNP+luJIaJWWUv42EJvO3PqdvBgpJNma/oRVzrBd2js1KlEmpdULEt2F1OZaxJrcqmqOL8tDDIiYgMZ9EW8fyzbbBr6muUSkS8g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
- dkim=pass header.d=epam.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y8FcunjjhDePuaxfQ1LEttz4Hq4Je6Cf8crbvuPM/8g=;
- b=mci9h0LkQ08eOlf8xdfqhb7q4berpBe3VU+1VXmfyprU+DcKqqKXi7coobn8FSjALJN5880r+67ZQtPjV3jXPrEAUzoJxt1kPSrF1hWPdMR/wviftvjCWJi2HsiKsFkBw0MPPetHBFLVgkwLNLOwXxnUGAcx1ig4EWR0yRTn51zyXPRRTV40cDMc9tubjI7zJvsGt2JDeffdADsI3/O5rPG+IB1njzxBEFtO2ag9RKBUt1hIMUjupWiUencijaBOLz7SQL7IKwV7IYXW5wgu8qWGna2nxx+IXEhBeZmRtsCd3E1+yHX4KkyVahFbHsGUiVWKo8C6ncifbqRdP6oXyA==
-From: Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-To: Mykola Kvach <Mykola_Kvach@epam.com>
-CC: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, Andrew
- Cooper <andrew.cooper3@citrix.com>, Anthony PERARD
-	<anthony.perard@vates.tech>, "michal.orzel | Guest" <michal.orzel@amd.com>,
-	Jan Beulich <jbeulich@suse.com>, Julien Grall <julien@xen.org>,
-	=?utf-8?B?Um9nZXIgUGF1IE1vbm7DqQ==?= <roger@xenproject.org>, Stefano
- Stabellini <sstabellini@kernel.org>, Bertrand Marquis
-	<bertrand.marquis@arm.com>, "ayan.kumar.halder | Guest"
-	<ayan.kumar.halder@amd.com>, Oleksandr Tyshchenko
-	<Oleksandr_Tyshchenko@epam.com>
-Subject: Re: [RFC PATCH v2] xen/arm: select GIC interrupt priorities at boot
-Thread-Topic: [RFC PATCH v2] xen/arm: select GIC interrupt priorities at boot
-Thread-Index: AQHdePB27tWQxiUixUiSX1M4ufH8Rrde/WYA
-Date: Wed, 16 Dec 2026 00:52:08 +0000
-Message-ID: <87v74uavyv.fsf@epam.com>
-References: <20261120130933.102952-1-mykola_kvach@epam.com>
-In-Reply-To: <20261120130933.102952-1-mykola_kvach@epam.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: mu4e 1.14.4; emacs 31.1
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=epam.com;
-x-ms-traffictypediagnostic: MI7PR03MB022160:EE_|DU6PR03MB10943:EE_
-x-ms-publictraffictype: Email
-client-request-id: a183fec6-a950-4d89-8ca0-e3aff96e4163
-request-id: c477f639-1c80-44e4-b2c4-08df5b0ecfa9
-x-ms-office365-filtering-correlation-id: c477f639-1c80-44e4-b2c4-08df5b0ecfa9
-x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|376014|7416014|42112799006|1800799024|11063799006|56012099006|6133799003|261009223027099003|3023799007|4133799003|38070700021|22082099003|18002099003|260925022911599003|260925021911599003|260925021311599003|261026121527099003|261026140227099003|261021130227099003|261021133027099003|261021121427099003|261026135527099003|261026130827099003|261028144727099003|261102124527099003|261021123027099003|261102123227099003|261021135927099003|261022075727099003|261022113327099003|261022115727099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- FijpK1A5QnuoFJ96eIjnf5Np4+NPzC9tF//nTPeHLo7ApRIxjNFPWeTAZl6wE8GdTjf9OjadA+2/WOxWj1WfV/bEDHLItvv79tfzD8+tYWOObchn2GdQ7mkjY1SQBOQBsLzZbesIdYU/l5gotBpmNhGB6g7YUwf8hduIPGM0j2VbHAWfOjY+meeE7aM8WUhL1/XlOCOd3OQAmyeUG2jd95c6i2ovmBPyM6vlYJR0MKdJTv245MMC2QpcZihUnx+FyKBhUK5cpdHsxSHHqwVngjk0K5rXaJH0N7z4gaMpO/jP0xhpejBaSvogqLaINxe49/X56xhtNarkZwgj80cFHjMvWzOJ/6FBPQa+EcMyXJIqAhcqyPUKOLWCBPjhnn/jewCKFzi2GOI18rIUMUfcwDjJ1P6zYO/8qKR84ZqDBiV+JCupNlabFdqQU+IH19OUh/Si65xZce+1waHiYiCGV/N4YHWOnKHBo571hyY43P8h/zxkBjdO87TPUfCcRYqn2TgOkiFse5z+aDQ6hlKvNPdyR0PcB2b/lYiLUfShk76E0o2XmiyvrW/yfuFqwr1iKea/Lns3hW6NVhi9pWzybwUAs6ISktbBj6MrcbXFt30AfsQq3VNkOgxO12A91sY3Y1k/zBBRae/aSIApqhpRzvHJYKhhjygQ0ct7rKQlAT/V2qx3SvQ4nS0mRkmIIbTE
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(42112799006)(1800799024)(11063799006)(56012099006)(6133799003)(261009223027099003)(3023799007)(4133799003)(38070700021)(22082099003)(18002099003)(260925022911599003)(260925021911599003)(260925021311599003)(261026121527099003)(261026140227099003)(261021130227099003)(261021133027099003)(261021121427099003)(261026135527099003)(261026130827099003)(261028144727099003)(261102124527099003)(261021123027099003)(261102123227099003)(261021135927099003)(261022075727099003)(261022113327099003)(261022115727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?em1mSjk0ODM3UmQ4VkpxcUsvSGR3YlJadFRjcndmMEJ2aloydU1zMlBURXh3?=
- =?utf-8?B?Z3Z4NnFPdEd3RnFGVEtIaHpRMC8xTm95LzQ2c0xjMEJHMDQza0pvazZnSVFB?=
- =?utf-8?B?bGRjaml4S1FlVmFRczVTR0poSHNPUFNaTmZFbUJickJxcTJQdUhlUVJtQ1Vy?=
- =?utf-8?B?NDhTcXoxWVBidGVDVW1tNHF4SUQ0bWxnSGNEbjZuSmRIalNTYVZxSFhkMkYw?=
- =?utf-8?B?Uk1IOHNXV1RYZlY4TG8wMWE1V3ZIYmFOSGpDbWxCUXhkbjEvdU5CRGxlKzNB?=
- =?utf-8?B?QThmTDVJZjRBUzRLMXI2UUJLUXF4QStIN0xQN2U2VDhoM3piS3BmTTlMRmI2?=
- =?utf-8?B?dkxJMXRNVWhlc2daTUtmMlpITkZtVFhHVUdXWjBHT3pBbFFpaW9RK0habUJ1?=
- =?utf-8?B?THNHWFRQcmhDZUpzbC9SR0hTQmNhTEx4L3RHckx3cHFwRkZuT2g2SjdUZ3NX?=
- =?utf-8?B?L0w2Y3RlZjhqNGZkSUNFRDZmOHpFK3gzbThySHZWWTNlOUV6cTlVYjc0NS9Q?=
- =?utf-8?B?UVVTMENFUDFsOGVodTlCcnZPOC9tMFQ5Ymh0eEp2ZGU0aHMrZVVVNXQ1UWJX?=
- =?utf-8?B?OTFlUFJ4bzJQNjVlVG1OWnJIdW0yZWhZaEY5THBrQ0h5bjE1YWtEanlXUGdI?=
- =?utf-8?B?Wk1CU3c4THhZZGJlUVZPL1BoMUVHZUY5bFp4TXhmVVNaRnlEY1VuK3dXdktM?=
- =?utf-8?B?MHNTd0VVcW9XTUd1VVIwMU84RTRGVWxaaWpVUWVVSEtGaUhFS05oaEdFcTdm?=
- =?utf-8?B?blVWQ2ZpYTdzZm1Yek84dmk0QTBUYVM0ZytyMEFSRGJwMU9sbDlPakI1Rkl1?=
- =?utf-8?B?UVVJN2llaHFiNXQvN21RMWlVOG5zeHluOWxMTThJV095ZWNaSGFibjFhbjVy?=
- =?utf-8?B?MkdZUndhT0IyUDlPZmJJVC9JYis1b3IrSldJQVpyVVdBdVZCVVlDQnVWZGYv?=
- =?utf-8?B?RjF1VGs3a05zOWlaVy9CcDdUTGdiZHdGSlIrT0hmYkZaVkJmczMybzdwWEdR?=
- =?utf-8?B?VFAvdlJPb0JaLzhFWmJ0OFdwSUVZM1dnUVNld0FYY1N5S3JkalZWWVQ4OWRW?=
- =?utf-8?B?QVZWTDRRREtCc2gzTy84RmRQRktORlRHdlVpYlBmeTdZejBGNDgwcnpST3h6?=
- =?utf-8?B?c3MxYlg4cEo3cmQxS2hEMTFEM2NMWk1lc1pBMThlaGZTQ3k1MUgyQ0s1Z1NN?=
- =?utf-8?B?U0FROHIyQ0o1MlpDQnRDbGZPQWFDRUw5eUNtK2hjU2xZYzBIOWJlQnBWZm1T?=
- =?utf-8?B?Nm1OZEtraVlQMmhiWlcyTXNzamdKb0dwU3gyZnJydlJabUxXNmRyMm9Qbytp?=
- =?utf-8?B?dXpnY3F1UXZkMWd6YlYxNHdXNXhsTU82dEdMSE1MdDJmSXEwUTdnV2hmaUdS?=
- =?utf-8?B?TXVSTkJpWmp3Z1lpTjNpTGo3dWVJQTROZ2VoemluS1YxYXRyekNRUmE5OFdv?=
- =?utf-8?B?bm1wd29rVEpmeFl1OGlUbUlGWmo4ZHVKTUxGbGx3VEF3WC9hUDhqVWg2RFl5?=
- =?utf-8?B?ZkdqU3FVVW5YNG1CQjBVYzM0Mkpqc2p3Lyt2Q3JMVW96RlNnR2RTVGJQQmRB?=
- =?utf-8?B?TkZGSkl1L3VoNWZBVy9seFJPS1RWdGs3UEo2YVhBSE1EUGNBaGxxSWxGcDRG?=
- =?utf-8?B?SkpROGQ1MHZrNFdxMk5qOW9vakFRclYwTTZ3OTVTdXlnUEhGVFBTRVdlNjlo?=
- =?utf-8?B?NWpXSmkrN2lqeForV2FpVzV2MjVlTzVCekFFdmUrR3NmUDFPMVFJRnlLNEVC?=
- =?utf-8?B?TjdtdmVsTmZSeFhzV0cyWTE1blZaUWxrVUlVZjkzb3IvcG5ydUE1alRtOTNE?=
- =?utf-8?B?MGVRSXR6MmpFRUhlZ0NqSWV6SG5Nc2xvRi9FVnZSdHF0L3NWWWZYQVhIbXll?=
- =?utf-8?B?bS90SU9YK3YrQVJKcXlwc0xZVndiUUExcFZUMmlNRE1UNHhpSHN5V1FTbjhV?=
- =?utf-8?B?N2cxSEtyOGg3dUFwOUt3OWtvYmxjMkhpTGZqcmJDQlpZTE9OanQ1bytCTXBs?=
- =?utf-8?B?NnU1ek5hY0ZJakJiQ0dzZHYrZmtxeDYwUU02YnBQTDhDY1lYTXl1dndHOTNk?=
- =?utf-8?B?TG9RTlJIM2FhVWpmdUpHNk9uTUtmVjFrSk5Gc05Ra1J4Vmp2WUNmZjhtZDVI?=
- =?utf-8?B?akRGMVZ3UzNhOHV6MHlvbkNTSS9oK3ZVL2dReVgxam1MNVdac2lhMUd1b0Jo?=
- =?utf-8?B?ZDVhNUtNRTV0UGk4bDdiRFBPcWpORC9ubDRkRkJ4Z1NGWjR6UGNkTkNYNGRl?=
- =?utf-8?B?NDlqL0Nwc2YyTE1zdUtUT0tQejdFalh2NHJldk4zcUltTmU5V2dJbzdQL2hs?=
- =?utf-8?B?dGoyeSs5ellKWTlYUU9rOUVMbDNTbDlqSE1hcGVGOGZJSTRtejcyZEFJUmRh?=
- =?utf-8?Q?grt0DpmfJSutMr4M=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ bh=P6P85r2MhwGjldwYyQQZInwPkzclRjxd2MlNfM+MUVc=;
+ b=BqUbmirFdd1gtduN26BeTdBsT+v4hxqB9jZmzKdC/IoxZJKyaP4sFTK0uRdUbd5zubErzFSMffKS6DZ7E8NeuNqafCSSxDBdsNeTkKWNRKi0fuAJ1hv9p8j91K8DrKrT11HfF2cjFyemCWuFYvcsF/eMe+TEU0Y+tgZMCuwBK2k=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+From: Ryo Takakura <takakura@valinux.co.jp>
+To: xen-devel@lists.xenproject.org
+Cc: Ryo Takakura <takakura@valinux.co.jp>
+Subject: [RFC v2 0/5] Introduce dynamic tracer using Livepatch
+Date: Wed, 16 Dec 2026 09:57:13 +0900
+Message-Id: <20261216005713.33645-1-takakura@valinux.co.jp>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TYCP286CA0098.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:2b4::19) To TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:403:511::19)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: epam.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY5P286MB319683:EE_|OSCP286MB875638:EE_
+X-MS-Office365-Filtering-Correlation-Id: 13c885cf-f8fd-4042-00f5-08df5b0f8b8d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|56012099006|6133799003|261009223027099003|3023799007|18002099003|260925021311599003|260925021911599003|260925022911599003|261026140227099003|261102123227099003|261022105027099003|261028144727099003|261021135927099003|261026121527099003|261022075727099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	zfejzZdAz451g18OpZOlM/aGmhLrpZaUMhd6GR6/eSPfyZPJxOO8p3rd3bN/cpe9rmhmOk8VRrJPPK3Dv/QkzRTYUdgeBTeoh7nphtFdEf1k6pXD+h/8ATJgrLjcB2nxDaGorWogT8lOSyuGi5hYva1547coy5N1BaRzPYXWCr5bWrHwLtFc2X4nW+T2nk9NI4YGdCeR32EHC2iEa+RxrHEETw5S/Ocjs1rvESgVNCs3j3liyfVYxd1DsU50oVjYtubEKswMqBlBpSfuZBj5Eo8Fg0T+BMLWJbWyN+pV5U/UMBzrSWNSOTcLMLJG2TFV9wihQMFJNoloweCdviF8/mJZQw1uBhZf3plQFzhzownD+w6wbwJlC82YhN0UmV9wvu4QztnDsU/rj4iqfWIdmp9g6mAQZCawyinylVMmWxhG3ihGqESKvuOup1+7W0b99GM853uZ6ZJjkmUITVUWwviptqIycByM9rFriFt4SK1eTmS4dOPJartVblKfYVRUh+j8T7zWUGdMFxsbbRUZ0dCitaQaOXadpl8Anf0odrbHveXZ/qx207PajU6KxF5mYApLUnnIKmgpqoU1wCyXaig6AuEr0XuSM2PYcenLH3GREN8nyaEzbU2YfZyneYFs
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(56012099006)(6133799003)(261009223027099003)(3023799007)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261026140227099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021135927099003)(261026121527099003)(261022075727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?mvYB9lP63+ISD5fh6Iblkm25up0BiQqqtgDMukOm25uvtfwMGnY8YsEJbOAI?=
+ =?us-ascii?Q?sA8QjhlHEK3haUBY1KdDXhlqwH1M4OOYcXDmIUl2XqNBuU+b1Qff/Fy/6Pce?=
+ =?us-ascii?Q?TFYbdhoEsnP2TGk0WHGMcI/U0uQuGWL+w1xGO83WVzYVD9bYi6KERN1vr2kU?=
+ =?us-ascii?Q?3U8iqi2UtFWpW4turUdzDSvD91WjWldacJxtSIXvd0pjnD0FY5LR9On1FJb0?=
+ =?us-ascii?Q?42/znk4odlVcGMhXuiRnS/E2wL15jidUPwRsb4NTpIaWNCK+g9HZbdFC7+Wq?=
+ =?us-ascii?Q?nIMURPXxz1yCiiemrG/gVtjwu/Bxo9bwvwhRgHL1rby5eG5PeQ9aggZT7XOk?=
+ =?us-ascii?Q?eQlxkLtUJjhvt3y6JatARSNiTBvmfw7SwbgEz7tAlrguJO+6pyK9dWDCJK1g?=
+ =?us-ascii?Q?l2oQ+l2kzi6JMF7UzArtYdxoKQhj1U5mvF3wqVA29IVMnEloLZ7wXYdQN6CD?=
+ =?us-ascii?Q?mB/MsUlYxcFNvmnpKaZ/Rs2ssRlTZFIbT7gPjMKEaziwg/9siSg9zp/K8DKa?=
+ =?us-ascii?Q?NTd4v1l3yG3IVZSPTZrwz7WkN+n/IOypKVTBr0+SOr7VbbNT4vVxU9wlLeP5?=
+ =?us-ascii?Q?GfhrY1WSpdLbJJ+MfjgDM7ZgLjC37Wxz2Vf/EEeLbPP1NFf7rBoHq48OCyHR?=
+ =?us-ascii?Q?g3f1DKmcAx2SNzPmnFZYAsYX3Ys9gvohNU73Lw8q2H+QyAdcdY+R+rIFfIL0?=
+ =?us-ascii?Q?lXPDulrpE8UtGdnavZBIrcaU7007OzV5vigPvBxPpPqWAUtwwxc9Kx+x432X?=
+ =?us-ascii?Q?Kr0zZ0pQhMwsvAb95OeOnK0vYJRC2HvQb8hxXsCmUFUSYLCbPcOpWkYRUUwg?=
+ =?us-ascii?Q?9yWxdwQHeVCNQdCKdL2rGYdS+QnV0JlpUN/kumUahDXHRxW73wM8Ujb4bNVv?=
+ =?us-ascii?Q?YATtySasCyJiyabClfuV0vi1VBpyDWb1i3yewaFkP6l7z6QkaW8HNgsnMIAT?=
+ =?us-ascii?Q?oqQ5Q9NReVKwnT72xMCbthnTg2bLP4fGyChG3cxnMp2hf7TkRUAfZ3BfFgQb?=
+ =?us-ascii?Q?MYiD1i1pkhtFP/9xi+uYQQtUaDQxRf5WDLd2MYN8uh1Ce5wj0VkAkF8o9UIM?=
+ =?us-ascii?Q?acGlorx0TxCizK0Fb5urVfdrItxBD9vkQo4JDJ5zbRD60xhysp24Xl9pN1Ie?=
+ =?us-ascii?Q?Xpsc04PtMkeBovF6tMmZVMUAgXRKw5DQ5BMZK3NoVDKiDpMsTlaRErRBXxMg?=
+ =?us-ascii?Q?vvk2KhhxnpdzMT7VYA8fw/Z2Cb1eyisvF6le/bK3M4j3yOD9kqejtXflD1aV?=
+ =?us-ascii?Q?LOZ9p59gBzMIaNC9XJpc/qt6BhwYj5QVCFqycynCcZIquqBiWmb45zhmSAnG?=
+ =?us-ascii?Q?JMB6ly5uQRXfWTX18Z515GkhKJmz4V/fACi7iqhNGXQLacdiAxnh2Hvz58Jw?=
+ =?us-ascii?Q?GjLS1DcaKTISM2JUz92EBuLcZgfES7VZZwmi+Ty4Af8t//23EKO0xm/hLdg9?=
+ =?us-ascii?Q?b3zm5HQY0L5BgKZEfXDZFjJu02GCTq0R/C4Pj7QuETy/m3AFFrYd3tI+0FKw?=
+ =?us-ascii?Q?55QpEpm19pAa4NDQk96CnFAfhRMjXLcs/cFXtYCWMKqfQ0v6I5lM/fketLg+?=
+ =?us-ascii?Q?5l+B2moLT5RjGDsnYdCsuxhTDsSMut7RKZU52OPPmxPcijQy/ABxja6jsj6k?=
+ =?us-ascii?Q?zJiICNw/CmwLffS5vIufSlqC8QZWh2713hXghNuFyA//XewPL6NpDXztI60D?=
+ =?us-ascii?Q?R+QY49Z7Lg+zPJa9Ns+ohuCQhePB6Pbp6F+grx7sBhsYQCswQF387V7aK26D?=
+ =?us-ascii?Q?eE3AprBfIQ=3D=3D?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: 13c885cf-f8fd-4042-00f5-08df5b0f8b8d
+X-MS-Exchange-CrossTenant-AuthSource: TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MI7PR03MB022160.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c477f639-1c80-44e4-b2c4-08df5b0ecfa9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 00:52:08.0524
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 00:57:23.4800
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ffTdrVCht6MtyGPj/VGjAbPRuhAGHqzMHMKd8z3LUnn/dV2Y+5WNL1Z/TayIox8rVTMWpUUrrxUzaY/6h+raKJgF2Szlqpn5EYvohh/iMqM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU6PR03MB10943
-X-purgate-ID: tlsNG-4011c0/1797382331-50CCBCFC-6F604E8B/0/0
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JPlRQ9OR54ReiYCWD15/FlBl0uQCmNY8poPHG6TC9QaeFWyucyx+AMm5mL/385fiIRq9jOgOEpNZb8CEgh/SDw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCP286MB875638
+X-purgate-ID: tlsNG-bad1c0/1797382650-3BED6034-CD87A067/0/0
 X-purgate-type: clean
-X-purgate-size: 11372
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+X-purgate-size: 7515
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGksDQoNCk15a29sYSBLdmFjaCA8TXlrb2xhX0t2YWNoQGVwYW0uY29tPiB3cml0ZXM6DQoNCj4g
-QWRkIGJvb3QgcGFyYW1ldGVycyBmb3Igb3JkaW5hcnkgSVJRcywgZHluYW1pYyBTR0lzIGFuZCBY
-ZW4gSVBJcyBzbw0KPiBwbGF0Zm9ybXMgY2FuIGdpdmUgYW4gRkYtQSBub3RpZmljYXRpb24gU0dJ
-IGhpZ2hlciBwcmlvcml0eSB0aGFuIGRldmljZQ0KPiBJUlFzLiBLZWVwIHRoZSBkZWZhdWx0cyBv
-ZiAweGEwIGZvciBJUlFzIGFuZCBkeW5hbWljIFNHSXMgYW5kIDB4OTAgZm9yDQo+IElQSXMuDQo+
-DQo+IEFuIElSUSBoYW5kbGVyIGNhbiB3YWl0IGZvciBhbiBJUEkgaW4gb25fc2VsZWN0ZWRfY3B1
-cygpLCBzbyBpbnRlcm5hbA0KPiBJUElzIG11c3QgYmUgYWJsZSB0byBwcmVlbXB0IG9yZGluYXJ5
-IElSUXMuIFdhcm4gd2hlbiBhIGR5bmFtaWMgU0dJIGlzDQo+IHJlZ2lzdGVyZWQgYXQgSVBJIHBy
-aW9yaXR5IG9yIGhpZ2hlci4NCj4NCj4gU2lnbmVkLW9mZi1ieTogTXlrb2xhIEt2YWNoIDxteWtv
-bGFfa3ZhY2hAZXBhbS5jb20+DQo+IC0tLQ0KPiBDaGFuZ2VzIGluIHYyOg0KPiAtIEtlZXAgZHlu
-YW1pYyBTR0lzIGF0IDB4YTAgYnkgZGVmYXVsdC4gdjEgdXNlZCAweDkwLg0KPiAtIEFkZCBib290
-IHBhcmFtZXRlcnMgZm9yIGFsbCB0aHJlZSBjbGFzc2VzLCBhcyBCZXJ0cmFuZCBzdWdnZXN0ZWQu
-DQo+IC0gV2FybiBvbmNlIGZvciBhIGR5bmFtaWMgU0dJIGF0IElQSSBwcmlvcml0eSBvciBoaWdo
-ZXIuDQoNCkkgYWdyZWUgd2l0aCBNeWt5dGEgdGhhdCB5b3UgbmVlZCB0byBzYW5pdGl6ZSBpbnB1
-dCBjb25maWd1cmF0aW9uDQpiZXR0ZXIuIFRoaXMgaW5jbHVkZXMgY2hlY2tzIHRvIGVuc3VyZSB0
-aGF0IGdpYy1wcmktaXJxICE9IDAgYW5kIGNoZWNrcw0KdGhhdCBlbnN1cmUgeW91IGFyZSBub3Qg
-c2V0dGluZyBwcmlvcml0eSBoaWdoZXIgdGhhbiBHSUNfUFJJX0hJR0hFU1QuDQoNCkFsc28gSSBk
-b24ndCB0aGluayB0aGF0IHNldHVwX2lycSgpIGlzIHRoZSBiZXN0IHBsYWNlIGZvciB0aGVzZQ0K
-Y2hlY2tzLiBNYXliZSBwdXQgaXQgaW50byBnaWMgaW5pdGlhbGlzYXRpb24gcm91dGluZT8NCg0K
-Pg0KPiBPcmlnaW5hbCBwYXRjaCBhbmQgcmV2aWV3Og0KPiBodHRwczovL2xvcmUua2VybmVsLm9y
-Zy94ZW4tZGV2ZWwvZjc0NzVjMDA4M2JmNDk5NWYyZWM0YWZhM2FhZjQ0Yjk2NzZmZDFhYi4xNzU2
-ODY3NzYwLmdpdC5teWtvbGFfa3ZhY2hAZXBhbS5jb20vDQo+DQo+IFdvdWxkIHRoZXNlIHRocmVl
-IHByaW9yaXR5IGNsYXNzZXMgY292ZXIgdGhlIHJlYWwtdGltZSB1c2UgY2FzZSwgb3IgZG9lcw0K
-PiBhbiBpbmRpdmlkdWFsIGludGVycnVwdCBuZWVkIGl0cyBvd24gcHJpb3JpdHk/DQo+DQo+IExl
-dmVsIDAgcHJvZ3JhbXMgMHhmMC4gV2l0aCBmb3VyIGVmZmVjdGl2ZSBwcmlvcml0eSBiaXRzLCB0
-aGlzIGNhbiBtYXNrDQo+IHRoZSB3aG9sZSBjbGFzcywgaW5jbHVkaW5nIHRpbWVyIFBQSXMgZm9y
-IGdpYy1wcmktaXJxPTAuIFNob3VsZCBYZW4NCj4gZXhwb3NlIGxldmVsIDAgb24gdGhlc2Ugc3lz
-dGVtcz8NCj4NCj4gSWYgRUwzIHNlbGVjdHMgYSBjb21tb24gYmluYXJ5IHBvaW50LCBkaWZmZXJl
-bnQgSVJRIGFuZCBJUEkgbGV2ZWxzIGNhbg0KPiBzaGFyZSBhIHByZWVtcHRpb24gZ3JvdXAuIFNo
-b3VsZCBYZW4gY2hlY2sgdGhlIGVmZmVjdGl2ZSBncm91cHM/DQo+IC0tLQ0KPiAgZG9jcy9taXNj
-L3hlbi1jb21tYW5kLWxpbmUucGFuZG9jIHwgMTYgKysrKysrKysrKysrKw0KPiAgeGVuL2FyY2gv
-YXJtL2dpYy5jICAgICAgICAgICAgICAgIHwgMzggKysrKysrKysrKysrKysrKysrKysrKysrKysr
-KysrKw0KPiAgeGVuL2FyY2gvYXJtL2luY2x1ZGUvYXNtL2dpYy5oICAgIHwgMjMgKysrKysrKysr
-KysrKy0tLS0tLQ0KPiAgeGVuL2FyY2gvYXJtL2lycS5jICAgICAgICAgICAgICAgIHwgMTQgKysr
-KysrKysrKystDQo+ICA0IGZpbGVzIGNoYW5nZWQsIDgzIGluc2VydGlvbnMoKyksIDggZGVsZXRp
-b25zKC0pDQo+DQo+IGRpZmYgLS1naXQgYS9kb2NzL21pc2MveGVuLWNvbW1hbmQtbGluZS5wYW5k
-b2MgYi9kb2NzL21pc2MveGVuLWNvbW1hbmQtbGluZS5wYW5kb2MNCj4gaW5kZXggYTZmMDg0NjNk
-MTc3Njg2Y2RkZDcxODQzN2IyOTAxMzI3M2JmMDQ2OC4uMGQyZmI1ZWY2Mzc5YTNkNWQ2Zjc4MTRj
-N2MzYjcyODYzZTJjNDgwMyAxMDA2NDQNCj4gLS0tIGEvZG9jcy9taXNjL3hlbi1jb21tYW5kLWxp
-bmUucGFuZG9jDQo+ICsrKyBiL2RvY3MvbWlzYy94ZW4tY29tbWFuZC1saW5lLnBhbmRvYw0KPiBA
-QCAtMTI4Myw2ICsxMjgzLDIyIEBAIGF2YWlsYWJsZSBvbiBJbnRlbCBQYW50aGVyIExha2UgYW5k
-IERpYW1vbmQgUmFwaWRzIENQVXMsIGFuZCBBTUQgWmVuNiBDUFVzLg0KPiAgRlJFRCBpcyBmdWxs
-eSBzdXBwb3J0ZWQgb24gQU1EIGhhcmR3YXJlLiAgT24gSW50ZWwgaGFyZHdhcmUgaXQgaXMgc3Rp
-bGwgdGVjaA0KPiAgcHJldmlldywgYW5kIGluIHBhcnRpY3VsYXIgbm90IHNlY3VyaXR5IHN1cHBv
-cnRlZC4NCj4NCj4gKyMjIyBnaWMtcHJpLWlycSwgZ2ljLXByaS1zZ2ksIGdpYy1wcmktaXBpIChh
-cm0pDQo+ICs+IGA9IDxpbnRlZ2VyPmANCj4gKw0KPiArPiBEZWZhdWx0OiBgZ2ljLXByaS1pcnE9
-NSBnaWMtcHJpLXNnaT01IGdpYy1wcmktaXBpPTZgDQo+ICsNCj4gK1NldCB0aGUgcGh5c2ljYWwg
-R0lDIHByaW9yaXR5IGZvciBvcmRpbmFyeSBJUlFzLCBkeW5hbWljYWxseSByZXF1ZXN0ZWQgU0dJ
-cw0KPiArYW5kIFhlbidzIGludGVybmFsIElQSXMsIHJlc3BlY3RpdmVseS4gT3JkaW5hcnkgSVJR
-cyBpbmNsdWRlIFhlbidzIHRpbWVyDQo+ICtQUElzLCBwaHlzaWNhbCBTUElzIHJvdXRlZCB0byBn
-dWVzdHMgYW5kIHBoeXNpY2FsIExQSXMuIENob29zZSBsZXZlbHMNCj4gK3RoYXQgbGV0IGludGVy
-bmFsIElQSXMgcHJlZW1wdCBvcmRpbmFyeSBJUlFzLg0KPiArDQo+ICtMZXZlbHMgMCAobG93ZXN0
-KSB0aHJvdWdoIDcgKGhpZ2hlc3QpIHByb2dyYW0gR0lDIHByaW9yaXRpZXMgZnJvbSBgMHhmMGAN
-Cj4gK3RvIGAweDgwYCwgaW4gc3RlcHMgb2YgYDB4MTBgLiBUaGUgR0lDIGRlbGl2ZXJzIGFuIGlu
-dGVycnVwdCBvbmx5DQo+ICtpZiBpdHMgcHJpb3JpdHkgaXMgaGlnaGVyIHRoYW4gdGhlIGVmZmVj
-dGl2ZSBwcmlvcml0eSBtYXNrLiBEZXBlbmRpbmcgb24NCj4gK3RoZSBpbXBsZW1lbnRlZCBwcmlv
-cml0eSBiaXRzLCB0aGUgbWFzayBjYW4gYmxvY2sgbGV2ZWwgMC4gVGhpcyBjYW4gc3RvcA0KPiAr
-WGVuJ3MgdGltZXIgaW50ZXJydXB0cyB3aGVuIGBnaWMtcHJpLWlycT0wYC4NCj4gKw0KPiAgIyMj
-IGdpYy10ZXN0IChhcm0pDQo+ICA+IGA9IDxib29sZWFuPmANCj4NCj4gZGlmZiAtLWdpdCBhL3hl
-bi9hcmNoL2FybS9naWMuYyBiL3hlbi9hcmNoL2FybS9naWMuYw0KPiBpbmRleCBjNGJkYTQzNWJk
-NjFmNjk2ZmYzMTcwZWQxZDllNWVjM2I0YTBmNWRlLi45OWRjNWViODI1NGQxMzQ1MmE0YWNhNzE3
-Y2Y3ODdlMGMwNzhiZmE0IDEwMDY0NA0KPiAtLS0gYS94ZW4vYXJjaC9hcm0vZ2ljLmMNCj4gKysr
-IGIveGVuL2FyY2gvYXJtL2dpYy5jDQo+IEBAIC0xNCw2ICsxNCw3IEBADQo+ICAjaW5jbHVkZSA8
-eGVuL2lycS5oPg0KPiAgI2luY2x1ZGUgPHhlbi9zY2hlZC5oPg0KPiAgI2luY2x1ZGUgPHhlbi9l
-cnJuby5oPg0KPiArI2luY2x1ZGUgPHhlbi9wYXJhbS5oPg0KPiAgI2luY2x1ZGUgPHhlbi9zb2Z0
-aXJxLmg+DQo+ICAjaW5jbHVkZSA8eGVuL2xpc3QuaD4NCj4gICNpbmNsdWRlIDx4ZW4vZGV2aWNl
-X3RyZWUuaD4NCj4gQEAgLTM1LDYgKzM2LDQzIEBAIERFRklORV9QRVJfQ1BVKHVpbnQ2NF90LCBs
-cl9tYXNrKTsNCj4NCj4gIGNvbnN0IHN0cnVjdCBnaWNfaHdfb3BlcmF0aW9ucyAqZ2ljX2h3X29w
-czsNCj4NCj4gKyNkZWZpbmUgR0lDX1BSSV9MRVZFTChsZXZlbCkgKEdJQ19QUklfTE9XRVNUIC0g
-KChsZXZlbCkgKiAweDEwVSkpDQo+ICsNCj4gK3Vuc2lnbmVkIGludCBfX3JvX2FmdGVyX2luaXQg
-Z2ljX3ByaV9pcnEgPSBHSUNfUFJJX0xFVkVMKDVVKTsNCj4gK3Vuc2lnbmVkIGludCBfX3JvX2Fm
-dGVyX2luaXQgZ2ljX3ByaV9zZ2kgPSBHSUNfUFJJX0xFVkVMKDVVKTsNCj4gK3Vuc2lnbmVkIGlu
-dCBfX3JvX2FmdGVyX2luaXQgZ2ljX3ByaV9pcGkgPSBHSUNfUFJJX0xFVkVMKDZVKTsNCj4gKw0K
-PiArc3RhdGljIGludCBfX2luaXQgcGFyc2VfZ2ljX3ByaShjb25zdCBjaGFyICpzLCB1bnNpZ25l
-ZCBpbnQgKnByaW9yaXR5KQ0KPiArew0KPiArICAgIGNvbnN0IGNoYXIgKmVuZDsNCj4gKyAgICB1
-bnNpZ25lZCBsb25nIGxldmVsID0gc2ltcGxlX3N0cnRvdWwocywgJmVuZCwgMCk7DQo+ICsNCj4g
-KyAgICBpZiAoIGVuZCA9PSBzIHx8ICplbmQgfHwgbGV2ZWwgPiA3ICkNCj4gKyAgICAgICAgcmV0
-dXJuIC1FSU5WQUw7DQo+ICsNCj4gKyAgICAqcHJpb3JpdHkgPSBHSUNfUFJJX0xFVkVMKCh1bnNp
-Z25lZCBpbnQpbGV2ZWwpOw0KPiArDQo+ICsgICAgcmV0dXJuIDA7DQo+ICt9DQo+ICsNCj4gK3N0
-YXRpYyBpbnQgX19pbml0IGNmX2NoZWNrIHBhcnNlX2dpY19wcmlfaXJxKGNvbnN0IGNoYXIgKnMp
-DQo+ICt7DQo+ICsgICAgcmV0dXJuIHBhcnNlX2dpY19wcmkocywgJmdpY19wcmlfaXJxKTsNCj4g
-K30NCj4gK2N1c3RvbV9wYXJhbSgiZ2ljLXByaS1pcnEiLCBwYXJzZV9naWNfcHJpX2lycSk7DQo+
-ICsNCj4gK3N0YXRpYyBpbnQgX19pbml0IGNmX2NoZWNrIHBhcnNlX2dpY19wcmlfc2dpKGNvbnN0
-IGNoYXIgKnMpDQo+ICt7DQo+ICsgICAgcmV0dXJuIHBhcnNlX2dpY19wcmkocywgJmdpY19wcmlf
-c2dpKTsNCj4gK30NCj4gK2N1c3RvbV9wYXJhbSgiZ2ljLXByaS1zZ2kiLCBwYXJzZV9naWNfcHJp
-X3NnaSk7DQo+ICsNCj4gK3N0YXRpYyBpbnQgX19pbml0IGNmX2NoZWNrIHBhcnNlX2dpY19wcmlf
-aXBpKGNvbnN0IGNoYXIgKnMpDQo+ICt7DQo+ICsgICAgcmV0dXJuIHBhcnNlX2dpY19wcmkocywg
-JmdpY19wcmlfaXBpKTsNCj4gK30NCj4gK2N1c3RvbV9wYXJhbSgiZ2ljLXByaS1pcGkiLCBwYXJz
-ZV9naWNfcHJpX2lwaSk7DQo+ICsNCj4gIHN0YXRpYyB2b2lkIF9faW5pdCBfX21heWJlX3VudXNl
-ZCBidWlsZF9hc3NlcnRpb25zKHZvaWQpDQo+ICB7DQo+ICAgICAgLyogQ2hlY2sgb3VyIGVudW0g
-Z2ljX3NnaSBvbmx5IGNvdmVycyBTR0lzICovDQo+IGRpZmYgLS1naXQgYS94ZW4vYXJjaC9hcm0v
-aW5jbHVkZS9hc20vZ2ljLmggYi94ZW4vYXJjaC9hcm0vaW5jbHVkZS9hc20vZ2ljLmgNCj4gaW5k
-ZXggN2NlYWU0OTc3NGJmMjllMWRlZGM2YzIyM2MzMGExNjI2NWI1MzI3NS4uMDg4M2Q1YzY2MTMz
-Y2QxOThmNjI4MWRjNmJiNDk2ODY5OGY2NDJmZiAxMDA2NDQNCj4gLS0tIGEveGVuL2FyY2gvYXJt
-L2luY2x1ZGUvYXNtL2dpYy5oDQo+ICsrKyBiL3hlbi9hcmNoL2FybS9pbmNsdWRlL2FzbS9naWMu
-aA0KPiBAQCAtMTUzLDcgKzE1Myw4IEBADQo+ICAgKiBHSUNDX0JQUiB0byAwIGJ1dCB3ZSBtdXN0
-IGV4cGVjdCB0aGF0IGl0IG1pZ2h0IGJlIDMuIFRoaXMgbWVhbnMgd2UNCj4gICAqIGNhbiByZWx5
-IG9uIHByZWVtcHRpb24gYmV0d2VlbiB0aGUgZm9sbG93aW5nIHJhbmdlczoNCj4gICAqIDB4ZjAu
-LjB4ZmYNCj4gLSAqIDB4ZTAuLjB4ZGYNCj4gKyAqIDB4ZTAuLjB4ZWYNCj4gKyAqIDB4ZDAuLjB4
-ZGYNCj4gICAqIDB4YzAuLjB4Y2YNCj4gICAqIDB4YjAuLjB4YmYNCj4gICAqIDB4YTAuLjB4YWYN
-Cj4gQEAgLTE2NSwxMyArMTY2LDcgQEANCj4gICAqIEEgR0lDIG11c3Qgc3VwcG9ydCBhIG1pbmlt
-dW0gb2YgMTYgcHJpb3JpdHkgbGV2ZWxzLg0KPiAgICovDQo+ICAjZGVmaW5lIEdJQ19QUklfTE9X
-RVNUICAgICAweGYwVQ0KPiAtI2RlZmluZSBHSUNfUFJJX0lSUSAgICAgICAgMHhhMFUNCj4gLSNk
-ZWZpbmUgR0lDX1BSSV9JUEkgICAgICAgIDB4OTBVIC8qIElQSXMgbXVzdCBwcmVlbXB0IG5vcm1h
-bCBpbnRlcnJ1cHRzICovDQo+ICAjZGVmaW5lIEdJQ19QUklfSElHSEVTVCAgICAweDgwVSAvKiBI
-aWdoZXIgcHJpb3JpdGllcyBiZWxvbmcgdG8gU2VjdXJlLVdvcmxkICovDQo+IC0jZGVmaW5lIEdJ
-Q19QUklfSVJRX0FMTCAgICAoKEdJQ19QUklfSVJRIDw8IDI0KSB8IChHSUNfUFJJX0lSUSA8PCAx
-NikgfFwNCj4gLSAgICAgICAgICAgICAgICAgICAgICAgICAgICAoR0lDX1BSSV9JUlEgPDwgOCkg
-fCBHSUNfUFJJX0lSUSkNCj4gLSNkZWZpbmUgR0lDX1BSSV9JUElfQUxMICAgICgoR0lDX1BSSV9J
-UEkgPDwgMjQpIHwgKEdJQ19QUklfSVBJIDw8IDE2KSB8XA0KPiAtICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgIChHSUNfUFJJX0lQSSA8PCA4KSB8IEdJQ19QUklfSVBJKQ0KPg0KPiAgI2RlZmlu
-ZSBHSUNfUFJJX1RPX0dVRVNUKHByaSkgKChwcmkpID4+IDMpIC8qIEdJQ0hfTFIgYW5kIEdJQ0hf
-Vk1DUiBvbmx5IHN1cHBvcnQNCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICA1IGJpdHMgZm9yIGd1ZXN0IGlycSBwcmlvcml0eSAqLw0KPiBAQCAtMTgwLDYg
-KzE3NSwyMCBAQA0KPiAgI2RlZmluZSBHSUNIX0xSX0FDVElWRSAgICAgICAgICAyDQo+DQo+ICAj
-aWZuZGVmIF9fQVNTRU1CTEVSX18NCj4gKw0KPiArZXh0ZXJuIHVuc2lnbmVkIGludCBnaWNfcHJp
-X2lycTsNCj4gK2V4dGVybiB1bnNpZ25lZCBpbnQgZ2ljX3ByaV9zZ2k7DQo+ICtleHRlcm4gdW5z
-aWduZWQgaW50IGdpY19wcmlfaXBpOw0KPiArDQo+ICsjZGVmaW5lIEdJQ19QUklfSVJRICAgICAg
-ICBnaWNfcHJpX2lycQ0KPiArI2RlZmluZSBHSUNfUFJJX1NHSSAgICAgICAgZ2ljX3ByaV9zZ2kN
-Cj4gKyNkZWZpbmUgR0lDX1BSSV9JUEkgICAgICAgIGdpY19wcmlfaXBpDQo+ICsNCj4gKyNkZWZp
-bmUgR0lDX1BSSV9JUlFfQUxMICAgICgoR0lDX1BSSV9JUlEgPDwgMjQpIHwgKEdJQ19QUklfSVJR
-IDw8IDE2KSB8XA0KPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgIChHSUNfUFJJX0lSUSA8
-PCA4KSB8IEdJQ19QUklfSVJRKQ0KPiArI2RlZmluZSBHSUNfUFJJX0lQSV9BTEwgICAgKChHSUNf
-UFJJX0lQSSA8PCAyNCkgfCAoR0lDX1BSSV9JUEkgPDwgMTYpIHxcDQo+ICsgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgKEdJQ19QUklfSVBJIDw8IDgpIHwgR0lDX1BSSV9JUEkpDQo+ICsNCj4g
-ICNpbmNsdWRlIDx4ZW4vZGV2aWNlX3RyZWUuaD4NCj4gICNpbmNsdWRlIDx4ZW4vaXJxLmg+DQo+
-DQo+IGRpZmYgLS1naXQgYS94ZW4vYXJjaC9hcm0vaXJxLmMgYi94ZW4vYXJjaC9hcm0vaXJxLmMN
-Cj4gaW5kZXggOGQzNTE3ZTc2MTYyMWM0OTMwYzk0NDBlYmQwNjA3NjJiODM2OWU0ZS4uMjlmMjEy
-MjRmZmRkZTYyMDMwN2U0ZjU4ZmQ3ZGQyNDdkOTc1YmE4MiAxMDA2NDQNCj4gLS0tIGEveGVuL2Fy
-Y2gvYXJtL2lycS5jDQo+ICsrKyBiL3hlbi9hcmNoL2FybS9pcnEuYw0KPiBAQCAtNDUzLDcgKzQ1
-MywxOSBAQCBpbnQgc2V0dXBfaXJxKHVuc2lnbmVkIGludCBpcnEsIHVuc2lnbmVkIGludCBpcnFm
-bGFncywgc3RydWN0IGlycWFjdGlvbiAqbmV3KQ0KPiAgICAgIC8qIEZpcnN0IHRpbWUgdGhlIElS
-USBpcyBzZXR1cCAqLw0KPiAgICAgIGlmICggZGlzYWJsZWQgKQ0KPiAgICAgIHsNCj4gLSAgICAg
-ICAgZ2ljX3JvdXRlX2lycV90b194ZW4oZGVzYywgR0lDX1BSSV9JUlEpOw0KPiArICAgICAgICB1
-bnNpZ25lZCBpbnQgcHJpbyA9IEdJQ19QUklfSVJROw0KPiArDQo+ICsgICAgICAgIGlmICggZGVz
-Yy0+aXJxID49IEdJQ19TR0lfU1RBVElDX01BWCAmJiBkZXNjLT5pcnEgPCBOUl9HSUNfU0dJICkN
-Cj4gKyAgICAgICAgew0KPiArICAgICAgICAgICAgcHJpbyA9IEdJQ19QUklfU0dJOw0KPiArDQo+
-ICsgICAgICAgICAgICBpZiAoIHByaW8gPD0gR0lDX1BSSV9JUEkgKQ0KPiArICAgICAgICAgICAg
-ICAgIHByaW50a19vbmNlKFhFTkxPR19XQVJOSU5HDQo+ICsgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIlNHSSAldSBwcmlvcml0eSAlI3ggYXQgb3IgYWJvdmUgSVBJICUjeFxuIiwNCj4gKyAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBkZXNjLT5pcnEsIHByaW8sIEdJQ19QUklfSVBJKTsN
-Cj4gKyAgICAgICAgfQ0KPiArDQo+ICsgICAgICAgIGdpY19yb3V0ZV9pcnFfdG9feGVuKGRlc2Ms
-IHByaW8pOw0KPiAgICAgICAgICAvKiBJdCdzIGZpbmUgdG8gdXNlIHNtcF9wcm9jZXNzb3JfaWQo
-KSBiZWNhdXNlOg0KPiAgICAgICAgICAgKiBGb3IgU0dJIGFuZCBQUEk6IGlycV9kZXNjIGlzIGJh
-bmtlZA0KPiAgICAgICAgICAgKiBGb3IgU1BJOiB3ZSBkb24ndCBjYXJlIGZvciBub3cgd2hpY2gg
-Q1BVIHdpbGwgcmVjZWl2ZSB0aGUNCg0KLS0NCldCUiwgVm9sb2R5bXlyDQo=
+Hello!
+
+This is the v2 of the RFC introducing Linux's Ftrace-like dynamic tracer
+using livepatch. Thanks for all the feedbacks on v1.
+https://lore.kernel.org/xen-devel/20261023044809.162759-1-takakura@valinux.co.jp/
+
+They are mostly the same as v1, but I changed the ordering of the commits
+to make the common tracing code comes before arch/tracer-specific code.
+
+Here are some of the updates based on the feedback from v1:
+
+- Reorganized the CONFIG dependency.
+  V1 had arch-dependent CONFIGs which users need to select depending on
+  their architecuture before selecting CONFIG_LIVEPATCH_TRACER.
+  Now, there is only CONFIG_LIVEPATCH_TRACER which user need to select.
+  The arch-dependent part is abstracted by HAS_PATCHABLE_FUNCTION_ENTRY.
+
+- Added a minimal compiler version requirement
+  Compiler version check is added bacause of the gcc's bug on the ordering
+  of inserted NOPs with respect to ENDBR instructions. The minimal available
+  version is GCC >= 11, which version contains the fix against the bug.
+  https://gcc.gnu.org/bugzilla/show_bug.cgi?id=93492
+
+- Added a new Hypfs file "filter_status"
+  It was added to provide users with a means to track the status of livepatch
+  which runs asynchronounsly. For example, the scheduling request for reverting
+  succeeds but the later actual attempt could fail.
+  In such case, the user will see the failure reported:
+  
+  $ xenhypfs cat /tracing/filter_status
+  Function                                 | status     | rc
+  -----------------------------------------+------------+----
+  xen_extra_version                        | APPLIED    | -16
+  
+  The format follows the regular livepatch's report:
+  https://xenbits.xen.org/docs/4.22-testing/misc/livepatch.html#xen_sysctl_livepatch_get-1
+
+
+Below are some of the major technical fixes from v1:
+
+- Added additional check when uploading/applying tracer payloads. It expects the exact NOP
+  sequence when uploading/applying. And saves the original instruction when applying, and
+  when reverting, it checks if the installed branch instruction still remains and restores
+  the saved instructions.
+- Added synchronization on tracer managing operations(e.g. stopping callbacks, removing tracers)
+  using rcu read-lock, namely rcu_payload_lock.
+- Added a means for tracers to read their recordings stably. Tracers are provided with ->enter
+  (and ->exit)callbacks for capturing a snapshot of their recordings. Tracers can use the snapshot
+  for keeping the subsequent ->get_trace_size and ->print_trace calls consistent.
+- Filter out the init functions from tracable functions by checking is_active_kernel_text().
+- Prepare x86 trampoline in C using compiler attributes(no_caller_saved_registers, force_align_arg_pointer).
+
+Below are misc clean-ups:
+
+- Use dashes instead of underscores for the file names.
+- Remove xen_ prefixes from function names.
+- Fix the MC3A2.R1.1 which was reported by the earlier Andrew's test.
+https://gitlab.com/xen-project/hardware/xen-staging/-/pipelines/3000384733
+
+Note I still have't run the Gitlab CI test. Please see Matrix :)
+
+# Implementation
+
+The implementation follows Linux ftrace's approach of reserving
+function entries that can be later patched for tracing at runtime.
+Those entries get patched with a branch instruction to a trampoline,
+which preserves registers before calling function callbacks.
+
+Livepatch is used for patching those reserved function entries.
+Since Livepatch operates on struct payload, it prepares a dedicated
+payload which can be used by tracers for requesting livepatch of the
+target function. Please see patch 2 for the detail.
+
+New tracers can be added by defining a struct tracer and registering it
+during Xen initialization. Optional callbacks are for managing the tracer's
+states and recordings through the HypFS interface under /tracing.
+Tracers can register a callback for tracing by implementing their ->init.
+Please see patch 5 for the example implementation.
+
+# Configuration
+
+Users need to enable LIVEPATCH_TRACER to use the livepatch tracer.
+It requires LIVEPATCH, HYPFS, and selects PATCHABLE_FUNCTION_ENTRY.
+
+```
+CONFIG_LIVEPATCH_TRACER=y
+```
+
+PATCHABLE_FUNCTION_ENTRY is the config which inserts NOPs at the function
+entries and prepares the livepatch code for tracing.
+
+# Usage
+
+The interface is exposed under HypFS /tracing directory.
+It mostly follows the naming and usage of Linux ftrace:
+https://www.kernel.org/doc/html/latest/trace/ftrace.html#the-file-system
+
+```
+available_tracers     List registered tracers.
+current_tracer        Read or select the active tracer.
+available_functions   List functions available for tracing.
+set_function_filter   Read, select, or clear the target function.
+tracing_on            Enable or disable recording.
+trace                 Read or clear recorded output.
+filter_status         Show the status of the latest livepatch attempt.
+```
+
+## Example
+
+// List the tracable functions.
+xenhypfs cat /tracing/available_functions
+
+// List the available tracers. Currently "nop" and "function" tracers are available.
+xenhypfs cat /tracing/available_tracers
+
+// Select the function to trace.
+xenhypfs write /tracing/set_function_filter xen_extra_version
+
+// Select the tracer.
+xenhypfs write /tracing/current_tracer function
+
+// Check the livepatch status. It should be showing status=APPLIED, rc=0.
+xenhypfs cat /tracing/filter_status
+
+// Record calls to the selected function.
+xenhypfs write /tracing/tracing_on 1
+
+// Call xen_extra_version().
+cat /sys/hypervisor/version/extra
+
+// Stop recording and read the output.
+xenhypfs write /tracing/tracing_on 0
+xenhypfs cat /tracing/trace
+
+// Reset.
+xenhypfs write /tracing/set_function_filter ""
+xenhypfs write /tracing/current_tracer nop
+xenhypfs write /tracing/trace ""
+
+Sincerely,
+Ryo Takakura
+
+Ryo Takakura (5):
+  xen: livepatch: enable attaching callbacks
+  xen/tracing: prepare a livepatch payload and its controlling interface
+  xen/arm64: livepatch: Enable livepatch tracer
+  xen/x86: livepatch: Enable livepatch tracer
+  xen/tracing: Add a function tracer
+
+ xen/Kconfig                           |  11 +
+ xen/arch/arm/Kconfig                  |   1 +
+ xen/arch/arm/arch.mk                  |   3 +
+ xen/arch/arm/arm64/Makefile           |   1 +
+ xen/arch/arm/arm64/insn.c             |   5 +
+ xen/arch/arm/arm64/livepatch-asm.S    |  68 ++
+ xen/arch/arm/arm64/livepatch.c        |  79 +++
+ xen/arch/arm/include/asm/arm64/insn.h |   1 +
+ xen/arch/arm/xen.lds.S                |   5 +
+ xen/arch/x86/Kconfig                  |   1 +
+ xen/arch/x86/arch.mk                  |   3 +
+ xen/arch/x86/livepatch.c              | 118 ++++
+ xen/arch/x86/xen.lds.S                |   5 +
+ xen/common/Kconfig                    |  25 +
+ xen/common/Makefile                   |   6 +
+ xen/common/function-trace.c           | 361 +++++++++++
+ xen/common/hypfs-trace.c              | 873 ++++++++++++++++++++++++++
+ xen/common/livepatch.c                | 269 +++++++-
+ xen/include/xen/hypfs-trace.h         |  55 ++
+ xen/include/xen/livepatch.h           |  20 +
+ xen/include/xen/livepatch_payload.h   |   7 +-
+ 21 files changed, 1910 insertions(+), 7 deletions(-)
+ create mode 100644 xen/arch/arm/arm64/livepatch-asm.S
+ create mode 100644 xen/common/function-trace.c
+ create mode 100644 xen/common/hypfs-trace.c
+ create mode 100644 xen/include/xen/hypfs-trace.h
+
+-- 
+2.34.1
+
 
