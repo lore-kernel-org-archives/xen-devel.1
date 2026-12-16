@@ -2,45 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B504606A320
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD65606A320
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iZgqB5Ah
-Received: from list by lists.xenproject.org with outflank-mailman.1534984.1716099 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnD6KpgB
+Received: from list by lists.xenproject.org with outflank-mailman.1534989.1716108 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdtse-0007lM-9m; Wed, 16 Dec 2026 18:37:36 +0000
+	id 1xdtuG-00008y-Id; Wed, 16 Dec 2026 18:39:16 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1534984.1716099; Wed, 16 Dec 2026 18:37:36 +0000
+Received: by outflank-mailman (output) from mailman id 1534989.1716108; Wed, 16 Dec 2026 18:39:16 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdtse-0007lF-71; Wed, 16 Dec 2026 18:37:36 +0000
-Received: by outflank-mailman (input) for mailman id 1534984;
- Wed, 16 Dec 2026 18:37:34 +0000
+	id 1xdtuG-00008r-Fy; Wed, 16 Dec 2026 18:39:16 +0000
+Received: by outflank-mailman (input) for mailman id 1534989;
+ Wed, 16 Dec 2026 18:39:14 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <dave.hansen@intel.com>) id 1xdtsc-0007l9-In
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 18:37:34 +0000
+ (envelope-from <dave.hansen@intel.com>) id 1xdtuE-00008i-UF
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 18:39:14 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdtsb-004Y72-Vp
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 19:37:33 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xdtuE-00FYmb-71
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 19:39:14 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <dave.hansen@intel.com>)
- id 6b22da67-2eae-0a2a0a5409dd-0a2a4502986a-2
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 19:37:33 +0100
+ id 6b22da98-e002-0a2a0a5209dd-0a2a4506d688-44
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 19:39:13 +0100
 Received: from [198.175.65.18] (helo=mgamail.intel.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <dave.hansen@intel.com>)
- id 6b22da6b-4900-0a2a45020019-c6af41126f23-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 19:37:32 +0100
+ id 6b22dacf-195a-0a2a45060019-c6af41126fd9-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 19:39:13 +0100
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 10:37:30 -0800
+ 16 Dec 2026 10:39:11 -0800
 Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75])
  ([10.125.110.75])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 10:37:29 -0800
+ 16 Dec 2026 10:39:04 -0800
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,34 +52,34 @@ Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=Intel header.d=intel.com header.i="@intel.com" header.h="Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:In-Reply-To:Content-Transfer-Encoding"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797446253; x=1828982253;
+  t=1797446353; x=1828982353;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=9d7JEZ51Uz5dY3eDWzN2h4k3n+K4bwGSrsOnnVN0zic=;
-  b=iZgqB5AhXNnMeIbc0GWqiDPtC4QAoqfpWy6SvqD7fqbfGG5Io4nIqKJX
-   gdxNY65QnO30zFKB1+9fMRGBtfrd/tdoWNoYP9uUEyij4pCRdF4J4hmSz
-   YG/j1rc3sXOfVjY2fX00FNhgtxvBrQUVF29fy5mhv6n9Bgl9VZxkyKWYw
-   OwlxX7TapxZXcHfjwOEsuzgcVw1NUkAx/jG+d+NEzHZrB5+NkyT/NH66i
-   +MRJ6h21mkbqsrGyv7h6q2gkmpUKHS+gMtyt5u24hAmLXw0DUqOtcVc0T
-   mF6Hk0mIxuGSqQwVx1kXRls+dbYZSNWuBpbsIH2Y1z1KX6IpwkvPGyIY4
-   g==;
-X-CSE-ConnectionGUID: lzXIL0XAT+ST23nUIgSdSg==
-X-CSE-MsgGUID: WLlzKkpuRkW0dD3PAkbWZw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6571043"
+  bh=qnp/y1VrcQ1c4Q+tSjEpMkKNEYT3DbSs4IbyooY/Vlw=;
+  b=PnD6KpgBLBr/4kRDEAZ/7lLsPygZw0lvVqykLDgoqbKmFqKjd7cW0Mm3
+   mkHrtflK5ydU1i8n5qw0bNRKavj5yZemnirwi6m/VU7t18Wk9MBEVOyvu
+   Pk229r/ne6rb40A1w2F8Udjqc5gFK4AJj0SvlnFtnsgUvwK8eaWIGOpX/
+   Mky/v37yZaGyrg1c1RKmJPWetWoJks+AIGRZ0kEvdOKEfCZdCfv3GgK8S
+   PjKM44xGACK0HREPvw+C0NQ9JEfDvrjA1lIbfg97KLLyQEGjIaWk3bh2G
+   aTmCK9JU+7wod6c0k5cCkbbMTHLI7pemQgS+Vjicy1d5ijUztFYPWZRaw
+   A==;
+X-CSE-ConnectionGUID: 20EQCAN6R9u/ARyMASFF+w==
+X-CSE-MsgGUID: H33Kyl9GQoKjXd5zcjpBfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6571224"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6571043"
-X-CSE-ConnectionGUID: utvnOo9/SVeZGFW7smdTGg==
-X-CSE-MsgGUID: 3tXAH+M/QHGFFG31S1CfHg==
+   d="scan'208";a="6571224"
+X-CSE-ConnectionGUID: VJ9w5zFSSjqTo+gKTAaHTQ==
+X-CSE-MsgGUID: keG7Jx1LSt61EzgSgv+nDA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17490601"
-Message-ID: <ac8af8bf-7106-4bb6-9fda-9396c382fbc3@intel.com>
-Date: Wed, 16 Dec 2026 10:37:25 -0800
+   d="scan'208";a="17491233"
+Message-ID: <bba6a9d5-55ee-4511-9eb5-25184d896f31@intel.com>
+Date: Wed, 16 Dec 2026 10:38:59 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 01/51] x86/apic: Provide helpers to set local APIC
- timer frequency in hz and khz
+Subject: Re: [PATCH v6 02/51] x86/apic: Add CONFIG_X86_LOCAL_APIC=n stubs for
+ APIC timer frequency APIs
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
  Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
@@ -105,7 +105,7 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
  David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
  Thomas Gleixner <tglx@linutronix.de>
 References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-2-seanjc@google.com>
+ <20260806233609.212337-3-seanjc@google.com>
 From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
 Autocrypt: addr=dave.hansen@intel.com; keydata=
@@ -151,12 +151,12 @@ Autocrypt: addr=dave.hansen@intel.com; keydata=
  MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
  hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
  vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
-In-Reply-To: <20260806233609.212337-2-seanjc@google.com>
+In-Reply-To: <20260806233609.212337-3-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-720697/1797446253-F27956C6-486BDD42/0/0
+X-purgate-ID: tlsNG-16d1c6/1797446353-F7ACA77B-5554C539/0/0
 X-purgate-type: clean
-X-purgate-size: 1142
+X-purgate-size: 394
 X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
@@ -166,24 +166,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 8/6/26 16:35, Sean Christopherson wrote:
-> Add and use APIs to set the local APIC timer period (given a frequency)
-> instead of open coding the subtle HZ math in all external callers, and
-> make lapic_timer_period local to apic.c.  Provide APIs to specify the
-> frequency in both hertz and kilohertz so that Hyper-V and VMware code
-> aren't forced to lose precision.
+> Add stubs for the apic_set_timer_frequency_{,k}hz() APIs when the kernel is
+> built without support for a local APIC, and drop #ifdefs in callers that
+> don't need to check CONFIG_X86_LOCAL_APIC for other reasons.
 > 
-> Opportunistically take the frequency as a u64 to harden against the
-> possibility that the frequency (in Khz) is greater than 4294967, i.e. if
-> the APIC timer runs at ~4.29 GHz.  As pointed out by Sashiko,
-> 4294968 * 1000 == 0x1_000002c0, and thus a Khz period of 4294968 would
-> silently overflow the 32-bit unsigned integer used by most callers.
-> 
-> Print out who set the period to maintain equivalent Hyper-V and VMware
-> functionality, and in general to make it easier to triage/debug issues.
+> No functional change intended.
 
-Yeah, wrapping up the div_u64() seems sane to me. I can see plenty of
-ways this could go wrong. Also, I guess if someone uses the _hz vs. _khz
-variant wrongly they'll find out pretty quickly.
+I love me some #ifdef removals.
 
 Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
+
 
