@@ -2,49 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D980D606A32C
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:25:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5437606A324
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:50:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=sB5EMLb7
-Received: from list by lists.xenproject.org with outflank-mailman.1534766.1716018 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=nP8q7Zbk
+Received: from list by lists.xenproject.org with outflank-mailman.1534818.1716047 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdrp8-0006Da-BE; Wed, 16 Dec 2026 16:25:50 +0000
+	id 1xdsCs-0003nv-9s; Wed, 16 Dec 2026 16:50:22 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1534766.1716018; Wed, 16 Dec 2026 16:25:50 +0000
+Received: by outflank-mailman (output) from mailman id 1534818.1716047; Wed, 16 Dec 2026 16:50:22 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdrp8-0006DT-8Y; Wed, 16 Dec 2026 16:25:50 +0000
-Received: by outflank-mailman (input) for mailman id 1534766;
- Wed, 16 Dec 2026 16:25:49 +0000
+	id 1xdsCs-0003no-76; Wed, 16 Dec 2026 16:50:22 +0000
+Received: by outflank-mailman (input) for mailman id 1534818;
+ Wed, 16 Dec 2026 16:50:20 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27fac94c800072f0@swg.vates.tech>)
- id 1xdrp7-0006DN-48
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 16:25:49 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xdsCq-0003l2-Je
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 16:50:20 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdrp6-00FEdR-HH
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 17:25:48 +0100
-Received: from [10.42.69.12] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27fac94c800072f0@swg.vates.tech>)
- id 6b22bb82-8faa-0a2a0a5109dd-0a2a450cd4e4-26
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:25:48 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27fac94c800072f0@swg.vates.tech>)
- id 6b22bb8c-f479-0a2a450c0019-b9ff1c22ab03-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:25:48 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a27fac94c800072f0.006 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Wed, 16 Dec 2026 16:25:46 +0000
-Received: from [100.68.94.6] (areims-651-1-80-194.w90-18.abo.wanadoo.fr
- [90.18.187.194]) (Authenticated sender: baptiste.le-duc)
- by mail2.vates.fr (Postfix) with ESMTPSA id 91C019201DA;
- Wed, 16 Dec 2026 16:25:45 +0000 (UTC)
+ id 1xdsCq-00FJB3-0U
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 17:50:20 +0100
+Received: from [10.42.69.10] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <xen-devel@bernhard.kaindl.dev>)
+ id 6b22c13d-8faa-0a2a0a5109dd-0a2a450aab18-38
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:50:19 +0100
+Received: from [213.182.54.11] (helo=mailo.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <xen-devel@bernhard.kaindl.dev>)
+ id 6b22be3e-f2d2-0a2a450a0019-d5b6360ba1d0-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:37:19 +0100
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
+ via ip-206.mailobj.net [213.182.55.206]
+ Wed, 16 Dec 2026 16:58:19 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,162 +45,190 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=UoPD6d6QF4sm+m0DouYr3IpOQ37+AMZbelZqhisRd+E=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
- b=sB5EMLb7gHc1wnNoxJjuGfifSomQubICkjLm+8zTzaB7zY2+wI9jJUYQn5MXkUtfw9l5ckfaU
- atdE5/Cgpu6Z5YOWVYUm2XldVz/cxU7JVz+nA1XckcoI5Ip4Hdc//qxe7tSs62AGdGowwR1YeFR
- gN3SLVRw2XuvV1LTtXlnicyZh0J3fnHJgRKVXQRbzwGIZ9RhfCQcm40o9py1E58jNNaRWXS8Zx0
- sAGS6xv8ZcKqpawFgcfqusnxalCfwoJagM8jarUngHltP7mVCkXOwAUhHYEHmR7p/ZWniM2DmlO
- aKK4d5uj6FYKDcg7wBWvGIL6D3WwawBdGkaKe9deRSDA==
-X-Zone-Loop: d8ac52b9a550711a8f12bf2e0bc2e151cd30aff846b0
-x-campaign-type: default
-x-transaction-id: 4506a5ac-12c2-418c-8d9e-adf16de40646
-x-swg-uid: 01-f3f3187e-e369-4e1c-9464-2adf3c7fc232
-X-Mailer: Sweego
-Message-ID:
- <1797438346.8631fc262581453bbf619ec5b2062170.1a27fac94c800072f0@vates.tech>
-x-swg-bid: 1797438346.8631fc262581453bbf619ec5b2062170.1a27fac94c800072f0
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mailo header.d=bernhard.kaindl.dev header.i="@bernhard.kaindl.dev" header.h="X-EA-Auth:From:Subject:Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bernhard.kaindl.dev;
+	s=mailo; t=1797436734;
+	bh=pVUbbBhysF2CtrPr7a95a+Xj29JLBNH/uL7bm9FspXY=;
+	h=X-EA-Auth:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:X-Mailer;
+	b=nP8q7ZbksiBuw1yFgKerWLSRaKk16O5KfQ9oppHEQTf0gVbs13m0lku6iYDWUesjV
+	 9ZDWbloK5HkYduFfeJ1rvudzAHoY7XlQYlBFehD7W+SbHVVOhDDORY9FA/7Yb65TfM
+	 fQ8Ti2oUVEyuNfmrWXkBSrz5Bk7ItmxYYI9ILiUY=
+X-EA-Auth: 7qgpSGbyur/jfEwXBco7DCMOFgBj6rdRH+4fBqwkaWsxs09cljr8MCrnXByFRx5l0CPzs79gLN/dyLYJvkDorOqnn+7VaxE+JLiXNysBt+vdPz3Kqx7V8g==
+From: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+Subject: [PATCH 0/8] docs: Update the Sphinx docs site and add the NUMA
+ claims v8 design
+Date: Wed, 16 Dec 2026 16:58:03 +0100
+Message-Id: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 29/42] xen/riscv: wake up a descheduled vCPU on a
- guest external interrupt
-From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-Cc: xen-devel@lists.xenproject.org, 
- Romain Caritey <Romain.Caritey@microchip.com>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
- Connor Davis <connojdavis@gmail.com>, 
- Andrew Cooper <andrew.cooper3@citrix.com>, 
+X-B4-Tracking: v=1; b=H4sIAAy1ImsC/yXMQQqDQAxA0atI1g2YcRDrVaQLJ6Y1pVWZqAji3
+ Z3a5Vv8v4NJVDGosx2irGo6Dgl0y4D7dngJapcMLnclOSLkT6tfw25kw7XC/B68D74oiQVSNEV
+ 56nYNm8fftoS38Py7wHGcck4nknIAAAA=
+X-Change-ID: 20261211-claims-docs-v8-09b44b4361ce
+To: xen-devel@lists.xenproject.org
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>, 
  Anthony PERARD <anthony.perard@vates.tech>, 
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
  Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
  Julien Grall <julien@xen.org>, 
  =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
- Stefano Stabellini <sstabellini@kernel.org>
-In-Reply-To: <bc6e8e3c575a23b8e13f55b8f83bf3f8904b0833.1794562488.git.oleksii.kurochko@gmail.com>
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <bc6e8e3c575a23b8e13f55b8f83bf3f8904b0833.1794562488.git.oleksii.kurochko@gmail.com>
-Date: Wed, 16 Dec 2026 17:25:37 +0100
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797438340; l=3567;
- i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
- bh=X+GzST/kHM6MHb39x5MKE6uscocUEBlthNp2rqK+qgI=;
- b=L+TRBCZaHyuepaWr4jM7DzC8WmQhFA3oQwSSIV/k54afgDB6tfhwceava6Hl717xIVyJ7dr5W
- PqvFYjQOBOdAQ8DAgGJ5f9Xyu3ZF43QhJqLyrhK3WMWW0Ya0Ny89j4F
-X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
- pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797438345822
-X-purgate-ID: tlsNG-d25034/1797438348-51936A5B-77766097/0/0
+ Stefano Stabellini <sstabellini@kernel.org>, 
+ "Daniel P. Smith" <dpsmith@apertussolutions.com>, 
+ Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>, 
+ Bernhard Kaindl <bernhard.kaindl@citrix.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436697; l=7366;
+ i=xen-devel@bernhard.kaindl.dev; s=20261024; h=from:subject:message-id;
+ bh=klPSQegOEWlgaFURyfdtNsVY+NkbSqXEk2q4dRRoE5Y=;
+ b=KGZFFBf1Vy7qu5mqAVVojjgmiI3Ebygezh6IwHu9QqGQCBRjnMWPC5rz9vJphWxMmsH5GEK6P
+ Tndwr1HZiM/AFjHOkXnG3x+8tJCgXKBshAiDD7NtHW2T3dGqk/pvswA
+X-Developer-Key: i=xen-devel@bernhard.kaindl.dev; a=ed25519;
+ pk=oIjnI/us0Uh5d/WP18V5IQq/FrLPUp+W0JAhJ9QCQIs=
+X-purgate-ID: tlsNG-4011c0/1797439039-53AD4CFC-FC14DAFF/0/0
 X-purgate-type: clean
-X-purgate-size: 3567
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 7370
+X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,NUMERIC_HTTP_ADDR,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT,WEIRD_PORT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> [ ... 142 lines skipped ... ]
-> +void hgei_interrupt(void)
-> +{
-> +    unsigned long hgei_mask, flags;
-> +    struct vgein_ctrl *vgein = &this_cpu(vgein);
-> +
-> +    hgei_mask = csr_read(CSR_HGEIP);
-> +    hgei_mask &= csr_read(CSR_HGEIE);
-> +
-> +    csr_clear(CSR_HGEIE, hgei_mask);
+The submitted NUMA claims patches were originally developed at Citrix,
+and as I'll be leaving Citrix, my Citrix email is in the "From" body line.
+while my new <xen-devel@bernhard.kaindl.dev> is the sender to reply-to.
 
-Nit: here we are acking the interrupt, right? Could we have a small
-comment like:
+Anyone is encouraged to continue the NUMA claims series in case I don't
+respond to mail for some reason. NUMA is likewise important for Vates,
+and Baptiste Le Duc also offered to pick up the NUMA claims series:
+https://lore.kernel.org/xen-devel/LV3PR03MB77078CDF9C9EC6B9EB74D219874D2@LV3PR03MB7707.namprd03.prod.outlook.com/
 
-    /* Ack the interrupt */
+This series is a follow-up to the NUMA claims v8 submitted 15 days ago
+on 1st December:
+https://lore.kernel.org/xen-devel/20261201-claims-main-v8-v8-0-d0e0d1630cc1@citrix.com/
 
-> [ ... 29 lines skipped ... ]
->  static void csrs_ctxt_switch_from(struct vcpu *p)
->  {
->      /*
-> -     * hedeleg, hideleg, henvcfg, hcounteren, htimedelta and hstateen0 aren't
-> -     * saved: neither the guest nor Xen changes them other than by
-> +     * hedeleg, hideleg, hie, henvcfg, hcounteren, htimedelta and hstateen0
-> +     * aren't saved: neither the guest nor Xen changes them other than by
->       * csrs_ctxt_switch_to() writing them from v->arch.*, which is left
-> -     * unchanged after vcpu_csr_init().
-> +     * unchanged after vcpu_csr_init(). The exception are the VS-level bits
+This series provides the corresponding design documentation. It:
 
-Nit: s/exception/exceptions
+- fixes problems in the document structure of the Sphinx docs site,
+- creates a table of contents for design documents,
+- adds support for sphinx-autobuild, which uses inotify to watch for
+  changes, builds them, hosts a localhost URL and makes a web browser
+  that opened that localhost URL reload that URL after each change,
+  which is an immense time saver when working on the Sphinx docs, and
+- adds the NUMA claims design.
 
-> [ ... 16 lines skipped ... ]
->      csr_write(CSR_VSSTATUS, n->arch.vsstatus);
-> +    /*
-> +     * Has to come after hideleg and hie: the bits of vsie delegated by
-> +     * hideleg alias the VS-level bits of hie, which n->arch.hie has clear.
+It also modernizes the site using the current state-of-the-art PyData
+theme with support for dark/light modes (manual and system-defined)
+and a documentation branch selector that lets you switch branches
+for different Xen versions or different patch submissions.
 
-Nit: I don't think "which n->arch.hie has clear" is a real argument in
-that case. In fact, even if hie didn't have these bits cleared, it would
-have overwritten the bits of hie.
+The changes in this series can be reviewed on this readthedocs branch:
+https://xen.kaindl.dev/claims-docs-v8/hypervisor-guide
 
-> [ ... 20 lines skipped ... ]
-> +void cf_check imsic_ctxt_switch_from(struct vcpu *p)
-> +{
-> +    struct vimsic_state *imsic_state = p->arch.vimsic_state;
-> +    unsigned long flags;
-> +
-> +    /*
-> +     * A vCPU using the s/w IMSIC VS-file (guest_file_id == 0) has no h/w
-> +     * VS-file bound to a physical CPU, so there is nothing to observe.
-> +     */
-> +    if ( !vcpu_guest_file_id(p) )
-> +        return;
-> +
-> +    read_lock_irqsave(&imsic_state->vsfile_lock, flags);
-> +
-> +    /*
-> +     * The file may still belong to another pCPU. Its bit in this pCPU's
-> +     * HGEIE would name a file of this pCPU, so leave HGEIE alone.
-> +     */
+The NUMA claims design document at the end of the series documents the
+design of the per-node NUMA claims v8 series submitted on 1st Dec:
+https://lore.kernel.org/xen-devel/20261201-claims-main-v8-v8-0-d0e0d1630cc1@citrix.com/T/#t
 
-I have trouble understanding "still", and more generally the comment
-here. This function is called for p (i.e. the previous vCPU), right?
-If so, p has just run on this pCPU, so how can its file already belong
-to another one?
+You'll find it in Hypervisor Guide -> Design Documents -> Memory Claims:
+https://xen.kaindl.dev/claims-docs-v8/designs/claims/
 
-Moreover, in the commit message you only described the switched-in case: 
-> A vCPU can be switched in on a pCPU before
-> its file has been moved there
-without telling about this case you are trying to avoid.
+The Sphinx site can be built and viewed locally with autobuild like so:
 
-> [ ... 25 lines skipped ... ]
-> +void cf_check imsic_ctxt_switch_to(struct vcpu *n)
-> +{
-> +    struct vimsic_state *imsic_state = n->arch.vimsic_state;
-> +    unsigned long flags;
-> +
-> +    /* A s/w VS-file is never observed through HGEIP. */
-> +    if ( !vcpu_guest_file_id(n) )
-> +        return;
-> +
-> +    /*
-> +     * The vCPU is about to run, so hstatus.VGEIN delivers the VS-file's
-> +     * interrupts to it directly and there is nothing left for Xen to observe.
-> +     *
-> +     * The file may still belong to another pCPU. Its bit in this pCPU's
-> +     * HGEIE would name a file of this pCPU, so leave HGEIE alone.
-> +     */
+git pull git@gitlab.com:bernhardkaindl/xen.git claims-docs-v8
+make -C docs/ sphinx-autobuild, then xdg-open http://127.0.0.1:8000
 
-Nit: here it would be worth using the same wording as the one in the commit
-message, like:
+Assisted-by: Copilot:claude-sonnet, Copilot:claude-haiku # updates for v8, review
+Signed-off-by: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+---
+Bernhard Kaindl (8):
+      docs: Include Markdown design docs in the Sphinx doc site
+      docs: Add autobuild and support selecting the theme
+      docs: Show the Xen Project logo in the sidebar
+      docs: Switch to the PyData theme with light and dark mode
+      docs: Enable autosectionlabels and Mermaid support
+      docs: Move the unsorted documents to the hypervisor guide
+      docs: Design Document for per-node memory claims
+      docs: Add code review results for NUMA memory claims
 
-    The file may not have been moved to this pCPU yet. Its bit in this
-    pCPU's HGEIE would name a file of this pCPU, so leave HGEIE alone.
+ .readthedocs.yaml                                  |   9 +-
+ docs/.gitignore                                    |   1 +
+ docs/Makefile                                      |  16 +-
+ docs/_static/favicon-xen-32x32.png                 | Bin 0 -> 1841 bytes
+ docs/_static/logo-xen-reverse.svg                  |  57 ++++
+ docs/_static/logo-xen.svg                          |  61 ++++
+ docs/_static/pydata-custom.css                     |  32 ++
+ docs/_static/rtd-versions.js                       |  79 +++++
+ docs/_static/version-switcher.json                 |   1 +
+ docs/conf.py                                       | 351 ++++++++++++++++++++-
+ docs/{misc => designs}/cache-coloring.rst          |   4 +-
+ docs/designs/claims/accounting.rst                 | 320 +++++++++++++++++++
+ .../claims/code-review/01-protect-node-claims.rst  |  59 ++++
+ .../claims/code-review/02-release-node-claims.rst  |  96 ++++++
+ .../claims/code-review/03-redeem-numa-claims.rst   | 159 ++++++++++
+ .../claims/code-review/04-set-claim-entries.rst    |  93 ++++++
+ .../code-review/05-domctl-set-memory-claims.rst    |  38 +++
+ .../code-review/06-libxc-set-memory-claims.rst     |  36 +++
+ .../code-review/07-domctl-get-memory-claims.rst    |  86 +++++
+ .../code-review/08-libxc-get-memory-claims.rst     |  71 +++++
+ .../Mistral-Medium-3.5/01-protect-node-claims.md   |  31 ++
+ .../Mistral-Medium-3.5/02-release-node-claims.md   |  42 +++
+ .../Mistral-Medium-3.5/04-set-claim-entries.md     |  41 +++
+ .../Mistral-Medium-3.5/05-add-domctl-set.md        |  47 +++
+ .../Mistral-Medium-3.5/06-libxc-set.md             |  55 ++++
+ .../Mistral-Medium-3.5/07-add-domctl-get.md        |  87 +++++
+ .../Mistral-Medium-3.5/08-libxc-get.md             |  63 ++++
+ .../Mistral-Vibe/Mistral-Medium-3.5/index.md       | 144 +++++++++
+ docs/designs/claims/code-review/index.rst          |  27 ++
+ docs/designs/claims/design.rst                     | 242 ++++++++++++++
+ docs/designs/claims/development.rst                | 195 ++++++++++++
+ docs/designs/claims/domain-install-claims.mmd      |  27 ++
+ docs/designs/claims/domain-install-claims.rst      |  10 +
+ docs/designs/claims/domain-set-claims.mmd          |  27 ++
+ docs/designs/claims/domain-set-claims.rst          |  10 +
+ .../claims/domain-validate-claim-request.mmd       |  38 +++
+ .../claims/domain-validate-claim-request.rst       |  13 +
+ docs/designs/claims/implementation.rst             | 274 ++++++++++++++++
+ docs/designs/claims/index.rst                      |  48 +++
+ docs/designs/claims/installation.rst               | 129 ++++++++
+ docs/designs/claims/invariants.mmd                 |  19 ++
+ docs/designs/claims/performance.rst                |  38 +++
+ docs/designs/claims/protection.rst                 | 205 ++++++++++++
+ docs/designs/claims/redeeming.rst                  |  53 ++++
+ docs/designs/claims/terminology.rst                | 181 +++++++++++
+ docs/designs/claims/use-cases.rst                  |  39 +++
+ docs/designs/index.rst                             |  21 ++
+ docs/designs/launch/hyperlaunch.rst                |   4 +-
+ docs/designs/launch/index.rst                      |  10 +
+ .../{nested-svm-cpu-features.md => nested-svm.md}  |   8 +-
+ docs/designs/non-cooperative-migration.md          |   4 +-
+ docs/designs/qemu-deprivilege.md                   |   7 +-
+ docs/glossary.rst                                  |  12 +-
+ docs/guest-guide/dom/DOMCTL_claim_memory-data.mmd  |  50 +++
+ .../guest-guide/dom/DOMCTL_claim_memory-seqdia.mmd |  16 +
+ .../dom/DOMCTL_claim_memory-workflow.mmd           |  25 ++
+ docs/guest-guide/dom/DOMCTL_claim_memory.rst       | 166 ++++++++++
+ docs/guest-guide/dom/index.rst                     |  14 +
+ docs/guest-guide/index.rst                         |  23 ++
+ docs/guest-guide/mem/XENMEM_claim_pages.rst        |  92 ++++++
+ docs/guest-guide/mem/index.rst                     |  12 +
+ docs/hypervisor-guide/index.rst                    |  18 +-
+ docs/index.rst                                     |  18 --
+ docs/{ => misc/xen-makefiles}/faq.rst              |   0
+ docs/misc/xen-makefiles/makefiles.rst              |   2 +
+ docs/requirements.txt                              |   5 +
+ 66 files changed, 4108 insertions(+), 53 deletions(-)
+---
+base-commit: 60618bdba47e0a4cad26ceaab32cfe060691d89d
+change-id: 20261211-claims-docs-v8-09b44b4361ce
 
--- 
-Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Best regards,
+--  
+Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+
+
 
