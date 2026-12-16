@@ -2,47 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5721C606A31D
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87CD0606A31D
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 20:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NYEBQmHF
-Received: from list by lists.xenproject.org with outflank-mailman.1535228.1716233 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwn3pLq5
+Received: from list by lists.xenproject.org with outflank-mailman.1535227.1716224 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdw5Y-0007Zi-UZ; Wed, 16 Dec 2026 20:59:04 +0000
+	id 1xdw5U-0007Ku-OE; Wed, 16 Dec 2026 20:59:00 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1535228.1716233; Wed, 16 Dec 2026 20:59:04 +0000
+Received: by outflank-mailman (output) from mailman id 1535227.1716224; Wed, 16 Dec 2026 20:59:00 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdw5Y-0007Zb-Qz; Wed, 16 Dec 2026 20:59:04 +0000
-Received: by outflank-mailman (input) for mailman id 1535228;
- Wed, 16 Dec 2026 20:59:03 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xdw5U-0007Kl-Kg; Wed, 16 Dec 2026 20:59:00 +0000
+Received: by outflank-mailman (input) for mailman id 1535227;
+ Wed, 16 Dec 2026 20:59:00 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
  (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 1xdw5X-0007Xg-7m
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 20:59:03 +0000
+ id 1xdw5U-0007Kc-3F
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 20:59:00 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdw5W-00BSwI-Kn
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 21:59:02 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xdw5T-008d3a-GQ
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 21:58:59 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 6b22fb8e-e002-0a2a0a5209dd-0a2a4507db4e-8
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 21:59:02 +0100
-Received: from [209.85.218.43] (helo=mail-ej1-f43.google.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b22fb8b-bab6-0a2a0a5309dd-0a2a4502e450-16
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 21:58:59 +0100
+Received: from [209.85.218.53] (helo=mail-ej1-f53.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 6b22fb96-b4ea-0a2a45070019-d155da2be935-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 21:59:02 +0100
-Received: by mail-ej1-f43.google.com with SMTP id
- a640c23a62f3a-c55e81a5ecbso15641666b.3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 12:59:02 -0800 (PST)
+ id 6b22fb93-4900-0a2a45020019-d155da35b967-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 21:58:59 +0100
+Received: by mail-ej1-f53.google.com with SMTP id
+ a640c23a62f3a-c5552e47aa3so12240166b.3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 12:58:59 -0800 (PST)
 Received: from bala-Latitude-5580.. ([102.245.6.109])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5670eb1a2csm109902966b.36.2026.12.16.12.58.59
+ a640c23a62f3a-c5670eb1a2csm109902966b.36.2026.12.16.12.58.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 12:59:01 -0800 (PST)
+ Wed, 16 Dec 2026 12:58:58 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,52 +53,52 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797454742; x=1798059542; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1797454739; x=1798059539; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=9wcvErBWi/42Qy3qp28a+UZlRvbWZOf2Fxag86zlog0=;
-        b=NYEBQmHFMYw9Ca4KOeqlE33FhresgWut3m47X7dklbFDVROB7FbK8nDI3yCYH3W3RZ
-         XTkLLNXeJPWiGmbINoWW+VbM+3+KiSWpi9TUI2eOw25FEi1Zljk4p+XnZIpxDurKcYbD
-         6yhbxc4SJthi45fyTPS+XSOz86DGlt0X1qNAp7pIt1X3/4PWIqnM5e20jRzlf+sx//wf
-         toToKSH4oa7fA2P8hb0ylhg87oo9qiBWF5Zz6PzLqEB3kalGrx0qDl5erjsDzKIbVTZP
-         5rYtAj6zWwkNF7gCa8Wj5v+icjyCIN12F7ppCCPP+7qRT9wN02grGVbQr3Mg4iXuWTRs
-         vQ0A==
+        bh=ZMMbELKZtevzit4zrFINDR+jfd/yOAX6z+G3yUMucNk=;
+        b=vwn3pLq5IlyNcAvAXyebG4U23YkQijpf73cz3h8nbvlcJZ90mgvebQzk9deXiJqZx2
+         Bv8eLvPDpeB1eWWWZ1sTFHZmMkXG1JqIl5LB7k9hkB5gYeuYC+9vxJdVgOng5GzW6PFF
+         GdRWYwLLwlyZDOcFJ2p9ELa484U5HOO+a4s08WoWlx5QGrdTeV6pFs6XLJAyzzcBM9eI
+         AfWypPbSjHzyJ/sdoFJKlJ1e3JOSgGYDx3NbKy7p8FlJFW8djnkUb8OdClH4gHSvHgUl
+         Om5qQIjqLHxis3m662rJaVTu4ZySJTe2AFRY025qPTmtkuSz2nKeac0Ank0Rh+tDNary
+         jn4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797454742; x=1798059542;
+        d=1e100.net; s=20260707; t=1797454739; x=1798059539;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9wcvErBWi/42Qy3qp28a+UZlRvbWZOf2Fxag86zlog0=;
-        b=lnR035nBqr2R5DW+E3He1+2pDbMCL/Z2BroRy7hokgIjggjef+f1ClYhjQv8+3z6rj
-         sGA8ld9VipoRZ4nv/h30gA6jreWAI3wIhTcvTnFLKOTHmqmOu+odWoEzy0RgKMd+38wq
-         9gt71FSLfSUV7WRXZcqvkYz/8/fIHVKaOGTvhIohM0c2pzo3oQieUYuN2jhSLHKYaRxW
-         KYJhA5YRXfzcEpyCkgoa2N1p1Dra/AGNq8hpK4C3YM5PqqSkwpo0JP7wbcyiokt1PN2A
-         xVOV52g4nK+E+oZkP0nxnzZ8YL8UzmrIJdCz+0Is4cZe0+bVZgIS1tPNYCX6my6E5qsF
-         azuw==
-X-Gm-Message-State: AB4q+uG/eRVXYzm2hZynJHqOck7vmfv4E9bxZvrxHsfvju8IlIce/cHA
-	cwevPF+xuL71wJTJuXVE5NANE9tv3FoPzmVnlUzmws8ERv8tXp5cBuZct9r7rQ==
-X-Gm-Gg: AZFdTZfLvxgl8B2ugVsIqfjzRSHCRefTEUT+ecgP1cAXQdmh5JQEN45df3gV2Og6+U8
-	TsjaUA+/+VQ+DTK9R1cQ11NW/U7A/OuwdP+Z2e0iDezQo0wtn/YQyzrBMQV2jCE3Ill40AABzZU
-	1xwbgIkU8GkvFaa/5QpbaghkiTfjAXBLN0wWkzaTM6fg9cx92NFTKMSKOBDZR3+Dd63HvmIOFeI
-	Mu7Mm+O4IvVox3bYyw3lmTILl9IOp7tNRtr9MwpmOQCHYeqEC5iCWqOJo3b5upY10hl2lCvLW/X
-	r//cbaIYraDIdTCMhMhT7qNIZbXYnyxpbqKNR65KaRP+VloQ8zXAzmxzDb8UjSeMe1mRdXLIKLB
-	Z8+zQh3dBf167l7iJs9/lHmX8WZ3b2SqYF5W6AhLfwpJqYxaDBrEMsCGXdcJtMZmI8pIZ7kGL+z
-	H+pgwHokICRiDy/kWcuyrPUiFskIfeR90cVxilNowYC1qH371t0olC3Bv2pvdXznmGqbkyN0G2l
-	C42FOuvuxHWJwQ9wi+R03uEi7XIsyzKeumkczfh8EH6aDhBj+QqUiNtf3gMIF35bJhzX5oBF4ZJ
-	U1qeIkqlDAoaS7naLaK5Bk51bPkWhV/nuAmvrTfTHxQg2TWVpBm4qlpLzoncPNL6m8RMFAvmv2G
-	tp5vtxg==
-X-Received: by 2002:a17:907:d16:b0:c52:5e86:a973 with SMTP id a640c23a62f3a-c5675031fb8mr305733066b.16.1797454741768;
-        Wed, 16 Dec 2026 12:59:01 -0800 (PST)
+        bh=ZMMbELKZtevzit4zrFINDR+jfd/yOAX6z+G3yUMucNk=;
+        b=rgctyaDntFatvLLzu3GG6bsLWAH9mFuljuXkMyZZ/Y+BSe9jsDQC42ZVDkYWxce/zy
+         VMy2KNNL/tS44LOiQXKv+yGJ9DHsxgn/tA9iqlJkE2sJiFTLM5Ah8a/ifmxoVjJC33TP
+         RGbEVvDXq6EuwCBv6UgTNe4zomeF6uD78/WE75/lC9ARyW2uzjOMpVz6awaX3K1+6j1/
+         AIp3/i3nFjoZd06FPAo/BxP7TBX5eCkYuqJ4bzSQBp0vXfxfgg2/zAbx2D6kNnkFgQlW
+         nPhyASmnk/+EH1jsIpKM8EAbTYwgBLC+89GlNTTbKKa7k5G3Y7PqxPY0MHvErMefHN3l
+         BdjA==
+X-Gm-Message-State: AB4q+uGVM0loX8ckPLNTNqVdQ/hlOd1Bq/6pVulzqLHeUU9TpYhdwtmX
+	OgOXknn53L+qmSgBIxUVEb8kXPJMuCkzXixYsmTaMMFwhW9BGJEknzPWOAk2tg==
+X-Gm-Gg: AZFdTZcM6ttLrGFK0kQRaltVWnxGy1+gxA+Zn6mlY2cLbtpNLKhNao6nE3ggTrkKhc+
+	8u1dA3ORPAykEIjI3pR8OgO1H2IsXrh0wlVX0tBin6+bv2IbO0z/q7kQACnvOe2ULkqIOhVuGYa
+	5dmfHBmsr1QpGZv2kSXphmFiLqj7qlokp0gER82L7tEX61sHHoXHYO3eilRi1Y6HFAAmmXgD4ci
+	l+Dauqdr54sgGcy6eRa0Psd33SCiaJuX53K/KhDony/6aNDMBlIWvfGmMgCPWogwkndYDLZn9tD
+	YgGBf58pGULGVNcFPNgcyDwU4eTvsha7ZOAGS/sWBeye34xtuYPMp2zWUEynuHQjIIjDn6jrKE7
+	VR181qm1C8uWzVDTTBNgyU/Wh94AoaAhenkwnv8QRguR2kk5ymQRCn5kKgMuvf8JxxASgQclyzP
+	BY1Cezwrhf/pA0lCZjCcrspsHvZmsUDXvywqRXZTFa+h9YrlSsZczgZcZTb5s/bJ5qO+t50HYVB
+	Cf42MD7wC0A/ad+A7VG4ymiNj1wc0gALOQW3bVFuJMSex94e6pWm+HIfaMuc4Hw68Zpeu9ByUUq
+	s1O6wiHQT92YjCIPotd1ltCKKMXL8o0Z79kn/ixXDC7F6+iYGerWzhoHAcqXKQNlinXeqhue7cK
+	3r8PzZA==
+X-Received: by 2002:a17:907:968f:b0:c52:77bb:df6f with SMTP id a640c23a62f3a-c566e627d38mr340689066b.28.1797454738935;
+        Wed, 16 Dec 2026 12:58:58 -0800 (PST)
 From: =?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: =?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>,
 	Juergen Gross <jgross@suse.com>,
 	Anthony PERARD <anthony.perard@vates.tech>
-Subject: [PATCH 2/2] tools/9pfsd: support syncing a file via wstat request
-Date: Wed, 16 Dec 2026 21:58:06 +0100
-Message-Id: <20261216205806.214280-3-balaandeguefrancoislionnel@gmail.com>
+Subject: [PATCH 1/2] tools/9pfsd: add 2 byte integer format to fill_data()
+Date: Wed, 16 Dec 2026 21:58:05 +0100
+Message-Id: <20261216205806.214280-2-balaandeguefrancoislionnel@gmail.com>
 X-Mailer: git-send-email 2.39.2
 In-Reply-To: <20261216205806.214280-1-balaandeguefrancoislionnel@gmail.com>
 References: <20261216205806.214280-1-balaandeguefrancoislionnel@gmail.com>
@@ -106,9 +106,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-ef75cf/1797454742-352CCAE4-83F4F944/0/0
+X-purgate-ID: tlsNG-720697/1797454739-F91236C6-A092D799/0/0
 X-purgate-type: clean
-X-purgate-size: 4062
+X-purgate-size: 1971
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -117,128 +117,51 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A 9pfs wstat request with all fields set to "don't touch" values doesn't
-modify the file. According to the protocol, the server may interpret it
-as a request to commit the file to stable storage before replying.
+fill_data() can parse 1, 4 and 8 byte integers from a request, with the
+'b', 'U' and 'L' format characters, but has none for 2 byte integers.
 
-Unikraft uses this for fsync() with the 9P2000.u protocol, and it syncs
-a file each time it is closed. As xen-9pfsd doesn't support wstat, all
-those requests fail with EOPNOTSUPP.
+The 9pfs wstat request, which is not supported yet, needs them: the stat
+structure it carries is preceded by its 2 byte length, and starts with
+two 2 byte fields, size and type.
 
-Add support for this special case. If the fid isn't open, open the file
-just for syncing it, as replying with success without having done so
-would break the guarantee given to the client.
-
-Requests to modify any field are still rejected with EOPNOTSUPP.
+In preparation for adding wstat support, add the 'u' format for a 2 byte
+unsigned integer, matching the 'u' format of fill_buffer() used for
+responses. Implement it like 'U', so it can be used in arrays, too.
 
 Signed-off-by: Bala Andegue François Lionnel <balaandeguefrancoislionnel@gmail.com>
 ---
- tools/9pfsd/io.c | 78 ++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
+ tools/9pfsd/io.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/tools/9pfsd/io.c b/tools/9pfsd/io.c
-index ac320e0498c0..9e863c60f879 100644
+index fedacd7390d1..ac320e0498c0 100644
 --- a/tools/9pfsd/io.c
 +++ b/tools/9pfsd/io.c
-@@ -40,6 +40,7 @@
- #define P9_CMD_WRITE      118
- #define P9_CMD_CLUNK      120
- #define P9_CMD_STAT       124
-+#define P9_CMD_WSTAT      126
+@@ -406,6 +406,8 @@ static bool fill_data_elem(void **par, void **array, unsigned int *array_sz,
+  *    format character. The array is allocated dynamically.
+  * b: 1 byte unsigned integer
+  *    The value is stored in the next parameter with type uint8_t.
++ * u: 2 byte unsigned integer
++ *    The value is stored in the next parameter with type uint16_t.
+  * D: Data blob (4 byte length + <length> bytes)
+  *    2 parameters are consumed, first an unsigned int for the length, then a
+  *    pointer-to-pointer which is updated to point at the data.
+@@ -465,6 +467,15 @@ static int fill_data(struct ring *ring, const char *fmt, ...)
+             data += sizeof(uint8_t);
+             break;
  
- /* P9 protocol open flags. */
- #define P9_OREAD            0   /* read */
-@@ -1280,6 +1281,79 @@ static void p9_stat(struct ring *ring, struct p9_header *hdr)
-     free_fid(device, fidp);
- }
- 
-+static void p9_wstat(struct ring *ring, struct p9_header *hdr)
-+{
-+    device *device = ring->device;
-+    struct p9_fid *fidp;
-+    struct p9_qid qid;
-+    uint16_t n, size, type;
-+    uint32_t fid, dev, mode, atime, mtime, n_uid, n_gid, n_muid;
-+    uint64_t length;
-+    unsigned int name, uid, gid, muid, extension;
-+    int ret, fd, err;
++        case 'u':
++            if ( !chk_data(ring, data, sizeof(uint16_t)) )
++                goto out;
++            if ( !fill_data_elem(&par, array, &array_sz, sizeof(uint16_t),
++                                 data) )
++                goto out;
++            data += sizeof(uint16_t);
++            break;
 +
-+    ret = fill_data(ring, "UuuuUbULUUULSSSSSUUU", &fid, &n, &size, &type,
-+                    &dev, &qid.type, &qid.version, &qid.path,
-+                    &mode, &atime, &mtime, &length,
-+                    &name, &uid, &gid, &muid, &extension,
-+                    &n_uid, &n_gid, &n_muid);
-+    if ( ret != 20 )
-+    {
-+        p9_error(ring, hdr->tag, EINVAL);
-+        return;
-+    }
-+
-+    fidp = get_fid_ref(device, fid);
-+    if ( !fidp )
-+    {
-+        p9_error(ring, hdr->tag, ENOENT);
-+        return;
-+    }
-+
-+    /* Only a sync request (no field to be changed) is supported. */
-+    if ( type != UINT16_MAX || dev != UINT32_MAX ||
-+         qid.type != UINT8_MAX || qid.version != UINT32_MAX ||
-+         qid.path != UINT64_MAX || mode != UINT32_MAX ||
-+         atime != UINT32_MAX || mtime != UINT32_MAX ||
-+         length != UINT64_MAX || ring->str[name] != '\0' ||
-+         ring->str[uid] != '\0' || ring->str[gid] != '\0' ||
-+         ring->str[muid] != '\0' || ring->str[extension] != '\0' ||
-+         n_uid != UINT32_MAX || n_gid != UINT32_MAX ||
-+         n_muid != UINT32_MAX )
-+    {
-+        p9_error(ring, hdr->tag, EOPNOTSUPP);
-+        goto out;
-+    }
-+
-+    if ( fidp->opened )
-+        ret = fsync(fidp->fd);
-+    else
-+    {
-+        fd = openat(device->root_fd, fidp->path,
-+                    O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
-+        if ( fd < 0 )
-+        {
-+            p9_error(ring, hdr->tag, errno);
-+            goto out;
-+        }
-+        ret = fsync(fd);
-+        err = errno;
-+        close(fd);
-+        errno = err;
-+    }
-+
-+    if ( ret < 0 )
-+    {
-+        p9_error(ring, hdr->tag, errno);
-+        goto out;
-+    }
-+
-+    fill_buffer(ring, hdr->cmd + 1, hdr->tag, "");
-+
-+ out:
-+    free_fid(device, fidp);
-+}
-+
- static void p9_read(struct ring *ring, struct p9_header *hdr)
- {
-     device *device = ring->device;
-@@ -1508,6 +1582,10 @@ void *io_thread(void *arg)
-                 p9_stat(ring, &hdr);
-                 break;
- 
-+            case P9_CMD_WSTAT:
-+                p9_wstat(ring, &hdr);
-+                break;
-+
-             default:
-                 syslog(LOG_DEBUG, "%u.%u sent unhandled command %u\n",
-                        ring->device->domid, ring->device->devid, hdr.cmd);
+         case 'D':
+             if ( array_sz )
+                 fmt_err(fmt);
 -- 
 2.39.2
 
