@@ -2,49 +2,40 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FC1606A31D
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:32:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=qSC8Uyuj
-Received: from list by lists.xenproject.org with outflank-mailman.1534494.1715844 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28965606A324
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:43:18 +0000 (UTC)
+Received: from list by lists.xenproject.org with outflank-mailman.1534530.1715853 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdq2o-0000t2-Un; Wed, 16 Dec 2026 14:31:50 +0000
+	id 1xdqDd-00034x-UC; Wed, 16 Dec 2026 14:43:01 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1534494.1715844; Wed, 16 Dec 2026 14:31:50 +0000
+Received: by outflank-mailman (output) from mailman id 1534530.1715853; Wed, 16 Dec 2026 14:43:01 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdq2o-0000sv-S0; Wed, 16 Dec 2026 14:31:50 +0000
-Received: by outflank-mailman (input) for mailman id 1534494;
- Wed, 16 Dec 2026 14:31:49 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27f442f7f00072f0@swg.vates.tech>)
- id 1xdq2n-0000sp-Ki
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 14:31:49 +0000
+	id 1xdqDd-00034q-R5; Wed, 16 Dec 2026 14:43:01 +0000
+Received: by outflank-mailman (input) for mailman id 1534530;
+ Wed, 16 Dec 2026 14:43:01 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <nicola.vetrini@bugseng.com>) id 1xdqDd-00034k-3C
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 14:43:01 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdq2n-003rZ6-1O
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 15:31:49 +0100
-Received: from [10.42.69.3] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27f442f7f00072f0@swg.vates.tech>)
- id 6b22a0c8-2eae-0a2a0a5409dd-0a2a4503d34a-36
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 15:31:49 +0100
-Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27f442f7f00072f0@swg.vates.tech>)
- id 6b22a0d4-fae8-0a2a45030019-b9ff1c12a4db-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 15:31:48 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a27f442f7f00072f0.004 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Wed, 16 Dec 2026 14:31:44 +0000
-Received: from [192.168.1.18] (88-188-240-210.subs.proxad.net [88.188.240.210])
- (Authenticated sender: teddy.astie)
- by mail2.vates.fr (Postfix) with ESMTPSA id 07C799201DA;
- Wed, 16 Dec 2026 14:31:44 +0000 (UTC)
+ id 1xdqDc-007huF-GP
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 15:43:00 +0100
+Received: from [10.42.69.4] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <nicola.vetrini@bugseng.com>)
+ id 6b22a366-bab6-0a2a0a5309dd-0a2a4504db20-48
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 15:43:00 +0100
+Received: from [162.55.131.47] (helo=support.bugseng.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <nicola.vetrini@bugseng.com>)
+ id 6b22a374-b57f-0a2a45040019-a237832fbda0-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 15:43:00 +0100
+Received: from support.bugseng.com (support.bugseng.com [162.55.131.47])
+ (Authenticated sender: nicola)
+ by support.bugseng.com (Postfix) with ESMTPA id 1C9CC4EE0316;
+ Wed, 16 Dec 2026 15:43:00 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,239 +44,314 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=ILGQAMIerW2rsRrBJbJC8nR4LeZ6KYwhDEqDoqJzsxs=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=qSC8UyujhfSzFplJHq60GOeY/OxcqdqCTmDazxersSVewOU9JrVw9F6dHG+1cSx4dg8JRC9wR
- ClvWf2qLieyb6q1aruRSlaL+sLs+pUhxPJ5GdG8ZhGJG7aVb67ZbcDoy9wz4yXyq9ike0fgHM68
- 8aMVNb3PBLpT+mACbSlL6JIRWvF8uiEmFhnT1+lcKv5Siv0ohg08Df5IPf0N2WAYw4accuXixOQ
- a2wsy4Lz/lZG62nsZjP7/4BB8h65CRozwxAqifIB2MGub661YfUhEUvtUtSm6GR0U0E6gjW9n6y
- xtqhL1FLaPZbZlk8c2aOtgQSQAX3Kbcg2XJ25LrhHvSg==
-X-Zone-Loop: 95170fc23a19f2c17bcc6c6aba545ee420ab0d7dd289
-x-campaign-type: default
-x-transaction-id: 0cb20e3b-4dbb-485f-8534-7828b6c1e4d9
-x-swg-uid: 01-de45c400-da4d-48f6-9dd9-0cd2cdfbcb3c
-X-Mailer: Sweego
-Message-ID:
- <1797431504.8631fc262581453bbf619ec5b2062170.1a27f442f7f00072f0@vates.tech>
-x-swg-bid: 1797431504.8631fc262581453bbf619ec5b2062170.1a27f442f7f00072f0
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Wed, 16 Dec 2026 15:31:43 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; none
+Authentication-Results: bugseng.com; arc=none smtp.remote-ip=162.55.131.47
+ARC-Seal: i=1; d=bugseng.com; s=openarc; a=rsa-sha256; cv=none; t=1797432180;
+	b=5BoxCEXzv/gkOUtgMwuBi5SFfddeF4uRM5ZTJ5YSsr3LZZIGrSsfnOaA1IUyRCL+zPjM
+	 V5ho5Sg7qpvcq1fbE2kUwTRfLmmOGbKQGzFOuenAomzbRNXxa1zIbErIisnIaCkLooU+V
+	 eRrOFrvEoXZDHUNVi7vESYFlaeEbR4IbsgY95Npq1x9H/GAgT7dFNOI/+qTONKDvKjUNm
+	 ruBmoGbejvFohpdMqFktsurVMuwH/rexe6FfH5W8KcTulAnzub/kosvve9hsJkABvmVU1
+	 9WBwV3XFvkUb+ATWeYMaLonNaFhYmRjcXX8ueMcO4zXST903RdwPpUkZeniEYMS4JSsim
+	 a3NmzlodAR79GJbBDf7OTGtNyKhXc7XiFS+Xi9M/r6NUW6fA4Nn9tmwtPVa18AA5PhSw1
+	 l/D3sjloZJPqOaDvZWEZeh8MOgCxUN5dlHp7silBuGF/3fYGGTUXbiVd0QleSUC5nLP/N
+	 WouSzXU0fjkF5//pCPvCz90xl708xEwzr6A1EeIieldZkq1p2JQp57oIbQ9csGxcI8k+M
+	 kekyTHzDYS4QUoyqAioBQUjoLsuY6PkIn6FpYK7MF0c8iZEAQl6jSq7kmOREWlOaJsYsH
+	 h5Xxx1LC4ap1c4bN72RxA4GOZwykuqEYgAmxUF7yI8/ckn5Jgs9+xwD4c+V2Mhg=
+ARC-Message-Signature: i=1; d=bugseng.com; s=openarc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797432180;
+	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Organization:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Lp4Q4XvliF6LPmMDJVyiTRSEEDwOtoits+bcV/9S0+Q=;
+	b=r3SKdmp6J17UCnO9jOGtKoTUfMsHlyzGy8YfgaaxAE8R8dPCvZp3/cjb01biXC4NDVzM
+	 auluG9/vxKeRtK16NYZwVDg8UAyaNHgOlwjNQgzkZiUGwR6kzh2YPv2WxvpYFqJXHsCHi
+	 qPA3IVQF+xeoFu8guSDW1RGb0U+8D1t2Fctkzs+VeETcH7iFfk83tlLd/UnI+KB/Om7ch
+	 OpnO2d40cGBfXb8i7rsNmeG+uVu1tRfSSapnJQiI8dnlw0LIplMJIIvvJUmdZvD1HJH9l
+	 Mi2vJo27A0ab6J5KRVpmeW61cVO0dBnxreR9rztzlcRsS8POYQDA1Ne1JYAIVjfOO3vT/
+	 hJPNES7XbjoZSAbi+9LNuXEAtzdDug2Foy14tOf5y5GmL+Fsa2csGwR2L2nR28ZRyzA5u
+	 WvP4PTtTRmSbOAw2gBK2i4qaSgXzFYma/1KHlOv8BKgaZ+NWcolVlyDNDNusjWygIYwTU
+	 8MtCqGF87c0OJTKJ09ZE2oT7FbypihmI1c7oZ0LNzSi5ZYLMUOyZmjiBc+XhxHOKJiJzc
+	 dazKiuEsMf7AyWIE0NlqDIYizjfYDWOX9YFCNM6TmMYtXOBH08OvoX/8GO/fssOwtpcuX
+	 SFVsDnfyoGPDw45hW4OHwep/UNj20+p4EMSKMDNk4ANULuXYzKxoxDFUb/H9VnY=
+ARC-Authentication-Results: i=1; bugseng.com; arc=none smtp.remote-ip=162.55.131.47
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] Fix wrong xcr0 observed by guests
-To: Andrew Cooper <andrew.cooper3@citrix.com>, xen-devel@lists.xenproject.org
-Cc: =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
- Jan Beulich <jan@xenproject.org>,
- =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?=
- <balaandeguefrancoislionnel@gmail.com>
-References: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
- <7fa7ae9b-5f2b-4f0d-b7d3-36334c4ae2fe@citrix.com>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- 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
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <7fa7ae9b-5f2b-4f0d-b7d3-36334c4ae2fe@citrix.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------emCiG84gImAP2eQkYSFmYzT3"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797431504184
-X-purgate-ID: tlsNG-33051d/1797431508-768FA4E9-5025D2D1/0/0
+Date: Wed, 16 Dec 2026 15:43:00 +0100
+From: Nicola Vetrini <nicola.vetrini@bugseng.com>
+To: Anthony PERARD <anthony.perard@vates.tech>
+Cc: Dmytro Prokopchuk1 <dmytro_prokopchuk1@epam.com>,
+ xen-devel@lists.xenproject.org, Doug Goldstein <cardoe@cardoe.com>, Stefano
+ Stabellini <sstabellini@kernel.org>, Baptiste Le Duc
+ <baptiste.le-duc@vates.tech>
+Subject: Re: [PATCH 01/21] automation: use the ECLAIR version 3.15.0
+In-Reply-To: <1797430980.8631fc262581453bbf619ec5b2062170.1a27f3c2df200072f0@vates.tech>
+References: <cover.1797276215.git.dmytro_prokopchuk1@epam.com>
+ <8e777e0a47de1b98e7e6ac3f9373174d2bab81c2.1797276215.git.dmytro_prokopchuk1@epam.com>
+ <41e3d88b3b6d4e1e0c698c4b670242bc@bugseng.com>
+ <1797430980.8631fc262581453bbf619ec5b2062170.1a27f3c2df200072f0@vates.tech>
+Message-ID: <ee6d81940a5536c88d671b84ab523b8f@bugseng.com>
+X-Sender: nicola.vetrini@bugseng.com
+Organization: BUGSENG s.r.l.
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-ebf023/1797432180-C2AC8B50-11B64791/0/0
 X-purgate-type: clean
-X-purgate-size: 9757
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
+X-purgate-size: 7443
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------emCiG84gImAP2eQkYSFmYzT3
-Content-Type: multipart/mixed; boundary="------------E2VEQOmdbXRb3GmsW8YSd58H";
- protected-headers="v1"; hp="clear"
-Message-ID: <3d83d73c-13d3-4829-8fe7-2d633f4cdbb6@vates.tech>
-Date: Wed, 16 Dec 2026 15:31:43 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] Fix wrong xcr0 observed by guests
-To: Andrew Cooper <andrew.cooper3@citrix.com>, xen-devel@lists.xenproject.org
-Cc: =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
- Jan Beulich <jan@xenproject.org>,
- =?UTF-8?Q?Bala_Andegue_Fran=C3=A7ois_Lionnel?=
- <balaandeguefrancoislionnel@gmail.com>
-References: <1797263409.8631fc262581453bbf619ec5b2062170.1a2753f41b4000a182@vates.tech>
- <7fa7ae9b-5f2b-4f0d-b7d3-36334c4ae2fe@citrix.com>
-Content-Language: en-US
-From: Teddy Astie <teddy.astie@vates.tech>
-Autocrypt: addr=teddy.astie@vates.tech; keydata=
- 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
- x9fhaZEsniw8/bYgC3igkk5YJiOa
-In-Reply-To: <7fa7ae9b-5f2b-4f0d-b7d3-36334c4ae2fe@citrix.com>
+On 2026-12-16 15:22, Anthony PERARD wrote:
+> Hi Nicola,
+> 
+> On Tue, Dec 15, 2026 at 08:44:20AM +0100, Nicola Vetrini wrote:
+>> 
+>> aside from what Stefano said, I have some notes about this patch:
+>> 
+>> - Is this image the one already present on the runner(s)? That image 
+>> was
+>> created some months ago, and while I believe its content is correct, I 
+>> did
+>> not run extensive testing on it. It also contains some unnecessary 
+>> stuff
+>> related to code coverage which is not strictly needed, if I remember
+>> correctly.
+> 
+> I've created the image about 2 month ago, in october. So it probably
+> don't contain what you think it have :-). And yes, I've copied the 
+> image
+> to both runner.
+> 
+> The runner themself still have eclair 3.14 (for the report server),
+> which might need to be updated one day, especially to be able to move 
+> to
+> 16.0.
+> 
 
---------------E2VEQOmdbXRb3GmsW8YSd58H
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Yes, I think the way to ensure compatibility is to run the 16.0.0 report 
+server to serve results (e.g. the 3.14.0 report server cannot serve 
+results obtained with 16.0 as can be seen below)
 
-TGUgMTYvMTIvMjAyNiDDoCAxNDowNywgQW5kcmV3IENvb3BlciBhIMOpY3JpdMKgOg0KPiBP
-biAxNC8xMi8yMDI2IDM6NDkgcG0sIFRlZGR5IEFzdGllIHdyb3RlOg0KPj4gVGhpcyBzZXJp
-ZXMgZml4ZXMgc29tZSBpc3N1ZXMgYXJvdW5kIHhjcjAgaGFuZGxpbmcgaW4gWGVuLg0KPj4N
-Cj4+IEludGVsIFNETSBhbmQgQU1EIEFQTSBib3RoIGRlZmluZSB4Y3IwPTEgKFg4NykgYXMg
-cmVzZXQgdmFsdWVzLA0KPj4gYWx0aG91Z2ggWGVuIHdhcyBpbmNvcnJlY3RseSBjb25zaWRl
-cmluZyB4Y3IwPTMgKFg4NyB8IFNTRSkgaW5zdGVhZC4NCj4+IFRoaXMgY2FuIGNhdXNlIGlz
-c3VlcyBpbiBjYXNlIHRoZSBndWVzdCBvYnNlcnZlIHRoaXMgaW5jb25zaXN0ZW5jeSBbMV0u
-DQo+Pg0KPj4gQW5vdGhlciBpc3N1ZSBpcyB0aGF0IGlmIHRoZSBndWVzdCBoYXNuJ3QgZG9u
-ZSB4c2V0YnYgeWV0LCB0aGUgeGNyMA0KPj4gdmFsdWUgcmV0dXJuZWQgYnkgYSBlbXVsYXRl
-ZCB4Z2V0YnYgaXMgMCAoYXMgaXQncyBhIHNlbnRpbmVsIHZhbHVlIGZvcg0KPj4gInhjcjAg
-aGFzbid0IGJlZW4gc2V0IHlldCIsIGJ1dCBpcyBhY3R1YWxseSBub3QgYSBhcmNoaXRlY3R1
-cmFsbHkNCj4+IHZhbGlkIG9uZSkuDQo+Pg0KPj4gWzFdIGh0dHBzOi8vZ2l0aHViLmNvbS91
-bmlrcmFmdC91bmlrcmFmdC9wdWxsLzIwMjANCj4+DQo+PiBUZWRkeSBBc3RpZSAoMik6DQo+
-PiAgICB4ODY6IFVzZSBYODZfWENSMF9YODcgYXMgeGNyMCByZXNldCB2YWx1ZQ0KPj4gICAg
-eDg2ZW11bDogRml4IHg4NmVtdWxfcmVhZF94Y3IwIGluY29ycmVjdGx5IHJlcG9ydGluZyB4
-Y3IwPTANCj4gDQo+IEluIG9yZGVyIHRvIGZpeCB0aGlzIG5pY2VseSwgSSB0aGluayB3ZSBu
-ZWVkIHRoZSBzYW1lIGh5cGVyY2FsbA0KPiByZWFycmFuZ2VtZW50IHRoYXQgd2UndmUgYmVl
-biB3YW50aW5nIGZvciBBTVggdG9vLg0KPiANCj4gV2UgaGF2ZSBhIGdlbmVyYWwgb3JkZXIt
-b2Ytc2V0dXAgcHJvYmxlbS7CoCBSaWdodCBub3csIHdoYXQgaGFwcGVucyBpczoNCj4gDQo+
-IDEpIFhFTl9ET01DVExfY3JlYXRlZG9tYWluDQo+IDIpIFhFTl9ET01DVExfbWF4X3ZjcHVz
-DQo+IA0KPiBhbmQgYXQgc29tZSBwb2ludCBsYXRlciwNCj4gMykgWEVOX0RPTUNUTF9zZXRf
-Y3B1X3BvbGljeQ0KPiANCj4gDQo+IEZvciBBTVgsIHRoZSB0aWxlIHN0YXRlIGlzIDhrIGFu
-ZCB3ZSByZWFsbHkgd2FudCB0byBrbm93IHdoZXRoZXIgdGhlDQo+IGRvbWFpbiBpcyBnb2lu
-ZyB0byBiZSBjb25maWd1cmVkIHRvIHVzZSBpdCwgcmF0aGVyIHRoYW4gaGF2aW5nIHRvDQo+
-IGFsbG9jYXRlIHRoZSB3b3JzdCBjYXNlLsKgIFRoZSBwYXRjaCBzZXJpZXMgdXNlcyByZWFs
-bG9jKCkgaW4NCj4gc2V0X2NwdV9wb2xpY3kgdG8gbWl0aWdhdGUgdGhpcyBjYXNlLCBidXQg
-SSByZWFsbHkgZGlzbGlrZSB0aGUgc2lkZQ0KPiBlZmZlY3QgKGl0J3MgYSBsYXllcmluZyB2
-aW9sYXRpb24pLCBhbmQgaW5zdGVhZCBzdWdnZXN0ZWQgdGhhdCB3ZQ0KPiByZW9yZGVyIHNl
-dF9jcHVfcG9saWN5IGFoZWFkIG9mIG1heF92Y3B1cy4NCj4gDQo+IEJ1dCBpdCBvY2N1cnMg
-dG8gbWUgdGhhdCB0aGUgc2FtZSBpcyB0cnVlIGZvciBYQ1IwLsKgIFdoZXRoZXIgWENSMCBp
-cw0KPiBhdmFpbGFibGUgdG8gdGhlIGd1ZXN0IGRlcGVuZHMgb24gd2hldGhlciB0aGUgQ1BV
-IHBvbGljeSBvZmZlcnMgWFNBVkUgb3INCj4gbm90LsKgIE1vc3Qgb3RoZXIgIm5ldyByZWdp
-c3RlciIgc3RhdGUgaXMgMCBpZiB1bnVzZWQgd2hpY2ggbWVhbnMgeW91IGNhbg0KPiBnZW5l
-cmFsbHkgZ2V0IGF3YXkgd2l0aCBzaW1wbHkgbm90IGxldHRpbmcgdGhlIGd1ZXN0IHdyaXRl
-IHRvIGl0IChiYXNlZA0KPiBvbiBmZWF0dXJlcykuDQo+IA0KPiBYQ1IwIGlzIG9kZCBpbnNv
-ZmFyIGFzIGl0IGFyY2hpdGVjdHVyYWxseSBjYW5ub3QgYmUgbm9uLXplcm8sIHlldCBpdA0K
-PiBhbHNvIGRvZXNuJ3QgZXhpc3QgaWYgdGhlIGd1ZXN0IGlzbid0IG9mZmVyZWQgWFNBVkUu
-wqAgUmVhbGx5LCBpdCBtdXN0DQo+IG5vdCBiZSAxIGlmIHRoZSBndWVzdCBpc24ndCBvZmZl
-cmVkIFhTQVZFLCBhbmQgbXVzdCBub3QgYmUgMCBpZiB0aGUNCj4gZ3Vlc3QgaXMgb2ZmZXJl
-ZCBYU0FWRS7CoCBBbmQgd2UgbXVzdCBub3QgY2hhbmdlIGl0IGFzIGEgc2lkZSBlZmZlY3Qg
-b2YNCj4gY2FsbGluZyBzZXRfY3B1X3BvbGljeSAocmVhbGxvYygpIGF0IGxlYXN0IHdhcyBh
-IGhpZGRlbiBkZXRhaWwgYmVoaW5kDQo+IHRoZSBndWVzdCdzIGJhY2ssIGJ1dCBYQ1IwIGlz
-IGd1ZXN0IHZpc2libGUgc3RhdGUpLg0KPiANCg0KUmVnYXJkaW5nIHhjcjAgPSAwIGluIFhl
-bi4gRm9yIGNvbnNpc3RlbmN5LCBJIHdvdWxkIHByZWZlciBoYXZpbmcgeGNyMCANCiE9IDAg
-ZXZlbiBvbiAhY3B1X2hhc194c3RhdGUgY2FzZXMgKGluIHRoaXMgY2FzZSwgdGhpcyBmaWVs
-ZCBpcyBub3QgDQpkaXJlY3RseSB1c2VkLCBhdCBsZWFzdCBub3QgZXhwZWN0ZWQgdG8gYmUp
-LiBJIGhhdmUgdGhlIGNoYW5nZSBmb3IgaXQgDQpsb2NhbGx5LCBpdCBoZWxwcyBhdm9pZGlu
-ZyBhIGJ1bmNoIG9mIChvdGhlcikgY29ybmVyIGNhc2VzLCBtb3JlIA0Kc3BlY2lmaWNhbGx5
-LCB0aGF0IGhlbHBzIG1ha2luZyB0aGUgeGNyMC94Y3IwX2FjY3VtIGNvbXB1dGF0aW9uIG1v
-cmUgDQpjb25zaXN0ZW50Lg0KDQpUaGUgaWRlYSBpcyB0aGUgdXNlIHRoYXQgdG8gdGhlbiBy
-ZW1vdmUgdGhlIGB4Y3IwX2FjY3VtIHwgWFNUQVRFX0ZQX1NTRWAgDQphbmQgYHYtPmFyY2gu
-eGNyMCA/OiBYU1RBVEVfRlBfU1NFYCAiaGFjayIgYnkgYWx3YXlzIGhhdmluZyBhIGNvbnNp
-c3RlbnQgDQp2YWx1ZSBpbiBlYWNoLiBUaG91Z2gsIHlvdXIgcHJvcG9zYWwgYXJvdW5kIHVz
-aW5nIGZ4c2F2ZS9meHJzdG9yIA0Kd2hlbmV2ZXIgcG9zc2libGUgY2FuIHNpZGVzdGVwcyB0
-aGVzZSBjYXNlcyBvZiB4Y3IwKF9hY2N1bSk9PTAgd2hlbiB3ZSANCmRvbid0IGhhdmUgeHNh
-dmUgaW4gdGhlIGd1ZXN0Lg0KDQpTbyBpbiBwcmFjdGljZSwgaXQgbWF5IG5vdCBiZSBzdHJp
-Y3RseSBuZWNlc3NhcnksIGJ1dCBJIHRoaW5rIGl0IHdvdWxkIA0KYmUgcHJlZmVyYWJsZSB0
-byBlbnN1cmUgaXQgaXMgYWx3YXlzIGNvbnNpc3RlbnQuDQoNCj4gDQo+IEFueXdheSwgSSB0
-aGluayB3ZSBzaG91bGQgdGFrZSB0aGUgcGx1bmdlIGFuZCByZW9yZGVyIHRoZSBoeXBlcmNh
-bGxzLg0KPiBGb3IgZG9tYWluIGNyZWF0aW9uIGl0cyBmYWlybHkgc2ltcGxlLsKgIEZvciBt
-aWdyYXRpb24sIGEgbGl0dGxlIG1vcmUNCj4gY29tcGxpY2F0ZWQgYmVjYXVzZSBtYXhfdmNw
-dXMgd2lsbCBoYXZlIHRvIG1vdmUgaW50byB0aGUgY2FsbGJhY2sgYXQgdGhlDQo+IGVuZCBv
-ZiB0aGUgaGVhZGVyIGJsb2NrLg0KPiANCg0KQUlVSSwgd2Ugd291bGQgd2FudCB0aGUgcG9s
-aWN5IHRvIGJlIGtub3duIChhbmQgaW1tdXRhYmxlKSBhdCB0aGUgdGltZSANCm9mIG1heF92
-Y3B1czsgd2hpY2ggd291bGQgcmVmYWN0b3IgKG9yIGRyb3ApIHF1aXRlIGEgbG90IG9mIHN0
-dWZmIGFyb3VuZCANCiJwb2xpY3lfY2hhbmdlZCIgY2FsbGJhY2tzLg0KDQpJIHRoaW5rIHRo
-YXQncyBhIGdvb2QgaWRlYSwgYnV0IEkgd291bGQgcHJlZmVyIHNwbGl0dGluZyBpdCBmcm9t
-IA0KeGNyMC1zcGVjaWZpYyBjaGFuZ2VzIChvciBwdXR0aW5nIGl0IGluIHRoZSBvdGhlciBw
-YXJ0IG9mIHRoZSBzZXJpZXMpLg0KDQo+IElzIHRoaXMgc29tZXRoaW5nIHlvdSBjb3VsZCBs
-b29rIGludG8/DQo+IA0KPiB+QW5kcmV3DQoNCkkgY2FuIHRyeS4NCg0KVGVkZHkNCg==
+>> - I would propose to upstream the definition of the Dockerfile to 
+>> generate
+>> the image, so that downstreams may benefit from it and it is better
+>> documented.
+> 
+> Sounds good to me. And it's somewhere easy to track.
+> 
+>> - Would you be open to update to the latest ECLAIR release 16.0.0 
+>> instead?
+>> That could have, aside from more bugs fixed, some nice features that 
+>> Xen
+>> developers may benefit from having.
+> 
+> The image already exist: `eclair:16.0`, but the last phase of the job
+> fails when it talks to the report server on the host.
 
---------------E2VEQOmdbXRb3GmsW8YSd58H--
+Yes, we changed quite a bit our DB format in 16.0.0, so these results 
+can only be served by the 16.0.0 eclair_report
 
---------------emCiG84gImAP2eQkYSFmYzT3
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+> 
+> That's probably the error:
+>     Command failed: /opt/bugseng/eclair/bin/eclair_report 
+> -db='/space/bugseng-1/XEN.ecdf/xen-project/people/anthonyper/xen/ECLAIR_normal/wip/ARM64/17812150859/PROJECT.ecd' 
+> -sel_unfixed=unfixed -print='',reports_count()
+>     FATAL: exception caught: database error (26)
+>     file is not a database
+> 
+>     
+> https://gitlab.com/xen-project/people/anthonyper/xen/-/pipelines/3037369397
+> 
+> I haven't had time to try to update eclair on the runner and find out 
+> if
+> we can use multiple version of eclair in containers.
+> 
+> 
+> As for the Dockerfile, this is likely the one I've used, there's still
+> plenty of deps that could be removed since we only build the hypervisor
+> I think. The Arm specific stuff could be removed, or at least the
+> "arm.sources" and --add-architecture, as I don't think they are
+> necessary but I kept them for now. Otherwise, I did quite a bit of
+> cleanup from the Dockerfile I've been given.
+> 
 
------BEGIN PGP SIGNATURE-----
+I agree, a few things can be removed (e.g. texlive-* is probably not 
+needed). It will need some experimentation.
 
-wsD5BAABCAAjFiEEGAIew9LzHY3pdrqtZg+p0QLLz9AFAmsioM8FAwAAAAAACgkQZg+p0QLLz9BO
-AAv/V+gBrb3glaSQtWBkuBnpRfVs4hlsWr/K0a8hX+kVIckV6ZFZFuAXTwjz9R/yOA4Q6MSFaubX
-sxf7VYTTNlbLK8h7+HeeloZMGY1JikL75piOz7rNwaE1vS8hKeIqeaqURtdN68yB9izwgPrR8ov+
-iSC2mGeQ5U++GYFCZFHhtayIGenQCsuzYvxN6CmhUolv3/QZskph2Ky2JvvaEzG87HiVmxezh3Hr
-lNeTwfYNiIqisYWbm/hssMaxTAR9OuK7JCwwRRu4sEDhTmTQCihUM3gDmC5W627QAxGpt2aE709B
-Lysd4ZG6EN9f+c6x0RqOI4UlhQ2iOxTbDTng8uXR0kvb1vawVfo+Sq08DYeS6mbgKJyqo0Qp0KIc
-zCjWcPBQ/HAgTsFeox5QVEIrkUoatqszWvvnl3mylEIEUGrMYgTsBjEjftN3qpIOuine87v8Ky1j
-YRuFBtiq5eEUWV3AVXFJ9IxqLRr18HpE4MMr6w3NImJExvLiNgXzFJ7jcR8k
-=jCOR
------END PGP SIGNATURE-----
+>     # syntax=docker/dockerfile:1
+>     FROM ubuntu:24.04
+> 
+>     # TODO: Adapt the following lines to match your installer
+>     ARG EclairVersion=16.0.0
+>     ARG EclairVariant=MCP-l64P
+>     # TODO: Adapt the following line with your timezone
+>     # It should match with the timezone of the license server
+>     # if detachable licenses are used
+>     ARG TimeZone=Etc/UTC
+>     # TODO: Adapt the following line providing the host IP adress or if 
+> the license
+>     # keys are installed in the container host.docker.internal ARG
+>     #DockerHost=host.docker.internal
+>     ARG DockerHost=172.17.0.1
+> 
+>     ARG SetupDir=/tmp/eclair-${EclairVersion}-${EclairVariant}
+>     ARG SetupFile=ECLAIR_${EclairVersion}-${EclairVariant}_Setup.run
+> 
+>     ENV LANG=C.UTF-8
+>     ENV DEBIAN_FRONTEND=noninteractive
+>     ENV ECLAIR_TOP_DIR=/opt/bugseng/eclair-${EclairVersion}
+> 
+>     RUN <<EOF
+>     #!/bin/bash
+>         set -e
+> 
+>         apt-get update
+> 
+>         DEPS_misc=(
+>             apt-utils
+>             curl
+>             tzdata
+>             xz-utils
+>         )
+> 
+>         apt-get -y install "${DEPS_misc[@]}"
+> 
+>         ln -fs /usr/share/zoneinfo/${TimeZone} /etc/localtime
+>         dpkg-reconfigure tzdata
+> 
+>         # XEN dependencies
+>         DEPS=(
+>             # Xen
+>             bison
+>             build-essential
+>             checkpolicy
+>             #clang
+>             flex
+>             python3-minimal
+>             # Do we need specific version?
+>             # Yes, via CC_ALIASES set in the xen repo
+>             gcc-12
+>             g++-12
+> 
+>             # Tools (general)
+>             git-core
+>             # libxenguest dombuilder
+>             zlib1g-dev
+>             # libacpi
+>             acpica-tools
+>             # libxl
+>             libjson-c-dev
+>             uuid-dev
+>             # RomBIOS
+>             bcc
+>             bin86
+>             # xentop
+>             libncurses-dev
+>             # Python bindings
+>             python3-dev
+>             python3-setuptools
+> 
+>             # Stubdom download/extract
+>             bzip2
+> 
+>             # Qemu build
+>             ninja-build
+>             libpixman-1-dev
+>             libglib2.0-dev
+> 
+>             # doc
+>             pandoc
+>             texinfo
+>             texlive-fonts-extra
+>             texlive-fonts-recommended
+>             texlive-latex-base
+>             texlive-latex-recommended
+>             tgif
+>             transfig
+>             markdown
+>         )
+> 
+>         apt-get -y install "${DEPS[@]}"
+> 
+>         rm -rf /var/lib/apt/lists/*
+>     EOF
+> 
+>     RUN sed -i -e '/^Components/a Architectures: amd64 i386' 
+> /etc/apt/sources.list.d/ubuntu.sources
+>     ADD arm.sources /etc/apt/sources.list.d
+> 
+>     RUN <<EOF
+>     #!/bin/bash
+>         set -e
+> 
+>         dpkg --add-architecture arm64
+>         dpkg --add-architecture armhf
+> 
+>         apt-get update
+> 
+>         DEPS=(
+>             binutils-aarch64-linux-gnu
+>             g++-12-aarch64-linux-gnu
+>         )
+>         apt-get -y install "${DEPS[@]}"
+> 
+>         apt-get -y autoremove
+>         rm -rf /var/lib/apt/lists/*
+>     EOF
+> 
+>     COPY ${SetupFile} /tmp
+> 
+>     RUN <<EOF
+>     #!/bin/bash
+>         set -e
+> 
+>         cd /tmp
+>         chmod +x ${SetupFile}
+>         ./${SetupFile} --keep --noexec --accept
+> 
+>         # Installing of ECLAIR
+>         cd ${SetupDir}
+>         mkdir -m 755 -p "${ECLAIR_TOP_DIR}"
+>         mv * "${ECLAIR_TOP_DIR}"
+>         cd "${ECLAIR_TOP_DIR}/.."
+>         ln -sf "$(basename "${ECLAIR_TOP_DIR}")" eclair
+>         "${ECLAIR_TOP_DIR}/bin/postinstall.sh"
+> 
+>         # Cleaning of temporary files
+>         rm -rf ${SetupDir}
+>         rm -rf /tmp/${SetupFile}
+>     EOF
+> 
+>     # Updating PATH
+>     ENV PATH=${PATH}:${ECLAIR_TOP_DIR}/bin
+> 
+>     # Configuring licence fetching settings
+>     RUN mkdir -p $HOME/.hasplm && \
+>         echo "serveraddr=${DockerHost}" > $HOME/.hasplm/hasp_113938.ini
+> 
+>     RUN cp -a $HOME/.hasplm /
+> 
+>     # Updating PATH
+>     ENV PATH=${PATH}:${ECLAIR_TOP_DIR}/bin
+> 
+> 
+> Cheers,
+> 
+> 
+> --
+> Anthony Perard | Vates XCP-ng Developer
+> 
+> XCP-ng & Xen Orchestra - Vates solutions
+> 
+> web: https://vates.tech
 
---------------emCiG84gImAP2eQkYSFmYzT3--
+-- 
+Nicola Vetrini, B.Sc.
+Software Engineer
+BUGSENG (https://bugseng.com)
+LinkedIn: https://www.linkedin.com/in/nicola-vetrini-a42471253
 
