@@ -2,41 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84675606A31D
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:11:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08385606A31D
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 16:22:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=OjV4p9/3
-Received: from list by lists.xenproject.org with outflank-mailman.1534737.1716000 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=pYkMdO2i
+Received: from list by lists.xenproject.org with outflank-mailman.1534759.1716011 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdrbM-00034D-0h; Wed, 16 Dec 2026 16:11:36 +0000
+	id 1xdrlb-0005fl-Uw; Wed, 16 Dec 2026 16:22:11 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1534737.1716000; Wed, 16 Dec 2026 16:11:35 +0000
+Received: by outflank-mailman (output) from mailman id 1534759.1716011; Wed, 16 Dec 2026 16:22:11 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdrbL-000346-UG; Wed, 16 Dec 2026 16:11:35 +0000
-Received: by outflank-mailman (input) for mailman id 1534737;
- Wed, 16 Dec 2026 16:11:35 +0000
+	id 1xdrlb-0005fe-Qt; Wed, 16 Dec 2026 16:22:11 +0000
+Received: by outflank-mailman (input) for mailman id 1534759;
+ Wed, 16 Dec 2026 16:22:11 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xdrbL-00032v-3K
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 16:11:35 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27fa9374600072f0@swg.vates.tech>)
+ id 1xdrlb-0005fY-53
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 16:22:11 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdrbJ-00AogS-OZ
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 17:11:33 +0100
-Received: from [10.42.69.1] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b22b82a-8faa-0a2a0a5109dd-0a2a450185ee-48
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:11:33 +0100
-Received: from [213.182.54.15] (helo=mailo.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b22b528-5bcc-0a2a45010019-d5b6360fdb70-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 16:58:32 +0100
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
- via ip-206.mailobj.net [213.182.55.206]
- Wed, 16 Dec 2026 16:58:28 +0100 (CET)
+ id 1xdrla-00AqGO-96
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 17:22:10 +0100
+Received: from [10.42.69.11] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27fa9374600072f0@swg.vates.tech>)
+ id 6b22ba98-2eae-0a2a0a5409dd-0a2a450bcdfe-42
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:22:10 +0100
+Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27fa9374600072f0@swg.vates.tech>)
+ id 6b22bab1-b7e8-0a2a450b0019-b9ff1c22a445-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 17:22:10 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a27fa9374600072f0.003 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Wed, 16 Dec 2026 16:22:05 +0000
+Received: from l14 (areims-651-1-80-194.w90-18.abo.wanadoo.fr [90.18.187.194])
+ (Authenticated sender: anthony.perard)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 54C689201DA;
+ Wed, 16 Dec 2026 16:22:05 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,168 +53,83 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mailo header.d=bernhard.kaindl.dev header.i="@bernhard.kaindl.dev" header.h="X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:X-Mailer"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bernhard.kaindl.dev;
-	s=mailo; t=1797436708;
-	bh=d66Rcx6ipCMe4sORuM5LLUAr3Ne4V992gfsGehiAuIs=;
-	h=X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	b=OjV4p9/3WDDdjg3NIiW5iIf5cRXfKRb3KVOrJeUFnOVOrZ718LXwLgMhVhbtN68wv
-	 5cxpE6ZLhQ4qkvkcwhMMSVDO4qxB66onPz2nU3ZXIkBuc2haNOlx3EUG9SsNUKUpvc
-	 EIq3J4beQte39/oVGg59tb7x3g8swrjzDXO/zAxI=
-X-EA-Auth: 24WP+AitlbSa3p31RMio2iGMLQ3ElBa8Z/1qz0b282i78fOV9eUU6wsvLOe8RnuWrgv6PeBAXxgXMastnCS4fBVxDiIsJgmj1m/fvE1x+gqP2rrcmA2GwA==
-From: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
-Date: Wed, 16 Dec 2026 16:58:09 +0100
-Subject: [PATCH 6/8] docs: Move the unsorted documents to the hypervisor
- guide
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=A9+/AeBQ5NhqeN+KabEmuqiAcMx0Mjs2tb1tNvSbeSI=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
+ b=pYkMdO2ii3v4d+xK8YBMeqhF0AmGBY6cvXZB+Q9OlSONMTUeijMHTSJ2E240Bm0kol9bqVBOG
+ +YQkslJZgMXHrA4IiSI0ecHXzgXvkQ9d5KbkHZJALa3To3VFiB+NT8T+d59rYeOE4Hs0jNodj7+
+ W78LNhhydfH04LbOath3nNct0my/p5nzXRHIiz9WKVSB+XrswGpYSojcr4/iduYAzgVWwkB/KnM
+ jfHiiC+iAEp5fy2tERnXgmo9Ig63ScejKwECDTE/yOFpK3t7KBmmKL6QFIZInGAeedMnnCtNWrd
+ JMHBuk1wV40uofuwtyWGVNrtEvvHD38me2uzDs7fCFrw==
+X-Zone-Loop: abb7ff32a59806cafa74322f73c09ce32bab9d143045
+x-campaign-type: default
+x-transaction-id: 0a5ed78c-b317-4f48-9d03-1eea0ad4b6ea
+x-swg-uid: 01-c0d2ad93-f428-478a-bdaf-8bb07880a231
+X-Mailer: Sweego
+Message-ID:
+ <1797438125.8631fc262581453bbf619ec5b2062170.1a27fa9374600072f0@vates.tech>
+x-swg-bid: 1797438125.8631fc262581453bbf619ec5b2062170.1a27fa9374600072f0
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+Date: Wed, 16 Dec 2026 17:22:05 +0100
+From: Anthony PERARD <anthony.perard@vates.tech>
+To: Bala Andegue =?iso-8859-1?Q?Fran=E7ois?= Lionnel <balaandeguefrancoislionnel@gmail.com>
+Cc: Stephen Cheng <stephen.cheng@citrix.com>,
+	xen-devel@lists.xenproject.org
+Subject: Re: [PATCH] tools/xenconsoled: fix detection of sscanf() failure in
+ xs_gather()
+References: <20261127222049.128481-1-balaandeguefrancoislionnel@gmail.com>
+ <20261203043613.238744-1-stephen.cheng@citrix.com>
+ <CABqoPO4rgbLpfdEXsXBHMTOWh_noeSqRq5tQibW_gGi-UKAPHA@mail.gmail.com>
+ <CABqoPO4vUdYr-wqa_HD2j5Zsm42TmnL5D==9pOVD8nuEwBA2UQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-claims-docs-v8-v1-6-1bd2471c83f7@bernhard.kaindl.dev>
-References: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev>
-In-Reply-To: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev>
-To: xen-devel@lists.xenproject.org
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>, 
- Anthony PERARD <anthony.perard@vates.tech>, 
- Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
- Julien Grall <julien@xen.org>, 
- =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
- Stefano Stabellini <sstabellini@kernel.org>, 
- "Daniel P. Smith" <dpsmith@apertussolutions.com>, 
- Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>, 
- Bernhard Kaindl <bernhard.kaindl@citrix.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436697; l=3206;
- i=xen-devel@bernhard.kaindl.dev; s=20261024; h=from:subject:message-id;
- bh=WhISFg9Secy37qusXqrAKGdUUv7967EZp7Os5VigbVM=;
- b=d2nO6YdY5wh8IlYgRKGFAOeeDZ9dsVu3jwW+ki5PKfAwKD+J2zBtHCFEjUTasI+gYv0botArg
- yHxyk9MEh4PBT7EJiiVy2EwdY94kBWpvehtBUgctbwZXPSCHApgQQuc
-X-Developer-Key: i=xen-devel@bernhard.kaindl.dev; a=ed25519;
- pk=oIjnI/us0Uh5d/WP18V5IQq/FrLPUp+W0JAhJ9QCQIs=
-X-purgate-ID: tlsNG-d62444/1797436712-BD0ED5FD-7034B830/0/0
+Content-Disposition: inline
+In-Reply-To: <CABqoPO4vUdYr-wqa_HD2j5Zsm42TmnL5D==9pOVD8nuEwBA2UQ@mail.gmail.com>
+X-BM-Disclaimer: Yes
+Content-Type: multipart/alternative; boundary="-=Part.ad.a0c8ae2702a551ef.1a27fa9357e.d96e9203b6c11369=-"
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1797438125448
+X-purgate-ID: tlsNG-42698a/1797438130-184CB9EA-D09F659C/0/0
 X-purgate-type: clean
-X-purgate-size: 3266
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 836
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bernhard Kaindl <bernhard.kaindl@citrix.com>
+---=Part.ad.a0c8ae2702a551ef.1a27fa9357e.d96e9203b6c11369=-
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The docs have a few misc documents that aren't sorted yet.
-Group these documents into the sections they belong to.
+On Mon, Dec 14, 2026 at 11:51:08AM +0100, Bala Andegue Fran=C3=A7ois Lionne=
+l wrote:
+> Hi Anthony,
+>=20
+> Gentle ping on this patch, in case it got lost=2E It has a Reviewed-by
+> from Stephen Cheng and still applies to current staging=2E
+>=20
+> It also carries an Assisted-by: tag, which is no longer wanted=2E Could
+> you drop it when committing? I can also resend without it if you
+> prefer=2E
 
-Assisted-by: Copilot:claude-sonnet, Copilot:claude-haiku # updates for v8, review
-Signed-off-by: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
----
- docs/{misc => designs}/cache-coloring.rst |  4 ++--
- docs/designs/index.rst                    |  1 +
- docs/hypervisor-guide/index.rst           |  6 +++++-
- docs/index.rst                            | 16 ----------------
- docs/{ => misc/xen-makefiles}/faq.rst     |  0
- docs/misc/xen-makefiles/makefiles.rst     |  2 ++
- 6 files changed, 10 insertions(+), 19 deletions(-)
+No, that's fine,
 
-diff --git a/docs/misc/cache-coloring.rst b/docs/designs/cache-coloring.rst
-similarity index 99%
-rename from docs/misc/cache-coloring.rst
-rename to docs/designs/cache-coloring.rst
-index e156062aa2..0c078e2946 100644
---- a/docs/misc/cache-coloring.rst
-+++ b/docs/designs/cache-coloring.rst
-@@ -1,7 +1,7 @@
- .. SPDX-License-Identifier: CC-BY-4.0
- 
--Xen cache coloring user guide
--=============================
-+Cache Coloring
-+==============
- 
- The cache coloring support in Xen allows to reserve Last Level Cache (LLC)
- partitions for Dom0, DomUs and Xen itself. Currently only ARM64 is supported.
-diff --git a/docs/designs/index.rst b/docs/designs/index.rst
-index 58dceb359c..6813983619 100644
---- a/docs/designs/index.rst
-+++ b/docs/designs/index.rst
-@@ -17,3 +17,4 @@ and for those interested in the internal workings of Xen.
-    non-cooperative-migration
-    qemu-deprivilege
-    xenstore-migration
-+   cache-coloring
-diff --git a/docs/hypervisor-guide/index.rst b/docs/hypervisor-guide/index.rst
-index 9c80333055..e6644e5951 100644
---- a/docs/hypervisor-guide/index.rst
-+++ b/docs/hypervisor-guide/index.rst
-@@ -14,7 +14,11 @@ in understanding the inner workings of the Xen hypervisor.
-    :maxdepth: 2
- 
-    ../designs/index
-+   ../misc/xen-makefiles/makefiles
-+   ../misc/ci
-    code-coverage
- 
-    x86/index
--   arm/index
-\ No newline at end of file
-+   arm/index
-+   ../misra/index
-+   ../fusa/index
-diff --git a/docs/index.rst b/docs/index.rst
-index 32c4dcdcae..bf8fafaced 100644
---- a/docs/index.rst
-+++ b/docs/index.rst
-@@ -51,21 +51,6 @@ kind of development environment.
-    :maxdepth: 2
- 
-    hypervisor-guide/index
--   misc/ci
--
--
--Unsorted documents
--------------------
--
--Documents in need of some rearranging.
--
--.. toctree::
--   :maxdepth: 2
--
--   misc/xen-makefiles/makefiles
--   misra/index
--   fusa/index
--   misc/cache-coloring
- 
- 
- Miscellanea
-@@ -73,5 +58,4 @@ Miscellanea
- 
- .. toctree::
- 
--   faq
-    glossary
-diff --git a/docs/faq.rst b/docs/misc/xen-makefiles/faq.rst
-similarity index 100%
-rename from docs/faq.rst
-rename to docs/misc/xen-makefiles/faq.rst
-diff --git a/docs/misc/xen-makefiles/makefiles.rst b/docs/misc/xen-makefiles/makefiles.rst
-index bc2f932fbc..f5f1444b09 100644
---- a/docs/misc/xen-makefiles/makefiles.rst
-+++ b/docs/misc/xen-makefiles/makefiles.rst
-@@ -183,3 +183,5 @@ Custom commands
- 		MKFLASK include/flask.h
- 
- 	will be displayed with "make V=0". (V=0 is the default)
-+
-+.. include:: faq.rst
+Acked-by: Anthony PERARD <anthony=2Eperard@vates=2Etech>
+
+Thanks,
+
 
 -- 
-2.43.0
+Anthony Perard | Vates XCP-ng Developer
 
+XCP-ng & Xen Orchestra - Vate=
+s solutions
 
-
+web: https://vates=2Etech
+---=Part.ad.a0c8ae2702a551ef.1a27fa9357e.d96e9203b6c11369=---
 
