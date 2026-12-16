@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55099606A31D
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:52:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B3F606A31D
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lITpsKcF
-Received: from list by lists.xenproject.org with outflank-mailman.1535530.1716260 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qgnOyCNF
+Received: from list by lists.xenproject.org with outflank-mailman.1535531.1716270 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdymn-0008K4-3r; Wed, 16 Dec 2026 23:51:53 +0000
+	id 1xdymo-000056-FI; Wed, 16 Dec 2026 23:51:54 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1535530.1716260; Wed, 16 Dec 2026 23:51:53 +0000
+Received: by outflank-mailman (output) from mailman id 1535531.1716270; Wed, 16 Dec 2026 23:51:54 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdymn-0008Jx-0U; Wed, 16 Dec 2026 23:51:53 +0000
-Received: by outflank-mailman (input) for mailman id 1535530;
- Wed, 16 Dec 2026 23:51:51 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xdymo-00004w-AU; Wed, 16 Dec 2026 23:51:54 +0000
+Received: by outflank-mailman (input) for mailman id 1535531;
+ Wed, 16 Dec 2026 23:51:53 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gabi.qs.mail@gmail.com>) id 1xdyml-0008Jq-Jq
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 23:51:51 +0000
+ (envelope-from <gabi.qs.mail@gmail.com>) id 1xdymn-0008Jw-1l
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 23:51:53 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdyml-004Buc-0f
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:51:51 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xdymm-006ZG8-F5
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:51:52 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b2323a4-bab6-0a2a0a5309dd-0a2a4508ccdc-40
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 00:51:50 +0100
-Received: from [209.85.128.41] (helo=mail-wm1-f41.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2323bf-8faa-0a2a0a5109dd-0a2a4505c1bc-48
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 00:51:52 +0100
+Received: from [209.85.128.47] (helo=mail-wm1-f47.google.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b232416-f659-0a2a45080019-d1558029c9b6-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 00:51:50 +0100
-Received: by mail-wm1-f41.google.com with SMTP id
- 5b1f17b1804b1-4bd46dde6e3so966145e9.3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 15:51:50 -0800 (PST)
+ id 6b232418-4cb1-0a2a45050019-d155802fec39-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 00:51:52 +0100
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-4bd88ecdb6cso1633155e9.0
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 15:51:52 -0800 (PST)
 Received: from ws-fedora.tail006fee.ts.net (cm-93-156-217-168.telecable.es.
  [93.156.217.168]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfcacd4sm138484785e9.9.2026.12.16.15.51.49
+ 5b1f17b1804b1-4bd8bfcacd4sm138484785e9.9.2026.12.16.15.51.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 15:51:49 -0800 (PST)
+ Wed, 16 Dec 2026 15:51:51 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,45 +50,46 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797465110; x=1798069910; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q4X4goEC337cmbqMc8GClnjuaiRsFBqu3To/tTY05uQ=;
-        b=lITpsKcFMVrubu5ahfF7RkXkBmLBU6KxHFXrp5Fn5Kan+lRRCmTPdMl+YON0c963Uu
-         gRR0PR8ZCMHKG5IwAuGNwhyfKMW5HrHCFl+tnPwxLdMxaGpAvX/IsyzanTO1xzzIG/4F
-         Aq+BZnPlXRzRJK3LJYsWiAoAjT6g/3Gy44qIAT81f9j38GnlLy9hQS5HUowofWdCTj+1
-         ihzA9W/zrU6tYyUyWO4LBQKJN6grcp4zm9FUUnCGdP4n2FUKqrHXBwWA/L0+Ajasay6C
-         prJpQCRi0k5rzsr/GTs3Sm/ZZUjubeisyY3Oc5c8TsA+YIjyimOIrIC6MRXNFDGd7XB4
-         urEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797465110; x=1798069910;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797465112; x=1798069912; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Q4X4goEC337cmbqMc8GClnjuaiRsFBqu3To/tTY05uQ=;
-        b=TuyUJGa+DioaV6m6/hU746D01y1A+hef3wRCDGXFxNAMVOTpEL2zerPG9h2LqGY4Pk
-         XBi27LyhU6tTNMkbjl6UTQ2LATlK/OYmL5wvCOL0WcydCq1p2jAvwDncCK6AAmxTynbW
-         2JKx0YoVhpSR6+VP9Yi+t7EAJl5i7+PvSj5xsWCvgNfUNs99WSWsEZfgB9khDRVPbQ8L
-         VCy7NzwuGEllsY52/NlCbv2FL34O8bmXS/NkEGbxJ2ERO3hrOh3aQVkCdTCHp+EmyMMe
-         J6Z9Ib0cT8iIaBFyi1fGS9eXKMtqSfSLN4I8bvjCIZwOEy9A50Ou12kpmYOJ6kiv31n2
-         9LAQ==
-X-Gm-Message-State: AB4q+uFKL4FoTIWZc3TKo1ke0dS9XqG21kLH1dtPmnf9iNh+Qwqe7Dqw
-	4xYKQwlco48qK7jqH+SNeZ1Za4dIfhKNf8WNRxPX+5u6GOXGeTj5mjGMM2DTlkJV
-X-Gm-Gg: AZFdTZdYpX2RlPzcqxux0Wdx8c9aJFnUSRjDeKOEvvqBW87UfsqV8PcFjTnxizRGyPc
-	S0y1etmQ3K7tF6KpuZ4raUetGWf1HBCtVAl+9p9StzFMvSW/BQxV0lU1flJh5EPsK8IdS+kV+ef
-	HvA9917Ha1IFyaIfE7ac6DZIBQpBVV/r5jszW0hSb+U0RQ2VO5nI7OvHFW5gqfNweuPBNKcAQfl
-	x6CqCiwd/L2MnS2PuXLbZMGNH+9pRTtEgW2spLRn4iFUekmV5wBeqqRDf7K7DM/dOr1XZ4ZZtwq
-	dMAlTVifYkH89fBJ0t73hI97iQDnotqUEsHDw54+pWdo5oy7RZYxvxNVvMe1m+ppEXKRk8xDo6M
-	OG4hkL72/qJhRF1c+RpT2ogA1tWud9+kf0FPIdg0vC5/aL6xw0R55Udl1rV9z4FoNJg7gtJs2Kw
-	gB7m2qtfNVB09QkkjwN2XcPiPY+/stTB4efyXXDYGtnmYdR7rU4S9C8mcFXgFuN6yUqI87vXp70
-	63Rg3cYnmwFrAqePTeWwukHyJdPegjwIkYBFZSxYbl+enIFADCXFJDlLh5YYkwyxfU4n+o5b1Ao
-	ADEOjknRcVGJQn8EVm6PrV/tmqxn4iaiJNv30/y5zNoU0n4ezJxHnrZXA9hiA77EKOyxfsSZGko
-	I9UHmWluOxxJstkDG7yacUtCILnw/L/M=
-X-Received: by 2002:a05:600c:4f11:b0:4bc:2f60:29e9 with SMTP id 5b1f17b1804b1-4bd9e0fdda0mr1023845e9.18.1797465110370;
-        Wed, 16 Dec 2026 15:51:50 -0800 (PST)
+        bh=TkyZSEYbP0ZtURpTTFsIOU/pC6ahPS7rVcZpR5X2eJE=;
+        b=qgnOyCNFbzZyCVN/fi3l6ROOVUBbrlxdcQwS+IopDw/CQUvKJ0WEZwCSPFc/vGXCPj
+         8l249OQtZgf9GdXtx6nUT4SWUlfXsHGb7KUvJujV9QuM8yu+hY/eDf1nI4j416+taKqO
+         Xd/yhMmvuM/cr7uOpQHGrZDmpzGaWU3DRqzJ7YwAxYD2wdTFfSeBmWHvQFMWrR6/RP6x
+         nNrKHR8NcnhotS6IgBxl3Wexx9aO1SKaARRBA4cSzMrUY2Q82lRlMS7pSkHUzniBCOHO
+         vd+0yw2qMyopeai4Vsdz43Wor/bL0sOitjAf2bDxFVx8QPLlqWRWAyLskL5SCpIgfNpC
+         QkRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797465112; x=1798069912;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TkyZSEYbP0ZtURpTTFsIOU/pC6ahPS7rVcZpR5X2eJE=;
+        b=c+O48tS1jLB1/Jrdv2ArJbiflMY8rOzRLcpCMVAWlHDetjcmfv3DZrzjo4W5kZ3YVZ
+         y5WzIYopn8eSzJAp4UiIX3/8VRrrG58IWPG5jio6u3avZ8Kvy6L+naUzv+yc9bhRVhHo
+         nbP7JW43Wb1efVBCwSERmrlfl6m6hO982kkCXOZfmG9jUnwNhB2VwqZyd2RuorudQzpB
+         SdJX6OkMT55pTPacNwMWWDZMsqHD5R6dZvWxosIBC2jUimk+pvsA2BpKTfGxfAZXBuDf
+         nTigpOnHPf3uQa5Efz0rR+ofSuOU/garmVDrtJAyMOUZO/fCIxmUjf9GhDvbkAjp2aRk
+         DH1Q==
+X-Gm-Message-State: AB4q+uFnW2pVSTtehmtcmGi2mBpfvh/w3rbtcIDCnsqs8a26fh2ztO4Y
+	5dGofHEST3OL9vETWorZQx/7fBTSlfj/Kn/83ovSNyBhW3We0CnboRzDlCktq1T5
+X-Gm-Gg: AZFdTZcRrNbfRLa/j+7ZytECXer1B2m5GKTbJ5vK/kI/y/8aPQeHwMaS6qEyjfQB4UK
+	BaZ/yl+hjSUnJwOSvFCK4KkfY4ogvgVH3QXY8Uyj1C6jRS7S5vr3nyJGuBKeHeZaxS0ns0kFtGV
+	68OM3pSW4LpM3MDItX8lYRG8DG9D+9TUjuoWdlLUrOUD6um2oV9TkfCMT6INv/F3LttW0FfnvtK
+	vkBuA5XvhLQ8gznrWMuPo5Cy5QglqJZz8gqJuLavTaLqxzIVvjLK2GQhUAddyK1A18pvUnR3Kso
+	nUBw0LiN9BYSt3tAnZd0q+jgWboElSEvh1+w+ZqkQ6DD26JDICiSU05UECcVTsCd9j0UKpGEkno
+	Dzzm4oMcztwxcIdGpkfyJ83/ONweSMWRb1t4v+6Fshr16h+iXSDzodRFTm7mZlVaoB0OCOGk46j
+	0d8slT3woR9jJk8ubC9snv6w1zPUqDau4AJ1oToV/PMpQoWop4IWNCscHZnZlAncd+zXMNHZF+K
+	e/NiVdPnGGf3Lwcq9uMXpaLtpq4/qBl/VCHfkXDm1fjmdCPw/6Q9tOVo0hGWJf4eEkegi+fp2F+
+	TCEp7ak1REIN8HFNlaa72NTe1FaN1aZ1OiWyG3F2t+klvPmi9wR8MrmwZ/PFeVSfqBtXIPqbhm+
+	RcL1nPTg9FrbdPNjiNGI7KdFMQTghzlY=
+X-Received: by 2002:a05:600c:4e90:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bd9e0b405fmr1237355e9.6.1797465111861;
+        Wed, 16 Dec 2026 15:51:51 -0800 (PST)
 From: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
@@ -97,108 +98,164 @@ Cc: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
 	Bertrand Marquis <bertrand.marquis@arm.com>,
 	Michal Orzel <michal.orzel@amd.com>,
 	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: [PATCH 0/2] xen/arm: avoid updating the timer lines on every trap
-Date: Thu, 17 Dec 2026 00:50:52 +0100
-Message-ID: <20261216235054.99881-1-gabi.qs.mail@gmail.com>
+Subject: [PATCH 1/2] xen/arm: new vgic: avoid updating the vtimer line on every trap
+Date: Thu, 17 Dec 2026 00:50:53 +0100
+Message-ID: <20261216235054.99881-2-gabi.qs.mail@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216235054.99881-1-gabi.qs.mail@gmail.com>
+References: <20261216235054.99881-1-gabi.qs.mail@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-c1860d/1797465110-CDD4887B-6FC37E08/0/0
+X-purgate-ID: tlsNG-c201ff/1797465112-72EB12A1-51B44557/0/0
 X-purgate-type: clean
-X-purgate-size: 3212
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 5760
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+vtimer_update_irqs() is called on every trap to update the line level
+of the vtimer IRQ. This forces the IRQ lookup, its irq_lock and the
+injection check on every trap, even if the trap is unrelated to the
+vtimer, adding overhead.
 
-Following the latency concerns in the new vGIC GICv3 thread, I
-started looking at the work the new vGIC does on every trap.
+The line level is only needed when deciding if the IRQ is queued.
+vgic_prune_ap_list() already does that on every trap (unless the
+ap_list is empty, in which case there is nothing to update). A disabled
+IRQ is never on the ap_list, so vgic_mmio_write_senable() also needs to
+refresh it before queueing.
 
-vtimer_update_irqs() is called on every trap to update the line of
-both timer IRQs, even if the trap is unrelated to the timers. This
-forces the IRQ lookup, its irq_lock and the injection check twice per
-trap, adding overhead to every exit.
+Add vgic_update_vtimer_line(), call it from both places and drop the
+vtimer update from vtimer_update_irqs().
 
-This series moves the virtual timer update to vgic_prune_ap_list() and
-to when the IRQ is enabled, and the physical timer update to the
-CNTP_* write handlers. Therefore, vtimer_update_irqs() isn't needed
-anymore and is removed.
+Signed-off-by: Gabriel Quintáns Souto <gabi.qs.mail@gmail.com>
+---
+ xen/arch/arm/vgic/vgic-mmio.c |  9 ++++++++
+ xen/arch/arm/vgic/vgic.c      | 40 +++++++++++++++++++++++++++++++++++
+ xen/arch/arm/vgic/vgic.h      |  1 +
+ xen/arch/arm/vtimer.c         | 14 ------------
+ 4 files changed, 50 insertions(+), 14 deletions(-)
 
-I started with this instead of the hardware mapped vtimer rework or
-reducing the GICH MMIO accesses, which I plan to look at after this
-series, because I prefer to deal first with the small stuff, which is
-independent and easier to review. The new vGIC in staging only supports
-GICv2, but the code touched here is common, so it also helps GICv3.
-
-For the measurements I used a Raspberry Pi 4 Model B (GICv2). I built
-Xen with GCC 16.2.1, CONFIG_NEW_VGIC=y, CONFIG_SCHED_NULL=y and
-CONFIG_DEBUG=y. The board boots Xen directly from the Raspberry Pi
-firmware, which needs a small local change in the DT boot module
-parsing. It doesn't touch any GIC code. Xen runs with:
-
-  dom0_mem=512M dom0_max_vcpus=3 sched=null
-
-dom0 and the domU both run Linux 7.4-rc4. The domU has its own pCPU
-and only a busybox initramfs, so nothing else runs while measuring:
-
-  name    = "lat"
-  kernel  = "/root/lat/Image"
-  ramdisk = "/root/lat/initramfs.cpio.gz"
-  extra   = "console=hvc0"
-  memory  = 256
-  vcpus   = 1
-  cpus    = "3"
-
-Inside the domU I loaded a tiny module that does a null hypercall one
-million times, reading CNTVCT_EL0 around each call:
-
-  preempt_disable();
-  for (u64 i = 0; i < reps; i++) {
-      start = read_cntvct();    /* isb; mrs cntvct_el0 */
-      version = HYPERVISOR_xen_version(XENVER_version, NULL);
-      end = read_cntvct();
-      delta = end - start;
-      total_ticks += delta;
-      if (delta < min_ticks)
-          min_ticks = delta;
-  }
-  preempt_enable();
-
-Interrupts are left enabled on purpose. If they're masked, the virtual
-timer fires during the loop and is never handled, so its IRQ stays on
-the ap_list and every exit also syncs the LRs.
-
-I loaded the module five times on each build and all runs gave the
-same result:
-
-  staging:          average 1916 ns, min 1888 ns
-  staging + series: average 1043 ns, min 1018 ns
-
-That's 873 ns less per exit. Both builds have debug=y, though, so I
-guess the numbers will be lower on a release build.
-
-Best regards,
-Gabriel
-
-Gabriel Quintáns Souto (2):
-  xen/arm: new vgic: avoid updating the vtimer line on every trap
-  xen/arm: vtimer: avoid updating the phys_timer line on every trap
-
- xen/arch/arm/include/asm/vtimer.h |  1 -
- xen/arch/arm/traps.c              |  1 -
- xen/arch/arm/vgic/vgic-mmio.c     |  9 ++++
- xen/arch/arm/vgic/vgic.c          | 40 ++++++++++++++++
- xen/arch/arm/vgic/vgic.h          |  1 +
- xen/arch/arm/vtimer.c             | 77 +++++++++++--------------------
- 6 files changed, 78 insertions(+), 51 deletions(-)
-
+diff --git a/xen/arch/arm/vgic/vgic-mmio.c b/xen/arch/arm/vgic/vgic-mmio.c
+index 145f95da91..5efb6f21c9 100644
+--- a/xen/arch/arm/vgic/vgic-mmio.c
++++ b/xen/arch/arm/vgic/vgic-mmio.c
+@@ -88,6 +88,15 @@ void vgic_mmio_write_senable(struct vcpu *vcpu,
+         }
+ 
+         irq->enabled = true;
++
++       /*
++        * A disabled IRQ is not on the ap_list, so its virtual line_level
++        * is not refreshed while it is disabled. Refresh it before
++        * queueing so it does not carry on with an inconsistent state.
++        */
++        if ( vcpu->arch.virt_timer.irq == irq->intid )
++            vgic_update_vtimer_line(irq);
++
+         if ( irq->hw )
+         {
+             /*
+diff --git a/xen/arch/arm/vgic/vgic.c b/xen/arch/arm/vgic/vgic.c
+index 663fa16995..ccc2bce72b 100644
+--- a/xen/arch/arm/vgic/vgic.c
++++ b/xen/arch/arm/vgic/vgic.c
+@@ -409,6 +409,38 @@ void vgic_inject_irq(struct domain *d, struct vcpu *vcpu, unsigned int intid,
+     return;
+ }
+ 
++/**
++ * vgic_update_vtimer_line() - Refresh the vtimer virtual line level
++ * @irq:     The virtual IRQ, with irq->irq_lock held.
++ *
++ * This is for callers that already hold irq->irq_lock and decide
++ * themselves whether the IRQ is queued or removed afterwards.
++ * vgic_inject_irq() would take irq_lock again and queue the IRQ, so
++ * this only refreshes the virtual line_level from the timer state.
++ */
++void vgic_update_vtimer_line(struct vgic_irq *irq)
++{
++    /*
++     * For the virtual timer we read the current state from the hardware.
++     * Technically we should keep the CNTx_CTL_MASK bit here, to catch if
++     * the timer interrupt is masked. However Xen *always* masks the timer
++     * upon entering the hypervisor, leaving it up to the guest to un-mask it.
++     * So we would always read a "low" level, despite the condition being
++     * actually "high". Ignoring the mask bit solves this (for now).
++     *
++     * TODO: The proper fix for this is to make vtimer vIRQ hardware mapped,
++     * but this requires reworking the arch timer to implement this.
++     */
++    bool level = (READ_SYSREG(CNTV_CTL_EL0) &
++             (CNTx_CTL_ENABLE | CNTx_CTL_PENDING)) ==
++            (CNTx_CTL_ENABLE | CNTx_CTL_PENDING);
++
++    ASSERT(spin_is_locked(&irq->irq_lock));
++
++    if ( vgic_validate_injection(irq, level) )
++        irq->line_level = level;
++}
++
+ /**
+  * vgic_prune_ap_list() - Remove non-relevant interrupts from the ap_list
+  *
+@@ -437,6 +469,14 @@ retry:
+ 
+         BUG_ON(vcpu != irq->vcpu);
+ 
++        /*
++         * line_level does not follow the timer condition by itself.
++         * Refresh it from the timer state before the oracle decides
++         * whether the IRQ stays queued.
++         */
++        if ( vcpu->arch.virt_timer.irq == irq->intid )
++            vgic_update_vtimer_line(irq);
++
+         target_vcpu = vgic_target_oracle(irq);
+ 
+         if ( !target_vcpu )
+diff --git a/xen/arch/arm/vgic/vgic.h b/xen/arch/arm/vgic/vgic.h
+index 534b24bcd3..9a27f62f8b 100644
+--- a/xen/arch/arm/vgic/vgic.h
++++ b/xen/arch/arm/vgic/vgic.h
+@@ -50,6 +50,7 @@ struct vgic_irq *vgic_get_irq(struct domain *d, struct vcpu *vcpu,
+ void vgic_put_irq(struct domain *d, struct vgic_irq *irq);
+ void vgic_queue_irq_unlock(struct domain *d, struct vgic_irq *irq,
+                            unsigned long flags);
++void vgic_update_vtimer_line(struct vgic_irq *irq);
+ void vgic_kick_vcpus(struct domain *d);
+ 
+ static inline void vgic_get_irq_kref(struct vgic_irq *irq)
+diff --git a/xen/arch/arm/vtimer.c b/xen/arch/arm/vtimer.c
+index 18f5676158..e8ebe86a4f 100644
+--- a/xen/arch/arm/vtimer.c
++++ b/xen/arch/arm/vtimer.c
+@@ -383,20 +383,6 @@ static void vtimer_update_irq(struct vcpu *v, struct vtimer *vtimer,
+  */
+ void vtimer_update_irqs(struct vcpu *v)
+ {
+-    /*
+-     * For the virtual timer we read the current state from the hardware.
+-     * Technically we should keep the CNTx_CTL_MASK bit here, to catch if
+-     * the timer interrupt is masked. However Xen *always* masks the timer
+-     * upon entering the hypervisor, leaving it up to the guest to un-mask it.
+-     * So we would always read a "low" level, despite the condition being
+-     * actually "high".  Ignoring the mask bit solves this (for now).
+-     *
+-     * TODO: The proper fix for this is to make vtimer vIRQ hardware mapped,
+-     * but this requires reworking the arch timer to implement this.
+-     */
+-    vtimer_update_irq(v, &v->arch.virt_timer,
+-                      READ_SYSREG(CNTV_CTL_EL0) & ~CNTx_CTL_MASK);
+-
+     /* For the physical timer we rely on our emulated state. */
+     vtimer_update_irq(v, &v->arch.phys_timer, v->arch.phys_timer.ctl);
+ }
 -- 
 2.56.1
 
