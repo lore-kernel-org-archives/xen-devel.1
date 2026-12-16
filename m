@@ -2,45 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E04B3606A31D
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:28:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8679D606A31D
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 18:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lARDGgBE
-Received: from list by lists.xenproject.org with outflank-mailman.1534949.1716081 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=google header.b=Zvg3VqIU
+Received: from list by lists.xenproject.org with outflank-mailman.1534955.1716090 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdtjc-0005BV-BI; Wed, 16 Dec 2026 18:28:16 +0000
+	id 1xdtpD-0006zc-Sj; Wed, 16 Dec 2026 18:34:03 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1534949.1716081; Wed, 16 Dec 2026 18:28:16 +0000
+Received: by outflank-mailman (output) from mailman id 1534955.1716090; Wed, 16 Dec 2026 18:34:03 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdtjc-0005BO-8D; Wed, 16 Dec 2026 18:28:16 +0000
-Received: by outflank-mailman (input) for mailman id 1534949;
- Wed, 16 Dec 2026 18:28:15 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xdtpD-0006zV-Py; Wed, 16 Dec 2026 18:34:03 +0000
+Received: by outflank-mailman (input) for mailman id 1534955;
+ Wed, 16 Dec 2026 18:34:02 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <dave.hansen@intel.com>) id 1xdtja-0005BI-UX
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 18:28:15 +0000
+ (envelope-from <andrew.cooper3@citrix.com>) id 1xdtpC-0006zP-Qp
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 18:34:02 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdtjZ-004Wnn-QF
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 19:28:14 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xdtpB-002Gfa-S1
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 19:34:01 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <dave.hansen@intel.com>)
- id 6b22d831-bab6-0a2a0a5309dd-0a2a450bb520-36
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 19:28:12 +0100
-Received: from [198.175.65.13] (helo=mgamail.intel.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <dave.hansen@intel.com>)
- id 6b22d83a-b7e8-0a2a450b0019-c6af410d680e-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 19:28:12 +0100
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 10:28:09 -0800
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75])
- ([10.125.110.75])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 10:28:06 -0800
+ (envelope-from <andrew.cooper3@citrix.com>)
+ id 6b22d978-e002-0a2a0a5209dd-0a2a4501a56c-18
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 19:34:01 +0100
+Received: from [209.85.128.54] (helo=mail-wm1-f54.google.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <andrew.cooper3@citrix.com>)
+ id 6b22d999-5bcc-0a2a45010019-d1558036ecc2-3
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 19:34:01 +0100
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4bd88ecdb6cso20557885e9.0
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 10:34:01 -0800 (PST)
+Received: from localhost.localdomain (host-78-146-248-75.as13285.net.
+ [78.146.248.75]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8bfb891csm138368775e9.3.2026.12.16.10.34.00
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 10:34:00 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,145 +50,183 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=Intel header.d=intel.com header.i="@intel.com" header.h="Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:In-Reply-To:Content-Transfer-Encoding"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=citrix.com header.i="@citrix.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797445692; x=1828981692;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=JUfIUh3iB/oZsdy3x6k454H6mjLk2WLIu0YNYi2uJoo=;
-  b=lARDGgBEr1Y7IZpIu/JlLAtaszUp8QvI4sofvsNMwrgals2IJYcRaMsa
-   pQ2VJHfEyiAlF9Dw+CcNmRQiKlF/eZEpXgO1RujBU9gpNu+khTI3tqUMD
-   o3oEXHGERA//v8DR7cxUYolRV96PHD1SRZtav3K4tiMF+mnVLx5ivptTx
-   lEuOOBON53w9WpyM0v0p7+kkJK6CkcwOcwK8+Noo4vTP6Hfil8glGhujA
-   aMvdFaIFOsYDn9ZlZTLXnZE3E3l28xTLU3Sjf5XQplia0zub+lbyt8hf4
-   CbTypdJAWCitVr32N0N9gw7UHFw83ayZ+YYilZgt6DXXgKGX3o5aBXfin
-   A==;
-X-CSE-ConnectionGUID: chm0Olf5QMKrxRTiQ/93Rg==
-X-CSE-MsgGUID: 3NDcWJmYQSqodB5LWG8Scg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6463314"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6463314"
-X-CSE-ConnectionGUID: YEk1wKfNREy1RrtTnzvlRQ==
-X-CSE-MsgGUID: wYaxRSTMTqKRS9F3tM080g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17383847"
-Message-ID: <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
-Date: Wed, 16 Dec 2026 10:28:03 -0800
+        d=citrix.com; s=google; t=1797446041; x=1798050841; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ECJnWFJym3F4UbnAtwS9m9yZNjjTjhb0VDMPKwjRvLQ=;
+        b=Zvg3VqIU1nGQJgZTB0VfgBoGCu3UhrecHYZJmDacDUHTgYZRKKyuEsfNwWv5uafocr
+         Q6BmZa833MZHge3PIL2gsdnsTBixrm+nKNgv2oKsy+PdPRy4nXRB++gk2sMvME9jDvuU
+         nD71X9J18HLveqQnhombPfvLB0P+MGQ8NFtp4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797446041; x=1798050841;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ECJnWFJym3F4UbnAtwS9m9yZNjjTjhb0VDMPKwjRvLQ=;
+        b=oF9GLyAfpBmj7Uxvs3VRlwQ/1aOQ+g5Vo/zFwEGjRG7lGbzVBE7I8aRW0gHoYZ/O89
+         uioqbu/ZAHMhxbbtd3KkKq0wK+fkIvUhPKfIIPjwSKeuem+TK4drxY2IFy0vtV91rgZ3
+         bQTBybI0geLp5EJUmFImng6OVqHfN3G+Ul3UJjCiiJoOQtERSh4OJlVDFrij9qOio+aB
+         2SKLBOSHx1+gCpFDSXNGShJYo7TqXKGqn4lQotyq1mTxyoyiMvF4uBwT91AN2ye+cAcv
+         cleX33hzupoHACh+yjVRkS82zBNhUuBLgLSbCVQUXpWjXKPZV9lfdeP8pDYDZTS+gDci
+         Sx7g==
+X-Gm-Message-State: AB4q+uF2k5F/q7oO1+s089p0YvgBegOKCBXjIZhMHvwvstoeXM9UEwZd
+	YL+qWpqwm4iWvY3mpUDjv2Bd7g0bOa2amA2L/9Go8eaAdSDx+BTGABVOTNxNkG6xo0ZipTGydJu
+	P14dncW8=
+X-Gm-Gg: AZFdTZdVAOVGBJyDuPejeb3XnddVTnTBCVFkE/QYmS5hSAFvXnn+9TN76GxYI56oR87
+	MbpG1Cw4CRNJXfLI29KAsMBS5BkKLMLa/sKP82DSfK+ZCZL1cc/AxFGRiD1xuxkPZ1l+M1VnFA3
+	gGSBZ46i+gdOWW3fio/lSEPIBCR60SuByd8reIiFbr+kVqRp02k3mVT20LMfXMYC/mADXhL7EY1
+	0kkeSJJU502hbMQofvPDZiNugeNzjBMb/2oVuzJYzVBXdsE/8u+0TDEovFPAmm23PWMpZdcdAeY
+	MzPmE7/LTem8+nLi6rVmrAFA1zYfbHwcgfLbxTfRO9CGyYoEgqq0XQIQ//JHs5epYfO6ctQ2YMR
+	cI1l30ZKBleYFmM4wMLwghb/jE9+LdmnH8QFOdcYeloAX9ZYj3p3XtgYhXkoOWLK0DnWBauN2Aw
+	TNxhyioGwQhemGBq4Fc1Q8R5TWKwJhYGMzU880rRCf57CMS4ih28Vwhx8lgZu8dE2oKNQVJr7Oq
+	6rBnR3sX339JC6o5I6E79K/86UnvxkkfKrsUACO9Fuk+55LD4iSRK/1TmsXGTEQOLf9DR3sRtg0
+	+QTsdIN7YDMkE19ZXAvSGD06RgOZcsBhPl5/2VhMwGq9QtUeKgVMh3afwyyQ+9nW2tsbTFzyO29
+	ST/bRnbw/0AVGD/kX/gW1125O
+X-Received: by 2002:a05:600c:83c5:b0:4bd:813f:558a with SMTP id 5b1f17b1804b1-4bd936bc4eamr63998435e9.13.1797446041010;
+        Wed, 16 Dec 2026 10:34:01 -0800 (PST)
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+To: Xen-devel <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+	Jan Beulich <jan@xenproject.org>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
+	Teddy Astie <teddy.astie@vates.tech>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Julien Grall <julien@xen.org>,
+	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+	Bertrand Marquis <bertrand.marquis@arm.com>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Oleksii Kurochko <oleksii.kurochko@gmail.com>,
+	Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+	Timothy Pearson <tpearson@raptorengineering.com>
+Subject: [PATCH v2] xen/link: Move SCHEDULER_ARRAY into .data.ro_after_init
+Date: Wed, 16 Dec 2026 18:33:58 +0000
+Message-Id: <20261216183358.1823129-1-andrew.cooper3@citrix.com>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-To: Sean Christopherson <seanjc@google.com>,
- David Woodhouse <dwmw2@infradead.org>
-Cc: Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
- Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <auuJjiowddGlysWI@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-42698a/1797445692-1B4D39EA-7634B4A2/0/0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-d62444/1797446041-BD2EC5FD-00B49655/0/0
 X-purgate-type: clean
-X-purgate-size: 1071
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 3161
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/4/26 11:37, Sean Christopherson wrote:
-> Note, this also provides meaningful hardening for SNP and TDX.  /me stares intently
-> in the direction of Dave and Boris.
+These pointers are only written by scheduler_init(), and read therafter.
 
-We've got to find a way to do this that doesn't involve applying 51
-patches to tip in one go. Keep me honest here, but I _suspect_ you've
-never pulled 51 of someone else's patches into your tree at once,
-either. I'm a bit surprised you'd expect tip to do that.
+Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
+---
+CC: Jan Beulich <jan@xenproject.org>
+CC: Roger Pau Monné <roger@xenproject.org>
+CC: Teddy Astie <teddy.astie@vates.tech>
+CC: Stefano Stabellini <sstabellini@kernel.org>
+CC: Julien Grall <julien@xen.org>
+CC: Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+CC: Bertrand Marquis <bertrand.marquis@arm.com>
+CC: Michal Orzel <michal.orzel@amd.com>
+CC: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+CC: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+CC: Timothy Pearson <tpearson@raptorengineering.com>
 
-That said, there does appear to be some good material here, including
-some no-brainers, like 02/51 and 05/51.
+v2:
+ * Move into ro_after_init rather than rodata
+---
+ xen/arch/arm/xen.lds.S   | 2 +-
+ xen/arch/ppc/xen.lds.S   | 2 +-
+ xen/arch/riscv/xen.lds.S | 2 +-
+ xen/arch/x86/xen.lds.S   | 3 +--
+ 4 files changed, 4 insertions(+), 5 deletions(-)
 
-I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
-potentially bogus host PV clock. Timekeeping also isn't my strong suit.
+diff --git a/xen/arch/arm/xen.lds.S b/xen/arch/arm/xen.lds.S
+index 1fc2ea21cdd0..9e92f51428f4 100644
+--- a/xen/arch/arm/xen.lds.S
++++ b/xen/arch/arm/xen.lds.S
+@@ -81,6 +81,7 @@ SECTIONS
+   .data.ro_after_init : {
+       __ro_after_init_start = .;
+       *(.data.ro_after_init)
++      SCHEDULER_ARRAY
+       . = ALIGN(PAGE_SIZE);
+       __ro_after_init_end = .;
+   } : text
+@@ -93,7 +94,6 @@ SECTIONS
+   .data : {                    /* Data */
+        *(.data.page_aligned)
+ 
+-       SCHEDULER_ARRAY
+        HYPFS_PARAM
+ 
+        *(.data .data.*)
+diff --git a/xen/arch/ppc/xen.lds.S b/xen/arch/ppc/xen.lds.S
+index 193ec2b3736e..57750515076d 100644
+--- a/xen/arch/ppc/xen.lds.S
++++ b/xen/arch/ppc/xen.lds.S
+@@ -72,6 +72,7 @@ SECTIONS
+     DECL_SECTION(.data.ro_after_init) {
+         __ro_after_init_start = .;
+         *(.data.ro_after_init)
++        SCHEDULER_ARRAY
+         . = ALIGN(PAGE_SIZE);
+         __ro_after_init_end = .;
+     } :text
+@@ -84,7 +85,6 @@ SECTIONS
+     DECL_SECTION(.data) {                    /* Data */
+         *(.data.page_aligned)
+ 
+-        SCHEDULER_ARRAY
+         HYPFS_PARAM
+ 
+         *(.data .data.*)
+diff --git a/xen/arch/riscv/xen.lds.S b/xen/arch/riscv/xen.lds.S
+index a2352d126b0c..bb5702394c7f 100644
+--- a/xen/arch/riscv/xen.lds.S
++++ b/xen/arch/riscv/xen.lds.S
+@@ -78,6 +78,7 @@ SECTIONS
+         *(.data.ro_after_init)
+ 
+         EX_TABLE
++        SCHEDULER_ARRAY
+ 
+         . = ALIGN(PAGE_SIZE);
+         __ro_after_init_end = .;
+@@ -91,7 +92,6 @@ SECTIONS
+     .data : {                    /* Data */
+         *(.data.page_aligned)
+ 
+-        SCHEDULER_ARRAY
+         HYPFS_PARAM
+ 
+         *(.sdata .sdata.*)
+diff --git a/xen/arch/x86/xen.lds.S b/xen/arch/x86/xen.lds.S
+index e25863f3312b..c19ccb3eeae4 100644
+--- a/xen/arch/x86/xen.lds.S
++++ b/xen/arch/x86/xen.lds.S
+@@ -117,6 +117,7 @@ SECTIONS
+        *(.data.ro_after_init)
+ 
+        EX_TABLE
++       SCHEDULER_ARRAY
+ 
+        . = ALIGN(PAGE_SIZE);
+        __ro_after_init_end = .;
+@@ -311,8 +312,6 @@ SECTIONS
+   . = ALIGN(SMP_CACHE_BYTES);
+   DECL_SECTION(.data.read_mostly) {
+        *(.data.read_mostly)
+-
+-       SCHEDULER_ARRAY
+        HYPFS_PARAM
+   } PHDR(text)
+ 
+-- 
+2.39.5
 
-So, how about this: As long as somebody who knows their stuff in this
-area, like:
-
-	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
-	M:      John Stultz <jstultz@google.com>
-	M:      Thomas Gleixner <tglx@kernel.org>
-
-gives a broad thumbs up on this (not a detailed review), we can start
-peeling off the cleanups or other independent, reviewed pieces of this.
 
