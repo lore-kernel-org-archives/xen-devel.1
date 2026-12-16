@@ -2,41 +2,50 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2842B606A321
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:16:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD20606A320
+	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 13:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V/OXcOG6
-Received: from list by lists.xenproject.org with outflank-mailman.1534343.1715759 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=gpYGDBSB
+Received: from list by lists.xenproject.org with outflank-mailman.1534394.1715788 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdos1-0005qA-Fg; Wed, 16 Dec 2026 13:16:37 +0000
+	id 1xdpXY-0006LI-9N; Wed, 16 Dec 2026 13:59:32 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1534343.1715759; Wed, 16 Dec 2026 13:16:37 +0000
+Received: by outflank-mailman (output) from mailman id 1534394.1715788; Wed, 16 Dec 2026 13:59:32 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdos1-0005q3-D0; Wed, 16 Dec 2026 13:16:37 +0000
-Received: by outflank-mailman (input) for mailman id 1534343;
- Wed, 16 Dec 2026 13:16:36 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <ludloff@gmail.com>) id 1xdos0-0005px-M5
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 13:16:36 +0000
+	id 1xdpXY-0006Jp-4S; Wed, 16 Dec 2026 13:59:32 +0000
+Received: by outflank-mailman (input) for mailman id 1534394;
+ Wed, 16 Dec 2026 13:59:30 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27f269df400072f0@swg.vates.tech>)
+ id 1xdpXW-000688-Pv
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 13:59:30 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdorz-007N7m-RO
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 14:16:35 +0100
-Received: from [10.42.69.12] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <ludloff@gmail.com>)
- id 6b228f21-bab6-0a2a0a5309dd-0a2a450cb02a-28
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 14:16:35 +0100
-Received: from [209.85.218.53] (helo=mail-ej1-f53.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <ludloff@gmail.com>)
- id 6b228f33-f479-0a2a450c0019-d155da35e901-3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 14:16:35 +0100
-Received: by mail-ej1-f53.google.com with SMTP id
- a640c23a62f3a-c55e81a5ecbso357062166b.3
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 05:16:35 -0800 (PST)
+ id 1xdpXW-00AMne-52
+ for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 14:59:30 +0100
+Received: from [10.42.69.1] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27f269df400072f0@swg.vates.tech>)
+ id 6b22993b-bab6-0a2a0a5309dd-0a2a4501c7b8-16
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 14:59:30 +0100
+Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a27f269df400072f0@swg.vates.tech>)
+ id 6b229941-5bcc-0a2a45010019-b9ff1c12a021-4
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 14:59:30 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a27f269df400072f0.005 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Wed, 16 Dec 2026 13:59:26 +0000
+Received: from localhost.localdomain
+ (areims-651-1-80-194.w90-18.abo.wanadoo.fr [90.18.187.194])
+ (Authenticated sender: anthony.perard)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 626999201DA;
+ Wed, 16 Dec 2026 13:59:26 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,104 +54,87 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Type:To:Subject:Message-ID:Date:From:Reply-To:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1797426995; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rEfAjhURGFIJuznSeOaHrZzLg7d8zvBI1Kt5tpy91wzJdkvqKkIXzQOBW2fh7tjgN0
-         7+afrfC+fD11SUIQ5bK2L/HLVnoo4tf3YpusCbf964rwRcEX2VCJ7/HXF6Ooz2Bchn5V
-         39r0yW0t5W0rQyXGhdKcnkoorrjQFxrGmly3lp12hJsQaPXSnkLGJgr5wrloNP3r5VQk
-         t2dQMSF8WSD4Ub/0mrqaFZzfLh88c74GbrmD/N/ogbYWa7kKA9yKVTWWI/WYIUsUu5e3
-         nmXNDtAE6dxYCyYZcIRFXJiHhs3g9EFcdyjFaqvQ7lhZN0QmjrI10ZbA07oMm2mj8PYi
-         oArg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:reply-to:mime-version
-         :dkim-signature;
-        bh=T9HIMUloYgOQiRG2pI01dyovCkiWll3jMdki4HCfquc=;
-        fh=quJY5mN2l4ZorNvEoO9ngNXalhEvTdq/+W8CvHWhECs=;
-        b=P16XB4syOG0WOfh/UZ4ELGnSgxXvoIx/wvxg7Ypo7okpXT9sy6lXTqG1zzM2eeU/w0
-         S0TfFGa9J4QtvXeF9VIJmm9B2rWMFJzzhAe1C3v7wuf0OZGVlOBe++ovdRyHKm/9Zu0Z
-         8YCgk1NlZOzUm8mVCaRapmrIdpA0s8EkXEgYew6oASpWxNV4EXI3ckCQM4L4fCwmX+Rk
-         xRPH8SNQGt3kd1xJcKS0qPqz0V1OhtZNqYYFrZ1i4hN86qrY1ajjk1NZhMOBivr22t6+
-         8ZlQSHxDdUyAhICKmsvlPUEnl83ekCIgnvfP5AYUEc+pd6RWym2rjja2cG/8hK22fPHL
-         14nQ==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797426995; x=1798031795; darn=lists.xenproject.org;
-        h=content-type:to:subject:message-id:date:from:reply-to:mime-version
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T9HIMUloYgOQiRG2pI01dyovCkiWll3jMdki4HCfquc=;
-        b=V/OXcOG6YjJDLeiEfGgCgV5nNWzrSQ5TPGyjCEC+OhKStTvj5/ifeX8x6Rshs/ukHC
-         S72M5g0oDN3PlXxHor46lfRM/qAJpFizMLtkPPP0yxW14EJWkFBnx9Igb8w2BzFCruw4
-         2N3aI6L7kgZPelpAashQq9UvvvfwsEW1/5LhN3vaeTuLFTGwH73in26yQUhz9/3VyJZ7
-         nrMBvUjAffwtVL5pF9PDWAhoKIHFRAYhiljGmdALqrsuJVrGPrX6/l8UWN2xa0Z8A8XE
-         wzIrNMBP4xSY+fyTHMlPqt8K/LRXgqmx4TYal/td3FMWbSRlW1d+k3MHvy88Y5Jchfgc
-         wqfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797426995; x=1798031795;
-        h=content-type:to:subject:message-id:date:from:reply-to:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=T9HIMUloYgOQiRG2pI01dyovCkiWll3jMdki4HCfquc=;
-        b=utWTGQ3AauTmQjg2rkezykxwlETPY4/4xjDHTl15SrO87NMvaZz4saC9DROgAHFRK+
-         dBHnIqvqZj9C37zpWQ+Xt9KF76VtegIdQr9cCBNSYo7QjAKFj+bo6Fj91cZicznlE5NG
-         DvK0UmWRV5pKmhJCVpMIKDZiOFXC3Xx0/p34qmoO1d1qtmUO10HTLFq0OOVOlPKCfx+f
-         RJYSE4ZJ5MgNZPhaOOed4J/ldi+Cb05pv8nDCI+gRuAKkqZ8w7aGdsz2chswNUCGgDZJ
-         v1WIB1xlUniysvPLVPXvNS4csTYJ97afeHKvu6Ec/2jd8vheHRrGcwv1C7gXWndZ/LV8
-         k9yw==
-X-Gm-Message-State: AB4q+uFEz6upcWQRK50kcNLKHgftrrIYqO0hB1MOsLsTAqWli+ntE+8Z
-	nnuqB8PF3r4z+jQRD7aWfIQbGpbLcUmk5brHtOaGTja0u/ULD+j1ZIVKrqARi/YVFuVq21WGYm1
-	pvj8vLqbJq8K1En5Z0DpX3Pf1XikVj7+4nT1W
-X-Gm-Gg: AZFdTZfccBybBfh+BDUmG+Z4fQIrgbQ4eKUwhADO71IlQZr6adxUsEbkyllD24msXpt
-	Z57h8rLsRc6QcE9Rim6L9BbMNWcFDW3gvFAc9KuCoqZOt4O79o1gm/XZAeLMdMEHmV4MuDsaXjA
-	aR47lNq0jG+sIEW2kAj7mYu9Rijj09+CgGyeVIP7dZYApWaVQMUsjzyp0HwTUEhEfru5Nv9J3Qf
-	FNaMjV/KXguZi3ogd/YCPe8DD/kKx8oXTg6u/ZDaBM88lucGHp2cwITHLu4Fc5hE65URPaRKNGR
-	leM4mADQXLPYdPaOxFyVxHeDLkytK7/ECBX6Inie1nljeyc/XLuOWg+vPqktAODeIvAbFZeWIP5
-	We8wNPwODCe8jwARo7AkQIft/7PifkXSBdHElBGHRshGllJhW6u3YfVw3XcUilNOakmR1w6ZOiV
-	tHYIkeG0kivQaAmwMAqHaXY0Gi9b+Jrbj1+rDJ/rvjHjjpGgWqZN7D0m7/ZdwW0z/yRI93ePP0a
-	2lL
-X-Received: by 2002:a17:907:7b8c:b0:c50:8ff9:4f40 with SMTP id
- a640c23a62f3a-c5675031547mr186310666b.11.1797426995168; Wed, 16 Dec 2026
- 05:16:35 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=ttyKqznvcdolYJOKHeYWgG9nADqleYCbGEJAbFBMp5g=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
+ b=gpYGDBSBK9MqJjoPZ8A6FhqkDPLTfRPjb0C698JeHTgurEtIzvrObIfFUOUcLYq2c2Kpdj5jv
+ ROh6V+5sU8E/9+F4tMB3gK+tGlbkkV7wPuwLQtnuh9FzEgQRLjz0UYtjqvE9ikPdI/KnpkRdBpo
+ ifIWMlCj1QtaO7+40gUseu7tY2Vw5k9qO7fF9E4imvmJejbqoMKtdUDzfvg0stqzl/kg9jzkEpf
+ JeBPqJ5/iC6bp3Onl1bfpKibtrUPNxEMsTluCJ8xk2oGG9yq6mtOwthz5clLhJHLLlVv++/eda9
+ OVbvXoYmNO+vp7R3YePpO36p9P5XAZfAR79pO0Kb7qZw==
+X-Zone-Loop: 4e64778720488ded46339178e79007c6622af3f97332
+x-campaign-type: default
+x-transaction-id: 89d8ae9d-21fb-4f97-bfb4-3ebcc8e92d0e
+x-swg-uid: 01-3ee45e54-9a55-4c0a-8f3a-5a603f60750c
+X-Mailer: Sweego
+Message-ID:
+ <1797429567.8631fc262581453bbf619ec5b2062170.1a27f269df400072f0@vates.tech>
+x-swg-bid: 1797429567.8631fc262581453bbf619ec5b2062170.1a27f269df400072f0
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Reply-To: ludloff@gmail.com
-From: Christian Ludloff <ludloff@gmail.com>
-Date: Wed, 16 Dec 2026 05:16:22 -0800
-X-Gm-Features: Aa3M54o3M-1RmXPn89uwuQ6XwHUTMzn2GeD0o_Li6gldXLdUc0ATJv9QLzeiTP4
-Message-ID: <CAKSQd8WMuw-MLyh2NG=x6sANdN+VnuO7AyRgHd3A6V8ZX_mesQ@mail.gmail.com>
-Subject: Re: [PATCH v2 0/6] x86/svm: TPR bugfixes
-To: xen-devel@lists.xenproject.org
-Content-Type: text/plain; charset="UTF-8"
-X-purgate-ID: tlsNG-d25034/1797426995-51D34A5B-A372DB24/0/0
+Subject: Re: [PATCH v2 6/9] tools/libs/guest: add XCFLAGS_COMPRESS_LZ4 to
+ request LZ4 compression
+From: Anthony PERARD <anthony.perard@vates.tech>
+To: Marcus Granado <marcus.granado@citrix.com>
+Cc: xen-devel@lists.xenproject.org, 
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+ Frediano Ziglio <freddy77@gmail.com>, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ =?utf-8?q?Marek_Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>, 
+ Teddy Astie <teddy.astie@vates.tech>
+In-Reply-To: <20261020200238.1815766-7-marcus.granado@citrix.com>
+References: <20261020200238.1815766-1-marcus.granado@citrix.com>
+ <20261020200238.1815766-7-marcus.granado@citrix.com>
+Date: Wed, 16 Dec 2026 14:59:18 +0100
+X-BM-Disclaimer: Yes
+Content-Type: multipart/alternative; boundary="-=Part.90.c4f068351706fc0d.1a27f269c42.f7fe52d9e9b44ff4=-"
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1797429566530
+X-purgate-ID: tlsNG-d62444/1797429570-4E7445FD-883C7EBA/0/0
 X-purgate-type: clean
-X-purgate-size: 789
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
-	version=4.0.1
+X-purgate-size: 924
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> I tested the series with an XTF test on a real AMD machine. Apart from
-> Andrew's suggestion on 1/6, the patches look good to me overall. I added
-> two small comments on 3/6 and 5/6.
+---=Part.90.c4f068351706fc0d.1a27f269c42.f7fe52d9e9b44ff4=-
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-You may want to test a *variety* of AMD implementations.
+Hi Marcus,
 
-In particular, the "only do a TPR update if CR8 changes",
-the "a TPR write updates CR8", and the "APIC HW on/off
-does not reset it" behavior may or may not hold for each.
+On Tue, 20 Oct 2026 21:02:34 +0100, Marcus Granado <marcus=2Egranado@citri=
+x=2Ecom> wrote:
+> Nothing sets ctx->save=2Ecompression to XC_SR_COMPRESS_LZ4, so the LZ4
+> path in write_batch() is unreachable and a caller of xc_domain_save()
+> has no way to ask for compressed PAGE_DATA records=2E
+>=20
+> Add XCFLAGS_COMPRESS_LZ4 and select LZ4 when it is set=2E  A caller whic=
+h
+> does not set it sees no change; one which does needs a receiver able to
+> decompress LZ4=2E
+>=20
+> [=2E=2E=2E]
 
-Also look for "a CR8 write may, after writing TPR, read it
-back" as well as "INIT behavior of CR8 tracks TPR [gets
-cleared, as stated in the APM] vs. gets cleared [as it was
-stated in non-public versions of the original x86-64 spec,
-which were circulated with early adopters in 2000/2001]".
+Acked-by: Anthony PERARD <anthony=2Eperard@vates=2Etech>
 
-Perhaps AMD can be persuaded to clean up this area...
+Thanks,
 
---
-C.
+
+-- 
+Anthony Perard | Vates XCP-ng Developer
+
+XCP-ng & Xen Orchestra - Vate=
+s solutions
+
+web: https://vates=2Etech
+---=Part.90.c4f068351706fc0d.1a27f269c42.f7fe52d9e9b44ff4=---
 
