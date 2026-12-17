@@ -2,49 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3DD606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C0A5606A323
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:54:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=eKT902Dk
-Received: from list by lists.xenproject.org with outflank-mailman.1537161.1716852 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=OCBcpquv
+Received: from list by lists.xenproject.org with outflank-mailman.1537156.1716842 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeAzY-0002Wi-Tb; Thu, 17 Dec 2026 12:53:52 +0000
+	id 1xeAzT-00027h-MK; Thu, 17 Dec 2026 12:53:47 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1537161.1716852; Thu, 17 Dec 2026 12:53:52 +0000
+Received: by outflank-mailman (output) from mailman id 1537156.1716842; Thu, 17 Dec 2026 12:53:47 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeAzY-0002W2-Pz; Thu, 17 Dec 2026 12:53:52 +0000
-Received: by outflank-mailman (input) for mailman id 1537161;
- Thu, 17 Dec 2026 12:53:51 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xeAzT-00027H-H8; Thu, 17 Dec 2026 12:53:47 +0000
+Received: by outflank-mailman (input) for mailman id 1537156;
+ Thu, 17 Dec 2026 12:53:45 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410e07e000b29b@swg.vates.tech>)
- id 1xeAzX-0002RC-A4
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 12:53:51 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410c3e6000b29b@swg.vates.tech>)
+ id 1xeAzR-00023b-SF
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 12:53:45 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeAzW-0053Gg-Ms
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 13:53:50 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xeAzR-006J25-8w
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 13:53:45 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410e07e000b29b@swg.vates.tech>)
- id 6b23db59-bab6-0a2a0a5309dd-0a2a450be57a-20
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:50 +0100
-Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410c3e6000b29b@swg.vates.tech>)
+ id 6b23db54-bab6-0a2a0a5309dd-0a2a4503b22e-14
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:45 +0100
+Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410e07e000b29b@swg.vates.tech>)
- id 6b23db5e-b7e8-0a2a450b0019-b9ff1c23930b-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:50 +0100
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410c3e6000b29b@swg.vates.tech>)
+ id 6b23db58-fae8-0a2a45030019-b9ff1c229a07-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:45 +0100
 Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a28410e07e000b29b.003 for <xen-devel@lists.xenproject.org>
+ by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a28410c3e6000b29b.003 for <xen-devel@lists.xenproject.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Thu, 17 Dec 2026 12:53:48 +0000
+ Thu, 17 Dec 2026 12:53:40 +0000
 Received: from bazzite.gpn.vates.fr (88-188-240-210.subs.proxad.net
  [88.188.240.210]) (Authenticated sender: teddy.astie@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id B98699201DA;
- Thu, 17 Dec 2026 12:53:47 +0000 (UTC)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 24D359201DA;
+ Thu, 17 Dec 2026 12:53:40 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -55,21 +55,21 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=apbGuuJRTUzcQp6kiqPupBM4Lu8wzAN8j40aBqKnxDQ=;
+ q=dns/txt; s=selector1; bh=6IymJLndayXFRHsWBJQHafq5s8ZTDkdhoyV6hZ1y6Gs=;
  h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=eKT902DkhBeYnxpSb9jTEb/4OA2jAdJvtHLA1jLywIu7b/+WnzXAxRP3n95uWdYxS+zBQmhiW
- SaOutJ1GqLGyBN/WJFncJ5gN/IePNxgF/Sya61GIpxIDEY7VqFXxUUtU43LXo6VRla7c0bupf6R
- q7eMZ5HlYYSjKiiaKcXTx2zyFOfKBECdARR2klNDCy3qjw+h62bE55RqJxphvOZpi5fpPsNQ8BH
- KvU7Wtagi36yUMSAhVmIqKfRIKNUYlLBJ6mw4YtaFhtW3kg4Yqw7r3Y6onGOjb+lLLQQtHQjKQA
- 86l0ha87juBGdL9kqoWQ9+3fEvxXk6oyCffVKzXBvBRg==
-X-Zone-Loop: 116064cc898f6a2908938df5e1f42b81e53357fe82a6
+ b=OCBcpquvT2T3elGVZuIbeCGxxg2SKCu/ndF5R7Dnxxfv8qTgkAUY/JgwoekuaFmIsv1Hg80Xz
+ 4A+4fbhuOuIttCOlBfPtAoQufiAQJUXwUwZaRvpdQGAVvOdzysfZw/o3Q/W6xfnSf2yH8fPnUNX
+ YpJTz3Be+ZovWJiOAk8q3e4dlZKW+eB+TtgCyG05bs0HNepb6xxOdimjHd3TJOEZIuQMxlLpwIM
+ ketPaa89EJxBBI5JCiUlDAWFG/eLmO8piUQ+lcfgfpFN3M63riGVi7H/QgqnUvznDKHP9foT9Gs
+ s1cSx9chGKIuTCCPSUQ/TnU5cnD7Cirisk6UD5PNlSaw==
+X-Zone-Loop: 9b635904a70ac054914c90922ee018e443e0512fcef0
 x-campaign-type: default
-x-transaction-id: f845d91f-067b-4e94-a138-6ceecdc60819
-x-swg-uid: 01-1f081410-e540-4aba-b4c6-b8a20e1599cd
+x-transaction-id: 1e52ea5f-2a3d-47b1-8233-1c78a183a24c
+x-swg-uid: 01-8a8f6a19-a746-4185-b329-39878e84fc54
 X-Mailer: Sweego
 Message-ID:
- <1797512028.8631fc262581453bbf619ec5b2062170.1a28410e07e000b29b@vates.tech>
-x-swg-bid: 1797512028.8631fc262581453bbf619ec5b2062170.1a28410e07e000b29b
+ <1797512021.8631fc262581453bbf619ec5b2062170.1a28410c3e6000b29b@vates.tech>
+x-swg-bid: 1797512021.8631fc262581453bbf619ec5b2062170.1a28410c3e6000b29b
 Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
 x-campaign-id: default
 x-client-id: 8631fc262581453bbf619ec5b2062170
@@ -79,19 +79,19 @@ Cc: Teddy Astie <teddy.astie@vates.tech>,
 	Jan Beulich <jan@xenproject.org>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>
-Subject: [PATCH v2 09/12] x86/xstate: Save and reload the FPU state when XSETBV enables components
-Date: Thu, 17 Dec 2026 13:53:43 +0100
+Subject: [PATCH v2 08/12] x86/xstate: Size a vCPU's XSAVE area from its domain's CPU policy
+Date: Thu, 17 Dec 2026 13:53:35 +0100
 In-Reply-To: <1797511883.8631fc262581453bbf619ec5b2062170.1a2840eab4a000b29b@vates.tech>
 References: <1797511883.8631fc262581453bbf619ec5b2062170.1a2840eab4a000b29b@vates.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.f3.2204253b71f093cb.1a28410def2.914995877010f87e=-"
+Content-Type: multipart/alternative; boundary="-=Part.f2.78f62fd4bd3d9bdc.1a28410c138.34b6e04be2b27e4d=-"
 X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797512027891
-X-purgate-ID: tlsNG-42698a/1797512030-AA2C49EA-505287BB/0/0
+X-Bm-Transport-Timestamp: 1797512020281
+X-purgate-ID: tlsNG-33051d/1797512025-6D8D54E9-E6EC317F/0/0
 X-purgate-type: clean
-X-purgate-size: 3780
+X-purgate-size: 3261
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -100,91 +100,82 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.f3.2204253b71f093cb.1a28410def2.914995877010f87e=-
+---=Part.f2.78f62fd4bd3d9bdc.1a28410c138.34b6e04be2b27e4d=-
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-handle_xsetbv() switches XCR0 to the guest's new value before it loads
-the components enabled for the first time, as commit 63a75ba0de81
-("x86/xsave: initialize extended register state when guests enable it")
-requires, from the vCPU's save area=2E  That area is in the standard
-format, and XRSTOR raises #GP when XSTATE_BV has a bit set which isn't
-set in XCR0=2E XSTATE_BV can hold any component of xcr0_accum, so the
-restore faults when the new value drops a component which was used
-before, e=2Eg=2E when a guest goes from X87|SSE to X87|PKRU=2E  xrstor()
-recovers by clearing the offending bits and retrying, which a debug
-build reports as "fault#1"=2E
+Every vCPU gets an XSAVE area of xsave_cntxt_size, large enough for every
+component Xen enables in hardware=2E The domain's CPU policy may allow far
+fewer: a domain levelled for migration, one with AVX-512 or AMX hidden,
+or one without XSAVE at all=2E AMX tile data alone is 8 KiB per vCPU,
+allocated even when the guest can never enable it=2E
 
-Instead of a partial XRSTOR of its own, with the MXCSR and CR0=2ETS
-handling that goes with it, save the vCPU's state with vcpu_save_fpu()
-while xcr0_accum still has its old value, update xcr0 and xcr0_accum,
-and reload everything with vcpu_restore_fpu(), as a context switch
-does=2E  The components enabled for the first time weren't included in
-any XSAVE, so their bits are clear in XSTATE_BV and the reload puts
-them in their init state, which keeps the guarantee of the commit
-above=2E  The save has to come before xcr0_accum is updated: an XSAVE
-with the new value would store what the registers of the new
-components hold and the reload would hand it to the guest=2E
+A domain's CPU policy can no longer change once it has vCPUs, so it is
+known when the area is allocated=2E The guest can't enable more than the
+policy's maximum XCR0, as handle_xsetbv() checks, and validate_xstate()
+applies the same limit to the state loaded by the toolstack=2E  Xen saves
+at most xcr0_accum, setting XCR0 to it around XSAVE, always in the
+uncompressed format=2E Size the area as the uncompressed size of the
+policy's maximum XCR0=2E
 
-This costs a full XSAVE and XRSTOR instead of a partial XRSTOR, on an
-XSETBV which enables a component for the first time only=2E
+Keep XSTATE_AREA_MIN_SIZE as the minimum, which also covers a policy
+without XSAVE: such a vCPU only uses FXSAVE/FXRSTOR, on the start of the
+area=2E
 
-Fixes: 63a75ba0de81 ("x86/xsave: initialize extended register state when g=
-uests enable it")
+Suggested-by: Andrew Cooper <andrew=2Ecooper3@citrix=2Ecom>
 Signed-off-by: Teddy Astie <teddy=2Eastie@vates=2Etech>
 ---
  xen/arch/x86/xstate=2Ec | 30 +++++++++++++++---------------
  1 file changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/xen/arch/x86/xstate=2Ec b/xen/arch/x86/xstate=2Ec
-index 55834a22b9=2E=2Ef2d542c67a 100644
+index 7c57d9dc24=2E=2E55834a22b9 100644
 --- a/xen/arch/x86/xstate=2Ec
 +++ b/xen/arch/x86/xstate=2Ec
-@@ -985,25 +985,25 @@ int handle_xsetbv(u32 index, u64 new_bv)
-         return -EFAULT;
-     }
+@@ -513,22 +513,22 @@ bool xsave_enabled(const struct vcpu *v)
+ int xstate_alloc_save_area(struct vcpu *v)
+ {
+     struct xsave_struct *save_area;
+-    unsigned int size;
++    uint64_t xcr0_max =3D cpu_policy_xcr0_max(v->domain->arch=2Ecpu_polic=
+y);
++    unsigned int size =3D XSTATE_AREA_MIN_SIZE;
 =20
--    mask =3D new_bv & ~curr->arch=2Excr0_accum;
--    curr->arch=2Excr0 =3D new_bv;
--    curr->arch=2Excr0_accum |=3D new_bv;
-+    /*
-+     * Components enabled for the first time may still hold a previous
-+     * user's register state, which the guest mustn't see=2E  Their bits =
-are
-+     * clear in the save area's XSTATE_BV, as no XSAVE so far included th=
-em:
-+     * save the vCPU's state with the current xcr0_accum, and reload all =
-of
-+     * it with the new one, which loads the new components' init state=2E
-+     *
-+     * x87 and SSE are always switched, so enabling only them needs nothi=
-ng=2E
-+     */
-+    mask =3D new_bv & ~curr->arch=2Excr0_accum & ~XSTATE_FP_SSE;
-=20
--    mask &=3D ~XSTATE_FP_SSE;
-     if ( mask )
+-    if ( !cpu_has_xsave )
 -    {
--        unsigned long cr0 =3D read_cr0();
--        /* Has a fastpath for `current`, so there's no actual map */
--        struct xsave_struct *xsave_area =3D VCPU_MAP_XSAVE_AREA(curr);
-+        vcpu_save_fpu(curr);
-=20
--        clts();
-+    curr->arch=2Excr0 =3D new_bv;
-+    curr->arch=2Excr0_accum |=3D new_bv;
-=20
--        asm ( "stmxcsr %0" : "=3Dm" (xsave_area->fpu_sse=2Emxcsr) );
--        VCPU_UNMAP_XSAVE_AREA(curr, xsave_area);
--        xrstor(curr, mask);
--        if ( cr0 & X86_CR0_TS )
--            write_cr0(cr0);
+-        /*
+-         * On non-XSAVE systems, we allocate an XSTATE buffer for simplic=
+ity=2E
+-         * XSTATE is backwards compatible to FXSAVE, and only one cacheli=
+ne
+-         * larger=2E
+-         */
+-        size =3D XSTATE_AREA_MIN_SIZE;
 -    }
-+    if ( mask )
-+        vcpu_restore_fpu(curr);
+-    else
+-    {
+-        size =3D xsave_cntxt_size;
+-        BUG_ON(size < XSTATE_AREA_MIN_SIZE);
+-    }
++    /*
++     * The domain's CPU policy can't change once it has vCPUs, and its
++     * xcr0_accum never exceeds the policy's maximum XCR0 (see
++     * handle_xsetbv() and validate_xstate())=2E  Guest state is always s=
+aved
++     * in the uncompressed format, so cover the components up to the last
++     * one the policy allows=2E
++     *
++     * On non-XSAVE systems, or for a policy without XSAVE, still allocat=
+e an
++     * XSTATE buffer for simplicity=2E  XSTATE is backwards compatible to
++     * FXSAVE, and only one cacheline larger=2E
++     */
++    if ( cpu_has_xsave && xcr0_max )
++        size =3D max(size, xstate_uncompressed_size(xcr0_max));
 =20
-     return 0;
- }
+     /* XSAVE/XRSTOR requires the save area be 64-byte-boundary aligned=2E=
+ */
+     BUILD_BUG_ON(__alignof(*save_area) < 64);
 --=20
 2=2E56=2E1
 
@@ -197,5 +188,5 @@ XCP-ng & Xen Orchestra - Vates s=
 olutions
 
 web: https://vates=2Etech
----=Part.f3.2204253b71f093cb.1a28410def2.914995877010f87e=---
+---=Part.f2.78f62fd4bd3d9bdc.1a28410c138.34b6e04be2b27e4d=---
 
