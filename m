@@ -2,49 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E417606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63C0606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=qStDvEW/
-Received: from list by lists.xenproject.org with outflank-mailman.1537144.1716825 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=P8BBEUjI
+Received: from list by lists.xenproject.org with outflank-mailman.1537149.1716833 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeAzD-0001As-1I; Thu, 17 Dec 2026 12:53:31 +0000
+	id 1xeAzJ-0001dk-Cp; Thu, 17 Dec 2026 12:53:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1537144.1716825; Thu, 17 Dec 2026 12:53:31 +0000
+Received: by outflank-mailman (output) from mailman id 1537149.1716833; Thu, 17 Dec 2026 12:53:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeAzC-0001Af-Tq; Thu, 17 Dec 2026 12:53:30 +0000
-Received: by outflank-mailman (input) for mailman id 1537144;
- Thu, 17 Dec 2026 12:53:30 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xeAzJ-0001db-9i; Thu, 17 Dec 2026 12:53:37 +0000
+Received: by outflank-mailman (input) for mailman id 1537149;
+ Thu, 17 Dec 2026 12:53:36 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2841084f4000b29b@swg.vates.tech>)
- id 1xeAzC-00019R-2a
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 12:53:30 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410a2a4000b29b@swg.vates.tech>)
+ id 1xeAzI-0001XE-A0
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 12:53:36 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeAzB-008Ovd-7U
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 13:53:29 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xeAzH-006Iv4-Ml
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 13:53:35 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2841084f4000b29b@swg.vates.tech>)
- id 6b23db33-8faa-0a2a0a5109dd-0a2a4506983e-42
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:29 +0100
-Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410a2a4000b29b@swg.vates.tech>)
+ id 6b23db48-2eae-0a2a0a5409dd-0a2a45038a06-24
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:35 +0100
+Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2841084f4000b29b@swg.vates.tech>)
- id 6b23db48-195a-0a2a45060019-b9ff1c23b67b-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:29 +0100
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28410a2a4000b29b@swg.vates.tech>)
+ id 6b23db4e-fae8-0a2a45030019-b9ff1c22a40f-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:34 +0100
 Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a2841084f4000b29b.003 for <xen-devel@lists.xenproject.org>
+ by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a28410a2a4000b29b.003 for <xen-devel@lists.xenproject.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Thu, 17 Dec 2026 12:53:24 +0000
+ Thu, 17 Dec 2026 12:53:32 +0000
 Received: from bazzite.gpn.vates.fr (88-188-240-210.subs.proxad.net
  [88.188.240.210]) (Authenticated sender: teddy.astie@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id 47C959201DA;
- Thu, 17 Dec 2026 12:53:24 +0000 (UTC)
+ by mail2.vates.fr (Postfix) with ESMTPSA id DA6489201DA;
+ Thu, 17 Dec 2026 12:53:31 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -55,43 +55,44 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=YQ59tNsTXSShTfE7Lxkdgea0FM11Hh7xek6rFUxKm2g=;
+ q=dns/txt; s=selector1; bh=hWT48E42VJ7BMT4OqZpVNY7xUYgGIbHxRfA+lNwr32s=;
  h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=qStDvEW/B1wbJ+qXv93nHCTtg44kab8tGsfQ3GETRRGOCujerN77YM11oEn6LIZX0tjcZkUTR
- nAPiVFemP9kfxo+W6r+73mCThVqO3VXXKeOXODPL0JB0OOE2brRINon3GyqQGp7oxuIybqimoxG
- oWtFw1L8ef6HH/YbOAYmVgL+4yt2ikIW4HZNkNawbZMQq9OFsMnd/bo9s7LhgWZ4zSbsbsbN84D
- yFSJp0bI57/LFqVMj7SfTA9eDn2KsUIhSP1vD4i2DTjUWoz7xRBcBFuN2dQSqfqYMYMZQIDCoRa
- ALFpaaUazKyAahU4Q5tM7QHTiVhCScfyRuNbKtGzSYKw==
-X-Zone-Loop: 3cdac577ea5ae9d3ec54b5c0fd7c015dbc14a27b7ce3
+ b=P8BBEUjI13Fc3+a98ajIG35/O18t581ZicVJ37xaii21e8mBaa7b/+EfWN0VjFsGsy0QloJ7u
+ w9oXSOQkXUcQInf58vKG2LPXAIeiSOhM3+MHhyoKJZbeYfyO1ZRBn4+i7AqVM76eZTJuDzrey/G
+ o43is0/vF9sRkYW76Cj+pSQdOBkVM5IXpI18vYJYhzQhy+VcdCjtYVLv2YF/cP96DK+T9JvpFHs
+ lL+8OoKIkGzuOL/9He/uzbblO3voMkc7FYZ31rYTC91XghBGmjt5uGVVs8oEw0A+5mXPJZWOMEO
+ LL/s9OaA8CZ6SeFSn99qJJD8KIxhXFUUIjjxnvsmZtOw==
+X-Zone-Loop: f03b9d6d664d7e77f28e5e559e0d852550effe670db6
 x-campaign-type: default
-x-transaction-id: f83c99d9-365f-451c-b0f5-af27f66c6cc3
-x-swg-uid: 01-1fbe64ac-944b-41a8-8c57-d95107527482
+x-transaction-id: 0b58c358-b88a-423d-b434-ae2607f57f1c
+x-swg-uid: 01-8fc11f9e-77f7-4516-8cbc-393b41f3be14
 X-Mailer: Sweego
 Message-ID:
- <1797512004.8631fc262581453bbf619ec5b2062170.1a2841084f4000b29b@vates.tech>
-x-swg-bid: 1797512004.8631fc262581453bbf619ec5b2062170.1a2841084f4000b29b
+ <1797512012.8631fc262581453bbf619ec5b2062170.1a28410a2a4000b29b@vates.tech>
+x-swg-bid: 1797512012.8631fc262581453bbf619ec5b2062170.1a28410a2a4000b29b
 Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
 x-campaign-id: default
 x-client-id: 8631fc262581453bbf619ec5b2062170
 From: Teddy Astie <teddy.astie@vates.tech>
 To: xen-devel@lists.xenproject.org
 Cc: Teddy Astie <teddy.astie@vates.tech>,
+	Tamas K Lengyel <tamas@tklengyel.com>,
 	Jan Beulich <jan@xenproject.org>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>
-Subject: [PATCH v2 06/12] x86: Don't update existing vCPUs when the CPU policy is set
-Date: Thu, 17 Dec 2026 13:53:19 +0100
+Subject: [PATCH v2 07/12] x86/mem_sharing: Refuse to fork into a domain which already has vCPUs
+Date: Thu, 17 Dec 2026 13:53:27 +0100
 In-Reply-To: <1797511883.8631fc262581453bbf619ec5b2062170.1a2840eab4a000b29b@vates.tech>
 References: <1797511883.8631fc262581453bbf619ec5b2062170.1a2840eab4a000b29b@vates.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.f0.5bb2b5274c8a086f.1a284108345.6e3963bb083f091b=-"
+Content-Type: multipart/alternative; boundary="-=Part.f1.1eee0ef2eb8c35bf.1a28410a10a.7c3b90fc85b33838=-"
 X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797512004422
-X-purgate-ID: tlsNG-16d1c6/1797512009-F647377B-14ACA3C2/0/0
+X-Bm-Transport-Timestamp: 1797512012042
+X-purgate-ID: tlsNG-33051d/1797512014-764FC4E9-0BBFC8D3/0/0
 X-purgate-type: clean
-X-purgate-size: 2451
+X-purgate-size: 1869
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -100,74 +101,51 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.f0.5bb2b5274c8a086f.1a284108345.6e3963bb083f091b=-
+---=Part.f1.1eee0ef2eb8c35bf.1a28410a10a.7c3b90fc85b33838=-
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-domain_cpu_policy_changed() reconfigured every existing vCPU, through
-cpu_policy_updated(), and destroyed the vPMU of each when the new policy
-has no PMU on Intel=2E  The policy can no longer be set once vCPUs exist,
-so this loop never runs=2E
+A fork copies its parent's CPU policy with a plain structure assignment,
+then creates its vCPUs=2E If the toolstack had already created vCPUs for
+the fork, they were configured from the fork's default policy, and are
+left inconsistent with the policy copied over them=2E
 
-Drop it, and assert that the domain has no vCPUs instead=2E
-cpu_policy_updated() is now only called when a vCPU is created, and
-vpmu_initialise() already refuses to set up a vPMU for a policy with
-pmu_version 0=2E
+The CPU policy can't be changed any more once vCPUs exist=2E Apply the
+same rule here, and refuse the fork with -EBUSY when the fork already
+has vCPUs=2E The known users of XEN_MEMSHR_fork create the fork's domain
+and leave the creation of its vCPUs to the fork operation=2E
 
-No functional change=2E
+Memory sharing is experimental, and the inconsistency only concerns the
+fork's own state=2E
 
+Fixes: 2c5119d637d4 ("x86/mem_sharing: Copy CPUID and MSR configuration du=
+ring vm forking")
 Signed-off-by: Teddy Astie <teddy=2Eastie@vates=2Etech>
 ---
- xen/arch/x86/domain=2Ec | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ xen/arch/x86/mm/mem_sharing=2Ec | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/xen/arch/x86/domain=2Ec b/xen/arch/x86/domain=2Ec
-index 1601604313=2E=2Ecdf573e341 100644
---- a/xen/arch/x86/domain=2Ec
-+++ b/xen/arch/x86/domain=2Ec
-@@ -287,8 +287,8 @@ void update_guest_memory_policy(struct vcpu *v,
- }
+diff --git a/xen/arch/x86/mm/mem_sharing=2Ec b/xen/arch/x86/mm/mem_sharing=
+=2Ec
+index 5c7a0ff30e=2E=2Ea86c6758a7 100644
+--- a/xen/arch/x86/mm/mem_sharing=2Ec
++++ b/xen/arch/x86/mm/mem_sharing=2Ec
+@@ -1882,6 +1882,13 @@ static int fork(struct domain *cd, struct domain *d=
+)
 =20
- /*
-- * Called during vcpu construction, and each time the toolstack changes t=
-he
-- * CPU policy configuration for the domain=2E
-+ * Called during vcpu construction=2E  The domain's CPU policy can't chan=
-ge
-+ * afterwards=2E
-  */
- static void cpu_policy_updated(struct vcpu *v)
- {
-@@ -299,7 +299,6 @@ static void cpu_policy_updated(struct vcpu *v)
- void domain_cpu_policy_changed(struct domain *d)
- {
-     const struct cpu_policy *p =3D d->arch=2Ecpu_policy;
--    struct vcpu *v;
-=20
-     if ( is_pv_domain(d) )
+     if ( !cd->parent )
      {
-@@ -452,15 +451,11 @@ void domain_cpu_policy_changed(struct domain *d)
-         }
-     }
-=20
--    for_each_vcpu ( d, v )
--    {
--        cpu_policy_updated(v);
--
--        /* If PMU version is zero then the guest doesn't have VPMU */
--        if ( boot_cpu_data=2Evendor =3D=3D X86_VENDOR_INTEL &&
--             p->basic=2Epmu_version =3D=3D 0 )
--            vpmu_destroy(v);
--    }
-+    /*
-+     * The policy can't change once vCPUs exist: each one is configured f=
-rom
-+     * it, by cpu_policy_updated(), when it is created=2E
-+     */
-+    ASSERT(!domain_vcpu(d, 0));
- }
-=20
- unsigned int arch_domain_struct_memflags(void)
++        /*
++         * The fork's vCPUs are configured from the CPU policy copied bel=
+ow,
++         * so they mustn't exist yet=2E
++         */
++        if ( domain_vcpu(cd, 0) )
++            return -EBUSY;
++
+         if ( !get_domain(d) )
+         {
+             ASSERT_UNREACHABLE();
 --=20
 2=2E56=2E1
 
@@ -180,5 +158,5 @@ XCP-ng & Xen Orchestra - Vates s=
 olutions
 
 web: https://vates=2Etech
----=Part.f0.5bb2b5274c8a086f.1a284108345.6e3963bb083f091b=---
+---=Part.f1.1eee0ef2eb8c35bf.1a28410a10a.7c3b90fc85b33838=---
 
