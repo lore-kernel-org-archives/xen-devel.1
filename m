@@ -2,44 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076F2606A321
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 00:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44395606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 01:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=pPnCK6n3
-Received: from list by lists.xenproject.org with outflank-mailman.1535626.1716374 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iX6bEuR+
+Received: from list by lists.xenproject.org with outflank-mailman.1535673.1716384 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdzaS-0005kr-BR; Thu, 17 Dec 2026 00:43:12 +0000
+	id 1xdzru-0002VD-NB; Thu, 17 Dec 2026 01:01:14 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1535626.1716374; Thu, 17 Dec 2026 00:43:12 +0000
+Received: by outflank-mailman (output) from mailman id 1535673.1716384; Thu, 17 Dec 2026 01:01:14 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdzaS-0005kk-8j; Thu, 17 Dec 2026 00:43:12 +0000
-Received: by outflank-mailman (input) for mailman id 1535626;
- Thu, 17 Dec 2026 00:43:10 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xdzaQ-0005ke-A7
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:43:10 +0000
+	id 1xdzru-0002UV-Jf; Thu, 17 Dec 2026 01:01:14 +0000
+Received: by outflank-mailman (input) for mailman id 1535673;
+ Thu, 17 Dec 2026 01:01:12 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <sstabellini@kernel.org>) id 1xdzrs-0001WK-HV
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 01:01:12 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdzaP-00937C-N9
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 01:43:09 +0100
+ id 1xdzrr-00Bxwu-Ue
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 02:01:11 +0100
 Received: from [10.42.69.9] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b232fe1-bab6-0a2a0a5309dd-0a2a450988e2-42
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:43:09 +0100
-Received: from [90.155.50.34] (helo=casper.infradead.org)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b233448-8faa-0a2a0a5109dd-0a2a4509c664-32
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 02:01:11 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
  by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b23301d-be1a-0a2a45090019-5a9b3222b284-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:43:09 +0100
-Received: from [2001:8b0:10b:1:a6c2:35d7:7e48:b4f0]
- (helo=u09cd745991455d.ant.amazon.com)
- by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xdzaJ-0000000CYI5-3uam; Thu, 17 Dec 2026 00:43:04 +0000
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b233456-be1a-0a2a45090019-aceafc1fd482-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 02:01:11 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 5F4444027F;
+ Thu, 17 Dec 2026 01:01:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A82501F00936;
+ Thu, 17 Dec 2026 01:01:07 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -48,224 +47,336 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=casper.20170209 header.d=infradead.org header.i="@infradead.org" header.h="MIME-Version:Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=/53SiHzaQ1gZ74duJInJIJzTvFMiTfbelGh3L6ri208=; b=pPnCK6n3JpxAk5MsidUHWZ467L
-	Bn4v8zO5LyDxANAt3T2VNYuZO4avVS63uRLUQAhRbEWmDdjt3BINKPJeoWJ2uReLjxP9xnISRfNXC
-	cy0Gc6D3N0wUvCWx7czZXASQkZ0b0EejNWqE/g2gs5tWdCCt67QkcsyrZ2NMTDUNQsMFt3LZ5GF7J
-	QQgv+KtGChHuZJbGb0yMV825xLfyYZ3x+YAqGik2j+viNiMrmtv7653BG4dUm7bjaIxFZPZRFMCwV
-	US9Qq4rXIcQgQbYmTcKWCLdJqtzKwiyr2o6R9DsnepRl1Ii1wo+yb1XTHhOGJgrkYdJPZB9KRd2Mb
-	OVxzbtnQ==;
-Message-ID: <32d35b6582a5cabbd428140ddb7e7aae333c0646.camel@infradead.org>
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-From: David Woodhouse <dwmw2@infradead.org>
-To: Dave Hansen <dave.hansen@intel.com>, Sean Christopherson
- <seanjc@google.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe	
- <rick.p.edgecombe@intel.com>, Paolo Bonzini <pbonzini@redhat.com>, "K. Y.
- Srinivasan" <kys@microsoft.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>,  Dexuan Cui <decui@microsoft.com>, Long Li
- <longli@microsoft.com>, Ajay Kaher <ajay.kaher@broadcom.com>,  Alexey
- Makhalov <alexey.makhalov@broadcom.com>, Jan Kiszka
- <jan.kiszka@siemens.com>, Dave Hansen	 <dave.hansen@linux.intel.com>, Andy
- Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano	
- <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, John Stultz
-	 <jstultz@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, Broadcom
- internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Boris
- Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd	 <sboyd@kernel.org>,
- Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, 
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, 	virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, 	xen-devel@lists.xenproject.org, Michael
- Kelley <mhklinux@outlook.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- Nikunj A Dadhania <nikunj@amd.com>, Thomas Gleixner	 <tglx@linutronix.de>
-Date: Thu, 17 Dec 2026 00:43:02 +0000
-In-Reply-To: <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
-References: <20260806233609.212337-1-seanjc@google.com>
-	 <aqLv9GwBNymyHs8q@google.com>
-	 <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
-	 <auuJjiowddGlysWI@google.com>
-	 <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-DgbjbB5aKfXNr1XNJk44"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797469269;
+	bh=Eo9a7GDUxRH+734tkTyKIOvYsx5gigGjf5XunjuG1HY=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=iX6bEuR+uhuRUDCfw33k4wFpr01jRwD0of+I9wSTJWoTMlFjEFl21VWIcxV2FG17e
+	 p3o5CQmkQvTyzS1zkJGU//e0qMJ4rwDhXw+5dbz6R/sGsxK+sl2ep8IhkzlMroMrbG
+	 4jGCEsFYnrl2eqTIbG4EURIY1lwmLfr99HyUiVJrdfyCeuczVS4khvamaQguiMQBGd
+	 neM1VfPZ2MSGljohU7TRfVR1l/E/E2LAPxbQ8G5nIlrgBHWf0xGdP46D0n5ieKe0AV
+	 GH9tyZHxmGGWFU8h3z6McXkSALugMg0NvswtBvbO7gGcIu1G6DMJb0D3Y5PDjI8M/z
+	 mvuHvFItXAP7g==
+Date: Wed, 16 Dec 2026 17:01:06 -0800 (PST)
+From: Stefano Stabellini <sstabellini@kernel.org>
+To: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+cc: xen-devel@lists.xenproject.org, Andrew Cooper <andrew.cooper3@citrix.com>, 
+    Anthony PERARD <anthony.perard@vates.tech>, 
+    Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+    Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
+    Julien Grall <julien@xen.org>, 
+    =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+    Stefano Stabellini <sstabellini@kernel.org>, 
+    "Daniel P. Smith" <dpsmith@apertussolutions.com>, 
+    Bernhard Kaindl <bernhard.kaindl@citrix.com>
+Subject: Re: [PATCH 1/8] docs: Include Markdown design docs in the Sphinx
+ doc site
+In-Reply-To: <20261216-claims-docs-v8-v1-1-1bd2471c83f7@bernhard.kaindl.dev>
+Message-ID: <8ca33dea-f6e5-b5eb-6289-86ea17db1f74@kernel.org>
+References: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev> <20261216-claims-docs-v8-v1-1-1bd2471c83f7@bernhard.kaindl.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-bad1c0/1797468189-3BCD7034-50022DC4/0/0
+Content-Type: text/plain; charset=US-ASCII
+X-purgate-ID: tlsNG-bad1c0/1797469271-BFCD7034-149AB43E/0/0
 X-purgate-type: clean
-X-purgate-size: 10589
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=no
-	autolearn_force=no version=4.0.1
+X-purgate-size: 9776
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, 16 Dec 2026, Bernhard Kaindl wrote:
+> From: Bernhard Kaindl <bernhard.kaindl@citrix.com>
+> 
+> Most design docs were written in Markdown. With m2r2, the Sphinx site
+> gets Markdown support including alerts and mermaid diagram blocks with
+> the Mermaid extension.
 
---=-DgbjbB5aKfXNr1XNJk44
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, 2026-12-16 at 10:28 -0800, Dave Hansen wrote:
-> On 11/4/26 11:37, Sean Christopherson wrote:
-> > Note, this also provides meaningful hardening for SNP and TDX.=C2=A0 /m=
-e stares intently
-> > in the direction of Dave and Boris.
->=20
-> We've got to find a way to do this that doesn't involve applying 51
-> patches to tip in one go. Keep me honest here, but I _suspect_ you've
-> never pulled 51 of someone else's patches into your tree at once,
-> either. I'm a bit surprised you'd expect tip to do that.
-
-There were only 16 when it started, almost two years ago :)
-
-> That said, there does appear to be some good material here, including
-> some no-brainers, like 02/51 and 05/51.
->=20
-> I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
-> potentially bogus host PV clock. Timekeeping also isn't my strong suit.
-
-They're all good material. I'm sure we can bikeshed parts of it a bit
-more =E2=80=94 and I already have to a certain extent, while I've held my
-tongue as "good enough" for the parts that aren't quite as I would have
-done them myself.
-
-> So, how about this: As long as somebody who knows their stuff in this
-> area, like:
->=20
-> 	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
-> 	M:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 John Stultz <jstultz@google.com>
-> 	M:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Thomas Gleixner <tglx@kernel.org>
->=20
-> gives a broad thumbs up on this (not a detailed review), we can start
-> peeling off the cleanups or other independent, reviewed pieces of this.
-
-I'm not in that list, although for my sins I appear to be poking at
-timekeeping a lot recently. I'm happy to be added as a reviewer.
-
-I've just resent a few; I think every patch in *this* series has my
-Reviewed-by now apart from the ones I wrote myself?
-
---=-DgbjbB5aKfXNr1XNJk44
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-vJCKr19P4kaL7SU1CYicKE8AAAAAAAA=
+Mermaid only arrives in patch 5, so please drop it from this message.
+The message should also mention the rename and the heading changes
+below.
 
 
---=-DgbjbB5aKfXNr1XNJk44--
+> The Hyperlaunch Design Documents needed rearranging.
+> Rearrange them inside the Hypervisor Guide and fix the bug where one
+> got the title "1 Hypervisor Design Document".
+> 
+> Assisted-by: Copilot:claude-sonnet, Copilot:claude-haiku # updates for v8, review
+
+Please drop
+
+
+> Signed-off-by: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+> ---
+>  .readthedocs.yaml                                     |  9 +++++----
+>  docs/conf.py                                          |  8 ++++++++
+>  docs/designs/index.rst                                | 19 +++++++++++++++++++
+>  docs/designs/launch/hyperlaunch.rst                   |  4 ++--
+>  docs/designs/launch/index.rst                         | 10 ++++++++++
+>  .../{nested-svm-cpu-features.md => nested-svm.md}     |  8 +++++---
+>  docs/designs/non-cooperative-migration.md             |  4 ++--
+>  docs/designs/qemu-deprivilege.md                      |  7 ++++---
+>  docs/hypervisor-guide/index.rst                       | 12 ++++++++++--
+>  docs/index.rst                                        |  2 --
+>  docs/requirements.txt                                 |  2 ++
+>  11 files changed, 67 insertions(+), 18 deletions(-)
+> 
+> diff --git a/.readthedocs.yaml b/.readthedocs.yaml
+> index d3aff7662e..edf79dc3d4 100644
+> --- a/.readthedocs.yaml
+> +++ b/.readthedocs.yaml
+> @@ -9,10 +9,11 @@ build:
+>    tools:
+>      python: "latest"
+>  
+> -  jobs:
+> -    post_install:
+> -      # Instead of needing a separate requirements.txt
+> -      - python -m pip install --upgrade --no-cache-dir sphinx-rtd-theme
+> +python:
+> +  install:
+> +    # Avoids fragmentation of the dependencies across multiple files,
+> +    # and makes it easier to maintain the dependencies in one place.
+> +    - requirements: docs/requirements.txt
+>  
+>  sphinx:
+>    configuration: docs/conf.py
+> diff --git a/docs/conf.py b/docs/conf.py
+> index 2fb8bafe65..b8299d2203 100644
+> --- a/docs/conf.py
+> +++ b/docs/conf.py
+> @@ -63,6 +63,14 @@ needs_sphinx = '1.4'
+>  # ones.
+>  extensions = []
+>  
+> +# Markdown to reStructuredText conversion using M2R2
+> +try:
+> +    import m2r2
+> +
+> +    extensions.append("m2r2")
+> +except ImportError:
+> +    pass
+
+If m2r2 is not installed, the Markdown docs silently vanish from the
+site, and the only hint is "toctree contains reference to nonexisting
+document". Could this print a warning, like the theme fallback
+further down does?
+
+
+>  # Add any paths that contain templates here, relative to this directory.
+>  templates_path = ['_templates']
+>  
+> diff --git a/docs/designs/index.rst b/docs/designs/index.rst
+> new file mode 100644
+> index 0000000000..58dceb359c
+> --- /dev/null
+> +++ b/docs/designs/index.rst
+> @@ -0,0 +1,19 @@
+> +.. SPDX-License-Identifier: CC-BY-4.0
+> +
+> +Design documents
+> +================
+> +
+> +Design documents and implementation details for the Xen hypervisor.
+> +
+> +These are intended for developers working on the Xen hypervisor,
+> +and for those interested in the internal workings of Xen.
+> +
+> +.. toctree::
+> +   :maxdepth: 2
+> +   :numbered: 4
+> +
+> +   nested-svm
+> +   launch/index
+> +   non-cooperative-migration
+> +   qemu-deprivilege
+> +   xenstore-migration
+> diff --git a/docs/designs/launch/hyperlaunch.rst b/docs/designs/launch/hyperlaunch.rst
+> index 3bed36f976..aa7c2798a3 100644
+> --- a/docs/designs/launch/hyperlaunch.rst
+> +++ b/docs/designs/launch/hyperlaunch.rst
+> @@ -2,8 +2,6 @@
+>  Hyperlaunch Design Document
+>  ###########################
+>  
+> -.. sectnum:: :depth: 4
+> -
+>  This post is a Request for Comment on the included v4 of a design document that
+>  describes Hyperlaunch: a new method of launching the Xen hypervisor, relating
+>  to dom0less and work from the Hyperlaunch project. We invite discussion of this
+> @@ -13,6 +11,8 @@ Xen Development mailing list.
+>  
+>  
+>  .. contents:: :depth: 3
+> +   :backlinks: entry
+> +   :local:
+>  
+>  
+>  Introduction
+> diff --git a/docs/designs/launch/index.rst b/docs/designs/launch/index.rst
+> new file mode 100644
+> index 0000000000..afd845296d
+> --- /dev/null
+> +++ b/docs/designs/launch/index.rst
+> @@ -0,0 +1,10 @@
+> +.. SPDX-License-Identifier: CC-BY-4.0
+> +
+> +Hyperlaunch
+> +===========
+> +
+> +.. toctree::
+> +   :maxdepth: 2
+> +
+> +   hyperlaunch
+> +   hyperlaunch-devicetree
+> diff --git a/docs/designs/nested-svm-cpu-features.md b/docs/designs/nested-svm.md
+> similarity index 98%
+> rename from docs/designs/nested-svm-cpu-features.md
+> rename to docs/designs/nested-svm.md
+
+Why the rename? I am OK with it but the comment in
+xen/arch/x86/hvm/svm/nestedsvm.c still points at
+nested-svm-cpu-features.md
+
+
+> index ce168e68e1..4a1971ec84 100644
+> --- a/docs/designs/nested-svm-cpu-features.md
+> +++ b/docs/designs/nested-svm.md
+> @@ -1,4 +1,4 @@
+> -# Nested SVM (AMD) CPUID requirements
+> +# Nested SVM
+>  
+>  The first step in making nested SVM production-ready is to make sure
+>  that all features are implemented and well-tested.  To make this
+> @@ -7,10 +7,12 @@ nested virt to a specific subset of host and guest features.  This
+>  document describes the criteria for deciding on features, and the
+>  rationale behind each feature.
+>  
+> +## CPUID requirements
+> +
+>  For AMD, all virtualization-related features can be found in CPUID
+>  leaf 8000000A:edx
+>  
+> -# Criteria
+> +### Criteria
+>  
+>  - Processor support: At a minimum we want to support processors from
+>    the last 5 years.  All things being equal, we'd prefer to cover
+> @@ -36,7 +38,7 @@ leaf 8000000A:edx
+>    L0 / L1 CPUID bits that are faster than slower.
+>  
+>  
+> -# Bits
+> +### Bits
+>  
+>  - 0 `NP` *Nested Paging*: Required both for L0 and L1.
+>  
+> diff --git a/docs/designs/non-cooperative-migration.md b/docs/designs/non-cooperative-migration.md
+> index 54496892ed..5d19e2cfe0 100644
+> --- a/docs/designs/non-cooperative-migration.md
+> +++ b/docs/designs/non-cooperative-migration.md
+> @@ -1,4 +1,4 @@
+> -# Non-Cooperative Migration of Guests on Xen
+> +# Non-Coop Migration
+
+Why? It was more readable before
+
+
+>  ## Background
+>  
+> @@ -231,7 +231,7 @@ and then restore it after migration. Thus to avoid the need for such
+>  explicit action by the guest, one or more new save records will be required
+>  to migrate the contents of the grant table.
+>  
+> -# Outline Proposal
+> +## Outline Proposal
+>  
+>  * PV backend drivers will be modified to unilaterally re-establish
+>  connection to a frontend if the backend state node is restored with value 4
+> diff --git a/docs/designs/qemu-deprivilege.md b/docs/designs/qemu-deprivilege.md
+> index d593fe8e37..0d44d128a3 100644
+> --- a/docs/designs/qemu-deprivilege.md
+> +++ b/docs/designs/qemu-deprivilege.md
+> @@ -1,4 +1,5 @@
+> -# Introduction
+> +# Unprivileged Qemu
+> +## Introduction
+>  
+>  The goal of deprilvileging qemu is this: Even if there is a bug (for
+>  example in qemu) which permits a domain to gain control of the device
+> @@ -13,7 +14,7 @@ vectors which they close); others are "just in case" (that is, there
+>  are no known attack vectors, but we perform the restrictions to reduce
+>  the possibility of unknown attack vectors).
+>  
+> -# Restrictions done
+> +## Restrictions done
+>  
+>  The following restrictions are currently implemented.
+>  
+> @@ -203,7 +204,7 @@ Since this will kill all other `reaper_uid` processes as well, we must
+>  either allocate a separate `reaper_uid` per domain, or use locking to
+>  ensure that only one killing process is active at a time.
+>  
+> -# Restrictions / improvements still to do
+> +## Restrictions / Improvements still to do
+>  
+>  This lists potential restrictions still to do.  It is meant to be
+>  listed in order of ease of implementation, with low-hanging fruit
+> diff --git a/docs/hypervisor-guide/index.rst b/docs/hypervisor-guide/index.rst
+> index 520fe01554..9c80333055 100644
+> --- a/docs/hypervisor-guide/index.rst
+> +++ b/docs/hypervisor-guide/index.rst
+> @@ -1,11 +1,19 @@
+>  .. SPDX-License-Identifier: CC-BY-4.0
+>  
+> -Hypervisor documentation
+> -========================
+> +Hypervisor Guide
+> +================
+> +
+> +The Hypervisor Guide provides an overview of the Xen hypervisor's
+> +architecture and design, covering its core components, features,
+> +and how it manages resources for :term:`guest` domains.
+> +
+> +It serves as a comprehensive reference for developers and users interested
+> +in understanding the inner workings of the Xen hypervisor.
+>  
+>  .. toctree::
+>     :maxdepth: 2
+>  
+> +   ../designs/index
+>     code-coverage
+>  
+>     x86/index
+> diff --git a/docs/index.rst b/docs/index.rst
+> index 57da8c2708..32c4dcdcae 100644
+> --- a/docs/index.rst
+> +++ b/docs/index.rst
+> @@ -62,8 +62,6 @@ Documents in need of some rearranging.
+>  .. toctree::
+>     :maxdepth: 2
+>  
+> -   designs/launch/hyperlaunch
+> -   designs/launch/hyperlaunch-devicetree
+>     misc/xen-makefiles/makefiles
+>     misra/index
+>     fusa/index
+> diff --git a/docs/requirements.txt b/docs/requirements.txt
+> new file mode 100644
+> index 0000000000..46304f71c8
+> --- /dev/null
+> +++ b/docs/requirements.txt
+> @@ -0,0 +1,2 @@
+> +m2r2==2.1.0
+> +sphinx-rtd-theme==3.1.0
+> 
+> -- 
+> 2.43.0
+> 
+> 
+> 
 
