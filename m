@@ -2,57 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA815606A322
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 06:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB0F606A329
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 07:51:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DH3W8tph
-Received: from list by lists.xenproject.org with outflank-mailman.1536271.1716519 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sVtSYvcf
+Received: from list by lists.xenproject.org with outflank-mailman.1536396.1716537 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xe5I3-0006mz-DD; Thu, 17 Dec 2026 06:48:35 +0000
+	id 1xe6GW-0001oV-WF; Thu, 17 Dec 2026 07:51:05 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1536271.1716519; Thu, 17 Dec 2026 06:48:35 +0000
+Received: by outflank-mailman (output) from mailman id 1536396.1716537; Thu, 17 Dec 2026 07:51:04 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xe5I3-0006ms-9y; Thu, 17 Dec 2026 06:48:35 +0000
-Received: by outflank-mailman (input) for mailman id 1536271;
- Thu, 17 Dec 2026 06:35:57 +0000
+	id 1xe6GW-0001oO-SJ; Thu, 17 Dec 2026 07:51:04 +0000
+Received: by outflank-mailman (input) for mailman id 1536396;
+ Thu, 17 Dec 2026 07:51:04 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <SrihariBabu.Ravi@amd.com>) id 1xe55p-0004xs-3g
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 06:35:57 +0000
+ (envelope-from <haseebashraf091@gmail.com>) id 1xe6GW-0001nq-2n
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 07:51:04 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xe55o-005xbl-4j
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 07:35:56 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xe6GV-005Aw1-Fm
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 08:51:03 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <SrihariBabu.Ravi@amd.com>)
- id 6b2382b7-bab6-0a2a0a5309dd-0a2a45049130-24
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 07:35:55 +0100
-Received: from [52.101.85.23]
- (helo=BYAPR05CU005.outbound.protection.outlook.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <SrihariBabu.Ravi@amd.com>)
- id 6b2382c9-b57f-0a2a45040019-346555179013-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 07:35:55 +0100
-Received: from CH0PR13CA0054.namprd13.prod.outlook.com (2603:10b6:610:b2::29)
- by DS5PPFDF2DDE6CD.namprd12.prod.outlook.com (2603:10b6:f:fc00::665)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
- 2026 06:35:47 +0000
-Received: from DS2PEPF00006E26.namprd05.prod.outlook.com
- (2603:10b6:610:b2:cafe::72) by CH0PR13CA0054.outlook.office365.com
- (2603:10b6:610:b2::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Thu, 17
- Dec 2026 06:35:47 +0000
-Received: from satlexmb10.amd.com (165.204.84.17) by
- DS2PEPF00006E26.mail.protection.outlook.com (10.167.23.219) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 06:35:47 +0000
-Received: from ATG-SHARE-U-02.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 00:35:46 -0600
+ (envelope-from <haseebashraf091@gmail.com>)
+ id 6b239454-2eae-0a2a0a5409dd-0a2a45058a9e-46
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 08:51:03 +0100
+Received: from [209.85.214.172] (helo=mail-pl1-f172.google.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <haseebashraf091@gmail.com>)
+ id 6b239465-4cb1-0a2a45050019-d155d6acbd55-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 08:51:03 +0100
+Received: by mail-pl1-f172.google.com with SMTP id
+ d9443c01a7336-2f02f04a426so3501015ad.1
+ for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 23:51:02 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([223.123.5.58])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f509a56039sm64772075ad.27.2026.12.16.23.50.51
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 23:51:00 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -61,404 +50,583 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hgfzA8isnq9Vr/tzSa1QMAD2JoEcIRadjT4c4bmo+3V6xuccTgYV8F9r1ZF40j7YuHUhTrfwqZZ9M5n85yckDhhPkRpPxOs+/c+f1q2xFcwpDgY8sJ5REcqf56xIXSX/ESKFbXurqB1DdIf6cWlyR9lZNhGjOJU2tDPtSJ68VDoiXR6YAB+Ij11BdtlBST45J0WXaRwshBxIqAO6nym0KI+/lOAN5hGRgIi+XhzoPnFTacpn1woTx0sXXmDaT6IprLBoGOJ7fZs1lxzghECxj+cJGlkHxnEJ/UiOKHGhK9mCf4hgkZy8Z1Wv5iUlckW3gw73ix6/F8L5xJNFneTExA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=m5RmSUNngQoxlyltfv1EPCa0VnJs+Kx9XQQnjp9CHXs=;
- b=dtP6tfyW9uiH+WYptZdML8B7qxs6ZQXrqDHN1KDadhQvsyywa+iVESNQ1nuL/nmW1R6lwSYH7FjJZJ0pZ4747FRY9eEapTQ18xgbV8UQZgQlOtk9tn7sKC9oabatVRvugttt7ZH3PmxCVa5Bo717t97YARKCPJKqnkPnNMPoPzqABC7z2EA5359VIdgkzNYHkx0tVzFAu539oQS8kiAT1D1Wyg12gMo6o9RwWePj2CMALJg9t0A137G5CPlCuYOLTNy9GlMfip//SO5tcv777HLwhUXiTmrR3hE+NIQhIkw8hps4OomMrakM9NOkL/c9Vl5B4lVTWvG6SZhaCyj1iQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=suse.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=m5RmSUNngQoxlyltfv1EPCa0VnJs+Kx9XQQnjp9CHXs=;
- b=DH3W8tphLEqobjKFkP4jyRvJhVl5125nt7fSPVE7oIgGI1iMtIOQSDBVENM6n5wSVOogE+/fcgsxCVrRpCCFaAlhyF3nZyTUjPT+oxVqnHaubx73z3BUglohIJwnj2TP4hMV/lxIJzFPU4Ou4xpkkT9NEwpGI7JWOM6mxwWfKkw=
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-From: <srihravi@amd.com>
-To: <jgross@suse.com>, <sstabellini@kernel.org>
-CC: <oleksandr_tyshchenko@epam.com>, <xen-devel@lists.xenproject.org>,
-	<linux-kernel@vger.kernel.org>, <linux-api@vger.kernel.org>, <alx@kernel.org>
-Subject: [RFC PATCH] xen/manage: delegate toolstack shutdown requests to userspace
-Date: Thu, 17 Dec 2026 01:34:45 -0500
-Message-ID: <20261217063445.276913-1-srihravi@amd.com>
-X-Mailer: git-send-email 2.51.0
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797493861; x=1798098661; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0yHGRuxiCLXQZPpWoZB/OSM8eMiwAR0Dwz4hb0j4TYU=;
+        b=sVtSYvcfOrgHd+rnvBYLPinEuJlyoz3Q8yPEH+osNJ7+aMXDonyaxXYk3sEXFBnU4b
+         ZMnNBmh+KX4QA8fYpF2ccs798cKRPnt49CzZEgeJiRBFwDHcHDKHPfB301Z/VvYHXK5b
+         B1yskGyZQWKo32fcFR8bHZ86whA/GKkt1G8HgI72rkOat0BPi7diOj5Bjvizjt4C3MX9
+         41CDiGGlutbeA33UcZVBg32hvH2VOs3XBEMQ+PkfIeGL+7ar+fYFvuw4y2Csf+nu+TRT
+         qNHuli5c8IKIYS2Ir49UkNOn5RbtGuxYcGO4eJ2/qJn1sqWLA4EHYAKns0jTUJyPPNCQ
+         xtJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493861; x=1798098661;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0yHGRuxiCLXQZPpWoZB/OSM8eMiwAR0Dwz4hb0j4TYU=;
+        b=Ce/mU9XKXdbWl3HhhJPfVv0YKAfPlrghWacI6JCdokJIRWshcLPvvZ07IxGyVVkthq
+         coS5oTmISa0JJHBTO0wKE0hsjkQY+OU09QUnZ/dZc4LTulwJXmK/ZgnChR7KD8gBL1dw
+         Fw+uio+eMkS32KCiklrCTf+lnRhCLziwHJ4M2G9r6aCoYliE7vEuSNVpU+O7dJgoEgME
+         38tTYU2h0o6j5UVYM8fLzDagal2oa7qA38P2i45uU5s6sgwU7hixaZCW81WYSNguX5N6
+         3mnMIvYnSohZz3JkoyuRZIlc7caY+hsZCXETge5r/gG4huD94TD8z3E6vWu9DngOuHT+
+         mFfw==
+X-Gm-Message-State: AB4q+uGR21QJrzjIxdMO4BVzZ/i9khoZWHWJlLzLywrx4Wo/Ml/G540W
+	/n4Hi4nx9lMP7cUdmosSXKN9VVJxtAOBC+Qh/ttKR9uF26D8CUwwWnXQGJn1YIA1Lnk=
+X-Gm-Gg: AZFdTZfPAM6dLxlc/eMk6P6ueyVoxKuXKCIgg8yHxTEzncKMBvwXsOaYWaJislys/+h
+	Awg52rjum1AeykURLErB5rHWO84r5OHntPUv1ACrYqoDbTXtWZbYP1jeHAJAMABzdfJuFalRufE
+	vU+28iT7eAzMdDNAQEogUKDxY/FvA+BQgMQhLcIf5lJ6k8vXFzlq8sehoyCO3VQ29OylFpXL4kA
+	5tQebLWn3SZerr4n8TgfQic9R8MmasceiwybU2NOq04T8emaVS9OPoocD8f6BtMuJ87KGtjoe67
+	mlYWanOh+zT4JeS2G+DswSry4pexKYjKOyetchH8N81AQ08mtyU8/LdfIAocW649MyeBQSsfpvN
+	P7F+5E/l09PRFbeK0KeqxDQzo/ZP98QjBEwv0coriGk8Jd+83v5LTJ03sTxQVJjR8qLj6E2tfn1
+	3vpo5+sPRL1UFBN0ych/yhLUCXmY7TYcxcTAyKnYS0HL0nIBGZVLNE+isSzYXfwRZfbyK6xsc5U
+	wAMv0FP0LTf/Y392FVCah+pwZHw93dGQDXyOoQkFZjHFsgkP9uq/8tQYiZqgn4r1vigvQEf2mm1
+	fGSslVQoErKlpEd3kNPj5SN3xis8+lRMHuHOqkhE6/c0Ma1oeh1O08S1z/CB8fZ+V5QkZGgxROq
+	eUNPMhSakIb/AIhTIKboIDaBHIniD6j6fGoYeeRws1v3Vh58=
+X-Received: by 2002:a17:902:dacb:b0:2f5:31b1:8452 with SMTP id d9443c01a7336-2f548c72b12mr10677915ad.30.1797493861097;
+        Wed, 16 Dec 2026 23:51:01 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: haseeb.ashraf@siemens.com,
+	sstabellini@kernel.org,
+	julien@xen.org,
+	bertrand.marquis@arm.com,
+	michal.orzel@amd.com,
+	Volodymyr_Babchuk@epam.com,
+	andrew.cooper3@citrix.com,
+	anthony.perard@vates.tech,
+	jbeulich@suse.com,
+	roger@xenproject.org,
+	oleksii.kurochko@gmail.com,
+	community.manager@xenproject.org,
+	dpsmith@apertussolutions.com
+Subject: [XEN][PATCH v8 1/3] xen/memory: add XENMEM_remove_from_physmap_batch
+Date: Thu, 17 Dec 2026 12:50:34 +0500
+Message-ID: <20261217075036.173978-2-haseebashraf091@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217075036.173978-1-haseebashraf091@gmail.com>
+References: <cover.1797310505.git.haseeb.ashraf@siemens.com>
+ <20261217075036.173978-1-haseebashraf091@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E26:EE_|DS5PPFDF2DDE6CD:EE_
-X-MS-Office365-Filtering-Correlation-Id: 887bc366-c8b0-44ec-4f2a-08df5c07fc1f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|23010399003|36860700016|376014|18002099003|10067099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261028144727099003|261026140227099003|261026121527099003|261102130727099003|261009223327099003|261009220027099003|261009221727099003|261009223027099003|6133799003|56012099006|11063799006|261009221227099003;
-X-Microsoft-Antispam-Message-Info:
-	AUgfoTUY8P0sRZ5wuAqUl5pJDNIUb/i+lW+SkctpRLlnsB7hfuR55PyMV2j26r8+2GCwcTgpLVYDIgmGI4GS6La+edOCM2O1zBz929q4agNf9E7MPCiZun2tY0S3qVlqBbYZN9TWk0YxWzsJnmBXH8kWe6z3vUvxm+3gyERr2oBguU0WKcJr1gSglidBhZup6y7wCUOl/1pi5nv1M2kAgZRMpUe8OZ/T9MNTJ9/vTlsncSzd0sm/Xkx9GwOezfQCuJJ3W7bYQBqb/yAV1XbNBGh6906JJJnnpC8GER7FlT0Vur17ETO4L/8dtG2qGejzzVSb/4FRu/FHBiWatt86YMMvJ7HnaGijbpYmLkSvURM1q0h6sBtmRX/QgrJGegNTE4h98xFnZyEO7Ps1LwFPA4adimDEqP2sy3u6KHzspMNIGDQxG7u6zbNng4M3C1/S0WZYffpQ55aWpxKY0ERpBdJDjtomJKwn/R7qGFPYezlZZylX034kTQUDqZ8ez5gn9kxqeVWZZLRB/qHoMGOsvFvtNOxBq1vF3DXKfO9OR8xItBQVdnvPsjhlJmtUfKXge8QeaMf1DGRXRY0KEEomAFDhy9Whg3lddUOnQM3soj5sPgHDNhORJaGnUGq0leg8dI9PjOjqST/v5Y2fRAL6+HSuIKjeS+c1EqMlNrtu2vXYn9LqE031SfJFhnbc4DL2AgnL4O66x7CQAkcn2gu5iA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(23010399003)(36860700016)(376014)(18002099003)(10067099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102130727099003)(261009223327099003)(261009220027099003)(261009221727099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(261009221227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	B3kO+JCJsoUhJHUhB0Yvx0nkOEYfHDy/KKazjqdb2iLZubJpTMfofRUgp58VS3AyLCBUGs4wz4Nt1PJUXUkehL69EhLbkGnGha+/7du0G0ZPTf2X5oTpEFzTcpoSQUdCi92A7eA+JfRP5Elvd99PdjJoi0I4Vp9QuQvzDbCQ7ApHn/4rb69r63I9MDY6Jy7BYPz2hEXsO2lRxyW6te1j8hD9nq/0tuD4waivsy4wH4N8RuG8SumUIzi6HgBOdDu9bolGkR/bQ5FP7lPVJrx82iQrnjyhcg/qj325Sx1NmRMx5k8/jI5aQkKjcGftFkNRelh0YIlhPTog4Om4hDkbK+c26LnLlxvBeakIEE3RnRXSKnLmwrkdXF/SP1IscAf9R2YpMOU1NFDduNKroR2PulqxOfBnjN+dmOmXVUW6D8YAIQIBvfl4SOHv3Bp9E7U+
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 06:35:47.3517
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 887bc366-c8b0-44ec-4f2a-08df5c07fc1f
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00006E26.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPFDF2DDE6CD
-X-purgate-ID: tlsNG-ebf023/1797489355-C16D2B50-4905B434/0/0
+X-purgate-ID: tlsNG-c201ff/1797493863-F6CB02A1-1B590C65/0/0
 X-purgate-type: clean
-X-purgate-size: 10914
-X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+X-purgate-size: 19096
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: srihravi <srihravi@amd.com>
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-A Xen guest with a disabled usermode helper cannot handle toolstack
-reboot and poweroff requests through orderly_reboot() or
-orderly_poweroff(). Allow userspace to handle these requests instead.
+Removing guest pages one per hypercall costs a p2m lock round trip and
+a TLB invalidation per page. This is expensive when Xen runs under
+another hypervisor, where invalidations trap, and it prevents use of
+range TLBI.
 
-Register a xen-shutdown platform device for guests, with sysfs controls
-to enable userspace delegation and configure a fallback timeout. When
-enabled, emit a KOBJ_CHANGE uevent identifying the requested action and
-let userspace initiate the shutdown. If another request arrives while
-the first is pending, ignore it. Keep the existing orderly shutdown
-path as the timeout fallback and when delegation is disabled or
-unavailable.
+Add XENMEM_remove_from_physmap_batch to remove several pages from a
+domain with one hypercall. Each entry receives the result of
+XENMEM_remove_from_physmap. As with XENMEM_add_to_physmap_batch,
+errors are reported per entry in errs[] and the operation is not
+transactional, so -EFAULT can follow removals that completed. Entries
+are staged on the stack in chunks of up to 128, and the hypercall can
+be preempted between chunks.
 
-Document the sysfs interface and associate it with the Xen maintainer
-entry.
+On Arm, each chunk is looked up, referenced and unmapped under one p2m
+write lock; a missing or duplicate GFN gives -ENOENT. With
+FEAT_TLBIRANGE, and on Arm32 where the range helper flushes the whole
+VMID, the range from the lowest to the highest removed GFN is then
+invalidated with one call of the range helper. A chunk thus costs one
+stage-1 invalidation and at most four range operations, however the
+GFNs are spread. Without FEAT_TLBIRANGE a range costs one TLBI per
+page, also for the pages that were not removed, so each page is
+invalidated right after its removal, as XENMEM_remove_from_physmap
+does. The page references are dropped after the invalidation.
+p2m_get_page_from_gfn() gets a variant for callers holding the p2m
+lock.
 
-Signed-off-by: srihravi <srihravi@amd.com>
+The interface includes a zero-required padding field. Architectures
+that do not select HAS_PHYSMAP_REMOVE_BATCH return -EOPNOTSUPP; older
+hypervisors return -ENOSYS. The XSM check matches single-page removal.
+
+Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 ---
-RFC notes:
+Changes in v8:
+- Without FEAT_TLBIRANGE, invalidate each page right after its removal,
+  as XENMEM_remove_from_physmap does, instead of one range over the
+  span, which costs one TLBI per page of the span. Keep the single range
+  call with FEAT_TLBIRANGE and on Arm32 (Stefano Stabellini).
+- Stage the entries on the stack, in chunks of 128, instead of three
+  runtime allocations, and keep the page references inside
+  guest_physmap_remove_page_batch(), so that its interface no longer
+  has a pages[] argument (Jan Beulich).
+- Let compat guests reach do_memory_op() with a case label next to
+  the other pass-through operations, instead of a case of their own
+  (Jan Beulich).
+- Use one case label and IS_ENABLED() in do_memory_op(), so that the
+  code is parsed on all architectures (Jan Beulich).
+- Rename the field size to nr_gpfns (Jan Beulich).
 
-Tested on an Android Xen PVH guest running a 6.18-based GKI kernel:
-"xl reboot" completed an orderly Android reboot, and "xl shutdown"
-powered off the guest. On the rebased Xen tree, drivers/xen/manage.o
-compiled with the x86_64 Xen configuration; that kernel was not booted.
+Changes in v7:
+- Invalidate the range from the lowest to the highest removed GFN with
+  one call of the range helper, instead of one call per run of GFNs
+  (Stefano Stabellini).
+- Add a zero-required padding field to the interface (Stefano
+  Stabellini).
+- State in CHANGELOG.md that Arm with an MPU returns -EOPNOTSUPP
+  (Stefano Stabellini).
 
- .../sysfs-devices-platform-xen-shutdown       |  36 ++++
- MAINTAINERS                                   |   1 +
- drivers/xen/manage.c                          | 190 ++++++++++++++++++
- 3 files changed, 227 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-devices-platform-xen-shutdown
+Changes in v6:
+- Combine the Arm helper and the hypercall in one patch (Stefano
+  Stabellini).
+- Hold the p2m write lock across lookup, reference and removal (Jan
+  Beulich). Use the same gfn_t conversion for removal and invalidation
+  and avoid runs across gfn_t wraparound (Stefano Stabellini).
+- Return -EOPNOTSUPP where the hypercall is not implemented, including
+  compat guests (Jan Beulich). Use a pointer to const, xvfree() and a
+  single unlock path.
+- Document that entries remove the mappings present when processed and
+  chunks are not atomic; move the next free subop number to 30.
 
-diff --git a/Documentation/ABI/testing/sysfs-devices-platform-xen-shutdown b/Documentation/ABI/testing/sysfs-devices-platform-xen-shutdown
-new file mode 100644
-index 000000000..335442d1d
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-devices-platform-xen-shutdown
-@@ -0,0 +1,36 @@
-+What:		/sys/devices/platform/xen-shutdown/userspace_shutdown
-+Date:		December 2026
-+Contact:	Xen Developers mailing list <xen-devel@lists.xenproject.org>
-+Description:
-+		(RW) Boolean controlling how a Xen guest (domU) handles
-+		"poweroff" and "reboot" requests written by the toolstack to
-+		the XenStore node control/shutdown.
-+
-+		0 (default): the kernel runs orderly_poweroff() or
-+		orderly_reboot() itself.
-+
-+		1: the kernel emits a KOBJ_CHANGE uevent on this device with
-+		the environment variable XEN_SHUTDOWN set to "poweroff" or
-+		"reboot" and leaves the shutdown to userspace.  If the system
-+		has not started to power off or reboot within
-+		userspace_shutdown_timeout seconds, the kernel falls back to
-+		the orderly poweroff/reboot path.
-+
-+		A "halt" request is reported as XEN_SHUTDOWN=poweroff.
-+		Requests received while the system is not fully running
-+		(for example, still booting) are always handled by the
-+		kernel.  While a delegated request is pending, further
-+		poweroff/reboot requests are ignored: no new uevent is emitted
-+		and the fallback timer is not restarted.  The fallback timer
-+		is cancelled once the reboot notifier chain runs for a system
-+		restart, halt or poweroff.
-+
-+What:		/sys/devices/platform/xen-shutdown/userspace_shutdown_timeout
-+Date:		December 2026
-+Contact:	Xen Developers mailing list <xen-devel@lists.xenproject.org>
-+Description:
-+		(RW) Number of seconds the kernel waits for userspace to start
-+		a poweroff or reboot after emitting a XEN_SHUTDOWN uevent,
-+		before falling back to the in-kernel orderly shutdown.
-+		Valid range is 1 to 3600, default is 30.  A new value applies
-+		to subsequent requests only.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab455..722d9d294 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30556,6 +30556,7 @@ L:	xen-devel@lists.xenproject.org (moderated for non-subscribers)
- S:	Supported
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip.git
- F:	Documentation/ABI/stable/sysfs-hypervisor-xen
-+F:	Documentation/ABI/testing/sysfs-devices-platform-xen-shutdown
- F:	Documentation/ABI/testing/sysfs-hypervisor-xen
- F:	drivers/*/xen-*front.c
- F:	drivers/xen/
-diff --git a/drivers/xen/manage.c b/drivers/xen/manage.c
-index 05d7de128..e2208be19 100644
---- a/drivers/xen/manage.c
-+++ b/drivers/xen/manage.c
-@@ -15,6 +15,10 @@
- #include <linux/freezer.h>
- #include <linux/syscore_ops.h>
- #include <linux/export.h>
-+#include <linux/jiffies.h>
-+#include <linux/platform_device.h>
-+#include <linux/sysfs.h>
-+#include <linux/workqueue.h>
+New in v5.
+
+ CHANGELOG.md                 |    4 ++
+ xen/arch/arm/Kconfig         |    1 
+ xen/arch/arm/p2m.c           |  111 ++++++++++++++++++++++++++++++++++++++----
+ xen/common/Kconfig           |    3 +
+ xen/common/compat/memory.c   |    2 +
+ xen/common/memory.c          |   92 +++++++++++++++++++++++++++++++++++
+ xen/include/public/memory.h  |   46 +++++++++++++++++
+ xen/include/xen/p2m-common.h |   18 +++++++
+ 8 files changed, 266 insertions(+), 11 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 110925bc74..e161b9c549 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -25,6 +25,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+ ### Added
+  - On Arm:
+    - R-Car Gen5 PCI host controller support.
++   - XENMEM_remove_from_physmap_batch, which removes several pages from the
++     physical address space of a domain with one hypercall, instead of one
++     hypercall per page. Arm with an MPU and other architectures return
++     -EOPNOTSUPP for it.
  
- #include <xen/xen.h>
- #include <xen/xenbus.h>
-@@ -176,6 +180,168 @@ struct shutdown_handler {
- 	void (*cb)(void);
- };
- 
-+/*
-+ * Optional delegation of toolstack initiated poweroff/reboot requests to
-+ * userspace.  When enabled via sysfs, a KOBJ_CHANGE uevent carrying
-+ * XEN_SHUTDOWN=poweroff or XEN_SHUTDOWN=reboot is emitted on the
-+ * xen-shutdown platform device instead of running the orderly shutdown
-+ * helpers.  A fallback timer performs the orderly shutdown if userspace has
-+ * not initiated a system poweroff/reboot before it expires.
-+ */
-+#define XEN_SHUTDOWN_TIMEOUT_DEFAULT	30	/* seconds */
-+#define XEN_SHUTDOWN_TIMEOUT_MAX	3600	/* seconds */
-+
-+enum xen_shutdown_action {
-+	XEN_SHUTDOWN_ACTION_POWEROFF,
-+	XEN_SHUTDOWN_ACTION_REBOOT,
-+};
-+
-+static struct platform_device *xen_shutdown_pdev;
-+static bool userspace_shutdown;
-+static unsigned int userspace_shutdown_timeout = XEN_SHUTDOWN_TIMEOUT_DEFAULT;
-+static enum xen_shutdown_action pending_shutdown_action;
-+
-+static void xen_shutdown_fallback_fn(struct work_struct *work)
-+{
-+	enum xen_shutdown_action action = READ_ONCE(pending_shutdown_action);
-+
-+	pr_warn("userspace did not complete %s within %us, falling back to kernel\n",
-+		action == XEN_SHUTDOWN_ACTION_REBOOT ? "reboot" : "poweroff",
-+		READ_ONCE(userspace_shutdown_timeout));
-+
-+	if (action == XEN_SHUTDOWN_ACTION_REBOOT)
-+		orderly_reboot();
-+	else
-+		orderly_poweroff(true);
-+}
-+
-+static DECLARE_DELAYED_WORK(xen_shutdown_fallback_work,
-+			    xen_shutdown_fallback_fn);
-+
-+static ssize_t userspace_shutdown_show(struct device *dev,
-+				       struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%d\n", READ_ONCE(userspace_shutdown));
-+}
-+
-+static ssize_t userspace_shutdown_store(struct device *dev,
-+					struct device_attribute *attr,
-+					const char *buf, size_t count)
-+{
-+	bool val;
-+	int ret;
-+
-+	ret = kstrtobool(buf, &val);
-+	if (ret)
-+		return ret;
-+
-+	WRITE_ONCE(userspace_shutdown, val);
-+	return count;
-+}
-+static DEVICE_ATTR_RW(userspace_shutdown);
-+
-+static ssize_t userspace_shutdown_timeout_show(struct device *dev,
-+					       struct device_attribute *attr,
-+					       char *buf)
-+{
-+	return sysfs_emit(buf, "%u\n", READ_ONCE(userspace_shutdown_timeout));
-+}
-+
-+static ssize_t userspace_shutdown_timeout_store(struct device *dev,
-+						struct device_attribute *attr,
-+						const char *buf, size_t count)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	ret = kstrtouint(buf, 10, &val);
-+	if (ret)
-+		return ret;
-+
-+	if (val < 1 || val > XEN_SHUTDOWN_TIMEOUT_MAX)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(userspace_shutdown_timeout, val);
-+	return count;
-+}
-+static DEVICE_ATTR_RW(userspace_shutdown_timeout);
-+
-+static struct attribute *xen_shutdown_attrs[] = {
-+	&dev_attr_userspace_shutdown.attr,
-+	&dev_attr_userspace_shutdown_timeout.attr,
-+	NULL
-+};
-+ATTRIBUTE_GROUPS(xen_shutdown);
-+
-+/*
-+ * Returns true if the request has been handed over to userspace, false if
-+ * the caller should carry out the shutdown itself.
-+ */
-+static bool xen_shutdown_to_userspace(enum xen_shutdown_action action)
-+{
-+	char *envp[2];
-+	int ret;
-+
-+	if (!READ_ONCE(userspace_shutdown) || !xen_shutdown_pdev)
-+		return false;
-+
-+	/* Requests are only delegated while the system is fully running. */
-+	if (system_state != SYSTEM_RUNNING)
-+		return false;
-+
-+	/*
-+	 * A delegated request is already in flight: ignore further requests
-+	 * rather than re-arming the timer or changing the pending action.
-+	 * Callers are serialised by the xenwatch thread, so the check and
-+	 * the scheduling below cannot race with each other.
-+	 */
-+	if (delayed_work_pending(&xen_shutdown_fallback_work))
-+		return true;
-+
-+	WRITE_ONCE(pending_shutdown_action, action);
-+	schedule_delayed_work(&xen_shutdown_fallback_work,
-+			      secs_to_jiffies(READ_ONCE(userspace_shutdown_timeout)));
-+
-+	envp[0] = action == XEN_SHUTDOWN_ACTION_REBOOT ?
-+		  "XEN_SHUTDOWN=reboot" : "XEN_SHUTDOWN=poweroff";
-+	envp[1] = NULL;
-+
-+	ret = kobject_uevent_env(&xen_shutdown_pdev->dev.kobj, KOBJ_CHANGE, envp);
-+	if (ret) {
-+		pr_err("failed to emit shutdown uevent (%d), using kernel shutdown\n",
-+		       ret);
-+		cancel_delayed_work_sync(&xen_shutdown_fallback_work);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static int xen_shutdown_register_device(void)
-+{
-+	struct platform_device *pdev;
-+	int ret;
-+
-+	if (xen_shutdown_pdev)
-+		return 0;
-+
-+	pdev = platform_device_alloc("xen-shutdown", PLATFORM_DEVID_NONE);
-+	if (!pdev)
-+		return -ENOMEM;
-+
-+	/* Attributes must exist before the KOBJ_ADD uevent is sent. */
-+	pdev->dev.groups = xen_shutdown_groups;
-+
-+	ret = platform_device_add(pdev);
-+	if (ret) {
-+		platform_device_put(pdev);
-+		return ret;
-+	}
-+
-+	xen_shutdown_pdev = pdev;
-+	return 0;
-+}
-+
- static int poweroff_nb(struct notifier_block *cb, unsigned long code, void *unused)
- {
- 	switch (code) {
-@@ -183,6 +349,12 @@ static int poweroff_nb(struct notifier_block *cb, unsigned long code, void *unus
- 	case SYS_HALT:
- 	case SYS_POWER_OFF:
- 		shutting_down = SHUTDOWN_POWEROFF;
-+		/*
-+		 * The system is going down, so a request delegated to
-+		 * userspace has been acted upon: drop the fallback.
-+		 * SYS_RESTART is an alias of SYS_DOWN and is covered above.
-+		 */
-+		cancel_delayed_work(&xen_shutdown_fallback_work);
- 		break;
- 	default:
- 		break;
-@@ -197,6 +369,8 @@ static void do_poweroff(void)
- 		orderly_poweroff(true);
- 		break;
- 	case SYSTEM_RUNNING:
-+		if (xen_shutdown_to_userspace(XEN_SHUTDOWN_ACTION_POWEROFF))
-+			break;
- 		orderly_poweroff(false);
- 		break;
- 	default:
-@@ -209,6 +383,8 @@ static void do_poweroff(void)
- static void do_reboot(void)
- {
- 	shutting_down = SHUTDOWN_POWEROFF; /* ? */
-+	if (xen_shutdown_to_userspace(XEN_SHUTDOWN_ACTION_REBOOT))
-+		return;
- 	orderly_reboot();
+ ### Removed
+  - On Arm:
+diff --git a/xen/arch/arm/Kconfig b/xen/arch/arm/Kconfig
+index b9c5c40678..7ad676940b 100644
+--- a/xen/arch/arm/Kconfig
++++ b/xen/arch/arm/Kconfig
+@@ -85,6 +85,7 @@ config MMU
+ 	bool "MMU"
+ 	select ARCH_PAGING_MEMPOOL
+ 	select HAS_LLC_COLORING if !NUMA && ARM_64
++	select HAS_PHYSMAP_REMOVE_BATCH
+ 	select HAS_PMAP
+ 	select HAS_VMAP
+ 	select HAS_PASSTHROUGH
+diff --git a/xen/arch/arm/p2m.c b/xen/arch/arm/p2m.c
+index a39351ede9..72f550577b 100644
+--- a/xen/arch/arm/p2m.c
++++ b/xen/arch/arm/p2m.c
+@@ -50,25 +50,24 @@ mfn_t p2m_lookup(struct domain *d, gfn_t gfn, p2m_type_t *t)
+     return mfn;
  }
  
-@@ -398,6 +574,20 @@ int xen_setup_shutdown_event(void)
+-struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+-                                        p2m_type_t *t)
++/*
++ * Get a reference on the page mapped at @gfn, if it is RAM. The caller must
++ * hold the p2m lock, for reading or for writing.
++ */
++static struct page_info *p2m_get_page_from_gfn_locked(
++    struct domain *d, struct p2m_domain *p2m, gfn_t gfn, p2m_type_t *t)
+ {
+-    struct p2m_domain *p2m = p2m_get_hostp2m(d);
+     struct page_info *page;
+     p2m_type_t p2mt;
+     mfn_t mfn;
  
- 	if (!xen_domain())
- 		return -ENODEV;
-+
-+	/*
-+	 * The xen-shutdown device is only needed by guests. In dom0 the
-+	 * toolstack shutdown path is not a userspace-delegated request.
-+	 */
-+	if (!xen_initial_domain()) {
-+		int ret = xen_shutdown_register_device();
-+
-+		/* Not fatal: shutdown requests are handled in-kernel. */
-+		if (ret)
-+			pr_warn("failed to register xen-shutdown device (%d)\n",
-+				ret);
-+	}
-+
- 	register_xenstore_notifier(&xenstore_notifier);
- 	register_reboot_notifier(&xen_reboot_nb);
+-    p2m_read_lock(p2m);
+     mfn = p2m_get_entry(p2m, gfn, &p2mt, NULL, NULL, NULL);
  
-
-base-commit: 8ad9434335a28a826943eed95420f99b19d69f98
--- 
-2.43.0
-
+     if ( t )
+         *t = p2mt;
+ 
+     if ( !p2m_is_any_ram(p2mt) || !mfn_valid(mfn) )
+-    {
+-        p2m_read_unlock(p2m);
+         return NULL;
+-    }
+ 
+     page = mfn_to_page(mfn);
+ 
+@@ -80,8 +79,6 @@ struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+     {
+         const struct domain *fdom = page_get_owner_and_reference(page);
+ 
+-        p2m_read_unlock(p2m);
+-
+         if ( fdom )
+         {
+             if ( fdom != d )
+@@ -92,9 +89,20 @@ struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+         return NULL;
+     }
+ 
++    return get_page(page, d) ? page : NULL;
++}
++
++struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
++                                        p2m_type_t *t)
++{
++    struct p2m_domain *p2m = p2m_get_hostp2m(d);
++    struct page_info *page;
++
++    p2m_read_lock(p2m);
++    page = p2m_get_page_from_gfn_locked(d, p2m, gfn, t);
+     p2m_read_unlock(p2m);
+ 
+-    return get_page(page, d) ? page : NULL;
++    return page;
+ }
+ 
+ int guest_physmap_mark_populate_on_demand(struct domain *d,
+@@ -181,6 +189,89 @@ static inline int p2m_remove_mapping(struct domain *d,
+     return rc;
+ }
+ 
++#ifdef CONFIG_HAS_PHYSMAP_REMOVE_BATCH
++void guest_physmap_remove_page_batch(struct domain *d,
++                                     const xen_pfn_t *gpfns,
++                                     int *errs,
++                                     unsigned int count)
++{
++    struct p2m_domain *p2m = p2m_get_hostp2m(d);
++    struct page_info *pages[XENMEM_RFPB_CHUNK];
++    /*
++     * Range operations, and the whole-VMID flush of Arm32, cost the same for
++     * any range, so one call covers the batch. Otherwise the cost is a TLBI
++     * per page of the range, also for pages that were not removed, so each
++     * page is invalidated right after its removal, as for a single removal.
++     */
++    const bool flush_span = IS_ENABLED(CONFIG_ARM_32) ||
++                            cpus_have_const_cap(ARM64_HAS_TLBI_RANGE);
++    gfn_t lowest = INVALID_GFN, highest = _gfn(0);
++    unsigned int i;
++
++    ASSERT(count <= XENMEM_RFPB_CHUNK);
++
++    p2m_write_lock(p2m);
++
++    /* A flush that is still pending covers more than this batch. */
++    p2m_tlb_flush_sync(p2m);
++
++    /*
++     * Look the page up and remove its mapping without dropping the p2m lock,
++     * so that the mapping cannot change in between. The reference keeps the
++     * page from being freed until the TLBs have been invalidated.
++     * __p2m_set_entry() only sets p2m->need_flush for a removed entry.
++     */
++    for ( i = 0; i < count; i++ )
++    {
++        pages[i] = p2m_get_page_from_gfn_locked(d, p2m, _gfn(gpfns[i]), NULL);
++        if ( !pages[i] )
++        {
++            errs[i] = -ENOENT;
++            continue;
++        }
++
++        errs[i] = p2m_set_entry(p2m, _gfn(gpfns[i]), 1, INVALID_MFN,
++                                p2m_invalid, p2m_access_rwx);
++
++        if ( flush_span )
++        {
++            /* The entry may have changed, even if its removal failed. */
++            lowest = gfn_min(lowest, _gfn(gpfns[i]));
++            highest = gfn_max(highest, _gfn(gpfns[i]));
++        }
++        else if ( p2m->need_flush )
++        {
++            p2m_force_tlb_flush_range_sync(p2m, gfn_to_gaddr(_gfn(gpfns[i])),
++                                           1);
++            p2m->need_flush = false;
++        }
++    }
++
++    /*
++     * With range operations, invalidate with one call the range from the
++     * lowest to the highest GFN that may have changed, which are those that
++     * had a page. The GFNs in between are invalidated too, which is
++     * harmless. The range helper selects the method: range TLBI, or a
++     * full-VMID flush beyond its limit and on Arm32.
++     */
++    if ( flush_span && p2m->need_flush )
++    {
++        ASSERT(gfn_x(lowest) <= gfn_x(highest));
++
++        p2m_force_tlb_flush_range_sync(p2m, gfn_to_gaddr(lowest),
++                                       gfn_x(highest) - gfn_x(lowest) + 1);
++        p2m->need_flush = false;
++    }
++
++    p2m_write_unlock(p2m);
++
++    /* The TLBs are invalidated and the lock is dropped, the pages may go. */
++    for ( i = 0; i < count; i++ )
++        if ( pages[i] )
++            put_page(pages[i]);
++}
++#endif /* CONFIG_HAS_PHYSMAP_REMOVE_BATCH */
++
+ int map_regions_p2mt(struct domain *d,
+                      gfn_t gfn,
+                      unsigned long nr,
+diff --git a/xen/common/Kconfig b/xen/common/Kconfig
+index a619f2cef1..e687b59e8f 100644
+--- a/xen/common/Kconfig
++++ b/xen/common/Kconfig
+@@ -152,6 +152,9 @@ config HAS_KEXEC
+ config HAS_LLC_COLORING
+ 	bool
+ 
++config HAS_PHYSMAP_REMOVE_BATCH
++	bool
++
+ config HAS_PIRQ
+ 	bool
+ 
+diff --git a/xen/common/compat/memory.c b/xen/common/compat/memory.c
+index 2ec3a3a1db..54adae70b7 100644
+--- a/xen/common/compat/memory.c
++++ b/xen/common/compat/memory.c
+@@ -246,6 +246,7 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+         case XENMEM_maximum_reservation:
+         case XENMEM_maximum_gpfn:
+         case XENMEM_maximum_ram_page:
++        case XENMEM_remove_from_physmap_batch:
+             nat.hnd = arg;
+             break;
+ 
+@@ -603,6 +604,7 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+         case XENMEM_maximum_gpfn:
+         case XENMEM_add_to_physmap:
+         case XENMEM_remove_from_physmap:
++        case XENMEM_remove_from_physmap_batch:
+         case XENMEM_access_op:
+             break;
+ 
+diff --git a/xen/common/memory.c b/xen/common/memory.c
+index 4afa2271b7..5d55567c86 100644
+--- a/xen/common/memory.c
++++ b/xen/common/memory.c
+@@ -1147,6 +1147,56 @@ static int xenmem_add_to_physmap_batch(struct domain *d,
+     return 0;
+ }
+ 
++static int xenmem_remove_from_physmap_batch(
++    struct domain *d, const struct xen_remove_from_physmap_batch *xrfpb,
++    unsigned int extent)
++{
++    /*
++     * Entries are staged in per hypercall buffers because the guest handles
++     * cannot be accessed with the p2m lock held: the target may be the caller.
++     */
++    xen_pfn_t gpfns[XENMEM_RFPB_CHUNK];
++    int errs[XENMEM_RFPB_CHUNK];
++
++    if ( unlikely(xrfpb->nr_gpfns < extent) )
++        return -EILSEQ;
++
++    if ( unlikely(xrfpb->nr_gpfns == extent) )
++        return extent ? -EILSEQ : 0;
++
++    if ( !guest_handle_subrange_okay(xrfpb->gpfns, extent,
++                                     xrfpb->nr_gpfns - 1) ||
++         !guest_handle_subrange_okay(xrfpb->errs, extent,
++                                     xrfpb->nr_gpfns - 1) )
++        return -EFAULT;
++
++    while ( xrfpb->nr_gpfns > extent )
++    {
++        unsigned int n = min_t(unsigned int, xrfpb->nr_gpfns - extent,
++                               XENMEM_RFPB_CHUNK);
++
++        if ( __copy_from_guest_offset(gpfns, xrfpb->gpfns, extent, n) )
++            return -EFAULT;
++
++        /*
++         * The pages are looked up, their mappings removed and the TLBs
++         * invalidated with the p2m locked, see the helper.
++         */
++        guest_physmap_remove_page_batch(d, gpfns, errs, n);
++
++        if ( __copy_to_guest_offset(xrfpb->errs, extent, errs, n) )
++            return -EFAULT;
++
++        extent += n;
++
++        /* Ask for a continuation if there is more work to do. */
++        if ( xrfpb->nr_gpfns > extent && hypercall_preempt_check() )
++            return extent;
++    }
++
++    return 0;
++}
++
+ static int construct_memop_from_reservation(
+                const struct xen_memory_reservation *r,
+                struct memop_args *a)
+@@ -1787,6 +1837,48 @@ long do_memory_op(unsigned long cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+         break;
+     }
+ 
++    case XENMEM_remove_from_physmap_batch:
++    {
++        struct xen_remove_from_physmap_batch xrfpb;
++
++        if ( !IS_ENABLED(CONFIG_HAS_PHYSMAP_REMOVE_BATCH) )
++            return -EOPNOTSUPP;
++
++        BUILD_BUG_ON((typeof(xrfpb.nr_gpfns))-1 >
++                     (UINT_MAX >> MEMOP_EXTENT_SHIFT));
++
++        /* Check for malicious or buggy input. */
++        if ( start_extent != (typeof(xrfpb.nr_gpfns))start_extent )
++            return -EDOM;
++
++        if ( copy_from_guest(&xrfpb, arg, 1) )
++            return -EFAULT;
++
++        if ( xrfpb.pad )
++            return -EINVAL;
++
++        d = rcu_lock_domain_by_any_id(xrfpb.domid);
++        if ( !d )
++            return -ESRCH;
++
++        rc = paging_mode_translate(d)
++             ? xsm_remove_from_physmap(XSM_TARGET, curr_d, d)
++             : -EACCES;
++        if ( !rc )
++            rc = xenmem_remove_from_physmap_batch(d, &xrfpb, start_extent);
++        else
++            ASSERT(rc < 0);
++
++        rcu_unlock_domain(d);
++
++        if ( rc > 0 )
++            rc = hypercall_create_continuation(
++                    __HYPERVISOR_memory_op, "lh",
++                    op | (rc << MEMOP_EXTENT_SHIFT), arg);
++
++        return rc;
++    }
++
+     case XENMEM_access_op:
+         rc = mem_access_memop(cmd, guest_handle_cast(arg, xen_mem_access_op_t));
+         break;
+diff --git a/xen/include/public/memory.h b/xen/include/public/memory.h
+index bd9fc37b52..fc1993bb0d 100644
+--- a/xen/include/public/memory.h
++++ b/xen/include/public/memory.h
+@@ -302,6 +302,50 @@ struct xen_remove_from_physmap {
+ typedef struct xen_remove_from_physmap xen_remove_from_physmap_t;
+ DEFINE_XEN_GUEST_HANDLE(xen_remove_from_physmap_t);
+ 
++/*
++ * A batched version of XENMEM_remove_from_physmap: remove several pages from
++ * the guest physical address space of a domain with a single hypercall.
++ * Each entry gets the result XENMEM_remove_from_physmap would have returned.
++ *
++ * The entries are processed in order, a chunk at a time. A chunk is processed
++ * with the p2m of the domain locked, so each entry removes the mapping that
++ * is present at its GPFN when the entry is processed. The interface carries
++ * GPFNs only, it does not check that a mapping is the one the caller saw
++ * earlier, and the chunks are not processed atomically with respect to other
++ * changes of the p2m.
++ *
++ * The return value is 0 if the list was processed, and then errs[] holds the
++ * per entry results, or a negative error. -EOPNOTSUPP is returned where the
++ * operation is not implemented, and callers can fall back to
++ * XENMEM_remove_from_physmap. A hypervisor that predates the operation
++ * returns -ENOSYS, so callers should handle both.
++ * Processing is not transactional: a negative return may follow completed
++ * removals, including a chunk whose result copy failed.
++ *
++ * arg == addr of xen_remove_from_physmap_batch_t.
++ */
++#define XENMEM_remove_from_physmap_batch 29
++struct xen_remove_from_physmap_batch {
++    /* IN */
++    /* Which domain to change the mapping for. */
++    domid_t domid;
++
++    /* Number of entries in gpfns[] and errs[]. */
++    uint16_t nr_gpfns;
++
++    /* Must be zero. */
++    uint32_t pad;
++
++    /* GPFNs of the current mappings of the pages. */
++    XEN_GUEST_HANDLE(xen_pfn_t) gpfns;
++
++    /* OUT */
++    /* Per entry error code, 0 on success. */
++    XEN_GUEST_HANDLE(int) errs;
++};
++typedef struct xen_remove_from_physmap_batch xen_remove_from_physmap_batch_t;
++DEFINE_XEN_GUEST_HANDLE(xen_remove_from_physmap_batch_t);
++
+ /*** REMOVED ***/
+ /*#define XENMEM_translate_gpfn_list  8*/
+ 
+@@ -740,7 +784,7 @@ struct xen_vnuma_topology_info {
+ typedef struct xen_vnuma_topology_info xen_vnuma_topology_info_t;
+ DEFINE_XEN_GUEST_HANDLE(xen_vnuma_topology_info_t);
+ 
+-/* Next available subop number is 29 */
++/* Next available subop number is 30 */
+ 
+ #endif /* __XEN_PUBLIC_MEMORY_H__ */
+ 
+diff --git a/xen/include/xen/p2m-common.h b/xen/include/xen/p2m-common.h
+index 0eb0619912..6a389e8201 100644
+--- a/xen/include/xen/p2m-common.h
++++ b/xen/include/xen/p2m-common.h
+@@ -12,6 +12,24 @@ int __must_check
+ guest_physmap_remove_page(struct domain *d, gfn_t gfn, mfn_t mfn,
+                           unsigned int page_order);
+ 
++/* Maximum number of entries of one guest_physmap_remove_page_batch() call. */
++#define XENMEM_RFPB_CHUNK 128U
++
++/*
++ * Remove a batch of pages from a domain's p2m table.
++ *
++ * gpfns[] lists the frames, at most XENMEM_RFPB_CHUNK. For each of them,
++ * in order, the page that is mapped there is looked up and its mapping
++ * removed, with the p2m write lock held all along. errs[] receives a result
++ * per entry, -ENOENT if there is no page. The TLBs are invalidated before the
++ * lock is dropped, and the references taken on the pages are dropped after
++ * that, before this returns.
++ */
++void guest_physmap_remove_page_batch(struct domain *d,
++                                     const xen_pfn_t *gpfns,
++                                     int *errs,
++                                     unsigned int count);
++
+ /* Map MMIO regions in the p2m: start_gfn and nr describe the range in
+  *  * the guest physical address space to map, starting from the machine
+  *   * frame number mfn. */
 
