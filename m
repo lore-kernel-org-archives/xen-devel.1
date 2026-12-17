@@ -2,47 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06BD606A689
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D64DB606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 15:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ccXIUjKs
-Received: from list by lists.xenproject.org with outflank-mailman.1537584.1717064 (Exim 4.92)
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=tklengyel.com header.i=@tklengyel.com header.a=rsa-sha256 header.s=zmail header.b=Gvj4wOJT
+Received: from list by lists.xenproject.org with outflank-mailman.1537618.1717071 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeDcY-0004w5-U1; Thu, 17 Dec 2026 15:42:18 +0000
+	id 1xeDrH-0007bS-0o; Thu, 17 Dec 2026 15:57:31 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1537584.1717064; Thu, 17 Dec 2026 15:42:18 +0000
+Received: by outflank-mailman (output) from mailman id 1537618.1717071; Thu, 17 Dec 2026 15:57:30 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeDcY-0004vy-Op; Thu, 17 Dec 2026 15:42:18 +0000
-Received: by outflank-mailman (input) for mailman id 1537584;
- Thu, 17 Dec 2026 15:42:17 +0000
+	id 1xeDrG-0007bL-UB; Thu, 17 Dec 2026 15:57:30 +0000
+Received: by outflank-mailman (input) for mailman id 1537618;
+ Thu, 17 Dec 2026 15:57:30 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 1xeDcX-0004vP-Lh
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 15:42:17 +0000
+ (envelope-from <tamas@tklengyel.com>) id 1xeDrG-0007bF-6k
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 15:57:30 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeDcX-006uIK-2Z
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 16:42:17 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xeDrF-0080aF-8C
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 16:57:29 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 6b2402d2-bab6-0a2a0a5309dd-0a2a4508c8c0-20
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 16:42:17 +0100
-Received: from [209.85.221.51] (helo=mail-wr1-f51.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <balaandeguefrancoislionnel@gmail.com>)
- id 6b2402d8-f659-0a2a45080019-d155dd33e90a-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 16:42:16 +0100
-Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-492fcbfaa88so598066f8f.3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 07:42:16 -0800 (PST)
-Received: from bala-Latitude-5580.. ([129.0.189.179])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eade3d8b76sm11291182f8f.2.2026.12.17.07.42.14
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 07:42:15 -0800 (PST)
+ (envelope-from <tamas@tklengyel.com>)
+ id 6b24065a-bab6-0a2a0a5309dd-0a2a450ade00-20
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 16:57:29 +0100
+Received: from [165.173.180.12] (helo=sender6-op-o12.zoho.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <tamas@tklengyel.com>)
+ id 6b240666-f2d2-0a2a450a0019-a5adb40cb12b-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 16:57:27 +0100
+Received: by smtp.zohomail.com with SMTPS id 1797523042497875.1991359800978;
+ Thu, 17 Dec 2026 07:57:22 -0800 (PST)
+Received: by mail-oa1-f51.google.com with SMTP id
+ 586e51a60fabf-46556b9e02cso734827fac.1
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 07:57:22 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -51,107 +47,108 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797522136; x=1798126936; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UeHvG+sYSKcvqgejvHDxARJga2YBe38mn1rmclGZ4/o=;
-        b=ccXIUjKs+IXeVUAxJ4PwafzzrVfxPSJw/C1xuyYpzO9AFxkYPeAMan0GcF1uOIVyVh
-         QGmS3WjZP/WOHsMOvhbmBEHxPsEpGI8q+Xvrwf4FHxQhnFSZOUg/P+4SpRhAvfJhtbb2
-         MxguJWcyAn0/SMxUKFuniL+Z90tAk932zoZurdaJ4VFx/ICNC4axjjf18gU7hgKNFtWP
-         iSjLwjwlt8+JbVIpRRh9GgPZHSdsGOXmz8qPW3nZxmBVjnZjZQaixy4d31jGtnKQErnE
-         8yDQ89Qt24vi50AKeND6sxngwD052QCk4hjSRztfO0gPn7HrjBOw7Xs2gcG2IWlXiFgF
-         twFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522136; x=1798126936;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UeHvG+sYSKcvqgejvHDxARJga2YBe38mn1rmclGZ4/o=;
-        b=yAIspixpeoH+W5l227zSZIRlhgm7wOPYQAXd2mNlrBMf8d9tNWN4GhqL3m04k3O/T7
-         /C3PhczC+ShvjvljzNlKkA/0OqVmxiZCHni4Poz7kksMdAFOuQKHrOmaoJ1HJrbMpOC2
-         wPdO5DTfykXmqGM7G25bnzAOJ7SFxCMU8jyjYZWnlU7ud8qE23YBFumQ58R3OEoy+vD2
-         fe+/BzO/rvEn8JIz/Lx4idNmHoIOCnJx20AaklEZaT1R6U2kV1ahJA4SddrRFf9T9VV2
-         6ml6uRBEnzBceE8QGNlUr25sOlF+Kb9PstHTBmKo8xXqm0yRjAFKKN1V+X5EcfRufHkH
-         pSSA==
-X-Gm-Message-State: AB4q+uHn733IxpHkybU9DgoyGRHrr+cpodf9IMOmLkrFy0e8IA75AqKN
-	qps85FBhfLPq4P4DeEtRYHlz48KdOCIpOKl/WBpeZkb4S9gXUNNO3aWanZszbvi8
-X-Gm-Gg: AZFdTZe8n4rPy80YtT45Q74Ps9K0Vz3UlT2HTqVbRXZiuGy71nZbyjrJt7Cj747FyXs
-	miFrvZONOMk2YtccAeAinRnLAod/2s53oBbWXSMSqLRP0CL2nJByC4UauSeZLSixa0eMaYObHKg
-	AB9TcD9mrhPqBwDsOacnMnzOhFATslLFCxsdC8up3wkUL73L//bxaAjtZcD43rDQlo3je2A4g4C
-	HglKmKRQpax2xI6Clqr405R0sMW9PUuxpe8Wl5+5z7It2hZcICgRIkaWiC23X1m0BeXNKlhEHxI
-	OJbrcf6oMZiNb+6VG91EjD7MQfmSEoinpy/1f4lvMsEsIpKgiMP03Duk42Gdv5LO4a1Venydy1F
-	4VgwsTFeooji3vPeetMO1jgGDvsPfU3Fr/gjahOftdDkMVWwY03ZJrAYRGRNfWg9CVaUOjwX/EQ
-	J+84PRdm5E8LZJMqjv3yBWL+Ojya0NaTf2TVfp6Ucq3xg1DnNdTzMpZHf70WUWCkKAlFbuHV74G
-	6RMsvUWHGGMPfGg8SJEgm7CZJbXVuf/zngE0s5AJyqkt3gwcLhIxlxPtFLWHsdnvluQXcqs4a+4
-	JqGa9ZzDzo93CdVV0qO4utj2PzzsDo0Z8pNylfg2U+4Af89AYtDdEZJVm92uBNdn8jGfSOnAn0a
-	gVci5Uow=
-X-Received: by 2002:a05:6000:2583:b0:4ec:2bfa:c4c6 with SMTP id ffacd0b85a97d-4ec2bfac7b7mr3694198f8f.3.1797522136069;
-        Thu, 17 Dec 2026 07:42:16 -0800 (PST)
-From: =?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>
-To: xen-devel@lists.xenproject.org
-Cc: =?UTF-8?q?Bala=20Andegue=20Fran=C3=A7ois=20Lionnel?= <balaandeguefrancoislionnel@gmail.com>,
-	Juergen Gross <jgross@suse.com>,
-	Anthony PERARD <anthony.perard@vates.tech>
-Subject: [PATCH] tools/9pfsd: limit the size of a read to the response buffer
-Date: Thu, 17 Dec 2026 16:41:44 +0100
-Message-Id: <20261217154144.94616-1-balaandeguefrancoislionnel@gmail.com>
-X-Mailer: git-send-email 2.39.2
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=zmail header.d=tklengyel.com header.i="@tklengyel.com" header.h="Content-Type:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Subject:To"
+ARC-Seal: i=1; a=rsa-sha256; t=1797523043; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=k8Sxl85ddAtOrUjilsudufjULZQ+hQZ3t5aq6S8Tvtx5xiNZssUSh5yOxaEqTdfmoBKJmtRc4cO9qwEY9oAG5g/Q3DlarNCEueB2X8O2eLe4k+0oaOzURYBDyLmUj9U/rrvW2UjFE2TWLTzCg2Fw18loEwUvC8iz0jRxmu4xUXs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797523043; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=c3hDMo/mbZE8od0VerljdzhZsmGEVAXMXQB7V+lLCqw=; 
+	b=J1PQgL7ZNUi5YcNZd3B3IN5CW28wDMCdsuo9bpLH4kmCcpiIYQd0uCK5YSgj7o6RzH3QmpgdHaXnMgRUNtaP4wD+XwiXUAF66qxwlzOCw2Dw0pxB0tRDXi5N7uanOc/C2LSAHBnM60EPT5NBf5+bcNKxFdi2Krn+dljRq+K+jjg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=tklengyel.com;
+	spf=pass  smtp.mailfrom=tamas@tklengyel.com;
+	dmarc=pass header.from=<tamas@tklengyel.com>
+DKIM-Signature: a=rsa-sha256; b=Gvj4wOJT2VVbofFAvA/g/IS3BJx1AaATsVjr9Pn5QdBumc7SMWGg1PPSuskLpyhblhqkkriXN+S6EyBon2htjwLQwiRVm7dUFm+0xo5OYpvM8X74MlTt3KhWHRyoYFGswVapcyTMnJCpLMYtUgadWTacTycGGPPk045q5vIQzEo=; c=relaxed/relaxed; s=zmail; d=tklengyel.com; v=1; bh=c3hDMo/mbZE8od0VerljdzhZsmGEVAXMXQB7V+lLCqw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+X-Gm-Message-State: AB4q+uHX9DiCETzj0vwc35xQQ76UaDePXHv26joEmHwEYxokza9EeJUi
+	49NehYT6of2siGBB47JrNuDj9/f5vqExZBOezGy18kOvLdFGP1Q2yVQMzn8uyhe96hIybsObZZ7
+	Yh/ivXxCTYcecHuPdBv33s7gGVzLUndc=
+X-Received: by 2002:a05:6870:440d:b0:4fa:5202:5222 with SMTP id
+ 586e51a60fabf-50c8cc8f4a1mr1142378fac.20.1797523041517; Thu, 17 Dec 2026
+ 07:57:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-c1860d/1797522136-D795A87B-E5C57977/0/0
+References: <1797511883.8631fc262581453bbf619ec5b2062170.1a2840eab4a000b29b@vates.tech>
+ <1797512012.8631fc262581453bbf619ec5b2062170.1a28410a2a4000b29b@vates.tech>
+In-Reply-To: <1797512012.8631fc262581453bbf619ec5b2062170.1a28410a2a4000b29b@vates.tech>
+From: Tamas K Lengyel <tamas@tklengyel.com>
+Date: Thu, 17 Dec 2026 10:56:45 -0500
+X-Gmail-Original-Message-ID: <CABfawhkCF72JEgQxncRVvDPDH5U7GdNQJzuDG9cGDQCQBPVOLA@mail.gmail.com>
+X-Gm-Features: Aa3M54q8KxZiVWCyADgTLNF-R5iVvzRPi_15T17fHv7EuS0ZZCAr8F4l4KaGc40
+Message-ID: <CABfawhkCF72JEgQxncRVvDPDH5U7GdNQJzuDG9cGDQCQBPVOLA@mail.gmail.com>
+Subject: Re: [PATCH v2 07/12] x86/mem_sharing: Refuse to fork into a domain
+ which already has vCPUs
+To: Teddy Astie <teddy.astie@vates.tech>
+Cc: xen-devel@lists.xenproject.org, Jan Beulich <jan@xenproject.org>, 
+	Andrew Cooper <andrew.cooper3@citrix.com>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
+Content-Type: multipart/alternative; boundary="0000000000005d857d0662d67297"
+X-purgate-ID: tlsNG-4011c0/1797523048-50CCBCFC-280FB5FF/0/0
 X-purgate-type: clean
-X-purgate-size: 1495
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 2668
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-p9_read() uses the count field of a Tread request as the amount of data
-to return, without checking it against the size of the buffer the
-response is built in. A client asking for more than fits into the
-buffer makes xen-9pfsd write past its end, both for files (via pread())
-and for directories.
+--0000000000005d857d0662d67297
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Reduce count to the space left after the response headers. A server is
-allowed to return less data than requested, so a well-behaved client
-isn't affected.
+On Thu, Dec 17, 2026 at 7:53=E2=80=AFAM Teddy Astie <teddy.astie@vates.tech=
+> wrote:
 
-The subtraction can't underflow: ring->max_size starts at the ring size
-and can only be lowered by a version request, which rejects values
-below P9_MIN_MSIZE (2048 bytes).
+> A fork copies its parent's CPU policy with a plain structure assignment,
+> then creates its vCPUs. If the toolstack had already created vCPUs for
+> the fork, they were configured from the fork's default policy, and are
+> left inconsistent with the policy copied over them.
+>
+> The CPU policy can't be changed any more once vCPUs exist. Apply the
+> same rule here, and refuse the fork with -EBUSY when the fork already
+> has vCPUs. The known users of XEN_MEMSHR_fork create the fork's domain
+> and leave the creation of its vCPUs to the fork operation.
+>
+> Memory sharing is experimental, and the inconsistency only concerns the
+> fork's own state.
+>
+> Fixes: 2c5119d637d4 ("x86/mem_sharing: Copy CPUID and MSR configuration
+> during vm forking")
+> Signed-off-by: Teddy Astie <teddy.astie@vates.tech>
 
-Fixes: 78398afae10b ("tools/xen-9pfsd: add 9pfs read request support")
-Signed-off-by: Bala Andegue François Lionnel <balaandeguefrancoislionnel@gmail.com>
----
- tools/9pfsd/io.c | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/tools/9pfsd/io.c b/tools/9pfsd/io.c
-index a6487cf9399a..8a65f54f00bf 100644
---- a/tools/9pfsd/io.c
-+++ b/tools/9pfsd/io.c
-@@ -1296,6 +1296,10 @@ static void p9_read(struct ring *ring, struct p9_header *hdr)
-         goto err;
-     }
- 
-+    /* The response, including its headers, must fit into the buffer. */
-+    if ( count > ring->max_size - sizeof(*hdr) - sizeof(uint32_t) )
-+        count = ring->max_size - sizeof(*hdr) - sizeof(uint32_t);
-+
-     len = count;
-     buf = ring->buffer + sizeof(*hdr) + sizeof(uint32_t);
- 
+Acked-by: Tamas K Lengyel <tamas@tklengyel.com>
 
-base-commit: 5ff7769ab68d14a87e2d8362d9ca803f1aafa0e1
--- 
-2.39.2
+--0000000000005d857d0662d67297
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Dec 17,=
+ 2026 at 7:53=E2=80=AFAM Teddy Astie &lt;teddy.astie@vates.tech&gt; wrote:<=
+br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8e=
+x;border-left:1px solid rgb(204,204,204);padding-left:1ex">A fork copies it=
+s parent&#39;s CPU policy with a plain structure assignment,<br>
+then creates its vCPUs. If the toolstack had already created vCPUs for<br>
+the fork, they were configured from the fork&#39;s default policy, and are<=
+br>
+left inconsistent with the policy copied over them.<br>
+<br>
+The CPU policy can&#39;t be changed any more once vCPUs exist. Apply the<br=
+>
+same rule here, and refuse the fork with -EBUSY when the fork already<br>
+has vCPUs. The known users of XEN_MEMSHR_fork create the fork&#39;s domain<=
+br>
+and leave the creation of its vCPUs to the fork operation.<br>
+<br>
+Memory sharing is experimental, and the inconsistency only concerns the<br>
+fork&#39;s own state.<br>
+<br>
+Fixes: 2c5119d637d4 (&quot;x86/mem_sharing: Copy CPUID and MSR configuratio=
+n during vm forking&quot;)<br>Signed-off-by: Teddy Astie &lt;teddy.astie@va=
+tes.tech&gt;</blockquote><div><br></div><div>Acked-by: Tamas K Lengyel &lt;=
+<a href=3D"mailto:tamas@tklengyel.com">tamas@tklengyel.com</a>&gt;=C2=A0</d=
+iv></div></div>
+
+--0000000000005d857d0662d67297--
 
