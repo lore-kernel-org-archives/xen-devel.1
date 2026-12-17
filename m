@@ -2,47 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79A8606A323
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 18:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D64C606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAzfs17n
-Received: from list by lists.xenproject.org with outflank-mailman.1537960.1717198 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EncdxWFi
+Received: from list by lists.xenproject.org with outflank-mailman.1538021.1717208 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeGM3-0001CJ-3w; Thu, 17 Dec 2026 18:37:27 +0000
+	id 1xeGib-00086N-T5; Thu, 17 Dec 2026 19:00:45 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1537960.1717198; Thu, 17 Dec 2026 18:37:27 +0000
+Received: by outflank-mailman (output) from mailman id 1538021.1717208; Thu, 17 Dec 2026 19:00:45 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeGM3-0001C8-0l; Thu, 17 Dec 2026 18:37:27 +0000
-Received: by outflank-mailman (input) for mailman id 1537960;
- Thu, 17 Dec 2026 18:37:25 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xeGib-00086G-PB; Thu, 17 Dec 2026 19:00:45 +0000
+Received: by outflank-mailman (input) for mailman id 1538021;
+ Thu, 17 Dec 2026 19:00:45 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <visitorckw@gmail.com>) id 1xeGM1-00019C-T8
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 18:37:25 +0000
+ (envelope-from <hfranco@baylibre.com>) id 1xeGia-00085z-7y
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 19:00:45 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeGM1-009uL9-9t
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 19:37:25 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xeGiZ-007NiA-Kw
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 20:00:43 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <visitorckw@gmail.com>)
- id 6b242bc1-2eae-0a2a0a5409dd-0a2a4505cf56-40
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 19:37:25 +0100
-Received: from [74.125.82.44] (helo=mail-dl1-f44.google.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <visitorckw@gmail.com>)
- id 6b242be3-4cb1-0a2a45050019-4a7d522ced46-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 19:37:25 +0100
-Received: by mail-dl1-f44.google.com with SMTP id
- a92af1059eb24-1b5ade5e0c1so1440994c88.1
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 10:37:24 -0800 (PST)
-Received: from visitorckw-work01.c.googlers.com.com
- (55.11.81.34.bc.googleusercontent.com. [34.81.11.55])
+ (envelope-from <hfranco@baylibre.com>)
+ id 6b243159-e002-0a2a0a5209dd-0a2a450bd904-2
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:00:43 +0100
+Received: from [74.125.82.175] (helo=mail-dy1-f175.google.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <hfranco@baylibre.com>)
+ id 6b243159-b7e8-0a2a450b0019-4a7d52afb535-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:00:43 +0100
+Received: by mail-dy1-f175.google.com with SMTP id
+ 5a478bee46e88-38431138772so1306089eec.1
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 11:00:42 -0800 (PST)
+Received: from [127.0.1.1] ([2804:14c:4c5:8bf0:29a:c8bd:6ad3:2053])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b7841be541sm19241891c88.10.2026.12.17.10.37.18
+ 5a478bee46e88-38a4bf343b5sm19965356eec.15.2026.12.17.11.00.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 10:37:22 -0800 (PST)
+ Thu, 17 Dec 2026 11:00:40 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -51,152 +50,127 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=baylibre.com header.i="@baylibre.com" header.h="Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797532643; x=1798137443; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TNGYS3fu52mxLhbpy2YfHJQK5kwTyMpFsF+k/XJHIQ8=;
-        b=yAzfs17n/nzv7xIB4e8Jtc42QrH3gy0jaKNKedFO98vQhwLSP5uy1Y8e2Kw1ulXmjA
-         WKBg3evWhYcaVs6vSLWgj9+JdfTCXBkGgAvKGawid5cnfywl9/fu7XfASuE1t8nXNtBj
-         dWaxhlxhZTKkppQ39lSv7fMAeLUwjo1YSatcVEx9w1jNy04IjoCdTbfRNohBwaaSs9xh
-         T1llYjKN3haS2VZ4pePaJ7/oZK0d4e5g6vq2MDHxEEqoAq6cZ4qp9GP/w+EC6kJPSfIK
-         Tejf9/hBN8og37UIoVvZzOvzuBV6MinT6yRCIUZgtT3pTmKJ/zgyXRkGwPd1Onia8z/m
-         K1Yg==
+        d=baylibre.com; s=google; t=1797534041; x=1798138841; darn=lists.xenproject.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=37Go5foazy+zT96EIUOuOrB1KLVAqv+fyfZT6oKLocM=;
+        b=EncdxWFiZ6VlJlGi3/nuoQcJVjA3me+btY/ejheSEfBwr8Y4CNLlrGbvwIryxfsTZP
+         CBSjjxyEujxqtV7oRtXy2HmyWYvGSCi6crD7H2Xu3fboVIoT9Z9Ocx8ISyAEveGadyXF
+         m8VG+gz4WtT0qhoMExoMMZFQ0gWCcmreRq3zgaQEzPeNiGCQMYv7kUGoBeXE7ugDI0JD
+         b94Zt3k0jEGZkc0W71OZLk5CZETCXjBVodylR5Q8nZO0G2Z4FKG9KdP9OD/a5A6gV4P6
+         LtzhV0XDTiSwRNohJzWfl3cuW4iXF/gQXmWMj38Le43o2qAYL63/WEuMqpOYPw1Npx61
+         ACNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797532643; x=1798137443;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TNGYS3fu52mxLhbpy2YfHJQK5kwTyMpFsF+k/XJHIQ8=;
-        b=YY9G3Rr4aZbcMEDl2N+YFKtNKkIX5I3nqDHjUnJmRIdDUNl/JJ2jqlzW7E/+NgIfst
-         QVJ0sgvXB/A/D8VpVIW4nvihkvHdtmFOsx6GZ4gz+mJXONf9MFTTm+V4NwsrPnTSXcMf
-         MENplBbimRUsH0i1KOPzLbs8bfbkpBFq8CKMWlUwmyVyNM2kCXskvBF47yJPnd1U9cMi
-         6yzMCuwJIAKjc0kX9qCTQyRbxZtWoCtLlE8K2fifEj0clo4ydJBs4sJ1WxxbaAW3tnm9
-         bY556uP3jf70eo0AfN2JmWNob/Ks6VX2cIrvhFDJs7YCSXjIEEY6DKyGY7EzdrM+xdqg
-         mixg==
-X-Gm-Message-State: AB4q+uHmF9ysTPdhGiWZyg7W3eZmIdr6TlvHN6rnpdJVlEk9p8uIaZXp
-	TO106Rsv7HGUbELybIkJPnUudVzQ4RAerRyZlfjvcyd7u6BfKrwMKd4TNul5Ag==
-X-Gm-Gg: AZFdTZfS4MshMtNdgV7c7tdOl5rjwZVHU7Dz53+3vtz2Ekslfw3lXkMp4Cy4B/RBByC
-	GN0o0BOQQekjF0jvQ5Ga8UwJ3Ul7IiWbyyYt2XQwrbwc7wwV7hVAJkSOQIj4gtn/VyQAihUAGqo
-	DTJ3a2qa5fov5xzavHocqWCMWVDcuU2050pj6ifwIuW/56wJq63ZBiSyN7mBRuP7vM625CXQibj
-	f4LNeZ5pn3KaOvM/kRAIlmVQncvRVub+X0ydb5aZ0P3nFg8mhtr17yXynF9eAHoZXsVjvWW/oYD
-	+155o0xBOv2NzVEHRcJfekK/ncj4leUSvjrorx2Ux2T3FC7s0PvHrokmm+V6uLcLGZcxY/6r+/f
-	78Dj71q4jGIkmLxa0G4BzxchA3mynVB5nsOJ8I4LfZoregKQqcVuCrpTiuF1PZkDzLTCKkud5E5
-	n3rGTmwecEo7CYzG8nwk+8ymufmyEogigl+rYwevUYpjEwtijO279gJNa8jhHOe5SgOccG5Wd3K
-	4ph9Fqf59pNwQzGjhAnNCHCrcH+/2I+yTGSL8LleD23SvB/lT5rrIb4CGuS+62P9Ave2Wq5b3df
-	saNVOiqhC/tJQ3K4FrBu5XfF9ygWDWVFIQXxQQP7Wy2rVQ3ARC5pKxjBKXg8GzRerjEsIRU7VSw
-	ZL3P0VUrpSoFY10XeP0ijj02gBGxNMHDyJK/yLeRhd3X2
-X-Received: by 2002:a05:7022:299:20b0:1b7:78dc:ad96 with SMTP id a92af1059eb24-1bc09c51a43mr2472467c88.30.1797532642964;
-        Thu, 17 Dec 2026 10:37:22 -0800 (PST)
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-To: xen-devel@lists.xenproject.org
-Cc: andrew.cooper3@citrix.com,
-	anthony.perard@vates.tech,
-	michal.orzel@amd.com,
-	jan@xenproject.org,
-	julien@xen.org,
-	roger.pau@amd.com,
-	sstabellini@kernel.org,
-	marscheng@google.com,
-	jserv@ccns.ncku.edu.tw,
-	eleanor15x@gmail.com,
-	Kuan-Wei Chiu <visitorckw@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: [PATCH v2 4/4] lib/list-sort: remove dummy cmp() calls to speed up merge_final()
-Date: Thu, 17 Dec 2026 18:36:35 +0000
-Message-ID: <20261217183635.3517748-5-visitorckw@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-In-Reply-To: <20261217183635.3517748-1-visitorckw@gmail.com>
-References: <20261217183635.3517748-1-visitorckw@gmail.com>
+        d=1e100.net; s=20260707; t=1797534041; x=1798138841;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=37Go5foazy+zT96EIUOuOrB1KLVAqv+fyfZT6oKLocM=;
+        b=kcXdGT7rnU1O5ZOT6CLpt4pMdSO4LOGV74MACrtTGI9AuxMEf2eqFyasHYxE/xUag3
+         g6mM9IBRWm5xCHGCWY2UoB++G3ukNGTMOmY6MvdayVC7fjn3Lyj0M2FuBC0BhKxslt8m
+         qXZYEPkqL9fKMO2MSe8eyJhYN5TSgjanE5NhWq7cUMbcTU5hvmHTNXGnrt1esite8GEU
+         64r9FUdPHiSP1beFdGDMqxJVQleUeHBQG7hJ0pG6rYPGjEKSKDdkCr/AcjoKjlaYPYnS
+         BqUktjmwjHhK4WXjkS8eHDI6faV+/Ssh9a2EF5LS40ybpXtVEEIherkE57ha816M0Xna
+         n9vQ==
+X-Gm-Message-State: AB4q+uHDHCmjxfft4uMYZLAtCubsP/F4CXEMTntsW9OSBvn70+mFwj8Z
+	SdZutLeU6tMi6sKAfoxQktKgIZ5iNCO0hx10EQviepqMkXu1nXCBhJN86HwE273Lke4=
+X-Gm-Gg: AZFdTZfGzEqwBprv/tYrsYHo/rjvfhIBOAKHqXK3UKnGpgcslLxQTQ1+aj3OCDUy2vH
+	J0tygk4Y5i9Gu9U0x7T0jWw/55UWo8zHazg9t2o16CQcWod/gBmbbDC6tZU0Jiosj30R79bUvR3
+	eCs3ZPHAgzOxqIRuVhdhb69wwrUgccEV2xL4F1XjVu88rkZoTssr5kXbsUHs50njGm/GUsNjqXF
+	CFJK+tOJGywU9xtpS9fcqW2EZ2Q32+yAfy2eWJukGoliaBELxKDaogcQVrVDCAVxRMdSeOu27yc
+	eqRC3nqPyTdGQocYk0afRTKSHsiwFFShEsvHOvRZbZA1a447RI3kqdxcugsI8Ydc0Mn9IafzBXx
+	a3rPmrrosi4CmNCWjz6ViU/o9CxdF8acxr0YKDa7fS19BSJVUvNqDAIH+UDYJ2LFrV41BUSndm8
+	uYAH+fG2ijocY+y1wnHEFowM2y/xrNot5E+jV8BBwJpwpbz3iKyzs9skdesDg09SpOcIkNVyWnA
+	EdBsrgxUxgoyoOvbVXaUncAmiBmdP+SBByf4NPc19HqiuHCB8TCmxO9hovCHyMaYXeVhJwdg0YW
+	QtkvStCw1WiaJLv76SLsdAK3ITKxZB0mzcGshpAjtn79op5k0ASL4HXj4CS6t9qv58iVSlVASk/
+	PSRgin9wDGUEMgm6P+UKPmTmDLImrbGM=
+X-Received: by 2002:a05:693c:23c9:b0:387:7161:6326 with SMTP id 5a478bee46e88-38a725d19e3mr3333255eec.18.1797534041046;
+        Thu, 17 Dec 2026 11:00:41 -0800 (PST)
+From: Hiago De Franco <hfranco@baylibre.com>
+Subject: [PATCH 0/2] xen/riscv: add SBI TIME and DBCN extensions for guests
+Date: Thu, 17 Dec 2026 16:00:13 -0300
+Message-Id: <20261217-riscv-vsbi-v02-exts-v1-0-ddaedaee14dc@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-c201ff/1797532645-722AB2A1-FACD8A7D/0/0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAD0xJGsC/x3MMQqAMAyF4auUzAZsBRWvIg61TTWLSiOlIN7d4
+ PLgG97/gFBmEpjMA5kKC5+HwjYGwu6PjZCjGlzrequDmSUULLIyFiXVW7Bro7N+tCkNBPq8MiW
+ uf3Ve3vcDK/0A12UAAAA=
+X-Change-ID: 20261202-riscv-vsbi-v02-exts-30d21a81ff7e
+To: xen-devel@lists.xenproject.org
+Cc: Alistair Francis <alistair.francis@wdc.com>, 
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ Connor Davis <connojdavis@gmail.com>, 
+ Oleksii Kurochko <oleksii.kurochko@gmail.com>, 
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>, 
+ Julien Grall <julien@xen.org>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
+ Stefano Stabellini <sstabellini@kernel.org>, 
+ Ronaldo Nunez <rnunez@baylibre.com>
+X-Mailer: b4 0.14.2
+X-purgate-ID: tlsNG-42698a/1797534043-ABCD79EA-5BA031BD/0/0
 X-purgate-type: clean
-X-purgate-size: 3005
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 2120
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Historically, list_sort() implemented a hack in merge_final():
-    if (unlikely(!++count))
-        cmp(priv, b, b);
+Xen reports SBI v0.2 but only implements the BASE and legacy v0.1
+extensions. Linux guests therefore fall back to the deprecated SBI v0.1
+calls, which are only compiled in when CONFIG_RISCV_SBI_V01 is enabled.
 
-This was introduced 16 years ago in commit 835cc0c8477f ("lib: more
-scalable list_sort()") so that callers could periodically invoke
-cond_resched() within their comparison functions when merging highly
-unbalanced lists.
+This series implements the SBI TIME and DBCN extensions needed for a
+guest to run without the legacy v0.1 interface:
 
-An audit of the kernel tree reveals that fs/ubifs/ was the sole user of
-this mechanism.  Recent discussions and inspections by Richard Weinberger
-confirm that UBIFS lists are strictly bounded in size (a few thousand
-elements at most), meaning it does not strictly rely on these dummy
-callbacks to prevent soft lockups.
+  - TIME, so the guest can arm its virtual timer via SET_TIMER;
+  - DBCN, so the guest console (earlycon/hvc0) can write without the
+    deprecated v0.1 CONSOLE_PUTCHAR call.
 
-For the vast majority of list_sort() users (such as block layer IO
-schedulers and file systems), this hack results in completely wasted
-function calls.  In the worst-case scenario (merging an already sorted
-list where 'a' is exhausted quickly), it results in approximately
-(N/2)/256 unnecessary cmp() invocations.
+The base extension now reports SBI v2.0, which is what makes Linux
+select the DBCN console path (DBCN is only probed at spec >= 2.0).
 
-Remove the dummy cmp(priv, b, b) fallback from merge_final().  This saves
-unnecessary function calls, avoids branching overhead in the tight loop,
-and slightly speeds up the final merge step for all generic list_sort()
-users.
+DBCN is write-only: console input through vSBI is not supported, and
+CONSOLE_READ always returns zero bytes. Guests that need console input
+should use a passthrough UART, the PV console or an emulated UART.
 
-[akpm@linux-foundation.org: remove now-unused local]
-Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested on top of the RISC-V development branch (which carries the
+pending vSBI HSM support) with a two-vCPU dom0less Linux guest on QEMU
+virt, built with CONFIG_RISCV_SBI_V01 disabled: Linux reports SBI v2.0
+and the TIME and DBCN extensions, and boots to userspace.
 
-Port to Xen:
-Xen has no caller relying on cond_resched() callbacks either, and
-calling cmp() with the same element twice can self-deadlock
-vgic_irq_cmp() because it locks both elements without checking for
-equality.
-
-Origin: https://git.kernel.org/torvalds/c/86bda539fbcf17c077b7ff4899968a2dc7c31e2d
-Fixes: 73a10cb91a4e ("ARM: new VGIC: Add IRQ sorting")
-Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>
-Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
 ---
- xen/lib/list-sort.c | 10 ----------
- 1 file changed, 10 deletions(-)
+Hiago De Franco (2):
+      xen/riscv: implement SBI TIME extension for guests
+      xen/riscv: add SBI DBCN console write and report SBI v2.0
 
-diff --git a/xen/lib/list-sort.c b/xen/lib/list-sort.c
-index fed2315bb2..98a7a223ba 100644
---- a/xen/lib/list-sort.c
-+++ b/xen/lib/list-sort.c
-@@ -65,7 +65,6 @@ static void merge_final(void *priv, list_cmp_func_t cmp, struct list_head *head,
- 			struct list_head *a, struct list_head *b)
- {
- 	struct list_head *tail = head;
--	u8 count = 0;
- 
- 	for (;;) {
- 		/* if equal, take 'a' -- important for sort stability */
-@@ -91,15 +90,6 @@ static void merge_final(void *priv, list_cmp_func_t cmp, struct list_head *head,
- 	/* Finish linking remainder of list b on to tail */
- 	tail->next = b;
- 	do {
--		/*
--		 * If the merge is highly unbalanced (e.g. the input is
--		 * already sorted), this loop may run many iterations.
--		 * Continue callbacks to the client even though no
--		 * element comparison is needed, so the client's cmp()
--		 * routine can invoke cond_resched() periodically.
--		 */
--		if (unlikely(!++count))
--			cmp(priv, b, b);
- 		b->prev = tail;
- 		tail = b;
- 		b = b->next;
+ xen/arch/riscv/guestcopy.c                |  7 ++++
+ xen/arch/riscv/include/asm/guest_access.h |  3 ++
+ xen/arch/riscv/include/asm/sbi.h          |  6 +++
+ xen/arch/riscv/include/asm/vsbi.h         |  2 +
+ xen/arch/riscv/vsbi/Makefile              |  2 +
+ xen/arch/riscv/vsbi/base-extension.c      |  4 +-
+ xen/arch/riscv/vsbi/core.c                | 22 ++++++++++
+ xen/arch/riscv/vsbi/dbcn-extension.c      | 67 +++++++++++++++++++++++++++++++
+ xen/arch/riscv/vsbi/legacy-extension.c    | 22 ----------
+ xen/arch/riscv/vsbi/time-extension.c      | 24 +++++++++++
+ 10 files changed, 135 insertions(+), 24 deletions(-)
+---
+base-commit: 5ff7769ab68d14a87e2d8362d9ca803f1aafa0e1
+change-id: 20261202-riscv-vsbi-v02-exts-30d21a81ff7e
+
+Best regards,
+-- 
+Hiago
+
 
