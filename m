@@ -2,44 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26540606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 00:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341B8606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 00:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=rVlMzDqr
-Received: from list by lists.xenproject.org with outflank-mailman.1535566.1716295 (Exim 4.92)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=K8Bg+0ij
+Received: from list by lists.xenproject.org with outflank-mailman.1535572.1716304 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdzAi-00065j-PO; Thu, 17 Dec 2026 00:16:36 +0000
+	id 1xdzCF-0006qT-2T; Thu, 17 Dec 2026 00:18:11 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1535566.1716295; Thu, 17 Dec 2026 00:16:36 +0000
+Received: by outflank-mailman (output) from mailman id 1535572.1716304; Thu, 17 Dec 2026 00:18:11 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdzAi-00065c-Mk; Thu, 17 Dec 2026 00:16:36 +0000
-Received: by outflank-mailman (input) for mailman id 1535566;
- Thu, 17 Dec 2026 00:16:35 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xdzCE-0006qL-W4; Thu, 17 Dec 2026 00:18:10 +0000
+Received: by outflank-mailman (input) for mailman id 1535572;
+ Thu, 17 Dec 2026 00:18:09 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
  <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xdzAh-00065W-Ph
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:16:35 +0000
+ id 1xdzCD-0006qF-P2
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:18:09 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdzAh-00Bse8-6T
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 01:16:35 +0100
-Received: from [10.42.69.9] (helo=localhost)
+ id 1xdzCD-006vnZ-5r
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 01:18:09 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
  <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b2329a2-bab6-0a2a0a5309dd-0a2a4509e794-18
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:16:34 +0100
+ id 6b232a05-8faa-0a2a0a5109dd-0a2a45088adc-24
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:18:08 +0100
 Received: from [90.155.50.34] (helo=casper.infradead.org)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
  <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b2329e1-be1a-0a2a45090019-5a9b3222d8a4-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:16:33 +0100
+ id 6b232a40-f659-0a2a45080019-5a9b32229a5a-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:18:08 +0100
 Received: from [2001:8b0:10b:1:a6c2:35d7:7e48:b4f0]
  (helo=u09cd745991455d.ant.amazon.com)
  by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xdzAa-0000000CMzb-3ni7; Thu, 17 Dec 2026 00:16:29 +0000
+ id 1xdzC6-0000000CNGB-1yZT; Thu, 17 Dec 2026 00:18:02 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,15 +53,15 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=MVsNAi+j69AvENluHX2SBHAJ4kTisQsXA1aF09XArE4=; b=rVlMzDqr+RxoMbFEVUOkdVORln
-	3s4cmp7ulxf34gV73kwo7hkwkrI0biqfDleRV+Gh/6m6LvCD4FiqRWLt7iYfK/fi3ArCbsgB5zbhU
-	0O+G4MMkCOmJvc5hpDEZnzhUXzDYG3sPt//BQR8BFzjgu9hY8cYjt2FE0YfHZksmPokPT7A+CzQOV
-	eK0WfTQzBW+u7GYp0ExOoxfrIRDI777iEY0aD3+oob3Tq8OMavvtDrba/Y+yJU+bx8Nd+PNCQFkH2
-	Wusb7h57lXSS8o5jo2h2NZzyk3kF/WOHc/x2gxo7tW8RfNJ+gO/aNhri7ysom7ViWfc/s9ns9FJQO
-	LTvMtLpw==;
-Message-ID: <adaf6fb0b834bafb76f5f3daa95345b7dabddb89.camel@infradead.org>
-Subject: Re: [PATCH v6 18/51] x86/kvmclock: Rename kvm_get_tsc_khz() to
- kvmclock_get_tsc_khz()
+	bh=0J6Q9tsXpsbQhS6+sHnP4Stz2+7ed87zeUIYNjMtN7Y=; b=K8Bg+0ijKhIB16dEbmhkNNue2f
+	bowJDUxOOpeMCxRiIFCso5iryVQt+xN5ihcGbw0aQ0FXzsXvAklm+QGGcopTLaPcjqXjAgQuJ4imB
+	ePMwU/J8cTYDvSL2a9CfPimFQzX/bP6B0dy6fkn4oKo8yPxuvhrq6xyzjFPmIMptWzWohhhU+kuNP
+	RACbmGK49aTDlfiyjulMI5fUEvgAME7S+QhOIxvxKWEjnGBtZVJw5X9ilmnsvzE0uuhe5lG7P32pJ
+	H8u097zDZF/8YM4byQVjDRsJN98bYevLNJqBxJzuIrVk2F97GINz092qDs/BwxrTjxup2HXoyNMg0
+	mEcvyaZw==;
+Message-ID: <77433a812a37d430d2dbcb975381643e60e98fac.camel@infradead.org>
+Subject: Re: [PATCH v6 25/51] clocksource: hyper-v: Register sched_clock
+ save/restore iff it's necessary
 From: David Woodhouse <dwmw2@infradead.org>
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>,  Rick Edgecombe <rick.p.edgecombe@intel.com>, Paolo
@@ -83,19 +83,19 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>, Broadcom internal kernel review
 	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, Tom
  Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
  Thomas Gleixner	 <tglx@linutronix.de>
-Date: Thu, 17 Dec 2026 00:16:27 +0000
-In-Reply-To: <20260806233609.212337-19-seanjc@google.com>
+Date: Thu, 17 Dec 2026 00:18:01 +0000
+In-Reply-To: <20260806233609.212337-26-seanjc@google.com>
 References: <20260806233609.212337-1-seanjc@google.com>
-	 <20260806233609.212337-19-seanjc@google.com>
+	 <20260806233609.212337-26-seanjc@google.com>
 Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-1WHyGpCF2/fYdlpLV1DU"
+	boundary="=-ITKmMW13w24OyRMatLSP"
 User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-bad1c0/1797466593-39CC7034-4C5E94C4/0/0
+X-purgate-ID: tlsNG-c1860d/1797466688-CC77387B-9BFE065C/0/0
 X-purgate-type: clean
-X-purgate-size: 9295
+X-purgate-size: 10360
 X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
@@ -104,25 +104,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---=-1WHyGpCF2/fYdlpLV1DU
+--=-ITKmMW13w24OyRMatLSP
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Thu, 2026-08-06 at 16:35 -0700, Sean Christopherson wrote:
-> Rename kvm_get_tsc_khz() to kvmclock_get_tsc_khz() in anticipation of
-> adding support for getting TSC info from PV CPUID, i.e. in a KVM specific
-> way, but without non-kvmclock.
+> Register the Hyper-V reference counter (refcounter) callbacks for saving
+> and restoring its PV sched_clock, if and only if the refcounter is
+> actually being used for sched_clock.=C2=A0 Currently, Hyper-V overrides t=
+he
+> save/restore hooks if the reference TSC available, whereas the Hyper-V
+> refcounter code only overrides sched_clock if the reference TSC is
+> available *and* it's not invariant.=C2=A0 The flaw is effectively papered=
+ over
+> by invoking the "old" save/restore callbacks as part of save/restore, but
+> that's unnecessary and fragile.
 >=20
-> No functional change intended.
+> To avoid introducing more complexity, and to allow for additional cleanup=
+s
+> of the PV sched_clock code, move the save/restore hooks and logic into
+> hyperv_timer.c and simply wire up the hooks when overriding sched_clock
+> itself.
 >=20
+> Note, while the Hyper-V refcounter code is intended to be architecture
+> neutral, CONFIG_PARAVIRT is firmly x86-only, i.e. adding a small amount o=
+f
+> x86 specific code (which will be reduced in future cleanups) doesn't
+> meaningfully pollute generic code.
+>=20
+> Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+> Tested-by: Michael Kelley <mhklinux@outlook.com>
+> Acked-by: Wei Liu <wei.liu@kernel.org>
 > Signed-off-by: Sean Christopherson <seanjc@google.com>
 
 Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
 
-Again: https://lore.kernel.org/all/0f9966f6992be461e5ba0e6378a5ce86b17ee66e=
-.camel@infradead.org/
+Not tonight, but I trust I was awake enough the first time:
+https://lore.kernel.org/all/3b3d39c2293c3c59950509591a6477a912ec8a7a.camel@=
+infradead.org/
 
---=-1WHyGpCF2/fYdlpLV1DU
+--=-ITKmMW13w24OyRMatLSP
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -220,23 +241,23 @@ vFEOOmuaq7VamuLEPFQtJM4olmipOW6CzrLcFz6J/6yAecEG3P1ZDoy08eSHvM40MAUgpwGa/w6o
 MAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMTowOAYDVQQDEzFEaWdpQ2VydCBB
 c3N1cmVkIEcyIFNNSU1FIFJTQTQwOTYgU0hBMzg0IDIwMjQgQ0ExAhADNSi2uzJskfEdOMo4hV0g
 MA0GCWCGSAFlAwQCAQUAoIIBezAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJ
-BTEPFw0yNjEyMTcwMDE2MjdaMC8GCSqGSIb3DQEJBDEiBCDYejeUdUEVmawbdt0+xvPR3qpMzKJ7
-Bw692Fl54IkmsTCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
+BTEPFw0yNjEyMTcwMDE4MDFaMC8GCSqGSIb3DQEJBDEiBCDY7sQM1Qj1n6Grk60zAN2k8A5QEZWS
+rVIESyHHB+Xu3TCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
 aUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBT
 SEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAwgYcGCyqGSIb3DQEJEAILMXigdjBiMQsw
 CQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFz
 c3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAw
-DQYJKoZIhvcNAQEBBQAEggIAGVWuFvqxPw2T+ikqnhm8kPi9XO1L7NkmvvjAvWqfoPqXgzDVmXiA
-+oFUmAtLzPlObeq2b9Mc7Iojegylq8WJAXim8ugi0V+yhhax3uIaiE89ah+3chCivmtTAHdZ03xE
-K+H0hbUJV0ekxfDeRBFgf9oTLmELBPd8PwEOrZxk5lNQp2O8tvaw6ftEJ7dCQyweki55t3J1vh1M
-qAiqIm/LQMeEhsgxdrAJw2yTfnYm9rh7EffktJUNcw4/a+kQOha2Xe7lTViLPsHdcuMGYr2+YtUB
-TtqO4218fQE9ONKtB/yo/bEIYw1rZhSicmxtOyWfG386Av4I7Cv/jn6GRHxMkiajIwZS+Q4oofRA
-X/wEAoJskfBGFnrfqF0Rg3UGgG46MRfPqGDq/DZ++m2wf8d3JQ6SmfsSDXLpRx7BNemKxNlgbrV2
-3Xa4vvajWEcQF+D2CRfYPx4+RZAvZunOR2bCdX+P8dtYED+n3mHxxpuI2PT+PlbiOiBjx1RcorlU
-yL4Am+kjKMEXHAI62St6DQ1DTvjROgC8M5Uit9Zl3dXQSs2PDP3QokDuUAY+66SSfF7OlcfzbTBc
-5FKzYnMf88yGsvl8Q+K2WURw1fwSeRMdi7DXwcHluwlZ82wI+QFSYZWvkQ1RArxmAJoIC1cMmPuE
-N3Kxg1ve54TeM8D3cyUnnQoAAAAAAAA=
+DQYJKoZIhvcNAQEBBQAEggIAVO9rqFUeFFYbthMXMj41Dy5fGDfUvFn8Jig+zHR/UH9AG2dDtBVK
+3D+J94jdAlo0xg3X+NDE2R3tW3CWmOQeTv7ypr1NOrRjGDgcnB6q9cuGpw1iRjD/CCBP9Cjy3tdk
+30z9VOTb8SUkXeXIVuet3M01TOAlcJMRsnUQ0KZSI0emsYuS9V4xbZqIvEh7ep/KXDh5Eh3z6fCt
+cUHPMJgLhrbWsj5yyNrbyXymsY0FeWAvWdoZ2DAoEtrx9soeb5qcViBMtolanD5ZNMn38ObkNkkF
+YfdmGdsyedK0H9/7uVJbtowOxMG2Kxry+F8teoqG25OODgI+81FCKA068ajjb59D0x3rOY2p1Pi/
+nFU0FMW0ebEDOAhYiOjTn5VbNj9eD8H95d3jrewYPwBcnx3vXOTJT+oH3gzA74ObiC5Z653g6zfq
+nv8FJxYrJm6wG/AJAEXwdWXKVb4UkVh937VUm0xUEGQ84Wxzd0R03zDlBlnIeZT6fY9Fui2D2DZI
+xclsVhviIX/0+UvYa7Lc3hteJkZxj0/LyNixlw1zkvz4RJM1surL7T1MYvesU0eb/yEww9OsVCMq
+Z/XdpC19mhCNKsi6ffc2lFk1X86IbnHhJTmqXTWhxGS4sLARdTTNexfksGOMpXydCxoJXH1c3qYo
+nYafyIO1yTYhtL4xfoQAc5cAAAAAAAA=
 
 
---=-1WHyGpCF2/fYdlpLV1DU--
+--=-ITKmMW13w24OyRMatLSP--
 
