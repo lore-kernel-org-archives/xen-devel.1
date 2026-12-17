@@ -2,46 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E2D606A32E
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:25:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74033606A329
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:28:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xro2YWII
-Received: from list by lists.xenproject.org with outflank-mailman.1537417.1716991 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=cZsV/uHB
+Received: from list by lists.xenproject.org with outflank-mailman.1537423.1717000 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeCQT-000253-1M; Thu, 17 Dec 2026 14:25:45 +0000
+	id 1xeCSL-0002fc-BX; Thu, 17 Dec 2026 14:27:41 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1537417.1716991; Thu, 17 Dec 2026 14:25:45 +0000
+Received: by outflank-mailman (output) from mailman id 1537423.1717000; Thu, 17 Dec 2026 14:27:41 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeCQS-00024w-Us; Thu, 17 Dec 2026 14:25:44 +0000
-Received: by outflank-mailman (input) for mailman id 1537417;
- Thu, 17 Dec 2026 14:25:43 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xeCQR-00024h-La
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 14:25:43 +0000
+	id 1xeCSL-0002fV-8V; Thu, 17 Dec 2026 14:27:41 +0000
+Received: by outflank-mailman (input) for mailman id 1537423;
+ Thu, 17 Dec 2026 14:27:39 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28466c033000b29b@swg.vates.tech>)
+ id 1xeCSJ-0002ep-RP
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 14:27:39 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeCQR-007jj8-26
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 15:25:43 +0100
-Received: from [10.42.69.6] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b23f0e4-e002-0a2a0a5209dd-0a2a450698ca-8
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 15:25:43 +0100
-Received: from [209.85.128.49] (helo=mail-wm1-f49.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b23f0e6-195a-0a2a45060019-d1558031a524-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 15:25:43 +0100
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bd8494ac86so7041875e9.1
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 06:25:42 -0800 (PST)
-Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ec1eaea34bsm4825883f8f.21.2026.12.17.06.25.41
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 06:25:42 -0800 (PST)
+ id 1xeCSI-00EPSA-VC
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 15:27:39 +0100
+Received: from [10.42.69.12] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28466c033000b29b@swg.vates.tech>)
+ id 6b23f153-bab6-0a2a0a5309dd-0a2a450cd9be-34
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 15:27:38 +0100
+Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a28466c033000b29b@swg.vates.tech>)
+ id 6b23f15a-f479-0a2a450c0019-b9ff1c23b6c1-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 15:27:38 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a28466c033000b29b.006 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Thu, 17 Dec 2026 14:27:36 +0000
+Received: from [100.68.94.6] (areims-651-1-80-194.w90-18.abo.wanadoo.fr
+ [90.18.187.194]) (Authenticated sender: baptiste.le-duc)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 4E3FA9201DA;
+ Thu, 17 Dec 2026 14:27:35 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,102 +53,83 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797517542; x=1798122342; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5cDCYsabJl0JatPPxBes7ed05xQQ0VRUVgdYfqH14f4=;
-        b=Xro2YWIIpANTxT01pUv2tYgkm9wUG4cCXlzA9hxI0XxkojD0202Q9+fhhd0+XIoO+R
-         NosgB7WYuKfd2GZmTy6D2U102Vszb/xbgFII5ynNKZP52+EaYgTO/0FJ8a+BRM6KqubO
-         3UejnPuqDGIDql1hdfLlQouw190edwhpX8GEMcHpVT+VlLb2L/lfgmokvIY1PtiWAR5/
-         +busVadrsJnbGcWx4cgAMEbgv2yjMSIrzA7IPkOWkEqwJVSntCMdlAMvuvHdTSiLYGtk
-         QBI9Ik0PdeTWA4LQm3oOPDHvb5sssUY2cLEedyH0bvhVTMtElVRj1mHMkrPlGKdKkDsf
-         uAFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797517542; x=1798122342;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5cDCYsabJl0JatPPxBes7ed05xQQ0VRUVgdYfqH14f4=;
-        b=zy+BZaj9QSirWl8FaTp3o0HULdCN5C1BQOKHaZjzOlBnXOJx0rKxIi8v4NCgZTWLxe
-         M6ckOWPaHNCyN8TxaZm4kYV8J30qASu45s2XhY0iy52NLSuQqmcfCGNl0UoMOGxIuqsu
-         wFZkfM4s3/jD4jhyKNXV2QuQ2iASEUo4ZjAdBMWbyIu3wMKdL2hSvmOEnql7ofEZyzbF
-         C7iAR1Gf2d3MMmqNr5cbSPWxtNd41uDg0zc5PTMBsFow8Y3xSV3cvFL7JbRU9CE/0aYN
-         v3A64/nHLfIJbuchqozc+RptSs/fFQ2lMfMhzbuHmix83Jd7FXEzOb9PZ7Yn/Blm5FLj
-         24/g==
-X-Gm-Message-State: AB4q+uEhA6JdX6rzDwQJ4RY7EFbWqXVUV1Ro9Mw/rfht2uFkvVBeYzOe
-	O7duZtKkgKFwm9TIKGAhs7hZQr2tv8w0xFaLlfoKJv1+qhjldKNyHBdGQvSHjg==
-X-Gm-Gg: AZFdTZeLFj4bEsrfI8ki/N7zYqRy7hbuNiAePHUL+oi9MBY3pY+pXuatYa5GNYsEH7W
-	GzeN+uWHlQ7F1hfb5l8AnGaxNItXNRuJmlPq05fBB8CAaGlA38lDkLzmrgvn2cdW+r+VG3kizJC
-	l9JZguRBYTZsmGveJqzKg2pWC0fiqK3/9S2tVyWTUD2srfbfIqKixq069wezvOHtUwzedlg2k6I
-	wcBwlMgukZOxK/SRJxU8BhTMPxCCE5VHCmHvnNPNvrS9ucxLF3q2VCUuYJAXV9SGWX40m7DzNZ3
-	ugCPRJpRnjRuarRpGcVT98KCz4zniDuojeA7Nn21Z2HFfVnVk3UoXkjSHsZ7X01j0bx63iE2EKR
-	mqD1/Dcm89njzGWMuWZUeKGmYgZCSxS2lgjwqU7wppJT7Tjm+6hv5b7UtdtyAAyhWvbqnFiwHJ9
-	tY3ZVzNrTzy8DGrC4/LesQ0OkwOyw61Sbe2VPslUSVq9deod2Qt6chm/WwQtmqgsB1WfLa7yXAp
-	TukXdu3CMeu5TjnIJ567qbUXAAmDbSOQRVfwRb8oWcJPcutEsonHL/suWzr1V12OPChn+XPiGIL
-	Fkz/H9/TnFuxKgs7dHfGR700VP4hDsRjKs1TLiE4M+m7n7oWt1bXoc5lbvQ0EdtMV/rQ5PXosd7
-	ViwdCcKGmqdMBgQ==
-X-Received: by 2002:a7b:cd85:0:b0:4bd:9983:35ca with SMTP id 5b1f17b1804b1-4bd998335dfmr58931175e9.8.1797517542390;
-        Thu, 17 Dec 2026 06:25:42 -0800 (PST)
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-To: xen-devel@lists.xenproject.org
-Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
-	Timothy Pearson <tpearson@raptorengineering.com>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Michal Orzel <michal.orzel@amd.com>,
-	Jan Beulich <jan@xenproject.org>,
-	Julien Grall <julien@xen.org>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH] xen/ppc: Name the init data output section .init.data
-Date: Thu, 17 Dec 2026 15:25:39 +0100
-Message-ID: <20261217142539.357628-1-oleksii.kurochko@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=zxiolPcJs7fRfs7lsnHJX2GRPBYwsD18Q/ufAOGy4V0=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
+ b=cZsV/uHBARa9OJs13V4pHyyHrKgFU6uHk0WeIIL4depZRVBLbvXxcIyKW8dJF+Po9eZxnxDFd
+ MlaECuWGJCKz7B/TbXEgNO1yoOs4GUxM6UudT+fAmWnomWFlFadY7V3EK289mWIvc5J3S7lWjtc
+ bVcMOpwWr+18qHTWl8hq6A5YsAgVK1e4RAQtNYV2yANq3rbWbEyZ4U1DoFU9F7/OSZJUHQRhX2l
+ +YtqYd5opZqZKYPn1YwY6+CD2S/64nfSZuJuTd0AndLE5sGZJbqUUvwQ9hEr81e3SWVjsgEEA7o
+ mow5uFXFbUL7DNR8X0HOmly2Mf08jJ9MsRL9e8ukyQbQ==
+X-Zone-Loop: def6db4abbd13da2bb69014ce7a60a16394213d295c8
+x-campaign-type: default
+x-transaction-id: 8d2142f8-f43b-471f-baeb-57027f782071
+x-swg-uid: 01-c5c15596-9c2f-4be7-af65-5e42121e25a1
+X-Mailer: Sweego
+Message-ID:
+ <1797517656.8631fc262581453bbf619ec5b2062170.1a28466c033000b29b@vates.tech>
+x-swg-bid: 1797517656.8631fc262581453bbf619ec5b2062170.1a28466c033000b29b
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-16d1c6/1797517543-FEA7477B-BE5437C2/0/0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 30/42] xen/riscv: implement APLIC-IMSIC-hart sync
+ barrier for vCPU migration
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ xen-devel@lists.xenproject.org, 
+ Romain Caritey <Romain.Caritey@microchip.com>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Connor Davis <connojdavis@gmail.com>, 
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>, 
+ Julien Grall <julien@xen.org>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
+ Stefano Stabellini <sstabellini@kernel.org>
+In-Reply-To: <eac139bd-634a-4fd4-a57b-7a81f41aa0fa@gmail.com>
+References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
+ <2a550952791c51f2f895e954da6f280a42d13cbe.1794562488.git.oleksii.kurochko@gmail.com>
+ <1797504425.8631fc262581453bbf619ec5b2062170.1a2839cdda1000b29b@vates.tech>
+ <d1e54318-ab14-4ed3-be01-d918cea7a4da@gmail.com>
+ <1797514310.8631fc262581453bbf619ec5b2062170.1a28433b17e000b29b@vates.tech>
+ <eac139bd-634a-4fd4-a57b-7a81f41aa0fa@gmail.com>
+Date: Thu, 17 Dec 2026 15:27:29 +0100
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797517650; l=485;
+ i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
+ bh=IuEkM2RY/LMrCfde/kaQqFAty6UIa4TG+BniYxA+UuA=;
+ b=dinTcetdCC0YVuNJ4XHkGQTJC+ynh1jgEDAcUOiXCTCCZP4Anh0Xo1dqjj/xI2TX5PhNi/6eK
+ 5G2MXsmmhI5CDFTNEqAvNzIEUjAHS3Zq7lBbYS3+/dR05tHLjzT2B6K
+X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
+ pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1797517655531
+X-purgate-ID: tlsNG-d25034/1797517658-018C5A5B-E4DE4633/0/0
 X-purgate-type: clean
-X-purgate-size: 989
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 485
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the PPC linker script was switched to DECL_SECTION(), the leading
-dot of the init data output section was lost, so the section has been
-called "init.data" since.  All other architectures call it
-".init.data", as did PPC before that change.
+On 2026-12-17 15:23:51+01:00, Oleksii Kurochko wrote:
+> On 12/17/26 2:31 PM, Baptiste Le Duc wrote:
+> 
+> > On 2026-12-17 13:27:33+01:00, Oleksii Kurochko wrote:
+> > Ok I see, thanks.
+> > Why don't you keep it inline? Instead of that LGTM! Thx.
+> 
+> IIRC, there is no any sense to have inline for static function in C 
+> files as compiler is smart enough to optimize it and actually inline it.
+Oh yes you're right. Thanks.
 
-Restore the name.  Nothing refers to the output section by name, so
-this only changes the section header of xen-syms.
-
-Fixes: 97b90f9bf2e5 ("xen/ppc: Ensure ELF sections' physical load addresses start at 0x0")
-Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
----
- xen/arch/ppc/xen.lds.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/xen/arch/ppc/xen.lds.S b/xen/arch/ppc/xen.lds.S
-index 37256c8865a9..52f69b3fb638 100644
---- a/xen/arch/ppc/xen.lds.S
-+++ b/xen/arch/ppc/xen.lds.S
-@@ -103,7 +103,7 @@ SECTIONS
-     } :text
- 
-     . = ALIGN(PAGE_SIZE);
--    DECL_SECTION(init.data) {
-+    DECL_SECTION(.init.data) {
-         *(.init.rodata)
-         *(.init.rodata.*)
- 
 -- 
-2.56.1
-
+Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
