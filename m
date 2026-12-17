@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47C1606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86389606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tOVOgkjC
-Received: from list by lists.xenproject.org with outflank-mailman.1538241.1717537 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FjPzsP+X
+Received: from list by lists.xenproject.org with outflank-mailman.1538249.1717546 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeHaW-0007e2-ES; Thu, 17 Dec 2026 19:56:28 +0000
+	id 1xeHaZ-0008Ip-9m; Thu, 17 Dec 2026 19:56:31 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1538241.1717537; Thu, 17 Dec 2026 19:56:28 +0000
+Received: by outflank-mailman (output) from mailman id 1538249.1717546; Thu, 17 Dec 2026 19:56:31 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeHaW-0007be-0Y; Thu, 17 Dec 2026 19:56:28 +0000
-Received: by outflank-mailman (input) for mailman id 1538241;
- Thu, 17 Dec 2026 19:56:26 +0000
+	id 1xeHaZ-0008H5-19; Thu, 17 Dec 2026 19:56:31 +0000
+Received: by outflank-mailman (input) for mailman id 1538249;
+ Thu, 17 Dec 2026 19:56:29 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Roger.Pau@amd.com>) id 1xeHaU-0007QR-7Y
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 19:56:26 +0000
+ (envelope-from <Roger.Pau@amd.com>) id 1xeHaX-0007p3-Au
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 19:56:29 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeHaT-001wrA-Jy
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 20:56:25 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xeHaW-008ZEY-Nf
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 20:56:28 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <Roger.Pau@amd.com>)
- id 6b243e4c-8faa-0a2a0a5109dd-0a2a45088758-40
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:56:25 +0100
-Received: from [52.101.56.52]
- (helo=BN1PR04CU002.outbound.protection.outlook.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b243e40-bab6-0a2a0a5309dd-0a2a45098b10-22
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:56:28 +0100
+Received: from [40.93.196.69]
+ (helo=SA9PR02CU001.outbound.protection.outlook.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <Roger.Pau@amd.com>)
- id 6b243e67-f659-0a2a45080019-3465383420d9-5
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:56:25 +0100
+ id 6b243e6a-be1a-0a2a45090019-285dc445edd4-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:56:28 +0100
 Received: from SAWPR12MB999315.namprd12.prod.outlook.com
  (2603:10b6:806:560::13) by LV1PR12MB049288.namprd12.prod.outlook.com
  (2603:10b6:408:511::16) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
- 2026 19:56:23 +0000
+ 2026 19:56:25 +0000
 Received: from SAWPR12MB999315.namprd12.prod.outlook.com
  ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
  ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 19:56:23 +0000
+ 19:56:25 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,19 +54,19 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kwVkSFVRjoR9CqvXQSU8E3PE81Ch+5Y09h/yornw9AWQdFMh8SGs3uGnbVBNt+rabWs/1YxifwDhjs+G5haZ0iHO07xLuHO4wyUpKxQ4p7xDSvCbHXAhWePVBfK3Zb/Qqq6WkLkSfv/IOL/ZjGT4d/vs8aV0dVZtOaEzWOl5Lyvdw66pFVYtmHoorx6rWa9TKDaI/MNJ6gccDTVYyCozW0MIIzGon70ahq99rU8ahpl8F1KoHVylfcOldlttE8yDdjqFv5OTWsOO2N4Z/kOZpDnVv3cVQpAOH/sgMLFvwzjDOkm3e3B7Gpc+rcjxepYTaahSteHRjd1yHVs7Sd/c8A==
+ b=OSzU2FnovIVOl22ttbNfT9WtBzNwGUe5qXFL87Mkvq7kTx3xa0hpCrdDATwUO4T2VwHVnYcAfFDYaec30McktCLzP1IbFu4+JJKHjsu9cpGLjdVi6c2EDTQgjHsGu5ca4PLuFrrA8EZncMsViT+nezfavrgyN/xibREwXQ9phlcTcmP58QlkzBBY4jlKcNFkIc2fh0tkIWiR+uukWNnpY1o+6BDkji64U4eZuZZttrKRb4OQCIze7+cblAiy7MK2zDzeg0sM4xA4qXCiGkSxDIxxEcom0qcolKAc3xTZvXDPu4yt+dFmqVTWj41D21IiISLh0OCOprSCkOZGe70KJA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Kl617g+qKXnzsdqvpPpI2QgPd4gNA6D0nCsbNp5jmeE=;
- b=dlorwiAK++KsGsAWs94z3BPWeYjcig1SYUGJfyWI1J232dqiCNeddNlK5brOHEpt+MHaPJNkTcSEEgdi+V6b+A5tZBAu+ivgy+drJ8Kqxgp65QAktK0gw2tlYxHgWu5g6dXDdoMZ3sHSlFJeCKF3j6uQ5X0nIwD0zUke0qKmVnJfWAz7jCWciqQZjPm4R5hf+azr48W0dtYvkuAEq/gKlu7XoM3bBk5pA8lVNPUgqNN3p0BRcbQxpUDprzLKEEn2pqd7hesq/vokQiAX5fAL50y2wr219AEi8/7mHene5SCfEUKy9eEBxH3jQhCfX9qGapzMe3lznVzoDG9MBVTxAg==
+ bh=nwzxJ9b4AOqijA1xLTrW9mTSWkt42TjsGVz55EqY+qs=;
+ b=aOa3rGnoScAuzmZ7RmN0M8HkL6Ui41YjfGRYius/DNCWVN82Xvw1J8eT50FW5Fsu2EC6QUwf1sAfciXkDa21SQwnHO95VqRKksX017WVr/3YnEAvttm88tHj6EfFJgyRG5BbITwNWul5EYBQ4uhTZ4uJTtga/anTvsu1uCWbt1RqaX9PUGpYX8104xLkAVx2eD7AcQQTLUiMP29vd8QorPaMHF2/gVmQcblacmPBPdiIZU4HYZE53WZkPXT4zhHRCNCO3JsmxboVIGbzZVx37KT+DXyjP8QIZERSBdrdooNjrSO/6Wj6/4TNkbkz3MM2lgXgB24o5POXLc22nMZQxQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Kl617g+qKXnzsdqvpPpI2QgPd4gNA6D0nCsbNp5jmeE=;
- b=tOVOgkjCkAZd/KfOSfLHwC7rY1T4+5IENbQ1nnErydXg20q0quNWKP1KA0xjq9PNuUSzxS824jasWc7EopA0bmRz9YMjzkXca852MMyvr2AgGJzZJTNqmHfEYn8b1w5iaRfnnDyYRed+H/lt46TQcGxv0ngZVt1eLHe/1Ouy1QY=
+ bh=nwzxJ9b4AOqijA1xLTrW9mTSWkt42TjsGVz55EqY+qs=;
+ b=FjPzsP+XvxjJ13WYTuTvyCex5TK084NKYrNA3dtdCpBg/yb+yRHeVzWsFtPNtgX3/nwrf79eXOaBz7d7IMGMop0MljLdLdlMLWxPvMiY52PA78XzSj6lCRrDSqpt7XDNxjM0Zb2uhvNIlfVqaEzqc0n1/lB5lkc3KdkgHREd5GQ=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 From: Roger Pau Monne <roger.pau@amd.com>
@@ -75,75 +75,75 @@ Cc: Roger Pau Monne <roger.pau@amd.com>,
 	Jan Beulich <jan@xenproject.org>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH 33/39] x86/p2m: introduce common re-calculation logic
-Date: Thu, 17 Dec 2026 20:50:55 +0100
-Message-ID: <20261217195101.15369-34-roger.pau@amd.com>
+Subject: [PATCH 34/39] x86/p2m-ept: switch to the shared re-calculation
+Date: Thu, 17 Dec 2026 20:50:56 +0100
+Message-ID: <20261217195101.15369-35-roger.pau@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217195101.15369-1-roger.pau@amd.com>
 References: <20261217195101.15369-1-roger.pau@amd.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: MAD0EPF0000090F.ESPP292.PROD.OUTLOOK.COM
- (2603:10b6:140::32d) To SAWPR12MB999315.namprd12.prod.outlook.com
+X-ClientProxiedBy: MAD0EPF000008ED.ESPP292.PROD.OUTLOOK.COM
+ (2603:10b6:140::319) To SAWPR12MB999315.namprd12.prod.outlook.com
  (2603:10b6:806:560::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|LV1PR12MB049288:EE_
-X-MS-Office365-Filtering-Correlation-Id: 909d1b45-da4e-4280-4139-08df5c77d39d
+X-MS-Office365-Filtering-Correlation-Id: f9b785a0-42d5-4ff9-67ff-08df5c77d4f4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|5023799004|3023799007|18002099003|22082099003|261028144727099003|261026140227099003|261009223027099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|6133799003|18002099003|22082099003|261028144727099003|261026140227099003|261022075727099003|261009223027099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	Tjmi33mQixepOX3RDyuvsHu19W3z0YSQd3V054tSUh4xQzzTy+XLz0laGT7nbxq/KfUNlF3LN8yRL/tIDuhZtJa0n0EYTbH65Eit85U4di+t0FDkIjnZQQ84YNSrX4SeE8r02muyWDWZ25Ne3A+2nH2AkTG8cI0jJLHaOL6+z/THJBgKdDC9ZZ1vzVbWFRQ2EdCwg1OyXwjwJ4XPzqocWw5fDofj5PHhAarGim4IJEaCKN1CppZ4bI+hgEes4A5E1h7WkjaPiMPwarMrSyUEl/KcvRU+SFt77EX9PHixCuzftMN4Q86R1vmcIirrJR7xaO3Ih93RceGeO4ssEC7c3C46IqHVBKggpBvQK4I6N2LvuwrNzcefPVfTBp23iB+wuvr5vEddeXqrgyieXgFEJP7s2PZIADW5HYkuWHiKQiN6oXMcyz6zF7MtXZPseqIUMU2CsNemwK29f/hJpEVYlt2mnU5Ep49G3fZHeN3hAqwPwgD/Q0yV31iuycqXER4md5X2YOSSv6LDVGa1i1NBzpmcq3L5cG4cHbT3hS21uHPboh0HYzSehTAbyCMsRCuo9zysvoEbEnhLZEkFoW3AapLAPdG3oGgTRXW6PrdGAus+2b3ai5bujfIhN9QFyQmT9bI0a68Q/dqo8etlnBjkavXIE2IwAomlt5EZ137eQpQ=
+	V3Ff2Z+ZsWcOUbgMWfHepSLeAYBTBw8pt+kUEA+z70jZXPfDGUZnt8L2oam+zXQztWjzvkRhPpjnNoLkiMAI+aV+QEDfvUX/g40ZMICb50FdQoRFxTkTSrXZv7puMOyw1U32ZG1b2fi2v0jJFy6YsM6d3Y6jyaicwR3RKCBK58+6x4DfUlA7Sw0Pt6n+S8IDznV0bHNtPaPfIJ9PgCiX5mQQ5pdIPwT8AAFTg96UCGjNQGVJjQTTxTZXgvO2nAP1Go1bN++SMupEj9g8SlToN5U6OiHrpCGvSNJof8CGEaCVySRnccpXhxx2d2b4byyzWAd8W9XKQbOGo5NsCSLgjrjmDpG2N25lXmU6LdWaNLxOYStK4GQJL08oDb0mVmvl0Kk/wLqkr2LWqUv/g5UmulPftEl7xCwQ/BngcTBdn5wmmg303HDkdj1WmzgX01PuMmaoX2RATu+b9adXGLh+FTC7dEYeT0Fo4NRCiK0BsygivOw+NBqKDZc1FLJ76RUAH0/FMjHo+JBq8v+sq6ApGNMK5kxnm61pyjqLHpoOL9EJY0udhpbUhPBS4B1p/GcVnZBpBIIG3NCpG3zpnwQbSwjKbBJpu1yIrANyXtmRIrRSCM5dh9/fGTsiVJIc4ZsJAoDU2m4lNEXnlDkCnBmW5zmIWCZBIvBmhXdxLYhiY8g=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(5023799004)(3023799007)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261009223027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022075727099003)(261009223027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?URZSGoF2KSII/WHjr/ZkqaXKhWzCXTUSrUQeA5v7lToAj+8bYITJlgS9D4Y6?=
- =?us-ascii?Q?FhsFJH9p483seWvJWiICFV4I5ieILaX7GXcXHbtAeIxzmBRsBNYzoYxSYu/7?=
- =?us-ascii?Q?5bk6eO8wBTiuoPv7nSrmTK2fbKJn+5XRhyOlpy0AxieIIhrSocDNTpI3Jlzl?=
- =?us-ascii?Q?KWksPU7U5/Rf3iT5psEBzH4YgNa9ujxYRHZNEqcZzrfll9HZHXFJ+bR0GHDq?=
- =?us-ascii?Q?n5OaWuZDz2C68w7KzszNqAnAS08EIeH0NB6RnMUVNFm30YkhgY4o9CMmYjYZ?=
- =?us-ascii?Q?leQN3s5KLxEM2hqCRUN7x9h+P9WTqjnGa1ud5HkARthMDpJsv8zxsJfHcL66?=
- =?us-ascii?Q?rx4/wyhsMgwPzNYoogoEirhvTZiZGTYGymZtfk7XwdA4pTqX1NpoYceXi/6D?=
- =?us-ascii?Q?uBLiFrR4y7yUSPuLYg+6vPIgRTB4hV1WLykVP9Riz1FSqtdWZ7ZO++ONuRJD?=
- =?us-ascii?Q?jW29qSyfmefrZr9BWuaT75dMp/qgSMiIMm5jNLqQKTnm3Fm11gAfdQvbtpfw?=
- =?us-ascii?Q?nfHgp3DZcwODXM6BvGZTWQcP5kiKHJ4zaa5N8HlPzi7hvJF2HdfS57tZr9Wo?=
- =?us-ascii?Q?k95aFtX06tz/MXNulrupUkGiCfO10EbOEXQJwQuZQZv48rWE2PdH4VBy8ywK?=
- =?us-ascii?Q?wkPoSiURHjNFU/da9zGWY5CpU9dbU20VkUnIPOKnxlU0nAJ0Yj0uloQK04+i?=
- =?us-ascii?Q?ltYJyWMoUv7xh1M9HTssPSOjs0FVhqdHhYIzRlMrAh8pwsQeu/IsmIeyEQ14?=
- =?us-ascii?Q?vCAvAYxcgWNLPjDyRQJiWjY2vKnQHf1XMhKO7CvbbSvJyc63gGRle9GiGQip?=
- =?us-ascii?Q?m6Y/EHbSx/xFu5o5Fw2WFkaV9KAeXHgA2oB/zQ1yBH2P1LHNAw1EzwHRuC5d?=
- =?us-ascii?Q?PchmxQrWVGWBhEiBCWsORCgTPzgmrJbvzpc/6TKlLcN4WfY0x3D9xlCq4iDQ?=
- =?us-ascii?Q?6nfWgNM+TSIjYgsvJthzvPgRI0kLPqLrQYg1xijSOjwmDvGxZmV1kQiwxgdY?=
- =?us-ascii?Q?rbTZrErL4Bjzi5h/Q/+VFprNhgxXGkrgtk/J/95E2CtMn4HOhDl5hH3+fT3J?=
- =?us-ascii?Q?NlJlAPQVjt4FjDrDWPK0r3eQLfdRydqq14HaOzIub3ceMHMRmcNaQratz+uj?=
- =?us-ascii?Q?vkYH2gJHwPi55r2Pem4/g0FPQy1FZr32r1/RnbynAACr/NPCPTsPjKiToSd+?=
- =?us-ascii?Q?5vy85+3u3VubnNdmXXebJpFaIGS3u1L6iq4Gu+aeW8NIeI+bqgDs+iKew74y?=
- =?us-ascii?Q?CbL+auKuFoZgi9a0mGr1bAiX9SdX0MlqiNs9znkpChSh0svIVxAlmScOZ5JV?=
- =?us-ascii?Q?ntf0AHzKQa5sTCavCC6rvrV/E+X2mECFVwF5SneqBjtkiNmbn0a+dTyLGUyj?=
- =?us-ascii?Q?g6XFjaWJObczdUlgVYBGzPdY3/VfJftgGVS5bDtW7V1wgp1syjSoZ+6ZFJUW?=
- =?us-ascii?Q?6TVebsjo8UahULJ0yVEysKE0MQyP095FfJSmrhMrUj5zn7CSV/QHoI3GFOVL?=
- =?us-ascii?Q?brVfulbzvD3+L4K6cKFI6sjk+/gxTZPIvKQF7iFjonlpsUrzxCFeLYjxyBks?=
- =?us-ascii?Q?kJpTy3MIUkC/k5l+43YsafBbhjprpsSksNZ5PImcyF5XV3t5mebFZB8VfWU4?=
- =?us-ascii?Q?OQ4m6MjO6FSostiyprs1TcupJ/9kVSf0FzB5xvoklgQtwWequ4x9EQ2gvLeD?=
- =?us-ascii?Q?56xVh8HhlWLT8DIXuIsPO6KKnA+6YJK588nvlRey+dIOVeS7?=
+	=?us-ascii?Q?I6viWErfg0MXjYB7C2TC9a+JIBw1XuBgUzX+3ckHlgft7VFYiEECkHChTBu1?=
+ =?us-ascii?Q?liG6ja8ZlPtzCKdHIUOkXi0yGrbOi1Lw84Taz4+jG6AnzmzHMKr4ylMiQu1D?=
+ =?us-ascii?Q?Hj2/9bjFRn3Xh8x+943bUbqS9JRobcgN+55wi+Av6ULV6Dav2V/lPGSYdC38?=
+ =?us-ascii?Q?3jg/8NkqfGbfnO2KTg5NRiQZV6ak0H9HfbiReXTvBbFYDc91HYrl17xXha99?=
+ =?us-ascii?Q?LsAZL9L0elzWKP74Td3qixRd/s8+9cK+LA1Kw6fCrdswUfbHhK7XKQAA3b5u?=
+ =?us-ascii?Q?r5skCRguryFvEd1P66uWSnIxUDbOtDfoVGR0zkDMteRgof8ItYrgQxdQZhi6?=
+ =?us-ascii?Q?Lj458LX7VXZQEtVcD8EyN+i94OsobWEYyyrsMZjHO3gIYU+ys/MPsgrC1rjG?=
+ =?us-ascii?Q?8r811jgxnWk3pe1giDfg4HRI3hbi54fGdNrxYmtHKrGtPECg1pmgnNRFCnaZ?=
+ =?us-ascii?Q?yChjMPCuYeqaopv9vsuwR6DzR5VszwGgdysOiceF0wmpuiSDTenICF7Ac9DG?=
+ =?us-ascii?Q?rz7P2R0ltaOOfb+CgzAi3LubN3Fl+F+20GN4YMIKujEU7aCcJVuJDvC0dmCl?=
+ =?us-ascii?Q?x6kvAGNs/MCL6+/qhQpDuDLGG0O9UMTzlCkgL0Drx74LNvQcVH5loQSbKTTO?=
+ =?us-ascii?Q?Ry8m2IyLVmYu/iQ+dwjI6LKY1Y48NVZHkm6JdRelQ1d4Spe/w6oFLemNvL+2?=
+ =?us-ascii?Q?lGofmlqllVmShnY3fkjnuameF5ZTwuZPmfk7ATxRdHLFVy6snSXJ9f4qUScN?=
+ =?us-ascii?Q?3Dla7R3bB47yjpWoYUWXeQIHUhZklXjYWEdf2hGIKjmli37LTJdEJsJMy+NA?=
+ =?us-ascii?Q?mFtHhJMR4ljm+FjCU4flIZeh3hVcde036rpAojnB/DFTlg33pBBGU7cme5f8?=
+ =?us-ascii?Q?4h2lHyXgPh2L0WAJE0t5NxvMoSj4dft0nTMTw3Kh793/a02TgbHwZtJ0i/Me?=
+ =?us-ascii?Q?rZvBN5MQP2o4768rg4xTpqfE2V4sXsDVuDKTQqI2dbsw3MSsOf4zWVMTG2w7?=
+ =?us-ascii?Q?LMcJlMIvwz8rOf3C7cenVVYLJcGOGBuQFXD55cBUvri4tObn1AceWuJW9Tld?=
+ =?us-ascii?Q?Lki4mNhwCsKvmFd5jQVxcaqeqTVNWaXNhlBry3Y0pp3V+fyCdjprIkhBM30f?=
+ =?us-ascii?Q?DCqechm63//xqd7TTHTP6lM5v/IHGd6r0rlRv1TF8h72IXQ7q0nMaDWiGoh4?=
+ =?us-ascii?Q?FJ1cTC+94ZYyaW0LALTfXkJV61l8E1fQFHr7BnpE6lYuulN3u0zg5MwAwOK9?=
+ =?us-ascii?Q?mRadk4+xv3D85oWWux2W/VzklT2bUmXwbbYINdYMB/FDq5Gvxa8EAvZQbqoH?=
+ =?us-ascii?Q?K30m0y5xaSsXqV8yAOEujXP7kVai4y1HJehshkqTAzPDtO9EPgpV06rt9/vj?=
+ =?us-ascii?Q?aFeLroLHZIxhMeTVRNvdbtY+UOTyi00+dC5zmbv0msH19QKjmKSulNWHVNAg?=
+ =?us-ascii?Q?u6WCAy8NgCeRfxUHwUCRatyARH36/vmR9/RG2Zeydn0hFAiS5SY3AC/Hbn33?=
+ =?us-ascii?Q?lxDap98RKlyPqEG2tPt64KxzFtBGG0K3lc7mCtCwIW2E33ZtzNK0LIngpLr4?=
+ =?us-ascii?Q?7rPnDbc3cNFjtxhL8e7xCqIlpfiD04PU7CgtrKjP3bizBQyoyNXBpZh1nnt5?=
+ =?us-ascii?Q?5zNxTCCVco19X4eWh6L3lnO9ZVu9yR6nPRSTk8PVcWJeDxkcUdxjDvZAVGoG?=
+ =?us-ascii?Q?QSrWdZTA93b27b0ElGrCHIU+lLjzUwsb4paxQ8fabB21Yy6c?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 909d1b45-da4e-4280-4139-08df5c77d39d
+X-MS-Exchange-CrossTenant-Network-Message-Id: f9b785a0-42d5-4ff9-67ff-08df5c77d4f4
 X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 19:56:23.1972
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 19:56:25.4495
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7HijJmQQtsxXwdPzlERs9VCqJN2vRjZw9Iy+fGwfDBwHq/xPDdh51X22FOijRCPgS+7gzD7xMbcg+wYUloyhnw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: dBjBXmxW7mvP9F2L1lF2Atf63r8MZmQP7q397u61TyDTXcmSjkcpvCXM6ahUTofiViIzgGFcLwEYVP2/SGX7Vg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB049288
-X-purgate-ID: tlsNG-c1860d/1797537385-CC77387B-E649715F/0/0
+X-purgate-ID: tlsNG-bad1c0/1797537388-FC212034-1B5D0C80/0/0
 X-purgate-type: clean
-X-purgate-size: 15988
+X-purgate-size: 10157
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -152,219 +152,257 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Each format has its own code for the re-calculation pending on the way
-to a gfn.  do_recalc(), for NPT and shadow paging, re-calculates the one
-mapping of the gfn.  resolve_misconfig(), for EPT, re-calculates every
-mapping of the level 1 table reached.  EPT also re-calculates the memory
-types this way.
+Define the memory_type hook for EPT, with the EMT and IPAT fields as
+memtype_mask, and use the shared walk.  resolve_misconfig() stays as a
+wrapper, for the recalc hook and for ept_set_entry().
+ept_invalidate_emt_subtree() goes.
 
-Add p2m_tbl_recalc() to do that for any format, with the shared writer,
-split and marking.  One more hook is for the hardware: memory_type gives
-the memory type of a mapping.  A superpage whose memory type isn't the
-same all over gets split.  Only EPT is going to set it.
-
-Once an entry was re-calculated, the vcpus are told that a pending fault
-may be spurious.
-
-Use it for NPT and shadow paging.  do_recalc() stays as a wrapper, for
-the recalc hook and for p2m_pt_set_entry().
+memory_type derives the memory type from the gfn, the frame, the level
+and the type.  The tables allocated to split a superpage get the page
+type of their level, as with the marking.  EPT needs no TLB flush after
+a re-calculation: no translation is cached from a misconfigured entry.
 
 Functional changes:
 
- - When the entry of the gfn at level 1 needs re-calculation, every
-   entry of its table that needs it gets it too, as EPT does, which
-   saves a fault per page.  A nested p2m is then flushed by each entry
-   that loses write access, where it was once per fault.
- - No TLB flush is requested when the mark of a table entry is passed
-   down.  No access can have used the entries below since the flush that
-   came with marking the table entry.
- - The writer gets the first gfn of the entry, not the faulting one.
-   Only shadow paging looks at it, and shadow p2ms have nothing marked
-   for re-calculation.
- - A p2m without page tables returns 0.
+ - Only the mappings of the level 1 table that need re-calculation are
+   re-written.  EPT refreshed the memory type of the others too.
+ - The entries that replace a superpage split for a memory type that
+   isn't uniform keep its type, and stay marked for re-calculation.
+   Each then re-calculates its type on its own.
+ - Whether a p2m has page tables is told by its root table, as for the
+   marking.  A re-calculation pending before the p2m is first put to use
+   is carried out.
+ - A gfn beyond the tables returns 0.  Its index used to be masked.
+ - The spurious-misconfiguration flags are only set if an entry was
+   written.
+ - A failed write stops the walk and returns the error.  EPT asserted
+   and went on.
 
 Signed-off-by: Roger Pau Monne <roger.pau@amd.com>
 ---
- xen/arch/x86/include/asm/p2m.h |  13 +++
- xen/arch/x86/mm/p2m-pt.c       | 132 +---------------------
- xen/arch/x86/mm/p2m-tables.c   | 199 +++++++++++++++++++++++++++++++++
- 3 files changed, 214 insertions(+), 130 deletions(-)
+ xen/arch/x86/mm/p2m-ept.c | 204 ++++----------------------------------
+ 1 file changed, 22 insertions(+), 182 deletions(-)
 
-diff --git a/xen/arch/x86/include/asm/p2m.h b/xen/arch/x86/include/asm/p2m.h
-index 645047ab1d27..eb1b64a3181d 100644
---- a/xen/arch/x86/include/asm/p2m.h
-+++ b/xen/arch/x86/include/asm/p2m.h
-@@ -305,6 +305,9 @@ struct p2m_domain {
-     /* PAT bit of a superpage, if the format has one. */
-     p2m_pte_t sp_pat_mask;
+diff --git a/xen/arch/x86/mm/p2m-ept.c b/xen/arch/x86/mm/p2m-ept.c
+index 6591b3de4877..2790d6575a9b 100644
+--- a/xen/arch/x86/mm/p2m-ept.c
++++ b/xen/arch/x86/mm/p2m-ept.c
+@@ -240,6 +240,23 @@ static unsigned int cf_check ept_adjust_perms(const struct p2m_domain *p2m,
+     return perms;
+ }
  
-+    /* Bits that the memory_type hook returns. */
-+    p2m_pte_t memtype_mask;
++static bool cf_check ept_memory_type(const struct p2m_domain *p2m,
++                                     unsigned long gfn, mfn_t mfn,
++                                     unsigned int level, p2m_type_t t,
++                                     p2m_pte_t *bits)
++{
++    bool ipat;
++    int emt = epte_get_entry_emt(p2m->domain, _gfn(gfn), mfn,
++                                 (level - 1) * EPT_TABLE_ORDER, &ipat, t);
 +
-     /*
-      * Adjust the permissions 'perms' of an entry of type 't' at 'level' to
-      * what the hardware needs.  NULL if the format needs no adjustment.
-@@ -312,6 +315,15 @@ struct p2m_domain {
-     unsigned int (*adjust_perms)(const struct p2m_domain *p2m, p2m_type_t t,
-                                  unsigned int level, unsigned int perms);
- 
-+    /*
-+     * Return in *bits the effective memory type of an entry as described by
-+     * the function parameters.  Returns false if a superpage would need more
-+     * than one memory type.  NULL if the format has no such bits.
-+     */
-+    bool (*memory_type)(const struct p2m_domain *p2m, unsigned long gfn,
-+                        mfn_t mfn, unsigned int level, p2m_type_t t,
-+                        p2m_pte_t *bits);
++    if ( emt < 0 )
++        return false;
 +
-     /*
-      * Write a p2m entry.  The caller does the bookkeeping and the cache
-      * write-back for the IOMMU.  NULL if the entry only needs to be stored.
-@@ -948,6 +960,7 @@ int p2m_tbl_change_entry_type_range(struct p2m_domain *p2m,
-                                     unsigned long first_gfn,
-                                     unsigned long last_gfn);
- void p2m_tbl_memory_type_changed(struct p2m_domain *p2m);
-+int p2m_tbl_recalc(struct p2m_domain *p2m, unsigned long gfn);
- unsigned long p2m_tbl_audit(struct p2m_domain *p2m);
++    *bits = (ept_entry_t){ .emt = emt, .ipat = ipat }.epte;
++
++    return true;
++}
++
+ #define GUEST_TABLE_MAP_FAILED  0
+ #define GUEST_TABLE_NORMAL_PAGE 1
+ #define GUEST_TABLE_SUPER_PAGE  2
+@@ -425,46 +442,6 @@ static int ept_next_level(struct p2m_domain *p2m, bool read_only,
+     return GUEST_TABLE_NORMAL_PAGE;
+ }
  
- int p2m_pt_handle_deferred_changes(uint64_t gpa);
-diff --git a/xen/arch/x86/mm/p2m-pt.c b/xen/arch/x86/mm/p2m-pt.c
-index ad07ff7b5b05..58b3abc094a3 100644
---- a/xen/arch/x86/mm/p2m-pt.c
-+++ b/xen/arch/x86/mm/p2m-pt.c
-@@ -49,10 +49,7 @@
-         (_PAGE_PRESENT | _PAGE_USER | _PAGE_DIRTY | _PAGE_ACCESSED)
- 
- #define RECALC_FLAGS (_PAGE_USER|_PAGE_ACCESSED)
--#define set_recalc(level, ent) level##e_remove_flags(ent, RECALC_FLAGS)
--#define clear_recalc(level, ent) level##e_add_flags(ent, RECALC_FLAGS)
- #define _needs_recalc(flags) (!((flags) & _PAGE_USER))
--#define needs_recalc(level, ent) _needs_recalc(level##e_get_flags(ent))
- 
- static unsigned long p2m_type_to_flags(const struct p2m_domain *p2m,
-                                        p2m_type_t t,
-@@ -312,132 +309,7 @@ p2m_next_level(struct p2m_domain *p2m, void **table,
-  */
- static int cf_check do_recalc(struct p2m_domain *p2m, unsigned long gfn)
- {
--    void *table;
--    unsigned long gfn_remainder = gfn;
--    unsigned int level = 4;
--    l1_pgentry_t *pent;
--    int err = 0;
--    bool recalc_done = false;
+-/*
+- * Invalidate (via setting the EMT field to an invalid value) all valid
+- * present entries in the given page table, optionally marking the entries
+- * also for their subtrees needing P2M type re-calculation.
+- */
+-static bool ept_invalidate_emt_subtree(struct p2m_domain *p2m, mfn_t mfn,
+-                                       bool recalc, unsigned int level)
+-{
+-    int rc;
+-    ept_entry_t *epte = map_domain_page(mfn);
+-    unsigned int i;
+-    bool changed = false;
 -
--    table = map_domain_page(pagetable_get_mfn(p2m_get_pagetable(p2m)));
--    while ( --level )
+-    if ( !level )
 -    {
--        unsigned long remainder = gfn_remainder;
+-        ASSERT_UNREACHABLE();
+-        return false;
+-    }
 -
--        pent = p2m_find_entry(table, &remainder, gfn,
--                              level * PAGETABLE_ORDER, 1 << PAGETABLE_ORDER);
--        if ( !pent || !(l1e_get_flags(*pent) & _PAGE_PRESENT) )
--            goto out;
+-    for ( i = 0; i < EPT_PAGETABLE_ENTRIES; i++ )
+-    {
+-        ept_entry_t e = atomic_read_ept_entry(&epte[i]);
 -
--        if ( l1e_get_flags(*pent) & _PAGE_PSE )
+-        if ( !is_epte_valid(&e) || !is_epte_present(&e) ||
+-             (e.emt == MTRR_NUM_TYPES && (e.recalc || !recalc)) )
+-            continue;
+-
+-        e.emt = MTRR_NUM_TYPES;
+-        if ( recalc )
+-            e.recalc = 1;
+-        rc = atomic_write_ept_entry(p2m, &epte[i], e, level - 1);
+-        ASSERT(rc == 0);
+-        changed = true;
+-    }
+-
+-    unmap_domain_page(epte);
+-
+-    return changed;
+-}
+-
+ int epte_get_entry_emt(struct domain *d, gfn_t gfn, mfn_t mfn,
+                        unsigned int order, bool *ipat, p2m_type_t type)
+ {
+@@ -487,7 +464,7 @@ int epte_get_entry_emt(struct domain *d, gfn_t gfn, mfn_t mfn,
+             *ipat = true;
+             return X86_MT_UC;
+         }
+-        /* Force invalid memory type so resolve_misconfig() will split it */
++        /* Force an invalid memory type: the re-calculation splits it. */
+         return -1;
+     }
+ 
+@@ -608,146 +585,7 @@ int epte_get_entry_emt(struct domain *d, gfn_t gfn, mfn_t mfn,
+  */
+ static int cf_check resolve_misconfig(struct p2m_domain *p2m, unsigned long gfn)
+ {
+-    struct ept_data *ept = &p2m->ept;
+-    unsigned int level = ept->wl;
+-    unsigned long mfn = ept->mfn;
+-    ept_entry_t *epte;
+-    int wrc, rc = 0;
+-
+-    if ( !mfn )
+-        return 0;
+-
+-    for ( ; ; --level )
+-    {
+-        ept_entry_t e;
+-        unsigned int i;
+-
+-        epte = map_domain_page(_mfn(mfn));
+-        i = (gfn >> (level * EPT_TABLE_ORDER)) & (EPT_PAGETABLE_ENTRIES - 1);
+-        e = atomic_read_ept_entry(&epte[i]);
+-
+-        if ( level == 0 || is_epte_superpage(&e) )
 -        {
--            unsigned long mask = ~0UL << (level * PAGETABLE_ORDER);
+-            bool ipat;
 -
--            ASSERT(p2m_flags_to_type(l1e_get_flags(*pent)) != p2m_ioreq_server);
--            if ( !needs_recalc(l1, *pent) ||
--                 !p2m_is_changeable(p2m_flags_to_type(l1e_get_flags(*pent))) ||
--                 p2m_is_logdirty_range(p2m, gfn & mask, gfn | ~mask) >= 0 )
+-            if ( e.emt != MTRR_NUM_TYPES )
 -                break;
--        }
 -
--        err = p2m_next_level(p2m, &table, &gfn_remainder, gfn,
--                             level * PAGETABLE_ORDER, 1 << PAGETABLE_ORDER,
--                             level, 0);
--        if ( err )
--            goto out;
+-            ASSERT(is_epte_present(&e));
 -
--        if ( needs_recalc(l1, *pent) )
--        {
--            l1_pgentry_t e = *pent, *ptab = table;
--            unsigned int i;
--
--            remainder = gfn_remainder;
--            for ( i = 0; i < (1 << PAGETABLE_ORDER); ++i )
+-            if ( level == 0 )
 -            {
--                l1_pgentry_t ent = ptab[i];
--
--                if ( (l1e_get_flags(ent) & _PAGE_PRESENT) &&
--                     !needs_recalc(l1, ent) )
+-                for ( gfn -= i, i = 0; i < EPT_PAGETABLE_ENTRIES; ++i )
 -                {
--                    set_recalc(l1, ent);
--                    err = write_p2m_entry(p2m, gfn - remainder, &ptab[i], ent,
--                                          level);
--                    if ( err )
+-                    p2m_type_t nt;
+-
+-                    e = atomic_read_ept_entry(&epte[i]);
+-                    if ( e.emt == MTRR_NUM_TYPES )
+-                        e.emt = 0;
+-                    if ( !is_epte_valid(&e) || !is_epte_present(&e) )
+-                        continue;
+-                    e.emt = epte_get_entry_emt(p2m->domain, _gfn(gfn + i),
+-                                               _mfn(e.mfn), 0, &ipat,
+-                                               e.sa_p2mt);
+-                    e.ipat = ipat;
+-
+-                    nt = p2m_recalc_type(e.recalc, e.sa_p2mt, p2m, gfn + i);
+-                    if ( nt != e.sa_p2mt )
 -                    {
--                        ASSERT_UNREACHABLE();
--                        break;
+-                        e.sa_p2mt = nt;
+-                        ept_p2m_type_to_flags(p2m, &e);
+-                    }
+-                    e.recalc = 0;
+-                    wrc = atomic_write_ept_entry(p2m, &epte[i], e, level);
+-                    ASSERT(wrc == 0);
+-                }
+-            }
+-            else
+-            {
+-                int emt = epte_get_entry_emt(p2m->domain, _gfn(gfn),
+-                                             _mfn(e.mfn),
+-                                             level * EPT_TABLE_ORDER, &ipat,
+-                                             e.sa_p2mt);
+-                bool recalc = e.recalc;
+-
+-                if ( recalc && p2m_is_changeable(e.sa_p2mt) )
+-                {
+-                    unsigned long mask = ~0UL << (level * EPT_TABLE_ORDER);
+-
+-                    ASSERT(e.sa_p2mt != p2m_ioreq_server);
+-                    switch ( p2m_is_logdirty_range(p2m, gfn & mask,
+-                                                   gfn | ~mask) )
+-                    {
+-                    case 0:
+-                         e.sa_p2mt = p2m_ram_rw;
+-                         e.recalc = 0;
+-                         break;
+-                    case 1:
+-                         e.sa_p2mt = p2m_ram_logdirty;
+-                         e.recalc = 0;
+-                         break;
+-                    default: /* Force split. */
+-                         emt = -1;
+-                         break;
 -                    }
 -                }
--                remainder -= 1UL << ((level - 1) * PAGETABLE_ORDER);
--            }
--            smp_wmb();
--            if ( !err )
--            {
--                clear_recalc(l1, e);
--                err = write_p2m_entry(p2m, gfn, pent, e, level + 1);
--                ASSERT(!err);
--
--                recalc_done = true;
--            }
--        }
--        unmap_domain_page((void *)((unsigned long)pent & PAGE_MASK));
--        if ( unlikely(err) )
--            goto out;
--    }
--
--    pent = p2m_find_entry(table, &gfn_remainder, gfn,
--                          level * PAGETABLE_ORDER, 1 << PAGETABLE_ORDER);
--    if ( pent && (l1e_get_flags(*pent) & _PAGE_PRESENT) &&
--         needs_recalc(l1, *pent) )
--    {
--        l1_pgentry_t e = *pent;
--        p2m_type_t ot, nt;
--        unsigned long mask = ~0UL << (level * PAGETABLE_ORDER);
--
--        ot = p2m_flags_to_type(l1e_get_flags(e));
--        nt = p2m_recalc_type_range(true, ot, p2m, gfn & mask, gfn | ~mask);
--        if ( nt != ot )
--        {
--            unsigned long mfn = l1e_get_pfn(e);
--            unsigned long flags = p2m_type_to_flags(p2m, nt,
--                                                    _mfn(mfn), level);
--
--            if ( level )
--            {
--                if ( flags & _PAGE_PAT )
+-                if ( unlikely(emt < 0) )
 -                {
--                     BUILD_BUG_ON(_PAGE_PAT != _PAGE_PSE);
--                     mfn |= _PAGE_PSE_PAT >> PAGE_SHIFT;
+-                    if ( ept_split_super_page(p2m, &e, level, level - 1) )
+-                    {
+-                        wrc = atomic_write_ept_entry(p2m, &epte[i], e, level);
+-                        ASSERT(wrc == 0);
+-                        unmap_domain_page(epte);
+-                        mfn = e.mfn;
+-                        continue;
+-                    }
+-                    ept_free_entry(p2m, &e, level);
+-                    rc = -ENOMEM;
+-                    break;
 -                }
--                else
--                     mfn &= ~((unsigned long)_PAGE_PSE_PAT >> PAGE_SHIFT);
--                flags |= _PAGE_PSE;
+-                e.emt = emt;
+-                e.ipat = ipat;
+-                e.recalc = 0;
+-                if ( recalc && p2m_is_changeable(e.sa_p2mt) )
+-                    ept_p2m_type_to_flags(p2m, &e);
+-                wrc = atomic_write_ept_entry(p2m, &epte[i], e, level);
+-                ASSERT(wrc == 0);
 -            }
 -
--            e = l1e_from_pfn(mfn, flags);
--            ASSERT(!needs_recalc(l1, e));
+-            rc = 1;
+-            break;
 -        }
--        else
--            clear_recalc(l1, e);
--        err = write_p2m_entry(p2m, gfn, pent, e, level + 1);
--        ASSERT(!err);
 -
--        recalc_done = true;
+-        if ( e.emt == MTRR_NUM_TYPES )
+-        {
+-            ASSERT(is_epte_present(&e));
+-            ept_invalidate_emt_subtree(p2m, _mfn(e.mfn), e.recalc, level);
+-            smp_wmb();
+-            e.emt = 0;
+-            e.recalc = 0;
+-            wrc = atomic_write_ept_entry(p2m, &epte[i], e, level);
+-            ASSERT(wrc == 0);
+-            unmap_domain_page(epte);
+-            rc = 1;
+-        }
+-        else if ( is_epte_present(&e) && !e.emt )
+-            unmap_domain_page(epte);
+-        else
+-            break;
+-
+-        mfn = e.mfn;
 -    }
 -
-- out:
--    unmap_domain_page(table);
--
--    /* A vcpu may fault for an entry that no longer needs re-calculation. */
--    if ( recalc_done )
+-    unmap_domain_page(epte);
+-    if ( rc )
 -    {
 -        struct vcpu *v;
 -
@@ -372,230 +410,32 @@ index ad07ff7b5b05..58b3abc094a3 100644
 -            v->arch.hvm.p2m_spurious_recalc = true;
 -    }
 -
--    return err ?: recalc_done;
+-    return rc;
 +    return p2m_tbl_recalc(p2m, gfn);
  }
  
- #ifdef CONFIG_AMD_SVM
-@@ -459,7 +331,7 @@ int p2m_pt_handle_deferred_changes(uint64_t gpa)
- 
+ bool ept_handle_misconfig(uint64_t gpa)
+@@ -763,7 +601,7 @@ bool ept_handle_misconfig(uint64_t gpa)
      p2m_lock(p2m);
+ 
      spurious = curr->arch.hvm.p2m_spurious_recalc;
--    rc = do_recalc(p2m, PFN_DOWN(gpa));
+-    rc = resolve_misconfig(p2m, PFN_DOWN(gpa));
 +    rc = p2m_tbl_recalc(p2m, PFN_DOWN(gpa));
      curr->arch.hvm.p2m_spurious_recalc = false;
+ 
      p2m_unlock(p2m);
+@@ -1293,9 +1131,11 @@ int ept_p2m_init(struct p2m_domain *p2m)
+      */
+     p2m->read_extra_mask = (ept_entry_t){ .a = !!cpu_has_vmx_ept_ad }.epte;
+     p2m->write_extra_mask = (ept_entry_t){ .d = !!cpu_has_vmx_ept_ad }.epte;
++    p2m->memtype_mask = (ept_entry_t){ .emt = 7, .ipat = 1 }.epte;
  
-diff --git a/xen/arch/x86/mm/p2m-tables.c b/xen/arch/x86/mm/p2m-tables.c
-index 673e9f7c5934..3fb3b5b3a96a 100644
---- a/xen/arch/x86/mm/p2m-tables.c
-+++ b/xen/arch/x86/mm/p2m-tables.c
-@@ -729,6 +729,205 @@ unsigned long p2m_tbl_audit(struct p2m_domain *p2m)
- }
- #endif /* P2M_AUDIT */
- 
-+/*
-+ * Re-calculate the entry *pe for the type 'nt'.  Returns false if a
-+ * superpage has to be split first.
-+ */
-+static bool recalc_leaf(const struct p2m_domain *p2m,
-+                        unsigned long gfn, unsigned int level,
-+                        p2m_pte_t *pe, p2m_type_t nt)
-+{
-+    p2m_pte_t marks = p2m->recalc_mask | p2m->type_recalc_mask;
-+    p2m_pte_t e = *pe, memtype = 0;
-+    p2m_type_t t = MASK_EXTR(e, p2m->type_mask);
-+
-+    if ( p2m->memory_type &&
-+         !p2m->memory_type(p2m, gfn, p2m_pte_mfn(e), level, nt, &memtype) )
-+        return false;
-+
-+    /*
-+     * The permissions follow the type.  They are also refreshed for a
-+     * superpage of a changeable type whose types need re-calculation.  The
-+     * types are marked for it when adjust_perms starts to give other
-+     * permissions.
-+     */
-+    if ( nt != t || (level > 1 && p2m_pte_needs_type_recalc(p2m, e) &&
-+                     p2m_is_changeable(nt)) )
-+    {
-+        e = (e & ~p2m->type_mask) | MASK_INSR((p2m_pte_t)nt, p2m->type_mask);
-+        e = pte_set_perms(p2m, e, level);
-+    }
-+
-+    /* Set the re-calculation bits as in an entry referring to a table. */
-+    *pe = (e & ~(marks | p2m->memtype_mask)) |
-+          (table_flags(p2m) & marks) | memtype;
-+
-+    return true;
-+}
-+
-+/*
-+ * Re-calculate the entry 'e', read from *p.  *split is set, and the entry
-+ * isn't written, if a superpage has to be split first.
-+ */
-+static int recalc_entry(struct p2m_domain *p2m, unsigned long gfn,
-+                        unsigned int level, p2m_pte_t *p, p2m_pte_t e,
-+                        bool *split)
-+{
-+    unsigned long last = gfn | ((1UL << ((level - 1) * PAGETABLE_ORDER)) - 1);
-+    bool type = p2m_pte_needs_type_recalc(p2m, e);
-+    p2m_type_t t = p2m_pte_type(p2m, e), nt;
-+    int rc;
-+
-+    if ( level > 1 && type && p2m_is_changeable(t) )
-+    {
-+        ASSERT(t != p2m_ioreq_server);
-+        if ( p2m_is_logdirty_range(p2m, gfn, last) < 0 )
-+        {
-+            *split = true;
-+            return 0;
-+        }
-+    }
-+
-+    nt = p2m_recalc_type_range(type, t, p2m, gfn, last);
-+    if ( !recalc_leaf(p2m, gfn, level, &e, nt) )
-+    {
-+        if ( level == 1 )
-+        {
-+            ASSERT_UNREACHABLE();
-+            return -EINVAL;
-+        }
-+        *split = true;
-+        return 0;
-+    }
-+
-+    rc = write_entry(p2m, gfn, p, e, level);
-+    if ( rc )
-+        ASSERT_UNREACHABLE();
-+
-+    return rc;
-+}
-+
-+/*
-+ * Re-calculate the entries on the way to 'gfn' that need it.  Returns 0 if
-+ * no entry needed re-calculation, a positive value if any entry was
-+ * re-calculated, or -errno.
-+ */
-+int p2m_tbl_recalc(struct p2m_domain *p2m, unsigned long gfn)
-+{
-+    unsigned int level = p2m->root_level;
-+    p2m_pte_t *table;
-+    bool changed = false;
-+    int rc = 0;
-+
-+    if ( !pagetable_get_pfn(p2m_get_pagetable(p2m)) ||
-+         (gfn >> (level * PAGETABLE_ORDER)) )
-+        return 0;
-+
-+    table = map_domain_page(pagetable_get_mfn(p2m_get_pagetable(p2m)));
-+    for ( ; ; level-- )
-+    {
-+        /* The first gfn of the entry, and of the table holding it. */
-+        unsigned long egfn = gfn & (~0UL << ((level - 1) * PAGETABLE_ORDER));
-+        unsigned long tgfn = gfn & (~0UL << (level * PAGETABLE_ORDER));
-+        p2m_pte_t *p = table + p2m_tbl_index(gfn, level), e = read_atomic(p);
-+        p2m_pte_t *next;
-+        bool split = false;
-+        unsigned int i;
-+
-+        /* Not present: no entry below needs re-calculation. */
-+        if ( !p2m_pte_present(p2m, e) )
-+            break;
-+
-+        if ( pte_is_table(p2m, e, level) )
-+        {
-+            next = map_domain_page(p2m_pte_mfn(e));
-+
-+            if ( p2m_pte_recalc_pending(p2m, e) )
-+            {
-+                rc = mark_table(p2m, next, level - 1, 0,
-+                                P2M_TBL_ENTRIES - 1, egfn,
-+                                p2m_pte_needs_type_recalc(p2m, e),
-+                                &changed);
-+                if ( !rc )
-+                {
-+                    /*
-+                     * Mark the entries below before updating the entry above.
-+                     */
-+                    smp_wmb();
-+                    /* The table entry no longer needs re-calculation. */
-+                    e = (e & ~(p2m->recalc_mask | p2m->type_recalc_mask)) |
-+                        (table_flags(p2m) &
-+                         (p2m->recalc_mask | p2m->type_recalc_mask));
-+                    rc = write_entry(p2m, egfn, p, e, level);
-+                    if ( rc )
-+                        ASSERT_UNREACHABLE();
-+                    else
-+                        changed = true;
-+                }
-+                if ( rc )
-+                {
-+                    unmap_domain_page(next);
-+                    break;
-+                }
-+            }
-+            unmap_domain_page(table);
-+            table = next;
-+            continue;
-+        }
-+
-+        if ( !p2m_pte_recalc_pending(p2m, e) )
-+            break;
-+
-+        if ( level > 1 )
-+        {
-+            rc = recalc_entry(p2m, egfn, level, p, e, &split);
-+            if ( rc )
-+                break;
-+            if ( !split )
-+            {
-+                changed = true;
-+                break;
-+            }
-+
-+            /* Split the superpage.  Its entries need re-calculation too. */
-+            rc = alloc_table(p2m, egfn, p, &e, level, NULL);
-+            if ( rc )
-+                break;
-+            changed = true;
-+
-+            next = map_domain_page(p2m_pte_mfn(e));
-+            unmap_domain_page(table);
-+            table = next;
-+            continue;
-+        }
-+
-+        for ( i = 0; i < P2M_TBL_ENTRIES; i++ )
-+        {
-+            e = read_atomic(&table[i]);
-+            if ( !p2m_pte_recalc_pending(p2m, e) )
-+                continue;
-+
-+            rc = recalc_entry(p2m, tgfn + i, 1, &table[i], e, &split);
-+            if ( rc )
-+                break;
-+            changed = true;
-+        }
-+        break;
-+    }
-+    unmap_domain_page(table);
-+
-+    /* A vcpu may fault for an entry that no longer needs re-calculation. */
-+    if ( changed )
-+    {
-+        struct vcpu *v;
-+
-+        for_each_vcpu ( p2m->domain, v )
-+            v->arch.hvm.p2m_spurious_recalc = true;
-+    }
-+
-+    return rc ?: changed;
-+}
-+
- /*
-  * Local variables:
-  * mode: C
+     /* The hooks. */
+     p2m->adjust_perms = ept_adjust_perms;
++    p2m->memory_type = ept_memory_type;
+     p2m->set_entry = ept_set_entry;
+     p2m->get_entry = ept_get_entry;
+     p2m->recalc = resolve_misconfig;
 -- 
 2.56.1
 
