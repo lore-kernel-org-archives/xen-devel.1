@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD738606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388EB606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yKY/DEcx
-Received: from list by lists.xenproject.org with outflank-mailman.1538103.1717333 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Lq7NAPvi
+Received: from list by lists.xenproject.org with outflank-mailman.1538121.1717361 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeHZR-000655-C5; Thu, 17 Dec 2026 19:55:21 +0000
+	id 1xeHZa-0007Qo-Gi; Thu, 17 Dec 2026 19:55:30 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1538103.1717333; Thu, 17 Dec 2026 19:55:21 +0000
+Received: by outflank-mailman (output) from mailman id 1538121.1717361; Thu, 17 Dec 2026 19:55:30 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeHZR-00064n-6k; Thu, 17 Dec 2026 19:55:21 +0000
-Received: by outflank-mailman (input) for mailman id 1538103;
- Thu, 17 Dec 2026 19:55:20 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xeHZa-0007Pl-91; Thu, 17 Dec 2026 19:55:30 +0000
+Received: by outflank-mailman (input) for mailman id 1538121;
+ Thu, 17 Dec 2026 19:55:29 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Roger.Pau@amd.com>) id 1xeHZP-0005xF-UB
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 19:55:20 +0000
+ (envelope-from <Roger.Pau@amd.com>) id 1xeHZZ-0007Lc-Ej
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 19:55:29 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeHZP-00A4XK-B8
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 20:55:19 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xeHZY-008Yrs-Rl
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 20:55:28 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <Roger.Pau@amd.com>)
- id 6b243e1e-2eae-0a2a0a5409dd-0a2a450ca508-8
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:55:19 +0100
-Received: from [40.93.194.21]
- (helo=SN4PR0501CU005.outbound.protection.outlook.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b243e08-bab6-0a2a0a5309dd-0a2a450bbb0c-26
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:55:28 +0100
+Received: from [40.107.201.45]
+ (helo=CH4PR04CU002.outbound.protection.outlook.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <Roger.Pau@amd.com>)
- id 6b243e25-f479-0a2a450c0019-285dc215197b-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:55:18 +0100
+ id 6b243e2f-b7e8-0a2a450b0019-286bc92db069-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:55:28 +0100
 Received: from SAWPR12MB999315.namprd12.prod.outlook.com
  (2603:10b6:806:560::13) by LV9PR12MB9831.namprd12.prod.outlook.com
  (2603:10b6:408:2e7::8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
- 2026 19:55:16 +0000
+ 2026 19:55:25 +0000
 Received: from SAWPR12MB999315.namprd12.prod.outlook.com
  ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
  ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 19:55:16 +0000
+ 19:55:25 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,19 +54,19 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OfrsrjvuwzeaOah1KNMNVqR6D5bBvmYtTDMC1R9KWkCcrIed5Lw6R9bpFCCbwvHeJ5X00H+n10BXCN72JMi0lA7VdAcg7OTG+JGnQSpa2T9xetl+s5Iy2aixsmYzWeJvZIB97g6O3mQS5nlGE8vxlh6JoEG0v/JYUiSLVgGtlZBj/rzzRrVMP2eTJ5qe+pdXD9PwTvj1kYdrKRK8LLjX1KNavlB61fQTPdbfM2Pd1c4aoK6m2BqbYNb3PCf6K3ckABOFQZ/mKuozlBXYZbkm/hG1XJKNzWnuTYIMVeNMpz8owI9pYflqY1ih9DbnmERp6Cfj8BDv995QIyAQ5JUekA==
+ b=J35RitzgMlSUI8DKuyIEWGffOHTlTyLhrnZjKyfaH4mH6v7aeXdE4e/mRbPKPnedVATX+g52do3DV2kcQ7w8JSWvPe/95uQ7pRxl8tghgdvkCADmradwAjcZS/EdcgiTawnmWvkWiPdbPCqodzoqrQN0/I09HrnJ520bhjBfiRUBClXdRTNOOyXB6gT5Ws3Wn6Nepi//rFui8PJjRDnD4nhF1t/tD3iHQj7HgsedSvVzQWIzvzAdedASawknz5qi+XLOvT/ZWaE11b4u1p4ibck0EmImDDT7XTd+tC4Xqlbt6YTXvDQs00C5yuRmgVv7caGbKY+bWJq9bJRZtGix3A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Y1fjRbAIY3NhPTZGP7P1TFvtfMWBZv12i+cVlosGqP0=;
- b=oUY8X2c+4nWupa12lWqQtAt8mLz33V56EwewU5tDq4gABSQPHAYPI6E6d29JKllhSNHN5zP5NBT6czq/Rb3Jja+conpY98y6lGjdLfyoNjxLiGHxndAMQBtuhFBnV9YGQle24yfKOe/mQgHXDm09SNqgfBxPA6NocgMY8qxNft5pBk8NDeZPqagqUGR1KeLrN8azSKqHjfK4Yx6WC1nSkR2CNMtJCRXZfxEKtIrUDWhy+ndq0NOy17r3U3uAQ2i+GFRCAnlZGzxW/nn4SOh3n/WshZYcNtycEgP3rQIGnz+3e3q3TynADwanTE0ZiZxv23HqQ7JkPAOBCaV1LfMMNA==
+ bh=hoOAKG458R9fAgaPOadz4PkiFi2bdgbuW120eVH8j2w=;
+ b=DepTI4LjwE1IP+tB1NZzHADqDlahzC/kVuZCFsvp9opIsOGukwHcX6lfWr9iVvoKS7Qf9GeJCG0XUKi9JBNWjyooPJ1TLriYJBK3VmN/e4i+3ApmYWUQtP63wbdt+T4UqHNRHyNZybg2uD8cXNprcooSG680Gj/Xs3WRESVptxxg33SL9IYPlVl0aVLG0AJD7jDqRCIXMsK/0JM57Wbzs2r2OA8r2J89cl04dYSeTYSXMpjhdEvKWDoUgnpnquh/yPQtVYCL8upMYHEOdO/8CUSkBC6PhaCyrkMZPX9YGE9Kla300tc0H9WHkAGkwPYyhBOJ+zWKA5G4PhL25b/lfQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Y1fjRbAIY3NhPTZGP7P1TFvtfMWBZv12i+cVlosGqP0=;
- b=yKY/DEcxJZ4+rMFA6mX0qh/D+mhCk0BW113KcxYii8YzkdFFl1MMrVMRmnEf0sk6sOSbUMlbkXXy7exeRKyEM/ODU7CSc5zDZkcgYd4qIexN2JxODlm7Zgd8Lihl/73r8Nx46Y775ix8p+wU7UZaDn+90js4PFOQM+gksWBClPc=
+ bh=hoOAKG458R9fAgaPOadz4PkiFi2bdgbuW120eVH8j2w=;
+ b=Lq7NAPviptXo9avvx7w6R/ObZZjdlIlK4FcvOdNExE7GAO66qP1oX/vEfW/0RUMRhq3yDF/xmtO1KEMx3CW1wavX73+bJExtyjOpd7pPFuNTMkh9VyLIm88Dbpn6koRcd+E8sjvfWBXeJoNog7NYnN/yyQjm5uwBD7zC1yuto0E=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 From: Roger Pau Monne <roger.pau@amd.com>
@@ -75,75 +75,75 @@ Cc: Roger Pau Monne <roger.pau@amd.com>,
 	Jan Beulich <jan@xenproject.org>,
 	Andrew Cooper <andrew.cooper3@citrix.com>,
 	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH 10/39] x86/p2m-pt: account for a write whatever the paging mode
-Date: Thu, 17 Dec 2026 20:50:32 +0100
-Message-ID: <20261217195101.15369-11-roger.pau@amd.com>
+Subject: [PATCH 13/39] x86/p2m-ept: use the spurious re-calculation flag of struct hvm_vcpu
+Date: Thu, 17 Dec 2026 20:50:35 +0100
+Message-ID: <20261217195101.15369-14-roger.pau@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217195101.15369-1-roger.pau@amd.com>
 References: <20261217195101.15369-1-roger.pau@amd.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: MR1P264CA0032.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:501:2f::19) To SAWPR12MB999315.namprd12.prod.outlook.com
+X-ClientProxiedBy: MR1P264CA0136.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:501:51::9) To SAWPR12MB999315.namprd12.prod.outlook.com
  (2603:10b6:806:560::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|LV9PR12MB9831:EE_
-X-MS-Office365-Filtering-Correlation-Id: d3884d4e-0001-4602-0693-08df5c77ab75
+X-MS-Office365-Filtering-Correlation-Id: a47903c6-6cb6-4e9f-1a41-08df5c77b11d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|18002099003|22082099003|261028144727099003|261026140227099003|261009223027099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|5023799004|6133799003|18002099003|22082099003|261028144727099003|261026140227099003|261022075727099003|261009223027099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	d+QrD3amlkoI+3dwmj1rsIRrT5R9DdMmxfAdvc1xBMzbipwara4bQYP3j4kA9HQsdcQEwxUi6aLSfpTejX8ReCI8VEIdrqKnAPwM4L/f05nPYdt2q9A61cC/scYLOuVgXAtLVaud03jEwgwsmwp9EWdFREBTQiXCpwtSOhL/1fBQgeqyek74V7uInm3HyooiMHhstNUyB+ZDrLKoIrsr5pC8UyigbSPUcAC3bMfBAE6YlDupoPs8ycHWO4zwTF6EHGEzWSvt+CbcxzDYPLuLbqyYoTITK+BtOQl8lSdkj3vjh/6fDTmEvPzdF6/+KWQNCI5oidjDyy3umOHpP/1KNGy7Qe1zX9KE+ostFUjfT/cSvqDeDUuj5PR+nPh5Njbf72kcIZlfoduuSmFB+cZtYq8P4ljQ9ffeCqwyLhwUcHriaOgicctiWfe0+f4wSchJeJcVhVS17jPlazUCfDwczHqFWdSjkTALVlFHIHHeNlgbn/aHy+zO9RdhurHt3tNG92MTuNDKzayxSJM5Bqmjaju52/C2w86PewVXDHfKnVbycO2H5g1gNyvq77Gs7EJb5QElaAugD74lLF0O/p62pi293VmWjl+19f+znAogfNpD+CipBqAyUINXmrH3BLswzzUxy9KK//eg+Uw6Ccdd3fzFqpb30cvS2UlORm9ap/k=
+	kvUEOz2undss26NFD2/dCaYAepyGKJPFNUEB8as/3LWyZQlDjiGeyg8pn0M65gRlxymqBPksyNYAzUxt1KKYH8NNvrEIru44oPr3dnJuJtsaBl/u65kD78+xnTGALWr5JeAwuYyZV8CNj5HQUiaZ9l+KjmYxY5rQUUkhVZ64O/OlI2wnijAD0bufxLiFklpQgHiEU0R6Og23ZmUFq+tyo+/pSYs05GD13NWBbO34M1138ytjAsnz2uVy/UOSuNpYodNq79pyITTeQXMAhAa/uUgWFgA+hQPBIGOJgwslY0BcZ9upO9VfFkrGGk2yjFyHKJce4ZSA/JETHc5p56YMlQa10V9aQ+Gf/b9RjfLyWkYdB3xiQVu4k05W5dfivr/c/lpR3Tt3bVk0mpe6KzK0tUOuywLyMmSYre/hgANCRG96ZXrgbNIAfD+QFZT4ohnuVnUpSQO8wA7+Z5mR45+2v8mAxlWUZ7NdXA1OSpSaMNBWExTLrOj/ngmfuaKtA8oBRcfrHHkHWpknvdCuJd5K6BGHaGQpyS7c6FitQnLvbPbZbxC02DegSiiLJErbglUCSsA0EO9pD533WSGm8yZCjeZwZZlpwpCSi8ZS/jHA4TL2ohRu42a3sezzNyEkQun2HZw/yAcoTp0BFDUYZC+y6yQKy68DCsYNSabLwrnYIhk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261009223027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(5023799004)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022075727099003)(261009223027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?KiHyun38HDCSu3+Df9NcGCpnhUjotqc6MvHPMUO9DeXJAgLtgC6gxjV484Eq?=
- =?us-ascii?Q?i+U/XG9We7ZopyK63p7HP7jfQhh8nPMMtj6cTdHPI7RZ+K5zx0Wl8VniNKTg?=
- =?us-ascii?Q?rJBNsV7XSvQUqIeUAZQ5vpURb5U1swiEG5XT1QkHGJ6+8NWhPyBgV1OhM/QW?=
- =?us-ascii?Q?5XZ9vMYBWH3H+Qixw0gTFPTEyH2P5DOfqenN96a5k8kTGz1UAfQbY1TKa3qn?=
- =?us-ascii?Q?GagSdkyVgGXLNOy/2V/tJ6HN/0dVEVSw6uLNadi9pZZQkhuUI9BpHqYtgoyk?=
- =?us-ascii?Q?2u4aJII4CvpcYr5LexEa0Xn7LYtlE2kqZVNR7BFVI/aDJhBPD+8qTAtoGAW2?=
- =?us-ascii?Q?7BkFYJDHITeLDGifWGankzlNbh2aR0gCBT4xC7owQ7lCNd/RsK1St4mYO9U3?=
- =?us-ascii?Q?jwHrgWnTWjYx19oEJ4Ev7bUM46rq4536uNFNxt4jHw8yIaUVN1MQ1/DhVKvz?=
- =?us-ascii?Q?QZunGlgjauLO6mtUJYIwTx73Skolj0Rhgx6tLHC9EoR3FBk8ZTmcIi1WE0RJ?=
- =?us-ascii?Q?74whlv2k5X3GQnOtO5nXPulA5C96HsSmHkG3fLxoSndbstKBb2Oi+ozCTNl2?=
- =?us-ascii?Q?lpymrSlKEcVuNKJS8suN1QTPZaEcSgy6rTRoP35LYoLoIP+JGODP3kEmeyOS?=
- =?us-ascii?Q?T9FhugJaC3LxGexUgYlnPgii8ewHazYq3gLuJBEBpOO/gjA/E189DGV4RIuN?=
- =?us-ascii?Q?MiKF39G1cKPYarfq584NJFvl1LLGKsF8K/thf0yyhWDmSKMBuZpfsTFaWYEE?=
- =?us-ascii?Q?dwcu0W5Mxj4B+wUX3oQCiWWHJjS1dALUzgs4zE2BOxR9PCS/oOc+oFoRO966?=
- =?us-ascii?Q?/vPZ4xBtb9TfictH0ZzdkY+BmndLlbWreyA3Agc2mlqlmefPX37xmcrMuT9T?=
- =?us-ascii?Q?8ms+RESHG3cPT59xjUBTXLnWKckZE6gctK5l8Hnsjnj+wL2Nt9dnIMY2LJ4e?=
- =?us-ascii?Q?AqEkobS84q4TZNLWunM7ZAIDnLzrs4vL/ij9HourHStE7Ir3zEKBzGrJi2c4?=
- =?us-ascii?Q?wxfegTQdUB5nkHp8DCGHcA9S/r6KbSN09KFvc3sGroJLgrdb8f/fIvTL/dFb?=
- =?us-ascii?Q?KIBDHQKjbIHxpBIVMC6Q0VKcITHjlbVNbj/ykLTDKDL8wnw7561EUlrpRqbF?=
- =?us-ascii?Q?BOkUvABffP24hm74WTs4ENb6/bhCqqhbhrF1SOAGaNiObtvOGdOtfmJz3Q13?=
- =?us-ascii?Q?ZZiY5j6TK6ttmTCWHhfieSv+oz1iIu008gbNsoUOrVm7d1NfLGFoZR4AiehV?=
- =?us-ascii?Q?HxOAAhoq58weIIo0vEivh9o95Fb2Wdk+qtZhvDTmBsSSNM5knTbyZBUi7+jq?=
- =?us-ascii?Q?v2m9+5Z6UmSD5p7YUyMw8KoY6+JxJY2FQVsG5Lc+XsYhMOy2Rq6SL7uuRiKj?=
- =?us-ascii?Q?tlTLHpb9NnD+Z5mYQ3fJcPkUaytIfaT46m3pm2wU09jrZLpSY/LCCmKSPEyT?=
- =?us-ascii?Q?T93TjVVQl/pdd+wnF8PxuC3EkxcekrX1r+hs8+waUnzRwWmxeKJ4LwH5DXKg?=
- =?us-ascii?Q?HtJhu7tq67VfMEtxjCgny/E5rQwqHHOCAtXiwa6i/J29dhia14K5WK4Iq0TG?=
- =?us-ascii?Q?Y9/T/rS6vBZtuwxgglMLfeFNc8TXAGWV3XV2vT5f/E5jUFSsrD4viDYhU5wL?=
- =?us-ascii?Q?XJ16ECcYbwH1VZKcVhj+xHotJLeS2aoAnhMDRiEtbYkcs5yJkM/q8vtcP0Cs?=
- =?us-ascii?Q?qttlkCoe2w6e/Txr08K6pgpGZ+WYtP2Yp7tMjh7QI/726jg8?=
+	=?us-ascii?Q?qlGPpaFcazgG5MvYf+ufvl2PhZvWs5Wf4JPYMLsY1BaR1rMUJmZ3lRoZlOoL?=
+ =?us-ascii?Q?6gXsznjcnji2BY37rQ5oOrKOWm6pPO/w3tG1zMeX/ZALYIqECdTtVoMtxI2k?=
+ =?us-ascii?Q?ECVmwymzEcjIto5gwV8sbjofvq7Fha/WRs4/4j2Fu6nNSjFi8jPT6brXQsN1?=
+ =?us-ascii?Q?ifyxTxpTbk8CmlhqAVyu/Tdu5wZlIwI4ww93qUALccOfbKx7QSDtAVUBge3g?=
+ =?us-ascii?Q?jYmglvNPA6iGCqp9yFHT4ztPIWW8oD0xpKMBDeCD2zZ0TkzGL1snxdfJ/eep?=
+ =?us-ascii?Q?RasdLZX6O625Dtih/RtrfJIQPMM4rMmtV0c8lmn4GCIHs78sMSvC1fryV3ey?=
+ =?us-ascii?Q?791TqHaX0cI+jXiCTD3d27Wz8PVPSbPVODRlZu9wfy3G93gLPNoSRc+i2C3w?=
+ =?us-ascii?Q?7tkfc4JEbn71d2C3wmKlQqYQLoT2VLXDQMUP7L7NlvVanb+S+CDKQqI8O+j0?=
+ =?us-ascii?Q?Pdil25Hd7lARTHNpLZv8JBkI6BV9WiPK0YDRn0BuDOQ9DSrcfaOS0Cf9qdac?=
+ =?us-ascii?Q?ei+pMzZ+Xn7ieFJ8xL7wX0av4iBOej0kY7pTY2PDoHEWvYx8kfpPu23PDCM9?=
+ =?us-ascii?Q?C0fTyoHmyRv4vHegd0dzrJELgkDvG52VGmmUDOKiMwSzaSyGElvs76KyvJwo?=
+ =?us-ascii?Q?toms+5s6lEpFw7kqBOca1Z9T4ntk9zmyDUe5ztHNduS4e6xtLEUTrfxgSseO?=
+ =?us-ascii?Q?7EByTnFyj0EmdM4cQsrLXGTz4D3I7kRTRdpSkLest71Czb3QPsUgRCYSAaSW?=
+ =?us-ascii?Q?PfjkQTJAPy3gfHyy5a123LIKe7RHuVwyNaxeIrJTzxiHsZyBmdnkcpuHWnhi?=
+ =?us-ascii?Q?qSjMQcmwFlJ5gPbOYXQE+Kjgmm37CYbinjzxsYu44DccVJg6A8KKd9wDfxps?=
+ =?us-ascii?Q?46CgIWeZNNp3O0XnGW3N5yDoqOh6ulTc7KHATzSBVT2ACca6UdBX0gtrH/zq?=
+ =?us-ascii?Q?2wwVk53vksa8di8RlL/Fc2/7uXLvperf0cjS36FbR/40yaqC/zNZpDizwZ92?=
+ =?us-ascii?Q?uSzm088u9Uu0xTGykGtolsGLb7HhUcFnKMq/5QvgpIA91qnYVsoaD/oGJKgy?=
+ =?us-ascii?Q?VJeXYg4prqyL9eAHKrvjerk8uViZu48IzRLq8ApmUa6W8R79NsEchWawoot2?=
+ =?us-ascii?Q?2ZGNpB+fRhleM0YhJFrROkwgwP8tT6jrTM0f62mYYEp3bp38UI+s5f0edMsG?=
+ =?us-ascii?Q?RoyO4AaRcjv9rREM5SqFq0hZYhlvuZXSofR520vGv7NSMvcKvtm5nMEBrLDi?=
+ =?us-ascii?Q?SFYMknUcoFU6NGx9cLviKb04aiLZC9kUtIKHD3zzYqI62NqZ62+/5X1K4XMI?=
+ =?us-ascii?Q?xr0FdynqeGv5sH7jWw9ayFhhrJP1qdletHzz74Kv01JsqKhWxsEvE6FvmoZN?=
+ =?us-ascii?Q?OestOkNZl5TRsM+ctWHPdssyGUx+sadGLG7mWRSpT2f9/Hj/bGKWD/sftcYm?=
+ =?us-ascii?Q?/a+O+Av8FVU+cXK3fbGm1RROPx9hu1PaMZxcOpEt2Bg2kh3tdw2mgk9MWY3I?=
+ =?us-ascii?Q?4hGy5RuRNAxpgldAkMC8U0ohRjB0e7TlYrOGLk7q1jxCSWMUO9BZvjVKhgCJ?=
+ =?us-ascii?Q?7rEjqYt54Eh4zVkXdnVe5WSxC8wh8M+hZPSuc08v/hfl1cLFw3mxj8LL73/V?=
+ =?us-ascii?Q?vDGH4vz+ozKK8+ndjwkrZMHRAwqlAwjJ5eIoBnOzAXFyaJ/W5lt22srvNBT/?=
+ =?us-ascii?Q?ScSpRs8Y8eAFxwyS21W2WkGkGyaqdZepafpzkozvh7MlHisf?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d3884d4e-0001-4602-0693-08df5c77ab75
+X-MS-Exchange-CrossTenant-Network-Message-Id: a47903c6-6cb6-4e9f-1a41-08df5c77b11d
 X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 19:55:15.9015
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 19:55:25.3944
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Z0BCMQ8Hogackbn1XWRLLGO45t+iN8obPjMspiAMLdIUR0kphkcaS0dB2J0ta/InCxsy+6RMtA4HhcXtKjUlHA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: tiWMXA3hfEa1JXVOFd+vjLeu1Ya3NeHapB0SN4TJk4tkQCZLkPK/0eeHadG2KhC1gELqFslQ4bRZdgZfS9WwfQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV9PR12MB9831
-X-purgate-ID: tlsNG-d25034/1797537319-026DEA5B-DFA0BB2D/0/0
+X-purgate-ID: tlsNG-42698a/1797537328-184CB9EA-A3167019/0/0
 X-purgate-type: clean
-X-purgate-size: 2691
+X-purgate-size: 2183
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -152,75 +152,62 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-write_p2m_entry() only calls p2m_entry_modify() under the condition
-guarding the paging hooks: the domain has a vcpu with a paging mode, or
-the p2m is a nested one.  The bookkeeping doesn't depend on the paging
-mode.
+A re-calculation of EPT entries tells every vcpu of the domain that its
+next misconfiguration exit may find nothing to do, because another vcpu
+may have resolved the entry in the meantime.  The flag for that,
+ept_spurious_misconfig, is in struct vmx_vcpu.
 
-A p2m_map_foreign or p2m_ioreq_server entry written before the domain
-has a vcpu is thus not accounted: no reference is taken on the foreign
-page, and neither nr_foreign nor ioreq.entry_count is incremented.  Its
-removal once the vcpus exist is accounted.  It drops a page reference
-that was never taken, or fails with -EILSEQ, or underflows
-ioreq.entry_count.
+NPT has the same flag in struct hvm_vcpu, as p2m_spurious_recalc.  Use
+that one for EPT too, and drop ept_spurious_misconfig.  Store true and
+false in it rather than 1 and 0.
 
-Do it for every write, as EPT does.  The bookkeeping is then done under
-the p2m lock only, and ahead of dropping the shadows of the old mapping,
-so a refused write no longer drops them.
+No functional change.
 
-Fixes: c7a4c088ad1c ("x86/mm: split p2m ioreq server pages special handling into helper")
-Fixes: ce0224bf96a1 ("x86/mm: handle foreign mappings in p2m_entry_modify")
 Signed-off-by: Roger Pau Monne <roger.pau@amd.com>
 ---
- xen/arch/x86/mm/p2m-pt.c | 24 ++++++++----------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
+ xen/arch/x86/include/asm/hvm/vmx/vmcs.h | 3 ---
+ xen/arch/x86/mm/p2m-ept.c               | 6 +++---
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/xen/arch/x86/mm/p2m-pt.c b/xen/arch/x86/mm/p2m-pt.c
-index f96732f52729..28a9f252139d 100644
---- a/xen/arch/x86/mm/p2m-pt.c
-+++ b/xen/arch/x86/mm/p2m-pt.c
-@@ -111,33 +111,25 @@ static int write_p2m_entry(struct p2m_domain *p2m, unsigned long gfn,
- {
-     struct domain *d = p2m->domain;
-     const struct vcpu *v = current;
-+    unsigned int oflags = l1e_get_flags(*p);
-+    mfn_t omfn = l1e_get_mfn(*p);
-+    int rc = p2m_entry_modify(p2m, p2m_flags_to_type(l1e_get_flags(new)),
-+                              p2m_flags_to_type(oflags), l1e_get_mfn(new),
-+                              omfn, level);
-+
-+    if ( rc )
-+        return rc;
+diff --git a/xen/arch/x86/include/asm/hvm/vmx/vmcs.h b/xen/arch/x86/include/asm/hvm/vmx/vmcs.h
+index 0bf97733cdb6..22dcc44b823d 100644
+--- a/xen/arch/x86/include/asm/hvm/vmx/vmcs.h
++++ b/xen/arch/x86/include/asm/hvm/vmx/vmcs.h
+@@ -151,9 +151,6 @@ struct vmx_vcpu {
+     DECLARE_BITMAP(eoi_exit_bitmap, X86_IDT_VECTORS);
+     struct pi_desc       pi_desc;
  
-     if ( v->domain != d )
-         v = d->vcpu ? d->vcpu[0] : NULL;
-     if ( likely(v && paging_mode_enabled(d) && paging_get_hostmode(v)) ||
-          p2m_is_nestedp2m(p2m) )
-     {
--        unsigned int oflags;
--        mfn_t omfn;
--        int rc;
+-    /* Do we need to tolerate a spurious EPT_MISCONFIG VM exit? */
+-    bool                 ept_spurious_misconfig;
 -
-         paging_lock(d);
+ #ifdef CONFIG_VMTRACE
+     /* Processor Trace configured and enabled for the vcpu. */
+     bool                 ipt_active;
+diff --git a/xen/arch/x86/mm/p2m-ept.c b/xen/arch/x86/mm/p2m-ept.c
+index f57e5cb9171f..beb6a13a4e33 100644
+--- a/xen/arch/x86/mm/p2m-ept.c
++++ b/xen/arch/x86/mm/p2m-ept.c
+@@ -773,7 +773,7 @@ static int cf_check resolve_misconfig(struct p2m_domain *p2m, unsigned long gfn)
+         struct vcpu *v;
  
-         if ( p2m->write_p2m_entry_pre && gfn != gfn_x(INVALID_GFN) )
-             p2m->write_p2m_entry_pre(d, gfn, *p, new, level);
+         for_each_vcpu ( p2m->domain, v )
+-            v->arch.hvm.vmx.ept_spurious_misconfig = 1;
++            v->arch.hvm.p2m_spurious_recalc = true;
+     }
  
--        oflags = l1e_get_flags(*p);
--        omfn = l1e_get_mfn(*p);
--
--        rc = p2m_entry_modify(p2m, p2m_flags_to_type(l1e_get_flags(new)),
--                              p2m_flags_to_type(oflags), l1e_get_mfn(new),
--                              omfn, level);
--        if ( rc )
--        {
--            paging_unlock(d);
--            return rc;
--        }
--
-         safe_write_pte(p, new);
+     return rc;
+@@ -791,9 +791,9 @@ bool ept_handle_misconfig(uint64_t gpa)
  
-         if ( p2m->write_p2m_entry_post )
+     p2m_lock(p2m);
+ 
+-    spurious = curr->arch.hvm.vmx.ept_spurious_misconfig;
++    spurious = curr->arch.hvm.p2m_spurious_recalc;
+     rc = resolve_misconfig(p2m, PFN_DOWN(gpa));
+-    curr->arch.hvm.vmx.ept_spurious_misconfig = 0;
++    curr->arch.hvm.p2m_spurious_recalc = false;
+ 
+     p2m_unlock(p2m);
+ 
 -- 
 2.56.1
 
