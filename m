@@ -2,38 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB980606A32D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8114A606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 14:57:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=n2ehU0pv
-Received: from list by lists.xenproject.org with outflank-mailman.1537466.1717017 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hhgXwzsW
+Received: from list by lists.xenproject.org with outflank-mailman.1537481.1717028 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeCZu-0005lA-AH; Thu, 17 Dec 2026 14:35:30 +0000
+	id 1xeCvJ-0002AI-VT; Thu, 17 Dec 2026 14:57:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1537466.1717017; Thu, 17 Dec 2026 14:35:30 +0000
+Received: by outflank-mailman (output) from mailman id 1537481.1717028; Thu, 17 Dec 2026 14:57:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeCZu-0005l3-7G; Thu, 17 Dec 2026 14:35:30 +0000
-Received: by outflank-mailman (input) for mailman id 1537466;
- Thu, 17 Dec 2026 14:35:29 +0000
+	id 1xeCvJ-0002AB-Rt; Thu, 17 Dec 2026 14:57:37 +0000
+Received: by outflank-mailman (input) for mailman id 1537481;
+ Thu, 17 Dec 2026 14:57:37 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <uugzozefng@proton.me>) id 1xeCZs-0005kx-HX
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 14:35:29 +0000
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <3XfgjawYKCT4xjfsohlttlqj.htr2js-ij0jqqnxyx.2jsuwtojhy.twl@flex--seanjc.bounces.google.com>)
+ id 1xeCvI-0002A5-Tb
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 14:57:37 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeCZr-005Poi-Ug
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 15:35:27 +0100
-Received: from [10.42.69.10] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <uugzozefng@proton.me>)
- id 6b23f323-2eae-0a2a0a5409dd-0a2a450ab4b0-42
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 15:35:27 +0100
-Received: from [79.135.106.97] (helo=mail-10697.protonmail.ch)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <uugzozefng@proton.me>)
- id 6b23f32f-f2d2-0a2a450a0019-4f876a61ba8b-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 15:35:27 +0100
+ id 1xeCvI-005Twy-09
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 15:57:36 +0100
+Received: from [10.42.69.4] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <3XfgjawYKCT4xjfsohlttlqj.htr2js-ij0jqqnxyx.2jsuwtojhy.twl@flex--seanjc.bounces.google.com>)
+ id 6b23f84d-8faa-0a2a0a5109dd-0a2a45049b04-16
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 15:57:35 +0100
+Received: from [209.85.214.200] (helo=mail-pl1-f200.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <3XfgjawYKCT4xjfsohlttlqj.htr2js-ij0jqqnxyx.2jsuwtojhy.twl@flex--seanjc.bounces.google.com>)
+ id 6b23f85e-b57f-0a2a45040019-d155d6c8c878-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 15:57:35 +0100
+Received: by mail-pl1-f200.google.com with SMTP id
+ d9443c01a7336-2edd25534afso9725505ad.2
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 06:57:35 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -42,105 +47,210 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=protonmail2 header.d=proton.me header.i="@proton.me" header.h="Date:To:From:Cc:Subject:Message-ID:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797518126; x=1797777326;
-	bh=Z0vQnsUMoSL6DnoZxYneglL/ppoIVLCEplpEDOG8IrQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=n2ehU0pvdfXp0cwgtnnhXpaUR9m0s1580kyn2o1C2lx7bThyfG8ZxBpB7I3bpmCks
-	 3DHzQwkfR9CCkWl41ITpiqeD0xYzXzqWtvjf/BZXfBvKAZtuRSLsM9aOHZPP8YXZFW
-	 eqRWxJQrFMiTWgEYyq7WMKMn3S9AYod44lYpDs/APWjcWB7RQSsVRTlRH0J/vIy1rj
-	 X3PmLwkbbmh8bTZ6+7ohYBcKrca/ZLgJEzooyJiDfnD8tcT1Kn8A1cZUOP2TW31jtt
-	 lOfr/Qu35KTYjg7vo/PjxPvZ7UbG4g+G6q1IjhKmvk/ycGuVNOdF7rOFPH12PsJt/D
-	 CHX9vu67pLILg==
-Date: Thu, 17 Dec 2026 14:35:24 +0000
-To: xen-devel@lists.xenproject.org
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
-Subject: xen/grant-table: deferred_count can drop to -1 and trigger the WARN_ON in gnttab_handle_deferred()
-Message-ID: <179751812061.2046108.13718259402211938105@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: cfeb4cbb9d30655f14336cf738be3ed10561f632
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=google.com header.i="@google.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:In-Reply-To:Date"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797519454; x=1798124254; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jacYF+NNgVjcBLT3BhG7MUKMVERD1yZ8LswJRQCLjdc=;
+        b=hhgXwzsWkttVAN5G4ENCLMFIbLBIcgSVDDMuIYYsFH/fWIC90Sd6filAlKvr0NC1V4
+         GRRdTBfEq3Wf2aIhSLFELMSye2yPFCqg51TX4S06CCPVlnok3gH4nwFmI5WqB5xDrBFO
+         z8RIkd2FUWw02S1UFVQJj7VUS+Y04L751jodz6HB+x9X5zOlk8zO6gFZ4NTmS593yyM1
+         Te2zHRaJwsoTLaXVtkl/v6LNBkOoDwOPBDmUYv5oo73LXmAwo+squlZ6A3SnidkIFpAC
+         lOJTC1dFAzo4s6tPjyZjt72aX4oNnO9zC0QuPvEyZ9Ji6KQNAZBxguVNvrLARZXr257T
+         EurQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519454; x=1798124254;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jacYF+NNgVjcBLT3BhG7MUKMVERD1yZ8LswJRQCLjdc=;
+        b=0Szmt19NMCrMvAwNWcfuDXjSyssOZsmuJbVKEUvvR2bl58XKW/JrlkVi/xvNR4WCGI
+         A5409fAQPDQzz/E7Qid0H5swZL2m1NptU+meE9sB4PG/oLw4SPRihulU00s00gjkBcn6
+         4KoBo3v8DhFXObhXVG3Wbzf9bSgFtp3aWJ5cwZMTGCmjMtT5j7QAo6lMq70ThzviZv+S
+         Pg7DOP27JksfrPFuelDK/6upnejTAKsVgZK6trWRKzvnAWLsELXfzq+WaeOqgufgW1w5
+         jIrMyYkY7/d1TqpH3cEh0l6s0zMeGKMqkNjxejjoDCNAvUr3xAbOKm/w3j9MwwxldHf4
+         Uw1A==
+X-Forwarded-Encrypted: i=1; AL+hErHOvDpnVo86R9G95/7SMAIHEXsg9F9npC5RhgK/UYO8MsTjJOVr1pa6ymMCN1HYVZlHb2xe8gTUR1c=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uGVrMCdC5F6doQ/uYfZgQR0w8qzGomEIqWha5PPNkKCVFU2hwZO
+	iEvtU3u1jm4x8Nt3Jw170O2VvWF6lnf2/LCA37/uZ1DHddIhxQ2oI/AczSTOO+XqsSV1bQors1F
+	dvORUmQ==
+X-Received: from pjua17.prod.google.com ([2002:a17:90a:cb91:b0:3b9:5ddf:638f])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3c4d:b0:3b9:5cdf:685c
+ with SMTP id 98e67ed59e1d1-3b970216292mr1630618a91.66.1797519453657; Thu, 17
+ Dec 2026 06:57:33 -0800 (PST)
+Date: Thu, 17 Dec 2026 06:57:32 -0800
+In-Reply-To: <672767b22275e8af5c61a689edf9551611f79ef4.camel@intel.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+References: <20260806233609.212337-1-seanjc@google.com> <20260806233609.212337-11-seanjc@google.com>
+ <17e4a8d3-a25e-4939-b3cc-9ac82bce9aa1@intel.com> <672767b22275e8af5c61a689edf9551611f79ef4.camel@intel.com>
+Message-ID: <ayP4XF2qiXDj3C1d@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v6 10/51] x86/tdx: Force TSC frequency with CPUID-based
+ info provided by the TDX-Module
+From: Sean Christopherson <seanjc@google.com>
+To: Rick P Edgecombe <rick.p.edgecombe@intel.com>
+Cc: "tglx@kernel.org" <tglx@kernel.org>, "longli@microsoft.com" <longli@microsoft.com>, 
+	"luto@kernel.org" <luto@kernel.org>, 
+	"alexey.makhalov@broadcom.com" <alexey.makhalov@broadcom.com>, Dave Hansen <dave.hansen@intel.com>, 
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>, 
+	"ajay.kaher@broadcom.com" <ajay.kaher@broadcom.com>, "jstultz@google.com" <jstultz@google.com>, 
+	Jan Kiszka <jan.kiszka@siemens.com>, "haiyangz@microsoft.com" <haiyangz@microsoft.com>, 
+	"kas@kernel.org" <kas@kernel.org>, "pbonzini@redhat.com" <pbonzini@redhat.com>, 
+	"kys@microsoft.com" <kys@microsoft.com>, Dexuan Cui <decui@microsoft.com>, 
+	"peterz@infradead.org" <peterz@infradead.org>, "wei.liu@kernel.org" <wei.liu@kernel.org>, 
+	"daniel.lezcano@kernel.org" <daniel.lezcano@kernel.org>, "jgross@suse.com" <jgross@suse.com>, 
+	"mlichvar@redhat.com" <mlichvar@redhat.com>, 
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>, Boris Ostrovsky <boris.ostrovsky@oracle.com>, 
+	"mhklinux@outlook.com" <mhklinux@outlook.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
+	"thomas.lendacky@amd.com" <thomas.lendacky@amd.com>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"bcm-kernel-feedback-list@broadcom.com" <bcm-kernel-feedback-list@broadcom.com>, 
+	"dwmw@amazon.co.uk" <dwmw@amazon.co.uk>, "tglx@linutronix.de" <tglx@linutronix.de>, 
+	"dwmw2@infradead.org" <dwmw2@infradead.org>, "nikunj@amd.com" <nikunj@amd.com>, 
+	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
+	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>, "vkuznets@redhat.com" <vkuznets@redhat.com>, 
+	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>, "sboyd@kernel.org" <sboyd@kernel.org>, 
+	"x86@kernel.org" <x86@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-4011c0/1797518127-58DC7CFC-1FC3E19D/0/0
+X-purgate-ID: tlsNG-ebf023/1797519455-C36C2B50-EE44ABCB/0/0
 X-purgate-type: clean
-X-purgate-size: 3384
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 5144
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Guests that panic on warnings can crash on a false WARN_ON() in
-gnttab_handle_deferred(). security-misc sets kernel.warn_limit=3D1 in
-Whonix and Kicksecure, and Whonix guests on Qubes OS crash in
-normal use when qrexec connections close [1]. Reports cover
-6.18.31, 6.18.40 and 7.3.9, and the code is the same in mainline.
+On Wed, Dec 16, 2026, Rick P Edgecombe wrote:
+> On Wed, 2026-12-16 at 11:08 -0800, Dave Hansen wrote:
+> > I'll also freely admit I'm resorting to bikeshedding because I don't
+> > deeply understand the claims in the changelog here. I need to spend som=
+e
+> > more quality time with it.
+>=20
+> Limiting to the first 10 patches, it seems the gap being addressed for TD=
+X is
+> that when no-kvmclock is *not* set, the host can make the guest's clock=
+=C2=A0run at a
+> constant wrong rate. If the guest is relying on kvmclock, then there are =
+of
+> course lots of ways to mess with the clock. But if the guest has kvmclock
+> configured, they should usually still be using a different clock. In whic=
+h case,
+> the host could theoretically lengthen timeouts on a constant basis for th=
+e whole
+> boot, etc for this other clock.
 
-Whonix guest trace (6.18.40):
+Or make time go backwards or jump forwards.  I'm guessing AI can come up wi=
+th a
+way to exploit that to compromise the guest.
 
-    Kernel panic - not syncing: kernel: system warned too often (kernel.war=
-n_limit is 1)
-    CPU: 0 UID: 0 PID: 3598744 Comm: qrexec-client-v Not tainted 6.18.40-1.=
-qubes.fc41.x86_64 #1 PREEMPT(full)
-    RIP: 0010:gnttab_handle_deferred+0x2f0/0x320
-    RAX: ffffffffffffffff RBX: 0000000000000246 RCX: 0000003704e8c000
-     call_timer_fn+0x2a/0x120
-     __run_timers+0x1ef/0x280
-     sysvec_xen_hvm_callback+0x71/0x90
-     </IRQ>
-    RIP: 0010:_raw_spin_unlock_irqrestore+0x1d/0x40
-     gnttab_add_deferred+0xfc/0x250
-     __del_gref+0x9c/0x100 [xen_gntalloc]
-     gntalloc_vma_close+0x6b/0xa0 [xen_gntalloc]
-     __x64_sys_munmap+0x1b/0x30
+> There are a few hardening guides that suggest setting no-kvmclock for TDX
+> guests. So, this patch wouldn't change anything under that scenario.=20
 
-The ud2 follows a test of deferred_count loaded into RAX, so the counter
-was -1. The timer interrupted spin_unlock_irqrestore() in
-gnttab_add_deferred().
+Expecting users to rely on hardening guidelines to workaround a blatant ker=
+nel
+flaw is all kinds of ridiculous.
 
-gnttab_add_deferred() adds the entry to deferred_list under
-gnttab_list_lock, but increments deferred_count only after dropping the
-lock. gnttab_handle_deferred() can run then on another CPU,
-or on the same CPU when spin_unlock_irqrestore() lets a pending timer
-interrupt in and the timer softirq runs on interrupt exit, as in the
-trace above. If the other domain has already unmapped the grant, the
-handler frees the new entry and decrements deferred_count before the
-caller increments it. When that empties the list, the handler finds the
-counter at -1 and the WARN_ON() fires. The counter came in with
-c04e9894846c ("xen: speed up grant-table reclaim").
+Disabling kvmclock also forces the guest to fall back to an emulated RTC fo=
+r wall
+time, which is fine since kvmclock's wall time is obviously coming from the=
+ same
+source, but it's still gross.
 
-Increment deferred_count in the same critical section that adds the
-entry, for example right after list_add_tail(), so the handler can't
-see an uncounted entry. I'm describing the fix in words because I can't
-give a Signed-off-by from a real person, and Stefano asked here on 15
-Dec for bug reports with a reproducer. Anyone may write the patch.
+> Sean, can you share anything more about what problems you have seen in pr=
+actice
+> with TDX guests? I'm imagining you would have encountered an issue from t=
+he KVM side.
 
-The race is rare in normal use. I ran a loop that kills a process while
-its gntalloc-shared vchan pages are still mapped by the other domain.
-An unmodified 7.3.9 guest ran it for 45 minutes without a warning.
-Whonix users see it after hours or days. To widen the window, I added a
-test-only udelay(20000) right after the spin_unlock_irqrestore() in
-gnttab_add_deferred().
+I haven't seen problems in practice with TDX, because we don't run a malici=
+ous
+hypervisor that mucks with kvmclock.
+=20
+The problems I *have* seen in practice, and others have seen and reported[1=
+][2][3],
+are that it's impossible to get Linux-as-a-guest to use TSC for all its clo=
+cks,
+with the right frequency, when running under KVM.
 
-On two guests, 10 minutes each, the loop then gave 21 warnings without
-the fix and none with the increment moved under the lock (48,246
-deferred grants). With kernel.warn_limit=3D1, the unfixed guest panicked
-with the reported message after 19 seconds. The fixed one ran the full
-10 minutes. Scripts, full logs and build details for the test
-kernels: https://github.com/faycalbaklouti/qubes-os-security-lab/blob/bcc7b=
-4564f018ac9d596589d78fcb86ad3fe9743/proofs/QubesOS__qubes-linux-kernel__gnt=
-tab-deferred-count/README.md
+The biggest issue is that even if the TSC is enumerated as constant and non=
+stop,
+the kernel still treats it as potentially unreliable, and so sets up a watc=
+hdog
+on the TSC.  That backfires spectacularly because the watchdog is orders of
+magnitude *less* reliable than the TSC, and so the kernel ends up marking t=
+he
+TSC as unreliable and uses a less reliable clocksource.
 
-[1] https://forum.qubes-os.org/t/disp-vm-random-shutdown/42310
+That causes problems to various degrees, and can even be fatal for all inte=
+nts
+and purposes.  E.g. falling back to a poor clocksource can break TrueTime[4=
+] and
+render the VM useless.
 
-Written with AI assistance (Claude Opus 5.5 found the race, ran the tests a=
-nd wrote this report, GPT 6.3 Astra reviewed the analysis, the fix and the =
-text, and nothing was checked by hand).
+That's addressed by:
 
+  x86/kvm: Mark TSC as reliable when it's constant and nonstop
+ =20
+  Mark the TSC as reliable if the hypervisor (KVM) has enumerated the TSC
+  as constant and nonstop.  Like most (all?) virtualization setups, any
+  secondary clocksource that's used as a watchdog is guaranteed to be less
+  reliable than a constant, nonstop TSC, as all clocksources the kernel use=
+s
+  as a watchdog are all but guaranteed to be emulated when running as a KVM
+  guest.  I.e. any observed discrepancies between the TSC and watchdog will
+  be due to jitter in the watchdog.
+ =20
+  This is especially true for KVM, as the watchdog clocksource is usually
+  emulated in host userspace, i.e. reading the clock incurs a roundtrip
+  cost of thousands of cycles.
+ =20
+  Marking the TSC reliable addresses a flaw where the TSC will occasionally
+  be marked unstable if the host is under moderate/heavy load.
+
+As for explicit problems with kvmclock, if kvmclock is enabled, the guest u=
+ses
+it for sched_clock with no way to force a switch to TSC.
+
+Running with no-kvmclock to try to force using TSC for sched_clock ends up =
+being
+a net *negative* because then the kernel stops using kvm_get_tsc_khz() to g=
+et
+the TSC frequency, which runs smack dab into the same problem as the watchd=
+og.
+The kernel ends up using a timekeeping source that is significantly less ac=
+curate
+than the TSC to try and guess the frequency of the TSC.
+
+Even worse, if the VM is a PV/micro VM (or maybe even just a modern VM?), a=
+nd
+the VMM advertised HW_REDUCED_ACPI, then the VM won't have an HPET or PIT, =
+and
+so has to fall back to the ACPI PM timer to guesstimate the TSC frequency.
+
+But wait, there's more.  If calibration fails (because the ACPI PM timer is=
+ a
+terrible source of "truth"),
+
+  [    0.000000] tsc: Unable to calibrate against PIT
+  [    0.000000] tsc: HPET/PMTIMER calibration failed
+  [    0.000000] tsc: Marking TSC unstable due to could not calculate TSC k=
+hz
+
+then the guest won't even boot because calibrate_delay_converge() ends up
+spinning forever on jiffies with no legacy timer tick.
+
+And even when the stars align and the kernel manages to calibrate the TSC
+from the PM timer, the calibration is often poor and again breaks TrueTime.
+
+[1] https://lore.kernel.org/all/al_J8wAVEpZlns2X@google.com
+[2] https://lore.kernel.org/all/asTzx4qJ0QbPfbdy@google.com
+[3] https://lore.kernel.org/all/axrJ1cqPON3l743y@seanjc-mac.roam.internal
+[4] https://docs.cloud.google.com/spanner/docs/true-time-external-consisten=
+cy
 
