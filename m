@@ -2,52 +2,54 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BD4606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:10:26 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1537656.1717090 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D011E606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 16:10:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qEt6Gw+h;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qEt6Gw+h
+Received: from list by lists.xenproject.org with outflank-mailman.1537655.1717082 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeE3b-00040G-Bt; Thu, 17 Dec 2026 16:10:15 +0000
+	id 1xeE3X-0003nT-60; Thu, 17 Dec 2026 16:10:11 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1537656.1717090; Thu, 17 Dec 2026 16:10:15 +0000
+Received: by outflank-mailman (output) from mailman id 1537655.1717082; Thu, 17 Dec 2026 16:10:11 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeE3b-000403-8b; Thu, 17 Dec 2026 16:10:15 +0000
-Received: by outflank-mailman (input) for mailman id 1537656;
- Thu, 17 Dec 2026 16:10:14 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xeE3X-0003nL-1s; Thu, 17 Dec 2026 16:10:11 +0000
+Received: by outflank-mailman (input) for mailman id 1537655;
+ Thu, 17 Dec 2026 16:10:09 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jgross@suse.com>) id 1xeE3a-0003zn-EJ
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 16:10:14 +0000
+ (envelope-from <jgross@suse.com>) id 1xeE3V-0003n6-IZ
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 16:10:09 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeE3Z-0082f5-RX
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 17:10:13 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xeE3U-005j9U-Li
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 17:10:08 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jgross@suse.com>)
- id 6b240956-2eae-0a2a0a5409dd-0a2a450c9620-44
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 17:10:13 +0100
+ id 6b24095b-bab6-0a2a0a5309dd-0a2a4504b38c-20
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 17:10:08 +0100
 Received: from [195.135.223.131] (helo=smtp-out2.suse.de)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jgross@suse.com>)
- id 6b240965-f479-0a2a450c0019-c387df83a364-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 17:10:13 +0100
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
- [IPv6:2a07:de40:b281:104:10:150:64:97])
+ id 6b240960-b57f-0a2a45040019-c387df83a222-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 17:10:08 +0100
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 8DE3E1F793;
- Thu, 17 Dec 2026 16:10:13 +0000 (UTC)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 25CC61F76C;
+ Thu, 17 Dec 2026 16:10:08 +0000 (UTC)
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6682013408;
- Thu, 17 Dec 2026 16:10:13 +0000 (UTC)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AD29713408;
+ Thu, 17 Dec 2026 16:10:07 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id dGpiFWUJJGtOBAAAD6G6ig
- (envelope-from <jgross@suse.com>); Thu, 17 Dec 2026 16:10:13 +0000
+ by imap1.dmz-prg2.suse.org with ESMTPSA id CCKbJF8JJGtGBAAAD6G6ig
+ (envelope-from <jgross@suse.com>); Thu, 17 Dec 2026 16:10:07 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -56,96 +58,99 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; none
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Transfer-Encoding"; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Transfer-Encoding"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797523808; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=omp40A3UvuGdYpwH8r/w+oaKwpVqZHJf5qBU169A25M=;
+	b=qEt6Gw+hhGGUhiV0iZymOfX9X7G1w5T+HdSKiH3GSRJUU68aT6UrexsHJHy4gmGpWEUH+N
+	dODXwHb9YlPkaITCvqO2RweIatc+qKq0EuWEVmwZzekvXydJVPdQKUFaixEZTK5rMikVpb
+	WCZSQMP0JFXXF/bJNm+dlsV9mnkDqxs=
 Authentication-Results: smtp-out2.suse.de;
 	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797523808; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=omp40A3UvuGdYpwH8r/w+oaKwpVqZHJf5qBU169A25M=;
+	b=qEt6Gw+hhGGUhiV0iZymOfX9X7G1w5T+HdSKiH3GSRJUU68aT6UrexsHJHy4gmGpWEUH+N
+	dODXwHb9YlPkaITCvqO2RweIatc+qKq0EuWEVmwZzekvXydJVPdQKUFaixEZTK5rMikVpb
+	WCZSQMP0JFXXF/bJNm+dlsV9mnkDqxs=
 From: Juergen Gross <jgross@suse.com>
 To: xen-devel@lists.xenproject.org
 Cc: Juergen Gross <jgross@suse.com>,
-	Anthony PERARD <anthony.perard@vates.tech>
-Subject: [PATCH 1/3] tools/configure: make "--with-system-qemu" the default
-Date: Thu, 17 Dec 2026 17:10:03 +0100
-Message-ID: <20261217161005.2181458-2-jgross@suse.com>
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Jan Beulich <jan@xenproject.org>,
+	Julien Grall <julien@xen.org>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Oleksii Kurochko <oleksii.kurochko@gmail.com>,
+	Community Manager <community.manager@xenproject.org>
+Subject: [PATCH 0/3] No longer build qemu per default
+Date: Thu, 17 Dec 2026 17:10:02 +0100
+Message-ID: <20261217161005.2181458-1-jgross@suse.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217161005.2181458-1-jgross@suse.com>
-References: <20261217161005.2181458-1-jgross@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Spam-Score: -4.00
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[]
-X-Rspamd-Queue-Id: 8DE3E1F793
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
+X-Spam-Score: -10.30
+X-Spamd-Result: default: False [-10.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_CC(0.00)[suse.com,vates.tech,citrix.com,amd.com,xenproject.org,xen.org,kernel.org,gmail.com];
+	RCVD_COUNT_TWO(0.00)[2];
+	TAGGED_RCPT(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
 X-Spam-Level: 
-X-purgate-ID: tlsNG-d25034/1797523813-772D8A5B-5213248A/0/0
+X-purgate-ID: tlsNG-ebf023/1797523808-C34C3B50-6501E2D7/35/110847
 X-purgate-type: clean
-X-purgate-size: 1401
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-purgate-size: 712
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instead of having the default to build qemu when building Xen, use the
-system's qemu per default.
+Instead of building qemu when building Xen, use the system's qemu
+per default.
 
-Signed-off-by: Juergen Gross <jgross@suse.com>
----
+This resolves a security support problem, as otherwise we would be
+required to continuously update our qemu version to fix eventual
+security issues.
+
+Building qemu together with Xen is still possible, bit this is not
+security supported.
+
+Juergen Gross (3):
+  tools/configure: make "--with-system-qemu" the default
+  SUPPORT.md: clarify qemu support status
+  CHANGELOG.md: default of building qemu has changed
+
+ CHANGELOG.md       |  2 ++
+ SUPPORT.md         |  7 +++++++
  tools/configure    | 10 +++-------
  tools/configure.ac | 10 +++-------
- 2 files changed, 6 insertions(+), 14 deletions(-)
+ 4 files changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/tools/configure b/tools/configure
-index cd989925ed..c7233fa5a1 100755
---- a/tools/configure
-+++ b/tools/configure
-@@ -5191,13 +5191,9 @@ then :
- 
- else $as_nop
- 
--    case "$host_cpu" in
--        i[3456]86|x86_64)
--           qemu_xen=y;;
--        arm*|aarch64)
--           qemu_xen=y;;
--        *) qemu_xen=n;;
--    esac
-+    qemu_xen=n
-+    qemu_xen_path="qemu-system-i386"
-+    qemu_xen_systemd="/usr/bin/env $qemu_xen_path"
- 
- fi
- 
-diff --git a/tools/configure.ac b/tools/configure.ac
-index 74b9f56025..8bc02f2ea3 100644
---- a/tools/configure.ac
-+++ b/tools/configure.ac
-@@ -191,13 +191,9 @@ AC_ARG_WITH([system-qemu],
-             qemu_xen_systemd="$qemu_xen_path" ;;
-     esac
- ],[
--    case "$host_cpu" in
--        i[[3456]]86|x86_64)
--           qemu_xen=y;;
--        arm*|aarch64)
--           qemu_xen=y;;
--        *) qemu_xen=n;;
--    esac
-+    qemu_xen=n
-+    qemu_xen_path="qemu-system-i386"
-+    qemu_xen_systemd="/usr/bin/env $qemu_xen_path"
- ])
- AS_IF([test "x$qemu_xen" = "xy"], [
-     qemu_xen_path="$LIBEXEC_BIN/qemu-system-i386"
 -- 
 2.56.1
 
