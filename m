@@ -2,46 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12638606A31D
-	for <xen-devel@archiver.kernel.org>; Wed, 16 Dec 2026 23:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EB0606A324
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 00:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceJ0K566
-Received: from list by lists.xenproject.org with outflank-mailman.1535532.1716278 (Exim 4.92)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=cD6wiXQG
+Received: from list by lists.xenproject.org with outflank-mailman.1535557.1716287 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdymq-0000KU-L8; Wed, 16 Dec 2026 23:51:56 +0000
+	id 1xdz9D-0005Ym-A8; Thu, 17 Dec 2026 00:15:03 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1535532.1716278; Wed, 16 Dec 2026 23:51:56 +0000
+Received: by outflank-mailman (output) from mailman id 1535557.1716287; Thu, 17 Dec 2026 00:15:03 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdymq-0000KK-I4; Wed, 16 Dec 2026 23:51:56 +0000
-Received: by outflank-mailman (input) for mailman id 1535532;
- Wed, 16 Dec 2026 23:51:55 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gabi.qs.mail@gmail.com>) id 1xdymo-00009y-Sv
- for xen-devel@lists.xenproject.org; Wed, 16 Dec 2026 23:51:55 +0000
+	id 1xdz9D-0005Ye-75; Thu, 17 Dec 2026 00:15:03 +0000
+Received: by outflank-mailman (input) for mailman id 1535557;
+ Thu, 17 Dec 2026 00:15:01 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 1xdz9A-0005YY-Cs
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:15:01 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdymo-006ZG8-9t
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:51:54 +0100
-Received: from [10.42.69.8] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b23241a-8faa-0a2a0a5109dd-0a2a4508dd1c-0
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 00:51:54 +0100
-Received: from [209.85.128.43] (helo=mail-wm1-f43.google.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b23241a-f659-0a2a45080019-d155802bedfe-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 00:51:54 +0100
-Received: by mail-wm1-f43.google.com with SMTP id
- 5b1f17b1804b1-4bc2532ec42so1854755e9.1
- for <xen-devel@lists.xenproject.org>; Wed, 16 Dec 2026 15:51:54 -0800 (PST)
-Received: from ws-fedora.tail006fee.ts.net (cm-93-156-217-168.telecable.es.
- [93.156.217.168]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfcacd4sm138484785e9.9.2026.12.16.15.51.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 15:51:53 -0800 (PST)
+ id 1xdz99-004E6D-Pw
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 01:14:59 +0100
+Received: from [10.42.69.5] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 6b23297c-2eae-0a2a0a5409dd-0a2a45059bf8-4
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:14:58 +0100
+Received: from [90.155.50.34] (helo=casper.infradead.org)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
+ id 6b232981-4cb1-0a2a45050019-5a9b32229efa-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:14:58 +0100
+Received: from [2001:8b0:10b:1:a6c2:35d7:7e48:b4f0]
+ (helo=u09cd745991455d.ant.amazon.com)
+ by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+ id 1xdz8x-0000000CMmb-2Spb; Thu, 17 Dec 2026 00:14:47 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,223 +48,195 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797465114; x=1798069914; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tJ2oyIT2wlgiQaqHxjYZPwrgCz58c4w6mHk4+MQ2Oow=;
-        b=ceJ0K56639EEHrFmTydLZsXLlq+NLfG7fJHQ2GWjGK1T1PMGPDekDuvAHqy6cIXHcw
-         c10ZLtA5j9nPyvT7YW/+M1vfMoM4QIL1unAZ5aPNj/CSm+mu7WBFA389TekLHrGON/19
-         r9+KMjOxO4qHxcPi275ZrCYzMAh3KD/UkCXmN191O1ZfnlrOQhL1l+sRiBKw0r9uoEbZ
-         8ss8ljkwH6+v+1ktms8GeX4r9ov35CrpP6lPrGNG6woONGqsUWQG1xUs06JF7i6lmWOk
-         wjbekR2veG25Ci9+tX1/SEAJiMod3p0wV0nQC41bOOINb7QBoXj2l70OdfviISvRVTxu
-         5yxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797465114; x=1798069914;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tJ2oyIT2wlgiQaqHxjYZPwrgCz58c4w6mHk4+MQ2Oow=;
-        b=JAWvFjWV/RolPv7wCiX2LB2zrJ1ukVoNeCkWjLimc9EgEUcP1I6Z5MqbWUISz98N3j
-         rzMOU4mYMpxyOewHsOxjvFKolF3qRElxyKOtMrjWES9L5Wjf6xc09efqGXvaEzuHu4S5
-         HIJRnTxKBUtvk0oVMzs5YyYXnAU0HEggpb7i4SMmoYdveyTzb4vo4dN797CS2sAzScnG
-         VkXDxbc2+Yxywy7aJZ0gQnyPbss/WefolpvTBic4WihaduMBayaXnV2rEdhsvNAhG87B
-         +BJME4w7GIrOUhX/qSADtezv/A3N9umL3ORBSBsVKGWMPiX6sIBXLcGA38PLeYe685sB
-         79ww==
-X-Gm-Message-State: AB4q+uGyFtRvNsadiIgaxX8xdABRXSngOSQTJKv3TjfDiYXt31JPjAeD
-	HEy8LKsjhs6FpHaNTzof+Dr1TbzZUYj9oBZc8IQ8PNKZ8igTMZdY2FdTSLTRJLhr
-X-Gm-Gg: AZFdTZeyrlDjFsrdeUdZwmHUn1P7MXULkPI58LoDe0OyBfzvl8/jGHcQmkOz6iy/CyC
-	LCJQh+ECMXCFIdM2+qaFFGax7cpQIReMtH/3QqFFYatMVODoK0Q7/GgKUv1vBhSM4IcWNPL34ZS
-	8WFsKDGvHbaKFFbM6fVl8ADBhBcjBPkTuI2WOTlCo67wPLzXd1OUTbiv+um3/qenMoqxb5+Gd3k
-	CRmYD3apZNVgcwYLTEJoRq+6HP5/IrzqfeWvo65dIA+sBlZ6yBfr0cRxW7biVjun+cLuDwQrJ1S
-	j2pcAsVtEBtAloJZ3p4srek6VcWuS3v28heZT9PQzKvr+p1lVhP1P4KfAjhzQxJiETgRVtEK6/C
-	SY8frq44WWCe21YOmIAqlzrrUG4GGrxWwD9xvw9TwZqzbWazHC1qcfBeONa9bguomBnThOsdwCN
-	TOo0wVOem38nIKvIkRIpg63d0FW0Bvpo4b8UUJYBTCvAZe2O1BsXxNzV5F2N1abMwQeWE+EPR1i
-	WhyFVgTxiRN9Dwm9DJpBpTOpFb4qlTTXj1CaEkC33eFYJPfkcCXPeDYJdVI1thwnWpM4y0eEgYY
-	VlPWFC2VXC+DOthDfnaCdjoEU/0LlVUBO1DUonP9SgT+aprwiPTL2dERP/FYCvgVkaGO4voQ8W8
-	DIbDi4Dcy91tzxGENNT+zVFqRBr0CEzA=
-X-Received: by 2002:a05:600c:4f0e:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bd9e0df5a9mr1176485e9.31.1797465113673;
-        Wed, 16 Dec 2026 15:51:53 -0800 (PST)
-From: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>
-To: xen-devel@lists.xenproject.org
-Cc: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Julien Grall <julien@xen.org>,
-	Bertrand Marquis <bertrand.marquis@arm.com>,
-	Michal Orzel <michal.orzel@amd.com>,
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: [PATCH 2/2] xen/arm: vtimer: avoid updating the phys_timer line on every trap
-Date: Thu, 17 Dec 2026 00:50:54 +0100
-Message-ID: <20261216235054.99881-3-gabi.qs.mail@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216235054.99881-1-gabi.qs.mail@gmail.com>
-References: <20261216235054.99881-1-gabi.qs.mail@gmail.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=casper.20170209 header.d=infradead.org header.i="@infradead.org" header.h="MIME-Version:Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Dw5fBN0qVerC9KGurrp3HNFo7LgAxlqBt9flBRpjjmg=; b=cD6wiXQG5rtaY/1TSeXez+2+5u
+	6NcFdEOg3ldjVtTxvseNHJhHHS1Dw5Wuf10ogFkZZuZ1Lt8CxdMv/SYlBKdrNqrwURNCKO3t052XK
+	JWYT7n+51y/fBDJBPrz69FKHrYpGSQSBElqoD10lSb2kc9ScFBU7ayfG+Neu8P92iJXOk74FsGav/
+	JwdYm8Fn6kUgZialf/0u01pzYfuVPTYbjBucEVYCkof1F1dcusdmOZn9Vm4drUnFlASMaWUvv34xx
+	ER+Vv4fyy7WT7ajSV2moq/XvCzU+xCE0drat+pRsrB8bYT/CM0dTsiFkKPX9niMZprNdUDMY8pE4N
+	YmHS5Aog==;
+Message-ID: <b863c2bc20cf34373d44c3c2e1e6b54fdb2a3de8.camel@infradead.org>
+Subject: Re: [PATCH v6 16/51] x86/tsc: Rename
+ pit_hpet_ptimer_calibrate_cpu() => native_calibrate_cpu_late()
+From: David Woodhouse <dwmw2@infradead.org>
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>,  Rick Edgecombe <rick.p.edgecombe@intel.com>, Paolo
+ Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan"	 <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu	 <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li	 <longli@microsoft.com>, Ajay
+ Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov	
+ <alexey.makhalov@broadcom.com>, Jan Kiszka <jan.kiszka@siemens.com>, Dave
+ Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra	 <peterz@infradead.org>, Juergen Gross <jgross@suse.com>,
+ Daniel Lezcano	 <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, John Stultz	 <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>, Broadcom internal kernel review
+ list <bcm-kernel-feedback-list@broadcom.com>, Boris Ostrovsky
+ <boris.ostrovsky@oracle.com>,  Stephen Boyd <sboyd@kernel.org>, Miroslav
+ Lichvar <mlichvar@redhat.com>, x86@kernel.org, 	linux-coco@lists.linux.dev,
+ kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, Tom
+ Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ Thomas Gleixner	 <tglx@linutronix.de>
+Date: Thu, 17 Dec 2026 00:14:45 +0000
+In-Reply-To: <20260806233609.212337-17-seanjc@google.com>
+References: <20260806233609.212337-1-seanjc@google.com>
+	 <20260806233609.212337-17-seanjc@google.com>
+Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
+	boundary="=-d4Ge+hNrAr1yh7BlOM2o"
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-c1860d/1797465114-CD74B87B-17293A02/0/0
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+X-purgate-ID: tlsNG-c201ff/1797466498-F60AA2A1-313690DE/0/0
 X-purgate-type: clean
-X-purgate-size: 5528
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 9262
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vtimer_update_irqs() is called on every trap to update the line level
-of the phys_timer IRQ. This forces the IRQ lookup, its irq_lock and the
-injection check on every trap, even if the trap is unrelated to the
-phys_timer, adding overhead.
 
-The phys_timer is emulated, so its state only changes when the guest
-writes a CNTP_* register, which always traps, or when
-phys_timer_expired() fires, which already calls vgic_inject_irq().
+--=-d4Ge+hNrAr1yh7BlOM2o
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add phys_timer_update_irq() and call it from the CNTP_* write handlers.
-Remove vtimer_update_irqs(), which is now empty. The old vGIC never
-updated this line, so phys_timer_update_irq() is DCE'd without
-CONFIG_NEW_VGIC.
+On Thu, 2026-08-06 at 16:35 -0700, Sean Christopherson wrote:
+> Rename the late CPU calibration routine so that its relationship to the
+> early routine is more obvious and intuitive.
+>=20
+> No functional change intended.
+>=20
+> Signed-off-by: Sean Christopherson <seanjc@google.com>
 
-Signed-off-by: Gabriel Quintáns Souto <gabi.qs.mail@gmail.com>
----
- xen/arch/arm/include/asm/vtimer.h |  1 -
- xen/arch/arm/traps.c              |  1 -
- xen/arch/arm/vtimer.c             | 63 ++++++++++++++-----------------
- 3 files changed, 28 insertions(+), 37 deletions(-)
+Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
 
-diff --git a/xen/arch/arm/include/asm/vtimer.h b/xen/arch/arm/include/asm/vtimer.h
-index 6bbfcf4e69..7051c193a0 100644
---- a/xen/arch/arm/include/asm/vtimer.h
-+++ b/xen/arch/arm/include/asm/vtimer.h
-@@ -26,7 +26,6 @@ extern bool vtimer_emulate(struct cpu_user_regs *regs, union hsr hsr);
- extern void virt_timer_save(struct vcpu *v);
- extern void virt_timer_restore(struct vcpu *v);
- extern void vcpu_timer_destroy(struct vcpu *v);
--void vtimer_update_irqs(struct vcpu *v);
- 
- #endif
- 
-diff --git a/xen/arch/arm/traps.c b/xen/arch/arm/traps.c
-index 2c34c6f9db..6842720712 100644
---- a/xen/arch/arm/traps.c
-+++ b/xen/arch/arm/traps.c
-@@ -2026,7 +2026,6 @@ void asmlinkage enter_hypervisor_from_guest(void)
-      * TODO: Investigate whether this is necessary to do on every
-      * trap and how it can be optimised.
-      */
--    vtimer_update_irqs(v);
-     vcpu_update_evtchn_irq(v);
- #endif
- 
-diff --git a/xen/arch/arm/vtimer.c b/xen/arch/arm/vtimer.c
-index e8ebe86a4f..aef5c5b5a9 100644
---- a/xen/arch/arm/vtimer.c
-+++ b/xen/arch/arm/vtimer.c
-@@ -167,6 +167,28 @@ void virt_timer_restore(struct vcpu *v)
-     WRITE_SYSREG(v->arch.virt_timer.ctl, CNTV_CTL_EL0);
- }
- 
-+/**
-+ * phys_timer_update_irq() - Refresh the physical timer virtual line level
-+ * @v: The vCPU owning the physical timer.
-+ *
-+ * The level only exists in the emulated timer. If the guest writes a CNTP_*
-+ * register, the virtual line has to be updated, and the IRQ queued if it
-+ * goes high.
-+ */
-+static void phys_timer_update_irq(struct vcpu *v)
-+{
-+    register_t ptimer_ctl = v->arch.phys_timer.ctl;
-+
-+    if ( !IS_ENABLED(CONFIG_NEW_VGIC) )
-+        return;
-+
-+    /* Filter for the three bits that determine the status of the timer */
-+    ptimer_ctl &= (CNTx_CTL_ENABLE | CNTx_CTL_PENDING | CNTx_CTL_MASK);
-+
-+    vgic_inject_irq(v->domain, v, v->arch.phys_timer.irq,
-+                    ptimer_ctl == (CNTx_CTL_ENABLE | CNTx_CTL_PENDING));
-+}
-+
- static bool vtimer_cntp_ctl(struct cpu_user_regs *regs, register_t *r,
-                             bool read)
- {
-@@ -199,6 +221,8 @@ static bool vtimer_cntp_ctl(struct cpu_user_regs *regs, register_t *r,
-         }
-         else
-             stop_timer(&v->arch.phys_timer.timer);
-+
-+        phys_timer_update_irq(v);
-     }
-     return true;
- }
-@@ -233,6 +257,8 @@ static bool vtimer_cntp_tval(struct cpu_user_regs *regs, register_t *r,
-                       ? ticks_to_ns(v->arch.phys_timer.cval - boot_count) : 0;
-             set_timer(&v->arch.phys_timer.timer, expires);
-         }
-+
-+        phys_timer_update_irq(v);
-     }
-     return true;
- }
-@@ -264,6 +290,8 @@ static bool vtimer_cntp_cval(struct cpu_user_regs *regs, uint64_t *r,
-                       ? ticks_to_ns(v->arch.phys_timer.cval - boot_count) : 0;
-             set_timer(&v->arch.phys_timer.timer, expires);
-         }
-+
-+        phys_timer_update_irq(v);
-     }
-     return true;
- }
-@@ -352,41 +380,6 @@ bool vtimer_emulate(struct cpu_user_regs *regs, union hsr hsr)
-     }
- }
- 
--static void vtimer_update_irq(struct vcpu *v, struct vtimer *vtimer,
--                              register_t vtimer_ctl)
--{
--    bool level;
--
--    /* Filter for the three bits that determine the status of the timer */
--    vtimer_ctl &= (CNTx_CTL_ENABLE | CNTx_CTL_PENDING | CNTx_CTL_MASK);
--
--    /* The level is high if the timer is pending and enabled, but not masked. */
--    level = (vtimer_ctl == (CNTx_CTL_ENABLE | CNTx_CTL_PENDING));
--
--    /*
--     * This is mostly here to *lower* the virtual interrupt line if the timer
--     * is no longer pending.
--     * We would have injected an IRQ already via SOFTIRQ when the timer expired.
--     * Doing it here again is basically a NOP if the line was already high.
--     */
--    vgic_inject_irq(v->domain, v, vtimer->irq, level);
--}
--
--/**
-- * vtimer_update_irqs() - update the virtual timers' IRQ lines after a guest run
-- * @vcpu: The VCPU to sync the timer state
-- *
-- * After returning from a guest, update the state of the timers' virtual
-- * interrupt lines, to model the level triggered interrupts correctly.
-- * If the guest has handled a timer interrupt, the virtual interrupt line
-- * needs to be lowered explicitly. vgic_inject_irq() takes care of that.
-- */
--void vtimer_update_irqs(struct vcpu *v)
--{
--    /* For the physical timer we rely on our emulated state. */
--    vtimer_update_irq(v, &v->arch.phys_timer, v->arch.phys_timer.ctl);
--}
--
- /*
-  * Local variables:
-  * mode: C
--- 
-2.56.1
+Although I had already done so in
+https://lore.kernel.org/all/429f149dac50e96c175669e13faa258dd05efcd3.camel@=
+infradead.org/
 
+--=-d4Ge+hNrAr1yh7BlOM2o
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
+ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
+AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
+BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
+MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
+AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
+DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
+q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
+S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
+Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
+72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
+CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
+mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
+h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
+CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
+GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
+v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
+MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
+CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
+b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
+Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
+A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
+vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
+0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
+jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
+FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
+HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
+IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
+MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
+MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
+sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
+tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
+EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
+6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
+ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
+bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
+Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
+02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
+sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
+ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
+JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
+LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
+LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
+hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
+SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
+c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
+RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
+AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
+EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
+ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
++3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
++icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
+McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
+LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
+nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
+gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
+Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
+CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
+QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
+Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
+SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
+YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
+kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
+pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
+v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
+vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
+PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
+REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
+lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
+aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
+D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
+bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
+MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
+oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
+TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
+bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
+BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
+MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
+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
+8hOnUJFN7DaHCcasZ4uUdRIAAAAAAAA=
+
+
+--=-d4Ge+hNrAr1yh7BlOM2o--
 
