@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18E1606A323
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:52:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EBFD606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 19:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bnJlsvrF
-Received: from list by lists.xenproject.org with outflank-mailman.1538065.1717234 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UmgExhqA
+Received: from list by lists.xenproject.org with outflank-mailman.1538071.1717244 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeHVq-00022Z-Tg; Thu, 17 Dec 2026 19:51:38 +0000
+	id 1xeHYz-0002xS-AR; Thu, 17 Dec 2026 19:54:53 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1538065.1717234; Thu, 17 Dec 2026 19:51:38 +0000
+Received: by outflank-mailman (output) from mailman id 1538071.1717244; Thu, 17 Dec 2026 19:54:53 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeHVq-00022S-Qp; Thu, 17 Dec 2026 19:51:38 +0000
-Received: by outflank-mailman (input) for mailman id 1538065;
- Thu, 17 Dec 2026 19:51:37 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xeHYz-0002xL-6w; Thu, 17 Dec 2026 19:54:53 +0000
+Received: by outflank-mailman (input) for mailman id 1538071;
+ Thu, 17 Dec 2026 19:54:51 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jgross@suse.com>) id 1xeHVp-00022M-5e
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 19:51:37 +0000
+ (envelope-from <Roger.Pau@amd.com>) id 1xeHYx-0002wl-Iv
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 19:54:51 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeHVo-00A45S-Et
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 20:51:36 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xeHYw-00CNfJ-Ry
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 20:54:50 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jgross@suse.com>)
- id 6b243d36-8faa-0a2a0a5109dd-0a2a450ca528-14
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:51:36 +0100
-Received: from [209.85.218.52] (helo=mail-ej1-f52.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jgross@suse.com>)
- id 6b243d48-f479-0a2a450c0019-d155da34e54a-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:51:36 +0100
-Received: by mail-ej1-f52.google.com with SMTP id
- a640c23a62f3a-c566eb60272so203173166b.1
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 11:51:36 -0800 (PST)
-Received: from ?IPV6:2a00:12d0:afa3:c01:92cc:e257:77ba:97a1?
- (2a00-12d0-afa3-c01-92cc-e257-77ba-97a1.ip.tng.de.
- [2a00:12d0:afa3:c01:92cc:e257:77ba:97a1])
- by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5670ecf3ccsm206200366b.56.2026.12.17.11.51.35
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 17 Dec 2026 11:51:35 -0800 (PST)
+ (envelope-from <Roger.Pau@amd.com>)
+ id 6b243df4-bab6-0a2a0a5309dd-0a2a45088790-20
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:54:50 +0100
+Received: from [52.101.52.21]
+ (helo=BL2PR02CU003.outbound.protection.outlook.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Roger.Pau@amd.com>)
+ id 6b243e09-f659-0a2a45080019-346534153cf1-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 20:54:50 +0100
+Received: from SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13) by LV0PR12MB307006.namprd12.prod.outlook.com
+ (2603:10b6:408:3b8::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 19:54:47 +0000
+Received: from SAWPR12MB999315.namprd12.prod.outlook.com
+ ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
+ ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 19:54:47 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,203 +52,217 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=suse.com header.i="@suse.com" header.h="Content-Type:In-Reply-To:Autocrypt:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797537096; x=1798141896; darn=lists.xenproject.org;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/qXl5aWp3cCZbKZ0iLSsei1Frua8K0IQXEhDwUzMr+g=;
-        b=bnJlsvrFU2GbHZvo1a9OGHkDMWqSguQQmv0wc+kcWXlF7pjoaEJOisZuQLtWGrh5av
-         7zh8sZ1V5aslGJzfUgW+SsJtTFCM9RYoYEZEg3wqRSf15gywaoh0/5BguLiKw21CI4JR
-         f9nasm8AYzvtr0Tt6lCoMzpHMoN9qk0SUuF6tKU37zUvqZgnWVeYx1deg6FFVG2ddI5w
-         oRyGZBoSgqKQYhB49izil8MF+TBRruf+Q7AomAmNP779LlxdqXnzn6Ct34Q4FF4lUyRj
-         g3160r2bCkkLGqe6Mv8eIIiDtTahfP6mP76hz3Ya/ZFgUdNhUr+n9p0l5V/m2wMAmPlH
-         FNYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797537096; x=1798141896;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/qXl5aWp3cCZbKZ0iLSsei1Frua8K0IQXEhDwUzMr+g=;
-        b=cEsArRX/fO786jxg/Fa7tQ+9VOKVD/+RhFPzxVbj5k31MeEpqpTkHLl8uuvklZvyGV
-         ozkkXP5AzcTndPQLN/84dZXMP5tRfvN6FG4iNbEzbm7zQx8XZ4piLzWrBasDmmhiw1aR
-         4x5AphUSgxaeMzklkoQ6hPRYKC7CxIYbhLVELNvSidrKsmoX4GdNUF0phokCQm8E446J
-         6sJumrqacPifQzniZ7PBH6vwP+BlZOGPi2a8gvQyW4ETxH1nqmJkr/YAtgVA4/8kRYZl
-         hcMK8pORA31iVgwlK5czLO2PWzFrMrRJxkSZTKiriOgEw+QD+J8VEBEZ5PnMfKBxPUFx
-         YPOg==
-X-Forwarded-Encrypted: i=1; AL+hErFpUyJwtoTB+l48FZoArNMiaLvWunBBrlRmZvJRRACV0FoFtAvIl6G/i+Is9TUBIhLRSfn5rrkfqSY=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uG2uotGdvKSQkvfyWM05dVsCctOuEWedLT7e5gXp1dWUMDMYhpw
-	blk6ncWeEzdJ74OmGO22krn3KPZGTauRC+L/LJXW7mnsJXK2ip3dqezvsUttHwhbSJ7/D4+UAYC
-	F/vbL/iE=
-X-Gm-Gg: AZFdTZeJ7JBCWZioXuKwzvGBHf52laMKj26E0ZD1xWkq1g2OQRCK1V4g2QRoO5JVv7v
-	4Ma/H8K3OXzKdTh7yzcX61YPbkk/lM6hEAor8UlbKNNlJhJTdOfq0tymwvTGcF45yhL7QEA41wq
-	xoaQZwGxUWrw9JFfCxn/omnmEur6ODYbq4bRhWZoJcZrAyvqNW1XLIM8YLb+p6Xcb0JASOtGvr+
-	7cmPTXjJTKwj0G5EbxyhP1LDmWS6Nx8FeIpXVZd238ELbqrW30O387H5RtWRzdKAEnN7QKTpx/U
-	WFkYf2KcfWWIN6LNTurCoNjcoFcBUYrGV/nZfsxnty3c9Df+fpr5Tvrh/MtQia3EzNuvxUvLrGl
-	rEaCl7HqFndZweRRiQVEd1aTPIUAw0yKv+8IKE7Az57quegAvrcxWV3TkkhJBDQSqe25dXGfZtA
-	Zr7zkOk9fso8Hd04LosUofbAmSWJYsbKE3I8GdJgxDaD5OUwExvdnBXwqZmTJAvEZOdnX0WFQjm
-	72Ax0z7wjuqEtTKWK93J3azuwn7ddGdiNUk4ZTt38U1elgSlocSpqicdrxudmmz9DU1eAExHz+4
-	HOGfC/yz54tzgwa0dWS9lKjsCkjv9OXaOyDGQDKLUWP/w0cssng12rwA4NBu1HYNzCS2m4jJnPn
-	N+SG4kFjh55PK/svpIb3R/4t8vNdWQRgm8hwRgg05nwNQrFWjALZxZDCrtXRLCMbEYR3KcikrJQ
-	==
-X-Received: by 2002:a17:907:72c5:b0:c50:6bfa:3235 with SMTP id a640c23a62f3a-c56a3788d31mr204152966b.45.1797537095726;
-        Thu, 17 Dec 2026 11:51:35 -0800 (PST)
-Message-ID: <ce2c0c75-f09e-464b-9ccd-db917a922134@suse.com>
-Date: Thu, 17 Dec 2026 20:51:34 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DfxwvT8bz1ZLV/OVTY115h4OMCWpXdGA7Z3IKJA6Uug/kkxOhbIqJTPLmVK6IAACirUNPqOH+drpqMwsyC1J2eOPB5szneTyff2wYRShq3M/KnXuOWTEnggMsd1DC4MRypr45HtbM1V93dlXaDi/KGIYDMTaHBMCkBl6yl+yZECmBK7LQVrR2BSkQMS45UARXPhJx0BJVxjpI/mQ+yE+fbOLski2RAWIzDo4YsAT1F240/QZhJLfIB7SoCeGwrywCiglum8GOxyoczYH6WgksVVNd/9SqQtaqOtf5+FrXFOO9QTM3f4gVwh3KbSeqBC8yn5Q5GD0Uc+5M2zLIzshWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IOziPqn06AFMN3Cyyd033E/XwQvWV6pJPfZPmqa4J/U=;
+ b=RnE2ijafVXnlaJ4dtxQyu1RVcx1sjghc0KTA4nJ3jcBx5tvOZ75CJriyTatYS6P2shU/niQrFsdUNqEkm6Uhg20P9Oxg+ceCnpXrmxUSUBu5Ztirp56UIGryZUGw9adTf4v7n050qx57LJkkl65YUmqUaWba+cePfzTvOpN+rXfNCtzo+7dM4Q13+4xJZeCVDPZfq7rZrLEm+VPL+vP7lE4m05JExcC9fRnRnsu/1l30TX7Kh6cUPBklF/jPvP9aO+Td8jQgKmIyCMCBFJhiS5RXVnY6oe2bo8bpd++7ykVeS4QKyZxZX5A/0szcOhD6pkTczxttJFYepz+TVkHeLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IOziPqn06AFMN3Cyyd033E/XwQvWV6pJPfZPmqa4J/U=;
+ b=UmgExhqACIqFv9E8h1xwJQWlDWvP7uFJ3BfXOPzCeoR1MSWjPNr3huFLvjNedzVcC7zJqoPX4su4/yr/6ozZE5UeGHmA576BydqUFFC6tpxB+/kHf5NGhEJktcjfrdhNMjqsw7ENDHshnWyYb0lUvnpEvpeaJZntA7mlWe10LqQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+From: Roger Pau Monne <roger.pau@amd.com>
+To: xen-devel@lists.xenproject.org
+Cc: Roger Pau Monne <roger.pau@amd.com>,
+	Jan Beulich <jan@xenproject.org>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Teddy Astie <teddy.astie@vates.tech>,
+	Tim Deegan <tim@xen.org>,
+	Jason Andryuk <jason.andryuk@amd.com>,
+	Tamas K Lengyel <tamas@tklengyel.com>
+Subject: [PATCH 00/39] x86/p2m: unify p2m implementations
+Date: Thu, 17 Dec 2026 20:50:22 +0100
+Message-ID: <20261217195101.15369-1-roger.pau@amd.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MR1P264CA0064.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:501:3e::29) To SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/pcifront: make sh_info_lock a raw spinlock
-To: Bjorn Helgaas <helgaas@kernel.org>, Sasha Levin <sashal@kernel.org>
-Cc: Stefano Stabellini <sstabellini@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- linux-rt-devel@lists.linux.dev,
- Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
- xen-devel@lists.xenproject.org, linux-pci@vger.kernel.org
-References: <20261217183002.GA2764120@bhelgaas>
-Content-Language: en-US
-From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261217183002.GA2764120@bhelgaas>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------7bDvYqzIe2ejQIkUUDASJCyd"
-X-purgate-ID: tlsNG-d25034/1797537096-51936A5B-1D12CB98/35/110847
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|LV0PR12MB307006:EE_
+X-MS-Office365-Filtering-Correlation-Id: 16da6845-44db-4831-26fd-08df5c779a6e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|261021121427099003|11063799006|261026140227099003|261022075727099003|261021123027099003|261026121527099003|6133799003|261009223027099003|261022105027099003|18002099003|56012099006|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	6gn+FYvn7e2k4pfSEd/4hY777WUyWlyQuBYQ/p/9kg/7jklxoy3b6hdN+I22p684Rt/XE/n8vi4xZBA2628/JISMnG0UU+Ocf27km6GSknj/BMGtglMEJVG3JCki1wuvVvJiMGQfKcriy35TbC9Ih5qdnQvhBvtwDweCT/dfBkLr3DvTSmjZK+IgecmZsaqGY+JaHCCaMIa1tG39w5KABuYr0FHrtoS6RzZ1kUxHyiDNTDMpShNCvrVVzInKndKVE6NeMy6fK4DI4GO/29eMx3HkVZlcTG5/IGsHOqSL01DW5tjY35Qfxom6gOX3pJmQhMJ7boAmwhsrR3G98PvV8SsvZANDevlN8oTOqFNAK27sVc2zgvGWo8iGzCqUENJ/t8JdS30EvfPdmrU7umfm9SGgjMsdFwUauMOV639wob8NOl2mwWXUzHFMZ+wQ/vdT6gZp9WBQf25nbymjjhSvoWOOaU3q1n/xu7QO6BQ5im13cZsOnwymrS7u3iH7kwyWbhsAvaLB+ZT5RBkwA00lJQt4/0txaWqG8geQvGUP8O3YmI0+F8pD2i/e750lRGJvhhyx+b+/NiZl5ajaqLjxaGmwbNOJ1OFeyYzstktD1JI0PwUy1Z4dk0F5fG46foM3euI6ubxMx1sCx37KU8wEp4C8X3stE0AdUlFmsW+u8R4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(261021121427099003)(11063799006)(261026140227099003)(261022075727099003)(261021123027099003)(261026121527099003)(6133799003)(261009223027099003)(261022105027099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?z1+vNsDGCqdx6/VgMwdADYxleVVP/Wj9yutRwq5Vq2Lug4AQIUu+Y35ygYCC?=
+ =?us-ascii?Q?YM33MS1WOvyjF4RARNqEoOeVukjEDhx4YnIMxNRU48ryku22WF2a+KF0XDjR?=
+ =?us-ascii?Q?Pvg9WTWXQWCQCsK2PkegGebLlt+3A/Io38ES7Mi7+gKtMW+2SYY3PaW0rjUd?=
+ =?us-ascii?Q?2pxLBOQ9L27QgmOCvjWTT6WFObfiWa5YJR0oKtVFiAWwUbkkb7bjqW/jX5Q0?=
+ =?us-ascii?Q?0V1uePCclwyTCvIT978k21570jhczSh2GuUH5xtvymp7g2Om1sMNZ+zR7vFy?=
+ =?us-ascii?Q?+C81eGtt3fupNEJ4c2D3JAm21ShFAxJWB+2WvfmvcLFVbVIp7KjVMR8Y1HOX?=
+ =?us-ascii?Q?9lSP62rjFHm9Qn7f8SFjtY0O54MhtoF4BrgTxj0hXNP7I23SQpQ2Xi9vNwFi?=
+ =?us-ascii?Q?ZRNX15GInW5Tg/0Xpf8rKXpN4bu93kTNfo+XjqtMAK2xaejfody1mm1b689v?=
+ =?us-ascii?Q?swisY81X/Rf5VUcd1trXb9aUwWrVLPWbbbNtSW9BG/5kE9vgTcaKZw62Z88B?=
+ =?us-ascii?Q?Fqn69Eu361qM+i0a0emdfAwY6rPMRUamYBO4JoeQdL/l6l+g+rQ20s4hkgiF?=
+ =?us-ascii?Q?8UmRIYxg2QtDjLUJVIjTtPYK6mFQifkHWfjPxYkVhhfUjdpjwl86PuR15rCj?=
+ =?us-ascii?Q?+xdhtK88Sbjj1f3Wb5zMLxJ9OgbcIfOi1uJUzHfasClxF3KFGz+nIroE/EDa?=
+ =?us-ascii?Q?2Yii12OH/Umx7kk4qWSI8zYCiH3vyG27kKj0d63Zo6J2QDqLy34osH1v7iha?=
+ =?us-ascii?Q?FoTw+ElSRX8WjXW4X7bi1k3ZkfNQaTwuVrWLbVqSHA+JfQkOMxZLK6TduZkZ?=
+ =?us-ascii?Q?YY/BsiSLdfsMzAy7BiH+g1TnmhiHB+MrFe4vWQ9yqzuOtwPbuSfImfAHFG+k?=
+ =?us-ascii?Q?8gF8H1fLLShH0EeQQgeFLD/xrNd8k/1OwxoQ6kLh21so5iAbWqrH/cUuPJGN?=
+ =?us-ascii?Q?+jHHen71A/NjN+DmUzCZ7+DOsH7AkH06BYd5k2vl7XCqaAv8a8gel+rLXYa/?=
+ =?us-ascii?Q?/SwK2vRtII5U8T5DLdbhA3pgY9w89cdN6CmUfpsvbDicgUAUSrEk2R2IThaR?=
+ =?us-ascii?Q?vQ9DMs5tDxeimbpMxvJRH7AHzKk4Fm4xsihYWSpD0CVYmKbwIoatL0tv8xvh?=
+ =?us-ascii?Q?fBGk3FXt8Om/AO5ZohXGIQGFRjNUjGFmEr2wyPXeaRvfC4saEzHANa9f4gi2?=
+ =?us-ascii?Q?8qRH25CFpngqufBf3yJYab89o6ntrKS+pk56PRMgko0JygNFThBl9ogPvk/A?=
+ =?us-ascii?Q?nTxHjK/Ui0rXTbCkhPhSSWN3VQ6tckrkdrP0pAQJFw5y4qUhwJEd3L+C+zxq?=
+ =?us-ascii?Q?g/X92IoHVb0fwR9ppbk0T+z5vOibLVV1PDK5RnpZwFXvEY2o70zGMVMzawja?=
+ =?us-ascii?Q?HstEOCiHZrLvV02an5XEIYqCSba0l2csxiKNxXKY0eJDKtHmO8XqmGk5a2PJ?=
+ =?us-ascii?Q?hd1/PrPWz2tJDBdXfyGc7zhlWNLLftTEe3XaX6U9H9CxIqboKuHYTCWxWGnt?=
+ =?us-ascii?Q?Hj+PbsRRXPqvfJnGzYSgtp26Ez6TYDnk8hYpXBgHCgCgOGaygdl1sOPY0O3l?=
+ =?us-ascii?Q?fOuxKVLgPh53cU7DxP5FbTX6nEcjtu2iAqNOG7YpoyyvI0pBMYms8RX1Vc5v?=
+ =?us-ascii?Q?wWUQe+AwYbfP/kZ7+8tdMV8DWPASHP74N2hCY7E0kyX/7xfsmyk2rFKM82f3?=
+ =?us-ascii?Q?iFU8czVf1ksFBnJUOaevFaSAeGw4vORzrHmW+gWFcK9RMzCp?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 16da6845-44db-4831-26fd-08df5c779a6e
+X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 19:54:47.2799
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PUOtBWNn9J5Aw6MbY6y7+SIlVKsP3DJU1N5BLDDvqMBtUwB9J0mKAOc9H6zxcc9qUxywsclYqBUdDCa4lDklVw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB307006
+X-purgate-ID: tlsNG-c1860d/1797537290-CED4087B-93207F6E/0/0
 X-purgate-type: clean
-X-purgate-size: 5934
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-purgate-size: 5537
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------7bDvYqzIe2ejQIkUUDASJCyd
-Content-Type: multipart/mixed; boundary="------------dMpi4jV0AL2JqgUjPXgYyWtZ";
- protected-headers="v1"; hp="clear"
-Message-ID: <ce2c0c75-f09e-464b-9ccd-db917a922134@suse.com>
-Date: Thu, 17 Dec 2026 20:51:34 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/pcifront: make sh_info_lock a raw spinlock
-To: Bjorn Helgaas <helgaas@kernel.org>, Sasha Levin <sashal@kernel.org>
-Cc: Stefano Stabellini <sstabellini@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- linux-rt-devel@lists.linux.dev,
- Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
- xen-devel@lists.xenproject.org, linux-pci@vger.kernel.org
-References: <20261217183002.GA2764120@bhelgaas>
-Content-Language: en-US
-From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261217183002.GA2764120@bhelgaas>
+Hello,
 
---------------dMpi4jV0AL2JqgUjPXgYyWtZ
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Xen currently has two and a half p2m implementations: EPT and NPT and
+shadow, the last two using the same p2m format and sharing part of the
+logic.  This is cumbersome and hard to maintain, plus increases Xen code
+base with functionally duplicated code.
 
-T24gMTcuMTIuMjYgMTk6MzAsIEJqb3JuIEhlbGdhYXMgd3JvdGU6DQo+IE9uIFRodSwgRGVj
-IDE3LCAyMDI2IGF0IDA4OjA0OjM5QU0gLTA1MDAsIFNhc2hhIExldmluIHdyb3RlOg0KPj4g
-UmVhZGluZyBvciB3cml0aW5nIHRoZSBjb25maWcgc3BhY2Ugb2YgYSBwYXNzZWQtdGhyb3Vn
-aCBkZXZpY2UgaW4gYSBYZW4NCj4+IFBWIGd1ZXN0IHRocm91Z2ggc3lzZnMgKGxzcGNpLCBv
-ciBhbnkgdXNlciByZWFkaW5nDQo+PiAvc3lzL2J1cy9wY2kvZGV2aWNlcy8qL2NvbmZpZywg
-d2hpY2ggaXMgd29ybGQgcmVhZGFibGUpIGdvZXMgdGhyb3VnaA0KPj4gcGNpX3VzZXJfcmVh
-ZF9jb25maWdfKigpIG9yIHBjaV91c2VyX3dyaXRlX2NvbmZpZ18qKCkuIFRob3NlIGhvbGQg
-dGhlDQo+PiByYXcgcGNpX2xvY2sgd2l0aCBpbnRlcnJ1cHRzIGRpc2FibGVkIGFuZCBjYWxs
-IHBjaWZyb250X2J1c19yZWFkKCkgb3INCj4+IHBjaWZyb250X2J1c193cml0ZSgpLCB3aGlj
-aCB0YWtlIHNoX2luZm9fbG9jayBpbiBkb19wY2lfb3AoKS4gVGhhdCBpcyBhDQo+PiBzcGlu
-bG9ja190LCBzbyBvbiBQUkVFTVBUX1JUIGl0IGlzIGEgc2xlZXBpbmcgbG9jayB0YWtlbiBp
-biBhdG9taWMNCj4+IGNvbnRleHQsIGFuZCBpdCBjYW4gcmVhbGx5IGJsb2NrLCBiZWNhdXNl
-IGRvX3BjaV9vcCgpIGlzIGFsc28gY2FsbGVkDQo+PiB3aXRob3V0IHBjaV9sb2NrIGZyb20g
-dGhlIGxvY2tsZXNzIGNvbmZpZyBhY2Nlc3NvcnMgYW5kIHRoZSBNU0kgcGF0aHMuDQo+PiBP
-biBvdGhlciBrZXJuZWxzIGxvY2tkZXAgcmVwb3J0cyBhbiBpbnZhbGlkIHdhaXQgY29udGV4
-dCBvbiB0aGUgZmlyc3QNCj4+IHN1Y2ggYWNjZXNzIHdoZW4gUFJPVkVfUkFXX0xPQ0tfTkVT
-VElORyBpcyBlbmFibGVkLCB3aGljaCBpcyB0aGUgZGVmYXVsdA0KPj4gb24geDg2IHdpdGgg
-UFJPVkVfTE9DS0lORy4NCj4+DQo+PiBNYWtlIHNoX2luZm9fbG9jayBhIHJhd19zcGlubG9j
-a190LiBUaGUgc2VjdGlvbiBpdCBwcm90ZWN0cyBjb3BpZXMgdGhlDQo+PiByZXF1ZXN0IHRv
-IHRoZSBzaGFyZWQgcGFnZSwgbm90aWZpZXMgdGhlIGJhY2tlbmQgYW5kIHBvbGxzIHRoZSBl
-dmVudA0KPj4gY2hhbm5lbCB3aXRoIGh5cGVyY2FsbHMsIG1heSBwcmludCBhbmQgbWF5IHF1
-ZXVlIHRoZSBBRVIgd29yay4gTm9uZSBvZg0KPj4gdGhhdCBzbGVlcHMuIFdpdGhvdXQgUFJF
-RU1QVF9SVCB0aGUgc2VjdGlvbiBhbHJlYWR5IHJ1bnMgd2l0aCBpbnRlcnJ1cHRzDQo+PiBk
-aXNhYmxlZCwgYW5kIHVuZGVyIHBjaV9sb2NrIGl0IGRvZXMgc28gb24gUFJFRU1QVF9SVCBh
-cyB3ZWxsLg0KPj4NCj4+IEZvdW5kIHdpdGggc2xvY2tkZXAuDQo+Pg0KPj4gRml4ZXM6IDk1
-NmE5MjAyY2QxMiAoInhlbi1wY2lmcm9udDogWGVuIFBDSSBmcm9udGVuZCBkcml2ZXIuIikN
-Cj4+IFNpZ25lZC1vZmYtYnk6IFNhc2hhIExldmluIDxzYXNoYWxAa2VybmVsLm9yZz4NCj4g
-DQo+IEFja2VkLWJ5OiBCam9ybiBIZWxnYWFzIDxiaGVsZ2Fhc0Bnb29nbGUuY29tPg0KPiAN
-Cj4gSSBhc3N1bWUgSnVlcmdlbiB3aWxsIHBpY2sgdGhpcyB1cC4NClllcywgd2lsbCBkbyBz
-by4NCg0KDQpKdWVyZ2VuDQo=
+The aim of this series is to provide a unified p2m implementation, where
+each different flavor (NPT, EPT, shadow) only provides PTE value masks
+for the different fields, plus some hooks for hardware specific
+functionality: TLB flushing and hardware assisted log-dirty setup
+mostly.
 
---------------dMpi4jV0AL2JqgUjPXgYyWtZ--
+The series is split in 3 differentiated parts:
 
---------------7bDvYqzIe2ejQIkUUDASJCyd
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+ - Patches 1-12 are all fixes to the existing code, and come ahead of
+   the series so they can be backported.
+ - Patches 13-18 unify the behavior between the two formats, so that the
+   unification is as much as possible a non-functional change.
+ - Patches 14-38 introduce the common logic and switch the existing
+   implementations to use it.
+ - Patch 39 finally removes six p2m_domain function hooks and switches
+   callers to use the unified functions directly.
 
------BEGIN PGP SIGNATURE-----
+I've been going over this for some time, and I get the feeling there's
+possibly even further improvements that could be done, yet I need to
+cut a line at some point.  The presented work is complete enough to
+warrant consideration.
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmskPUYFAwAAAAAACgkQsN6d1ii/Ey8V
-vwf9GhAF73eTg2NTC2DFcW/u2f+5v2BT3NdRcxHh9KpK87nUIIfsup8X60yBVB+iPYfPS7a/ZdSC
-X17NAhBVOex3SivYcWqmwZpurURT4YbAr9k4GUdRechrj9nzCTcccs4HPyZ6Hm13WS0bv8pBjuWu
-4pbn6Eq8/q7fPvKqZoguKeVKph1ThqL9rFbqpj3OAJsjo9ajcgdL1m9yqnp6jd2C/oUw3hrUUTZI
-voEgkLes3/ExsIWrZMF2CNXcuJgi0xFEUVTBnun+BHET1JvXEOX4IT4QtHSvj+wd2zLbxkT0M9TJ
-xiJoNqyjp1qRPVGuAI6KEGVnKINsdMAFcuWfpDPgvw==
-=Zh9+
------END PGP SIGNATURE-----
+The end result is a -650 line cleanup, which is not bad on it's own.  As
+said, I think there's room for some further refinements.  Also I'm
+debating whether some of the comments are actually useful.
 
---------------7bDvYqzIe2ejQIkUUDASJCyd--
+The code has been tested locally and on the Gitlab CI, no regressions
+found.
+
+Thanks, Roger.
+
+Roger Pau Monne (39):
+  x86/p2m-pt: only update the IOMMU for the host p2m
+  x86/p2m-ept: split a superpage that isn't present instead of replacing
+    it
+  x86/p2m-pt: report the frame and type of an entry that isn't present
+  x86/p2m-ept: treat an empty entry as having no type in the IOMMU check
+  x86/p2m-pt: report no access for a gfn without a mapping
+  x86/p2m-ept: don't add to the frame of a superpage that has none
+  x86/p2m-ept: look a superpage without permissions up as a mapping
+  x86/p2m-ept: dump a superpage without permissions
+  x86/p2m-pt: fix the audit of a 1G superpage
+  x86/p2m-pt: account for a write whatever the paging mode
+  x86/p2m-pod: defer the nested p2m flush when marking entries
+  x86/p2m-pt: tolerate a spurious fault after a re-calculation
+  x86/p2m-ept: use the spurious re-calculation flag of struct hvm_vcpu
+  x86/p2m-pt: report an audit mismatch instead of calling BUG()
+  x86/p2m-pt: flush the nested p2ms whatever the paging mode
+  x86/p2m-ept: don't set access field in a table entry
+  x86/p2m-ept: only flush the nested p2ms when a write makes them stale
+  x86/p2m-ept: only write back the entries of the host p2m for the IOMMU
+  x86/p2m: introduce common lookup logic
+  x86/p2m-ept: switch to the shared lookup
+  x86/p2m-ept: walk the EPT with the shared index when dumping it
+  x86/p2m: audit the p2m from the shared page-table code
+  x86/p2m-pt: derive the flags of the entries of a split superpage
+  x86/p2m-pt: write the entries of a split superpage directly
+  x86/p2m: flush the TLBs for a nested NPT p2m as for the host p2m
+  x86/p2m-ept: set the invalidation mask when the TLBs are flushed
+  x86/p2m: request a TLB flush through one helper
+  x86/p2m-pt: give NPT and shadow paging an init function each
+  x86/p2m: introduce common type-change marking logic
+  x86/p2m-ept: switch to the shared type-change marking
+  x86/p2m: don't expect -ENOENT from a re-calculation
+  x86/p2m-pt: don't flush TLBs after entry recalc
+  x86/p2m: introduce common re-calculation logic
+  x86/p2m-ept: switch to the shared re-calculation
+  x86/p2m: handle a re-calculation fault in the shared code
+  x86/p2m-pt: refuse a request that isn't aligned to its order
+  x86/p2m: introduce common set_entry logic
+  x86/p2m-ept: switch to the shared set_entry
+  x86/p2m: call the shared page-table operations directly
+
+ xen/arch/x86/Kconfig                    |    3 +
+ xen/arch/x86/hvm/hvm.c                  |    3 +-
+ xen/arch/x86/hvm/svm/svm.c              |    2 +-
+ xen/arch/x86/hvm/vmx/vmx.c              |    2 +-
+ xen/arch/x86/include/asm/hvm/vcpu.h     |    3 +
+ xen/arch/x86/include/asm/hvm/vmx/vmcs.h |    3 -
+ xen/arch/x86/include/asm/hvm/vmx/vmx.h  |    1 -
+ xen/arch/x86/include/asm/p2m.h          |  171 ++-
+ xen/arch/x86/include/asm/shadow.h       |    6 +
+ xen/arch/x86/mm/Makefile                |    4 +-
+ xen/arch/x86/mm/altp2m.c                |   19 +-
+ xen/arch/x86/mm/hap/hap.c               |   32 -
+ xen/arch/x86/mm/hap/nested_hap.c        |   12 -
+ xen/arch/x86/mm/mem_access.c            |   27 +-
+ xen/arch/x86/mm/mem_paging.c            |   10 +-
+ xen/arch/x86/mm/mem_sharing.c           |   27 +-
+ xen/arch/x86/mm/mm-locks.h              |    2 +-
+ xen/arch/x86/mm/nested.c                |    2 -
+ xen/arch/x86/mm/p2m-basic.c             |    6 +-
+ xen/arch/x86/mm/p2m-ept.c               | 1156 ++-------------------
+ xen/arch/x86/mm/p2m-pod.c               |   22 +-
+ xen/arch/x86/mm/p2m-pt.c                | 1178 +--------------------
+ xen/arch/x86/mm/p2m-tables.c            | 1255 +++++++++++++++++++++++
+ xen/arch/x86/mm/p2m.c                   |  100 +-
+ xen/arch/x86/mm/p2m.h                   |   87 ++
+ xen/arch/x86/mm/shadow/hvm.c            |   23 +-
+ 26 files changed, 1752 insertions(+), 2404 deletions(-)
+ create mode 100644 xen/arch/x86/mm/p2m-tables.c
+
+-- 
+2.56.1
+
 
