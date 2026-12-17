@@ -2,44 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EB0606A324
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 00:15:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26540606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 00:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=cD6wiXQG
-Received: from list by lists.xenproject.org with outflank-mailman.1535557.1716287 (Exim 4.92)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=rVlMzDqr
+Received: from list by lists.xenproject.org with outflank-mailman.1535566.1716295 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdz9D-0005Ym-A8; Thu, 17 Dec 2026 00:15:03 +0000
+	id 1xdzAi-00065j-PO; Thu, 17 Dec 2026 00:16:36 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1535557.1716287; Thu, 17 Dec 2026 00:15:03 +0000
+Received: by outflank-mailman (output) from mailman id 1535566.1716295; Thu, 17 Dec 2026 00:16:36 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xdz9D-0005Ye-75; Thu, 17 Dec 2026 00:15:03 +0000
-Received: by outflank-mailman (input) for mailman id 1535557;
- Thu, 17 Dec 2026 00:15:01 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xdzAi-00065c-Mk; Thu, 17 Dec 2026 00:16:36 +0000
+Received: by outflank-mailman (input) for mailman id 1535566;
+ Thu, 17 Dec 2026 00:16:35 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
  <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 1xdz9A-0005YY-Cs
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:15:01 +0000
+ id 1xdzAh-00065W-Ph
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 00:16:35 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xdz99-004E6D-Pw
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 01:14:59 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xdzAh-00Bse8-6T
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 01:16:35 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
  <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b23297c-2eae-0a2a0a5409dd-0a2a45059bf8-4
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:14:58 +0100
+ id 6b2329a2-bab6-0a2a0a5309dd-0a2a4509e794-18
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:16:34 +0100
 Received: from [90.155.50.34] (helo=casper.infradead.org)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
  <BATV+422f0328c41a74f973f0+8516+infradead.org+dwmw2@casper.srs.infradead.org>)
- id 6b232981-4cb1-0a2a45050019-5a9b32229efa-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:14:58 +0100
+ id 6b2329e1-be1a-0a2a45090019-5a9b3222d8a4-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 01:16:33 +0100
 Received: from [2001:8b0:10b:1:a6c2:35d7:7e48:b4f0]
  (helo=u09cd745991455d.ant.amazon.com)
  by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xdz8x-0000000CMmb-2Spb; Thu, 17 Dec 2026 00:14:47 +0000
+ id 1xdzAa-0000000CMzb-3ni7; Thu, 17 Dec 2026 00:16:29 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,15 +53,15 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Dw5fBN0qVerC9KGurrp3HNFo7LgAxlqBt9flBRpjjmg=; b=cD6wiXQG5rtaY/1TSeXez+2+5u
-	6NcFdEOg3ldjVtTxvseNHJhHHS1Dw5Wuf10ogFkZZuZ1Lt8CxdMv/SYlBKdrNqrwURNCKO3t052XK
-	JWYT7n+51y/fBDJBPrz69FKHrYpGSQSBElqoD10lSb2kc9ScFBU7ayfG+Neu8P92iJXOk74FsGav/
-	JwdYm8Fn6kUgZialf/0u01pzYfuVPTYbjBucEVYCkof1F1dcusdmOZn9Vm4drUnFlASMaWUvv34xx
-	ER+Vv4fyy7WT7ajSV2moq/XvCzU+xCE0drat+pRsrB8bYT/CM0dTsiFkKPX9niMZprNdUDMY8pE4N
-	YmHS5Aog==;
-Message-ID: <b863c2bc20cf34373d44c3c2e1e6b54fdb2a3de8.camel@infradead.org>
-Subject: Re: [PATCH v6 16/51] x86/tsc: Rename
- pit_hpet_ptimer_calibrate_cpu() => native_calibrate_cpu_late()
+	bh=MVsNAi+j69AvENluHX2SBHAJ4kTisQsXA1aF09XArE4=; b=rVlMzDqr+RxoMbFEVUOkdVORln
+	3s4cmp7ulxf34gV73kwo7hkwkrI0biqfDleRV+Gh/6m6LvCD4FiqRWLt7iYfK/fi3ArCbsgB5zbhU
+	0O+G4MMkCOmJvc5hpDEZnzhUXzDYG3sPt//BQR8BFzjgu9hY8cYjt2FE0YfHZksmPokPT7A+CzQOV
+	eK0WfTQzBW+u7GYp0ExOoxfrIRDI777iEY0aD3+oob3Tq8OMavvtDrba/Y+yJU+bx8Nd+PNCQFkH2
+	Wusb7h57lXSS8o5jo2h2NZzyk3kF/WOHc/x2gxo7tW8RfNJ+gO/aNhri7ysom7ViWfc/s9ns9FJQO
+	LTvMtLpw==;
+Message-ID: <adaf6fb0b834bafb76f5f3daa95345b7dabddb89.camel@infradead.org>
+Subject: Re: [PATCH v6 18/51] x86/kvmclock: Rename kvm_get_tsc_khz() to
+ kvmclock_get_tsc_khz()
 From: David Woodhouse <dwmw2@infradead.org>
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>,  Rick Edgecombe <rick.p.edgecombe@intel.com>, Paolo
@@ -83,19 +83,19 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>, Broadcom internal kernel review
 	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, Tom
  Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
  Thomas Gleixner	 <tglx@linutronix.de>
-Date: Thu, 17 Dec 2026 00:14:45 +0000
-In-Reply-To: <20260806233609.212337-17-seanjc@google.com>
+Date: Thu, 17 Dec 2026 00:16:27 +0000
+In-Reply-To: <20260806233609.212337-19-seanjc@google.com>
 References: <20260806233609.212337-1-seanjc@google.com>
-	 <20260806233609.212337-17-seanjc@google.com>
+	 <20260806233609.212337-19-seanjc@google.com>
 Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-d4Ge+hNrAr1yh7BlOM2o"
+	boundary="=-1WHyGpCF2/fYdlpLV1DU"
 User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
-X-purgate-ID: tlsNG-c201ff/1797466498-F60AA2A1-313690DE/0/0
+X-purgate-ID: tlsNG-bad1c0/1797466593-39CC7034-4C5E94C4/0/0
 X-purgate-type: clean
-X-purgate-size: 9262
+X-purgate-size: 9295
 X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
@@ -104,13 +104,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---=-d4Ge+hNrAr1yh7BlOM2o
+--=-1WHyGpCF2/fYdlpLV1DU
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Thu, 2026-08-06 at 16:35 -0700, Sean Christopherson wrote:
-> Rename the late CPU calibration routine so that its relationship to the
-> early routine is more obvious and intuitive.
+> Rename kvm_get_tsc_khz() to kvmclock_get_tsc_khz() in anticipation of
+> adding support for getting TSC info from PV CPUID, i.e. in a KVM specific
+> way, but without non-kvmclock.
 >=20
 > No functional change intended.
 >=20
@@ -118,11 +119,10 @@ On Thu, 2026-08-06 at 16:35 -0700, Sean Christopherson wrote:
 
 Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
 
-Although I had already done so in
-https://lore.kernel.org/all/429f149dac50e96c175669e13faa258dd05efcd3.camel@=
-infradead.org/
+Again: https://lore.kernel.org/all/0f9966f6992be461e5ba0e6378a5ce86b17ee66e=
+.camel@infradead.org/
 
---=-d4Ge+hNrAr1yh7BlOM2o
+--=-1WHyGpCF2/fYdlpLV1DU
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -220,23 +220,23 @@ vFEOOmuaq7VamuLEPFQtJM4olmipOW6CzrLcFz6J/6yAecEG3P1ZDoy08eSHvM40MAUgpwGa/w6o
 MAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMTowOAYDVQQDEzFEaWdpQ2VydCBB
 c3N1cmVkIEcyIFNNSU1FIFJTQTQwOTYgU0hBMzg0IDIwMjQgQ0ExAhADNSi2uzJskfEdOMo4hV0g
 MA0GCWCGSAFlAwQCAQUAoIIBezAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJ
-BTEPFw0yNjEyMTcwMDE0NDVaMC8GCSqGSIb3DQEJBDEiBCBBqbnZk0H8MKk8QxBug41evPj6kgwm
-dAI7zb6VFAk0zzCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
+BTEPFw0yNjEyMTcwMDE2MjdaMC8GCSqGSIb3DQEJBDEiBCDYejeUdUEVmawbdt0+xvPR3qpMzKJ7
+Bw692Fl54IkmsTCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
 aUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBT
 SEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAwgYcGCyqGSIb3DQEJEAILMXigdjBiMQsw
 CQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFz
 c3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAw
-DQYJKoZIhvcNAQEBBQAEggIAb+w8Tup8mXf8i7RuqIbDtLa6EYVMAEcQPqunqSf2ZixuTFH3n60e
-ul2bomBSfSWOngsAOmEu+4hQwyW3DAX98II4cyh+hgTInHe2w92eHa88BzwqxaNgaFtNS2z9/Ubk
-zJDxxmxlNhgr7tFNiu0xL6ET/F2ligU4mFYV0UgDSWEFIBpwy/YUlSGAgPlGiaPWo+f5mYbSlmVA
-vnDLA1KYWBJWcAn1Vaz747QWy+eWzNVRh2hVMzQw1A5I6mWzaA2CYnihRhooUMwMPb1QQLEBB0cs
-W1OktRsHCnTGPXp6fWxsz5Y8oYVBuxZA//A7sgSGDf6hopyEHY+Jtn+XNCD7JP3AlXzPFubdfUmi
-5oBjBep6hf0kJlNaqijdkFHdN6v8LXKmAxtNUwU6gil/9cy39OlFzIfRsAj2DopEyqC01GtfXD2Z
-CWW13DJ4sfv4gSSXVnV9Fz6eReemL07qz2pZulZvZYezZRTxM8uBuMu4bn4cd9tFMIikvZ5SL/07
-Wmg/0CJLKQ7MKxBsfQ2KE7zU+6xclb84Ci4DhBG0IrYOOveBirO9SM0NBYwAkmuV/OEPMkygfImi
-qXaPaCAQwdAT0XPRKxms68aAq2GgQgQx/jKbC/L3Mdhhie+/8xjtv3tODmRHMQQ1zxZvpu0O0ftX
-8hOnUJFN7DaHCcasZ4uUdRIAAAAAAAA=
+DQYJKoZIhvcNAQEBBQAEggIAGVWuFvqxPw2T+ikqnhm8kPi9XO1L7NkmvvjAvWqfoPqXgzDVmXiA
++oFUmAtLzPlObeq2b9Mc7Iojegylq8WJAXim8ugi0V+yhhax3uIaiE89ah+3chCivmtTAHdZ03xE
+K+H0hbUJV0ekxfDeRBFgf9oTLmELBPd8PwEOrZxk5lNQp2O8tvaw6ftEJ7dCQyweki55t3J1vh1M
+qAiqIm/LQMeEhsgxdrAJw2yTfnYm9rh7EffktJUNcw4/a+kQOha2Xe7lTViLPsHdcuMGYr2+YtUB
+TtqO4218fQE9ONKtB/yo/bEIYw1rZhSicmxtOyWfG386Av4I7Cv/jn6GRHxMkiajIwZS+Q4oofRA
+X/wEAoJskfBGFnrfqF0Rg3UGgG46MRfPqGDq/DZ++m2wf8d3JQ6SmfsSDXLpRx7BNemKxNlgbrV2
+3Xa4vvajWEcQF+D2CRfYPx4+RZAvZunOR2bCdX+P8dtYED+n3mHxxpuI2PT+PlbiOiBjx1RcorlU
+yL4Am+kjKMEXHAI62St6DQ1DTvjROgC8M5Uit9Zl3dXQSs2PDP3QokDuUAY+66SSfF7OlcfzbTBc
+5FKzYnMf88yGsvl8Q+K2WURw1fwSeRMdi7DXwcHluwlZ82wI+QFSYZWvkQ1RArxmAJoIC1cMmPuE
+N3Kxg1ve54TeM8D3cyUnnQoAAAAAAAA=
 
 
---=-d4Ge+hNrAr1yh7BlOM2o--
+--=-1WHyGpCF2/fYdlpLV1DU--
 
