@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A47606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 02:25:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFC8606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 02:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLTedbqf
-Received: from list by lists.xenproject.org with outflank-mailman.1535835.1716455 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbxoiOwF
+Received: from list by lists.xenproject.org with outflank-mailman.1535841.1716466 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xe1Ay-0002J5-9r; Thu, 17 Dec 2026 02:25:00 +0000
+	id 1xe1E9-0003GL-O0; Thu, 17 Dec 2026 02:28:17 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1535835.1716455; Thu, 17 Dec 2026 02:25:00 +0000
+Received: by outflank-mailman (output) from mailman id 1535841.1716466; Thu, 17 Dec 2026 02:28:17 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xe1Ay-0002Iy-7C; Thu, 17 Dec 2026 02:25:00 +0000
-Received: by outflank-mailman (input) for mailman id 1535835;
- Thu, 17 Dec 2026 02:24:59 +0000
+	id 1xe1E9-0003GE-KS; Thu, 17 Dec 2026 02:28:17 +0000
+Received: by outflank-mailman (input) for mailman id 1535841;
+ Thu, 17 Dec 2026 02:28:16 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xe1Ax-0002Is-6H
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 02:24:59 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xe1E7-0003G8-OI
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 02:28:15 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xe1Aw-005RWj-JZ
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 03:24:58 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xe1E6-00GSSy-UP
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 03:28:14 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b2347f8-bab6-0a2a0a5309dd-0a2a4505e942-2
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 03:24:58 +0100
+ id 6b234885-e002-0a2a0a5209dd-0a2a4503b404-10
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 03:28:14 +0100
 Received: from [172.234.252.31] (helo=sea.source.kernel.org)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b2347f8-4cb1-0a2a45050019-aceafc1fca3c-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 03:24:58 +0100
+ id 6b2348bd-fae8-0a2a45030019-aceafc1fad24-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 03:28:14 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6CD5F45C9E;
- Thu, 17 Dec 2026 02:24:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2D21F01569;
- Thu, 17 Dec 2026 02:24:54 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9ADD445740;
+ Thu, 17 Dec 2026 02:28:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86F1A1F00936;
+ Thu, 17 Dec 2026 02:28:10 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,32 +49,33 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797474296;
-	bh=lMa2hVgQg5aMvhLok99XpTMvJudIYN9ZvaWO3izKvWE=;
+	s=k20260515; t=1797474492;
+	bh=3rrCvixe+SckNkI9C1hQ0nzxoi+Gj6AYNqvrAMHRt54=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=FLTedbqfR15Z9Si0tOb/u8euKqs9fgHwLbjd9jcBP9ZDGMi/4dnkPt5uPPWlQPXEb
-	 79Ro0s1301bqkeQmVfcV4WyxG3RdcwNvlB2uzR0+WW0QjiBWyhuWPqzSMLKUKO6pFm
-	 GDphf19nnuJTmHPdM5YNOjsIP9LoLDVDe+SicZ/K5thTEOrnUG7SQUHZ/BE6VGtSXm
-	 s821X6mQTFQ1tjmZ3Vtv17+FbDAZwsdTsMMRccWe1OMmv9YYO6H4uA10dmcExG9+tL
-	 GNQxyWu0j/yXtR7pM2+tlXxt4whnr3mpFU0ZmYFNKGm88yF9HKjDXz5BuLcnNT81nm
-	 llWBAX7HlcXqQ==
-Date: Wed, 16 Dec 2026 18:24:53 -0800 (PST)
+	b=WbxoiOwFqOfgwChea3Vy3ixjPtaFZIAlPu7XNwceLakh6hyHUZLc62WP2jPttinDR
+	 mfUzIUwCXLISH8m5a78KYf6JPeuBn4hC9X3sevyHXTngwut5LGrQHNsE51nGmY+0WT
+	 ehFDWTfqFyGZqPR3Jjl/hYPEOldRhnCjKTXn22P49/aer1Vtm07nFnTbd1+9ruIFmu
+	 A4B5lIL2TiOHPxKlAKIrRH7kZUCniqpeIyWCm6mgRdMKbYSOTCe21+eyQDFsBRxr61
+	 tIK9ixYArFszwKpl30CiA/3YxyfRUGUpKG2xFBfGBKqe/7Z46kFJmWdPtG55dJl2wE
+	 32Hx9XOZ1Q/Bw==
+Date: Wed, 16 Dec 2026 18:28:09 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
 To: Ryo Takakura <takakura@valinux.co.jp>
 cc: xen-devel@lists.xenproject.org, andrew.cooper3@citrix.com, 
     anthony.perard@vates.tech, michal.orzel@amd.com, jbeulich@suse.com, 
     julien@xen.org, roger@xenproject.org, sstabellini@kernel.org, 
     ross.lagerwall@citrix.com, bernhard.kaindl@citrix.com
-Subject: Re: [RFC v2 1/5] xen: livepatch: enable attaching callbacks
-In-Reply-To: <20261216010004.34418-1-takakura@valinux.co.jp>
-Message-ID: <05b24caa-3c04-1c4f-95a8-310d90ef0d12@kernel.org>
-References: <20261216005713.33645-1-takakura@valinux.co.jp> <20261216010004.34418-1-takakura@valinux.co.jp>
+Subject: Re: [RFC v2 2/5] xen/tracing: prepare a livepatch payload and its
+ controlling interface
+In-Reply-To: <20261216010201.35093-1-takakura@valinux.co.jp>
+Message-ID: <fca9eff6-fc5d-a451-6469-5616b50052b9@kernel.org>
+References: <20261216005713.33645-1-takakura@valinux.co.jp> <20261216010201.35093-1-takakura@valinux.co.jp>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-c201ff/1797474298-730B22A1-E9A2A451/0/0
+X-purgate-ID: tlsNG-33051d/1797474494-6F6C64E9-16EC3AAE/0/0
 X-purgate-type: clean
-X-purgate-size: 7817
+X-purgate-size: 37946
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -84,212 +85,1200 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Wed, 16 Dec 2026, Ryo Takakura wrote:
-> Linux ftrace allows registering callbacks which is useful
-> for debugging and tracing events. On Linux, it is done by
-> reserving NOPs at function entry at compile time which
-> can later be patched with a branch instruction to a trampoline.
+> Introduce a shared livepatch payload that tracers can
+> use to patch their target functions. The payload will be
+> scheduled to the TRACE_ON/OFF path which will let tracers
+> request livepatch without satisfying the requirements for regular
+> livepatch payloads. The paths let tracers reuse the existing
+> livepatch logic and keep the payload uploaded by tracers separate
+> from the ones uploaded by users.
 > 
-> This patch introduces similar callback feature adopting
-> linux-like approach of reserving NOPs at function entry.
-> When user requests the feature, the reserved NOPs will be
-> livepatched with a branch instruction to livepatch_trace_caller,
-> which serves as a trampoline for saving the general purpose
-> registers and passing arguments to the callbacks.
+> Each tracer is represented as struct tracer with optional callbacks
+> for managing its state and recordings. Expose these operations through
+> HypFS files under /tracing, following Linux ftrace's naming and usage:
 > 
-> Callbacks receive two arguments:
-> 
->   ip: Address of the traced function
->   parent_ip: Address where the traced function was called
-> 
-> The feature can be selected by PATCHABLE_FUNCTION_ENTRY.
-> And user can use the feature by specifying the section name
-> for struct livepatch_func as .livepatch.traces. The rest of
-> the procedure is the same as for regular livepatch.
+>  available_tracers: List registered tracers.
+>  current_tracer: Read or select the active tracer.
+>  available_functions: List functions available for tracing.
+>  set_function_filter: Read, select, or clear the target function.
+>  tracing_on: Read or change whether recording is enabled.
+>  trace: Read or clear output from tracers.
+>  filter_status: Show the status of the latest livepatch attempt.
 > 
 > Signed-off-by: Ryo Takakura <takakura@valinux.co.jp>
 > ---
->  xen/Kconfig                         |  11 ++
->  xen/common/Kconfig                  |  14 +++
->  xen/common/livepatch.c              | 168 +++++++++++++++++++++++++++-
->  xen/include/xen/livepatch.h         |  15 +++
->  xen/include/xen/livepatch_payload.h |   7 +-
->  5 files changed, 209 insertions(+), 6 deletions(-)
+>  xen/common/Kconfig            |  11 +
+>  xen/common/Makefile           |   4 +
+>  xen/common/hypfs-trace.c      | 873 ++++++++++++++++++++++++++++++++++
+>  xen/common/livepatch.c        | 100 +++-
+>  xen/include/xen/hypfs-trace.h |  54 +++
+>  xen/include/xen/livepatch.h   |   5 +
+>  6 files changed, 1046 insertions(+), 1 deletion(-)
+>  create mode 100644 xen/common/hypfs-trace.c
+>  create mode 100644 xen/include/xen/hypfs-trace.h
 > 
-> diff --git a/xen/Kconfig b/xen/Kconfig
-> index fe5f1179f4..5190f7e92d 100644
-> --- a/xen/Kconfig
-> +++ b/xen/Kconfig
-> @@ -56,6 +56,17 @@ config CC_HAS_MCDC
->  	# GCC >= 14, or Clang >= 18
->  	def_bool $(cc-option,-fcondition-coverage) || $(cc-option,-fprofile-instr-generate -fcoverage-mapping -fcoverage-mcdc)
->  
-> +# Compiler supports -fpatchable-function-entry.
-> +config CC_HAS_PATCHABLE_FUNCTION_ENTRY
-> +	def_bool $(cc-option,-fpatchable-function-entry=0,0)
-> +
-> +# Fixed in GCC 11. Clang works properly since its introduction in 10.
-> +# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=93492
-> +config GCC_PATCHABLE_FUNCTION_ENTRY_BROKEN
-> +	bool
-> +	depends on CC_IS_GCC
-> +	default y if GCC_VERSION < 110000
-> +
->  # Set code alignment.
->  #
->  # Allow setting on a boolean basis, and then convert such selection to an
 > diff --git a/xen/common/Kconfig b/xen/common/Kconfig
-> index b203a4f12a..759f14431d 100644
+> index 759f14431d..e03914fb7f 100644
 > --- a/xen/common/Kconfig
 > +++ b/xen/common/Kconfig
-> @@ -611,6 +611,20 @@ config TRACEBUFFER
->  	  to be collected at run time for debugging or performance analysis.
->  	  Memory and execution overhead when not active is minimal.
+> @@ -625,6 +625,17 @@ config PATCHABLE_FUNCTION_ENTRY
 >  
-> +config HAS_PATCHABLE_FUNCTION_ENTRY
-> +	bool
-> +
-> +config PATCHABLE_FUNCTION_ENTRY
-> +	bool "Livepatch function callbacks"
+>  	  This support is also used by the HypFS livepatch tracer.
+>  
+> +config LIVEPATCH_TRACER
+> +	bool "Livepatch Tracer"
 > +	depends on HAS_PATCHABLE_FUNCTION_ENTRY && CC_HAS_PATCHABLE_FUNCTION_ENTRY
 > +	depends on !GCC_PATCHABLE_FUNCTION_ENTRY_BROKEN
-> +	depends on LIVEPATCH
+> +	depends on LIVEPATCH && HYPFS
+> +	select PATCHABLE_FUNCTION_ENTRY
 > +	help
-> +	  Reserve space at function entries so that livepatch can attach
-> +	  callbacks using uploaded .livepatch.traces payloads.
-> +
-> +	  This support is also used by the HypFS livepatch tracer.
+> +	  Enable dynamic tracers. Tracers attach/detach their callback functions
+> +	  using the livepatch infrastructure. The user can select the tracer and
+> +	  the target function through the HypFS interface exposed as /tracing.
 > +
 >  config LLC_COLORING
 >  	bool "Last Level Cache (LLC) coloring" if EXPERT
 >  	depends on HAS_LLC_COLORING
+> diff --git a/xen/common/Makefile b/xen/common/Makefile
+> index cbabaf1e2b..f61bac3bea 100644
+> --- a/xen/common/Makefile
+> +++ b/xen/common/Makefile
+> @@ -80,6 +80,10 @@ obj-$(CONFIG_UBSAN) += ubsan/
+>  obj-$(CONFIG_NEEDS_LIBELF) += libelf/
+>  obj-$(CONFIG_LIBFDT) += libfdt/
+>  
+> +obj-$(CONFIG_LIVEPATCH_TRACER) += hypfs-trace.o
+> +# Do not generate patchable entries for the tracer functions.
+> +$(obj)/hypfs-trace.o: CFLAGS-y += -fpatchable-function-entry=0,0
+> +
+>  CONF_FILE := $(if $(patsubst /%,,$(KCONFIG_CONFIG)),$(objtree)/)$(KCONFIG_CONFIG)
+>  $(obj)/config.gz: $(CONF_FILE)
+>  	gzip -n -c $< >$@
+> diff --git a/xen/common/hypfs-trace.c b/xen/common/hypfs-trace.c
+> new file mode 100644
+> index 0000000000..7b9b88c4e5
+> --- /dev/null
+> +++ b/xen/common/hypfs-trace.c
+> @@ -0,0 +1,873 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +#include <xen/ctype.h>
+> +#include <xen/cpu.h>
+> +#include <xen/err.h>
+> +#include <xen/init.h>
+> +#include <xen/hypfs.h>
+> +#include <xen/hypfs-trace.h>
+> +#include <xen/kernel.h>
+> +#include <xen/livepatch_payload.h>
+> +#include <xen/rcupdate.h>
+> +#include <xen/symbols.h>
+> +#include <xen/string.h>
+> +#include <xen/guest_access.h>
+> +#include <xen/xmalloc.h>
+> +#include <xen/lib.h>
+> +#include <xen/list.h>
+> +#include <xen/spinlock.h>
+> +
+> +#include <public/sysctl.h>
+> +
+> +#define MAX_TRACER_SIZE 100
+> +
+> +/* Applied state, symbol name, and return code */
+> +#define TRACE_STATUS_SIZE (KSYM_NAME_LEN + 256)
+> +
+> +/*
+> + * Multiple tracers can be registered, but single callback
+> + * can be installed at a time, targeting a single function.
+> + * Multiple callbacks and multiple target functions are not
+> + * currently supported.
+> + */
+> +static LIST_HEAD(tracer_list);
+> +
+> +static struct rcu_head trace_drain_rcu;
+> +static bool trace_drain_pending;
+> +
+> +/* Table of patchable functions generated by -fpatchable-function-entry. */
+> +extern const unsigned long __start_patchable_function_entries[];
+> +extern const unsigned long __stop_patchable_function_entries[];
+> +
+> +/*
+> + * .old_addr holds the address of the target function.
+> + * .new_addr holds the address of the selected tracer's callback.
+> + */
+> +static struct livepatch_func global_trace_func;
+> +
+> +static struct livepatch_fstate global_trace_fstate = {
+> +    .applied = LIVEPATCH_FUNC_NOT_APPLIED,
+> +};
+> +
+> +/* Nop tracer is the default tracer */
+> +static unsigned int cf_check nop_get_trace_size(struct trace_context *tr)
+> +{
+> +    return sizeof("# tracer: nop\n");
+> +}
+> +
+> +static ssize_t cf_check nop_print_trace(struct trace_context *tr, char *buf, size_t size)
+> +{
+> +    return scnprintf(buf, size, "# tracer: nop\n");
+> +}
+> +
+> +static struct tracer nop_tracer = {
+> +    .name = "nop",
+> +    .get_trace_size = nop_get_trace_size,
+> +    .print_trace = nop_print_trace,
+> +};
+> +
+> +/*
+> + * Payload used by tracers for scheduling livepatch.
+> + *
+> + * It describes the target patch site through global_trace_func,
+> + * with its patching state tracked by global_trace_fstate.
+> + * The payload starts ready for use (LIVEPATCH_STATE_CHECKED).
+> + */
+> +static struct payload global_trace_payload = {
+> +    .name = "function-trace",
+> +    .state = LIVEPATCH_STATE_CHECKED,
+> +    .rc = 0,
+> +    .funcs = &global_trace_func,
+> +    .fstate = &global_trace_fstate,
+> +    .nfuncs = 1,
+> +    .is_trace = true,
+> +};
+> +
+> +/*
+> + * Context tracking the selected tracer, recording state,
+> + * and references to the payload and target function used for patching.
+> + *
+> + * Initially, the nop tracer is selected as default.
+> + */
+> +static struct trace_context global_trace = {
+> +    .current_trace = &nop_tracer,
+> +    .payload = &global_trace_payload,
+> +    .func = &global_trace_func,
+> +    .tracing_on = false,
+> +};
+> +
+> +static bool trace_operation_pending(void)
+> +{
+> +    struct livepatch_trace_status status;
+> +
+> +    livepatch_trace_get_status(global_trace.payload, &status);
+> +    return status.pending;
+> +}
+> +
+> +static void trace_installed_name(unsigned long ip, char *buf, size_t len)
+> +{
+> +    char namebuf[KSYM_NAME_LEN + 1];
+> +    unsigned long size, offset;
+> +    const char *name;
+> +
+> +    buf[0] = '\0';
+> +    if ( !ip )
+> +        return;
+> +
+> +    name = symbols_lookup(ip, &size, &offset, namebuf);
+> +    if ( name )
+> +        strlcpy(buf, name, len);
+> +}
+> +
+> +/* Trim HypFS inputs */
+> +static char *strim(char *s)
+> +{
+> +    char *end;
+> +
+> +    while ( isspace(*s) )
+> +        s++;
+> +
+> +    end = s + strlen(s);
+> +    while ( end > s && isspace(end[-1]) )
+> +        end--;
+> +
+> +    *end = '\0';
+> +    return s;
+> +}
+> +
+> +static bool tracing_is_on(void)
+> +{
+> +    return global_trace.tracing_on;
+> +}
+> +
+> +static bool tracing_is_draining(void)
+> +{
+> +    return trace_drain_pending;
+> +}
+> +
+> +static bool tracing_is_busy(void)
+> +{
+> +    return tracing_is_on() || tracing_is_draining();
+> +}
+> +
+> +static void cf_check trace_drain_complete(struct rcu_head *head)
+> +{
+> +    trace_drain_pending = false;
+> +}
+> +
+> +/* Make sure all the callbacks are drained when turning off */
+> +static int tracing_set_on(bool on)
+> +{
+> +    const struct tracer *tracer = global_trace.current_trace;
+> +    int rc = 0;
+> +
+> +    if ( trace_operation_pending() || tracing_is_draining() )
+> +        return -EBUSY;
+> +
+> +    if ( tracing_is_on() == on )
+> +        return 0;
+> +
+> +    if ( on )
+> +    {
+> +        if ( tracer->start )
+> +            rc = tracer->start(&global_trace);
+> +
+> +        if ( !rc )
+> +            global_trace.tracing_on = true;
+> +
+> +        return rc;
+> +    }
+> +
+> +    if ( tracer->stop )
+> +        rc = tracer->stop(&global_trace);
+> +
+> +    if ( rc )
+> +        return rc;
+> +
+> +    global_trace.tracing_on = false;
+> +    trace_drain_pending = true;
+> +
+> +    call_rcu(&trace_drain_rcu, trace_drain_complete);
+> +    return 0;
+> +}
+> +
+> +/* The dispatcher holds the RCU read-side lock */
+> +void trace_dispatch_callbacks(unsigned long ip, unsigned long parent_ip)
+> +{
+> +    livepatch_trace_func_t callback;
+> +    unsigned long addr;
+> +
+> +    if ( !tracing_is_on() )
+> +        return;
+> +
+> +    callback = (livepatch_trace_func_t)(unsigned long)
+> +                rcu_dereference(global_trace_func.new_addr);
+> +    if ( !callback )
+> +        return;
+> +
+> +    addr = (unsigned long)global_trace_func.old_addr;
+> +    if ( !addr || arch_livepatch_trace_entry(addr) != ip )
+> +        return;
+> +
+> +    callback(addr, parent_ip);
+> +}
+
+This can call the function tracer for a function it is not attached to.
+old_addr is set before the tracer is attached, and is not cleared if
+attaching fails. Nothing here checks that the attach succeeded.
+
+I think we should return early unless global_trace_payload.state is
+LIVEPATCH_STATE_APPLIED
+
+
+> +/* Called with the HypFS write lock held */
+> +int trace_register_callback(livepatch_trace_func_t callback)
+> +{
+> +    if ( tracing_is_busy() )
+> +        return -EBUSY;
+> +
+> +    if ( global_trace_func.new_addr )
+> +        return -EEXIST;
+> +
+> +    rcu_assign_pointer(global_trace_func.new_addr,
+> +                       (void *)(unsigned long)callback);
+> +
+> +    return 0;
+> +}
+> +
+> +int trace_unregister_callback(livepatch_trace_func_t callback)
+> +{
+> +    if ( tracing_is_busy() )
+> +        return -EBUSY;
+> +
+> +    if ( !global_trace_func.new_addr )
+> +        return -ENOENT;
+> +
+> +    if ( global_trace_func.new_addr != callback )
+> +        return -EINVAL;
+> +
+> +    /*
+> +     * tracing_is_busy() ensures that recording is disabled
+> +     * and the previous callbacks have drained.
+> +     */
+> +    rcu_assign_pointer(global_trace_func.new_addr, NULL);
+> +
+> +    return 0;
+> +}
+> +
+> +static void get_patchable_function_entries(const unsigned long **start,
+> +                                           const unsigned long **stop)
+> +{
+> +    *start = __start_patchable_function_entries;
+> +    *stop = __stop_patchable_function_entries;
+> +}
+> +
+> +static struct tracer *trace_find_tracer(const char *name)
+> +{
+> +    struct tracer *tracer;
+> +
+> +    list_for_each_entry( tracer, &tracer_list, list )
+> +        if ( !strcmp(tracer->name, name) )
+> +            return tracer;
+> +
+> +    return NULL;
+> +}
+> +
+> +static int trace_set_tracer(const char *name)
+> +{
+> +    const struct tracer *prev = global_trace.current_trace;
+> +    const struct tracer *new;
+> +    int rc;
+> +
+> +    new = trace_find_tracer(name);
+> +    if ( !new )
+> +        return -EINVAL;
+> +
+> +    if ( trace_operation_pending() || tracing_is_busy() )
+> +        return -EBUSY;
+> +
+> +    if ( new == prev )
+> +        return 0;
+> +
+> +    if ( prev->reset )
+> +    {
+> +        rc = prev->reset(&global_trace);
+> +        if ( rc )
+> +            return rc;
+> +    }
+> +
+> +    global_trace.current_trace = &nop_tracer;
+> +
+> +    if ( new->init )
+> +    {
+> +        rc = new->init(&global_trace);
+> +        if ( rc )
+> +            return rc;
+> +    }
+> +
+> +    global_trace.current_trace = new;
+> +
+> +    return 0;
+> +}
+> +
+> +static int trace_set_filter(const char *name)
+> +{
+> +    struct livepatch_trace_status status;
+> +    unsigned long ip = 0;
+> +    int rc = 0;
+> +
+> +    if ( *name && strcmp(name, "0") )
+> +    {
+> +        ip = symbols_lookup_by_name(name);
+> +        if ( !ip || !livepatch_is_patchable_trace_entry(ip) )
+> +            return -EINVAL;
+> +    }
+> +
+> +    livepatch_trace_get_status(global_trace.payload, &status);
+> +
+> +    /*
+> +     * Reject if the previous request is still pending
+> +     * or if the tracer is still running.
+> +     */
+> +    if ( status.pending || tracing_is_busy() )
+> +    {
+> +        rc = -EBUSY;
+> +        goto out;
+> +    }
+> +
+> +    /* The requested function is already patched. Nothing to do. */
+> +    if ( status.installed_ip == ip )
+> +        goto out;
+> +
+> +    if ( status.installed_ip )
+> +    {
+> +
+> +        /* Remove the patch on the currently installed function */
+> +        rc = livepatch_schedule_trace_off(global_trace.payload);
+> +        /*
+> +         * For a replacement request, return busy as the removal we just scheduled
+> +         * is still ongoing. User needs to retry after successful removal.
+> +         */
+> +        if ( !rc && ip )
+> +            rc = -EBUSY;
+> +    }
+> +    else
+> +        /* Patch the requested function */
+> +        rc = livepatch_schedule_trace_on(global_trace.payload, global_trace.func, ip);
+> + out:
+> +    return rc;
+> +}
+> +
+> +static HYPFS_DIR_INIT(tracing_dir, "tracing");
+> +
+> +/*
+> + * /tracing/available_tracers
+> + * Lists the names of all registered tracers.
+> + */
+> +static size_t available_tracers_size(void)
+> +{
+> +    const struct tracer *tracer;
+> +    size_t size = 0;
+> +
+> +    list_for_each_entry( tracer, &tracer_list, list )
+> +        size += strlen(tracer->name) + 1;
+> +
+> +    return size;
+> +}
+> +
+> +static int cf_check available_tracers_read(const struct hypfs_entry *entry,
+> +                                           XEN_GUEST_HANDLE_PARAM(void) uaddr)
+> +{
+> +    const struct tracer *tracer;
+> +    size_t size = available_tracers_size();
+> +    size_t pos = 0;
+> +    char *buf;
+> +    int rc = 0;
+> +
+> +    buf = xmalloc_array(char, size);
+> +    if ( !buf )
+> +        return -ENOMEM;
+> +
+> +    list_for_each_entry( tracer, &tracer_list, list )
+> +    {
+> +        size_t len = strlen(tracer->name);
+> +
+> +        memcpy(buf + pos, tracer->name, len);
+> +        pos += len;
+> +        buf[pos++] = ' ';
+> +    }
+> +
+> +    buf[pos - 1] = '\0';
+> +
+> +    if ( copy_to_guest(uaddr, buf, size) )
+> +        rc = -EFAULT;
+> +
+> +    xfree(buf);
+> +
+> +    return rc;
+> +}
+> +
+> +static unsigned int cf_check available_tracers_getsize(const struct hypfs_entry *entry)
+> +{
+> +    return (unsigned int)available_tracers_size();
+> +}
+> +
+> +static const struct hypfs_funcs available_tracers_funcs = {
+> +    .enter = hypfs_node_enter,
+> +    .exit = hypfs_node_exit,
+> +    .read = available_tracers_read,
+> +    .write = hypfs_write_deny,
+> +    .getsize = available_tracers_getsize,
+> +    .findentry = hypfs_leaf_findentry,
+> +};
+> +
+> +static HYPFS_VARSIZE_INIT(available_tracers, XEN_HYPFS_TYPE_STRING,
+> +                          "available_tracers", 0, &available_tracers_funcs);
+> +
+> +/*
+> + * /tracing/current_tracer
+> + * Print and select the active tracer.
+> + */
+> +static int cf_check current_tracer_read(const struct hypfs_entry *entry,
+> +                                        XEN_GUEST_HANDLE_PARAM(void) uaddr)
+> +{
+> +    const char *name = global_trace.current_trace->name;
+> +
+> +    return copy_to_guest(uaddr, name, strlen(name) + 1) ? -EFAULT : 0;
+> +}
+> +
+> +static int cf_check current_tracer_write(struct hypfs_entry_leaf *leaf,
+> +                                         XEN_GUEST_HANDLE_PARAM(const_void) uaddr,
+> +                                         unsigned int ulen)
+> +{
+> +    char buf[MAX_TRACER_SIZE + 1];
+> +    char *name;
+> +
+> +    if ( ulen > MAX_TRACER_SIZE )
+> +        return -EINVAL;
+> +
+> +    if ( copy_from_guest(buf, uaddr, ulen) )
+> +        return -EFAULT;
+> +
+> +    buf[ulen] = '\0';
+> +    name = strim(buf);
+> +
+> +    if ( !*name )
+> +        return -EINVAL;
+> +
+> +    return trace_set_tracer(name);
+> +}
+> +
+> +static unsigned int cf_check current_tracer_getsize(const struct hypfs_entry *entry)
+> +{
+> +    return (unsigned int)strlen(global_trace.current_trace->name) + 1;
+> +}
+> +
+> +static const struct hypfs_funcs current_tracer_funcs = {
+> +    .enter = hypfs_node_enter,
+> +    .exit = hypfs_node_exit,
+> +    .read = current_tracer_read,
+> +    .write = current_tracer_write,
+> +    .getsize = current_tracer_getsize,
+> +    .findentry = hypfs_leaf_findentry,
+> +};
+> +
+> +static HYPFS_VARSIZE_INIT(current_tracer, XEN_HYPFS_TYPE_STRING,
+> +                         "current_tracer", MAX_TRACER_SIZE + 2, &current_tracer_funcs);
+> +
+> +/*
+> + * /tracing/available_functions
+> + * Lists the names of functions whose entries can be patched for tracing.
+> + */
+> +static int cf_check available_functions_read(const struct hypfs_entry *entry,
+> +                                             XEN_GUEST_HANDLE_PARAM(void) uaddr)
+> +{
+> +    const unsigned long *start, *stop, *p;
+> +    char namebuf[KSYM_NAME_LEN + 1];
+> +    const char *name;
+> +    unsigned long size, offset;
+> +    int ret = 0;
+> +    char *buf;
+> +    size_t buf_size = 0;
+> +    size_t buf_pos = 0;
+> +
+> +    get_patchable_function_entries(&start, &stop);
+> +
+> +    for ( p = start; p < stop; p++ )
+> +    {
+> +        if ( !is_active_kernel_text(*p) )
+> +            continue;
+> +
+> +        name = symbols_lookup(*p, &size, &offset, namebuf);
+> +        if ( name )
+> +            buf_size += strlen(name) + 1;
+> +    }
+> +
+> +    if ( buf_size == 0 )
+> +    {
+> +        char empty = '\0';
+> +        if ( copy_to_guest(uaddr, &empty, 1) )
+> +            return -EFAULT;
+> +        return 0;
+> +    }
+> +
+> +    buf = xmalloc_array(char, buf_size);
+> +    if ( !buf )
+> +        return -ENOMEM;
+> +
+> +    for ( p = start; p < stop; p++ )
+> +    {
+> +        if ( !is_active_kernel_text(*p) )
+> +            continue;
+> +
+> +        name = symbols_lookup(*p, &size, &offset, namebuf);
+> +        if ( name )
+> +        {
+> +            size_t len = strlen(name);
+> +            memcpy(buf + buf_pos, name, len);
+> +            buf[buf_pos + len] = '\n';
+> +            buf_pos += len + 1;
+> +        }
+> +    }
+> +    buf[buf_pos - 1] = '\0';
+> +
+> +    if ( copy_to_guest(uaddr, buf, buf_size) )
+> +        ret = -EFAULT;
+> +
+> +    xfree(buf);
+> +    return ret;
+> +}
+> +
+> +static unsigned int cf_check available_functions_getsize(const struct hypfs_entry *entry)
+> +{
+> +    const unsigned long *start, *stop, *p;
+> +    char namebuf[KSYM_NAME_LEN + 1];
+> +    const char *name;
+> +    unsigned long size, offset;
+> +    size_t buf_size = 0;
+> +
+> +    get_patchable_function_entries(&start, &stop);
+> +
+> +    for ( p = start; p < stop; p++ )
+> +    {
+> +        if ( !is_active_kernel_text(*p) )
+> +            continue;
+> +
+> +        name = symbols_lookup(*p, &size, &offset, namebuf);
+> +        if ( name )
+> +            buf_size += strlen(name) + 1;
+> +    }
+> +
+> +    if ( buf_size == 0 )
+> +        return 1;
+> +
+> +    return (unsigned int)buf_size;
+> +}
+> +
+> +static const struct hypfs_funcs available_functions_funcs = {
+> +    .enter = hypfs_node_enter,
+> +    .exit = hypfs_node_exit,
+> +    .read = available_functions_read,
+> +    .write = hypfs_write_deny,
+> +    .getsize = available_functions_getsize,
+> +    .findentry = hypfs_leaf_findentry,
+> +};
+> +
+> +static HYPFS_VARSIZE_INIT(available_functions, XEN_HYPFS_TYPE_STRING,
+> +                          "available_functions", 0, &available_functions_funcs);
+> +
+> +/*
+> + * /tracing/set_function_filter
+> + * Print and select the target function.
+> + */
+> +static int cf_check set_function_filter_read(const struct hypfs_entry *entry,
+> +                                             XEN_GUEST_HANDLE_PARAM(void) uaddr)
+> +{
+> +    struct livepatch_trace_status status;
+> +    char name[KSYM_NAME_LEN + 1] = { 0 };
+> +
+> +    livepatch_trace_get_status(global_trace.payload, &status);
+> +    trace_installed_name(status.installed_ip, name, sizeof(name));
+> +
+> +    return copy_to_guest(uaddr, name, sizeof(name)) ? -EFAULT : 0;
+> +}
+> +
+> +static int cf_check set_function_filter_write(struct hypfs_entry_leaf *leaf,
+> +                                              XEN_GUEST_HANDLE_PARAM(const_void) uaddr,
+> +                                            unsigned int ulen)
+> +{
+> +    char buf[KSYM_NAME_LEN + 1];
+> +    char *name;
+> +
+> +    if ( ulen > KSYM_NAME_LEN )
+> +        return -EINVAL;
+> +
+> +    if ( copy_from_guest(buf, uaddr, ulen) )
+> +        return -EFAULT;
+> +
+> +    buf[ulen] = '\0';
+> +    name = strim(buf);
+> +
+> +    return trace_set_filter(name);
+> +}
+> +
+> +static unsigned int cf_check set_function_filter_getsize(const struct hypfs_entry *entry)
+> +{
+> +    return KSYM_NAME_LEN + 1;
+> +}
+> +
+> +static const struct hypfs_funcs set_function_filter_funcs = {
+> +    .enter = hypfs_node_enter,
+> +    .exit = hypfs_node_exit,
+> +    .read = set_function_filter_read,
+> +    .write = set_function_filter_write,
+> +    .getsize = set_function_filter_getsize,
+> +    .findentry = hypfs_leaf_findentry,
+> +};
+> +
+> +static HYPFS_VARSIZE_INIT(set_function_filter, XEN_HYPFS_TYPE_STRING,
+> +                          "set_function_filter", KSYM_NAME_LEN + 1, &set_function_filter_funcs);
+> +
+> +/*
+> + * /tracing/filter_status
+> + * result of the last livepatch attempt
+> + */
+> +static unsigned int cf_check filter_status_getsize(const struct hypfs_entry *entry)
+> +{
+> +    return TRACE_STATUS_SIZE;
+> +}
+> +
+> +static int cf_check filter_status_read(const struct hypfs_entry *entry,
+> +                                       XEN_GUEST_HANDLE_PARAM(void) uaddr)
+> +{
+> +    struct livepatch_trace_status status;
+> +    char buf[TRACE_STATUS_SIZE] = { 0 };
+> +    char installed[KSYM_NAME_LEN + 1];
+> +    const char *state;
+> +
+> +    livepatch_trace_get_status(global_trace.payload, &status);
+> +    trace_installed_name(status.installed_ip, installed, sizeof(installed));
+> +
+> +    state = status.state == LIVEPATCH_STATE_APPLIED ? "APPLIED" : "CHECKED";
+> +    scnprintf(buf, sizeof(buf),
+> +              "Function                                 | status     | rc\n"
+> +              "-----------------------------------------+------------+----\n"
+> +              "%-40s | %-10s | %d",
+> +              installed[0] ? installed : "(none)", state, status.rc);
+> +
+> +    return copy_to_guest(uaddr, buf, sizeof(buf)) ? -EFAULT : 0;
+> +}
+> +
+> +static const struct hypfs_funcs filter_status_funcs = {
+> +    .enter = hypfs_node_enter,
+> +    .exit = hypfs_node_exit,
+> +    .read = filter_status_read,
+> +    .write = hypfs_write_deny,
+> +    .getsize = filter_status_getsize,
+> +    .findentry = hypfs_leaf_findentry,
+> +};
+> +
+> +static HYPFS_VARSIZE_INIT(filter_status, XEN_HYPFS_TYPE_STRING,
+> +                         "filter_status", TRACE_STATUS_SIZE, &filter_status_funcs);
+> +
+> +/*
+> + * /tracing/tracing_on
+> + * Enable or disable tracing by writing 1 or 0.
+> + */
+> +static int cf_check tracing_on_read(const struct hypfs_entry *entry,
+> +                                    XEN_GUEST_HANDLE_PARAM(void) uaddr)
+> +{
+> +    char buf[] = "0";
+> +
+> +    buf[0] = tracing_is_on() ? '1' : '0';
+> +
+> +    return copy_to_guest(uaddr, buf, sizeof(buf)) ? -EFAULT : 0;
+> +}
+> +
+> +static int cf_check tracing_on_write(struct hypfs_entry_leaf *leaf,
+> +                                     XEN_GUEST_HANDLE_PARAM(const_void) uaddr,
+> +                                     unsigned int ulen)
+> +{
+> +    char buf[sizeof("0\n") + 1];
+> +    char *enabled;
+> +
+> +    if ( ulen > sizeof("0\n") )
+> +        return -EINVAL;
+> +
+> +    if ( copy_from_guest(buf, uaddr, ulen) )
+> +        return -EFAULT;
+> +
+> +    buf[ulen] = '\0';
+> +    enabled = strim(buf);
+> +
+> +    if ( strlen(enabled) != 1 || (enabled[0] != '0' && enabled[0] != '1') )
+> +        return -EINVAL;
+> +
+> +    return tracing_set_on(enabled[0] == '1');
+> +}
+> +
+> +static unsigned int cf_check tracing_on_getsize(const struct hypfs_entry *entry)
+> +{
+> +    return sizeof("0");
+> +}
+> +
+> +static const struct hypfs_funcs tracing_on_funcs = {
+> +    .enter = hypfs_node_enter,
+> +    .exit = hypfs_node_exit,
+> +    .read = tracing_on_read,
+> +    .write = tracing_on_write,
+> +    .getsize = tracing_on_getsize,
+> +    .findentry = hypfs_leaf_findentry,
+> +};
+> +
+> +static HYPFS_VARSIZE_INIT(tracing_on, XEN_HYPFS_TYPE_STRING,
+> +                          "tracing_on", sizeof("0\n"), &tracing_on_funcs);
+> +
+> +/*
+> + * /tracing/trace
+> + * Print the output from the current tracer.
+> + */
+> +static unsigned int cf_check trace_getsize(const struct hypfs_entry *entry)
+> +{
+> +    const struct tracer *tracer = global_trace.current_trace;
+> +    unsigned int size;
+> +
+> +    if ( !tracer->get_trace_size || !tracer->print_trace )
+> +        return sizeof("");
+> +
+> +    size = tracer->get_trace_size(&global_trace);
+> +
+> +    return size ? size : sizeof("");
+> +}
+> +
+> +static const struct hypfs_entry *cf_check trace_enter(const struct hypfs_entry *entry)
+> +{
+> +    const struct tracer *tracer = global_trace.current_trace;
+> +    int rc;
+> +
+> +    if ( tracing_is_busy() )
+> +        return ERR_PTR(-EBUSY);
+
+To list a directory, hypfs calls ->enter on every entry in it, and
+gives up if one fails. So while tracing runs, listing /tracing fails
+with -EBUSY.
+
+If you move the busy check out of ->enter, into read and clear of
+/tracing/trace, it should work.
+
+
+> +    if ( tracer->enter )
+> +    {
+> +        rc = tracer->enter(&global_trace);
+> +        if ( rc )
+> +            return ERR_PTR(rc);
+> +    }
+> +
+> +    return entry;
+> +}
+> +
+> +static void cf_check trace_exit(const struct hypfs_entry *entry)
+> +{
+> +    const struct tracer *tracer = global_trace.current_trace;
+> +
+> +    if ( tracer->exit )
+> +        tracer->exit(&global_trace);
+> +}
+> +
+> +static int cf_check trace_read(const struct hypfs_entry *entry,
+> +                               XEN_GUEST_HANDLE_PARAM(void) uaddr)
+> +{
+> +    const struct tracer *tracer = global_trace.current_trace;
+> +    unsigned int size;
+> +    char *buf;
+> +    ssize_t len;
+> +    int rc = 0;
+> +
+> +    if ( tracing_is_busy() )
+> +        return -EBUSY;
+> +
+> +    if ( !tracer->get_trace_size || !tracer->print_trace )
+> +        return copy_to_guest(uaddr, "", sizeof("")) ? -EFAULT : 0;
+> +
+> +    size = tracer->get_trace_size(&global_trace);
+> +    if ( !size )
+> +        return copy_to_guest(uaddr, "", sizeof("")) ? -EFAULT : 0;
+> +
+> +    buf = xzalloc_array(char, size);
+> +    if ( !buf )
+> +        return -ENOMEM;
+> +
+> +    len = tracer->print_trace(&global_trace, buf, size);
+> +    if ( len < 0 )
+> +    {
+> +        rc = (int)len;
+> +        goto out;
+> +    }
+> +    buf[len] = '\0';
+> +
+> +    if ( copy_to_guest(uaddr, buf, size) )
+> +        rc = -EFAULT;
+> +
+> + out:
+> +    xfree(buf);
+> +
+> +    return rc;
+> +}
+> +
+> +static int cf_check trace_write(struct hypfs_entry_leaf *leaf,
+> +                                XEN_GUEST_HANDLE_PARAM(const_void) uaddr,
+> +                                unsigned int ulen)
+> +{
+> +    const struct tracer *tracer = global_trace.current_trace;
+> +
+> +    if ( tracing_is_busy() )
+> +        return -EBUSY;
+> +
+> +    if ( trace_operation_pending() )
+> +        return -EBUSY;
+> +
+> +    if ( !tracer->clear_trace )
+> +        return 0;
+> +
+> +    return tracer->clear_trace(&global_trace);
+> +}
+> +
+> +static const struct hypfs_funcs trace_funcs = {
+> +    .enter = trace_enter,
+> +    .exit = trace_exit,
+> +    .read = trace_read,
+> +    .write = trace_write,
+> +    .getsize = trace_getsize,
+> +    .findentry = hypfs_leaf_findentry,
+> +};
+> +
+> +static HYPFS_VARSIZE_INIT(trace, XEN_HYPFS_TYPE_STRING, "trace", sizeof("0\n"), &trace_funcs);
+> +
+> +int __init trace_register_tracer(struct tracer *tracer)
+> +{
+> +    if ( !tracer->name )
+> +        return -EINVAL;
+> +
+> +    if ( trace_find_tracer(tracer->name) )
+> +        return -EEXIST;
+> +
+> +    list_add_tail(&tracer->list, &tracer_list);
+> +
+> +    return 0;
+> +}
+> +
+> +static void __init initialize_hypfs_trace(void)
+> +{
+> +    int rc;
+> +
+> +    rc = trace_register_tracer(&nop_tracer);
+> +    BUG_ON(rc);
+> +
+> +    hypfs_string_set_reference(&current_tracer, "");
+> +    hypfs_string_set_reference(&available_tracers, "");
+> +    hypfs_string_set_reference(&available_functions, "");
+> +    hypfs_string_set_reference(&set_function_filter, "");
+> +    hypfs_string_set_reference(&filter_status, "");
+> +    hypfs_string_set_reference(&tracing_on, "");
+> +    hypfs_string_set_reference(&trace, "");
+> +
+> +    hypfs_add_dir(&hypfs_root, &tracing_dir, true);
+> +    hypfs_add_leaf(&tracing_dir, &available_tracers, true);
+> +    hypfs_add_leaf(&tracing_dir, &current_tracer, true);
+> +    hypfs_add_leaf(&tracing_dir, &available_functions, true);
+> +    hypfs_add_leaf(&tracing_dir, &set_function_filter, true);
+> +    hypfs_add_leaf(&tracing_dir, &filter_status, true);
+> +    hypfs_add_leaf(&tracing_dir, &tracing_on, true);
+> +    hypfs_add_leaf(&tracing_dir, &trace, true);
+> +}
+> +
+> +static int __init cf_check hypfs_trace_init(void)
+> +{
+> +    initialize_hypfs_trace();
+> +
+> +    return 0;
+> +}
+> +__initcall(hypfs_trace_init);
 > diff --git a/xen/common/livepatch.c b/xen/common/livepatch.c
-> index 38d0cf8635..c5718225ab 100644
+> index c5718225ab..77901d049b 100644
 > --- a/xen/common/livepatch.c
 > +++ b/xen/common/livepatch.c
 > @@ -7,6 +7,7 @@
 >  #include <xen/elf.h>
 >  #include <xen/err.h>
 >  #include <xen/guest_access.h>
-> +#include <xen/kernel.h>
+> +#include <xen/hypfs-trace.h>
+>  #include <xen/kernel.h>
 >  #include <xen/keyhandler.h>
 >  #include <xen/lib.h>
->  #include <xen/list.h>
-> @@ -198,6 +199,76 @@ static const char *cf_check livepatch_symbols_lookup(
->      return n;
+> @@ -50,6 +51,11 @@ static LIST_HEAD(applied_list);
+>  static unsigned int payload_cnt;
+>  static unsigned int payload_version = 1;
+>  
+> +#ifdef CONFIG_LIVEPATCH_TRACER
+> +#define LIVEPATCH_TRACE_ON  100
+> +#define LIVEPATCH_TRACE_OFF 101
+> +#endif
+> +
+>  /* Defines an outstanding patching action. */
+>  struct livepatch_work
+>  {
+> @@ -59,7 +65,7 @@ struct livepatch_work
+>      struct payload *data;        /* The payload on which to act. */
+>      volatile bool do_work;       /* Signals work to do. */
+>      volatile bool ready;         /* Signals all CPUs synchronized. */
+> -    unsigned int cmd;            /* Action request: LIVEPATCH_ACTION_* */
+> +    unsigned int cmd;            /* Action request: LIVEPATCH_ACTION_* or LIVEPATCH_TRACE_* */
+>  };
+>  
+>  /* There can be only one outstanding patching action. */
+> @@ -237,6 +243,9 @@ livepatch_trace_dispatcher(unsigned long ip, unsigned long parent_ip)
+>      }
+>  
+>  out:
+> +#ifdef CONFIG_LIVEPATCH_TRACER
+> +    trace_dispatch_callbacks(ip, parent_ip);
+> +#endif
+>      rcu_read_unlock(&rcu_payload_lock);
+>  
+>      this_cpu(livepatch_trace_recursing) = false;
+> @@ -1832,6 +1841,27 @@ static void livepatch_do_action(void)
+>          }
+>          break;
+>  
+> +#ifdef CONFIG_LIVEPATCH_TRACER
+> +    case LIVEPATCH_TRACE_ON:
+> +    case LIVEPATCH_TRACE_OFF:
+> +    {
+> +        bool applying = livepatch_work.cmd == LIVEPATCH_TRACE_ON;
+> +
+> +        rc = applying ? apply_payload(data) : revert_payload(data);
+> +
+> +        if ( rc )
+> +        {
+> +            printk(XENLOG_ERR LIVEPATCH
+> +                   "Failed to %s tracer: %d\n", applying ? "attach" : "detach", rc);
+> +            break;
+> +        }
+> +
+> +        data->state = applying ? LIVEPATCH_STATE_APPLIED : LIVEPATCH_STATE_CHECKED;
+> +
+> +        break;
+> +    }
+> +#endif
+> +
+>      default:
+>          rc = -EINVAL; /* Make GCC5 happy. */
+>          ASSERT_UNREACHABLE();
+> @@ -1918,6 +1948,70 @@ static int schedule_work(struct payload *data, uint32_t cmd, uint32_t timeout)
+>      return 0;
 >  }
 >  
-> +#ifdef CONFIG_PATCHABLE_FUNCTION_ENTRY
-> +/* Avoid recursive tracing. */
-> +static DEFINE_PER_CPU(bool, livepatch_trace_recursing);
-> +
-> +void __attribute__((patchable_function_entry(0, 0)))
-> +livepatch_trace_dispatcher(unsigned long ip, unsigned long parent_ip)
+> +#ifdef CONFIG_LIVEPATCH_TRACER
+> +int livepatch_schedule_trace_on(struct payload *payload, struct livepatch_func *func, unsigned long ip)
 > +{
-> +    const struct payload *data;
-> +    unsigned int i;
-> +    const struct livepatch_func *f;
+> +    void *old_addr;
+> +    int rc;
 > +
-> +    if ( this_cpu(livepatch_trace_recursing) )
-> +        return;
-> +
-> +    this_cpu(livepatch_trace_recursing) = true;
-> +
-> +    rcu_read_lock(&rcu_payload_lock);
-> +
-> +    list_for_each_entry_rcu ( data, &payload_list, list )
+> +    spin_lock(&payload_lock);
+> +    if ( is_work_scheduled(payload) )
 > +    {
-> +        if ( data->state != LIVEPATCH_STATE_APPLIED || !data->is_trace )
-> +            continue;
+> +        rc = -EBUSY;
+> +        goto out;
+> +    }
 > +
-> +        for ( i = 0; i < data->nfuncs; ++i )
-> +        {
-> +            f = &data->funcs[i];
+> +    old_addr = func->old_addr;
+> +    func->old_addr = (void *)ip;
 > +
-> +            if ( arch_livepatch_trace_entry((unsigned long)f->old_addr) != ip )
-> +                continue;
-> +
-> +            ASSERT(f->new_addr);
-> +            ((livepatch_trace_func_t)(unsigned long)f->new_addr)((unsigned long)f->old_addr, parent_ip);
-> +
-> +            goto out;
-> +        }
+> +    payload->rc = -EAGAIN;
+> +    rc = schedule_work(payload, LIVEPATCH_TRACE_ON, 0);
+> +    if ( rc )
+> +    {
+> +        func->old_addr = old_addr;
+> +        payload->rc = rc;
 > +    }
 > +
 > +out:
-> +    rcu_read_unlock(&rcu_payload_lock);
+> +    spin_unlock(&payload_lock);
 > +
-> +    this_cpu(livepatch_trace_recursing) = false;
+> +    return rc;
 > +}
 > +
-> +/* Table of functions whose entries have been reserved for tracing. */
-> +extern const unsigned long __start_patchable_function_entries[];
-> +extern const unsigned long __stop_patchable_function_entries[];
-> +
-> +bool __attribute__((patchable_function_entry(0, 0)))
-> +livepatch_is_patchable_trace_entry(unsigned long addr)
+> +int livepatch_schedule_trace_off(struct payload *payload)
 > +{
-> +    const unsigned long *p;
-> +    unsigned long site;
+> +    int rc;
 > +
-> +    /* The table contains init functions. Reject them. */
-> +    if ( !is_active_kernel_text(addr) )
-> +        return false;
-> +
-> +    site = arch_livepatch_trace_entry(addr);
-> +
-> +    for ( p = __start_patchable_function_entries;
-> +          p < __stop_patchable_function_entries; p++ )
+> +    spin_lock(&payload_lock);
+> +    if ( is_work_scheduled(payload) )
 > +    {
-> +        if ( *p == site )
-> +            return true;
+> +        spin_unlock(&payload_lock);
+> +        return -EBUSY;
 > +    }
 > +
-> +    return false;
+> +    payload->rc = -EAGAIN;
+> +    rc = schedule_work(payload, LIVEPATCH_TRACE_OFF, 0);
+> +    if ( rc )
+> +        payload->rc = rc;
+> +
+> +    spin_unlock(&payload_lock);
+> +
+> +    return rc;
 > +}
-> +#endif /* CONFIG_PATCHABLE_FUNCTION_ENTRY */
 > +
->  /* Lookup function's old address if not already resolved. */
->  static int resolve_old_address(struct livepatch_func *f,
->                                 const struct livepatch_elf *elf)
-> @@ -546,6 +617,9 @@ static int check_patching_sections(const struct livepatch_elf *elf)
+> +void livepatch_trace_get_status(const struct payload *payload,
+> +                                struct livepatch_trace_status *status)
+> +{
+> +    spin_lock(&payload_lock);
+> +    status->pending = is_work_scheduled(payload);
+> +    status->state = payload->state;
+> +    status->rc = payload->rc;
+> +    status->installed_ip = status->state == LIVEPATCH_STATE_APPLIED
+> +                           ? (unsigned long)payload->funcs[0].old_addr : 0;
+> +    spin_unlock(&payload_lock);
+> +}
+> +#endif /* CONFIG_LIVEPATCH_TRACER */
+> +
+>  static void cf_check tasklet_fn(void *unused)
 >  {
->      unsigned int i;
->      static const char *const names[] = { ELF_LIVEPATCH_FUNC,
-> +#ifdef CONFIG_PATCHABLE_FUNCTION_ENTRY
-> +                                         ELF_LIVEPATCH_TRACES,
+>      this_cpu(work_to_do) = 1;
+> @@ -1956,6 +2050,10 @@ static void noinline do_livepatch_work(void)
+>              ACTION(APPLY),
+>              ACTION(REVERT),
+>              ACTION(REPLACE),
+> +#ifdef CONFIG_LIVEPATCH_TRACER
+> +            [LIVEPATCH_TRACE_ON] = "TRACE_ON",
+> +            [LIVEPATCH_TRACE_OFF] = "TRACE_OFF",
 > +#endif
->                                           ELF_LIVEPATCH_LOAD_HOOKS,
->                                           ELF_LIVEPATCH_UNLOAD_HOOKS,
->                                           ELF_LIVEPATCH_PREAPPLY_HOOK,
-> @@ -691,7 +765,14 @@ static int prepare_payload(struct payload *payload,
->      struct virtual_region *region;
->      int rc;
->  
-> -    sec = livepatch_elf_sec_by_name(elf, ELF_LIVEPATCH_FUNC);
-> +#ifdef CONFIG_PATCHABLE_FUNCTION_ENTRY
-> +    sec = livepatch_elf_sec_by_name(elf, ELF_LIVEPATCH_TRACES);
-> +    payload->is_trace = !!sec;
+>      };
+>  #undef ACTION
+>      unsigned int cpu = smp_processor_id();
+> diff --git a/xen/include/xen/hypfs-trace.h b/xen/include/xen/hypfs-trace.h
+> new file mode 100644
+> index 0000000000..66caf74c3a
+> --- /dev/null
+> +++ b/xen/include/xen/hypfs-trace.h
+> @@ -0,0 +1,54 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +#ifndef __XEN_HYPFS_TRACE_H__
+> +#define __XEN_HYPFS_TRACE_H__
 > +
-> +    if ( !sec )
-> +#endif
-> +        sec = livepatch_elf_sec_by_name(elf, ELF_LIVEPATCH_FUNC);
-
-If a payload has both .livepatch.traces and .livepatch.funcs, the
-.livepatch.funcs entries are silently ignored. check_patching_sections()
-accepts both, so the payload uploads and reports APPLIED, but the
-function replacements were never installed. With
-CONFIG_PATCHABLE_FUNCTION_ENTRY=n it's the reverse: .livepatch.traces
-is silently dropped.
-
-Please reject both cases at upload, e.g.:
-
-    if ( sec && livepatch_elf_sec_by_name(elf, ELF_LIVEPATCH_FUNC) )
-    {
-        printk(XENLOG_ERR LIVEPATCH "%s: %s and %s are mutually exclusive\n",
-               elf->name, ELF_LIVEPATCH_FUNC, ELF_LIVEPATCH_TRACES);
-        return -EINVAL;
-    }
-        
-and -EOPNOTSUPP for .livepatch.traces when the option is off.
-
+> +#include <xen/init.h>
+> +#include <xen/list.h>
+> +#include <xen/livepatch.h>
+> +#include <xen/symbols.h>
+> +#include <xen/types.h>
+> +
+> +struct payload;
+> +struct tracer;
+> +
+> +/* State tracking the selected tracer and target function */
+> +struct trace_context {
+> +    const struct tracer *current_trace; /* Currently selected tracer */
+> +    struct payload *payload; /* Payload used for uploading tracers */
+> +    struct livepatch_func *func; /* Target function and tracer's callback address */
+> +    bool tracing_on; /* Whether callbacks may record events */
+> +};
+> +
+> +/* Operations registered by each tracer */
+> +struct tracer {
+> +    const char *name; /* Name of the tracer */
+> +    int (*enter)(struct trace_context *tr); /* Called when entering /tracing/trace */
+> +    void (*exit)(struct trace_context *tr); /* Called when exiting /tracing/trace */
+> +    int (*init)(struct trace_context *tr); /* Called when this tracer is selected */
+> +    int (*reset)(struct trace_context *tr); /* Called when this tracer is being deselected */
+> +    int (*start)(struct trace_context *tr); /* Called before recording gets enabled */
+> +    int (*stop)(struct trace_context *tr); /* Called before recording gets disabled */
+> +    int (*clear_trace)(struct trace_context *tr); /* Clear recorded events at the user's request */
+> +    unsigned int (*get_trace_size)(struct trace_context *tr); /* Required output buffer size */
+> +    ssize_t (*print_trace)(struct trace_context *tr, char *buf, size_t size); /* Format recorded output */
+> +    struct list_head list; /* Linked to 'tracer_list' */
+> +};
+> +
+> +/* Livepatch status shown under /filter_status */
+> +struct livepatch_trace_status {
+> +    unsigned long installed_ip;
+> +    uint32_t state;
+> +    int rc;
+> +    bool pending;
+> +};
+> +
+> +int __init trace_register_tracer(struct tracer *tracer);
+> +
+> +int trace_register_callback(livepatch_trace_func_t callback);
+> +int trace_unregister_callback(livepatch_trace_func_t callback);
+> +void trace_dispatch_callbacks(unsigned long ip, unsigned long parent_ip);
+> +
+> +void livepatch_trace_get_status(const struct payload *payload,
+> +                                struct livepatch_trace_status *status);
+> +
+> +#endif /* __XEN_HYPFS_TRACE_H__ */
+> diff --git a/xen/include/xen/livepatch.h b/xen/include/xen/livepatch.h
+> index c263193e7e..62284b38d3 100644
+> --- a/xen/include/xen/livepatch.h
+> +++ b/xen/include/xen/livepatch.h
+> @@ -147,6 +147,11 @@ struct payload;
+>  int revert_payload(struct payload *data);
+>  void revert_payload_tail(struct payload *data);
+>  
+> +int livepatch_schedule_trace_on(struct payload *payload,
+> +                                struct livepatch_func *func,
+> +                                unsigned long ip);
+> +int livepatch_schedule_trace_off(struct payload *payload);
+> +
+>  #else /* !CONFIG_LIVEPATCH */
+>  
+>  static inline int livepatch_op(struct xen_sysctl_livepatch_op *op)
+> -- 
+> 2.34.1
+> 
 
