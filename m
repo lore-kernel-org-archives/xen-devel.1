@@ -2,49 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A948606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E07606A31D
+	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 12:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=l70xfxOR
-Received: from list by lists.xenproject.org with outflank-mailman.1537127.1716788 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=lEnGww9I
+Received: from list by lists.xenproject.org with outflank-mailman.1537131.1716797 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeAyd-00085m-0y; Thu, 17 Dec 2026 12:52:55 +0000
+	id 1xeAyn-0008Rv-7T; Thu, 17 Dec 2026 12:53:05 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1537127.1716788; Thu, 17 Dec 2026 12:52:55 +0000
+Received: by outflank-mailman (output) from mailman id 1537131.1716797; Thu, 17 Dec 2026 12:53:05 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeAyc-00085d-UW; Thu, 17 Dec 2026 12:52:54 +0000
-Received: by outflank-mailman (input) for mailman id 1537127;
- Thu, 17 Dec 2026 12:52:53 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xeAyn-0008Ro-4C; Thu, 17 Dec 2026 12:53:05 +0000
+Received: by outflank-mailman (input) for mailman id 1537131;
+ Thu, 17 Dec 2026 12:53:03 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2840ff9e0000b29b@swg.vates.tech>)
- id 1xeAyb-000851-MT
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 12:52:53 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2841024e7000b29b@swg.vates.tech>)
+ id 1xeAyl-0008Qj-QB
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 12:53:03 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeAyb-00E33U-38
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 13:52:53 +0100
+ id 1xeAyl-006IoV-6k
+ for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 13:53:03 +0100
 Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2840ff9e0000b29b@swg.vates.tech>)
- id 6b23db1f-8faa-0a2a0a5109dd-0a2a45059fd0-26
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:52:53 +0100
-Received: from [185.255.28.35] (helo=prod-mta-13-02.swg-srv.net)
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2841024e7000b29b@swg.vates.tech>)
+ id 6b23db2b-bab6-0a2a0a5309dd-0a2a4505d744-28
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:03 +0100
+Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
  by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2840ff9e0000b29b@swg.vates.tech>)
- id 6b23db24-4cb1-0a2a45050019-b9ff1c239b6f-3
- for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:52:53 +0100
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2841024e7000b29b@swg.vates.tech>)
+ id 6b23db2e-4cb1-0a2a45050019-b9ff1c22a1eb-3
+ for <xen-devel@lists.xenproject.org>; Thu, 17 Dec 2026 13:53:03 +0100
 Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-02.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a2840ff9e0000b29b.002 for <xen-devel@lists.xenproject.org>
+ by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a2841024e7000b29b.001 for <xen-devel@lists.xenproject.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Thu, 17 Dec 2026 12:52:49 +0000
+ Thu, 17 Dec 2026 12:53:00 +0000
 Received: from bazzite.gpn.vates.fr (88-188-240-210.subs.proxad.net
  [88.188.240.210]) (Authenticated sender: teddy.astie@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id 6B2FB9201DA;
- Thu, 17 Dec 2026 12:52:48 +0000 (UTC)
+ by mail2.vates.fr (Postfix) with ESMTPSA id B9D3B9201DA;
+ Thu, 17 Dec 2026 12:52:59 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -55,21 +55,21 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=4QV8T/pu/mfSIVuQTTOVIX5Yk3nO4mp1EDagRpNPEF0=;
+ q=dns/txt; s=selector1; bh=nGlQ9ZX8eHDEhcgwSTfrb50T6IkEL134Pm/eizkEHso=;
  h=from:subject:date:message-id:to:cc:mime-version:content-type:in-reply-to:references:feedback-id;
- b=l70xfxOR3vGqg5fajo1BtxzaLJRJ1AOtvg+E5YjJ4csgzchg4lfroNH4kk6tvm7cTDgni8VCK
- tjsQ2Edw8RXyU1H5MicC2TkAe48t0Ch7kvisJwAGtiYned1NanSwmSfivuKVKGG2zO3O8nu0a+H
- /1FXJ9uuysNIAomyAi5B/3QqrJlWjywuwYlBRCFcX1g7dQk96MOaa3kFq52tomjWodaJBWTKRi0
- CtJC7T2vGVxq7KlcFb2fnyodlW4w775rrhY8qMPaNcsV/MYxkWjfSkYwE3PP2s8PqtVlVX+tdTM
- BLad4ipAWZngM7OznA7CVRz6ZHb4QpeoIIEdSvX5++yg==
-X-Zone-Loop: 45b284b1b72de7ab505cb65f9cdd44b695f0bb615793
+ b=lEnGww9IG5Ck849eaxf/kOKEIgJQcwptln2p8g9JPDoJv9HTSRFWwS0tNsGHMk3dSKHGi6pC4
+ 2d4ElazKnT659MibUnor6Lh9UEhTXBqXMjK7JzeF3EiVPd3hxTB+6skX9NttxQYb3APj8sWeBwP
+ kybQNf9BQu7E9nWF7ykAE+e3JdK6oA+Z8LfCsN4JDQ3KlG4kFwqLnV4Nk7Lgg2FHUAlTSzc8L8r
+ u/EV/w5/2qS62IMKwHea7XOz58riTmpt4ga0bEd2f4plXNu20QRAr2NlUV7djWRIGHKz8dC1bRY
+ H584M9Dx3hoYYLxv9QIwCKrMX1e93A8VJeHozlZc8lFQ==
+X-Zone-Loop: dd864a473fc5f79046e4c764dcc0cf86473fb8d3f6c2
 x-campaign-type: default
-x-transaction-id: 8ae3cf41-8f79-4e3a-92bb-dde9fc539957
-x-swg-uid: 01-552e6d2e-937f-4b05-ac93-72c83f7007e6
+x-transaction-id: 5e0d3aa3-b100-414a-97dc-d64c9bcf63c5
+x-swg-uid: 01-67a08aab-5f3f-493d-b1e7-2198f7f96ac6
 X-Mailer: Sweego
 Message-ID:
- <1797511969.8631fc262581453bbf619ec5b2062170.1a2840ff9e0000b29b@vates.tech>
-x-swg-bid: 1797511969.8631fc262581453bbf619ec5b2062170.1a2840ff9e0000b29b
+ <1797511980.8631fc262581453bbf619ec5b2062170.1a2841024e7000b29b@vates.tech>
+x-swg-bid: 1797511980.8631fc262581453bbf619ec5b2062170.1a2841024e7000b29b
 Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
 x-campaign-id: default
 x-client-id: 8631fc262581453bbf619ec5b2062170
@@ -77,21 +77,20 @@ From: Teddy Astie <teddy.astie@vates.tech>
 To: xen-devel@lists.xenproject.org
 Cc: Teddy Astie <teddy.astie@vates.tech>,
 	Anthony PERARD <anthony.perard@vates.tech>,
-	Juergen Gross <jgross@suse.com>,
-	Andrew Cooper <andrew.cooper3@citrix.com>
-Subject: [PATCH v2 02/12] tools/libxl: Set a new domain's CPU policy before creating its vCPUs
-Date: Thu, 17 Dec 2026 13:52:43 +0100
+	Juergen Gross <jgross@suse.com>
+Subject: [PATCH v2 03/12] libs/guest: Size the PV restore vCPU state once the vCPUs exist
+Date: Thu, 17 Dec 2026 13:52:51 +0100
 In-Reply-To: <1797511883.8631fc262581453bbf619ec5b2062170.1a2840eab4a000b29b@vates.tech>
 References: <1797511883.8631fc262581453bbf619ec5b2062170.1a2840eab4a000b29b@vates.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.ec.7b170be177188e7d.1a2840ff739.4e1aaa0e11f7b10c=-"
+Content-Type: multipart/alternative; boundary="-=Part.ed.36a8a1abcd197078.1a284102360.2490073c4f02cdf3=-"
 X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797511968569
-X-purgate-ID: tlsNG-c201ff/1797511973-F50A22A1-D3BDB63A/0/0
+X-Bm-Transport-Timestamp: 1797511979872
+X-purgate-ID: tlsNG-c201ff/1797511983-F64B42A1-B244A327/0/0
 X-purgate-type: clean
-X-purgate-size: 3125
+X-purgate-size: 3888
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -100,78 +99,115 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.ec.7b170be177188e7d.1a2840ff739.4e1aaa0e11f7b10c=-
+---=Part.ed.36a8a1abcd197078.1a284102360.2490073c4f02cdf3=-
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-libxl__build_pre() creates the vCPUs with xc_domain_max_vcpus() first,
-and only applies the CPU policy at its end=2E  Each vCPU is therefore
-constructed against the domain's default policy, and Xen has to revisit
-every vCPU when the real policy is set, through
-domain_cpu_policy_changed()=2E  Anything decided once, when a vCPU is
-constructed, can't depend on the policy the guest will actually see=2E
+x86_pv_setup() sizes the array holding the stashed vCPU records from the
+domain's max_vcpu_id, read before the stream is processed=2E  This
+requires the toolstack to have created the domain's vCPUs before
+starting the restore=2E
 
-libxl__cpuid_legacy() needs nothing that libxl__build_pre() sets up
-after creating the vCPUs: it only uses the domain's type and the build
-information=2E  Move it ahead of xc_domain_max_vcpus()=2E
+The vCPUs ought to be created after the domain's CPU policy is set, as
+Xen configures each vCPU from it, and the policy of a domain being
+restored is only known once the stream's static data has been processed=2E
+A domain without vCPUs at setup would get a zero-sized array, and every
+vCPU record would be rejected as out of range=2E
 
-Domains being restored or migrated in still get their policy from the
-stream, after their vCPUs were created; this is dealt with separately=2E
+Allocate the array when the first vCPU record arrives instead, by which
+point the static data has been processed=2E  Fail with a clear error if
+the domain has no vCPUs by then=2E  There is no change for a toolstack
+that creates the vCPUs before the restore=2E
 
-Suggested-by: Andrew Cooper <andrew=2Ecooper3@citrix=2Ecom>
 Signed-off-by: Teddy Astie <teddy=2Eastie@vates=2Etech>
 ---
- tools/libs/light/libxl_dom=2Ec | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ tools/libs/guest/xg_sr_restore_x86_pv=2Ec | 48 ++++++++++++++++++++-----
+ 1 file changed, 39 insertions(+), 9 deletions(-)
 
-diff --git a/tools/libs/light/libxl_dom=2Ec b/tools/libs/light/libxl_dom=
-=2Ec
-index 4ff5f65f6f=2E=2E9fc1b80740 100644
---- a/tools/libs/light/libxl_dom=2Ec
-+++ b/tools/libs/light/libxl_dom=2Ec
-@@ -244,6 +244,18 @@ int libxl__build_pre(libxl__gc *gc, uint32_t domid,
-     int rc;
-     uint64_t size;
-=20
-+    /*
-+     * Xen configures each vCPU from the domain's CPU policy, so set the
-+     * policy before creating the vCPUs=2E  This is only done for brand n=
-ew
-+     * domains: domains being migrated-in/restored have CPUID handled dur=
-ing
-+     * the static_data_done() callback=2E
-+     */
-+    if (!state->restore && !state->soft_reset) {
-+        rc =3D libxl__cpuid_legacy(ctx, domid, false, info);
-+        if (rc)
-+            return rc;
-+    }
-+
-     if (xc_domain_max_vcpus(ctx->xch, domid, info->max_vcpus) !=3D 0) {
-         LOG(ERROR, "Couldn't set max vcpu count");
-         return ERROR_FAIL;
-@@ -371,17 +383,7 @@ int libxl__build_pre(libxl__gc *gc, uint32_t domid,
-     state->store_port =3D xc_evtchn_alloc_unbound(ctx->xch, domid, state-=
->store_domid);
-     state->console_port =3D xc_evtchn_alloc_unbound(ctx->xch, domid, stat=
-e->console_domid);
-=20
--    rc =3D libxl__arch_domain_create(gc, d_config, state, domid);
--    if (rc) goto out;
--
--    /* Construct a CPUID policy, but only for brand new domains=2E  Domai=
-ns
--     * being migrated-in/restored have CPUID handled during the
--     * static_data_done() callback=2E */
--    if (!state->restore && !state->soft_reset)
--        rc =3D libxl__cpuid_legacy(ctx, domid, false, info);
--
--out:
--    return rc;
-+    return libxl__arch_domain_create(gc, d_config, state, domid);
+diff --git a/tools/libs/guest/xg_sr_restore_x86_pv=2Ec b/tools/libs/guest/=
+xg_sr_restore_x86_pv=2Ec
+index 876748c11e=2E=2Ea20f0689f4 100644
+--- a/tools/libs/guest/xg_sr_restore_x86_pv=2Ec
++++ b/tools/libs/guest/xg_sr_restore_x86_pv=2Ec
+@@ -742,6 +742,42 @@ static int handle_x86_pv_p2m_frames(struct xc_sr_cont=
+ext *ctx,
+     return 0;
  }
 =20
- static int set_vnuma_affinity(libxl__gc *gc, uint32_t domid,
++/*
++ * Allocate the space for the stashed vcpu state, one entry per vcpu of t=
+he
++ * domain=2E  This can't be done at setup: the toolstack may only create =
+the
++ * vcpus once the static data, which contains the CPU policy, has been
++ * processed=2E
++ */
++static int x86_pv_alloc_vcpus(struct xc_sr_context *ctx)
++{
++    xc_interface *xch =3D ctx->xch;
++    xc_domaininfo_t di;
++
++    if ( xc_domain_getinfo_single(xch, ctx->domid, &di) < 0 )
++    {
++        PERROR("Failed to get dominfo for dom%u", ctx->domid);
++        return -1;
++    }
++
++    if ( di=2Emax_vcpu_id =3D=3D XEN_INVALID_MAX_VCPU_ID )
++    {
++        ERROR("Domain has no vcpus");
++        return -1;
++    }
++
++    ctx->x86=2Epv=2Erestore=2Evcpus =3D calloc(sizeof(struct xc_sr_x86_pv=
+_restore_vcpu),
++                                       di=2Emax_vcpu_id + 1);
++    if ( !ctx->x86=2Epv=2Erestore=2Evcpus )
++    {
++        errno =3D ENOMEM;
++        return -1;
++    }
++
++    ctx->x86=2Epv=2Erestore=2Enr_vcpus =3D di=2Emax_vcpu_id + 1;
++
++    return 0;
++}
++
+ /*
+  * Processes X86_PV_VCPU_{BASIC,EXTENDED,XSAVE,MSRS} records from the str=
+eam=2E
+  * The blobs are all stashed to one side as they need to be deferred unti=
+l the
+@@ -805,6 +841,9 @@ static int handle_x86_pv_vcpu_blob(struct xc_sr_contex=
+t *ctx,
+         goto out;
+     }
+=20
++    if ( !ctx->x86=2Epv=2Erestore=2Evcpus && x86_pv_alloc_vcpus(ctx) )
++        goto out;
++
+     /* Check that the vcpu id is within range=2E */
+     if ( vhdr->vcpu_id >=3D ctx->x86=2Epv=2Erestore=2Enr_vcpus )
+     {
+@@ -1061,15 +1100,6 @@ static int x86_pv_setup(struct xc_sr_context *ctx)
+     if ( rc )
+         return rc;
+=20
+-    ctx->x86=2Epv=2Erestore=2Enr_vcpus =3D ctx->dominfo=2Emax_vcpu_id + 1=
+;
+-    ctx->x86=2Epv=2Erestore=2Evcpus =3D calloc(sizeof(struct xc_sr_x86_pv=
+_restore_vcpu),
+-                                       ctx->x86=2Epv=2Erestore=2Enr_vcpus=
+);
+-    if ( !ctx->x86=2Epv=2Erestore=2Evcpus )
+-    {
+-        errno =3D ENOMEM;
+-        return -1;
+-    }
+-
+     rc =3D x86_pv_map_m2p(ctx);
+     if ( rc )
+         return rc;
 --=20
 2=2E56=2E1
 
@@ -184,5 +220,5 @@ XCP-ng & Xen Orchestra - Vates s=
 olutions
 
 web: https://vates=2Etech
----=Part.ec.7b170be177188e7d.1a2840ff739.4e1aaa0e11f7b10c=---
+---=Part.ed.36a8a1abcd197078.1a284102360.2490073c4f02cdf3=---
 
