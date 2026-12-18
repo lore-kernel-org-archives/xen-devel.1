@@ -2,39 +2,39 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F38606A32F
-	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:10:43 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1539804.1717887 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE918606A32D
+	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 10:29:13 +0000 (UTC)
+Received: from list by lists.xenproject.org with outflank-mailman.1539857.1717895 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeUuz-0001g5-Bm; Fri, 18 Dec 2026 10:10:29 +0000
+	id 1xeVCu-0004uQ-Qs; Fri, 18 Dec 2026 10:29:00 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1539804.1717887; Fri, 18 Dec 2026 10:10:29 +0000
+Received: by outflank-mailman (output) from mailman id 1539857.1717895; Fri, 18 Dec 2026 10:29:00 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeUuz-0001fx-8i; Fri, 18 Dec 2026 10:10:29 +0000
-Received: by outflank-mailman (input) for mailman id 1539804;
- Fri, 18 Dec 2026 10:10:27 +0000
+	id 1xeVCu-0004uJ-O8; Fri, 18 Dec 2026 10:29:00 +0000
+Received: by outflank-mailman (input) for mailman id 1539857;
+ Fri, 18 Dec 2026 10:28:59 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <lin.liu01@citrix.com>) id 1xeUux-0001em-RE
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 10:10:27 +0000
+ (envelope-from <lin.liu01@citrix.com>) id 1xeVCt-0004t5-4E
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 10:28:59 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeUuw-003sTx-R7
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 11:10:26 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xeVCs-009WUb-HG
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 11:28:58 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <lin.liu01@citrix.com>)
- id 6b250684-2eae-0a2a0a5409dd-0a2a450bc43c-38
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 11:10:26 +0100
+ id 6b250ae1-e002-0a2a0a5209dd-0a2a45039332-48
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 11:28:58 +0100
 Received: from [160.101.131.9] (helo=na1pdmzitismtp02.tibco.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <lin.liu01@citrix.com>)
- id 6b250691-b7e8-0a2a450b0019-a0658309c6f0-3
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 11:10:26 +0100
+ id 6b250981-fae8-0a2a45030019-a0658309c868-3
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 11:22:57 +0100
 Received: from cdev-nkg (unknown [10.113.40.46])
- by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id F2591896ED83;
- Fri, 18 Dec 2026 05:08:09 -0500 (EST)
+ by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 25197896F3B1;
+ Fri, 18 Dec 2026 05:20:40 -0500 (EST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,20 +53,20 @@ Cc: linux-kernel@vger.kernel.org,
 	Stefano Stabellini <sstabellini@kernel.org>,
 	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
 	Boris Ostrovsky <boris.ostrovsky@oracle.com>
-Subject: [PATCH] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
-Date: Fri, 18 Dec 2026 10:10:04 +0000
-Message-ID: <7e7d9e58ef7404cdf6e582bd3ca2091a394e9bd7.1797588454.git.lin.liu01@citrix.com>
+Subject: [PATCH RESEND] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
+Date: Fri, 18 Dec 2026 10:22:20 +0000
+Message-ID: <a368cd6b9650eef4012311007ca9ca2b706ed6f0.1797589060.git.lin.liu01@citrix.com>
 X-Mailer: git-send-email 2.52.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-42698a/1797588626-1AEDE9EA-912FCCF4/0/0
+X-purgate-ID: tlsNG-33051d/1797589377-6D4D74E9-D7655C72/0/0
 X-purgate-type: clean
-X-purgate-size: 2740
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-purgate-size: 2787
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -103,6 +103,7 @@ above xs_reboot_notify() already intends.
 
 Fixes: fd8aa9095a95 ("xen: optimize xenbus driver for multiple concurrent xenstore accesses")
 Cc: stable@vger.kernel.org
+Signed-off-by: Lin Liu <lin.liu01@citrix.com>
 ---
  drivers/xen/xenbus/xenbus_xs.c | 8 ++++++++
  1 file changed, 8 insertions(+)
