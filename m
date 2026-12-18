@@ -2,46 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315FD606A32D
-	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:57:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9363C606A32D
+	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 09:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eltHnsx1
-Received: from list by lists.xenproject.org with outflank-mailman.1539684.1717833 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=gojU8spx
+Received: from list by lists.xenproject.org with outflank-mailman.1539737.1717841 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeTmU-0000Th-AX; Fri, 18 Dec 2026 08:57:38 +0000
+	id 1xeUKo-00082d-S3; Fri, 18 Dec 2026 09:33:06 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1539684.1717833; Fri, 18 Dec 2026 08:57:38 +0000
+Received: by outflank-mailman (output) from mailman id 1539737.1717841; Fri, 18 Dec 2026 09:33:06 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeTmU-0000Ta-71; Fri, 18 Dec 2026 08:57:38 +0000
-Received: by outflank-mailman (input) for mailman id 1539684;
- Fri, 18 Dec 2026 08:57:37 +0000
+	id 1xeUKo-00082W-On; Fri, 18 Dec 2026 09:33:06 +0000
+Received: by outflank-mailman (input) for mailman id 1539737;
+ Fri, 18 Dec 2026 09:33:04 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xeTmT-0000TU-0e
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 08:57:37 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xeUKm-00082Q-MN
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 09:33:04 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeTmS-0097xL-9k
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 09:57:36 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xeUKl-009Gd0-WC
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 10:33:04 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b24f576-2eae-0a2a0a5409dd-0a2a4501aa4e-34
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 09:57:36 +0100
-Received: from [209.85.128.46] (helo=mail-wm1-f46.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b24f580-5bcc-0a2a45010019-d155802eac0e-3
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 09:57:36 +0100
-Received: by mail-wm1-f46.google.com with SMTP id
- 5b1f17b1804b1-4bd84544573so12949675e9.0
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 00:57:36 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4aecf5dsm32486245e9.5.2026.12.18.00.57.34
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 18 Dec 2026 00:57:35 -0800 (PST)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b24fdce-8faa-0a2a0a5109dd-0a2a45048e0a-4
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 10:33:03 +0100
+Received: from [74.6.129.83] (helo=sonic317-28.consmr.mail.bf2.yahoo.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b24fdce-b57f-0a2a45040019-4a06815388e3-3
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 10:33:03 +0100
+Received: from sonic.gate.mail.ne1.yahoo.com by
+ sonic317.consmr.mail.bf2.yahoo.com with HTTP; Fri, 18 Dec 2026 09:33:02 +0000
+Received: by hermes--production-ir2-7c4859dc89-qhgqd (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID c5cf9d6cb855197bf48da07d4c95b276; 
+ Fri, 18 Dec 2026 09:32:56 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,183 +47,131 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Content-Language:References:Cc:To:Subject:From:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797584255; x=1798189055; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UNeKW265NFHNwiFAAf4RvdGwHcDRNgTVzK+wj+f/xeY=;
-        b=eltHnsx1qRRXYlRkpWH/yqBiHmSjT2BbF9ph4cmBUGRrj/rTaDNlTuBE17zw4Jwvwh
-         FIW3lKFiIf0zjy2uPZcQf79FJ2iGkmY7XIda8Zw3gQZhfxUIFIfVF0FijaFHNeZFJ58K
-         bRZg/E/0pS8CYkPT6GQPgZuyBcsXfdO3MbYRj8sl8VCzU2oTxANDjWCKFGzxH9PMU2FB
-         KuvvK4UZ4WXxSmhfMw5pCtH8Jw8uM6Oqphfw8gMxJTAoDvhF0Fmwr951GqZAoSYZk8Cw
-         412DzKOINwnCY/rkYB5WvSlxDgCNsM3vZfb6a8WTRGw911pC0HaaSLyZPHnBW5OxRdS6
-         8zGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584255; x=1798189055;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UNeKW265NFHNwiFAAf4RvdGwHcDRNgTVzK+wj+f/xeY=;
-        b=lo5o+aE5ltAqajW5WrzgmDiWC39FjREjdMUbW1TR/yDQ/JMelM7UmPG8cURXhxYDwq
-         yq/ocT9snhBJN0tYisIoM9n8Hm0CBnD+sTtFo9xXb80tYoX7lfGCFQfUJMopCLNg7S7d
-         lBe+QkxPNykAy1O5i7JI+99sDneXmg1tidKKwTdG+iIVcfCgmNKVhgXy9Pyg/RJ6e4lt
-         vObtZkpm8wxqVhdQunGqHQru9X+RFU2alIVY4YIljTkfv+cUtbTUHNpcKqjBMkAlrwRn
-         +Vfo/7+w00sAuapSlzGb+aDdjBuoc2dbMPIVnrquH4M2WZx/L2vzeOShmXRvyKfpEauO
-         g2Xw==
-X-Gm-Message-State: AB4q+uGa3YWmfi8CtLoPR6M+kH2iZB6bzrNB5CxUzFVtjKxu35JJi/jc
-	AOJKtVfyVcJ+wJnfnMVwvqTwzAJUnMPRETgJ7LuEp+fMAyUGyLZvbR2j
-X-Gm-Gg: AZFdTZevRVAYJpIa30JRZ5i4PSVtc/JfNO4MclQaUUM11sUHjVG8akbR7tGdzweeEBZ
-	sqGKZwkuNYgTpDjw6Mk9/kNChwMJ867Q779epTuAbMRvKvQT0WW8NUtnn/t5e0u95YxKB06i/68
-	s1CLwoZ0rtwzLh+dChux8kAXmrS+vLw+hBEUJ9YKHXBEGdUn9OZ6lNdeKs3Sj32wW/TgKzFJNaJ
-	kH3qHWq2RbpyzAeiBZIn544ziw5ZcRqSf0lmYX1KXHVuG7s+E2vvOcICZeD0ATFxR14KKw0z55x
-	T8bLbCZcwpIwTUXJl9n6cMXh5yrk80+F5anqMIVeiKwB4Y64dfgtz7vXDK+rlUOUddZ6VmGyc1x
-	iT2EnHXYnrjHP0jxig4pVQVGgjiuTovCBGDl4KJv5x81JLy79wPvAsdTv99LVTPisYJH4kRRvYM
-	RdCXz1Gd32O3ogjnCdOZ0h+HmZFpIF/ULDFnHM4dvVBY9u9HfZgyMiIT6ABLQ+4YJA+ztOP/Y0B
-	tO6sjJ46wbJe0x5xwiLL3CCv4UFn6fXwkOm4PVdox/O/pyAvichhw5pPeiymOfTOGcG6IPbGe2r
-	fGOnIe65THpTtpsmeSHuPaI9k5JOfZLdR0cEiIBtzw7pRUGFpeFHNv85oAQrfZYD6XD0klyx5Hw
-	LjyMvhgfe5F071Jts49ln5hA+lwebbpSFbosFw+1F6Z6D
-X-Received: by 2002:a05:600c:8012:b0:4a4:3a2d:15da with SMTP id 5b1f17b1804b1-4bd9e0bacb3mr83061885e9.15.1797584255479;
-        Fri, 18 Dec 2026 00:57:35 -0800 (PST)
-Message-ID: <d7726d1e-e0a3-4ae4-928c-6abbcb31451b@gmail.com>
-Date: Fri, 18 Dec 2026 09:57:34 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
+ t=1797586382; bh=nyiH0FTdv2xw0l2vgY+gGOVd5D0NkEdHcwOW4apcaV4=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=gojU8spxywZ6PIXLywltLBptnzpek3SSCxQpyrdPfk2PyZVB861MmLo9hjSIBDI31fE6ARxJ1ca
+ tKTbyTMUhlJ9eMQvwkK2F7NkXe1SHYgvrC/2meVhoTmK1JlufZkrnvBd1pw+RayB087b88z7O4WYr
+ Io1e2EWjtBLFDHyUVc/nizndterz2kbOZQSV0Sd9/BtGIUDT1y3OfeUA7VjRqKleM+vgRNSX9hOvr
+ urEn6CYZlRzdEEW+zfiUH2FLTayiB9PnhdkuIVZRjpETvRDGSkw5CR6AS93+sejUgl9SdcZniwnNd
+ IOqQHwpOddZzXumOzFMlKlGRFDrAgGJIqnLw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797586382; bh=CHpKeBUKRHA5D/8jP7sj5x0R2XyDiEuTXiqdi1hGT3U=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=akWbLtaxZuUwkiH+b76bTX/lXjJ
+ eILrZ+rX98fgJMM3hiPEE1huC9iGslWvItiUXil2Cqu0i69WeohQ2d4Bx9hg6S+kmHJTsxYKXn/7s
+ Ua2gDtpnOBpG1Z30hItqa0hsqja5zrLojAn4D/WNxu48uq7+z/hQxyhtPafgrjkRvzzR+eIgSNui7
+ xOy9ymqiQWwsOoA9AtHGhXEilZ2w9eRHyR5Gb5TkQnW4QP0EfJAxfR/AX4ZWroRcDFL0nZDK9H8sZ
+ khBwIO1WWmkK6u+nqrsF1uuiyDkOPSJu80fdDGfveAmXp6OR7qKo3aNkceQUNQi4ck1yUlU25QRaF
+ 1gqyV9Q==
+X-YMail-OSG: 2Lgr3hYVM1lKmXJvv7eXypEVzJ.34_e0wSBombr7D3bfUZhe02Kxbqq8PuLPL_k
+ jQsLJyJTV.pvMOiAqbsMjgj.fmVnn87Ss9AAt5F2yLs3f9YYSOVAHKc_jjWIetlhkga_taDjY9yG
+ oOQcignWGq2LLc1h4rqiW5tNpR5SHstoGVDA_1RbHDA4rc_ly3vbRrgJRg9tZVutC6y2N_C1yavo
+ 2WEhliGd50vHbAW9N8CL50qQcymA1knCAwU7y5THJMZ6gJ9fWnYRfSA6ZMdhvoiX0J5uPkmWYt8z
+ 7vU9TDD.sa8qcM8wzs0I2Ioy5OeXV0Bch8fkaspboxpB5VQN8vVcejMmhpqZycR5jgrPD7fslZrF
+ Vipm9QAtkpPxOyj0nZNfn2PUaFH_aLbYdiYOHq13N941HhozqsAT0H2VT850N16pH7Zw9t6TnjwC
+ Ft6_tW8Y7nEw_sfXz.jqi0nbYjCbMZdvPe2D2L.zKGqLZ8EGOsVWCTK0scfIGE96weZSyGGlRxGV
+ WQpbMmG3YtMrW08N5hEOxUwQLKztlGVOLGpoigRj7UWG5O5LRD3QrCP5s8s9tkPinj1OILpPRF.p
+ JqU63rYEMR7_VdbA5GxgOnyyFoCwUGSCQn021Hf3az5qrWzh8RXvn539OUjTGTwITuJE1f.E1veB
+ z1lhr2Z5CjRzgXiFKBdmX6eSE4FAnw3i4aHKlTGVHMtdgUeTCz8aGkKVpRawE_MMuhZgQ_.eyq2_
+ FT73gYZGy_HCXDEetfYfmfdxt0B3R3cAwzCvm6WLmbndatyo7jABw_4O5Y7OxAJZcEI_BbHPn.5x
+ 9fn.R3bKJraeimNZje0OvXq8J.LVvDCencpw_36HMEwkTQS.ptjxOsO6L.RuOKB1ESD62XmlM8x3
+ QhUU5zWNbPPvJr0euwY1yU54kl0XCPqRmOeawHDBTYp_Nzr1VPxFYnvRuPMvL9Lvh_DvooFn9I51
+ qrAHBLHy31J5C97PhxpQUnzcXoZWCh8btA.2uq53eD0y_jEdTOB9NclbO6u5Ht1HygS1.aSOCfRA
+ lLdlWdlyDIP7hfFuLgtm2gzdaFub3vYgaAUcRwHYr1qCVcpY_bJwIyPVkvTWuZ9R2sICtCZ857rn
+ aMftepl7wUp6JpGQEfj9luHe3DzbK_H6DtWXdajWzAv56c84IPfHtPQxUuWhPQd8UWJ9BycgvBDV
+ XekXarxlXSu59YPLzova7frqlTdqIbocxOTn6VEgr67sJu0hVPTdqPd4wRXPRjSM0Fw2GgLen.w1
+ VVxQumMjBzP5QVy2H7Ul8K1sQxzToQ89ch1rsSiTjBoqQBa86CRYSZLC_L5y.srcm8Ns2M0bFMNN
+ U_WX0clCHSMWkxqE4Mlz3ugkoM.19LoMITvoOG.Aa1uzW2TzOYhMo2YUOSxr.ISbh9_PNTq27Gty
+ .Itr5T65yEFyHt7cjqc0cYq4M.x0rCBA55qzhA9TM3WZhXSDw4q_5d5Qh.PP4hDXHf1qywOP4GYT
+ u9MdnntBS0duSwkwUUkK0O69NsdFB1tBZyyQ5YZijf3MxIgqtcr9XrP1Bi67GmzT2FnMZFPt8Vov
+ fbDlLoap_rUTTjauJnWAh09.wpTf2Lk5mvKznfydsWqv87Yp16Wyp_ZKn.DCpI4Q5UNBcWrHYFPv
+ SXYnXplFtTAcnd8cCwHfb1LlAGDg3O92OkTA5hA5IgsQdq4CGjVz_FjzLVsuAPUIzo9bPAZMGD1U
+ TfFKqQLiYmTMm97FTQ2Iur5stPp.WHIR7T5EMo_pcWC4MuAxfa3wXUntiXTBS581x.mn.cBH27qJ
+ 5wcHsu5x_lCE6RXPR23iKMec8_aw0FcyVH5hgWHnz.qxgEVhuTMzIRQGtsUinptwqK03Q8HPe5YM
+ i3pinIrTJrA.BgcnjSXos6XqLqvtEL562A.JGHuCspXa84rOzh9XhRutK7ogkK1qlj.POhTBDbMR
+ 7LZ0qTb0_9s2oRqqBJL89yhoRkmSLgot_A4PeOOxo8ch4bxMFSO4HEIhs6fip9pmxUxTGnko2L69
+ 1pd6O5MofjvraZ_aCaK_.IBoKDrASECplKrgGIVayH312lRAY0CEcGFMgjR4CmjtSY1pO7alAHNO
+ XTexueHhz8IwiwKET2Y9wCl39XZQfjMmf3u2QhRoGYZOMpYyXp01MG1xPqxH7XrrQbGFM.0uD9xN
+ WmGTLgn51ol0PPPmZAATU6X_fAsLKRAb6gTnhVxmrTu1ZPWUzoguZSNRumG9nyaV8tRPXgUsEsUI
+ qC2LX_tn2rgNuKMo0MuV4sT.gUPO7_lzc.fMzlzm6ASNvAbGroIdUJ7dbFTGIfQ--
+X-Sonic-MF: <jbeulich@aol.com>
+X-Sonic-ID: 5f0868ba-ba8f-4822-a059-4a37eda0d634
+Message-ID: <8091ae24-39c7-4ccd-906e-6ff0ca6afe26@aol.com>
+Date: Fri, 18 Dec 2026 10:32:54 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-Subject: Re: [PATCH v4 32/42] xen/riscv: remap interrupts to new IMSIC VS-file
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Cc: xen-devel@lists.xenproject.org,
- Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
- Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <cd42546d29e683f0aa0cab44f0ec5622f48075c0.1794562488.git.oleksii.kurochko@gmail.com>
- <1797523838.8631fc262581453bbf619ec5b2062170.1a284c514cc000b29b@vates.tech>
+Subject: Re: [XEN][PATCH v8 3/3] xen/memory: bulk-copy add_to_physmap batch
+ entries
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
+Cc: haseeb.ashraf@siemens.com, sstabellini@kernel.org, julien@xen.org,
+ bertrand.marquis@arm.com, michal.orzel@amd.com, Volodymyr_Babchuk@epam.com,
+ andrew.cooper3@citrix.com, anthony.perard@vates.tech, roger@xenproject.org,
+ oleksii.kurochko@gmail.com, community.manager@xenproject.org,
+ dpsmith@apertussolutions.com, xen-devel@lists.xenproject.org
+References: <cover.1797310505.git.haseeb.ashraf@siemens.com>
+ <20261217075036.173978-1-haseebashraf091@gmail.com>
+ <20261217075036.173978-4-haseebashraf091@gmail.com>
 Content-Language: en-US
-In-Reply-To: <1797523838.8631fc262581453bbf619ec5b2062170.1a284c514cc000b29b@vates.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Jan Beulich <jbeulich@aol.com>
+In-Reply-To: <20261217075036.173978-4-haseebashraf091@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-d62444/1797584256-4D3525FD-2E928A84/0/0
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
+X-purgate-ID: tlsNG-ebf023/1797586383-C0EDEB50-494B8743/0/0
 X-purgate-type: clean
-X-purgate-size: 4232
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 2131
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/17/26 5:10 PM, Baptiste Le Duc wrote:
->> [ ... 191 lines skipped ... ]
->> +    /* Zero-out, map and start to use the new IMSIC VS-file */
->> +    vsfile_data.hgei = imsic_vsfile_acquire(v);
->> +    if ( !vsfile_data.hgei )
+On 17.12.2026 08:50, Haseeb Ashraf wrote:
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 > 
-> Based on imsic_vsfile_acquire(), the domain gets crashed
-> (domain_crash()) if this branch is taken. However, hstatus.VGEIN still
-> holds the old file's number, let's say N, which may not have been
-> properly released.
+> xenmem_add_to_physmap_batch() copies two inputs and one result for every
+> entry. Copy a chunk at a time instead: stage the chunk inputs, process
+> its entries in order, then copy the results back in bulk.
 > 
-> domain_crash() just marks the vCPU as crashed but, as we don't have a
-> toolstack yet, we re-enter the guest, and as hstatus targets the pCPU we
-> are running on, it targets interrupt file N of the new pCPU, which could
-> be the file of another domain. Therefore, to avoid that, we might want
-> to set VGEIN to a safe value like 0 to target Xen's own file, which is
-> harmless.
+> The XENMEM_ATPB_CHUNK option controls the chunk size from 1 to 128. It
+> defaults to one, where the guest copies, processing and preemption
+> checks retain their original order. At 128 entries, the buffers use
+> 2 KiB of stack.
 > 
-> Another option would be to make sure a crashed vCPU can't re-enter the
-> guest, with a panic() in imsic_vsfile_acquire() instead of
-> domain_crash().
-
-You're right that nothing stops the vCPU from re-entering the guest
-right now: domain_crash() returns and only pauses the vCPUs with
-vcpu_pause_nosync(), so the current one is descheduled only once
-SCHEDULE_SOFTIRQ is processed, which check_for_pcpu_work() doesn't do
-yet.
-
-Two things limit this in practice. First, the path can't be reached at
-this point: only CPU0 is brought up, so a vCPU's file never needs to be
-moved and imsic_vsfile_move() isn't called. Second, I have a patch
-which makes check_for_pcpu_work() process pending softirqs after
-vintc_enter_guest(), so that a vCPU whose domain got crashed there is
-descheduled instead of entering the guest:
-  
-https://gitlab.com/xen-project/people/olkur/xen/-/commit/28f52451b8cc5f95b013aa2fb183885b0281c408
-I plan to send it after this series, together with the rest of what's
-needed to actually pass control to a guest.
-
-Still, I agree it's better not to depend on that, so in v5 I'll clear
-hstatus.VGEIN when no new file could be taken:
-
-      /* Zero-out, map and start to use the new IMSIC VS-file */
-      vsfile_data.hgei = imsic_vsfile_acquire(v);
-      if ( !vsfile_data.hgei )
-+    {
-+        imsic_vsfile_set_vgein(v, 0);
-          return;
-+    }
-
-panic() would be too much: running out of guest interrupt files on a
-pCPU is a resource shortage, not a reason to take the whole host down.
-
-I'll add the following to the commit message:
-
-   Should no new file be taken, clear hstatus.VGEIN: the domain is
-   crashed, but the vCPU may still enter the guest, as nothing processes
-   softirqs on its way back to the guest yet, and the id of the old file
-   would name a file of the new pCPU's IMSIC.
-
-and below the "---":
-
-   Once check_for_pcpu_work() processes pending softirqs after
-   vintc_enter_guest(), as done by "xen/riscv: drain pending softirqs
-   before returning to a guest" [1], a vCPU whose domain was crashed
-   there is descheduled instead of entering the guest.
-
-   [1] 
-https://gitlab.com/xen-project/people/olkur/xen/-/commit/28f52451b8cc5f95b013aa2fb183885b0281c408
-
-What do you think?
-
+> Guest copies are costly when Xen runs nested: on Arm each one translates
+> the guest address with an AT instruction, which traps to the outer
+> hypervisor. In a nested test (Xen under KVM on AmpereOne), a 128-entry
+> call that maps 128 pages took 2067 us with a chunk of one entry and 128
+> us with 128 (medians of five runs of 1,000 calls).
 > 
->> [ ... 25 lines skipped ... ]
->>   /*
->>    * Make the h/w guest interrupt file of @v belong to the pCPU @v runs on.
->>    *
->> @@ -1101,9 +1188,17 @@ static bool imsic_vsfile_needs_move(const struct vcpu *v)
->>   void imsic_migrate_vcpu(struct vcpu *v)
->>   {
->>       ASSERT(v == current);
->> +    ASSERT(!local_irq_is_enabled());
+> With more than one entry per chunk, results are copied after the entries
+> are handled. EFAULT is not transactional, and partial-copy ordering and
+> overlapping-buffer behavior differ from the element-at-a-time
+> implementation.
 > 
-> Nit: it could be worth explaining in the docstring why this precondition
-> exists, as it is not trivial as far as I'm concerned.
-> 
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> ---
+> Changes in v8:
+> - Default the chunk size to one on all architectures, as the batching
+>   helps mostly the nested case and the corner cases differ (Jan Beulich).
+> - Share the space of errs[] with idxs[], which reduces the stack use at
+>   128 entries to 2 KiB (Jan Beulich).
+> - Increment i once in the loop, and drop the test for zero entries with
+>   its U suffix, which is not needed any more (Jan Beulich).
+> - Drop the INVALID_GFN check instead of keeping it in the loop:
+>   xenmem_add_to_physmap_one() fails such an entry on its own, with
+>   -EINVAL as the result of that entry (Jan Beulich).
 
-imsic_migrate_vcpu() is called on the way back to the guest, which runs
-with IRQs disabled from the trap until sret, while the move needs them
-enabled for the IPIs it sends; see the comment above
-local_irq_enable(). I'll say in the comment above the function that it
-is called with IRQs disabled in v5, something like:
+Apparently a misunderstanding - I never said the check should be dropped.
+What I said wants replacing is the use of INVALID_GFN here. And iirc I
+said to do so in a separate, prereq patch.
 
-- * Has to be called by @v itself (see the ASSERT() below), right before it
-- * enters the guest. ...
-+ * Has to be called by @v itself, right before it enters the guest, hence
-+ * with IRQs disabled (see the ASSERT()s below). ...
+Also, when you post new versions, you may need to update the Cc lists.
+My email has changed recently.
 
-Thanks for the comments!
-
-~ Oleksii
-
+Jan
 
