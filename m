@@ -2,43 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6114D606A31D
-	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 02:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236CA606A31D
+	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 03:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4fs5OD6
-Received: from list by lists.xenproject.org with outflank-mailman.1539127.1717735 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=wbxvnBrl
+Received: from list by lists.xenproject.org with outflank-mailman.1539152.1717743 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeO4r-0007By-3f; Fri, 18 Dec 2026 02:52:13 +0000
+	id 1xeOO5-0002mV-J8; Fri, 18 Dec 2026 03:12:05 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1539127.1717735; Fri, 18 Dec 2026 02:52:13 +0000
+Received: by outflank-mailman (output) from mailman id 1539152.1717743; Fri, 18 Dec 2026 03:12:05 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeO4r-0007Br-0A; Fri, 18 Dec 2026 02:52:13 +0000
-Received: by outflank-mailman (input) for mailman id 1539127;
- Fri, 18 Dec 2026 02:52:11 +0000
+	id 1xeOO5-0002mO-Fz; Fri, 18 Dec 2026 03:12:05 +0000
+Received: by outflank-mailman (input) for mailman id 1539152;
+ Fri, 18 Dec 2026 03:12:04 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xeO4p-0007Bj-OK
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 02:52:11 +0000
+ (envelope-from <chunjie.zhu@citrix.com>) id 1xeOO3-0002mI-QP
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 03:12:04 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeO4p-009Nlt-12
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 03:52:11 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xeOO3-009PtS-40
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 04:12:03 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <sstabellini@kernel.org>)
- id 6b249eba-8faa-0a2a0a5109dd-0a2a4507d9e2-46
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 03:52:10 +0100
-Received: from [172.105.4.254] (helo=tor.source.kernel.org)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <sstabellini@kernel.org>)
- id 6b249fd9-b4ea-0a2a45070019-ac6904fee116-3
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 03:52:10 +0100
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 196AE602BA;
- Fri, 18 Dec 2026 02:52:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC091F000D9;
- Fri, 18 Dec 2026 02:52:07 +0000 (UTC)
+ (envelope-from <chunjie.zhu@citrix.com>)
+ id 6b24a45a-8faa-0a2a0a5109dd-0a2a450ac414-6
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 04:12:03 +0100
+Received: from [52.101.57.25]
+ (helo=BN8PR05CU002.outbound.protection.outlook.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <chunjie.zhu@citrix.com>)
+ id 6b24a47f-f2d2-0a2a450a0019-346539191c9a-3
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 04:12:02 +0100
+Received: from LVXPR03MB989161.namprd03.prod.outlook.com
+ (2603:10b6:408:37e::6) by IA1PR03MB8214.namprd03.prod.outlook.com
+ (2603:10b6:208:5d6::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 03:11:57 +0000
+Received: from LVXPR03MB989161.namprd03.prod.outlook.com
+ ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
+ ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 03:11:57 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,180 +52,174 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562328;
-	bh=118eBze6HV2+7RPlPrAXO7muHJ9fzMcRbOm+nRfG23g=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=X4fs5OD67Bi51QVngDKxtubv3F0b52Uj7Q+AS1JswP/BpoIroKAKIwcJeJ0JxkHB8
-	 bCP3Eqv34v88dXiJT2m0eWyQY/9siRna54EL039NOcW/hgeY9Tc5iyXUapmqcjsuoc
-	 obX2koUKnNJSMgJzWowBTI9UAZ9tEf+4OA3tmqcYx3afgg+78H6NijWKm+nnvHabaH
-	 bTFY5jz8hb829WSbmboBbNvXDt/8RYK8A5YGEdXAdRQL+iSOA66LTfVkU7xmC/i8Su
-	 k6KxV38+fddhccnIRc3rygqWK3FKQqgZRW4vGL6WdSh8L6rGBA0nwjWLilC+D6qbp+
-	 DMjukEtZMKSJw==
-Date: Thu, 17 Dec 2026 18:52:07 -0800 (PST)
-From: Stefano Stabellini <sstabellini@kernel.org>
-To: Mykyta Poturai <Mykyta_Poturai@epam.com>
-cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
-    "stewart.hildebrand | Guest" <stewart.hildebrand@amd.com>, 
-    =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
-    Jason Andryuk <jason.andryuk@amd.com>
-Subject: Re: [PATCH v6 5/5] vpci: add SR-IOV support for DomUs
-In-Reply-To: <aef34ac4593a09353d18305bf61b8a0100d9441a.1797418803.git.mykyta_poturai@epam.com>
-Message-ID: <c116668e-3a59-1e9f-4876-e173dec0ee00@kernel.org>
-References: <cover.1797418803.git.mykyta_poturai@epam.com> <aef34ac4593a09353d18305bf61b8a0100d9441a.1797418803.git.mykyta_poturai@epam.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q2RG2Ka7r08fny1y0O3y/IOf+uL8nvW22wsaSEC7H+6Bs/qT1vKaTDMXVCV7g1s3cRE0du019NeNSY5/y+67kO+4pBfDIfh21LEop4g6nYog88zDWV5ZR1ni30fvMXNNUfvnr1yFVuIiy/9OIPob0G8HabdUNcd9C5XimsHqtax9jWWhLoFmIXGnT7MvhiHCl1K6wAdC9rgSrcN4BkwZWpV+o1DC5g2QBZkLL4Y9BEj/3U+H+jMgurc7GCZCcVcE7NCgDvmwbv8RJNQ5O3cCmEZ1dxm6u6kTdCqMIPHkDaDCkj+Q+fLc4Fe/jmwHz4tYwwsRUKPyUP2TVokkpCWeXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yYJ3hNJxkb+FkVOgbbPsQLyaEasmhqXuzF5LJNGzG1g=;
+ b=noZQvV8Kimz0CG48CDUwIGzT89vzBHUCNwuXabEVuLSNYEl3b2GFf8cy6/R6mOJ+v4rgqM+0DyNL5sfQLuLMfgeYrDV/zPpuUjoA1KZ9vI5cgQ+BgD7t5bpnQrZeMXYrq3UDH3pG1f/xO9+A6SjoQ/ClETkyQypXGelfWhZZKbW2L/ZVrc1P5M1Es5uFbL8dyO/idSMg68L16wFjvDgQXOB+DkZv289zgUjhV12chBoqcwFMCSVXOax58qSm/Qlxj/PtQSoHAjjCgrweIEOU31obOVTys5L9M8uwNAbR1Vj6LqCCa+rA5COaaDYpQunwAGQ9erll6ZtzUIiF5D3bHQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
+ dkim=pass header.d=citrix.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yYJ3hNJxkb+FkVOgbbPsQLyaEasmhqXuzF5LJNGzG1g=;
+ b=wbxvnBrlNvlNA0fjcK/YK5iDOxiQR3PkQXcYRHIQWAjmAQlkxraN6iNrkBSz+A/d0bTYFo9I+57LgXYeARdPU2ca8KpIxAam6asi8oO23BdxqOT27qBM5Zs1yHIuEhkIQM0aeb+t+POeH9gTW7gvHSVruc8KTtJA0eVB7VyfckM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=citrix.com;
+From: chunjie.zhu@citrix.com
+To: xen-devel@lists.xenproject.org
+Cc: Jan Beulich <jan@xenproject.org>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
+	Teddy Astie <teddy.astie@vates.tech>,
+	Chunjie Zhu <chunjie.zhu@citrix.com>
+Subject: [PATCH] x86/smpboot: mask interrupts via TPR when taking a CPU offline
+Date: Fri, 18 Dec 2026 11:11:47 +0800
+Message-Id: <20261218031147.85225-1-chunjie.zhu@citrix.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MI1PEPF000008C6.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::428) To LVXPR03MB989161.namprd03.prod.outlook.com
+ (2603:10b6:408:37e::6)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-ef75cf/1797562330-A6EDEAE4-EF81ECDD/0/0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|IA1PR03MB8214:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5b4afc98-a8d0-423f-9df3-08df5cb4ace3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|56012099006|6133799003|18002099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	J2AI2PkET0CrvD59DN6fQMn/CG7YJBz6Ch8PsViYLP7fPg/UmVoQ7o2FUeaB0eokpVamH0N4LZHPoV2IH6Txl6BfFU2ILklAPPSSVFPLQyhszWUFeFILWWzegnYY/IgoBz2psDLXTrDBek6pdEnD+l6CdwmY0L+f41DtRR6QdyEMzm+u2tU/OlpO5ag7CCNGDorHQQRmSc66vJF2hM9XkI9rY9LtgIDyQaQLmbUt2OnG8q2eBLP4KlQesvZPOtHZHvtQKr3cTI7pxrLtqUs+aT5A+7bN8oXDqp0SSduQVQkKeiWVFRkWCQaSbCZ0fm3fA9VOgBbrLEvFJI1jLun63zgR3mUmy2dKCvCPnse1381faneIranIhBdQ2lhdBLonIWfZzvg0jVh8U54gkwMw/Foo08lkbGdvNpolw0xG08skPS5JwSFYkWvfcuigU7ywr/k3ZOV8C7gFfvLqindQBBfH9jveW9RJ6EFJowkZna3SvLNzMyttyyjZ4M2H3pzAbsCfQAG37ZVYjcYanb3qwsD8Sn8j9dsfmcTnQWVDvXYQgKYOlD0BGUMlWr86dAzIcajuTkrxjf/O962eIyjI1zixl7eC7hjnBhP8ydkCw5Gxc7sE71r0YuoSf3Bx7ZHNJvtY95Cj/G1ZANuCrmhfDBSE5OlTwHAab2sXsb6XzKY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(6133799003)(18002099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?lQpetEPkLQr3HC6swrsutCc1Ne9VFJnh5h8Pk9EAn9hNS9aZKPN1MJfFWskD?=
+ =?us-ascii?Q?X3KSN/oCptaaO2EquIAOekDzAZKzP1XhD9I4k53wERfksEMBSQFYN5aTLPpr?=
+ =?us-ascii?Q?/G5+upD0+UZnE9TUWmFhxx3eMZ6tUYAtBmlTxOL4LKR5Sh02Jq0uVeWu1WLM?=
+ =?us-ascii?Q?nCXN5cA/ZXcgP7k8xF4fwUHpKTpLUlaq8n0SS0zN6VKsoXLyvxq+oOWEHbRa?=
+ =?us-ascii?Q?41fRfqffSgXdqHjKLUzgZ7TysnDqS7Pk2PNDOCReadU6+3YtTV8YTXuB8eE2?=
+ =?us-ascii?Q?kaT10JXkeQpliuhkgLCyptlkYtKoHr4Pt0tmu0UbXY19oSmNStFK+zcH+Oe7?=
+ =?us-ascii?Q?VdvkHI1nVHgJB4HUnFcUbLey9UFbZ67Db91ehM9rG72XSPt5op9dDmcSjiFE?=
+ =?us-ascii?Q?fBXd3/FWIpvu3q2pLnypJnbfsYa74m/hlO+TWEDJlYuZD+TklD2f2PajXi9W?=
+ =?us-ascii?Q?7cgP/BtBJcxjkleo5RzbvVsHZgYt705J7koMv5tT2eTOIABxw8vxcGujei9k?=
+ =?us-ascii?Q?oi7emFJTH1puik3U8J8A35D/6CSExreiFJqcXG/Lt5iFF9yFzWoE4719MEtI?=
+ =?us-ascii?Q?/WVzErnwSxVSeRLTX1F1Yj3qrdz6mWqG8BEQ63ATsmcodCccU87Gm3lNbuYV?=
+ =?us-ascii?Q?Zt977n8HT7wjWdjBbnFpc0ApIslTZxG1V0sd1cPU/WahAHWTe6pjbvxAjMDU?=
+ =?us-ascii?Q?NRq9D5//Fos7QDm8SuCON65cnTDzJTcugvLVzWy/S43iEJRbvA3R619UAG/w?=
+ =?us-ascii?Q?g+UaukOH2rmJAWvTirkWPo0AZaQx025jt1G/fpqYybjk9ZM/6cdq62E/WIdN?=
+ =?us-ascii?Q?SC7L987JvnQuKArdnN/w0FKKbVDKEPjYBQmWNERy/J/3RRhTyfU9mUoVfwCD?=
+ =?us-ascii?Q?54CtXmUVa1cu2LquAhyGXB8Artd4dsn1oGHtFAkf+IBSaalU7K/rDJBam0XT?=
+ =?us-ascii?Q?4Gso5OecUjkFQbzZJg9vcDTZkvt5QTZ1Y3zvyAn+KAz8O1yQFqe7AN7pi7Ox?=
+ =?us-ascii?Q?T9x6mZkg9TyVmKxn0NLgiAsS304Fu2FsdgTMJmyE5OVNbhMVXnyq8ZCU2iRi?=
+ =?us-ascii?Q?eL/uQMibbOYoDrJg/yrIRGlrgqfme6yHylAQFDU8a25nc2+xF9WM3iDvJ+DX?=
+ =?us-ascii?Q?tWDsXaKoQOv/Ld5vqKRkr6MJsqrLjI6RxWTGf22v0RtqQS5l9VDwUuUlI/fp?=
+ =?us-ascii?Q?pBUSiRcg+cZHYT2qswevMpynu3fxSGyVf3q4ACKT02WCJDYyTITzb+9MTax7?=
+ =?us-ascii?Q?k0Lqy2kXIXAAJpVtfd9bzoEEl6lxF+Jdn2kSzTAs8yAPLlujoQvDN7xNlZZ/?=
+ =?us-ascii?Q?NJita9vbWIfPiC8ac9mDM2h50ndPzXRt6lW2G98+sdZKYvamw24lTDGiCyFb?=
+ =?us-ascii?Q?+tUTtl9TDxt8XV3jCSOJkMOGshkGq/mJ0W/1t/pesN1fs6bGrJGBFC81DWMq?=
+ =?us-ascii?Q?PbV562kP9jxTVlgPdEB9zBV4snzVgd47NuCihOdfQbKMMOqMCKl7nCDqVDVb?=
+ =?us-ascii?Q?Zs0DroL+FYQwYV8ce6PMvHCwgrnMjUKX/zEFJ+7BdgJ8i2EBNox1WapxV4BJ?=
+ =?us-ascii?Q?ZRRtUewlXccp3e7jfn1vDDDXDho2u38KaHe1zGnMgFWzLDTMX2geisSqTj8s?=
+ =?us-ascii?Q?ojtTDY9+T3D4BxJf1kW3u7wzvgEzrFDEHri2jkAswnCXivlcYRC8UT2pTAT3?=
+ =?us-ascii?Q?/i3mtS+WxjyC06/cQAjl4SUOG+VKQ8ApD0VjydEfPVDYKdPYy47vV7FNgELr?=
+ =?us-ascii?Q?WTNw4O6QcQ=3D=3D?=
+X-OriginatorOrg: citrix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b4afc98-a8d0-423f-9df3-08df5cb4ace3
+X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 03:11:57.8124
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MzDo4W3yqT1Th6gdzRVVi9WisBJR6BNkEoc8kv1aRMX9//4+Vc6dK6cAe7CsHUHu1WpqHSDTOWERVg5AwnX5MA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR03MB8214
+X-purgate-ID: tlsNG-4011c0/1797563523-518C5CFC-8687F2E2/0/0
 X-purgate-type: clean
-X-purgate-size: 5188
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 3002
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026, Mykyta Poturai wrote:
-> From: Stewart Hildebrand <stewart.hildebrand@amd.com>
-> 
-> Emulate guest BAR register values based on PF BAR values for VFs.
-> This allows creating a guest view of the normal BAR registers and emulates
-> the size and properties as it is done during PCI device enumeration by
-> the guest.
-> 
-> Expose VID/DID to the guest.
-> 
-> Note, that VFs ROM BAR is read-only and is all zeros, but VF may provide
-> access to the PFs ROM via emulation and is not implemented.
+From: Chunjie Zhu <chunjie.zhu@citrix.com>
 
-The code doesn't do this: for a VF, vpci_init_header() returns before
-it registers the DomU ROM handler, and this patch doesn't add one. So a
-DomU reads 0xffffffff from the VF's ROM BAR and sees a 2K ROM that
-doesn't exist. Please add:
-        
-        rc = vpci_add_register(vf_pdev->vpci, vpci_read_val, NULL,
-                               PCI_ROM_ADDRESS, 4, _p(0));
+After __cpu_disable() returns, stopmachine_action() re-enables
+interrupts, and the CPU goes back to idle_loop() before play_dead()
+disables them again.  If the stale vector belongs to a guest IRQ with
+ACKTYPE_EOI (level-triggered IO-APIC or non-maskable MSI), it gets
+serviced in that window.  Interrupts that arrive after fixup_irqs()
+has checked the IRR are serviced there too.  do_IRQ_guest() then
+re-adds the CPU to action->cpu_eoi_map and pushes an entry onto its
+pending EOI stack, after fixup_eoi() has already cleaned both.  The
+CPU then dies with the EOI still outstanding.
 
-after the BAR loop.            
+When the guest later EOIs the PIRQ, desc_guest_eoi() sends an IPI to
+the offline CPU, which triggers:
 
+  Assertion 'cpumask_subset(selected, &cpu_online_map)' failed at common/smp.c:54
+  on_selected_cpus+0x9c/0xd4
+  desc_guest_eoi+0x162/0x167
+  pirq_guest_eoi+0x29/0x35
+  do_physdev_op+0x63e/0x144b
 
+On release builds the IPI targets a dead CPU instead, the LAPIC EOI is
+never issued, and the line stays stuck with Remote IRR set in the
+IO-APIC.
 
-> Note this only removes one of the gaps on the way to vPCI DomU support;
-> VFs are not usable in DomUs until the rest of it is upstream. The DomU
-> testing behind this patch used out-of-tree vPCI DomU patches.
-> 
-> Signed-off-by: Stewart Hildebrand <stewart.hildebrand@amd.com>
-> Signed-off-by: Mykyta Poturai <mykyta_poturai@epam.com>
-> Reviewed-by: Jason Andryuk <jason.andryuk@amd.com>
-> ---
-> v5->v6:
-> * no changes
-> 
-> v4->v5:
-> * collect RB
-> * use _p() for the constant register values
-> * load sriov_pos after the vf_init_bars() error check
-> * drop the class/revision handler, as it isn't SR-IOV specific
-> 
-> v3->v4:
-> * emulate VID/DID again
-> * add a note to commit message
-> 
-> v2->v3:
-> * don't emulate VID/DID registers
-> * replace ifdef with IS_ENABLED
-> 
-> v1->v2:
-> * remove VF register handlers covered by init_header
-> * set guest addr unconditionally
-> ---
->  xen/drivers/vpci/sriov.c | 58 ++++++++++++++++++++++++++++++++++++++--
->  1 file changed, 56 insertions(+), 2 deletions(-)
-> 
-> diff --git a/xen/drivers/vpci/sriov.c b/xen/drivers/vpci/sriov.c
-> index f07c86e3ec..3a8656b368 100644
-> --- a/xen/drivers/vpci/sriov.c
-> +++ b/xen/drivers/vpci/sriov.c
-> @@ -76,6 +76,7 @@ int vpci_vf_init_header(struct pci_dev *vf_pdev)
->      const struct pci_dev *pf_pdev;
->      int rc = 0;
->      uint16_t ctrl;
-> +    unsigned int sriov_pos;
->  
->      ASSERT(rw_is_write_locked(&vf_pdev->domain->pci_lock));
->      ASSERT(vf_pdev->info.is_virtfn);
-> @@ -87,8 +88,61 @@ int vpci_vf_init_header(struct pci_dev *vf_pdev)
->      if ( rc )
->          return rc;
->  
-> -    ctrl = pci_conf_read16(pf_pdev->sbdf,
-> -                           pf_pdev->vpci->sriov->pos + PCI_SRIOV_CTRL);
-> +    sriov_pos = pf_pdev->vpci->sriov->pos;
-> +    ctrl = pci_conf_read16(pf_pdev->sbdf, sriov_pos + PCI_SRIOV_CTRL);
-> +
-> +    if ( IS_ENABLED(CONFIG_HAS_VPCI_GUEST_SUPPORT) &&
-> +         pf_pdev->domain != vf_pdev->domain )
-> +    {
-> +        struct vpci_bar *bars = vf_pdev->vpci->header.bars;
-> +        /*
-> +         * A VF's Vendor and Device ID registers read as 0xffff. The guest has
-> +         * no PF to synthesise them from, so take the vendor from the PF and
-> +         * the device from its SR-IOV capability.
-> +         */
-> +        uint16_t vid = pci_conf_read16(pf_pdev->sbdf, PCI_VENDOR_ID);
-> +        uint16_t did = pci_conf_read16(pf_pdev->sbdf,
-> +                                       sriov_pos + PCI_SRIOV_VF_DID);
-> +
-> +        rc = vpci_add_register(vf_pdev->vpci, vpci_read_val, NULL,
-> +                               PCI_VENDOR_ID, 2, _p(vid));
-> +        if ( rc )
-> +            return rc;
-> +
-> +        rc = vpci_add_register(vf_pdev->vpci, vpci_read_val, NULL,
-> +                               PCI_DEVICE_ID, 2, _p(did));
-> +        if ( rc )
-> +            return rc;
-> +
-> +        /* Hardcode multi-function device bit to 0 */
-> +        rc = vpci_add_register(vf_pdev->vpci, vpci_read_val, NULL,
-> +                               PCI_HEADER_TYPE, 1, _p(PCI_HEADER_TYPE_NORMAL));
-> +        if ( rc )
-> +            return rc;
-> +
-> +        for ( unsigned int i = 0; i < PCI_SRIOV_NUM_BARS; i++ )
-> +        {
-> +            switch ( pf_pdev->vpci->sriov->vf_bars[i].type )
+Fix this by setting the local APIC TPR to its maximum in
+__cpu_disable() before evacuating IRQ and EOI state, with interrupts
+still disabled.  The LAPIC still latches incoming vectors into the
+IRR, so the IRR checks in fixup_irqs() keep working.  The CPU just
+can't service any maskable vector from that point until it reaches
+play_dead().  NMIs and #MC are unaffected.  The TPR is reset when the
+CPU is brought back online (INIT and setup_local_APIC()).
 
-You can use bars[i].type
+Fixes: e2bb28d62158 ("x86/irq: forward pending interrupts to new destination in fixup_irqs()")
+Signed-off-by: Chunjie Zhu <chunjie.zhu@citrix.com>
+---
+ xen/arch/x86/smpboot.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
+diff --git a/xen/arch/x86/smpboot.c b/xen/arch/x86/smpboot.c
+index cc542ca233d2..4898ea4da31a 100644
+--- a/xen/arch/x86/smpboot.c
++++ b/xen/arch/x86/smpboot.c
+@@ -1353,6 +1353,22 @@ void __cpu_disable(void)
+ 
+     remove_siblinginfo(cpu);
+ 
++    /*
++     * Raise the TPR to block delivery of all maskable vectors on this CPU.
++     *
++     * Once stop_machine_run() exits, stopmachine_action() re-enables
++     * interrupts and the CPU returns to idle_loop() before play_dead()
++     * disables them again.  Without this, a vector still latched in IRR
++     * (fixup_irqs() only reads IRR when forwarding) or arriving late could be
++     * serviced on this now-offline CPU, and do_IRQ_guest() would re-add it to
++     * an ACKTYPE_EOI action's cpu_eoi_map after fixup_eoi() has cleared it.
++     * A later desc_guest_eoi() would then target an offline CPU.
++     *
++     * The TPR is reset when the CPU is brought back online (INIT and
++     * setup_local_APIC()).
++     */
++    apic_write(APIC_TASKPRI, APIC_TPRI_MASK);
++
+     /* It's now safe to remove this processor from the online map */
+     cpumask_clear_cpu(cpu, &cpu_online_map);
+     fixup_irqs();
+-- 
+2.34.1
 
-> +            {
-> +            case VPCI_BAR_MEM32:
-> +            case VPCI_BAR_MEM64_LO:
-> +            case VPCI_BAR_MEM64_HI:
-> +                rc = vpci_add_register(vf_pdev->vpci, vpci_guest_mem_bar_read,
-> +                                       vpci_guest_mem_bar_write,
-> +                                       PCI_BASE_ADDRESS_0 + i * 4, 4, &bars[i]);
-> +                if ( rc )
-> +                    return rc;
-> +                break;
-> +
-> +            default:
-> +                rc = vpci_add_register(vf_pdev->vpci, vpci_read_val, NULL,
-> +                                       PCI_BASE_ADDRESS_0 + i * 4, 4, _p(0));
-> +                if ( rc )
-> +                    return rc;
-> +                break;
-> +            }
-> +        }
-> +    }
->  
->      if ( (pf_pdev->domain == vf_pdev->domain) && (ctrl & PCI_SRIOV_CTRL_MSE) )
->      {
-> -- 
-> 2.56.1
-> 
 
