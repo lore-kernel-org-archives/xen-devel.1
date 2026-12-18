@@ -2,46 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356E5606A337
-	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:34:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E370606A32D
+	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 23:34:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=JbQ7JIKn
-Received: from list by lists.xenproject.org with outflank-mailman.1541104.1718409 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVX14Kx4
+Received: from list by lists.xenproject.org with outflank-mailman.1541114.1718430 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xehSc-0001oQ-FG; Fri, 18 Dec 2026 23:34:02 +0000
+	id 1xehSz-0002iv-33; Fri, 18 Dec 2026 23:34:25 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1541104.1718409; Fri, 18 Dec 2026 23:34:02 +0000
+Received: by outflank-mailman (output) from mailman id 1541114.1718430; Fri, 18 Dec 2026 23:34:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xehSc-0001o6-Ag; Fri, 18 Dec 2026 23:34:02 +0000
-Received: by outflank-mailman (input) for mailman id 1541104;
- Fri, 18 Dec 2026 23:34:01 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xehSy-0002ic-Vy; Fri, 18 Dec 2026 23:34:24 +0000
+Received: by outflank-mailman (input) for mailman id 1541114;
+ Fri, 18 Dec 2026 23:34:23 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Mykola_Kvach@epam.com>) id 1xehSb-0001lf-Og
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 23:34:01 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xehSx-0002fN-Qb
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 23:34:23 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xehSZ-00A9b4-Hh
- for xen-devel@lists.xenproject.org; Sat, 19 Dec 2026 00:33:59 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xehSx-005rAx-7W
+ for xen-devel@lists.xenproject.org; Sat, 19 Dec 2026 00:34:23 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Mykola_Kvach@epam.com>)
- id 6b25c2e7-8faa-0a2a0a5109dd-0a2a4502bbd8-0
- for <xen-devel@lists.xenproject.org>; Sat, 19 Dec 2026 00:33:59 +0100
-Received: from [40.107.130.100]
- (helo=MRWPR03CU001.outbound.protection.outlook.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Mykola_Kvach@epam.com>)
- id 6b25c2e7-4900-0a2a45020019-286b8264531e-3
- for <xen-devel@lists.xenproject.org>; Sat, 19 Dec 2026 00:33:59 +0100
-Received: from DU2PR03MB10163.eurprd03.prod.outlook.com (2603:10a6:10:49d::10)
- by BESPR03MB911593.eurprd03.prod.outlook.com with HTTP via P2P;
- Fri, 18 Dec 2026 23:33:56 +0000
-Received: from DU2PR03MB10163.eurprd03.prod.outlook.com
- ([fe80::a0a:1c5c:7a65:5d5f]) by DU2PR03MB10163.eurprd03.prod.outlook.com
- ([fe80::a0a:1c5c:7a65:5d5f%3]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 23:33:55 +0000
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b25c2ed-bab6-0a2a0a5309dd-0a2a4508d320-20
+ for <xen-devel@lists.xenproject.org>; Sat, 19 Dec 2026 00:34:23 +0100
+Received: from [172.105.4.254] (helo=tor.source.kernel.org)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b25c2fd-f659-0a2a45080019-ac6904fe8528-3
+ for <xen-devel@lists.xenproject.org>; Sat, 19 Dec 2026 00:34:22 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 6281161D63;
+ Fri, 18 Dec 2026 23:34:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB12C1F000D9;
+ Fri, 18 Dec 2026 23:34:19 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,156 +47,183 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O/0FNUzryI8dIZBllAu6HcpTlZ3iHf+6kEt9eVbwQYzylzmrXm86v4aWHZIMJX+JURXl8+Elgkn4Aurc/fSgh1NcjmMcvrIvjnjoNzGqfojYsUTbKboye+kKKHxpBFOs6BCay5TpRrscKnaiFx5nRnsPjXRuf4YzZt4dj3ttZtf+ilheyZglSzSusrNYAW2EEGrvkQvMFfu8Y07noof+Pn3X6w34rep4CA6WZLzfBLMgsG0AkAedmV8+4Eo7NVW0ipBuvhdzy8l89oIbiNBlov3svMi+11EB0AIjjakCubIYY1bzWmTRmk1qq1+1OFIwzr3kFVqJ/ttWlL2vBexgSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5WJ8gFH5W/bGT4YYH+y1xqCl3IETfbcppxaFdD0g6xc=;
- b=j711iDMzheXWTe3XEWJ9chXmeC5x2jqIa+FinGzD6g/jgUXZc5k1aoA8x7auypI9eAGCJMW6x/q6gwMm05W4VVt4qT6YGRxvporpGmv5E3/GLpGavIyt4NVgnr/x24MaY42dgpgAi+5zvqhOyXgFbkV/Z/uhEXnGX2cMDs8RbEx4eOo0jMb4CIGiP++HNJ+aRIlUN7VNWhcA2KTyxzXrzX3YoWRDQOmxyAr6Ahypxb6J6jP0S46mGS60Dj98XXCd6R4xmArH1dX+SMGIRv74WSibUSXrzYQfjR3xg7f6jwkFrHRYHA2RZand7pVrhi+6fy3nbYPu6Has54pTDKqSgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
- dkim=pass header.d=epam.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5WJ8gFH5W/bGT4YYH+y1xqCl3IETfbcppxaFdD0g6xc=;
- b=JbQ7JIKn7dP4RcdVBz8Ygmt89mrVHYIOFFoRYQzdhjBHgiKV/KzvqIhCzLDJ4G5X3E8PYi74+y5QdRs8NdIbvK31aAkZ0WMTiqvp5bSowGpNhOgtAZTrXBwgLyV1E3gL95MZrnL0TnxaZ8P9Zt+UeObJmUIaoOAMIQ3AzgpKbo7eiRXVPxsBpGR8IDvk87BuK6+gImM1SmDlmAWKQia0KsKM9AGs6A+9VqpU9QAbQH+sF3/PPjPFRi6XWyhCflaswcFNlVZJAg7IbfCddDHbDUa2jlRbb/4HufapMbheclGPqjBMnI6QiG+C/3FYVamrT//fgudd1K3WFKimzEC5/g==
-From: Mykola Kvach <Mykola_Kvach@epam.com>
-To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
-	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, "michal.orzel
- | Guest" <michal.orzel@amd.com>, Volodymyr Babchuk
-	<Volodymyr_Babchuk@epam.com>
-Subject: [PATCH v2 0/2] xen/arm: gic-v3: fix redistributor region bounds and
- DT stride
-Thread-Topic: [PATCH v2 0/2] xen/arm: gic-v3: fix redistributor region bounds
- and DT stride
-Thread-Index: AQHdj0g/XQtteRqhlEWzS6ItgDvKAw==
-Date: Fri, 18 Dec 2026 23:33:55 +0000
-Message-ID: <20261218233308.336960-1-mykola_kvach@epam.com>
-Accept-Language: en-US, uk-UA
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=epam.com;
-x-ms-traffictypediagnostic: DU2PR03MB10163:EE_|BESPR03MB911593:EE_
-x-ms-publictraffictype: Email
-client-request-id: 9edc8170-b69f-449e-9104-497e4e755cad
-request-id: fc2dc514-6810-487f-4ac1-08df5d5f620a
-x-ms-office365-filtering-correlation-id: fc2dc514-6810-487f-4ac1-08df5d5f620a
-x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|38070700021|10067099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261009223027099003|261028144727099003|261102123227099003|261102124527099003|56012099006|11063799006;
-x-microsoft-antispam-message-info:
- VOOdO3/O4LL6v31Q3NGu2nJX/i2zSGwoY4v2lwWPB8I1cmub+LKKa3qFqqN3KT62oWaJPBHDScjMY3oN63nEj7787gZorpnDlDK7VEtbmvEhYE5uuQOw/kvBSP0s+AbqDaiCQPxd1YbYjEdsSDF3SeClX8BLwkmUkb9HbsU1c2dfk3AaUtfwAvvT6xA9X8tPVCGBtwBxNhG1vCA1HZiU/n9Xd56fXFIhR9y4GgyCjwDxX7YD629G0XV7kjNXGEXQQrZ2OS2mTbjnPYdO+8EZW+WrxXeDRuO0NLGT69Cic6jlynAT9oig5T4LNQ7m987VdO7dMdQhDBrq4wr6Usbef2vBGnGjnTLe23nOQ1vG2IKTjKEvThZxNJ9KtMTBS+jxxrXv8vEot/pbp+V959KDRdqLt13R5e9Kk+qXhNsX1SUwrshmDq/YNCvdenD+sl15o/4J5A+ZpnfMMJamGs/Wu7SWauW2NRjF6aCdooY6wOXX2inBWxDZ6MbS6y5Xr9wE8+GvRNkjqqAFh+r0DFvpQXRwHr1Q+iu+d1UZHnpC4qpywb1tU/j72J0RvPx+I7FN+YDabGrHPVVQ+qZiXR7RGiFQI9nAs5dmgWWvEVMVx2XehvVwj6f3i+FeHj5HNtE96+A8A0sG7Zik1isJg/Ay7IUunrHhi2GpixDPuLxdxWo=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(38070700021)(10067099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261009223027099003)(261028144727099003)(261102123227099003)(261102124527099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?bmJ3cTFDdjE4R3hlWVMraEgvNll2a3NDRnY0OU1IOFM0a1RlR2FZUlFlTito?=
- =?utf-8?B?b1kvVkdsL0tWTUdIVjlFZGNZTEZmOC9sNk1MZSt3TldpYVBmV21Kb082aTlY?=
- =?utf-8?B?RTlNT09IL0tLRmNqTjExcWdHOE16cVFPOGQ3SXhGR3ZOSFZLbXNsN3ZJWnFv?=
- =?utf-8?B?bElHa3dNREtLdis5U0dSMkxOZkluVU53ckowTG1oVVd2YWJGbjJVaFljYmI1?=
- =?utf-8?B?TEpzd1g0YlpzWVNWZGR5bVc0cVNOclFiSnc1UXFVaHR3TVNFdHMzdEcwTjhW?=
- =?utf-8?B?a3Y4UGtCcE5zdHllVjFEZ3ZxanZVSWR3cVRQTDBZcWN6V0RwRTErRkZjVldV?=
- =?utf-8?B?WXBscytrcWlidUhWdWQ1UTNiZm4vQTRXYnEzQWVlaVZTRTdLc3VVcGE2aWJq?=
- =?utf-8?B?MlEzV3I0QUdad2E1ZWhSTzBGWmgvZkZMWTJ1UGRmZXBKUXhLNEt2TUM2UTFD?=
- =?utf-8?B?SVZvVnNOZHhqc051a2htNWlmeWk0MUxnSHRlSFBLZGtpREtySEN2bnhtN2Z2?=
- =?utf-8?B?K3FhdzBPWUZSWHpyM2pVNzRTd2liUk82SHdDNC9PUXE4a1NFZ2dHK0tnRkpk?=
- =?utf-8?B?TTFHOFlqM3ByNFMranFYRGhXWS9wdk9Hd29TY0h1RXkwbnpWVWY4WVVISUpN?=
- =?utf-8?B?aVRtUFllUXp6MWZtRS9oeW5JRUQxTUVvVnpSc0E2NHd2TEprUnk1UmZKcEpo?=
- =?utf-8?B?WWUrRTVnZWVvNUFTQjgzQVMyZk5VZVFaaXZCNUJKVFNrRnQ3bElHNHRpaWdn?=
- =?utf-8?B?K3dUMkVsUUdlTTRtT3Q0amF1OW5relpZMm9BYUpNVmFsY2ZXMks4S3drak5i?=
- =?utf-8?B?NGV1Q3ZaclhqTmd1UkxXN01vM2I0QzM0bzFuSkd5aGZJRVV0TndLSFliUzJt?=
- =?utf-8?B?UzlnWVUrRW9kVW92VHlIWWNxam92SEtvSlN2VEYvSkcvM3VpOVVqVFBQQ3hX?=
- =?utf-8?B?eDVuMHE5YVJMU1A3OVM3aW51OERCZllXTFlpREhJbEhPcXJDWmIyNHBWeWsy?=
- =?utf-8?B?ZTMwTVNYeFY4YVc3dXJ0aVRmSGJ2T3g2eFpkNHJ6T21jTEIrblZkaFZxdVJa?=
- =?utf-8?B?RnZDQ1Q3ZFhaTlhVVCs4V2hVRlBHVWMrU3BDUjVaajVDdWxnSUR0UCtzUWNT?=
- =?utf-8?B?bG5pdlNPM0xDVlE3d3dOLzIvRkdkM21QTlRHbS9XKzlWa2w1Z3IwVXl6ZG5T?=
- =?utf-8?B?azl2RWp0VnpYL2hBYmVpOC9KclJtQS8vUnVJS3NjREVQT2QzNjdRMldtd0Mw?=
- =?utf-8?B?aE50Y0U0MEhtV0k3blAvaUJPUC9WL3BONThoVTc2TVQwejlyc1RnUFhoQmNw?=
- =?utf-8?B?WkZNUkh2KythZlEyOGRtT1JZelZ3ODY4dXgxZE1SUGtJWVpJOURhVGdjajRj?=
- =?utf-8?B?UFdmNTBEWUVnSTJkUkp4YWRPNkxrYU5WMkFWaUtLblA2emZ3ZnVCWkFRUnlh?=
- =?utf-8?B?ZDByc2dOWHFHeTBzeUR2Vi83NGt0ekFTV0dCeXBHVjFGTTExRUlJZFMzMmhB?=
- =?utf-8?B?V056ZTdQSXJEWm1GbHFvRS9NenRGR0FvSGFJRmRnYXE1QnVDbVlhdjZKVGZE?=
- =?utf-8?B?SHp0SFpPelp4SW5hUmo0Q0JPQUY3TU5sbzk4YWwrVFJnQ28zREJFR0NnQjl4?=
- =?utf-8?B?LytVaE1PVVMvcDBrbmVBSFU0MDlKMTdVcGZJanlXRU4vK1BEZXZBdkxNRmNX?=
- =?utf-8?B?RC9EOW9acUQ2STI4UXBTSjZhYklHWVY5cXlBR1padThHZ2dUbEZPZUlVL3Bm?=
- =?utf-8?B?UE1NV2VIa2ZmcVlIYjBjaEtvMkd0cG0zcTN2MTUycWJVc25Sc2Rhb3NrRGVa?=
- =?utf-8?B?cjBiRFRueGljUG9mS0pkUzhycXJacnlDN09OKzRPNEJHbFFRVFNnM0lhSVdR?=
- =?utf-8?B?WWdHQkFpbm1sQlNrTko0cDJ3WHg5U3E1ZGVLamZHSUVyVUp5ck1FSVBSN1Nz?=
- =?utf-8?B?MWVzVnhEdjE5YlE0THJBZ3ZRUkhBQUpONUN3MHNUUGxFeFM5TXQ4N1NBckVE?=
- =?utf-8?B?b2N4S0c3ZXdST0I3bGtWYzQ1eGpHT2dOcnhyZXlWdFJFSCs3Q2NySk12b3Bk?=
- =?utf-8?B?OGh6VUVGT1MvMXhNKzRTcGZOSEpDYkYxSEwwMDRQWUZBRW9kcURsSnZxZlh0?=
- =?utf-8?B?bUFQY2NNQXR5aWdTMVF1YUdKNExPS2YxZTdTc3hOb0hoY0tFR1p2MFgxMzRS?=
- =?utf-8?B?QlZHNVhQSGY2a0VZc1duYk1OWFNWV0dobGZFeUYyZnd4akQvOUVCZHdORm1O?=
- =?utf-8?B?TjNLeU1WU3hDcTFRcktNaDl2T2pLbGQxVmxMR1ZjeVFXdlBOVWZ0ZDhHVCtl?=
- =?utf-8?Q?+CnnCsOHTQAw51GebT?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797636861;
+	bh=ytWN0lPcjqH/UYsVYb/Bdb2Wvf0MOioMm1o2OdN7KKs=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=KVX14Kx4lS/hjwAtOiwEnlkO0teLENIDvtllPSmtsY3HieK0vcYobTiUSh6h0LXzF
+	 SuFrAvMV+kDe7Qh68NC5lKeO/2tkdIh0ieZZ+Bp3WdPbmQgM36zhYxsOwBCxvyv9D+
+	 bg7mqbKcgdRNkxQjWwiCjQusx55QSulaOuif9NOoLyMGmpIqBvZHAcVEf+N14NtH3S
+	 7b9qNVlip24oK23Jak07+7QZyPbuzKbpZlwEUQh2dsh4kyoZKzkAJuxBiAfyVjM2IC
+	 3z1JBcbfzx65cEhUTWGWh2wKieJz3mh95Rjg+nSVBAWRlH7HxHPs3Wuwz8hbn6UKey
+	 T9FHcqFHM8UbA==
+Date: Fri, 18 Dec 2026 15:34:18 -0800 (PST)
+From: Stefano Stabellini <sstabellini@kernel.org>
+To: Roger Pau Monne <roger.pau@amd.com>
+cc: xen-devel@lists.xenproject.org, alejandro.garciavallejo@amd.com, 
+    Andrew Cooper <andrew.cooper3@citrix.com>, 
+    Anthony PERARD <anthony.perard@vates.tech>, 
+    Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>, 
+    Julien Grall <julien@xen.org>, Stefano Stabellini <sstabellini@kernel.org>
+Subject: Re: [PATCH v3 1/3] xen/rcu: introduce the concept of RCU epoch
+In-Reply-To: <f7a050b98cc52699b77d3c4a89fd7f8ecc85c4a6.1797620983.git.roger.pau@amd.com>
+Message-ID: <bbd87bec-3bf2-b80d-2275-d2054d9ba862@kernel.org>
+References: <cover.1797620983.git.roger.pau@amd.com> <f7a050b98cc52699b77d3c4a89fd7f8ecc85c4a6.1797620983.git.roger.pau@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: epam.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU2PR03MB10163.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fc2dc514-6810-487f-4ac1-08df5d5f620a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 23:33:55.7672
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: M67iGejhlgRmejx7O96vFXofpreUgePQy5Fyb77VDRZdoXVLbt+0Ldtk1FbHlM6RMf9kPKmqq62siSeRe8FH3Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR03MB911593
-X-purgate-ID: tlsNG-720697/1797636839-F992F6C6-D7A5F18C/0/0
+Content-Type: multipart/mixed; boundary="8323329-1002285570-1797636861=:4015846"
+X-purgate-ID: tlsNG-c1860d/1797636863-CCD7087B-F58A3707/0/0
 X-purgate-type: clean
-X-purgate-size: 2900
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 5102
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-UmVkaXN0cmlidXRvciBkaXNjb3ZlcnkgY2FuIHJlYWQgcGFzdCBhIGZpcm13YXJlLWRlc2NyaWJl
-ZCByZWdpb24NCndoZW4gR0lDUl9UWVBFUi5MYXN0IGlzIGNsZWFyLiBJdCBjYW4gYWxzbyBtaXNz
-IENQVXMgb24gc3lzdGVtcyB3aXRoDQpwYWRkaW5nIGJlY2F1c2UgWGVuIHJlYWRzIG9ubHkgdGhl
-IGhpZ2ggY2VsbCBvZiByZWRpc3RyaWJ1dG9yLXN0cmlkZS4NCg0KUGF0Y2ggMSBib3VuZHMgdGhl
-IHdhbGsgaW4gZWFjaCBEVCBvciBBQ1BJIHJlZ2lvbiBhbmQgY2hlY2tzIHRoZQ0KbWluaW11bSBz
-dHJpZGUgYmVmb3JlIGFkdmFuY2luZy4gUGF0Y2ggMiByZWFkcyB0aGUgZnVsbCA2NC1iaXQgRFQN
-CnByb3BlcnR5IGFuZCBjaGVja3MgaXRzIDY0IEtpQiBhbGlnbm1lbnQuDQoNCkNoYW5nZXMgc2lu
-Y2UgdjE6DQotIEV4cGxhaW4gdGhlIEZWUCByZXByb2R1Y2VyIGFuZCB0aGUgQ1BVIGJyaW5nLXVw
-IHBvbGljeS4NCi0gUmVwb3J0IHNob3J0IHJlZ2lvbnMsIGNoZWNrIExhc3QgYmVmb3JlIGFkdmFu
-Y2luZyBhbmQga2VlcCB0aGUNCiAgYXJjaGl0ZWN0dXJhbCBmcmFtZSBjYWxjdWxhdGlvbiBpbiA2
-NCBLaUIgdW5pdHMuDQotIEF2b2lkIG5hcnJvd2luZyB0aGUgc3RyaWRlIG9uIEFybTMyLg0KLSBM
-aW5rIHRvIHRoZSBEVCBiaW5kaW5nIGFuZCBhZGQgSnVsaWVuJ3MgUmV2aWV3ZWQtYnkgb24gcGF0
-Y2ggMi4NCiAgVGhlIGNvZGUgaW4gcGF0Y2ggMiBpcyB1bmNoYW5nZWQuDQoNCnYxOg0KaHR0cHM6
-Ly9saXN0cy54ZW5wcm9qZWN0Lm9yZy9hcmNoaXZlcy9odG1sL3hlbi1kZXZlbC8yMDI2LTEyL21z
-ZzAwNzQ4Lmh0bWwNCg0KVGVzdGluZyBmb3IgdjI6DQotIEJ1aWx0IGVhY2ggcGF0Y2ggZm9yIEFy
-bTY0IChkZWJ1Zz15IGFuZCBuKSBhbmQgQXJtMzIgKEdJQ3YzLA0KICBkZWJ1Zz15LCBib3RoIDMy
-LWJpdCBhbmQgNDAtYml0IHBoeXNpY2FsIGFkZHJlc3NlcykuDQotIE9uIE9yYW5nZSBQaSA1IChS
-SzM1ODhTLCBBcm02NCwgZGVidWc9eSksIGJvb3RlZCB0aGUgZnVsbCBzZXJpZXMNCiAgd2l0aCBh
-bmQgd2l0aG91dCBhbiBleHBsaWNpdCB0d28tY2VsbCByZWRpc3RyaWJ1dG9yLXN0cmlkZSBvZg0K
-ICAxMjggS2lCLiBYZW4gcmVwb3J0ZWQgdGhlIGV4cGVjdGVkIHN0cmlkZSBpbiBib3RoIGNhc2Vz
-LCBicm91Z2h0DQogIHVwIGFsbCBlaWdodCBwaHlzaWNhbCBDUFVzIGFuZCBib290ZWQgRG9tMC4N
-Ci0gT24gQXJtIEZWUCBCYXNlIFJldkMgKEFybTY0LCBkZWJ1Zz15KSwgY2hlY2tlZCB0aGUgZnVs
-bCBzZXJpZXMNCiAgd2l0aCBhIDI1NiBLaUIgRFQgc3RyaWRlIGFuZCBhIHR3by12Q1BVIExpbnV4
-IERvbVUuDQotIEFsc28gY2hlY2tlZCBDUFUgYnJpbmctdXAgb24gRlZQIHdpdGggc2hvcnQgYW5k
-IG11bHRpcGxlIHJlZ2lvbnMsDQogIGEgc3RyaWRlIGFib3ZlIDQgR2lCLCBhbmQgZGVmYXVsdCBh
-bmQgdW5kZXJzaXplZCBHSUN2NCBzdHJpZGVzLg0KICBUaGVzZSB0ZXN0cyBvbWl0dGVkIHRoZSBE
-b20wIGtlcm5lbCBhbmQgZW5kZWQgYXQgRG9tMCBzZXR1cC4NCiAgQSBtaXNhbGlnbmVkIHN0cmlk
-ZSB3YXMgcmVqZWN0ZWQgZHVyaW5nIEdJQyBpbml0aWFsaXNhdGlvbi4NCg0KUHJldmlvdXMgdGVz
-dGluZyAodjEpOg0KLSBBcm0gRlZQIHdpdGggYSBwYWRkZWQgbGF5b3V0LCBhIHRydW5jYXRlZCBy
-ZWdpb24gYW5kIGFuIHVuZGVyc2l6ZWQNCiAgR0lDdjQgc3RyaWRlLg0KLSBPcmFuZ2UgUGkgNSAo
-UkszNTg4Uykgd2l0aCBhbmQgd2l0aG91dCBhbiBleHBsaWNpdCAxMjggS2lCIHN0cmlkZS4NCg0K
-TXlrb2xhIEt2YWNoICgyKToNCiAgeGVuL2FybTogZ2ljLXYzOiBib3VuZCByZWRpc3RyaWJ1dG9y
-IGRpc2NvdmVyeSBieSB0aGUgbWFwcGVkIHJlZ2lvbg0KICB4ZW4vYXJtOiBnaWMtdjM6IHJlYWQg
-dGhlIDY0LWJpdCBEVCByZWRpc3RyaWJ1dG9yIHN0cmlkZQ0KDQogeGVuL2FyY2gvYXJtL2dpYy12
-My5jIHwgNTkgKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKy0tLS0tLS0tLQ0KIDEg
-ZmlsZSBjaGFuZ2VkLCA0NyBpbnNlcnRpb25zKCspLCAxMiBkZWxldGlvbnMoLSkNCg0KDQpiYXNl
-LWNvbW1pdDogNWFmNDk0ZWZkYTE3MTE4YTNlNTI2MDZlYWIzMzY0ZWE0ODNlNzgwYw0KLS0gDQoy
-LjUzLjANCg==
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323329-1002285570-1797636861=:4015846
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8BIT
+
+On Fri, 18 Dec 2026, Roger Pau Monne wrote:
+> An RCU epoch signals the lifetime of RCU references.  Each CPU records the
+> epoch in force when it enters an RCU critical section.  When a callback is
+> queued the current epoch is stored in the callback and the global epoch is
+> then bumped, as a way to know when all CPUs have moved past a specific
+> epoch.  At that point there can be no remaining references to objects
+> fetched during the callback's epoch.
+> 
+> The compiler barrier is switched to a full memory barrier, as future uses
+> of rcu_lock_cnt must ensure the count is increased before taking a
+> reference to any RCU protected object.
+> 
+> Access rcu_lock_cnt, rcu_lock_epoch and rcu_epoch through ACCESS_ONCE()
+> to stop the compiler shattering the loads and stores.  The reordering
+> prevention aspect of ACCESS_ONCE() is not what we rely on here (the memory
+> barriers cover that); what matters is that these variables now have remote
+> consumers, so each access must be a single, non-torn memory operation.
+> 
+> Signed-off-by: Roger Pau Monné <roger.pau@amd.com>
+> ---
+> Can possibly be folded into the next patch, as it's lacking context on its
+> own to understand the need to introduce the logic.
+> ---
+> Changes since v2:
+>  - Rename the rcu_head field from added to epoch.
+>  - Remove stray newline in rcu_quiesce_enable().
+> 
+> Changes since v1:
+>  - Do the setting of head->added in the interrupt disabled section.
+>  - Unconditionally do a memory barrier when enter/exit RCU critical
+>    regions.  Attempting to do selectively is too complex.
+> 
+>  xen/common/rcupdate.c      |  6 ++++++
+>  xen/include/xen/rcupdate.h | 16 ++++++++++++----
+>  2 files changed, 18 insertions(+), 4 deletions(-)
+> 
+> diff --git a/xen/common/rcupdate.c b/xen/common/rcupdate.c
+> index c1b6b2ae768b..ebd6df756c87 100644
+> --- a/xen/common/rcupdate.c
+> +++ b/xen/common/rcupdate.c
+> @@ -49,6 +49,11 @@
+>  #include <asm/atomic.h>
+>  
+>  DEFINE_PER_CPU(unsigned int, rcu_lock_cnt);
+> +/* Store epoch when CPU entered the RCU critical section. */
+> +DEFINE_PER_CPU(unsigned int, rcu_lock_epoch);
+> +
+> +/* Current RCU epoch, bumped every time a new callback is queued. */
+> +unsigned int rcu_epoch;
+>  
+>  /* Global control variables for rcupdate callback mechanism. */
+>  static struct rcu_ctrlblk {
+> @@ -283,6 +288,7 @@ void call_rcu(struct rcu_head *head,
+>      head->func = func;
+>      head->next = NULL;
+>      local_irq_save(flags);
+> +    head->epoch = arch_fetch_and_add(&rcu_epoch, 1);
+>      rdp = &this_cpu(rcu_data);
+>      *rdp->nxttail = head;
+>      rdp->nxttail = &head->next;
+> diff --git a/xen/include/xen/rcupdate.h b/xen/include/xen/rcupdate.h
+> index c57f628107cf..7cb950eb27ae 100644
+> --- a/xen/include/xen/rcupdate.h
+> +++ b/xen/include/xen/rcupdate.h
+> @@ -34,24 +34,31 @@
+>  #include <xen/compiler.h>
+>  #include <xen/spinlock.h>
+>  #include <xen/cpumask.h>
+> +#include <xen/lib.h>
+>  #include <xen/percpu.h>
+>  #include <xen/preempt.h>
+>  
+>  #define __rcu
+>  
+>  DECLARE_PER_CPU(unsigned int, rcu_lock_cnt);
+> +DECLARE_PER_CPU(unsigned int, rcu_lock_epoch);
+> +
+> +extern unsigned int rcu_epoch;
+>  
+>  static inline void rcu_quiesce_disable(void)
+>  {
+> +    unsigned int cpu = smp_processor_id();
+> +
+>      preempt_disable();
+
+Nit: read the CPU number after preempt_disable()
+
+
+> -    this_cpu(rcu_lock_cnt)++;
+> -    barrier();
+> +    if ( !ACCESS_ONCE(per_cpu(rcu_lock_cnt, cpu))++ )
+> +        ACCESS_ONCE(per_cpu(rcu_lock_epoch, cpu)) = ACCESS_ONCE(rcu_epoch);
+> +    smp_mb();
+
+An interrupt between the increment and the epoch store that takes
+rcu_read_lock() sees a non-zero count and runs with the previous
+section's epoch.  An older epoch is only more conservative, unless
+rcu_epoch has wrapped in the meantime, and then the (int) compare in
+patch 2 lets the callback run early. Storing the epoch before raising
+the count should resolve the issue:
+
+    if ( !ACCESS_ONCE(per_cpu(rcu_lock_cnt, cpu)) )
+        ACCESS_ONCE(per_cpu(rcu_lock_epoch, cpu)) = ACCESS_ONCE(rcu_epoch);
+    barrier();
+    ACCESS_ONCE(per_cpu(rcu_lock_cnt, cpu))++; 
+    smp_mb();
+
+With this:
+
+Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+
+
+>  }
+>  
+>  static inline void rcu_quiesce_enable(void)
+>  {
+> -    barrier();
+> -    this_cpu(rcu_lock_cnt)--;
+> +    smp_mb();
+> +    ACCESS_ONCE(this_cpu(rcu_lock_cnt))--;
+>      preempt_enable();
+>  }
+>  
+> @@ -68,6 +75,7 @@ static inline bool rcu_quiesce_allowed(void)
+>  struct rcu_head {
+>      struct rcu_head *next;
+>      void (*func)(struct rcu_head *head);
+> +    unsigned int epoch;
+>  };
+>  
+>  #define RCU_HEAD_INIT   { .next = NULL, .func = NULL }
+> -- 
+> 2.47.3
+> 
+--8323329-1002285570-1797636861=:4015846--
 
