@@ -2,48 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DA9606A32D
-	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:48:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315FD606A32D
+	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 08:57:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mgOY50sQ
-Received: from list by lists.xenproject.org with outflank-mailman.1539653.1717823 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eltHnsx1
+Received: from list by lists.xenproject.org with outflank-mailman.1539684.1717833 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeTcw-0007B9-EP; Fri, 18 Dec 2026 08:47:46 +0000
+	id 1xeTmU-0000Th-AX; Fri, 18 Dec 2026 08:57:38 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1539653.1717823; Fri, 18 Dec 2026 08:47:46 +0000
+Received: by outflank-mailman (output) from mailman id 1539684.1717833; Fri, 18 Dec 2026 08:57:38 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeTcw-0007B2-BQ; Fri, 18 Dec 2026 08:47:46 +0000
-Received: by outflank-mailman (input) for mailman id 1539653;
- Fri, 18 Dec 2026 08:47:45 +0000
+	id 1xeTmU-0000Ta-71; Fri, 18 Dec 2026 08:57:38 +0000
+Received: by outflank-mailman (input) for mailman id 1539684;
+ Fri, 18 Dec 2026 08:57:37 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Roger.Pau@amd.com>) id 1xeTcu-0007AL-VQ
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 08:47:45 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xeTmT-0000TU-0e
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 08:57:37 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeTcu-0096At-CD
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 09:47:44 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xeTmS-0097xL-9k
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 09:57:36 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Roger.Pau@amd.com>)
- id 6b24f324-2eae-0a2a0a5409dd-0a2a4505d666-22
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 09:47:43 +0100
-Received: from [40.107.209.20]
- (helo=PH8PR06CU001.outbound.protection.outlook.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Roger.Pau@amd.com>)
- id 6b24f32d-4cb1-0a2a45050019-286bd114bae3-4
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 09:47:43 +0100
-Received: from SAWPR12MB999315.namprd12.prod.outlook.com
- (2603:10b6:806:560::13) by CHXPR12MB999221.namprd12.prod.outlook.com
- (2603:10b6:610:2fa::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 08:47:40 +0000
-Received: from SAWPR12MB999315.namprd12.prod.outlook.com
- ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
- ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 08:47:40 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b24f576-2eae-0a2a0a5409dd-0a2a4501aa4e-34
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 09:57:36 +0100
+Received: from [209.85.128.46] (helo=mail-wm1-f46.google.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b24f580-5bcc-0a2a45010019-d155802eac0e-3
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 09:57:36 +0100
+Received: by mail-wm1-f46.google.com with SMTP id
+ 5b1f17b1804b1-4bd84544573so12949675e9.0
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 00:57:36 -0800 (PST)
+Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
+ [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bda4aecf5dsm32486245e9.5.2026.12.18.00.57.34
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 18 Dec 2026 00:57:35 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,199 +50,183 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wSADYyABRkhRKx5hKcOSHcQzf7YVoaHi5V06A9Qo45CQMrokVEIGGKFdVMfB7ca5cT4R2lhcX3eKGW5t7Z6fesFp9zM2djRi2I7yA4XELNHiLdqJqV8zLDV9XUNZVQkqmH+B5Tw0TW9XTQX8dNVK/0/by67PNwdhnHKcHT+6kp8jE6dgfxTTlGDKEqCu0anE3jmRe723H2MwvHAWsOe7U6sGvx8ukvxFwXpVOFVXH8RdidOqYtN5Tyr2L49+7GtFS8RZD7ZhYsU0WP4amxK+JL74ZV8o9cxaKpnSM4DyYFm3HK7sTu0gKo/6XgGy1yrBNtF1vtO7gXKGgzS3H/rEJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JflDTO6mUMvQAOsyFze6vmWWrgc6FwelGBW9Fw64uv4=;
- b=GV2OILHjlG1zzTJ4W5sBK5SC1e+vwVwSgZbI8CkykYQ5aH8KCV00NsIcKeFcJwIoNOdqTPyBOQNMaIFOy0oyrfaUMGHMvUkFEiLNc3/R3PTP5+qcy8ZXoY7B6R1S8VUjNbVNseeCiyN//z8bE5qjJqXd/cxrGRZRDKh0k/eqkXLfrR7ZBktH4VgRk+HyZWGp+KoyKO2kBWgORLRASc8S1cvHe4IUDaAr1mtdnLEvMMVJaOVfHatNMr658+DKEZ8YGeDMXXuJDtact9iCDa+t+6En/2CyQSSw6nrNgRn+sf/615AKMnXS4GEs8ROneOhgz6dIJLaNQ5NWnJGdYgvARw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JflDTO6mUMvQAOsyFze6vmWWrgc6FwelGBW9Fw64uv4=;
- b=mgOY50sQMdJlFUU+frfAPYRI2lVduLld24VShT0tWjP5llniYELv8X4KMcjhl55w9JkZsHvrOI+3i4M1mu4iV2nh/Z5EGthswopGC7YZWkUbInMharqzO0lLgMKYhOKX1aQOh2V8GqPRs9u15NwrwwuG71kjcQhykvtuKHHgx1c=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Date: Fri, 18 Dec 2026 09:47:37 +0100
-From: Roger Pau =?utf-8?B?TW9ubsOp?= <roger.pau@amd.com>
-To: chunjie.zhu@citrix.com
-Cc: xen-devel@lists.xenproject.org, Jan Beulich <jan@xenproject.org>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	Teddy Astie <teddy.astie@vates.tech>
-Subject: Re: [PATCH] x86/smpboot: mask interrupts via TPR when taking a CPU
- offline
-Message-ID: <ayTzKQ2GgIx3U8om@Mac.lan>
-References: <20261218031147.85225-1-chunjie.zhu@citrix.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218031147.85225-1-chunjie.zhu@citrix.com>
-X-ClientProxiedBy: MR1P264CA0021.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:501:2f::8) To SAWPR12MB999315.namprd12.prod.outlook.com
- (2603:10b6:806:560::13)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:Content-Language:References:Cc:To:Subject:From:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797584255; x=1798189055; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UNeKW265NFHNwiFAAf4RvdGwHcDRNgTVzK+wj+f/xeY=;
+        b=eltHnsx1qRRXYlRkpWH/yqBiHmSjT2BbF9ph4cmBUGRrj/rTaDNlTuBE17zw4Jwvwh
+         FIW3lKFiIf0zjy2uPZcQf79FJ2iGkmY7XIda8Zw3gQZhfxUIFIfVF0FijaFHNeZFJ58K
+         bRZg/E/0pS8CYkPT6GQPgZuyBcsXfdO3MbYRj8sl8VCzU2oTxANDjWCKFGzxH9PMU2FB
+         KuvvK4UZ4WXxSmhfMw5pCtH8Jw8uM6Oqphfw8gMxJTAoDvhF0Fmwr951GqZAoSYZk8Cw
+         412DzKOINwnCY/rkYB5WvSlxDgCNsM3vZfb6a8WTRGw911pC0HaaSLyZPHnBW5OxRdS6
+         8zGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797584255; x=1798189055;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UNeKW265NFHNwiFAAf4RvdGwHcDRNgTVzK+wj+f/xeY=;
+        b=lo5o+aE5ltAqajW5WrzgmDiWC39FjREjdMUbW1TR/yDQ/JMelM7UmPG8cURXhxYDwq
+         yq/ocT9snhBJN0tYisIoM9n8Hm0CBnD+sTtFo9xXb80tYoX7lfGCFQfUJMopCLNg7S7d
+         lBe+QkxPNykAy1O5i7JI+99sDneXmg1tidKKwTdG+iIVcfCgmNKVhgXy9Pyg/RJ6e4lt
+         vObtZkpm8wxqVhdQunGqHQru9X+RFU2alIVY4YIljTkfv+cUtbTUHNpcKqjBMkAlrwRn
+         +Vfo/7+w00sAuapSlzGb+aDdjBuoc2dbMPIVnrquH4M2WZx/L2vzeOShmXRvyKfpEauO
+         g2Xw==
+X-Gm-Message-State: AB4q+uGa3YWmfi8CtLoPR6M+kH2iZB6bzrNB5CxUzFVtjKxu35JJi/jc
+	AOJKtVfyVcJ+wJnfnMVwvqTwzAJUnMPRETgJ7LuEp+fMAyUGyLZvbR2j
+X-Gm-Gg: AZFdTZevRVAYJpIa30JRZ5i4PSVtc/JfNO4MclQaUUM11sUHjVG8akbR7tGdzweeEBZ
+	sqGKZwkuNYgTpDjw6Mk9/kNChwMJ867Q779epTuAbMRvKvQT0WW8NUtnn/t5e0u95YxKB06i/68
+	s1CLwoZ0rtwzLh+dChux8kAXmrS+vLw+hBEUJ9YKHXBEGdUn9OZ6lNdeKs3Sj32wW/TgKzFJNaJ
+	kH3qHWq2RbpyzAeiBZIn544ziw5ZcRqSf0lmYX1KXHVuG7s+E2vvOcICZeD0ATFxR14KKw0z55x
+	T8bLbCZcwpIwTUXJl9n6cMXh5yrk80+F5anqMIVeiKwB4Y64dfgtz7vXDK+rlUOUddZ6VmGyc1x
+	iT2EnHXYnrjHP0jxig4pVQVGgjiuTovCBGDl4KJv5x81JLy79wPvAsdTv99LVTPisYJH4kRRvYM
+	RdCXz1Gd32O3ogjnCdOZ0h+HmZFpIF/ULDFnHM4dvVBY9u9HfZgyMiIT6ABLQ+4YJA+ztOP/Y0B
+	tO6sjJ46wbJe0x5xwiLL3CCv4UFn6fXwkOm4PVdox/O/pyAvichhw5pPeiymOfTOGcG6IPbGe2r
+	fGOnIe65THpTtpsmeSHuPaI9k5JOfZLdR0cEiIBtzw7pRUGFpeFHNv85oAQrfZYD6XD0klyx5Hw
+	LjyMvhgfe5F071Jts49ln5hA+lwebbpSFbosFw+1F6Z6D
+X-Received: by 2002:a05:600c:8012:b0:4a4:3a2d:15da with SMTP id 5b1f17b1804b1-4bd9e0bacb3mr83061885e9.15.1797584255479;
+        Fri, 18 Dec 2026 00:57:35 -0800 (PST)
+Message-ID: <d7726d1e-e0a3-4ae4-928c-6abbcb31451b@gmail.com>
+Date: Fri, 18 Dec 2026 09:57:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|CHXPR12MB999221:EE_
-X-MS-Office365-Filtering-Correlation-Id: 72650a05-abe9-4637-031b-08df5ce392bd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|10067099003|261022105027099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	0jzsq9Jrk3r1Zi5iu84n9G12+uVjd0YdMx0xGXpC171X9wbxKtU7x62DtIbO3dl1BYbTXHCzN9QUWeEGGMFt1pFHui39/zooyakrltiq4G0bNwEOS8+byn+91IMICxSvwtuKkdvJtp619FoM3TJnQgQTQrW0+7dpc2HQOEFXVkV66049HMr8xUm20ylgsKEtjDj2/h5783lAn9ANMvaVEPo+DFxiI5+A/AQ8LKtNW1kn6kjR29yfP4Vn7DilubxHQMFMVCHk9MV7uGWPvTvHmw0GLVNZaEkg4Mf+5JjeQ1jV+G+A/WJLZDwQ2ZF3lbXtmZdh5HiiFjrbepfpwaowV+lstDv36ldBpe7Nx7vLAgPgrS49vnxADbKIii2j/xswJUBeosDFAVrWAXemyhZhfqSQOz7NfgZYa00OzGIMkRyqvsN/EGU3GuNQ4cgRxOkp6mHa1+oWKZs123RUrzMtBztV+WcBE4Oj8gtip7GMltKtaU1Em9m52OuePDOKK+qmVgVmKllugBVaqivLV6oO9tSFqT8sUOX/bxTddBLyJN/BZQglKuDU/OCwhM5u/VQfU5Se0S3aZc8rXuYz7FdOgMWXofKxYG4vmFtWJ2/0uCRaB0F4Bdee8daUN5snd3cfNIpWgfUbMKIe3lYsbNA2aXFBV2CZwZ2MYX+zGeOtc14=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eUcyaGlsVW9WSXJmTGEyQzBnTmtUcHRuc2NRMlpjMWJIVC9UUmtRdi9VRGZP?=
- =?utf-8?B?b1pleE4rWitoRWdXTTJUcHpBcDF3UVFmYVpkZlUreEVVNG5PV1JpclVCVW1q?=
- =?utf-8?B?RTVsanV0N0JnRFBTS0xFaDhicXVwRWxhaVlvaThHWERTdGhWL0FwRjlNTVlv?=
- =?utf-8?B?TXhySDBqM3I4Y2dQSy9JWkl0V2lCMVdYQmdGck9qZWNQYllYRzdGc1BZWmdu?=
- =?utf-8?B?ajBtMU1kQUtFbTdzVHJtUWoyMkEydkwyOXRmY2VtM0dmUHNScG1CUks1Qmt0?=
- =?utf-8?B?ZGtLblBkRVpzRm5LNVM3KzJpSTNmM3N0U2MxL1BhMnVXalNXaHpkNkdDUEhw?=
- =?utf-8?B?WGZzakJSd0h5MmxycFpqVTZveFJWZHFCalZlKzd6WmN0R2lNTmlSc3ZMOTlQ?=
- =?utf-8?B?L0U1YkhLV20xdjZmOUx3QlpWck05OUFWR0E3YmV4d3IvQ01zWjN0Q2xDbld2?=
- =?utf-8?B?NEw0SlhWeWtpWVlNK0NDQTExQ0sxakdDWUljcFBEZm51YnBsYkZrcHgrOEds?=
- =?utf-8?B?L1Ztd3d3YkRyL1VRaWZtazg5NjlYMzBUNVhHWjJuRzkrbVpHSjk4R0VpVjQ4?=
- =?utf-8?B?bkNvMWxYalFvdTFhL3dUSTZDTzlIUWc4dWo4S20zSi94WnJVYis2anN4d0ZX?=
- =?utf-8?B?SjZWRWVQSlNWUVpscmZIVnFxQ05GaXFuVTRFaVZncVg2OTVWVGZTUDkvMVcv?=
- =?utf-8?B?YlRTcGZkcHZrTlhpSEpMRWJLN2wvMUxNQ1crcjhVbXIrb2dBTCtVcEJ6dlp3?=
- =?utf-8?B?OHVLWldEMzVnN1ByaHFXSVgxZzErTi9uMnVvU09nU2VNaG03bkxLemlNeU5p?=
- =?utf-8?B?VElsUzBEVFB0MDdmUG8rZkV6dm9jQm9leVJWU0xWRENHSTNKSlBCdUxEL1Y4?=
- =?utf-8?B?V2RwdlR4UkZPQTNrQmx2R21ZNldKY1Vud1VWMTBLdVhhU0ZvUWx3WEhISXND?=
- =?utf-8?B?a2MrTmIwQ1dTL1d6Z1JVMzlxbWNXRnVDMG1ERzZ6QmxVUWU0eWNsSGdBcmpQ?=
- =?utf-8?B?eDBJM0FJN28zRERIdHp6NUd1dmdVME4xZUhnaTZrRlBoeWRMaTB1ZWFnbk1T?=
- =?utf-8?B?bXNsS0dNT1A0Q0pOcDVSZldYYytoTmtEU2llWC9wb1JVSTlCamxTNEdMdFRS?=
- =?utf-8?B?THFMRnlrMkpLcmNRVVZUeVRYcGNEdXVBUnRZTUorRU8xdWVNdytWeTRNYkxR?=
- =?utf-8?B?VVYrRGhWMlMyWExnUE5IUVNxdzJCVnk3THFNQTlqTEZuRDBvaXRvRDl4cnd3?=
- =?utf-8?B?Zm5LUHJiWSs1ZDdoejdXRkNZZDVBeElDQVE0RFF3bFF6S2s1UExvR3lQcHI5?=
- =?utf-8?B?K0phMWlBOUs3MDRtK3VXZDNneU9TVnBybWhMbkRTN01iSXdyV1BTQU10UDhG?=
- =?utf-8?B?YnIwWWZ2bTNJcEtranV0b3ovalJpV29kV3lWVWI5NWF4UHZGNHJuY1dSUnR4?=
- =?utf-8?B?dUFvRXFXSmRSa3NLTTl2SFl1Y0hnT2pqSXlKMlZBQ3dVMWN2bkJIYkZOTUEz?=
- =?utf-8?B?d3BrcVlRSDV4eDMxMTdicUQ0NVVCRUplZEVwSXZtOW5XSkdnLzNHK1kzZEZh?=
- =?utf-8?B?NWhaTXJnS25acjd5SEIxeFJuaTVJYUxCM0pjVTJaZ091UzJPdzEvbEQ3WFZF?=
- =?utf-8?B?OU5JdWVFVThmckVYc2NjOXJseGJBdldqcTRXSVRrcDlsbUZIYlFNSnphd25Q?=
- =?utf-8?B?clY2MjdPMkZVT2M4M00vU0tGR3czVDJYT3pmdW04YUF3TC83NXdWTkFaeHdX?=
- =?utf-8?B?Uk4zNFVSblVpMWtxV1c2TEsyZVM0U0hDWWVPR25ydjRFZERZS0NkY2NSZWI3?=
- =?utf-8?B?cTdGVWltUE9jbGdkYlQ2WFhJTEFrbVVuOG54dzl6Q1lRUTMrT3hGUW90RlJr?=
- =?utf-8?B?NGZXa041cGNDVzhVVE9oNVNUc1YvNk5LQzdRall5TVduWWI1NkVLVVFuK1NY?=
- =?utf-8?B?V3pDZm1xTHprZzJ5MWIyQVM1RTNZeWNjZEYya1RMb2JST2cweTRDemFvcjlY?=
- =?utf-8?B?Q0MydG1tL2M3cGx5L0orY3UxK0drcHNpZDVISWdEME91eXovTEdLNFVaSWVH?=
- =?utf-8?B?bFMvSTU3NDRiSVRCREEwZVBTcEwxbStUSFhWc3AraUplM3l4aHFSMmZLKzJP?=
- =?utf-8?B?TlNNeUc0emRKUlZGQkJNN3BDTVJYTWRLT1NEYlBjcFFkU0xQUFgybC80b2w4?=
- =?utf-8?B?a0FMQXB1RENxdW8wb2x3WHcvbTBlV3FPSWZHUDFWMHdSdjByWGNXanJ2bUNO?=
- =?utf-8?B?dEV2U1JzTG5PYnBJMEVwR05kOUwrYWI2S0hpbmR2RXB2bjJqUFh1VUFxSGJr?=
- =?utf-8?B?eUd6STNTZldsaGp2Q202OHVPbG1CMExVMFB3Y3ZDNHU5bHU3aHgwdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 72650a05-abe9-4637-031b-08df5ce392bd
-X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:47:40.0962
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: n78Hf7CsI+g2+ArIoHL+WF1Qf5jHEDdOt1x8X2MSzCUvEId7DBj/r68qSmZMmHGZrKulE4AgCiGZvcGtlhzYKQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHXPR12MB999221
-X-purgate-ID: tlsNG-c201ff/1797583663-F429B2A1-39A898A7/0/0
+User-Agent: Mozilla Thunderbird
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Subject: Re: [PATCH v4 32/42] xen/riscv: remap interrupts to new IMSIC VS-file
+To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Cc: xen-devel@lists.xenproject.org,
+ Romain Caritey <Romain.Caritey@microchip.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Connor Davis <connojdavis@gmail.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jbeulich@suse.com>,
+ Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger@xenproject.org>, Stefano Stabellini <sstabellini@kernel.org>
+References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
+ <cd42546d29e683f0aa0cab44f0ec5622f48075c0.1794562488.git.oleksii.kurochko@gmail.com>
+ <1797523838.8631fc262581453bbf619ec5b2062170.1a284c514cc000b29b@vates.tech>
+Content-Language: en-US
+In-Reply-To: <1797523838.8631fc262581453bbf619ec5b2062170.1a284c514cc000b29b@vates.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-d62444/1797584256-4D3525FD-2E928A84/0/0
 X-purgate-type: clean
-X-purgate-size: 4044
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 4232
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 11:11:47AM +0800, chunjie.zhu@citrix.com wrote:
-> From: Chunjie Zhu <chunjie.zhu@citrix.com>
-> 
-> After __cpu_disable() returns, stopmachine_action() re-enables
-> interrupts, and the CPU goes back to idle_loop() before play_dead()
-> disables them again.  If the stale vector belongs to a guest IRQ with
-> ACKTYPE_EOI (level-triggered IO-APIC or non-maskable MSI), it gets
-> serviced in that window.  Interrupts that arrive after fixup_irqs()
-> has checked the IRR are serviced there too.  do_IRQ_guest() then
-> re-adds the CPU to action->cpu_eoi_map and pushes an entry onto its
-> pending EOI stack, after fixup_eoi() has already cleaned both.  The
-> CPU then dies with the EOI still outstanding.
-> 
-> When the guest later EOIs the PIRQ, desc_guest_eoi() sends an IPI to
-> the offline CPU, which triggers:
-> 
->   Assertion 'cpumask_subset(selected, &cpu_online_map)' failed at common/smp.c:54
->   on_selected_cpus+0x9c/0xd4
->   desc_guest_eoi+0x162/0x167
->   pirq_guest_eoi+0x29/0x35
->   do_physdev_op+0x63e/0x144b
-> 
-> On release builds the IPI targets a dead CPU instead, the LAPIC EOI is
-> never issued, and the line stays stuck with Remote IRR set in the
-> IO-APIC.
-> 
-> Fix this by setting the local APIC TPR to its maximum in
-> __cpu_disable() before evacuating IRQ and EOI state, with interrupts
-> still disabled.  The LAPIC still latches incoming vectors into the
-> IRR, so the IRR checks in fixup_irqs() keep working.  The CPU just
-> can't service any maskable vector from that point until it reaches
-> play_dead().  NMIs and #MC are unaffected.  The TPR is reset when the
-> CPU is brought back online (INIT and setup_local_APIC()).
-> 
-> Fixes: e2bb28d62158 ("x86/irq: forward pending interrupts to new destination in fixup_irqs()")
-
-Hm, I'm not sure the tag is very accurate.  The race was already there
-before this commit.  The change just made the window possibly bigger
-than it was before.
-
-> Signed-off-by: Chunjie Zhu <chunjie.zhu@citrix.com>
-> ---
->  xen/arch/x86/smpboot.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
-> 
-> diff --git a/xen/arch/x86/smpboot.c b/xen/arch/x86/smpboot.c
-> index cc542ca233d2..4898ea4da31a 100644
-> --- a/xen/arch/x86/smpboot.c
-> +++ b/xen/arch/x86/smpboot.c
-> @@ -1353,6 +1353,22 @@ void __cpu_disable(void)
->  
->      remove_siblinginfo(cpu);
->  
-> +    /*
-> +     * Raise the TPR to block delivery of all maskable vectors on this CPU.
-> +     *
-> +     * Once stop_machine_run() exits, stopmachine_action() re-enables
-> +     * interrupts and the CPU returns to idle_loop() before play_dead()
-> +     * disables them again.  Without this, a vector still latched in IRR
-> +     * (fixup_irqs() only reads IRR when forwarding) or arriving late could be
-> +     * serviced on this now-offline CPU, and do_IRQ_guest() would re-add it to
-> +     * an ACKTYPE_EOI action's cpu_eoi_map after fixup_eoi() has cleared it.
-> +     * A later desc_guest_eoi() would then target an offline CPU.
-> +     *
-> +     * The TPR is reset when the CPU is brought back online (INIT and
-> +     * setup_local_APIC()).
-> +     */
-> +    apic_write(APIC_TASKPRI, APIC_TPRI_MASK);
 
 
-While I understand that this fixes the issue, I feel it's a bit fiddly
-IMO.  The most common approach would be to ensure interrupts are
-disabled after fixup_irqs() is run.  That however is not trivial to do.
+On 12/17/26 5:10 PM, Baptiste Le Duc wrote:
+>> [ ... 191 lines skipped ... ]
+>> +    /* Zero-out, map and start to use the new IMSIC VS-file */
+>> +    vsfile_data.hgei = imsic_vsfile_acquire(v);
+>> +    if ( !vsfile_data.hgei )
+> 
+> Based on imsic_vsfile_acquire(), the domain gets crashed
+> (domain_crash()) if this branch is taken. However, hstatus.VGEIN still
+> holds the old file's number, let's say N, which may not have been
+> properly released.
+> 
+> domain_crash() just marks the vCPU as crashed but, as we don't have a
+> toolstack yet, we re-enter the guest, and as hstatus targets the pCPU we
+> are running on, it targets interrupt file N of the new pCPU, which could
+> be the file of another domain. Therefore, to avoid that, we might want
+> to set VGEIN to a safe value like 0 to target Xen's own file, which is
+> harmless.
+> 
+> Another option would be to make sure a crashed vCPU can't re-enter the
+> guest, with a panic() in imsic_vsfile_acquire() instead of
+> domain_crash().
 
-It also raises the question about Xen partially dropping interrupts.
-Any interrupt that's delivered after fixup_irqs() stays in IRR, but
-it's neither serviced not forwarded.  Maybe a better approach would be
-to introduce forwarding of interrupts from do_IRQ() itself, and
-possibly remove the forwarding done in fixup_irqs()?
+You're right that nothing stops the vCPU from re-entering the guest
+right now: domain_crash() returns and only pauses the vCPUs with
+vcpu_pause_nosync(), so the current one is descheduled only once
+SCHEDULE_SOFTIRQ is processed, which check_for_pcpu_work() doesn't do
+yet.
 
-That approach would strictly rely on interrupts being enabled _after_
-fixup_irqs() has run, so we would need a comment somewhere to state
-enabling interrupts after fixup_irqs() is no longer a side-effect of
-how CPU offline is performed, but rather a requirement.
+Two things limit this in practice. First, the path can't be reached at
+this point: only CPU0 is brought up, so a vCPU's file never needs to be
+moved and imsic_vsfile_move() isn't called. Second, I have a patch
+which makes check_for_pcpu_work() process pending softirqs after
+vintc_enter_guest(), so that a vCPU whose domain got crashed there is
+descheduled instead of entering the guest:
+  
+https://gitlab.com/xen-project/people/olkur/xen/-/commit/28f52451b8cc5f95b013aa2fb183885b0281c408
+I plan to send it after this series, together with the rest of what's
+needed to actually pass control to a guest.
 
-Thanks, Roger.
+Still, I agree it's better not to depend on that, so in v5 I'll clear
+hstatus.VGEIN when no new file could be taken:
+
+      /* Zero-out, map and start to use the new IMSIC VS-file */
+      vsfile_data.hgei = imsic_vsfile_acquire(v);
+      if ( !vsfile_data.hgei )
++    {
++        imsic_vsfile_set_vgein(v, 0);
+          return;
++    }
+
+panic() would be too much: running out of guest interrupt files on a
+pCPU is a resource shortage, not a reason to take the whole host down.
+
+I'll add the following to the commit message:
+
+   Should no new file be taken, clear hstatus.VGEIN: the domain is
+   crashed, but the vCPU may still enter the guest, as nothing processes
+   softirqs on its way back to the guest yet, and the id of the old file
+   would name a file of the new pCPU's IMSIC.
+
+and below the "---":
+
+   Once check_for_pcpu_work() processes pending softirqs after
+   vintc_enter_guest(), as done by "xen/riscv: drain pending softirqs
+   before returning to a guest" [1], a vCPU whose domain was crashed
+   there is descheduled instead of entering the guest.
+
+   [1] 
+https://gitlab.com/xen-project/people/olkur/xen/-/commit/28f52451b8cc5f95b013aa2fb183885b0281c408
+
+What do you think?
+
+> 
+>> [ ... 25 lines skipped ... ]
+>>   /*
+>>    * Make the h/w guest interrupt file of @v belong to the pCPU @v runs on.
+>>    *
+>> @@ -1101,9 +1188,17 @@ static bool imsic_vsfile_needs_move(const struct vcpu *v)
+>>   void imsic_migrate_vcpu(struct vcpu *v)
+>>   {
+>>       ASSERT(v == current);
+>> +    ASSERT(!local_irq_is_enabled());
+> 
+> Nit: it could be worth explaining in the docstring why this precondition
+> exists, as it is not trivial as far as I'm concerned.
+> 
+
+imsic_migrate_vcpu() is called on the way back to the guest, which runs
+with IRQs disabled from the trap until sret, while the move needs them
+enabled for the IPIs it sends; see the comment above
+local_irq_enable(). I'll say in the comment above the function that it
+is called with IRQs disabled in v5, something like:
+
+- * Has to be called by @v itself (see the ASSERT() below), right before it
+- * enters the guest. ...
++ * Has to be called by @v itself, right before it enters the guest, hence
++ * with IRQs disabled (see the ASSERT()s below). ...
+
+Thanks for the comments!
+
+~ Oleksii
+
 
