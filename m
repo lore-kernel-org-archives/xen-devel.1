@@ -2,48 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0656606A31D
-	for <xen-devel@archiver.kernel.org>; Thu, 17 Dec 2026 23:47:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B684606A31D
+	for <xen-devel@archiver.kernel.org>; Fri, 18 Dec 2026 00:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=kBQSgqHU
-Received: from list by lists.xenproject.org with outflank-mailman.1538669.1717690 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0ZNP/E1
+Received: from list by lists.xenproject.org with outflank-mailman.1538852.1717698 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeLBq-0006RX-6K; Thu, 17 Dec 2026 23:47:14 +0000
+	id 1xeM8X-0003j4-09; Fri, 18 Dec 2026 00:47:53 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1538669.1717690; Thu, 17 Dec 2026 23:47:14 +0000
+Received: by outflank-mailman (output) from mailman id 1538852.1717698; Fri, 18 Dec 2026 00:47:52 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeLBq-0006RM-2t; Thu, 17 Dec 2026 23:47:14 +0000
-Received: by outflank-mailman (input) for mailman id 1538669;
- Thu, 17 Dec 2026 23:47:13 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xeM8W-0003iu-Sn; Fri, 18 Dec 2026 00:47:52 +0000
+Received: by outflank-mailman (input) for mailman id 1538852;
+ Fri, 18 Dec 2026 00:47:51 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <takakura@valinux.co.jp>) id 1xeLBo-0006RG-I5
- for xen-devel@lists.xenproject.org; Thu, 17 Dec 2026 23:47:13 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xeM8U-0003hV-S0
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 00:47:51 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeLBn-00AtiG-3l
- for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 00:47:11 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xeM8S-00Ae9T-PH
+ for xen-devel@lists.xenproject.org; Fri, 18 Dec 2026 01:47:48 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <takakura@valinux.co.jp>)
- id 6b247451-8faa-0a2a0a5109dd-0a2a45039f62-34
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 00:47:10 +0100
-Received: from [52.101.228.123]
- (helo=OS0P286CU011.outbound.protection.outlook.com)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <takakura@valinux.co.jp>)
- id 6b24747c-fae8-0a2a45030019-3465e47b9772-3
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 00:47:10 +0100
-Received: from TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:403:511::19) by TY4P286MB155137.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:403:721::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
- 2026 23:47:05 +0000
-Received: from TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
- ([fe80::5f8d:a6bf:3b84:5a82]) by TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
- ([fe80::5f8d:a6bf:3b84:5a82%6]) with mapi id 15.21.0731.009; Thu, 17 Dec 2026
- 23:47:05 +0000
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b248237-8faa-0a2a0a5109dd-0a2a450cebd4-40
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 01:47:48 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b2482b3-f479-0a2a450c0019-aceafc1fa208-3
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 01:47:48 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 5447045706;
+ Fri, 18 Dec 2026 00:47:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3101F000D9;
+ Fri, 18 Dec 2026 00:47:44 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,260 +47,680 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=a8yU1kMf/eKggaJEBIGM0Oh30iATH7NvN8MUc1xlae8atxJzaPJvI3xIYvuTvL15QFtoU2S4zWuGbQ/eVw9qAcqA1Mt7OwMHrwFME3JZHG4tmXX4sB+zA/H9h7VxYgEkrJ5hx954RRPVZXAHFUCadS6txlf3DA++oZO/Gg1rLdQQnmOolZuCQUthI08uK+0DQuP6tocp7MsP7FPuGHih25+dUbE/b/E+XvWUKyJsTLoAcLv+rsCj4cd47nObgGnnsgx8ANStDSUWTKnPOR9Vpuhoqa8QCNI5O0I2xhg5rPHjnojzAC/SKPgY6XIxv2g7+pbmyxKP93ZxiTijGnfB2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jYeLX7bE1OlgGuJnxiQTBneIiwaZ8YE0JQYwRCcln1Y=;
- b=Z6gzGAhFFqwbxTakZ0cm9UzATQ//bjIFITeb9K9xKa/uyRLvfKLKrNuM4yJdl1RF3nIhFeonAiMOelfn6Yoh4u6sbktTCzKQTL5eXL9rBwBqUhznjVdsWWKcNKI63M/vhapHiukCo4ghnd2cdVJvgHN9oKrAHDX1t6qksCLvefHaMtRwOq0eJcc2B/Aun0/SlUN845JB2hBq5c2gxLzYknqLQWBjAe6Y2e+o/GJUajPCkhg1l1u3RcIOAY3a6KEDNPq05QaFX0QoiZImTU2d2NqqDDWxP8LrnWmDpRlovQFqHYiBFNWvtc9mYTDDEohn8Q55S0y6BWbNn2NX27rPDQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jYeLX7bE1OlgGuJnxiQTBneIiwaZ8YE0JQYwRCcln1Y=;
- b=kBQSgqHULiEwsEQqGZG5acJMAf6vL3TX1KItzAIECnS4R8IjX/+MAfT/8l50QuO9zUqsWXnqN57nVvD+eWt57vGZ1QzVBXCQSqc3JyJVlk6lJFFYLHWjyKJNnz+mU/rXYE6kR3tOxbAsksK8dU7376+8PN2o8egdr6H6f1cIYNg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-From: Ryo Takakura <takakura@valinux.co.jp>
-To: sstabellini@kernel.org
-Cc: andrew.cooper3@citrix.com,
-	anthony.perard@vates.tech,
-	bernhard.kaindl@citrix.com,
-	jbeulich@suse.com,
-	julien@xen.org,
-	michal.orzel@amd.com,
-	roger@xenproject.org,
-	ross.lagerwall@citrix.com,
-	takakura@valinux.co.jp,
-	xen-devel@lists.xenproject.org
-Subject: Re: [RFC v2 2/5] xen/tracing: prepare a livepatch payload and its controlling interface
-Date: Fri, 18 Dec 2026 08:46:29 +0900
-Message-Id: <20261217234629.8204-1-takakura@valinux.co.jp>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <f1912fa3-b7a3-5383-37f1-771af3a13edc@kernel.org>
-References: <f1912fa3-b7a3-5383-37f1-771af3a13edc@kernel.org>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: OS7PR01CA0016.jpnprd01.prod.outlook.com
- (2603:1096:604:24f::13) To TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:403:511::19)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797554866;
+	bh=Prsb6iouHBdNX0qOAJXsqa1l038NlbGTqEKz8605/8A=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=A0ZNP/E1xTtQmj4yvn6BOty4ZkwgqsIc2C8TUH8oSkZj58Cf3k49mR4A57eLqGST8
+	 Ca7EbAdjXhqeRAIV3FuI97XNLF04vvY0Zp/mKTMMYzLqZ9XhZN8w366TDw6MagZ3Uy
+	 Ktgfb6y0Lc0HNZmza8aiEsxbryyF+P4zKMXiaYFYNA8Rm2hXOSjRHwMNZZAmK2urgQ
+	 ftmRviEF+KIBDnRcazhWq+vRiSit9PdV82JaGW7bNFfwYqsAntzBRcxOIsJRI/GVCy
+	 etZJqYyV1xCHYEYZXXlZFq7sbw5Q75nutQypgjDin0BRJb75X1q14oimL8xyhVso9I
+	 1KxkLjafDOuFg==
+Date: Thu, 17 Dec 2026 16:47:43 -0800 (PST)
+From: Stefano Stabellini <sstabellini@kernel.org>
+To: Mykyta Poturai <Mykyta_Poturai@epam.com>
+cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
+    "stewart.hildebrand | Guest" <stewart.hildebrand@amd.com>, 
+    Andrew Cooper <andrew.cooper3@citrix.com>, 
+    Anthony PERARD <anthony.perard@vates.tech>, 
+    "michal.orzel | Guest" <michal.orzel@amd.com>, 
+    Jan Beulich <jan@xenproject.org>, Julien Grall <julien@xen.org>, 
+    =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
+    Stefano Stabellini <sstabellini@kernel.org>
+Subject: Re: [PATCH v6 3/5] vpci: allow queueing of mapping operations
+In-Reply-To: <216d92deb9afc2b234d1dce23dd06f95900f21ce.1797418803.git.mykyta_poturai@epam.com>
+Message-ID: <057cbb69-4cab-bfd2-d4ea-b97e2b4dd145@kernel.org>
+References: <cover.1797418803.git.mykyta_poturai@epam.com> <216d92deb9afc2b234d1dce23dd06f95900f21ce.1797418803.git.mykyta_poturai@epam.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY5P286MB319683:EE_|TY4P286MB155137:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9205f548-df46-4a70-21df-08df5c980e50
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|5023799004|56012099006|3023799007|18002099003|22082099003|261026140227099003|261028144727099003|261021121427099003|261009223027099003|261022105027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	PYQjttoDwTOc0T8qaIwOKAjsJityTdF7nGG+9rpt0n4cd04sirGen7Qw5dE51UpIpgavqgj7Ey4HREQyMJ0wwO50NFfn6XIILJWSk04fV3NceqnijsVhxGdcl2V339JOIamzfNbp7GF3oxcKR56EyeMqx1pkZFne3aYAgD2LZ2Dtt3uYtxS3qQyCApApD+RQ7ezwnYypkWPfdSWnt7Huauw0seY4UDgPOdhBff0lVBkkIiF7/hWh9CZIeNPShvRIu0Qgakn55S7Q1E0iFdfnkD+GvaCwBcmuL+ZrSQsXW4iQN7tcJlEGWnP3uvCE05KSdbfczWqBMEjeMYTRFiTpGirrDQXpmIUg7A3LakZrEWfLFpNsz1CeUjwjF6SKEP6J98PNj6BHzOsVqcfcWbiOnIx+O/gH1/YkqiWs3p/fKDhxLJri0dJFzD9WdjAySHD7xEF5bxPyFvOW7Y0ZPV5sZK27DQJpDkVRyZ9zeDVWARtcsMuU87ZLZI16M6e2VTy1h/YEfyEPl/kuEVECLEDJG9GkkSFQIqU2NzKwmYKK+E5zxuPEHVhPB/A6RV4RKpQZtgNf6uozh4r6l/z8edVaEEzkPpXEczivPm54uI0roTSVeJ0mQd5ZvqftK8vmbWYth6O1+oEqI454/P4ysGlk47wDHcI3dxRxHeGZF36gTmo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(5023799004)(56012099006)(3023799007)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261021121427099003)(261009223027099003)(261022105027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?kT71M5Hx7Tcyw7hRlk9xkqWl7y/qUAn4wPdxG5HN6zSb+bUk7AqJ9zWVsSnj?=
- =?us-ascii?Q?VRJTh4VfjC2Uj7hn4oa5lQpJTF5Ul6S81uTPem+dyouPH3dxZ6vlh7bLNRCA?=
- =?us-ascii?Q?iZzKjg+A5FbisabwVOHce76jDo2u6WRRhreIYXADbwr8plVtqUqI4LgjV4n1?=
- =?us-ascii?Q?Z9pxuKd1iij/QJubJ8GU97BQzIfW5FoAX4aTy3W/zVKjlkp/h2gYSe/DkXbO?=
- =?us-ascii?Q?3Gds4K/8qT6xNJQk4PzBvYCMCMA2tkl5S7/HoefGKwbU2deDkgnMxNrMSsTY?=
- =?us-ascii?Q?fshdlwf3L+U0NMlifOoVxt0uoKm9NgS4NHbpOBP4d7OLn7ET6M26MmCOBhpz?=
- =?us-ascii?Q?nKJsyyxq+7EgELxzbdz3Tg9EHUdbv8dpFkra2SopWTulRxDsgiCrYIWuWon2?=
- =?us-ascii?Q?dJKwJvM6+R96Junr/jjj3pOs5TTjjtzls8XUkZdKJV5lU0LZSLXHkedyICuv?=
- =?us-ascii?Q?x3lDT/+PKi3ry93saJZiNIjRipImi1OXIYPKKMtH+TVXXI9MUAjByJ29RRJM?=
- =?us-ascii?Q?oGPGesquHiTHAZecNGZcGr0VJ2uWQMxEflqG4bYHUJxbu7krPO/rhhkpzBgb?=
- =?us-ascii?Q?I9n3dcyKak34Q1dsQsG3VHhMUoWO4Bm1ffk986n9PYAReR2fG2s5O87g7vws?=
- =?us-ascii?Q?ifvtxyvaqCSdZG+pPgY7B9AxwPfTc7dAExQ5ecz8279DFSJqdihhvv+auFFa?=
- =?us-ascii?Q?XnU504yDwBTJXFnufGCBu9XgBqILuCmBuZbMS0ETa92oVB6iMzEf/K6qRIk8?=
- =?us-ascii?Q?1ujzockGZdg/bqdmKfULaP40sqnbEBwK+spzxbdeXzmKY9CPq17TCKnXpfiC?=
- =?us-ascii?Q?l+yOqrCjR5iLoAvaZWxGd/d/JBQD1sIGUxT8udA9wPfWvh6swrxUWgj8EOek?=
- =?us-ascii?Q?LzhSDmA9zybYRz9qWUUk6lDWOVD4mwrZYOtKK1gb038xvrGIbmsxqXBdwomU?=
- =?us-ascii?Q?Ks1tYYmn245TFo7Re9QI+cb2hbdoDuw1fWW2pe9QIN64kjy+6DrA8aUKvlnz?=
- =?us-ascii?Q?C901qk3zrVLNtg0yRQ1jejUjxfV3yJnmqkoZQw/ZFgC6t9dj0lgcEvvt3mEg?=
- =?us-ascii?Q?xcbY/Z8lCfbfsJftCmg4MA0fU2K6aYX9Wv3uMBwBV4DsJgI2fRH+fSlg2XBA?=
- =?us-ascii?Q?lfpf+G2Ps8TMMsm6mF+Oc5bnz5mCSCB284MxIZeANYPT+PluTKjDs8yhpOY0?=
- =?us-ascii?Q?4h1ESxsY2S+2DfrPOzv/SRrL8AVETigU+vbOIxbZrhMtBe4OFIdbIwY/ZOut?=
- =?us-ascii?Q?sz+C4TsHvg6RXrPJM3kZEw6q65B7/kQZyu91+3RKvKSlYffKjhPTSoKMmfb2?=
- =?us-ascii?Q?Skr2YzBPVBXXotF8u4T/v828sTOEX22MXHrNoLZ1e5FoZ3it8jOWKE/Dyssp?=
- =?us-ascii?Q?pdg2zJq/v9tXDHa3nraEzKMWNjhePrJKbEEyeJv//0QwL52bIDJ5PO4TEjC+?=
- =?us-ascii?Q?+ykiU7tyFnI05LtJLjemoqNUKX0GYQGl8Xo+4zDHtwpmQKbhdWWvpx6mchwS?=
- =?us-ascii?Q?3FAWKGHgU6k+KzaxY+yUzzGt9s+Nl+X7UA5sdbet4bV8R7dpmew2mOibG/Wt?=
- =?us-ascii?Q?Zq5SwMxlgTiUL4fdgV1Dz6p+nH1y1S1y7utFeMz4HnuR8CFueJiIwRqGA/nl?=
- =?us-ascii?Q?zDf9ugwrwhCkFtZaYnYag0WcaQToGL03OeRtUSUrposQw9yxLag0HGSk2OLR?=
- =?us-ascii?Q?wAdAdcw16k94pU01Iu9aXECSr+d9TgANTFNRZrYpLQKaofUfYf0YbU+D7AnL?=
- =?us-ascii?Q?UJ/aANLHaQ=3D=3D?=
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9205f548-df46-4a70-21df-08df5c980e50
-X-MS-Exchange-CrossTenant-AuthSource: TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 23:47:05.5650
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6Qs4z4ZKH7gKgHhYV+CNcGvEarzANzTNl4+Roev1DM+bJqBAbt3Zmkj7ChVqAkCDu1gZ0TJcGENF2SkvZRCIAg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4P286MB155137
-X-purgate-ID: tlsNG-33051d/1797551230-7468B4E9-B0662D4E/0/0
+Content-Type: text/plain; charset=US-ASCII
+X-purgate-ID: tlsNG-d25034/1797554868-012C8A5B-EBF8BB7A/0/0
 X-purgate-type: clean
-X-purgate-size: 5048
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 22555
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026, Stefano Stabellini wrote:
->On Thu, 17 Dec 2026, Ryo Takakura wrote:
->> On Wed, 16 Dec 2026, Stefano Stabellini wrote:
->> >On Wed, 16 Dec 2026, Ryo Takakura wrote:
->> >> +/* The dispatcher holds the RCU read-side lock */
->> >> +void trace_dispatch_callbacks(unsigned long ip, unsigned long parent_ip)
->> >> +{
->> >> +    livepatch_trace_func_t callback;
->> >> +    unsigned long addr;
->> >> +
->> >> +    if ( !tracing_is_on() )
->> >> +        return;
->> >> +
->> >> +    callback = (livepatch_trace_func_t)(unsigned long)
->> >> +                rcu_dereference(global_trace_func.new_addr);
->> >> +    if ( !callback )
->> >> +        return;
->> >> +
->> >> +    addr = (unsigned long)global_trace_func.old_addr;
->> >> +    if ( !addr || arch_livepatch_trace_entry(addr) != ip )
->> >> +        return;
->> >> +
->> >> +    callback(addr, parent_ip);
->> >> +}
->> >
->> >This can call the function tracer for a function it is not attached to.
->> >old_addr is set before the tracer is attached, and is not cleared if
->> >attaching fails. Nothing here checks that the attach succeeded.
->> >
->> >I think we should return early unless global_trace_payload.state is
->> >LIVEPATCH_STATE_APPLIED
->> 
->> I missed that case. Thanks!
->> I think your suggestion works.
->> I'll make sure to fix it in the next version.
->> 
->> >> +/*
->> >> + * /tracing/trace
->> >> + * Print the output from the current tracer.
->> >> + */
->> >> +static unsigned int cf_check trace_getsize(const struct hypfs_entry *entry)
->> >> +{
->> >> +    const struct tracer *tracer = global_trace.current_trace;
->> >> +    unsigned int size;
->> >> +
->> >> +    if ( !tracer->get_trace_size || !tracer->print_trace )
->> >> +        return sizeof("");
->> >> +
->> >> +    size = tracer->get_trace_size(&global_trace);
->> >> +
->> >> +    return size ? size : sizeof("");
->> >> +}
->> >> +
->> >> +static const struct hypfs_entry *cf_check trace_enter(const struct hypfs_entry *entry)
->> >> +{
->> >> +    const struct tracer *tracer = global_trace.current_trace;
->> >> +    int rc;
->> >> +
->> >> +    if ( tracing_is_busy() )
->> >> +        return ERR_PTR(-EBUSY);
->> >
->> >To list a directory, hypfs calls ->enter on every entry in it, and
->> 
->> Thank you for the input. I wasn't aware of that.
->> 
->> >gives up if one fails. So while tracing runs, listing /tracing fails
->> >with -EBUSY.
->> >
->> >If you move the busy check out of ->enter, into read and clear of
->> >/tracing/trace, it should work.
->> 
->> The tracing_is_busy() check is still needed here for the function tracer
->> to safely snapshot the records.
->>
->> I think I'll keep the check to test it later in case if the access was
->> for /tracing/trace, something like below:
->
->This approach looks OK
+On Wed, 16 Dec 2026, Mykyta Poturai wrote:
+> From: Stewart Hildebrand <stewart.hildebrand@amd.com>
+> 
+> Introduce vPCI BAR mapping task queue. Store information needed to
+> map/unmap BARs in struct vpci_map_task. Allow queueing of BAR map/unmap
+> operations in a list, thus making it possible to perform multiple p2m
+> operations associated with single PCI config space register access.
+> 
+> The rangesets describing the ranges to be (un)mapped move from struct
+> vpci_bar into the task. They are only live for the duration of the
+> operation, and a single per-device rangeset cannot describe more than
+> one queued operation. Allocate them along with the task and free them
+> once the task has been processed.
+> 
+> This is preparatory work for further changes that need to perform
+> multiple unmap/map operations before returning to guest.
+> 
+> At the moment, only a single operation will be queued. However, when
+> multiple operations are queued, there is a check in modify_bars() to
+> skip BARs already in the requested state that will no longer be accurate
+> because it doesn't take pending operations into account. Remove this
+> check in preparation of upcoming changes.
+> 
+> Amends: 622bdd962822 ("vpci/header: handle p2m range sets per BAR")
+> Message-ID: <20260406191203.97662-3-stewart.hildebrand@amd.com>
+> Signed-off-by: Stewart Hildebrand <stewart.hildebrand@amd.com>
+> Signed-off-by: Mykyta Poturai <mykyta_poturai@epam.com>
+> ---
+> v5->v6:
+> * free queued map tasks in vcpu_teardown()
+> * assert on v->domain->pci_lock in vpci_process_map_task()
+> * fix tools/tests/vpci build
+> 
+> v4->v5:
+> * make vpci_vcpu_init inline
+> * move vpci_map_task to private
+> * fix vpi_map_task hole
+> * fix formatting
+> * clarify commit message
+> 
+> v3->v4:
+> * drop "vpci: Use pervcpu ranges for BAR mapping"; the rangesets are
+>   now allocated per task here rather than per vcpu, so that patch only
+>   added code this one removed again
+> * non-functional churn split out into "vpci: use a local variable for
+>   the BAR rangeset"
+> 
+> v2->v3:
+> * new patch in this series, borrowed from [1]
+> 
+> [1]: https://patchew.org/Xen/20260406191203.97662-1-stewart.hildebrand@amd.com/20260406191203.97662-3-stewart.hildebrand@amd.com/
+> ---
+>  xen/common/domain.c        |   3 +
+>  xen/drivers/vpci/header.c  | 235 ++++++++++++++++++++++++-------------
+>  xen/drivers/vpci/private.h |  13 ++
+>  xen/drivers/vpci/vpci.c    |   5 -
+>  xen/include/xen/vpci.h     |  18 ++-
+>  5 files changed, 179 insertions(+), 95 deletions(-)
+> 
+> diff --git a/xen/common/domain.c b/xen/common/domain.c
+> index 5e08889ecc..8ce9fde74e 100644
+> --- a/xen/common/domain.c
+> +++ b/xen/common/domain.c
+> @@ -440,6 +440,7 @@ static int vmtrace_alloc_buffer(struct vcpu *v)
+>  static int vcpu_teardown(struct vcpu *v)
+>  {
+>      vmtrace_free_buffer(v);
+> +    vpci_vcpu_destroy(&v->vpci);
+>  
+>      return 0;
+>  }
+> @@ -479,6 +480,8 @@ struct vcpu *vcpu_create(struct domain *d, unsigned int vcpu_id)
+>      v->vcpu_id = vcpu_id;
+>      v->dirty_cpu = VCPU_CPU_CLEAN;
+>  
+> +    vpci_vcpu_init(&v->vpci);
+> +
+>      if ( is_idle_domain(d) )
+>      {
+>          v->runstate.state = RUNSTATE_running;
+> diff --git a/xen/drivers/vpci/header.c b/xen/drivers/vpci/header.c
+> index 33ef6f0cb7..ad90d7b2ec 100644
+> --- a/xen/drivers/vpci/header.c
+> +++ b/xen/drivers/vpci/header.c
+> @@ -23,6 +23,7 @@
+>  #include <xen/lib.h>
+>  #include <xen/sched.h>
+>  #include <xen/softirq.h>
+> +#include <xen/xvmalloc.h>
+>  
+>  #include <xsm/xsm.h>
+>  
+> @@ -35,7 +36,7 @@
+>  
+>  struct map_data {
+>      struct domain *d;
+> -    const struct vpci_bar *bar;
+> +    const struct vpci_bar_map *bar;
+>      bool map;
+>  };
+>  
+> @@ -174,32 +175,23 @@ static void modify_decoding(const struct pci_dev *pdev, uint16_t cmd,
+>          ASSERT_UNREACHABLE();
+>  }
+>  
+> -bool vpci_process_pending(struct vcpu *v)
+> +static int vpci_process_map_task(struct vpci_map_task *task, struct vcpu *v)
+>  {
+> -    const struct pci_dev *pdev = v->vpci.pdev;
+> -    struct vpci_header *header = NULL;
+>      unsigned int i;
+> +    const struct pci_dev *pdev = task->pdev;
+>  
+> -    if ( !pdev )
+> -        return false;
+> -
+> -    read_lock(&v->domain->pci_lock);
+> +    ASSERT(rw_is_locked(&v->domain->pci_lock));
+>  
+>      if ( !pdev->vpci || (v->domain != pdev->domain) )
+> -    {
+> -        v->vpci.pdev = NULL;
+> -        read_unlock(&v->domain->pci_lock);
+> -        return false;
+> -    }
+> +        return -EINVAL;
+>  
+> -    header = &pdev->vpci->header;
+> -    for ( i = 0; i < ARRAY_SIZE(header->bars); i++ )
+> +    for ( i = 0; i < ARRAY_SIZE(task->bars); i++ )
+>      {
+> -        struct vpci_bar *bar = &header->bars[i];
+> +        struct vpci_bar_map *bar = &task->bars[i];
+>          struct rangeset *mem = bar->mem;
+>          struct map_data data = {
+> -            .d = v->domain,
+> -            .map = v->vpci.cmd & PCI_COMMAND_MEMORY,
+> +            .d = pdev->domain,
+> +            .map = task->cmd & PCI_COMMAND_MEMORY,
+>              .bar = bar,
+>          };
+>          int rc;
+> @@ -210,39 +202,93 @@ bool vpci_process_pending(struct vcpu *v)
+>          rc = rangeset_consume_ranges(mem, map_range, &data);
+>  
+>          if ( rc == -ERESTART )
+> -        {
+> -            read_unlock(&v->domain->pci_lock);
+> -            return true;
+> -        }
+> +            return rc;
+>  
+>          if ( rc )
+>          {
+>              spin_lock(&pdev->vpci->lock);
+>              /* Disable memory decoding unconditionally on failure. */
+> -            modify_decoding(pdev, v->vpci.cmd & ~PCI_COMMAND_MEMORY,
+> -                            false);
+> +            modify_decoding(pdev, task->cmd & ~PCI_COMMAND_MEMORY, false);
+>              spin_unlock(&pdev->vpci->lock);
+>  
+> -            /* Clean all the rangesets */
+> -            for ( i = 0; i < ARRAY_SIZE(header->bars); i++ )
+> -                if ( !rangeset_is_empty(header->bars[i].mem) )
+> -                     rangeset_purge(header->bars[i].mem);
+> +            if ( !is_hardware_domain(pdev->domain) )
+> +                domain_crash(pdev->domain);
+>  
+> -            v->vpci.pdev = NULL;
+> +            return rc;
+> +        }
+> +    }
+> +
+> +    spin_lock(&pdev->vpci->lock);
+> +    modify_decoding(pdev, task->cmd, task->rom_only);
+> +    spin_unlock(&pdev->vpci->lock);
+> +
+> +    return 0;
+> +}
+>  
+> +static void destroy_map_task(struct vpci_map_task *task)
+> +{
+> +    unsigned int i;
+> +
+> +    if ( !task )
+> +    {
+> +        ASSERT_UNREACHABLE();
+> +        return;
+> +    }
+> +
+> +    for ( i = 0; i < ARRAY_SIZE(task->bars); i++ )
+> +        rangeset_destroy(task->bars[i].mem);
+> +
+> +    xvfree(task);
+> +}
+> +
+> +static void clear_map_queue(struct vpci_vcpu *v)
+> +{
+> +    struct vpci_map_task *task;
+> +
+> +    while ( (task = list_first_entry_or_null(&v->task_queue,
+> +                                             struct vpci_map_task,
+> +                                             next)) != NULL )
+> +    {
+> +        list_del(&task->next);
+> +        destroy_map_task(task);
+> +    }
+> +}
+> +
+> +void vpci_vcpu_destroy(struct vpci_vcpu *v)
+> +{
+> +    clear_map_queue(v);
+> +}
+> +
+> +bool vpci_process_pending(struct vcpu *v)
+> +{
+> +    struct vpci_map_task *task;
+> +
+> +    if ( list_empty(&v->vpci.task_queue) )
+> +        return false;
+> +
+> +    read_lock(&v->domain->pci_lock);
+> +
+> +    while ( (task = list_first_entry_or_null(&v->vpci.task_queue,
+> +                                             struct vpci_map_task,
+> +                                             next)) != NULL )
+> +    {
+> +        int rc = vpci_process_map_task(task, v);
+> +
+> +        if ( rc == -ERESTART )
+> +        {
+>              read_unlock(&v->domain->pci_lock);
+> +            return true;
+> +        }
+>  
+> -            if ( !is_hardware_domain(v->domain) )
+> -                domain_crash(v->domain);
+> +        list_del(&task->next);
+> +        destroy_map_task(task);
+>  
+> -            return false;
+> +        if ( rc )
+> +        {
+> +            clear_map_queue(&v->vpci);
+> +            break;
+>          }
+>      }
+> -    v->vpci.pdev = NULL;
+> -
+> -    spin_lock(&pdev->vpci->lock);
+> -    modify_decoding(pdev, v->vpci.cmd, v->vpci.rom_only);
+> -    spin_unlock(&pdev->vpci->lock);
+>  
+>      read_unlock(&v->domain->pci_lock);
+>  
+> @@ -250,17 +296,16 @@ bool vpci_process_pending(struct vcpu *v)
+>  }
+>  
+>  static int __init apply_map(struct domain *d, const struct pci_dev *pdev,
+> -                            uint16_t cmd)
+> +                            struct vpci_map_task *task)
+>  {
+> -    struct vpci_header *header = &pdev->vpci->header;
+>      int rc = 0;
+>      unsigned int i;
+>  
+>      ASSERT(rw_is_write_locked(&d->pci_lock));
+>  
+> -    for ( i = 0; i < ARRAY_SIZE(header->bars); i++ )
+> +    for ( i = 0; i < ARRAY_SIZE(task->bars); i++ )
+>      {
+> -        struct vpci_bar *bar = &header->bars[i];
+> +        struct vpci_bar_map *bar = &task->bars[i];
+>          struct rangeset *mem = bar->mem;
+>          struct map_data data = { .d = d, .map = true, .bar = bar };
+>  
+> @@ -281,12 +326,46 @@ static int __init apply_map(struct domain *d, const struct pci_dev *pdev,
+>          }
+>      }
+>      if ( !rc )
+> -        modify_decoding(pdev, cmd, false);
+> +        modify_decoding(pdev, task->cmd, false);
+>  
+>      return rc;
+>  }
+>  
+> -static void defer_map(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+> +static struct vpci_map_task *alloc_map_task(const struct pci_dev *pdev,
+> +                                            uint16_t cmd, bool rom_only)
+> +{
+> +    struct vpci_map_task *task;
+> +    unsigned int i;
+> +
+> +    task = xvzalloc(struct vpci_map_task);
+> +    if ( !task )
+> +        return NULL;
+> +
+> +    for ( i = 0; i < ARRAY_SIZE(task->bars); i++ )
+> +    {
+> +        if ( !MAPPABLE_BAR(&pdev->vpci->header.bars[i]) )
+> +            continue;
+> +
+> +        task->bars[i].mem = rangeset_new(pdev->domain, NULL,
+> +                                         RANGESETF_no_print);
+> +        if ( !task->bars[i].mem )
+> +        {
+> +            destroy_map_task(task);
+> +            return NULL;
+> +        }
+> +
+> +        task->bars[i].addr = pdev->vpci->header.bars[i].addr;
+> +        task->bars[i].guest_addr = pdev->vpci->header.bars[i].guest_addr;
+> +    }
+> +
+> +    task->cmd = cmd;
+> +    task->rom_only = rom_only;
+> +    task->pdev = pdev;
+> +
+> +    return task;
+> +}
+> +
+> +static void defer_map(struct vpci_map_task *task)
+>  {
+>      struct vcpu *curr = current;
+>  
+> @@ -296,9 +375,8 @@ static void defer_map(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>       * is mapped. This can lead to parallel mapping operations being
+>       * started for the same device if the domain is not well-behaved.
+>       */
+> -    curr->vpci.pdev = pdev;
+> -    curr->vpci.cmd = cmd;
+> -    curr->vpci.rom_only = rom_only;
+> +    list_add_tail(&task->next, &curr->vpci.task_queue);
+> +
+>      /*
+>       * Raise a scheduler softirq in order to prevent the guest from resuming
+>       * execution with pending mapping operations, to trigger the invocation
+> @@ -313,11 +391,16 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>      struct pci_dev *tmp;
+>      const struct domain *d;
+>      const struct vpci_msix *msix = pdev->vpci->msix;
+> +    struct vpci_map_task *task;
+>      unsigned int i, j;
+>      int rc;
+>  
+>      ASSERT(rw_is_write_locked(&pdev->domain->pci_lock));
+>  
+> +    task = alloc_map_task(pdev, cmd, rom_only);
+> +    if ( !task )
+> +        return -ENOMEM;
+> +
+>      /*
+>       * Create a rangeset per BAR that represents the current device memory
+>       * region and compare it against all the currently active BAR memory
+> @@ -333,7 +416,7 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>      for ( i = 0; i < ARRAY_SIZE(header->bars); i++ )
+>      {
+>          struct vpci_bar *bar = &header->bars[i];
+> -        struct rangeset *mem = bar->mem;
+> +        struct rangeset *mem = task->bars[i].mem;
+>          unsigned long start = PFN_DOWN(bar->addr);
+>          unsigned long end = PFN_DOWN(bar->addr + bar->size - 1);
+>          unsigned long start_guest = PFN_DOWN(bar->guest_addr);
+> @@ -344,9 +427,7 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>  
+>          if ( !MAPPABLE_BAR(bar) ||
+>               (rom_only ? bar->type != VPCI_BAR_ROM
+> -                       : (bar->type == VPCI_BAR_ROM && !header->rom_enabled)) ||
+> -             /* Skip BARs already in the requested state. */
+> -             bar->enabled == !!(cmd & PCI_COMMAND_MEMORY) )
+> +                       : (bar->type == VPCI_BAR_ROM && !header->rom_enabled)) )
 
-Thank you for checking.
+Please keep it when unmapping:
 
->> diff --git a/xen/common/hypfs-trace.c b/xen/common/hypfs-trace.c
->> index 7b9b88c4e5..2a995da88f 100644
->> --- a/xen/common/hypfs-trace.c
->> +++ b/xen/common/hypfs-trace.c
->> @@ -718,6 +718,7 @@ static HYPFS_VARSIZE_INIT(tracing_on, XEN_HYPFS_TYPE_STRING,
->>   * /tracing/trace
->>   * Print the output from the current tracer.
->>   */
->> +static int trace_enter_rc;
->
->This should be per-CPU? Reads only take hypfs_lock for reading, so
->several CPUs can be inside /tracing/trace at once and overwrite each
->other's rc.
+        if ( !MAPPABLE_BAR(bar) || 
+             (rom_only ? bar->type != VPCI_BAR_ROM
+                       : (bar->type == VPCI_BAR_ROM && !header->rom_enabled)) ||
+             /*
+              * Skip BARs that are not mapped when unmapping: one that
+              * pci_check_bar() rejected may have been moved since.
+              */
+             (!(cmd & PCI_COMMAND_MEMORY) && !bar->enabled) )
+            continue
 
-I see.
-I'll make it per-CPU.
 
->Also, now that ->enter always succeeds, hypfs might call ->exit and
->->getsize even when tracer->enter are skipped or failed. We should
->probably check the rc in trace_exit() and trace_getsize() too
+>              continue;
+>  
+>          if ( !pci_check_bar(pdev, _mfn(start), _mfn(end)) )
+> @@ -369,7 +450,8 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>              gprintk(XENLOG_G_WARNING,
+>                      "%pp: can't map BAR%u - offset mismatch: %#lx vs %#lx\n",
+>                      &pdev->sbdf, i, bar->guest_addr, bar->addr);
+> -            return -EINVAL;
+> +            rc = -EINVAL;
+> +            goto fail;
+>          }
+>  
+>          rc = rangeset_add_range(mem, start_guest, end_guest);
+> @@ -377,13 +459,13 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>          {
+>              printk(XENLOG_G_WARNING "Failed to add [%lx, %lx]: %d\n",
+>                     start_guest, end_guest, rc);
+> -            return rc;
+> +            goto fail;
+>          }
+>  
+>          /* Check for overlap with the already setup BAR ranges. */
+>          for ( j = 0; j < i; j++ )
+>          {
+> -            struct rangeset *prev_mem = header->bars[j].mem;
+> +            struct rangeset *prev_mem = task->bars[j].mem;
+>  
+>              if ( rangeset_is_empty(prev_mem) )
+>                  continue;
+> @@ -394,7 +476,7 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>                  gprintk(XENLOG_WARNING,
+>                         "%pp: failed to remove overlapping range [%lx, %lx]: %d\n",
+>                          &pdev->sbdf, start_guest, end_guest, rc);
+> -                return rc;
+> +                goto fail;
+>              }
+>          }
+>  
+> @@ -404,7 +486,7 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>              gprintk(XENLOG_WARNING,
+>                      "%pp: failed to sanitize BAR#%u memory: %d\n",
+>                      &pdev->sbdf, i, rc);
+> -            return rc;
+> +            goto fail;
+>          }
+>      }
+>  
+> @@ -415,9 +497,9 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>          unsigned long end = PFN_DOWN(vmsix_table_addr(pdev->vpci, i) +
+>                                       vmsix_table_size(pdev->vpci, i) - 1);
+>  
+> -        for ( j = 0; j < ARRAY_SIZE(header->bars); j++ )
+> +        for ( j = 0; j < ARRAY_SIZE(task->bars); j++ )
+>          {
+> -            struct rangeset *mem = header->bars[j].mem;
+> +            struct rangeset *mem = task->bars[j].mem;
+>  
+>              if ( rangeset_is_empty(mem) )
+>                  continue;
+> @@ -428,7 +510,7 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>                  gprintk(XENLOG_WARNING,
+>                         "%pp: failed to remove MSIX table [%lx, %lx]: %d\n",
+>                          &pdev->sbdf, start, end, rc);
+> -                return rc;
+> +                goto fail;
+>              }
+>          }
+>      }
+> @@ -472,7 +554,7 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>                  for ( j = 0; j < ARRAY_SIZE(header->bars); j++)
+>                  {
+>                      const struct vpci_bar *bar = &header->bars[j];
+> -                    struct rangeset *mem = bar->mem;
+> +                    struct rangeset *mem = task->bars[j].mem;
+>  
+>                      if ( !rangeset_overlaps_range(mem, start, end) ||
+>                           /*
+> @@ -491,7 +573,7 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>                          gprintk(XENLOG_WARNING,
+>                                  "%pp: failed to remove [%lx, %lx]: %d\n",
+>                                  &pdev->sbdf, start, end, rc);
+> -                        return rc;
+> +                        goto fail;
+>                      }
+>                  }
+>              }
+> @@ -514,12 +596,19 @@ int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only)
+>           * will always be to establish mappings and process all the BARs.
+>           */
+>          ASSERT((cmd & PCI_COMMAND_MEMORY) && !rom_only);
+> -        return apply_map(pdev->domain, pdev, cmd);
+> +        rc = apply_map(pdev->domain, pdev, task);
+> +        destroy_map_task(task);
+> +        return rc;
+>      }
+>  
+> -    defer_map(pdev, cmd, rom_only);
+> +    defer_map(task);
+>  
+>      return 0;
+> +
+> + fail:
+> +    destroy_map_task(task);
+> +
+> +    return rc;
+>  }
+>  
+>  static void cf_check cmd_write(
+> @@ -738,18 +827,6 @@ static void cf_check rom_write(
+>      }
+>  }
+>  
+> -static int bar_add_rangeset(const struct pci_dev *pdev, struct vpci_bar *bar,
+> -                            unsigned int i)
+> -{
+> -    char str[32];
+> -
+> -    snprintf(str, sizeof(str), "%pp:BAR%u", &pdev->sbdf, i);
+> -
+> -    bar->mem = rangeset_new(pdev->domain, str, RANGESETF_no_print);
+> -
+> -    return !bar->mem ? -ENOMEM : 0;
+> -}
+> -
+>  int vpci_init_header(struct pci_dev *pdev)
+>  {
+>      uint16_t cmd;
+> @@ -860,10 +937,6 @@ int vpci_init_header(struct pci_dev *pdev)
+>          else
+>              bars[i].type = VPCI_BAR_MEM32;
+>  
+> -        rc = bar_add_rangeset(pdev, &bars[i], i);
+> -        if ( rc )
+> -            goto fail;
+> -
+>          rc = pci_size_mem_bar(pdev->sbdf, reg, &addr, &size,
+>                                (i == num_bars - 1) ? PCI_BAR_LAST : 0);
+>          if ( rc < 0 )
+> @@ -917,12 +990,6 @@ int vpci_init_header(struct pci_dev *pdev)
+>                                 4, rom);
+>          if ( rc )
+>              rom->type = VPCI_BAR_EMPTY;
+> -        else
+> -        {
+> -            rc = bar_add_rangeset(pdev, rom, num_bars);
+> -            if ( rc )
+> -                goto fail;
+> -        }
+>      }
+>      else if ( !is_hwdom )
+>      {
+> diff --git a/xen/drivers/vpci/private.h b/xen/drivers/vpci/private.h
+> index f012fd160d..3f6bb5117d 100644
+> --- a/xen/drivers/vpci/private.h
+> +++ b/xen/drivers/vpci/private.h
+> @@ -138,6 +138,19 @@ static inline size_t vmsix_table_size(const struct vpci *vpci, unsigned int nr)
+>                                                         8), 8);
+>  }
+>  
+> +struct vpci_map_task {
+> +    /* Per-vcpu structure to store state while {un}mapping of PCI BARs. */
 
-Yes, that makes sense.
-I'll make sure to fix the two as well so that they can handle
-the failure correctly.
+this is no longer per-vcpu
 
->>  static unsigned int cf_check trace_getsize(const struct hypfs_entry *entry)
->>  {
->>      const struct tracer *tracer = global_trace.current_trace;
->> @@ -734,17 +735,14 @@ static unsigned int cf_check trace_getsize(const struct hypfs_entry *entry)
->>  static const struct hypfs_entry *cf_check trace_enter(const struct hypfs_entry *entry)
->>  {
->>      const struct tracer *tracer = global_trace.current_trace;
->> -    int rc;
->> +    int rc = 0;
->> 
->>      if ( tracing_is_busy() )
->> -        return ERR_PTR(-EBUSY);
->> -
->> -    if ( tracer->enter )
->> -    {
->> +        rc = -EBUSY;
->> +    else if ( tracer->enter )
->>          rc = tracer->enter(&global_trace);
->> -        if ( rc )
->> -            return ERR_PTR(rc);
->> -    }
->> +
->> +    trace_enter_rc = rc;
->> 
->>      return entry;
->>  }
->> @@ -764,10 +762,10 @@ static int cf_check trace_read(const struct hypfs_entry *entry,
->>      unsigned int size;
->>      char *buf;
->>      ssize_t len;
->> -    int rc = 0;
->> +    int rc = trace_enter_rc;
->> 
->> -    if ( tracing_is_busy() )
->> -        return -EBUSY;
->> +    if ( rc )
->> +        return rc;
->> 
->>      if ( !tracer->get_trace_size || !tracer->print_trace )
->>          return copy_to_guest(uaddr, "", sizeof("")) ? -EFAULT : 0;
 
-Thanks,
-Ryo Takakura
+> +    const struct pci_dev *pdev;
+> +    struct list_head next;
+> +    struct vpci_bar_map {
+> +        uint64_t addr;
+> +        uint64_t guest_addr;
+> +        struct rangeset *mem;
+> +    } bars[ARRAY_SIZE(((struct vpci_header *)NULL)->bars)];
+> +    uint16_t cmd;
+> +    bool rom_only : 1;
+> +};
+> +
+>  /* Map/unmap the BARs of a vPCI device. */
+>  int vpci_modify_bars(const struct pci_dev *pdev, uint16_t cmd, bool rom_only);
+>  
+> diff --git a/xen/drivers/vpci/vpci.c b/xen/drivers/vpci/vpci.c
+> index 9e2c27e3a3..c71c3b07a2 100644
+> --- a/xen/drivers/vpci/vpci.c
+> +++ b/xen/drivers/vpci/vpci.c
+> @@ -89,8 +89,6 @@ struct vpci_register *vpci_get_register(const struct vpci *vpci,
+>  
+>  void vpci_deassign_device(struct pci_dev *pdev)
+>  {
+> -    unsigned int i;
+> -
+>      ASSERT(rw_is_write_locked(&pdev->domain->pci_lock));
+>  
+>      if ( !has_vpci(pdev->domain) || !pdev->vpci )
+> @@ -116,9 +114,6 @@ void vpci_deassign_device(struct pci_dev *pdev)
+>      }
+>      spin_unlock(&pdev->vpci->lock);
+>  
+> -    for ( i = 0; i < ARRAY_SIZE(pdev->vpci->header.bars); i++ )
+> -        rangeset_destroy(pdev->vpci->header.bars[i].mem);
+> -
+>      xfree(pdev->vpci);
+>      pdev->vpci = NULL;
+>  }
+> diff --git a/xen/include/xen/vpci.h b/xen/include/xen/vpci.h
+> index 877aa391d1..37fff14eee 100644
+> --- a/xen/include/xen/vpci.h
+> +++ b/xen/include/xen/vpci.h
+> @@ -54,7 +54,6 @@ struct vpci {
+>              uint64_t guest_addr;
+>              uint64_t size;
+>              uint64_t resizable_sizes;
+> -            struct rangeset *mem;
+>              enum {
+>                  VPCI_BAR_EMPTY,
+>                  VPCI_BAR_IO,
+> @@ -152,14 +151,18 @@ struct vpci {
+>  #endif
+>  };
+>  
+> +#ifdef __XEN__
+>  struct vpci_vcpu {
+> -    /* Per-vcpu structure to store state while {un}mapping of PCI BARs. */
+> -    const struct pci_dev *pdev;
+> -    uint16_t cmd;
+> -    bool rom_only : 1;
+> +    struct list_head task_queue;
+>  };
+>  
+> -#ifdef __XEN__
+> +static inline void vpci_vcpu_init(struct vpci_vcpu *v)
+> +{
+> +    INIT_LIST_HEAD(&v->task_queue);
+> +}
+> +
+> +void vpci_vcpu_destroy(struct vpci_vcpu *v);
+> +
+>  void vpci_dump_msi(void);
+>  
+>  /* Arch-specific vPCI MSI helpers. */
+> @@ -204,6 +207,9 @@ bool vpci_ecam_read(pci_sbdf_t sbdf, unsigned int reg, unsigned int len,
+>  #else /* !CONFIG_HAS_VPCI */
+>  struct vpci_vcpu {};
+>  
+> +static inline void vpci_vcpu_init(struct vpci_vcpu *v) { }
+> +static inline void vpci_vcpu_destroy(struct vpci_vcpu *v) { }
+> +
+>  static inline int vpci_reinit_ext_capabilities(struct pci_dev *pdev)
+>  {
+>      return 0;
+> -- 
+> 2.56.1
+> 
 
