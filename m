@@ -2,41 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E3D606A32D
-	for <xen-devel@archiver.kernel.org>; Sat, 19 Dec 2026 01:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 424FE606A32D
+	for <xen-devel@archiver.kernel.org>; Sat, 19 Dec 2026 01:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XO8UNMS9
-Received: from list by lists.xenproject.org with outflank-mailman.1541272.1718585 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=EQLScOBs;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kyouzM0S
+Received: from list by lists.xenproject.org with outflank-mailman.1541342.1718600 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeipQ-0006a5-B6; Sat, 19 Dec 2026 01:01:40 +0000
+	id 1xejQG-0002Cj-4K; Sat, 19 Dec 2026 01:39:44 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1541272.1718585; Sat, 19 Dec 2026 01:01:40 +0000
+Received: by outflank-mailman (output) from mailman id 1541342.1718600; Sat, 19 Dec 2026 01:39:44 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xeipQ-0006ZN-6T; Sat, 19 Dec 2026 01:01:40 +0000
-Received: by outflank-mailman (input) for mailman id 1541272;
- Sat, 19 Dec 2026 01:01:39 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xejQG-0002Cc-1J; Sat, 19 Dec 2026 01:39:44 +0000
+Received: by outflank-mailman (input) for mailman id 1541342;
+ Sat, 19 Dec 2026 01:39:42 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xakep.amatop@gmail.com>) id 1xeipP-00061R-0J
- for xen-devel@lists.xenproject.org; Sat, 19 Dec 2026 01:01:39 +0000
+ (envelope-from <ben@invisiblethingslab.com>) id 1xejQE-0002CW-DR
+ for xen-devel@lists.xenproject.org; Sat, 19 Dec 2026 01:39:42 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xeipO-00EHkj-9b
- for xen-devel@lists.xenproject.org; Sat, 19 Dec 2026 02:01:38 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xejQD-00GVXb-C3
+ for xen-devel@lists.xenproject.org; Sat, 19 Dec 2026 02:39:41 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b25d745-2eae-0a2a0a5409dd-0a2a450c9e62-48
- for <xen-devel@lists.xenproject.org>; Sat, 19 Dec 2026 02:01:38 +0100
-Received: from [209.85.167.47] (helo=mail-lf1-f47.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <xakep.amatop@gmail.com>)
- id 6b25d771-f479-0a2a450c0019-d155a72fb035-3
- for <xen-devel@lists.xenproject.org>; Sat, 19 Dec 2026 02:01:38 +0100
-Received: by mail-lf1-f47.google.com with SMTP id
- 2adb3069b0e04-5c3959a7dd4so1442845e87.2
- for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 17:01:38 -0800 (PST)
+ (envelope-from <ben@invisiblethingslab.com>)
+ id 6b25e02c-8faa-0a2a0a5109dd-0a2a450aa19c-8
+ for <xen-devel@lists.xenproject.org>; Sat, 19 Dec 2026 02:39:41 +0100
+Received: from [202.12.124.151] (helo=fout-b8-smtp.messagingengine.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <ben@invisiblethingslab.com>)
+ id 6b25e05b-f2d2-0a2a450a0019-ca0c7c97ad73-3
+ for <xen-devel@lists.xenproject.org>; Sat, 19 Dec 2026 02:39:40 +0100
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+ by mailfout.stl.internal (Postfix) with ESMTP id 321B61D0005F
+ for <xen-devel@lists.xenproject.org>; Fri, 18 Dec 2026 20:39:39 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+ by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 20:39:39 -0500
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 20:39:38 -0500 (EST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,262 +50,377 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1797642097; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KQbWW9hBn/h+nlJXUJ48ANV2vz/SAGljN5m+XhgJu9X+LpTDpwAwvb44dDP2e5T5PB
-         2zq6jERaYER2b+fP+mOFLHW5AIkZjS7nW7+r3C9Xwb2Zgz+ICJfUyvq+2ghCFiqropkg
-         D04WBQmbyvtrwSHbgUZZGSj+u8vI92usbAOt9GsnIb4Q8qSM1RR8KJKoGVj3xZcxlN2/
-         EtpUrzNI14gYwZgAkFwzSnXTIDJFNLw9LZ9mudrtCx0TXpc5MxMeSHA4RHNVF2BNXQru
-         PX/VyfkgzJtISSGy1E1COP6ghSc0+Mu5s2IFdYuBoKgDZh0vNpvCEsMHOnR1s5g3QKBh
-         yGPA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CS92RgakACx8ApXPrKga6tPM3x3eQqPxzQFK0urMLXk=;
-        fh=02MHiKwctoZUQekY2PGSCNohf/xabo90UoJE38mtAfw=;
-        b=hzxAjFVYfPh6T2tfeZdR9kpJT60Hb32Cs5inY/f7ratvCzyRW8PRyRCmxIIoGIRJ3A
-         JCB4W0EuTJUjX55Wq3jrDBmyEwnLIsjMDo3ntaiGy8Q9q3UJncQyxt5yC6frmLxfK7AT
-         2xIF/5QjBJxMip23c7P0T21vkFXPMY8UyXNFJWUzEJ/sagjM9eE3/kIRgY6MzymAfT1I
-         MiUWojSUYnr4RpbDv9gumXIIijI1XTgr+M7WF9p02SrY1Em5HWMQk5GBphWFe1ysmhiI
-         A6dGIq3R1sLicu/bqclNtyTdMTAgV+wWzT5eRjIoWIykLWycgEEr4L7ksNVbjjciX8eu
-         wYnw==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797642097; x=1798246897; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CS92RgakACx8ApXPrKga6tPM3x3eQqPxzQFK0urMLXk=;
-        b=XO8UNMS9RriyXuvObp3UoKnSiUjg83Ns9Xqj7ZQvqFLMUoeOguYSaChgOzN2gMXsFu
-         HT4vXVMkPBCw/GnPdtcMMItq+VOwuvuURrROY1NvkGZDqovKw8lAtPAWI7Oq/tFDg3Jh
-         W2NqTTQSacKlcxq3Q45KNuk1bUsusQy80fAP2wmvVOb+SoSRykKphpwp+3mzLTZGI7HC
-         /QewrKfylC0q3i4pW+dd12p4zorVeKVKbbMlJr8r9xUHZJHhAMcJDskuWKRMRDvC/9kJ
-         2MnQW0X44M7IrfUuRDXcasNhT4ToPB7TaKDoV9VqLZbd9W4cE7+xfHoab/q+88f84UgT
-         1T7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797642097; x=1798246897;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CS92RgakACx8ApXPrKga6tPM3x3eQqPxzQFK0urMLXk=;
-        b=BHT3+R6/eTGE/pb5mWD/mqed8OwlxCjVWOJo4kCFX4DaHCDCmbJppBVyqd+FOAY02c
-         zJM87w85Sxs6P3q3ckfVUeX44kS0h3ogtaVl8qZxGiByzH35AuQCa7xEiVgv1N8RXVGh
-         jZAsZ5urmprnKRs48Gs7vpuC8xvhNFGwwISVsFIDfa3dvM215pV4VtNor3bPW1Gi3DiV
-         u3L/0RS1IolYOpDUPIqB9WQf4GfaFeOPG1PcS/I8uipdpqfSs5Tr0Kky7tLeHdfDEGBN
-         m38nLca3PQHz6xzRb/pEbHFTEIp4xs3Kj+BPiNiDYPEAX0zXAFb742iXC+53c3Xu5wg0
-         BASg==
-X-Forwarded-Encrypted: i=1; AL+hErG62dsLzqBZ6qs8sD8BSMs5WUBNLJ/vYogLg45c6ePmT2wSFXjea5T7qNVoiekai8wA3kW16pucuYY=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uGS37CZEkWoEHagDCwNJtpE9ebs72w7CtiSE6fhdgCGFPhIFJQj
-	xtqsuzFDVKAwAEaYetV/kzr0+1T2CLaV7EX+BtE8vs1kyBpFeVwQfOfR6SuL1b2tS/RBhuRhwk7
-	YmCpiom26nbiWS1epECynb+/fMRA1VXo=
-X-Gm-Gg: AZFdTZddFSUjnu09IS7YtgFGSkPIqkKmOgmraphtGM9Mrmmj+ytXIJv1B844RMUgIas
-	72gD+MFbA6PUiUwfLL6sM/pPfDncC2xmoHvpHH1F8lvElG4PN1kA2fLlIMTqz7v2oEnlFQxyNHz
-	RILB3zKEonPVT73SZjCjt5c6i4lieSB8iArofTyuoWk3gxLVdYCjhRf6adQaTJfw5893O7prAjd
-	IsaocOWSSXvxN5yxmQbo8A0KroOG2uwAZTLB6hn0UcSY0PFPmxoLx86+sHrvHRNLGBCr5O8yZv2
-	2+Ph6liEpxNYLRhymO9qZZfXNV0frHLfNXsu6YCW7hA4NWrQW4W/1k14zwAonNkPi/IvWXjlUKk
-	tZd3muuGgn/GuSeWGHCQ9VekhQIZh/5MMnndCdyQktlTbnqYd075JNTn8IN7sTBd1VbU8cEuKo8
-	SBr7B9XrXK71OTQRcW5/Y=
-X-Received: by 2002:a05:6512:31d0:b0:5c5:7880:4a1e with SMTP id
- 2adb3069b0e04-5c580a305aemr6111e87.35.1797642097204; Fri, 18 Dec 2026
- 17:01:37 -0800 (PST)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=fm1 header.d=invisiblethingslab.com header.i="@invisiblethingslab.com" header.h="Cc:Content-Type:Date:From:Message-ID:MIME-Version:Subject:To"; dkim=pass header.s=fm1 header.d=messagingengine.com header.i="@messagingengine.com" header.h="Cc:Content-Type:Date:Feedback-ID:From:Message-ID:MIME-Version:Subject:To:X-ME-Proxy:X-ME-Sender"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	invisiblethingslab.com; h=cc:cc:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797644379; x=1797730779; bh=Zo
+	/aupUtt71uwdcACJ8blR2uM9oFR3teT79Bz2BZBpg=; b=EQLScOBsg7+An8lnIu
+	6c2zwRgxIpXcYr+/1h86CD+y+pk6NtEs51SQthbCvQjh8kzHLpl6nAMNN5QhjlR4
+	atLE2MPHy6IHliDgoP68D1MXpVz0F3waxAYVuX6Gt62ltE0oiMUQO6uJeFyXhaAb
+	xgPYN4ISnAZVeOa6tJnhvJ1IAhcw7lD3iJyCxRi3y1IuLeMNAu1n4Ss235ikngNr
+	zoenq+LQTfhh6y2aVyl4MKElOOsOycbHChJfjZ4ddZZf/2BDIcIWNs1d1+lSAJW9
+	wZAZcqYKcNFe2V5PzbRAPDB7++hYWqYLop4vqlyQe1Fwu7BfSM1emfOPorJqsTmF
+	RSzA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:message-id
+	:mime-version:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797644379; x=
+	1797730779; bh=Zo/aupUtt71uwdcACJ8blR2uM9oFR3teT79Bz2BZBpg=; b=k
+	youzM0SiAz5VeQuqLuxEnEuFG7hWy5cj9aHbauEdChZchHXhyppB4irFhlOjo38g
+	h77z+QxgoGxbhXnGRXJyK8x9wKpKTsqMc12+905HeCiwF1ZemsPvirV2wLe0iN3e
+	XzmQy8EkE8EtfFTHgzm+gHapRoZK7OqZo/dILtXKfE0tiZGuNw7nxnwhIokiNWhs
+	ARPK/gJIcnzsyUhV5kfVYiislBLLQu8klTXLcOpROirOZazDJXJmy1czl2rEUbg1
+	5Wlna3rSKZlkyL4pFE/mCXa6Rmm3WSEisqY05rwObO94xGd3uBPHoSE14JrBZyPy
+	Mot6QT3NV1FYS7LfKcnzg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=invisiblethingslab.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797644379; d=invisiblethingslab.com;
+	mf=PGJlbkBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
+	rt=PHhlbi1kZXZlbEBsaXN0cy54ZW5wcm9qZWN0Lm9yZz4=;
+	s=fm1:rsa-sha256:qPx7aYOkJKDXmERVpBDYYiQOPuI3byYHcgUBMC2uuDFSGyj
+	BucuML/50iWgEbwPJY5xYBU7eVlthm071JbrQAp3zm57/mjORhAzw8E7GNa7W4pl
+	QLRYphr2jTucCFePqS7L6G+ZJ5Cu9w5E7yVTLu8jyY49GGzpQX4keYGXXrhIceVA
+	QoUkb5JP5qGsIpbBuZqjwceOn74jnBdGc2od+LEj4oOpjyU767Hf4fI5EuxnIiLc
+	Kdsy+3P0aF0V4WIB28QrEGFuaO5v/6svdbrD5gJrOeIALKb2v9TgO75R2lJFZCLR
+	JOnVQHBX5ec8lGbKzb9K+xRBR7PIti/bhUF+9DA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:6w1QSCtGdsw3yDzFKuZCdRfkyvwYijsAZ6SOthDVpOk=:VAflmN3tq0WxVmyjrGNY3hZUpx6bmeu6+fudn7cWFiM=;
+X-ME-Sender: <xms:WuAla7bo-I6I5kaQbzjTRAikwqMjFPMtrSURouPY7HcZJkkxbgaT4w>
+    <xme:WuAlawY5arWmm8rW5ISBMURkRa3M6UEkxiBX8idJxLF7VXJzIUUrHve4-kF8HMPno
+    2AguA7u6nPKwoZTPaNov76A_Hwpqn053NPHyFDEUPpDnAS2QSED>
+X-ME-Received: <xmr:WuAla7mhRqcv3qNiCccmrbuA0sjjVHl-fmSktG5ZPLva0l8IR-px9ATRmJ7EGSTm8kmSdxtCYSpES4o>
+X-ME-Proxy-Cause: dmFkZTGrOEoVCEgDTcRkajIALCEr/BaKzGqXzD6LfCZhoMoWGOS5Z79fC6QHOsPO4eMN96
+    2g9tRNn3Zw5/9BX79ZgLGcPggzPCTXFFft0LTTBniApSo3LRJ8IVjeNJ71KzDOxyLPl90t
+    OE9ue2UttAIY6zwLdoiPkm3BT3RXCma07DTRcsGOLJa8mBl/hk1E9E/tETFcQfkhmJjgqe
+    HVD520D3tO235RN2TVgYLU7z/rrN3TxBGxuzSZJuUbSssGaPRogQaSDErhKVWlsH2/5U5Y
+    oIyGycW0pb28M26B8N8U1RYKqNqg65TIahZk3FnmAMSpYXL3JRJ8ZJtrvWChfrAjAGUhSi
+    vbHrRGwpMcLIuM5aa/AJp98VJmHKMD8dtGiGk40ex3UOdhpdAdkEIvAkNCJu/KtveTwszj
+    MbcoWoA50RNfGUpsyfyKo3tboAO0T0ylTyHI4nkjHelf76wm4flXBUgovNcn8jxM+i0haJ
+    9ayp3N7H9lnYJ8v64Z8CuC5XfJSN/QiN2SnofGkEfDwm6BGH0sOgn8PIpzRzPvqFptFhc7
+    P9dqd/8jR1co2XbBKnnPJWr+3sXn35nSaIPEo6vN874gpSkjyw0aumaC1STmL2mGXJfP0z
+    2IKRQWcj42kRBHXyRVKSQRU4jyxeKjIYwEwcS49f0V5LtPbYeGkJtILw8OdA
+X-ME-Proxy: <xmx:WuAla8xaxVo6z-yx3C5VSGQfGZW-Efey7jf42e4OdXMDKfje_VWPOA>
+    <xmx:WuAla5NucXvsnacuwnDejR1m7Dw35nWoQZzdZTpzhywLCV-WtvG2Ag>
+    <xmx:WuAlawQSwH92eWfnK-H6eb9IJbsstjV6cVS8lwmDiJV_zbRWd9QDag>
+    <xmx:WuAla3b2O-S0hx15uqfl9yuEnkaLZRBVwf8XhEoGdrN--K19Oa7oaA>
+    <xmx:W-AlazcN1W_NqDd2Plknz7EL2XUv7ID6lq_tonGVbjiWcfO0bIf1jgi9>
+Feedback-ID: iee06481b:Fastmail
+Date: Sat, 19 Dec 2026 02:39:30 +0100
+From: Ben Grande <ben@invisiblethingslab.com>
+To: xen-devel@lists.xenproject.org
+Cc: marmarek@invisiblethingslab.com
+Subject: Uncooperative domain tricks shutdown control
+Message-ID: <ayXgSreE0VA-bgrA@ThlF9djB>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120160804.230032-1-mykola_kvach@epam.com>
- <23166d22-4d96-41c0-8da5-789fdc8b3cd7@suse.com> <CAGeoDV9wpYtgQJvL_ajGT8eZCzCt_BVm+niCXkps2WtdqoaCaw@mail.gmail.com>
- <237340f5-a75f-48d6-baf8-daebd8083968@suse.com> <CAGeoDV8J6dxwOP9ZzAZ2FVUR_S26jcpDDU72EMmtCcNRQs_Mpw@mail.gmail.com>
- <bbb7d38a-7415-9187-87e2-4723c1eddccf@kernel.org>
-In-Reply-To: <bbb7d38a-7415-9187-87e2-4723c1eddccf@kernel.org>
-From: Mykola Kvach <xakep.amatop@gmail.com>
-Date: Sat, 19 Dec 2026 03:01:26 +0200
-X-Gm-Features: Aa3M54oTaNczF7MP4PnY_MV6o_8IjxVCCRi9iX7wT4VcILMSaY9HBz_E0AERdxA
-Message-ID: <CAGeoDV9JV0QZ1O4ihNHh2UWke-fqKLkYgv4tT1KNSbjuSLd9fA@mail.gmail.com>
-Subject: Re: [PATCH v2] xen: handle domain_shutdown() return values
-To: Stefano Stabellini <sstabellini@kernel.org>
-Cc: Jan Beulich <jbeulich@suse.com>, Mykola Kvach <Mykola_Kvach@epam.com>, 
-	Julien Grall <julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, 
-	Michal Orzel <michal.orzel@amd.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
-	Andrew Cooper <andrew.cooper3@citrix.com>, Anthony PERARD <anthony.perard@vates.tech>, 
-	=?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, 
-	Teddy Astie <teddy.astie@vates.tech>, Dario Faggioli <dfaggioli@suse.com>, 
-	Juergen Gross <jgross@suse.com>, George Dunlap <gwd@xenproject.org>, 
-	"xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, Jan Beulich <jan@xenproject.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: tlsNG-d25034/1797642098-5270FA5B-CBD0834D/0/0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="NrMt8Riud2T9uR5h"
+Content-Disposition: inline
+X-purgate-ID: tlsNG-4011c0/1797644381-59FDECFC-50DCF949/0/0
 X-purgate-type: clean
-X-purgate-size: 5865
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=no
-	autolearn_force=no version=4.0.1
+X-purgate-size: 10164
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stefano, Jan,
+--NrMt8Riud2T9uR5h
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 19 Dec 2026 02:39:30 +0100
+From: Ben Grande <ben@invisiblethingslab.com>
+To: xen-devel@lists.xenproject.org
+Cc: marmarek@invisiblethingslab.com
+Subject: Uncooperative domain tricks shutdown control
 
-Thank you both for the feedback.
+Hi,
 
-On Wed, Dec 16, 2026 at 3:35=E2=80=AFAM Stefano Stabellini
-<sstabellini@kernel.org> wrote:
->
-> On Tue, 15 Dec 2026, Mykola Kvach wrote:
-> > Hi all,
-> >
-> > Gentle ping.
-> >
-> > On Wed, Dec 2, 2026 at 9:20=E2=80=AFAM Jan Beulich <jbeulich@suse.com> =
-wrote:
-> > >
-> > > On 01.12.2026 21:21, Mykola Kvach wrote:
-> > > > On Mon, Nov 23, 2026 at 10:19=E2=80=AFAM Jan Beulich <jbeulich@suse=
-.com> wrote:
-> > > >> On 20.11.2026 17:08, Mykola Kvach wrote:
-> > > >>> --- a/xen/arch/x86/compat.c
-> > > >>> +++ b/xen/arch/x86/compat.c
-> > > >>> @@ -39,14 +39,11 @@ long do_sched_op_compat(int cmd, unsigned lon=
-g arg)
-> > > >>>      case SCHEDOP_shutdown:
-> > > >>>          TRACE_TIME(TRC_SCHED_SHUTDOWN,
-> > > >>>                     current->domain->domain_id, current->vcpu_id,=
- arg);
-> > > >>> -        domain_shutdown(current->domain, (u8)arg);
-> > > >>> -        break;
-> > > >>> +        return domain_shutdown(current->domain, (u8)arg);
-> > > >>>
-> > > >>>      default:
-> > > >>>          return -ENOSYS;
-> > > >>>      }
-> > > >>> -
-> > > >>> -    return 0;
-> > > >>>  }
-> > > >>
-> > > >> I'm not quite sure whether we ought to alter the behavior of this =
-(very)
-> > > >> legacy hypercall. The case you mention in the description (shim) p=
-ost-
-> > > >> dates this hypercall's replacement by many years.
->
-> I'd keep the hunk. Without the shim nothing changes. With the shim, the
-> guest now gets 1 on a cancelled suspend, which is the correct behavior.
+This is my first message to xen-devel. I hope to have formatted things
+properly and made the message clear.
 
-I agree that 1 is the correct return value for a cancelled suspend.
-This matches the behaviour without the shim and that of the newer
-sched_op hypercall.
+I am getting weird results with the shutdown behavior. In our (Qubes)
+case, it is fine if domain is uncooperative and refuses to shutdown and
+returns non-zero exit code, we can react to the return code and retry at
+a later time, or destroy the domain. However, I am seeing some cases
+where domain swallows/ignores the shutdown request, but `xl` returns `0`
+as if it succeeded. In other cases, it does shutdown, but isn't
+destroyed at the end of the shutdown sequence.
 
-Jan, I understand your concern about changing the behaviour of
-such an old hypercall.
+In the examples, I will be using an HVM to demonstrate, because I can
+resume from OS suspend using `xl trigger hvm power`.
 
-In v3, I plan to split this change into a separate patch so that
-it can be reviewed independently. This way, even if we decide to
-leave the legacy hypercall untouched, the rest of the changes can
-still be applied.
 
-Would this work for you?
+Domain shuts down, but isn't destroyed
+--------------------------------------
 
->
->
-> > > > I tested a cancelled suspend through the legacy hypercall with PV32
-> > > > and PV64 test guests. Without the shim, both saw 1. With the shim,
-> > > > they saw 0 before v2 and 1 with v2. I haven't found a released gues=
-t
-> > > > that relies on this, so the change is only for consistency: the new=
-er
-> > > > sched_op already returns this value in shim mode.
-> > > >
-> > > > If you prefer, I can drop this hunk, or limit it to passing through
-> > > > the result for SHUTDOWN_suspend.
-> > >
-> > > Well, personally I'd prefer (as said) that this hypercall wouldn't be
-> > > altered in behavior. Yet both here and ...
-> > >
-> > > >>> @@ -1750,12 +1754,16 @@ void hvm_triple_fault(void)
-> > > >>>      struct vcpu *v =3D current;
-> > > >>>      struct domain *d =3D v->domain;
-> > > >>>      u8 reason =3D d->arch.hvm.params[HVM_PARAM_TRIPLE_FAULT_REAS=
-ON];
-> > > >>> +    int rc;
-> > > >>>
-> > > >>>      gprintk(XENLOG_ERR,
-> > > >>>              "Triple fault - invoking HVM shutdown action %d\n",
-> > > >>>              reason);
-> > > >>>      vcpu_show_execution_state(v);
-> > > >>> -    domain_shutdown(d, reason);
-> > > >>> +    rc =3D domain_shutdown(d, reason);
-> > > >>> +    if ( unlikely(rc < 0) )
-> > > >>> +        gprintk(XENLOG_ERR, "Failed to shut down after triple fa=
-ult: %d\n",
-> > > >>> +                rc);
->
-> This can't fail in practice: only the pv_shim path returns non-zero, and
-> the shim runs a single PV guest. The same goes for hvm_vcpu_down(). I'd
-> use ASSERT(!rc) in both, as for the PSCI handlers. I would even drop the
-> "rc < 0" reasoning from the commit message.
+If I suspend, attempt shutdown, and later resume, it half "works",
+console says it powered down, but domain stays in state `---s--`
+`(shutdown)`, instead of destroying the domain at the end. This is
+undesirable on our side.
 
-Agreed. I'll use ASSERT(!rc) in both hvm_triple_fault() and
-hvm_vcpu_down() and drop the "rc < 0" reasoning from the commit
-message.
+	dom0$ xl suspend hvm
 
->
->
-> > > >>>  }
-> > > >>
-> > > >> Here and ...
-> > > >>
-> > > >>> --- a/xen/common/sched/core.c
-> > > >>> +++ b/xen/common/sched/core.c
-> > > >>> @@ -1588,6 +1588,7 @@ static void cf_check domain_watchdog_timeou=
-t(void *data)
-> > > >>>       */
-> > > >>>      struct domain *d =3D _p((unsigned long)data & PAGE_MASK);
-> > > >>>      unsigned int id =3D (unsigned long)data & ~PAGE_MASK;
-> > > >>> +    int rc;
-> > > >>>
-> > > >>>      BUILD_BUG_ON(alignof(*d) < PAGE_SIZE);
-> > > >>>
-> > > >>> @@ -1595,7 +1596,10 @@ static void cf_check domain_watchdog_timeo=
-ut(void *data)
-> > > >>>          return;
-> > > >>>
-> > > >>>      printk("Watchdog timer %u fired for %pd\n", id, d);
-> > > >>> -    domain_shutdown(d, SHUTDOWN_watchdog);
-> > > >>> +    rc =3D domain_shutdown(d, SHUTDOWN_watchdog);
-> > > >>> +    if ( unlikely(rc) )
-> > > >>> +        printk(XENLOG_G_ERR "Watchdog timer %u failed to shut do=
-wn %pd: %d\n",
-> > > >>> +               id, d, rc);
-> > > >>>  }
-> > > >>
-> > > >> ... here I wonder whether we shouldn't go farther than merely logg=
-ing a
-> > > >> message. If the domain can't be "shut down", maybe it should be cr=
-ashed?
-> > > >
-> > > > domain_shutdown() can only fail in PV shim mode, where it forwards =
-the
-> > > > request to L0. domain_crash() calls domain_shutdown() with
-> > > > SHUTDOWN_crash, which uses the same forwarding. So it would be a re=
-try,
-> > > > not a separate fallback.
-> > > >
-> > > > For the watchdog, I agree that a failed shutdown can leave the gues=
-t
-> > > > running. But a crash would make xl use on_crash instead of
-> > > > on_watchdog.
-> > > >
-> > > > So I'd keep the log. If you still prefer a crash here, I'll add it.
->
-> I'd keep the log and avoid crashing the domain.
+	# hvm console
+	Freezing user space processes
+	Freezing user space processes completed (elapsed 0.001 seconds)
+	OOM killer disabled.
+	Freezing remaining freezable tasks
+	Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+	xen:manage: Using freeze/restore/thaw for sleep/wakeup
 
-Agreed. I would prefer to keep the original shutdown reason wherever
-possible.
+	dom0$ xl shutdown -F hvm
+	Shutting down domain 66
+	# Hangs here
 
-Jan, would you be fine with keeping the error logging in
-__domain_crash() and domain_watchdog_timeout() as proposed in v2?
+	dom0$ xenstore-read /local/domain/$(xl domid hvm)/control/shutdown
+	poweroff
 
+	dom0$ xl resume hvm
+
+	# hvm console
+	xen:grant_table: Grant tables using version 1 layout
+	OOM killer enabled.
+	Restarting tasks: Starting
+	Restarting tasks: Done
+	...
+	systemd-logind[568]: The system will power off now!
+	...
+	Reached target final.target - Late Shutdown Services.
+	systemd[1]: Reached target umount.target - Unmount All Filesystems.
+	Finished systemd-poweroff.service - System Power Off.
+	systemd[1]: Reached target final.target - Late Shutdown Services.
+	Reached target poweroff.target - System Power Off.
+	systemd[1]: systemd-poweroff.service: Deactivated successfully.
+	systemd[1]: Finished systemd-poweroff.service - System Power Off.
+	systemd[1]: Reached target poweroff.target - System Power Off.
+	systemd[1]: Shutting down.
+	systemd-shutdown[1]: Syncing filesystems and block devices.
+	systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+	systemd-journald[224]: Received SIGTERM from PID 1 (systemd-shutdow).
+	systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+	systemd-shutdown[1]: Unmounting file systems.
+	...
+	systemd-shutdown[1]: All filesystems unmounted.
+	systemd-shutdown[1]: Deactivating swaps.
+	systemd-shutdown[1]: All swaps deactivated.
+	systemd-shutdown[1]: Detaching loop devices.
+	systemd-shutdown[1]: All loop devices detached.
+	systemd-shutdown[1]: Stopping MD devices.
+	systemd-shutdown[1]: All MD devices stopped.
+	systemd-shutdown[1]: Detaching DM devices.
+	systemd-shutdown[1]: All DM devices detached.
+	systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and =
+DM devices detached.
+	systemd-shutdown[1]: Syncing filesystems and block devices.
+	systemd-shutdown[1]: Powering off.
+	ACPI: PM: Preparing to enter system sleep state S5
+	reboot: Power down
+
+	dom0$ xenstore-read /local/domain/$(xl domid hvm)/control/shutdown
+	# nothing
+
+	# xc.domain_getinfo(72, 1)
+	[{'domid': 72, 'online_vcpus': 1, 'max_vcpu_id': 1, 'hvm': 1, 'dying': 0, =
+'crashed': 0, 'shutdown': 1, 'paused': 0, 'blocked': 0, 'running': 0, 'mem_=
+kb': 3574584, 'cpu_time': 27621532876, 'maxmem_kb': 3591948, 'ssidref': 0, =
+'shutdown_reason': 0, 'cpupool': 0, 'handle': [196, 65, 243, 179, 228, 145,=
+ 68, 128, 155, 96, 76, 220, 199, 175, 178, 84]}]
+
+
+Domain ignores shutdown
+-----------------------
+
+If I suspend from inside the domain, attempt to shutdown, and power on
+the domain, it wakes up from suspend, but ignores the shutdown request.
+`xl` return code is 0. Also undesirable, a non-zero- return code would
+be safer.
+
+	hvm$ echo freeze >/sys/power/state
+
+	# hvm console
+	PM: suspend entry (s2idle)
+	Filesystems sync: 0.008 seconds
+	Freezing user space processes
+	Freezing user space processes completed (elapsed 0.002 seconds)
+	OOM killer disabled.
+	Freezing remaining freezable tasks
+	Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+	PM: suspend devices took 0.073 seconds
+
+	dom0$ xenstore-read /local/domain/$(xl domid hvm)/control/shutdown
+	# nothing
+
+	dom0$ xl shutdown -F hvm
+	# Hangs expectedly
+
+	dom0$ xenstore-read /local/domain/$(xl domid hvm)/control/shutdown
+	poweroff
+
+	dom0$ xl trigger hvm power
+
+	PM: resume devices took 0.073 seconds
+	OOM killer enabled.
+	Restarting tasks: Starting
+	Restarting tasks: Done
+	random: crng reseeded on system resumption
+	PM: suspend exit
+
+	dom0$ xenstore-read /local/domain/$(xl domid hvm)/control/shutdown
+	# nothing
+
+
+Domain shutdown times out
+-------------------------
+
+If I don't trigger power after freeze, `xl` times out. That is fine for
+me, as it returns non-zero exit code. Attempting to power on the domain
+does shutdown the domain and destroys it, possibly because the
+control/shutdown remained "poweroff". This behavior seems fine.
+
+	 hvm$ echo freeze >/sys/power/state
+
+	dom0$ xl shutdown -F hvm
+	Shutting down domain 66
+	# Hangs here
+	libxl: error: libxl_domain.c:887:pvcontrol_cb: guest didn't acknowledge co=
+ntrol request: -9
+	shutdown failed (rc=3D-9)
+
+	dom0$ xenstore-read /local/domain/$(xl domid hvm)/control/shutdown
+	poweroff
+
+	dom0$ xl trigger hvm power
+
+	# hvm console
+	PM: resume devices took 0.068 seconds
+	OOM killer enabled.
+	Restarting tasks: Starting
+	Restarting tasks: Done
+	random: crng reseeded on system resumption
+	PM: suspend exit
+	...
+	systemd[1]: Shutting down.
+	systemd-shutdown[1]: Syncing filesystems and block devices.
+	systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+	systemd-journald[222]: Received SIGTERM from PID 1 (systemd-shutdow).
+	qubesdb-daemon[257]: terminating
+	systemd-udevd[308]: Failed to remove file descriptor "config-serialization=
+" from the store, ignoring: Connection refused
+	systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+	systemd-shutdown[1]: Unmounting file systems.
+	...
+
+
+Details
+-------
+
+HVM domain kernelopts:
+
+	swiotlb=3D2048 xen_scrub_pages=3D0 systemd.journald.forward_to_console=3D1=
+ systemd.journald.max_level_console=3Ddebug sysctl.vm.mem_profiling=3D1 no_=
+console_suspend
+
+HVM OS: Fedora 44
+
+HVM packages (Qubes build):
+
+	$ dnf list --installed | grep xen
+	edk2-ovmf-xen.noarch                                 20260812-10.fc44     =
+               updates
+	qubes-libvchan-xen.x86_64                            4.2.8-1.7.fc44       =
+               qubes-testing
+	xen-hypervisor.x86_64                                4.21.2-6.fc44        =
+               updates
+	xen-libs.x86_64                                      4.21.2-6.fc44        =
+               updates
+	xen-licenses.x86_64                                  4.21.2-6.fc44        =
+               updates
+	xen-runtime.x86_64                                   4.21.2-6.fc44        =
+               updates
+
+
+Default control values:
+
+	dom0:~$ xenstore-ls /local/domain/$(xl domid hvm)/control
+	shutdown =3D ""
+	feature-poweroff =3D "1"
+	feature-reboot =3D "1"
+	feature-suspend =3D "1"
+	feature-s3 =3D ""
+	feature-s4 =3D ""
+	sysrq =3D ""
+	platform-feature-multiprocessor-suspend =3D "1"
+	platform-feature-xs_reset_watches =3D "1"
+
+xl info:
+
+	host                   : dom0
+	release                : 7.4.0-0.rc6.1.qubes.1001.fc41.x86_64
+	version                : #1 SMP PREEMPT_DYNAMIC Mon Dec  7 12:31:57 UTC 20=
+26
+	machine                : x86_64
+	nr_cpus                : 16
+	max_cpu_id             : 21
+	nr_nodes               : 1
+	cores_per_socket       : 16
+	threads_per_core       : 1
+	cpu_mhz                : 2995.191
+	hw_caps                : bfebfbff:77fafbff:2c100800:00000121:0000000f:239c=
+27eb:994007ac:00000100
+	virt_caps              : pv hvm hvm_directio pv_directio hap iommu_hap_pt_=
+share vmtrace gnttab-v1
+	total_memory           : 16020
+	free_memory            : 184
+	sharing_freed_memory   : 0
+	sharing_used_memory    : 0
+	outstanding_claims     : 0
+	free_cpus              : 0
+	xen_major              : 4
+	xen_minor              : 22
+	xen_extra              : .0
+	xen_version            : 4.22.0
+	xen_caps               : xen-3.0-x86_64 hvm-3.0-x86_32 hvm-3.0-x86_32p hvm=
+-3.0-x86_64
+	xen_scheduler          : credit2
+	xen_pagesize           : 4096
+	platform_params        : virt_start=3D0xffff800000000000
+	xen_changeset          :
+	xen_commandline        : placeholder console=3Dvga,xhci loglvl=3Dall guest=
+_loglvl=3Dall dbgp=3Dxhci@pci00:14.0,share=3Dyes noreboot sync_console dom0=
+_mem=3Dmin:1024M dom0_mem=3Dmax:4096M ucode=3Dscan smt=3Doff gnttab_max_fra=
+mes=3D2048 gnttab_max_maptrack_frames=3D4096 no-real-mode edd=3Doff
+	cc_compiler            : gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+	cc_compile_by          : mockbuild
+	cc_compile_domain      : [unknown]
+	cc_compile_date        : Tue Dec  8 00:00:00 UTC 2026
+	build_id               : 0996e8ad9f9b3b3cc52d4f59fe29404eec3576d5
+	xend_config_format     : 4
+
+--=20
 Best regards,
-Mykola
+Benjamin Grande
+Invisible Things Lab
+
+--NrMt8Riud2T9uR5h
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQRklnEdsUUe50UmvUUbcxS/DMyWhwUCayXgUwAKCRAbcxS/DMyW
+h+zbAP0TK5nYlk3MBtI87rwDo6c02+TIcWqJbYAFCN4DIUYBwgD/WjW5WTpQX0pj
+aldwf10dZWKlAsJ8hInJimea21mgLws=
+=ygL6
+-----END PGP SIGNATURE-----
+
+--NrMt8Riud2T9uR5h--
 
