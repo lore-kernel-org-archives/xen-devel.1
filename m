@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E856606A31A
-	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 15:38:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5C7606A31A
+	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 19:21:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=iRtHVeqE
-Received: from list by lists.xenproject.org with outflank-mailman.1543169.1718780 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=rIgz4osm
+Received: from list by lists.xenproject.org with outflank-mailman.1543304.1718789 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfIzN-00086F-5x; Sun, 20 Dec 2026 15:38:21 +0000
+	id 1xfMSX-0005Hn-46; Sun, 20 Dec 2026 19:20:41 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543169.1718780; Sun, 20 Dec 2026 15:38:21 +0000
+Received: by outflank-mailman (output) from mailman id 1543304.1718789; Sun, 20 Dec 2026 19:20:41 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfIzN-000868-3J; Sun, 20 Dec 2026 15:38:21 +0000
-Received: by outflank-mailman (input) for mailman id 1543169;
- Sun, 20 Dec 2026 15:38:19 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xfMSX-0005Hc-04; Sun, 20 Dec 2026 19:20:41 +0000
+Received: by outflank-mailman (input) for mailman id 1543304;
+ Sun, 20 Dec 2026 19:20:40 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <milan_djokic@epam.com>) id 1xfIzK-000861-U4
- for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 15:38:19 +0000
+ (envelope-from <milan_djokic@epam.com>) id 1xfMSW-0005HW-5d
+ for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 19:20:40 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfIzK-000ogU-Ao
- for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 16:38:18 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xfMSV-000X2S-IR
+ for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 20:20:39 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <milan_djokic@epam.com>)
- id 6b27f639-8faa-0a2a0a5109dd-0a2a450195bc-36
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 16:38:18 +0100
-Received: from [52.101.65.142]
- (helo=DU2PR03CU002.outbound.protection.outlook.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b282a62-e002-0a2a0a5209dd-0a2a4502a53c-12
+ for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 20:20:39 +0100
+Received: from [52.101.69.132]
+ (helo=AM0PR83CU005.outbound.protection.outlook.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <milan_djokic@epam.com>)
- id 6b27f669-5bcc-0a2a45010019-3465418e3c91-3
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 16:38:18 +0100
+ id 6b282a87-4900-0a2a45020019-34654584b590-3
+ for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 20:20:39 +0100
 Received: from AS2PR03MB9587.eurprd03.prod.outlook.com (2603:10a6:20b:595::7)
- by VI0PR03MB10528.eurprd03.prod.outlook.com with HTTP via P2P;
- Sun, 20 Dec 2026 15:38:12 +0000
+ by DB3PR0302MB9233.eurprd03.prod.outlook.com with HTTP via P2P;
+ Sun, 20 Dec 2026 19:20:37 +0000
 Received: from AS2PR03MB9587.eurprd03.prod.outlook.com
  ([fe80::daa7:3b97:acb3:67d5]) by AS2PR03MB9587.eurprd03.prod.outlook.com
  ([fe80::daa7:3b97:acb3:67d5%6]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 15:38:12 +0000
+ 19:20:37 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,116 +52,115 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=C4Ih9rhY3JY6mEjA2Yh9oujqZu7rbYbpHdEvdBRvW/LyTRqTWcvfnkSGvoZ9wQ1tnxgECQnrYYFcSpLJlWVTVQcmT4wuO8l8uJM+lshvZCtYXOySXwrAP0/wRDr58FTZskSNTbVEZZaQg7eHbYYBdnTjaR2hysA4LmKEGt0hrXaC4qf5njbu0efagb74E5oPeImfU/pkRM+mBT4anrAaFeo6JY38Zmh2Tfb9wmYuFWNQpf05b6/Wx+/rD1kGZubnuntTJajo4lW2DfmVp8GJYBf6GYZoUd1lFZqfTludMyeFvgVHCxc8PMZcgrn7lDFIlpDNviMonpGfrjJHfyNjiw==
+ b=OFGZhL3+0+spSm+TTmT5ex9+pL/zeiasUwuMjA8Yz03oW76iX1V81sZHp5Ui9S+aXvCDV0JnL94k2fH6MaTEaETm0W2cROtrerUFDSgX6R+d1eNArAsPZJyUH6RxbUPUig7LWcbXhLAmfgCjiFoH4TZgjrpUkDbtBox7JTBzwii8kIPqfQ/qAaUkG7avrzaPDpswCS1q06bMLQUpMezGsKmqHO60hQNtu8e24rP3NZqOD2nANWRDoXekr+dGXsAiiyAA3etfq+zC+/W/D3KexR83HfcMrk0QHtoMcH/YNbQVh5o72mxF9u7yHDoWhfbYnfWeRJOk/SdliPHdwY/f2Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GvkU2tdYt2vcFmZwm5VaWBUPZhMZtPx8XSlyg/YJ1bU=;
- b=W626YtL4bZR4oNlzkKgpxN43Fp4THTtitqDs2azFzPR8KsiM/Ysc8pxbFjfVzcFBs8D7pIIzZzZ+Ce5JYUYztULDeB85uTpter2o/Gh3cYuj44XYwpxGkrKmTdJatCrgdlKDC3ae5VgkY20TeC6iRxX6IRhOtWH9uyJh8Sapp6Ul2I60ToyS3VfsBsm2R/DU2o8FUQPg3pMh7zYeP3Kd0n4W5v+H+7tcYJ4rFWhOpku04/cD789i2yEr5pX+wYXi6wuQxbiIjY8GAoUFjFE6x/g5EQN6ee7bDPBC/ouwWBzFlDdUUZzTLaHpxl/m/eVz9bUN5EQK1nqlP1JHM1vrkQ==
+ bh=MZuRbuvH3OHUsfj154osFtVeRabhM8IMLfgUNVNU9hU=;
+ b=FRKKh45d0G13C04bKwqmOS0aApyPezXcaqj8qSPw1dPqf9yoMkRB/WH5Fwky1CwZoyGT976p/pvr5Qb1uIEtcRN6x3tncOoZmy6K2l2DAMGfDkM5cT3z7msLzu7m+a00KtG/I+26ZIbC1YW99tShHLROSSvyDTZ3LwJJ8tHtFJt8qxo44zXd/3Nywcny9OafcpQM+Hxb1ViamTK8avBYbA8022BoZ6GOghzs+Ii2O4hfjL+gFPS4TgzZd5ul1ORVPi9wM7d0n3flfmWUufrW7k/sNeceoq4peOj5FW+ovejgOPDhCkDpI9pbbEKioW6/3nM/3jKPE3BBM0ZfC2LM3w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
  dkim=pass header.d=epam.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GvkU2tdYt2vcFmZwm5VaWBUPZhMZtPx8XSlyg/YJ1bU=;
- b=iRtHVeqESwoenYderBCPL0cf83e68D7LS1qjhWWNVMD2KntnfHTS33AnqoHXvFoN/oVCbmzJz5omtBBbaKB+pc+ApQnw36Au8vwE7Fwkc7AeQYjhtbp5+oBx8XxfhwIKBV0Pq4XLGz50K0B3KJVIpKVqGdzFeO6Bw85MjSPdyVxTgkTE8/gfLSMXn+LcoVKkVp1MvdnNDIRN3RnsJ0ZgIG3iAa8EJ+Gq+7HmygWe3rD50vHUw+V9gRXLuibayxfXqwySCbZh2adanzeGzhlVyTkKwcq9nC5NdJ0dmqpYfrNyORrFcD1KiaACWatARcJ8ZwTduqfIoxkxGat3JNoW4w==
+ bh=MZuRbuvH3OHUsfj154osFtVeRabhM8IMLfgUNVNU9hU=;
+ b=rIgz4osmsFp8sziHpiWgzAfDD5mKwZgj5yr29cBrI2EYLl0g5gmvTy2yvwkGjGTLo3tGfMuafw5czNvNmmFGyR1ovSUGeZACjcVWCyA6SQcUFiZHSv7Mj/oCD0Qpb/I7Gxx8ygvztp97GfthgKws/NWo9vWgHOlVesBbrL8y+ZfUti2Q11AZKjMxQaWsiLLckjDhFap1DVe1glduoI/gmBYZcxnaSyXCr76QxQTcH+FCTkUlzYNYg7ROcOMeRtASgQfBr61YygoaLkJUxl22mM97jzYZPMQr7Uca7nRQI55Bbc6N3NK5gg+Rb6Z4ypseoQ8COKp+DBTRv5W+0/sWnA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=epam.com;
-Message-ID: <0a555f2d-8b63-4d74-b437-466c3f181a91@epam.com>
-Date: Sun, 20 Dec 2026 16:38:11 +0100
+Message-ID: <2190d480-26e8-4282-8c42-402bec2631ab@epam.com>
+Date: Sun, 20 Dec 2026 20:20:35 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 09/22] xen/arm: vsmmuv3: Add support for cmdqueue
- handling
-To: Mykola Kvach <xakep.amatop@gmail.com>,
- Stefano Stabellini <sstabellini@kernel.org>
-Cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
- Rahul Singh <rahul.singh@arm.com>, Julien Grall <julien@xen.org>,
+Subject: Re: [PATCH v5 16/22] xen/arm: vsmmuv3: Insert vIRQ properties into
+ vIOMMU device tree node
+To: Anthony PERARD <anthony.perard@vates.tech>
+Cc: xen-devel@lists.xenproject.org, Rahul Singh <rahul.singh@arm.com>,
+ Juergen Gross <jgross@suse.com>, Stefano Stabellini
+ <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
  Bertrand Marquis <bertrand.marquis@arm.com>,
  Michal Orzel <michal.orzel@amd.com>,
  Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
 References: <cover.1793726692.git.milan_djokic@epam.com>
- <0488c1435bfadbbf95e0f17f3a2a62ea26d1aa85.1793726692.git.milan_djokic@epam.com>
- <4c199306-a372-b083-c998-875f40805885@kernel.org>
- <CAGeoDV8VLKVZbz77i9E3jAiX_Cg6OaeQQ00eCxNQ-EOKCZqAXw@mail.gmail.com>
+ <cf1f3be236c99fa0a0ed1b25f9e580a0be3c411f.1793726692.git.milan_djokic@epam.com>
+ <1796206982.8631fc262581453bbf619ec5b2062170.1a236477695000637a@vates.tech>
 Content-Language: en-US
 From: Milan Djokic <milan_djokic@epam.com>
-In-Reply-To: <CAGeoDV8VLKVZbz77i9E3jAiX_Cg6OaeQQ00eCxNQ-EOKCZqAXw@mail.gmail.com>
+In-Reply-To: <1796206982.8631fc262581453bbf619ec5b2062170.1a236477695000637a@vates.tech>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: AS4P191CA0030.EURP191.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d9::16) To AS2PR03MB9587.eurprd03.prod.outlook.com
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0076.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:cd::20) To AS2PR03MB9587.eurprd03.prod.outlook.com
  (2603:10a6:20b:595::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AS2PR03MB9587:EE_|VI0PR03MB10528:EE_
+X-MS-TrafficTypeDiagnostic: AS2PR03MB9587:EE_|DB3PR0302MB9233:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 978664b3-daea-4e6d-bfd6-5a18643c75bd
-request-id: 660a194d-9301-497e-1100-08df5eaf417e
-X-MS-Office365-Filtering-Correlation-Id: 660a194d-9301-497e-1100-08df5eaf417e
+client-request-id: 7272aeab-ac56-4e50-9de1-6cfd7e45d0af
+request-id: 91e9fa75-fb9e-4c47-a5fb-08df5ece53ac
+X-MS-Office365-Filtering-Correlation-Id: 91e9fa75-fb9e-4c47-a5fb-08df5ece53ac
 X-LD-Processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
- BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|260925021311599003|260925022911599003|260925021911599003|261009223027099003|261102123227099003|261021121427099003|261022115727099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261022113327099003|261022105027099003|261022075727099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261028144727099003|6133799003|56012099006|11063799006|4143699003|4133799003|3023799007;
+ BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|4143699003|11063799006|6133799003|261021121427099003|261009223027099003|261022105027099003|18002099003|22082099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
- fBo2+hVz9Oh/jxmJXo8gUPgy/gcZJu9eqZqZ/7dETvWyiCcZVP6UDxY4fW27TBPKmRwraGnsjjigUBVRiMfoZEUWym6h25s280ApQKeQ5vupKdJyh2U3gQooZ34ASpUzgyfWlLhee+CPoq4jTBYor88awBvKBLZT2htOCVczkz0xoayh/VkbZLF/3InF7NrzyPv5uX2lzCTvsAJJRUca79cWRukZ0s+/qLQnnj+fpm1O+eDidL0Om52xO4ni0gsig8FgM/9Z77i5jVrBt/7jyytlJGx7+hhlJ72eO34AIw+xfhq526A7x3NimvWzT08Qilec9LX6iaHTE1tkz1jbFNYiXMLwUXKg5MgApcri8KX9d4m/MtPkCPqPF9zFQlgkRTOsYJqQMzl3o4G5DpQeMTnDSftzGTH9CIN2ypCjBfh1Ku64FZVA+ZHQvY8nzB8nTY853afkjsTFj91FqhaMqPEaXXJ+CaRogQeFz0ngifMcVmiNYBNPt/XXzRYHNfYtQ1IaSy1xr2T66oQmOdaCiQbGm2JiVlYY4WSLyfFem2v1wYyZ3GS9iqv8Ax6iiK0Vqpv1qSnv1JnIlCbKMyozV1/FkbaQu0hOOqm5LU0gVFApD41/jf3UQAYLTzWRitOJ
+ 8WiOiB04m1e0UsvO4q6dFOU0E3oPgTjiBNzxfN9TP3gbbReGBqb+vR1pRgC3TWXhz46bcZZxwxrgxPHJHEz0yP1Tr4ifScMdlkVpy8cN1DfIYL+NHvnHxJgeN0TY92bev8p4xIhzLr1LrOZ2V21YiXsD+wEJYQoplwtSKCEGnw+U2CMXJhVJfbsmM9GjmNtkI0DpXk8pOhfYhMoP1M5EfEDvlT2lIywHkQ6S9P1S41OfZ6zoxFmkTXH2esfJKrhaLqdRr7ichq7dlECgw8Ihr6fmWtVQl1Z8+EsJLR15Nl4J4WulPFKmNYbga4iT4cdstGVnN6j1AOmxZtft71XhGnVzSYMmsE8lYPDPbaYnZWGmzYviU0uJrnlq4Opx2engPHI+kuHzPbikJKENZxYmmChf0IvPCx1pNe9vqt+ZYUr87y3X7GtkgJp6aVYNFyVPx8jdRGfx1ksELdAQDB4dNRwkZOnFxAb0bUR5Dfub0Y7vOvVMWyQeEX4LNJJLtmYd9QreDpDNkKB0v3CN0JKxqTwr4CMFVdsq2wL3zK4KBPqHNB/kbqwiPlKFqPBDp2+gV+CeDKn4MXMCkI7qWpHpkBJtFDsNz+B9v1yRb9juXpu/tDVPuHnSWj95AWE97S8ehXJZoM6ibQQDdHQPQriJ6s7LhaylzJ6qzlrHV4gaDwM=
 X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(260925021311599003)(260925022911599003)(260925021911599003)(261009223027099003)(261102123227099003)(261021121427099003)(261022115727099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(4143699003)(4133799003)(3023799007);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(4143699003)(11063799006)(6133799003)(261021121427099003)(261009223027099003)(261022105027099003)(18002099003)(22082099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?M1VraEt2bU05WmlJOXl1bE9CN3F5OG9PNDVrMTJKSFg0ck9RL3pVMk1lZHo2?=
- =?utf-8?B?MEJmclVOSytoUmhORmZLUTVRMXhTQWVZeUJqSit1WSt6UGM3WjBlS1R4Sldh?=
- =?utf-8?B?Z243MGxmeEF5enY2UVU0V2hKUXpFdW44UjZoZVBDTlN2dTBRTnpyOS8xVFNC?=
- =?utf-8?B?OVFoOUV4NEtTbkZueEtDZlpPaDdWcG55YUVtdVB0b3c3K0lwdmZKajJSbjdN?=
- =?utf-8?B?ZGw4Y09WOGRPWTUvb1ErR2loclV3NlBuNHVKMW9kd1B0c1BwNzlSVnZoVUZY?=
- =?utf-8?B?TkRmVlQ1eTl4VUhTTXRBc2R0WHJ0bUo3am1ZTjE2UldJYURFOEgwTUZFUGU1?=
- =?utf-8?B?WUtEV05URVVTdU15N0ZUREpXS3V1ZHdQTEp4VGt4YTZGYzQrWFdHZHFxVlow?=
- =?utf-8?B?UzFzRDF6c2dLMUt6b0NxRjluWk10TVdTOTVRN3VBTzlLYkp2bGFnOU1rcHE3?=
- =?utf-8?B?aFpFR0Q4Sk9iaWwxVnk0K3BvTS9MSkY2K2I1eE9zRkQ1TFNyeEVTb1phbWpk?=
- =?utf-8?B?cHRtT0I3QXVnTlFMN2UzY050Qlg5NVBISk44SWFFVHE3SmZNY04rZEJpYnQz?=
- =?utf-8?B?N0MvUkFYcjEyUWZhZ1UxY3pKa0gyNHdyQi9WK0Z4ZWZGWHYzcm9zU2t4M3Rt?=
- =?utf-8?B?eEpDaXhWcU9XSVA1ZnBTSVI5bG9BRGhRZlpvY0x0a0FNeEVybEI5MkdVMDY5?=
- =?utf-8?B?L2tick9aNGpWY2s1NGhuV3llaEo5SE1PaUNqRW9sZk00Snh6SmVxSDRqaHI1?=
- =?utf-8?B?eHhiM3NhenBxZU1KQ3phWDNabEx1aisreDB5ZE9JUENsUGFUVExERmJwL0Vt?=
- =?utf-8?B?bFplTWduVGdGcHQzZ2tkSXlIUnpaZ2RpVEFieFRtZ0gxU1pJOElleUMzME5x?=
- =?utf-8?B?OUQ5ckdCSnJ4OWNPYUJlZ2htT1c3NVczUTB1S0dBb0h1Vi9aSktCdlNvQUZJ?=
- =?utf-8?B?Rlc3MjJ3MnFEcVM4NDN6ZkszOWQ3ZU1lWEFITmRYWlJidEdIRnU0bW8raXQy?=
- =?utf-8?B?d0w5UlZWaU5CZ1lKczZXWm5kdC9ZTGViQXh3L3F4emNrRXdQV1BBTkFNaUda?=
- =?utf-8?B?TlVkanhOakc0dHhnYmFZcGRiSkxnZ0dKQm5oN2F1VkVLOWVSRVFPSFFzV1B4?=
- =?utf-8?B?VWVRUHQxTll2b2h0UkhVTWNucnVwOWFTQ3lTQjdRRWh1M1dFdjhmQUhiZ1Iv?=
- =?utf-8?B?LzAvVmJhY09pM05tTDUvclAyNk9VSzF0NWxLdVZkUGhpVlY3NlNmTXQwODZQ?=
- =?utf-8?B?dGQ1QlRWVU4zSHQ4dnBLelhBUExVR1hmdjNzcVcyazl5ZnRkUzBiWUhpK2Jn?=
- =?utf-8?B?cS82RHBKS001UGtxRXhVbitJTW1XNDVGQ3VxSWJHS2xXU1o2eDVhOXFGbWtJ?=
- =?utf-8?B?b29GdlFyNTZpakRhaHBqSmdoeFdka2ovREpsZmRkd1dyL2I0VmpxTWRFQ1pH?=
- =?utf-8?B?OUR0Z29QWWJWU092MlAwNzFvZW9Wa1pUWFVGdjNXeVFxVzdKaVdyV1VlbXNU?=
- =?utf-8?B?SGhDZnR1YzNSR3JCQ2RtdkpDNkdhbW9pN3haZlNGY1ExQ1I2Nml1OXBnOEhY?=
- =?utf-8?B?QVBPMTRCbjFoSVNtWXhGOUFaT0RZSE9XM3R3eHB0MzJJeFhnQVNack13c1Z2?=
- =?utf-8?B?Ym13ZlRjbGtwQVFUVHZndldMQngvVk93aGIvMVZ4amFwWnFtN1RGdW5nK0Fk?=
- =?utf-8?B?ZkJUNXRvTjdqcWwxemtFMnhlOU1iOUlEQVd2L09VOWpzWjgwRGlzL3hxYVZh?=
- =?utf-8?B?SVRSbENXbk9wNEUwa0RpdHZyaGJ0SE1hWDVWS2RJbjBmVkZYZEN0SXNubHF4?=
- =?utf-8?B?VG1DOSt5OXhPVDVQNlJEWkUwMEpWb1JBcjlOdFh5czIzbit4dzJCdlptT1ZM?=
- =?utf-8?B?cmZiSmMyRzVrUEtsNHpRR090aUVnUExBZmdjMkFWUzVJb2lWL1NmcXZMTUtY?=
- =?utf-8?B?OGZxdzUrbmtQNmp0cThQbmE5UkZZYUwwdjRhdDc5eEUxNkdXOURvNEdkamZE?=
- =?utf-8?B?QVJqWjF2UzkydzVrczN5NS9lVzRyMGdrdnRBeTF2d09wakhaRWhHcHJod2ts?=
- =?utf-8?B?VGJRcmZrRi9MMjJuZW1pNHYydm9lcEpST1VldnVEOERwQ3pnUUFodGc4ZVRl?=
- =?utf-8?B?aHhQSk16MXpKcHo1Z015NEkrbExnM3Jzd2lsaklWK0xia2E4dzFackcxOXV3?=
- =?utf-8?B?bXFlZTRBM0dCejhiUHA2RFpOV2lTaEhHNS9wc1B2ZjZKdndoeEVhVVJjdVZZ?=
- =?utf-8?B?dVcyWkNwelRDellOV0tXeHNrcEd6MkIrY3BBWkVWMGFRK0dNZ1RNN2Z3YUtz?=
- =?utf-8?B?NFoyK1ljQlVGL0JpMkRGRnlpbjhpL3hRMEx0a05XNnRGQThNNVROZz09?=
+ =?utf-8?B?YzBGWEU5cHpVZGlUV3pJNzc5MkxoaEZOYlE1cmdDaFhORlRCTUlybHAvVzli?=
+ =?utf-8?B?cVloSytrSlE3K1JEZGxiM2ljWjZxK3BVQ1U3QVdKbzZQUG5nK3BqMUhlQnJD?=
+ =?utf-8?B?RjF6K2w0aTAxZGJUckNyT1g3TkVJRHptd213UTdVOUoxVDZGcVN2WFRyYkhD?=
+ =?utf-8?B?TDZmVEp1dEhWSDl0czZRbUI3T2RkZjl2bk5CclgvSDZqZ1pYWlN0T1FhU1hC?=
+ =?utf-8?B?Qm1iaEg5U2FJZG50MkhJVEZUVmo2S21JZzgwTXA1NE1EWkJIdU00SzREZDF1?=
+ =?utf-8?B?TWF2VTBrVjJENTZocUQ5dHphdU52WEhkTjZJVDBXSGh2MVpmd1p3OTFQSFRz?=
+ =?utf-8?B?Qk8wcFozaDVlY1d2K2FoUk90UkY0KzNzRDUvN093dVY0dnZwUk9wSFhBTVhl?=
+ =?utf-8?B?cEg5MVZIVGpjY09uUnJub2t3YnY4WlVZY2lCYm9vTWhLTStRWmpyby9MRUhU?=
+ =?utf-8?B?NTFHVnJaMmU3a0paNFcvSk5hKzVOVWd4UUJRTis3K3l5RlI1V2dJU2dYUDZr?=
+ =?utf-8?B?Qkt4czlXUXU3MUhpbUJsRFBqSmhqSUh1djZmMktrWDdGc0duNzYzWFM4VDIv?=
+ =?utf-8?B?dkxDeFJQSlRWdmRDcGZ3Q1VuZVdwVisrb1FKTEZPQ1N0L3hmclRTOC81UUY2?=
+ =?utf-8?B?RVNwSmU5ZDF0U2tvU0puVjllMHNwYWNJcFYvQW1XcG5iUDhEKytUeG1kL1k4?=
+ =?utf-8?B?ZXI3QVEvR0oxR01xbk9yU0RqcDFvWVVwZ0V5SzhGRlVrUjhlUGxhZ2lUY1E0?=
+ =?utf-8?B?ZFh3OTE0N2ZtVVNEK1FqS3hOT2VxQzFCam9OV0hBdXdhZzFzb3c3MUE2Wmll?=
+ =?utf-8?B?YTBXUjRxbFM4S2hDdHBXaVdNRXRaTVc2Zjc2K0NWZmZuUDFiNkZnc2FXdUdr?=
+ =?utf-8?B?UGpPTVNTNkRId2VVOGZ3S0d1M3lhQm9MN3E1enBieVg1d2RMWFhzdEp5NGE0?=
+ =?utf-8?B?KzloMHFsZWxvcFdkVURGdGhNMzNZTlNCZDBQMkdBZTE3YmRxdFppdUdSMDdX?=
+ =?utf-8?B?UmVVRS93MEwycnY1ZDVQTDh0dk50eW1rQWxSUkxuMVZrZ3VZMVVlcGNUUXA5?=
+ =?utf-8?B?eGw2dEFtYW9vaGNmZGxlUXM0TWtFb29yRHNEdE1pbGd6MHhpMGNaM01lMTZB?=
+ =?utf-8?B?YUZvY3VUMk9RcXJvbm1RUXJCYU5zRk0vZ1REZzNWVUtTT3kvNG5OVWZFWVUy?=
+ =?utf-8?B?aGhhNGpLRjFjRlBBVHBiWHpSbWp4VHM3VmZ3NzdqUU53QXYrNXpBemUrbVlB?=
+ =?utf-8?B?bU5iaVZDVWN3VUprdHNHb3pxN3RCQm5QQnlObDhLVEVHeEpPU0FmVWJqMFlW?=
+ =?utf-8?B?Z2NOYU1NcmdZYWdSTldtbi9PR2phVHJrTktqRHJVV2VNemxNNWFJa3dWYmVr?=
+ =?utf-8?B?MlNKL3BZSWs1SnJFcXYyLzFlNWVnQmtPWGN1ckpRa0dYa1Z3RSsyQnBMTm9I?=
+ =?utf-8?B?SjlIM25hYUR3RXBHNzB6QWRlVGN1cTZZQWxDbUdKRkpPdG5GUytNdnFKY00y?=
+ =?utf-8?B?VVZ3aUsxNndjdElaNFNacWpHdTlSb1FndUlOMmQ4REMzVUFkS1JLNkhESi9K?=
+ =?utf-8?B?NC9UUVZxSlR0VytRdUlWZS9aQnE1SEROSGVtcFFXODAwUVhzTm80Q1hWOW96?=
+ =?utf-8?B?MEhCUG5nV2RQZXA3Q1FPVmRIR1lPRUVSVjN0L1BKSVROTjdYd3ZORlVZblRl?=
+ =?utf-8?B?VFcxaHFxSzRKb0locm93eXQrVDlsUzNKRnh0aExwSHJBZlFOYWhsN2xUT2c0?=
+ =?utf-8?B?RVUwdjhQUXdIRWdWQlJ6QzlmS3FoRlhTdDgvSXlCekFZeXdwT0t3ZWg3ci9D?=
+ =?utf-8?B?M08vbnlpcG52RVhpWktEcUM0dlBnR2tFckFnQUc2ZTBhRUQyZW9BZmtXdGVs?=
+ =?utf-8?B?bXhTLy9sRS83SlRYVlNuVWk2MVpRYXhNRTdYbmx5eWNjQm1BRDkrdWQzMC80?=
+ =?utf-8?B?SzhqWXVIeFFkWGhkcmcvWEhXYUk2TDBUZ2cxc1MxdlR3V2dCQ0lPSXUxSjVJ?=
+ =?utf-8?B?N2kzWVFuN1h3TEt4Zlk2TzNOOStnUjdlSmFYK1ZyWG55Mk5HanJaSEE5TzVw?=
+ =?utf-8?B?ZVplSkJNbDJrRDB5STlNVkNFN1hhMktOQ3pNblhESFpjclExNGxrTTR6eVZC?=
+ =?utf-8?B?VkxDdmVvYnlqYjFrdzdmVmtwZEtWUDU3T3FaYjk5WG8zM2RMVnNCTnBZbEt0?=
+ =?utf-8?B?cnRwQWo0NHZ1eEdZQ1EwakRxaWxFK2RBVzNzeW9PUkt0bkdkQUJNdUVKOHBI?=
+ =?utf-8?B?WVU0K2xpcHFEY3RBZFp0NFZXTUNBclFlRkFNSkF6L0tIaFIyWUFCTXI1ZHUr?=
+ =?utf-8?B?OHFXT3NxK1dkSGZ3MGF2VUwydjFjOHdweW9kOGZsYzNDcEdVUlZTdz09?=
 X-OriginatorOrg: epam.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 660a194d-9301-497e-1100-08df5eaf417e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91e9fa75-fb9e-4c47-a5fb-08df5ece53ac
 X-MS-Exchange-CrossTenant-AuthSource: AS2PR03MB9587.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 15:38:12.1821
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 19:20:37.1335
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dy97yGfPsxeIIIixOu/4JrDcdalggbOR8jqs+AnOQGjf9m1uxJZDqI14Wj1xDINtKrSIwQ/+jxi3GutxNyHymA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR03MB10528
-X-purgate-ID: tlsNG-d62444/1797781098-BC8E15FD-C812A695/0/0
+X-MS-Exchange-CrossTenant-UserPrincipalName: KQz91AXFi1TKklPjDE/K6YS4ilM8a7uwXpwc0nsnupIN9fgnbX2BupPvxAhVOFWVSfDDk8qBZQLHQC4aTb62CQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB3PR0302MB9233
+X-purgate-ID: tlsNG-720697/1797794439-F87266C6-1CB42E54/0/0
 X-purgate-type: clean
-X-purgate-size: 7377
+X-purgate-size: 3756
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -170,222 +169,106 @@ X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mykola,
+Hi Antony,
 
-On 12/14/26 07:01, Mykola Kvach wrote:
-> Hi Stefano, Milan,
+On 12/2/26 11:22, Anthony PERARD wrote:
+> Hi Milan,
 > 
-> On Sat, Dec 12, 2026 at 4:47 AM Stefano Stabellini
-> <sstabellini@kernel.org> wrote:
->>
->> On Tue, 3 Nov 2026, Milan Djokic wrote:
->>> From: Rahul Singh <rahul.singh@arm.com>
->>>
->>> Add support for virtual cmdqueue handling for guests
->>>
->>> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
->>> Signed-off-by: Milan Djokic <milan_djokic@epam.com>
->>
->> arm_vsmmu_handle_cmds() should handle at most VSMMU_CMDQ_BUDGET (256)
->> commands per call and leaves the rest in the queue. Otherwise one write
->> to CMDQ_PROD could run up to 2^19 commands inside Xen. Reads of
->> CMDQ_CONS should call arm_vsmmu_handle_cmds() too so that the queued
->> commands still make progress. See below.
->>
->> ---
->>
->> xen/arm: vsmmuv3: Add support for cmdqueue handling
->>
->> From: Rahul Singh <rahul.singh@arm.com>
->>
->> Add support for virtual cmdqueue handling for guests
+>> Insert vIRQ properties for event queue and GERROR handling into the
+>> emulated IOMMU device tree node for dom0less and libxl guests.
 >>
 >> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
 >> Signed-off-by: Milan Djokic <milan_djokic@epam.com>
->> [stefano: handle at most VSMMU_CMDQ_BUDGET commands per trap and
->>   continue on CMDQ_CONS reads, so a guest cannot keep a pCPU in Xen
->>   for a whole command queue]
->> Signed-off-by: Stefano Stabellini <stefano.stabellini@amd.com>
->> Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
->> Link: https://lore.kernel.org/r/0488c1435bfadbbf95e0f17f3a2a62ea26d1aa85.1793726692.git.milan_djokic@epam.com
->> ---
->>   xen/drivers/passthrough/arm/vsmmu-v3.c | 136 +++++++++++++++++++++++++
->>   1 file changed, 136 insertions(+)
 >>
->> diff --git a/xen/drivers/passthrough/arm/vsmmu-v3.c b/xen/drivers/passthrough/arm/vsmmu-v3.c
->> index e471b3c44e68..d0ad8eebc711 100644
->> --- a/xen/drivers/passthrough/arm/vsmmu-v3.c
->> +++ b/xen/drivers/passthrough/arm/vsmmu-v3.c
->> @@ -8,6 +8,7 @@
->>    * This needs to be fully handled in the future.
->>    */
->>
->> +#include <xen/guest_access.h>
->>   #include <xen/param.h>
->>   #include <xen/sched.h>
->>   #include <xen/domain-layout.h>
->> @@ -57,6 +58,56 @@
->>   #define SMMU_EVTQS          19
->>   #define DWORDS_BYTES        8
->>
->> +/*
->> + * SMMUv3 command definitions
->> + * Some commands are fully handled by the emulation layer, while others are
->> + * currently treated as architectural no-ops because the required behavior
->> + * is either implicitly guaranteed by Xen or not yet modeled explicitly.
->> + *
->> + * Emulation handled commands:
->> + *
->> + * - CMD_CFGI_STE
->> + * - CMD_TLBI_NH_ASID
->> + * - CMD_TLBI_NSNH_ALL
->> + * - CMD_TLBI_NH_VA
->> + *
->> + * No-op/Implicitly handled commands:
->> + *
->> + * - CMD_SYNC
->> + * - CMD_PREFETCH_CFG
->> + * - CMD_CFGI_CD
->> + * - CMD_CFGI_CD_ALL
->> + * - CMD_CFGI_ALL
->> + *
->> + * TODO: Remaining architecture-defined commands are not supported (error
->> + * produced), due to lack of support in SMMUv3 driver / emulation layer
->> + * TODO: Range / per-device invalidation not supported atm
->> + */
->> +#define CMDQ_OP_PREFETCH_CFG    0x1
->> +#define CMDQ_OP_CFGI_STE        0x3
->> +#define CMDQ_OP_CFGI_ALL        0x4
->> +#define CMDQ_OP_CFGI_CD         0x5
->> +#define CMDQ_OP_CFGI_CD_ALL     0x6
->> +#define CMDQ_OP_TLBI_NH_ASID    0x11
->> +#define CMDQ_OP_TLBI_NH_VA      0x12
->> +#define CMDQ_OP_TLBI_NSNH_ALL   0x30
->> +#define CMDQ_OP_CMD_SYNC        0x46
->> +
->> +/*
->> + * Commands handled per trap. The rest stay queued and are handled on the
->> + * next CMDQ_PROD write or CMDQ_CONS read, which a guest waiting for its
->> + * commands to complete keeps doing.
->> + */
->> +#define VSMMU_CMDQ_BUDGET   256
->> +
->> +/* Queue Handling */
->> +#define Q_BASE(q)       ((q)->q_base & Q_BASE_ADDR_MASK)
->> +#define Q_CONS_ENT(q)   (Q_BASE(q) + Q_IDX(q, (q)->cons) * (q)->ent_size)
->> +#define Q_PROD_ENT(q)   (Q_BASE(q) + Q_IDX(q, (q)->prod) * (q)->ent_size)
->> +
->> +/* Helper Macros */
->> +#define smmu_cmd_get_command(x)     FIELD_GET(CMDQ_0_OP, x)
->> +
->>   /* virtual smmu queue */
->>   struct arm_vsmmu_queue {
->>       uint64_t    q_base; /* base register */
->> @@ -123,6 +174,84 @@ static inline bool smmu_get_evtq_enabled(struct virt_smmu *smmu)
->>       spin_unlock(&smmu->cr0_lock);
->>
->>       return enabled;
->> +};
->> +
->> +/* Queue manipulation functions */
->> +static bool queue_empty(struct arm_vsmmu_queue *q)
->> +{
->> +    return Q_IDX(q, q->prod) == Q_IDX(q, q->cons) &&
->> +           Q_WRP(q, q->prod) == Q_WRP(q, q->cons);
->> +}
->> +
->> +static void queue_inc_cons(struct arm_vsmmu_queue *q)
->> +{
->> +    uint32_t cons = (Q_WRP(q, q->cons) | Q_IDX(q, q->cons)) + 1;
->> +    q->cons = Q_OVF(q->cons) | Q_WRP(q, cons) | Q_IDX(q, cons);
->> +}
->> +
->> +static void dump_smmu_command(uint64_t *command)
->> +{
->> +    gprintk(XENLOG_ERR, "cmd 0x%02llx: %016"PRIx64" %016"PRIx64"\n",
->> +             smmu_cmd_get_command(command[0]), command[0], command[1]);
->> +}
->> +static int arm_vsmmu_handle_cmds(struct virt_smmu *smmu)
->> +{
->> +    struct arm_vsmmu_queue *q = &smmu->cmdq;
->> +    struct domain *d = smmu->d;
->> +    uint64_t command[CMDQ_ENT_DWORDS];
->> +    paddr_t addr;
->> +    unsigned int budget = VSMMU_CMDQ_BUDGET;
->> +    int ret = 0;
->> +
->> +    if ( !smmu_get_cmdq_enabled(smmu) )
->> +        return 0;
+>> diff --git a/tools/libs/light/libxl_arm.c b/tools/libs/light/libxl_arm.c
+>> index bbcc989284df..72b19d68af10 100644
+>> --- a/tools/libs/light/libxl_arm.c
+>> +++ b/tools/libs/light/libxl_arm.c
+>> @@ -86,8 +86,8 @@ int libxl__arch_domain_prepare_config(libxl__gc *gc,
+>>   {
+>>       uint32_t nr_spis = 0, cfg_nr_spis = d_config->b_info.arch_arm.nr_spis;
+>>       unsigned int i;
+>> -    uint32_t vuart_irq, virtio_irq = 0;
+>> -    bool vuart_enabled = false, virtio_enabled = false;
+>> +    uint32_t vuart_irq, virtio_irq = 0, vsmmu_irq = 0;
+>> +    bool vuart_enabled = false, virtio_enabled = false, vsmmu_enabled = false;
 > 
-> What if the guest fills the command queue before enabling it?
+> Could you add the new variable on a new line instead?
+> Having many variable defined on the same line is just hard to read, and
+> even more when some are initialized and not other.
 > 
-> Should we also call arm_vsmmu_handle_cmds() when CMDQEN
-> changes from 0 to 1?
+>>       uint64_t virtio_mmio_base = GUEST_VIRTIO_MMIO_BASE;
+>>       uint32_t virtio_mmio_irq = GUEST_VIRTIO_MMIO_SPI_FIRST;
+>>       int rc;
+>> @@ -97,11 +97,21 @@ int libxl__arch_domain_prepare_config(libxl__gc *gc,
+>>        * of SPI VIRQ for pl011.
+>>        */
+>>       if (d_config->b_info.arch_arm.vuart == LIBXL_VUART_TYPE_SBSA_UART) {
+>> -        nr_spis += (GUEST_VPL011_SPI - 32) + 1;
+>>           vuart_irq = GUEST_VPL011_SPI;
+>> +        nr_spis = max(nr_spis, vuart_irq - 32 + 1);
 > 
-> See Arm IHI 0070 G.b, section 6.3.9.3.
+> Why is this changed? The comment say to "increment" the number of SPI,
+> but with max() the value isn't increased anymore. The fact that
+> `nr_spis` is currently `0` is irrelevant.
 > 
 
-That's correct. I'll trigger arm_vsmmu_handle_cmds()
-when CMDQEN transitions from 0 to 1.
+This change is not necessary for the vIOMMU work, I'll revert it and 
+keep the original increment.
 
->> +
->> +    while ( !queue_empty(q) && budget-- )
->> +    {
->> +        int ret;
+>>           vuart_enabled = true;
+>>       }
+>>   
+>> +    /*
+>> +     * If smmuv3 viommu is enabled then increment the nr_spis to allow
+>> +     * allocation of SPI VIRQ for VSMMU.
+>> +     */
+>> +    if (d_config->b_info.arch_arm.viommu_type == LIBXL_VIOMMU_TYPE_SMMUV3) {
+>> +        vsmmu_irq = GUEST_VSMMU_SPI;
+>> +        nr_spis = max(nr_spis, vsmmu_irq - 32 + 1);
 > 
-> Could you please remove this declaration?
-> It shadows the outer ret and violates MISRA C Rule 5.3.
+> Here again, the code say `max()` the comment say `+=`.
+> 
+
+For this case, I will update the comment to reflect the used logic.
+
+>> +        vsmmu_enabled = true;
+>> +    }
+>> +
+>>       for (i = 0; i < d_config->num_disks; i++) {
+>>           libxl_device_disk *disk = &d_config->disks[i];
+>>   
+>> @@ -170,6 +180,11 @@ int libxl__arch_domain_prepare_config(libxl__gc *gc,
+>>               return ERROR_FAIL;
+>>           }
+>>   
+>> +        if (vsmmu_enabled && irq == vsmmu_irq) {
+>> +            LOG(ERROR, "Physical IRQ %u conflicting with vSMMUv3 SPI\n", irq);
+> 
+> No need for newline "\n" with `LOG()`.
+> 
+>> diff --git a/xen/arch/arm/dom0less-build.c b/xen/arch/arm/dom0less-build.c
+>> index 6bd705102f09..9e519ff3da94 100644
+>> --- a/xen/arch/arm/dom0less-build.c
+>> +++ b/xen/arch/arm/dom0less-build.c
+>> @@ -256,6 +257,22 @@ static int __init make_vsmmuv3_node(const struct kernel_info *kinfo)
+>>       if ( res )
+>>           return res;
+>>   
+>> +    res = fdt_property_string(fdt, "interrupt-names", "combined");
+>> +    if ( res )
+>> +        return res;
+>> +
+>> +    set_interrupt(intr, GUEST_VSMMU_SPI, 0xf, DT_IRQ_TYPE_LEVEL_HIGH);
+>> +
+>> +    res = fdt_property(kinfo->fdt, "interrupts",
+> 
+> There's `fdt` local variable that you can use instead of `kinfo->fdt`,
+> like every other call in the function.
 > 
 
 Will do, thanks.
 
->> +
->> +        addr = Q_CONS_ENT(q);
->> +        ret = access_guest_memory_by_gpa(d, addr, command,
->> +                                         sizeof(command), false);
->> +        if ( ret ) {
->> +            queue_inc_cons(q);
->> +            return ret;
->> +        }
->> +
->> +        switch ( smmu_cmd_get_command(command[0]) )
->> +        {
->> +        case CMDQ_OP_CFGI_STE:
->> +            break;
->> +        case CMDQ_OP_PREFETCH_CFG:
->> +        case CMDQ_OP_CFGI_CD:
-> 
-> I see that CD runtime updates are listed as unsupported
-> in the design document.
-> 
-> However, even with S1CDMax=0, the physical SMMU can cache
-> the CD.
-> 
-> What happens if the guest updates the CD without changing
-> its address, for example, when changing the ASID or TTBR?
-> 
-> In this case, the STE may stay unchanged and the guest
-> may only issue CMD_CFGI_CD followed by CMD_SYNC.
-> 
-> How do we invalidate the cached CD in this case?
-> 
-> See Arm IHI 0070 G.b, sections 4.3.3 and 4.3.7.
-> 
-
-You're right that even with S1CDMax = 0, the physical
-SMMU can cache the CD, and updates to the CD contents may
-not involve any changes to the STE.
-
-The current implementation does not propagate guest CFGI_CD
-commands to the physical SMMU, so such updates would not
-invalidate the cached CD. I'll need to address this by
-adding the corresponding CD invalidation handling in the physical
-SMMU driver path, including the required synchronization.
-
-> Best regards,
-> Mykola
-
 BR,
 Milan
-
 
