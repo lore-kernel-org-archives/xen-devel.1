@@ -2,45 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8344E606A333
-	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 13:33:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685D9606A31A
+	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 14:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k2mMOe+D
-Received: from list by lists.xenproject.org with outflank-mailman.1543060.1718735 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VzjBrwL9
+Received: from list by lists.xenproject.org with outflank-mailman.1543120.1718743 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfH1t-0004Uz-Ry; Sun, 20 Dec 2026 13:32:49 +0000
+	id 1xfI8M-0007BY-Ll; Sun, 20 Dec 2026 14:43:34 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543060.1718735; Sun, 20 Dec 2026 13:32:49 +0000
+Received: by outflank-mailman (output) from mailman id 1543120.1718743; Sun, 20 Dec 2026 14:43:34 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfH1t-0004Ur-OP; Sun, 20 Dec 2026 13:32:49 +0000
-Received: by outflank-mailman (input) for mailman id 1543060;
- Sun, 20 Dec 2026 13:32:48 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xfI8M-0007BQ-J4; Sun, 20 Dec 2026 14:43:34 +0000
+Received: by outflank-mailman (input) for mailman id 1543120;
+ Sun, 20 Dec 2026 14:43:33 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gabi.qs.mail@gmail.com>) id 1xfH1s-0004Ul-DD
- for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 13:32:48 +0000
+ (envelope-from <haseebashraf091@gmail.com>) id 1xfI8L-0007BK-8b
+ for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 14:43:33 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfH1r-002Uzc-MC
- for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 14:32:47 +0100
+ id 1xfI8K-00FGom-5t
+ for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 15:43:32 +0100
 Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b27d8c1-8faa-0a2a0a5109dd-0a2a4503e50c-34
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 14:32:47 +0100
-Received: from [209.85.221.54] (helo=mail-wr1-f54.google.com)
+ (envelope-from <haseebashraf091@gmail.com>)
+ id 6b27e973-2eae-0a2a0a5409dd-0a2a45038dc2-18
+ for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 15:43:32 +0100
+Received: from [209.85.128.48] (helo=mail-wm1-f48.google.com)
  by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b27d8ff-fae8-0a2a45030019-d155dd36b0d8-3
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 14:32:47 +0100
-Received: by mail-wr1-f54.google.com with SMTP id
- ffacd0b85a97d-491f34b4e0fso1664151f8f.2
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 05:32:47 -0800 (PST)
-Received: from localhost ([139.47.60.222]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1419f78sm10584180f8f.31.2026.12.20.05.32.45
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 20 Dec 2026 05:32:46 -0800 (PST)
+ (envelope-from <haseebashraf091@gmail.com>)
+ id 6b27e994-fae8-0a2a45030019-d1558030a4dc-3
+ for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 15:43:32 +0100
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bd882d75dcso17923665e9.0
+ for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 06:43:32 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([39.36.1.6]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bda3704aaasm216611365e9.1.2026.12.20.06.43.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Dec 2026 06:43:30 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,172 +49,255 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="In-Reply-To:References:Cc:To:From:Subject:Message-Id:Date:Content-Type:Content-Transfer-Encoding:Mime-Version"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797773567; x=1798378367; darn=lists.xenproject.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LE4Px/m5q20cIrArJPVZnKAIUHkHdsZzWfLWBj8+j28=;
-        b=k2mMOe+DjzyCWuLncEXu3VBCIlmUqunxNyxzc/GI6Br7Hx7V+2Cgo1f/lDsxXKPzjF
-         58gVUyhpFLrZCGFagWX/dUlkC/cNh04oo0GBTSRZozih+G0YA14qhg3rcTq07t7Mdz92
-         cjmXiVNmBT6Iijjh/agfCDop3GY0mFzGre5CBmCMhURG21j7OLNTDIQr0LzLiqr9eMBV
-         E/7K37hIprkEtu0/1l+cSRXwSMgc1VMvepxNTiY0K5RVYZOVOF7sdIPbSV1uvVNLpvOu
-         jNZS/LZNCqJs/gwUBwAunDZE6/NZGuIN5DjCCxS/OcvBH8czRgjb4PdJpfpejUDYgu8K
-         ZSng==
+        d=gmail.com; s=20260707; t=1797777811; x=1798382611; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EWv6OP5ZFR+4zhN0UhXvjnCmN6+rjIhdd9wx0wSZn0Y=;
+        b=VzjBrwL9yzsiBpJsTNsoupBqp1QUP2Jd0Kcs5XjJ9jhifjuG+8M2kukLVve+JaplBI
+         28Wp3YNRrMg2HcfNg02YrMebAYXDT83SD32IYO60GwXWbPqbjLaPvnOLwDvI5AJ+sd0N
+         3+8azPSAHgHwWcekkX9gDKNvW1y0RVbrp1jdU28Gpu3TOCvDpQIdEjmbjqouTj65FCRa
+         puhJr6wlv5BuKY4THPDhy8R3rtd+ZdDrF06fMhSvlUAsuIR7mg2bloAPDJDLJ9GpmUVx
+         wuE8yex8es8NoALGKhmQ5mEPdGzqfQ3xvq9FRXl5q2B09OtK/urrE4OJrj0K7DLtG71d
+         TlRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797773567; x=1798378367;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LE4Px/m5q20cIrArJPVZnKAIUHkHdsZzWfLWBj8+j28=;
-        b=uaPBpJdrcZrjZoXM1ZsCnZnWQM4S8jzavhD2ZbHJASCav7PAVhvwZnvjFmV0HNcx6p
-         o9fVYDN+Cy2uRD36stbbkI93cafY9vNdk3UWQhABzo0n0GoimYab2n2EiHSpIrzo0t8J
-         k9SWzPUO4m12cDrNIm9028rN84y4eN4cq2bc0h87EXjXzSE/r5eLEbt+pWMtVC0y3qln
-         9hy7sMIgWO5qdrVNblFf9h7N5sqBLiSaSbS+PVe5zKqy6+jg8KeFwux5Bj3svsYNCRPk
-         oQVlEsIqeNZ96pAzXEkgE472F+VCdTjt6Kw1vRqyJoYI9XC/mzBJTEJoPbEQFRwF9utU
-         0+5A==
-X-Forwarded-Encrypted: i=1; AL+hErFDokUbYwH/qgBAtctm1KkMsD8qSrwo6TElvx9przDI8lmxS+X+2DWTJThqQAiODhw7SxNsUoBUR6g=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uF+zKJBu6Qc5vTk5An3y2LseFT8rguKpkPtrRJnS8G970oSZUUs
-	Hdtz6UG7RNM04YK0LEaSgih4fDUJlc/hIRjfDV9j1Qdzr8MNAX4fo4ZC
-X-Gm-Gg: AZFdTZdNRzDw76zlOBZt6cquemuH4Hcf6Da0p6s01+IaTe4nopmQjXkjlVO0N7Akhf9
-	j7mzQbJXbmPnz4SXldKnhIRei/MMRzb4NY37uz1KBaqF/h4vv5edTKzwxxiqF4cjcPifCUxzE1U
-	0FBLOiPV69k3+Cs0zCSpS3u7zflJxSHRuiVc2O/9ON3POFuoYse2ihFk7K6xkICVtgivdpqs+tA
-	BUGmLy5ghV8H5pOeTimYWDAUGon/pLeNwVAx58hTf/9JnEXbtIv/2k3tcB0kbXsZ4noeakn01sJ
-	niImyFi2fOUOQyLiF2teY3e4m8qsNJP0dzQPT7VMNDRCZFsCzsg7w9rZF8i3adgHbJa2zpHQBFn
-	WHeimZ3aVrqi9MkGbuh2m53knjER+yDKJnVc0i6YaDxGdZfxd//DXZPnUFnLOhkK57SA9BCdguG
-	RdUCTWXTfn3ChTc+T7QbFujoP+JffLok96fMApOP9A34BGxZh4OApnX2MaH3mQJZ570oTCxRDUC
-	9ha7y5v0mWrCVbeSdTHYSUGWhns6M0bqDoO/Xwo8Ej5Bj67XBh3z1qz/Kv/Y7HraGpN8AxKdLMX
-	eqrdH19BhlqhYL045CLyJHZ3lv8SQp1VBkovmtb4awevGQlPO9flrCo3n+G9DatTsGiBg+5J
-X-Received: by 2002:adf:e002:0:20b0:4ed:ebf6:5d38 with SMTP id ffacd0b85a97d-4eedee80378mr5372800f8f.1.1797773566849;
-        Sun, 20 Dec 2026 05:32:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797777811; x=1798382611;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EWv6OP5ZFR+4zhN0UhXvjnCmN6+rjIhdd9wx0wSZn0Y=;
+        b=yL4HAFp/zbrenn61cgOqSb18w4+hV9clzapYb+rphBKI+5hUDM7mcgwL6K9SqZNkPN
+         m6y8G7AVZ5auWCJwZmMT3l/07s+ZtY3NemVsL7cKT5x14Tul4UErizFoZVhaDipioAs1
+         KKBj4lNXkmzhdOmWfL0HZrXZURppO5uZslMGt490mQ8n/JGECCLmGAN2pEbqIDxJo/cb
+         gVvKucWm+BI9c8o/jfxw55ApwDOShTusu104DTdCWkWhwwTXI3hTBO7zo1DmPV3WlXSq
+         kueBDekamvvVYQB3gkEteG0xiSLvTZmXzwM/HsZP986/V0ve7Jhl7QJv2VG/aNeG2xbs
+         ZUlA==
+X-Gm-Message-State: AB4q+uG9KIQl1f5yrpCb8bln1Wa28ER51fmmcFy2UC7dlGngw67fycFa
+	j5R2nCPiQfa1jTtM/VSNZIggvMRlOYdPwRmmwEZmMtZagRJ3RT5Tm4U9
+X-Gm-Gg: AZFdTZflbRz6PQ0gVyjNqwr+ebZ2TyYnmS5gRiQUPgi57cs7MggeaGWd4WwVJ0MnYsp
+	+y0p/q1rfMzfJIDAVmQwGiurH8LL3k0T7uvbqTh/tSZlE35fTIPS6fN5huQADo16AkVPOHNAFte
+	a7Aar0rAlXsYUjvHT+c3tj1MEc0JGZ3SxJAbWWJVABJKP/m9BjWPmKPyPBcK+o4ZF4jushhGpsQ
+	B2IfgtS2N8SxQcGkFDyZdPGBPZ3jJ2KCmyNmGzy5zRdV1vSkn5M+I6YCDQLPMDhdadYzE00faMX
+	/H5Cxjrr9/cmzfGpFkPIVIJcmIgiSp+qKsL/gO02rb899yzBfnEeVUhjKObrW0vBV45IgcqyvD1
+	46beb9vWoDJtJ/tquDpfJbamdFR03ULTeZ8eFpPDzfP4tXtdK5GN/6Hdh/BC+0B64ROp84JGtAi
+	YS/kF6IJh+2jFLQ8MW2Ia9WjT/iyDPGaKdL0uxO2FXNg7OxEBXzeVcBwhLXWcDsHcRghpr2FWL2
+	2KnCcxzzS6IfFZEqJjn/MkDx5ygOdLlvjD7xzUhOU4K47oCXzoS+POLteB01e6GSVgQkWzV6iMd
+	hq/WiqyrZQATbqNud272NGFwbrI3Nj/Q5f3p0K/xKhdWys2mfuimEvGqWEVOr0EM6hwGnY9nWcC
+	qKOacZFBl2X9+5C5RHw3gI2f2rmLTrV5MuR1p1IsFWA==
+X-Received: by 2002:a05:600c:34cc:b0:4bc:6f51:e8cd with SMTP id 5b1f17b1804b1-4bdb24eeea0mr72467145e9.1.1797777811275;
+        Sun, 20 Dec 2026 06:43:31 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: julien@xen.org,
+	jbeulich@aol.com
+Cc: xen-devel@lists.xenproject.org,
+	haseebashraf091@gmail.com,
+	haseeb.ashraf@siemens.com,
+	sstabellini@kernel.org,
+	bertrand.marquis@arm.com,
+	michal.orzel@amd.com,
+	Volodymyr_Babchuk@epam.com,
+	andrew.cooper3@citrix.com,
+	anthony.perard@vates.tech,
+	jbeulich@suse.com,
+	roger@xenproject.org,
+	oleksii.kurochko@gmail.com,
+	community.manager@xenproject.org,
+	dpsmith@apertussolutions.com
+Subject: [RFC PATCH] xen/xlate_mmu: unmap foreign pages with batched hypercalls
+Date: Sun, 20 Dec 2026 19:43:23 +0500
+Message-ID: <20261220144323.478851-1-haseebashraf091@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6432783d-0142-44cc-beca-e73b7dcb6e55@xen.org>
+References: <6432783d-0142-44cc-beca-e73b7dcb6e55@xen.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 20 Dec 2026 14:32:44 +0100
-Message-Id: <DNPLJI45I0MF.35J9Q4LVZVAHE@gmail.com>
-Subject: Re: [PATCH v3 2/2] xen/arm: p2m: split level 1 foreign superpages
- for preemption
-From: =?utf-8?q?Gabriel_Quint=C3=A1ns_Souto?= <gabi.qs.mail@gmail.com>
-To: "Julien Grall" <julien@xen.org>, =?utf-8?q?Gabriel_Quint=C3=A1ns_Souto?=
- <gabi.qs.mail@gmail.com>, <xen-devel@lists.xenproject.org>
-Cc: "Luca Fancellu" <luca.fancellu@arm.com>, "Stefano Stabellini"
- <sstabellini@kernel.org>, "Bertrand Marquis" <bertrand.marquis@arm.com>,
- "Michal Orzel" <michal.orzel@amd.com>, "Volodymyr Babchuk"
- <Volodymyr_Babchuk@epam.com>
-X-Mailer: aerc 0.22.1
-References: <20261219141625.29763-1-gabi.qs.mail@gmail.com>
- <20261219141625.29763-3-gabi.qs.mail@gmail.com>
- <38a5c85c-acbb-4ad6-997b-ebff3db091ff@xen.org>
- <DNP350AUKAHU.9LDAPM6YRNRR@gmail.com>
- <6bc2ace6-81c8-4fae-bb32-350f51c5ab6b@xen.org>
-In-Reply-To: <6bc2ace6-81c8-4fae-bb32-350f51c5ab6b@xen.org>
-X-purgate-ID: tlsNG-33051d/1797773567-750864E9-E3D1C15D/0/0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-33051d/1797777812-6E6CE4E9-20F2FE39/0/0
 X-purgate-type: clean
-X-purgate-size: 4087
-X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=no
-	autolearn_force=no version=4.0.1
+X-purgate-size: 6100
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun Dec 20, 2026 at 10:46 AM CET, Julien Grall wrote:
-> Hi Gabriel,
->
-> On 19/12/2026 23:07, Gabriel Quint=C3=A1ns Souto wrote:
->> On Sat Dec 19, 2026 at 10:08 PM CET, Julien Grall wrote:
->>> Hi Gabriel,
->>>
->>> On 19/12/2026 14:16, Gabriel Quint=C3=A1ns Souto wrote:
->>>> Static shared memory can create 1GB foreign mappings, as
->>>> p2m_set_entry() picks the mapping size based only on alignment.
->>>> p2m_put_page() doesn't have a put for level 1, so the references of
->>>> such a mapping are never dropped, the pages are never freed and
->>>> destroying the owner never completes.
->>>>
->>>> Putting the references of a 1GB block at once would take too long
->>>> without being able to preempt, since relinquish_p2m_mapping() can only
->>>> be preempted between entries. By changing the order to 2MB,
->>>> __p2m_set_entry() can split the superpage and therefore put 2MB
->>>> blocks, allowing the preemption check in relinquish_p2m_mapping() to
->>>> work properly. For that, the check also needs ">=3D" instead of ">".
->>>
->>> I saw Stefano point about keeping the TODO in p2m_put_page(). But I hav=
-e
->>> to admit, I don't understand why we don't need to handle the case where
->>> the mapping are dropped at runtime. Wouldn't this result to the same
->>> issue you describe in this commit message?
->>>
->>=20
->> It would, but it's a different path from the one fixed here. I agreed
->> to keep the TODO because I was planning to work on the other paths in
->> follow-up series, so that it could eventually be removed.
->
-> I am fine with that. It wasn't overly clear from the cover letter that=20
-> this will be left as a follow-up.
->
->>>> The split needs a page from the P2M pool, which may be exhausted when
->>>> the domain is destroyed. Reserve that page when the 1GB foreign mappin=
-g
->>>> is created, and give it back to the pool right before the split.
->>>
->>> I am also still not convinced that 1GiB static shared memory is useful.
->>> But if there is a desire from the other maintainers to keep it, then I
->>> am not keen with this approach.
->>>
->>=20
->> I gave my opinion on this a few weeks ago, but I understand your point.
->> I'm realising it's more complex to fix than it seemed at first, and it
->> needs a lot of rework, so in principle I'd go for dropping the 1GB
->> foreign mappings, as you originally suggested, unless someone sees a
->> reason to keep them.
->>=20
->>> AFAIK, you are able to destroy a dom0less domain but you can't reboot i=
-t
->>> (xl doesn't allow you to create static mappings). Are you planning to
->>> handle reboot? Even if we were going to support reboot, I am not sure
->>> how many people would use it. So to me , it feels like a waste of memor=
-y.
->>>
->>> Have you considered a version where you don't need to allocate memory?
->>> For instance, if we don't plan to handle runtime removal, we could stor=
-e
->>> the information about the 1GiB region we want to drop reference
->>> relinquish (right next to lowest_mapped_gfn) and how far we went throug=
-h it.
->>>
->
-> I will reply out-of-order.
->
->  > > Also,> the reserved page comes from the domain's own P2M pool, it's =
-not
->> additional memory.
->
-> The P2M pool is usually sized to the need of the domain by the user.=20
-> Currently, we don't need those extra pages so one may have configured=20
-> with just enough pages. With your proposal, it means the reserved pool=20
-> would need to increase.
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-Good point, I missed that.
+Unmapping a foreign mapping, for example a device model dropping an
+entry of its mapcache, removes the frames of the range one
+XENMEM_remove_from_physmap at a time. A 64 KiB mapping costs sixteen
+hypercalls and sixteen TLB invalidations in the hypervisor, which adds
+up when Xen itself runs on top of another hypervisor.
 
->
->  > I considered it, but this was the simplest option I saw at first.
->
-> I have prototyped a version with Google Gemini. From a first look it=20
-> doesn't look too bad. This is not tested:
->
-[...]
+Add the XENMEM_remove_from_physmap_batch interface, which removes
+several pages from the physical address space of a domain at once and
+reports a result per entry in errs[], and use it to remove the frames
+of the range, up to 128 per hypercall, 64 on 32-bit builds. As before,
+the result of the individual removals is ignored. The buffers are on the
+stack, and 64 entries keep them below the frame size limit of 32-bit
+builds.
 
-Thanks for the prototype. From a brief look, I think the idea is indeed
-better than what I proposed. Since neither of us is convinced that 1GB
-foreign mappings are worth keeping, I'll drop them in v4, unless someone
-has a use case for them. Should that happen, I'll go with your approach.
-I won't send it right away, in case anyone wants to comment.
+If the hypervisor does not implement the hypercall, which is remembered
+after the first -ENOSYS or -EOPNOTSUPP, or the batch fails, fall back to
+XENMEM_remove_from_physmap.
 
-Best regards,
-Gabriel
+Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+---
+Depends on the Xen patch "xen/memory: add XENMEM_remove_from_physmap_batch"
+(hypercall number 29), which is not merged yet. Based on v6.12.111.
+ drivers/xen/xlate_mmu.c        | 71 +++++++++++++++++++++++++++++++---
+ include/xen/interface/memory.h | 43 ++++++++++++++++++++
+ 2 files changed, 109 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/xen/xlate_mmu.c b/drivers/xen/xlate_mmu.c
+index f17c4c0..ddf45a7 100644
+--- a/drivers/xen/xlate_mmu.c
++++ b/drivers/xen/xlate_mmu.c
+@@ -171,19 +171,80 @@ int xen_xlate_remap_gfn_array(struct vm_area_struct *vma,
+ }
+ EXPORT_SYMBOL_GPL(xen_xlate_remap_gfn_array);
+ 
++/*
++ * Number of frames removed with one XENMEM_remove_from_physmap_batch. Xen
++ * processes 128 as one chunk. The buffers are on the stack: 32-bit builds use
++ * half of that, to stay below their frame size limit (1 KiB).
++ */
++#ifdef CONFIG_64BIT
++#define XEN_XLATE_UNMAP_BATCH	128
++#else
++#define XEN_XLATE_UNMAP_BATCH	64
++#endif
++
++/* Set once the hypervisor has told us it has no batch hypercall. */
++static bool xen_xlate_rm_batch_missing __read_mostly;
++
++struct unmap_batch {
++	unsigned int nr;
++	xen_pfn_t gpfns[XEN_XLATE_UNMAP_BATCH];
++	int errs[XEN_XLATE_UNMAP_BATCH];
++};
++
++static void unmap_batch_flush(struct unmap_batch *b)
++{
++	unsigned int i;
++
++	if (!b->nr)
++		return;
++
++	if (!READ_ONCE(xen_xlate_rm_batch_missing)) {
++		struct xen_remove_from_physmap_batch rb = {
++			.domid = DOMID_SELF,
++			.nr_gpfns = b->nr,
++		};
++		int rc;
++
++		set_xen_guest_handle(rb.gpfns, b->gpfns);
++		set_xen_guest_handle(rb.errs, b->errs);
++
++		/* As with single removals, the per entry results are ignored. */
++		rc = HYPERVISOR_memory_op(XENMEM_remove_from_physmap_batch, &rb);
++		if (!rc) {
++			b->nr = 0;
++			return;
++		}
++		if (rc == -ENOSYS || rc == -EOPNOTSUPP)
++			WRITE_ONCE(xen_xlate_rm_batch_missing, true);
++	}
++
++	/* No batching, or it failed: remove the frames one by one. */
++	for (i = 0; i < b->nr; i++) {
++		struct xen_remove_from_physmap xrp;
++
++		xrp.domid = DOMID_SELF;
++		xrp.gpfn = b->gpfns[i];
++		(void)HYPERVISOR_memory_op(XENMEM_remove_from_physmap, &xrp);
++	}
++	b->nr = 0;
++}
++
+ static void unmap_gfn(unsigned long gfn, void *data)
+ {
+-	struct xen_remove_from_physmap xrp;
++	struct unmap_batch *b = data;
+ 
+-	xrp.domid = DOMID_SELF;
+-	xrp.gpfn = gfn;
+-	(void)HYPERVISOR_memory_op(XENMEM_remove_from_physmap, &xrp);
++	b->gpfns[b->nr++] = gfn;
++	if (b->nr == XEN_XLATE_UNMAP_BATCH)
++		unmap_batch_flush(b);
+ }
+ 
+ int xen_xlate_unmap_gfn_range(struct vm_area_struct *vma,
+ 			      int nr, struct page **pages)
+ {
+-	xen_for_each_gfn(pages, nr, unmap_gfn, NULL);
++	struct unmap_batch b = { .nr = 0 };
++
++	xen_for_each_gfn(pages, nr, unmap_gfn, &b);
++	unmap_batch_flush(&b);
+ 
+ 	return 0;
+ }
+diff --git a/include/xen/interface/memory.h b/include/xen/interface/memory.h
+index 1a371a8..99f3b0a 100644
+--- a/include/xen/interface/memory.h
++++ b/include/xen/interface/memory.h
+@@ -259,6 +259,49 @@ struct xen_remove_from_physmap {
+ };
+ DEFINE_GUEST_HANDLE_STRUCT(xen_remove_from_physmap);
+ 
++/*
++ * A batched version of XENMEM_remove_from_physmap: remove several pages from
++ * the guest physical address space of a domain with a single hypercall.
++ * Each entry gets the result XENMEM_remove_from_physmap would have returned.
++ *
++ * The entries are processed in order, a chunk at a time. A chunk is processed
++ * with the p2m of the domain locked, so each entry removes the mapping that
++ * is present at its GPFN when the entry is processed. The interface carries
++ * GPFNs only, it does not check that a mapping is the one the caller saw
++ * earlier, and the chunks are not processed atomically with respect to other
++ * changes of the p2m.
++ *
++ * The return value is 0 if the list was processed, and then errs[] holds the
++ * per entry results, or a negative error. -EOPNOTSUPP is returned where the
++ * operation is not implemented, and callers can fall back to
++ * XENMEM_remove_from_physmap. A hypervisor that predates the operation
++ * returns -ENOSYS, so callers should handle both.
++ * Processing is not transactional: a negative return may follow completed
++ * removals, including a chunk whose result copy failed.
++ *
++ * arg == addr of xen_remove_from_physmap_batch_t.
++ */
++#define XENMEM_remove_from_physmap_batch 29
++struct xen_remove_from_physmap_batch {
++    /* IN */
++    /* Which domain to change the mapping for. */
++    domid_t domid;
++
++    /* Number of entries in gpfns[] and errs[]. */
++    uint16_t nr_gpfns;
++
++    /* Must be zero. */
++    uint32_t pad;
++
++    /* GPFNs of the current mappings of the pages. */
++    GUEST_HANDLE(xen_pfn_t) gpfns;
++
++    /* OUT */
++    /* Per entry error code, 0 on success. */
++    GUEST_HANDLE(int) errs;
++};
++DEFINE_GUEST_HANDLE_STRUCT(xen_remove_from_physmap_batch);
++
+ /*
+  * Get the pages for a particular guest resource, so that they can be
+  * mapped directly by a tools domain.
+-- 
+2.43.0
+
 
