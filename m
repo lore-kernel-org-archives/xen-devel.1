@@ -2,50 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FA7606A31A
-	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:30:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B32606A31A
+	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:32:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N2UtRlmD
-Received: from list by lists.xenproject.org with outflank-mailman.1543491.1718915 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=qZtWefPV
+Received: from list by lists.xenproject.org with outflank-mailman.1543500.1718923 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfQMK-0002xO-OR; Sun, 20 Dec 2026 23:30:32 +0000
+	id 1xfQOF-0003TI-66; Sun, 20 Dec 2026 23:32:31 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543491.1718915; Sun, 20 Dec 2026 23:30:32 +0000
+Received: by outflank-mailman (output) from mailman id 1543500.1718923; Sun, 20 Dec 2026 23:32:31 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfQMK-0002xH-Le; Sun, 20 Dec 2026 23:30:32 +0000
-Received: by outflank-mailman (input) for mailman id 1543491;
- Sun, 20 Dec 2026 23:30:31 +0000
+	id 1xfQOF-0003TB-3E; Sun, 20 Dec 2026 23:32:31 +0000
+Received: by outflank-mailman (input) for mailman id 1543500;
+ Sun, 20 Dec 2026 23:32:30 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <mst@redhat.com>) id 1xfQMJ-0002ws-DM
- for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 23:30:31 +0000
+ (envelope-from <milan_djokic@epam.com>) id 1xfQOE-0003T5-AA
+ for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 23:32:30 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfQMH-00G7sH-FQ
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 00:30:29 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xfQOD-00G87B-NT
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 00:32:29 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <mst@redhat.com>)
- id 6b2864bc-bab6-0a2a0a5309dd-0a2a4504d53a-34
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 00:30:29 +0100
-Received: from [170.10.129.124] (helo=us-smtp-delivery-124.mimecast.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <mst@redhat.com>)
- id 6b286513-b57f-0a2a45040019-aa0a817c8559-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 00:30:28 +0100
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-57-MvSbzd7sM2WaSVQuCBN5eg-1; Sun, 20 Dec 2026 23:30:26 +0000
-Received: by mail-wm1-f70.google.com with SMTP id
- 5b1f17b1804b1-4bd82aa052aso32276685e9.3
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 15:30:25 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda84c0980sm85777955e9.1.2026.12.20.15.30.19
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 15:30:23 -0800 (PST)
+ (envelope-from <milan_djokic@epam.com>)
+ id 6b28656e-bab6-0a2a0a5309dd-0a2a4508930e-28
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 00:32:29 +0100
+Received: from [52.101.66.72]
+ (helo=DUZPR83CU001.outbound.protection.outlook.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <milan_djokic@epam.com>)
+ id 6b28658d-f659-0a2a45080019-34654248b260-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 00:32:29 +0100
+Received: from AS2PR03MB9587.eurprd03.prod.outlook.com (2603:10a6:20b:595::7)
+ by DU0PR03MB8912.eurprd03.prod.outlook.com with HTTP via P2P;
+ Sun, 20 Dec 2026 23:32:27 +0000
+Received: from AS2PR03MB9587.eurprd03.prod.outlook.com
+ ([fe80::daa7:3b97:acb3:67d5]) by AS2PR03MB9587.eurprd03.prod.outlook.com
+ ([fe80::daa7:3b97:acb3:67d5%6]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
+ 23:32:27 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,139 +50,238 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mimecast20190719 header.d=redhat.com header.i="@redhat.com" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797809427;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
-	b=N2UtRlmDo/r/DJThtwvcazExFE2CodI/jHGuW6K796hZHZM8ZM6d4KtaD7iuX0HFNQ08Gc
-	wFYQJqfDmuUSZYPb9rlcgzOhp5EFJGkraviSX8Ks6+Uil29Tuhm4KNRhwDViur806JxwXp
-	AKD+G0Q3+ZvaQpSpQzk49kd78jxGNao=
-X-MC-Unique: MvSbzd7sM2WaSVQuCBN5eg-1
-X-Mimecast-MFC-AGG-ID: MvSbzd7sM2WaSVQuCBN5eg_1797809425
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797809425; x=1798414225;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TheawdI4Ur8G7Sy9Ds6dfoyxfNyk6uaKdGIobCFHxfc=;
-        b=WbT5VpcrzniuYWJKd/pNrr2AwqXgtwKeUOszzHv+rqgk40eD7ITmdsG8SGMePacIOv
-         tUi1/ZCBSNGsZQRTss4xDujpD0IR+VejWh2O3X84ll+2sBCMjj2qMQ6r007ZtiNJO7Wf
-         Gu8SN8SOkXezFzinH3ffyLuNVZc1KnWHVw3quMjyL2ZDLSdILMZFUPkfbelqg4YievAg
-         SEqpJPc6x9phLhxSiQqnQOq84UDhksoCMUBdlspMOlccag+9mKOha76ErHUjB1be75tO
-         G374u6AK/RbcA6heTyNVtSj8pLS0vIk7gPx087wdmIF0nqQzuwhMaLyHMOdk0e7Ut83s
-         w/SA==
-X-Forwarded-Encrypted: i=1; AL+hErEqpTlUbyHaWS9FE/mu13gyh/EkNCkRJxGgp3M7TtD0UJ2JmQcDnQYntvEUR3QrJtc9Vetn5ffwSBM=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uG0r7v3eNqEr66+1s7iTVWTF2GMub8GZoeVWujGJucdg+sc0MeJ
-	8XTVuaemq1PhLRN39AqE9ITaDD9dUiepGlYb+6AGtc4oEO5EBfNEXGM2fySSdyUffcRSLylz5Hd
-	P5ij67TsyKIebAlAqHtnZr67UwfhH1hnK93UzeYTe4W/3Ng3RYVj7/b77wC/vmW18VWtk
-X-Gm-Gg: AZFdTZfbrTMA+QZW38gMGrehrexKiW6U5T04IqxRXXP/uj7KCrIOeZSHNAMpd15/YMH
-	63tzcPjjuS8FGYJKVSEIS0BtxGFdXD/S/xsJieyqcdpWD43OhTnmYrxitETxEwojltvsLee08e+
-	MYAuChjTWWxdYiL9d6w+HX0ZWFo1o4Vn0ONMwFzl9ZRuqjMay/G8Ix9Nl0N9NriG+FSHsgNWOlf
-	C2xA0NCE9eWfDw90tsDrwBruSrIqjG3RElGrUavoEyIihdq5+R0pmO7ehjcCueUYakH4oXvJpdq
-	Y3l908fP3H0Uw6c5McYgIu7p0PmPjuHRMTJRuR0QM+Mm0ceUxbIKcJIn8MFHKfrWRXXMpR/uQjH
-	YAM2cj4SzWWrzBoAa1HV+VW+q2XHSJbzlZFfs8Z3EzJjttv4w8dA8nw==
-X-Received: by 2002:a05:600c:4e09:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdc227e212mr23281805e9.10.1797809424802;
-        Sun, 20 Dec 2026 15:30:24 -0800 (PST)
-X-Received: by 2002:a05:600c:4e09:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdc227e212mr23281405e9.10.1797809424301;
-        Sun, 20 Dec 2026 15:30:24 -0800 (PST)
-Date: Sun, 20 Dec 2026 18:30:17 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
-	brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
-	alison.schofield@intel.com, iweiny@kernel.org, jasowangio@gmail.com,
-	eperezma@redhat.com, xuanzhuo@linux.alibaba.com, jgross@suse.com,
-	sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
-	baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
-	robin.murphy@arm.com, u.kleine-koenig@baylibre.com,
-	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev,
-	kvm@vger.kernel.org, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, xen-devel@lists.xenproject.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 06/10] vdpa: Allow untainted use of driver_override
-Message-ID: <20261220182928-mutt-send-email-mst@kernel.org>
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <20261220231616.2142382-7-dakr@kernel.org>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=moouiIumnQHdCLnClK21XhhLYZjA/E7Oj0b4D3xp33LUuL/F1O4N+qlfH5JWO34By64ORlcwAyWoVNYQfStEIwTiQ4spvbA5YPyViEZG5G/dHD8NWB1q6yo08xgJt93+YZvFq2WV1KzWf+16Y+JfBO7IruB53fkBozzZcK90Zxioz3T1QiFJej45vk07741LXQAd6zqIn6CYCd+Bk/qZ2da0nsd6owuoKYj9YXkB7v4+UxdQeRxdxOHUL5Fojn5nw0JHeN81sKy0OWqHHN8hKNMVMKpW3YMPm39N9pYh/uXde5RN5ieqLe+WeRmJ+ixk2qENAYN7++8G79XNZtyYow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sJiyKRPcDWfFfArrdozAeeNLPTxbs+JSWM2mbNWfViI=;
+ b=Lj1AcxDJA4DPanmB9cYK9nZcKYRjW9IfXVfjdIymu4fOkqLFhieliRfBeZlSNsmb2By0BxeLBiIavWo5v0RwUweZwNpVS4mqNQtQ5z44Z78W0wP6CJpntXZRxvP1EqfqeeFz1Vl3rTtL3311e+Xunc66psruwhPbv4c+YyU0pp3NIjDhYI0j1fiWhz2ENQJOpxXpGlcNAnbqZPzyBYBaEB5QIh/tk4SdFa/Lx8yNhd9AWhMN6wlH/DuSCk/fX4W82jcPkj2iGwN2spnoDV5jTTY3pP7sBsGx5nFBNJPhwzYNwQMuPqlv7LnEVv1ZJyF8KdOk64l1ueiu35gQa2W2Bg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
+ dkim=pass header.d=epam.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sJiyKRPcDWfFfArrdozAeeNLPTxbs+JSWM2mbNWfViI=;
+ b=qZtWefPVWMgnZ6Q6XHhzSFhHstg3FXpBwWXMEC3IYMGU7OrJUVlFHQkdRRZyilmCT2+xijQlK9xVREZCWap0l0KNJdxCpOziFsWvgTY9JxTY39p7lRRp9wKd1muCEx4vjvT89qMJwRTFbB7EBGTqOdDs512IhKCqLhYf2Ef2xmSvA6NroNBF7qEbi7/jQbqFVc7qv8R1ZQZYIVq74xSrOBpDyWaOmoiAtWOZPNvQgthZtN7uM1fKTYnX+dianxo5z90rZzipKrds0j2EHuXuKbMJgjtr0igkeTcUKMzE9jecuHuMUIaUitMNBVpk5VBjDWrNF1O7SnpVfryJ2BlGuA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=epam.com;
+Message-ID: <de6da68e-1d00-408e-95b8-8e9ac72b9503@epam.com>
+Date: Mon, 21 Dec 2026 00:32:25 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 18/22] libxl/arm: vIOMMU: Modify the partial device
+ tree for iommus
+To: Anthony PERARD <anthony.perard@vates.tech>
+Cc: xen-devel@lists.xenproject.org, Rahul Singh <rahul.singh@arm.com>,
+ Juergen Gross <jgross@suse.com>, Luca Fancellu <luca.fancellu@arm.com>
+References: <cover.1793726692.git.milan_djokic@epam.com>
+ <41dd6cb889d346b8c922a6cc4fee8ce69f58280c.1793726692.git.milan_djokic@epam.com>
+ <1796206983.8631fc262581453bbf619ec5b2062170.1a236477761000637a@vates.tech>
+Content-Language: en-US
+From: Milan Djokic <milan_djokic@epam.com>
+In-Reply-To: <1796206983.8631fc262581453bbf619ec5b2062170.1a236477761000637a@vates.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: VI0P189CA0027.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:800:29b::16) To AS2PR03MB9587.eurprd03.prod.outlook.com
+ (2603:10a6:20b:595::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261220231616.2142382-7-dakr@kernel.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: BtIM0BPr8zhS2_Kt9weva5ncYtjeBTBeLmrDkFloDSk_1797809425
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-purgate-ID: tlsNG-ebf023/1797809429-53CC7B50-AB906881/35/111497
+X-MS-TrafficTypeDiagnostic: AS2PR03MB9587:EE_|DU0PR03MB8912:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: c0d49ba3-69b3-4623-ab8e-e4f1ae8ce7c7
+request-id: c8243ce6-9f0c-40d9-ac89-08df5ef181ed
+X-MS-Office365-Filtering-Correlation-Id: c8243ce6-9f0c-40d9-ac89-08df5ef181ed
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261026121527099003|261021121427099003|261026140227099003|261009223027099003|6133799003|4143699003|56012099006|5023799004|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	RRjf73vrDi4W1arbf6/IoLxBQAvBJ6k479AnoKUkaKGa9RjrZD7OgglH+vZHL90gQsG+4Yu+m/46cGRc8dFacskNQY9REF5DF4mx8CNngFgCwIRTvbbH/dSd8ED1Jg4DkYxqL6xgdblQ7CL0ioumLjm1u/KR/hnKE7kTht+cs8Ng+pYuJgVWuKpCEvlNt3HcvXDgK+RY/ztZbD0viR45QgJ/SHA1ri2DA/sOqfU2tj/0dRFkfY2YerAnuYKg4PrIdwwW5WWh+64Fp++cchvPeq/h98zzAu77kjxCwkA4+QE4RW08sJXDUqFGtC+VuXKkD+l6yJZm97/a4pqxpfNlB/8wsjgtwggG5aaqf95rn6z4i9IAVTR1pt1vwJlbr09ze6xmMotBsbIn0IrfwbPDJ2h82v5sd12V8lo8xmYtUdMmF8OOjaLf446siXWFgloE/6kJfx0Nxao0ee/KGN19RHhDPzw04KU7ZhCPkaIn/2972g0bJHniPdhc0aERLnvVer3l1qzk7I10SBnUPHDR8A8Ierxc/bt9UNnjCX9wR8T56geJB5rDgbuW86y+4MqbCtUrj9IjlAZLc404I9xZGgROWWazLLdE2+T0cfCtapLaf6ot/bkTiptPOb68PTy3XBx+H1YcPMeGpIdea183S5WV3tyEJxp8SXhQeko0FUM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261009223027099003)(6133799003)(4143699003)(56012099006)(5023799004)(11063799006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Vzc3MDRmNWYyNEhxeW5kMlducmVQVzdkWVQ4Nm5PUmU5VWhoZWhkRXNXRzhL?=
+ =?utf-8?B?ZmZKelB6WVVaMTV1dUJ5YUp5LzV1MDg1Z0R5Q3lzczdEazVvVUtRMlVML0V0?=
+ =?utf-8?B?eU1kREhlU3lkU3YwMEcyYzFTRGhjdzhOa1p2TzZXRFpyakx6aXpFdmZCUnpD?=
+ =?utf-8?B?T0EyWHJtSGZiTjV4eVlmQ3BWMlFoK2JGSGVuNDhGeldoQThnSWJXL2NyaVg3?=
+ =?utf-8?B?S3JKcTFYSFJsWmdtbG5Ebk5nL3BSdXl4SEJkcTNvd3dSRlppYXo2Rm1UVHRZ?=
+ =?utf-8?B?M2FLaXhKSTcwQ3N5R0FtSDlSY29BTXhwU2NDWWhBSG9oeVgwV0s1cHpwYlVL?=
+ =?utf-8?B?WG1zSDF4ZUNhdmNCWDFLUi9NenJiQnhOMlc1bjVRRXpJT21Rd21PSWNWeVhG?=
+ =?utf-8?B?U2F3UXJpY3dzNVgzUHU1VWt0bVhZNXJQZnU4KzA5dVpBSFF2SkQ4bUZ6QmhI?=
+ =?utf-8?B?eDJGYXNMbmhCL3Jzc2psWkwyS0VmNjRvLzAvS1VDRnczTTdPSDE2VEdFOTVZ?=
+ =?utf-8?B?aVRzVnJ6THNFSVNDYitkT1hIZUVhZE5CVks5UXVGY1hFeE5ORnJVR2k5a1ZJ?=
+ =?utf-8?B?R3VxcEVFdVlIeVV1by9BZ2h5STBsQ1plOE5yRkpBMSt6eVgwQmxoRENxSGhO?=
+ =?utf-8?B?VHpHZkZxRml6QjlXU3RXd2hYMVRBbW9OM25JSXpqUGIrVDJCU2hLZzlFSVhu?=
+ =?utf-8?B?QXJrTlB6d052aURuUUJ3T1dCYUwyM2k0c3V5ZVBGZGFsMS9xcGo3UWlSb0pa?=
+ =?utf-8?B?TU9HZ1hZdkNJNVJNbGxYTWJ5TE5hUndFYU9ScEI0enFtUUFMK2M5aTczK1Ux?=
+ =?utf-8?B?S09NL0Q4K0UrZ0gxWDkvQWRpL1ZmWU1CaTBoY3VEWElaTDRiWmZVTGM4WmN6?=
+ =?utf-8?B?SGFkL2ZvR0J0YjlWcmJtdzRvU3JITy9HbnRGQXQ5ZlcxUWZNdm9ERlJNZVFT?=
+ =?utf-8?B?MWVpNzJTaEdLZmdCOVRXTTRkZFB0Z1UyUklKZ3ZwVGFZR1VKWUlNSGJkbFdR?=
+ =?utf-8?B?d0R6VlRDY0VsaTNFRy9MbDNHMTU4Z0prZ0VlTWJmaE9RMy9NUWVPM1RjK2kz?=
+ =?utf-8?B?WkowMnhvU1B3NmlycEtEWDFqbjJtMEoxa1lEbENuUGMwa1lvbnc4R0hlRHRM?=
+ =?utf-8?B?TWV1ZkdlczU0NnZmZGN0ZG9lUDdxNGJUbFc1am1UTEF2c0ExTytpa0J1TjNW?=
+ =?utf-8?B?OWdKcVFBajY0TUJ4WVlpbUw3bnhxbUF5OWhsbi9wZzJNeVc4ZGxUbXl5MmMw?=
+ =?utf-8?B?RzBIRFFYUVJCMHFETnhaejB6S25ITTFGUHphdGw1aEU1UlU3Q1cycFA3KzJR?=
+ =?utf-8?B?cnZHODdsQnZONXh6NnA1Y0RQWEFCdmpTTUxZS0NhMXJJZFRvc2NEK0UxMm1t?=
+ =?utf-8?B?ZkE5ZnBhZjRLZU1YVmJ3Rnp5bW1ZY0QwaVBKbkRzVDdHMWdxcUUwbVJBVFph?=
+ =?utf-8?B?N2JEdGFKNFJKb2lJZjNiNEVQbXFBaXBHWWlQY1RKZzI1VzJWU3BPYytwRmZL?=
+ =?utf-8?B?bjl3d2Vhd0NVc3hKaUVkeGNMblhURkkxeUlGNk1qVFB4amJVcTdIK3lDQWFz?=
+ =?utf-8?B?czRjVm4yWWVQc3NXWmdnQ2RsOFpVM1V5V0t3cGVSZFYrTkowMlJiZG1iY1pG?=
+ =?utf-8?B?NXFvR0xzcHNPMzlZZmgxWFdoaXhZclpVNzRQM0t1cDE0MFFxV2JpbEZnNzJo?=
+ =?utf-8?B?cUxRYllvV1JmMDVuTVZFUS96T051UVM5L2htb20vN0tydzk2bWlwMlNEZkdD?=
+ =?utf-8?B?eXF2MExSTzBJQXVEcm1oaXo5VHN3QTBwdjhqNHoyZFhJV21lZk1tc1Q5dnR5?=
+ =?utf-8?B?VitjSUVnSUZaSDZvUWsvMnV5TWkvK1ppK3Y3Z3FHWC9uUlRMLzN3ZWhVa1ND?=
+ =?utf-8?B?ZTgxeldZY3NYQ3pPZis5SmZjenZhbkFYVGhKUVIrYWZBNVY0RWl4Z0QrVVFK?=
+ =?utf-8?B?T1lYczdvbVNobXJmQUp6cnVSSFdra2N6aHprUmVWQ2NpbU9LZmJ1b3lmMkd6?=
+ =?utf-8?B?MzRxUTJZNjE4MENEaTVFM1pIY1FUSldlc0h1SzBWMnRQK3A4TUNSdGFYUzFE?=
+ =?utf-8?B?NzNxOVl4WUQ3SzFnMkM3N2FpSFZqbnlqdjFkL29QOUF4ZVBCNTA1cUZLRW9X?=
+ =?utf-8?B?UHc2dVJCeFpZRjVLZDBTNjlTT0FZSU9mOVJKQWJRNHEvVEg5cDlETGczUmpl?=
+ =?utf-8?B?VWx0K2wxK1loWEF1MERzYVlvOExvaEVTNmt2djcyWnQzUXJNTE1Da1V0Ym1N?=
+ =?utf-8?B?dUx2UWhWZHB5cXhWSE9WZXM3ckV1YTNZUDB2MXNiWWRjYTY3Q1JHUm9zb0Zk?=
+ =?utf-8?B?d1QvK1NwZU9RSnQ5OWx6UHFuUzYxODdwTWtjcFRyeEhSNGtMeWlIUT09?=
+X-OriginatorOrg: epam.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c8243ce6-9f0c-40d9-ac89-08df5ef181ed
+X-MS-Exchange-CrossTenant-AuthSource: AS2PR03MB9587.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 23:32:27.1100
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vMbVe8XBl5x37u3nGJwUhl3akJOvaxAF/Xp2xqjju0p9YMoFKXHEaFtQnFsRlP+voCR/qcQIajKTpdeE94YDAg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR03MB8912
+X-purgate-ID: tlsNG-c1860d/1797809549-D4D7087B-C73BA401/0/0
 X-purgate-type: clean
-X-purgate-size: 1965
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-purgate-size: 4148
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 12:15:50AM +0100, Danilo Krummrich wrote:
-> Commit 539fec78edb4 ("vdpa: add driver_override support") added
-> driver_override so userspace can choose which vDPA driver binds to a
-> device. Without an override, vdpa_dev_match() matches all vDPA drivers
-> and the first one to probe successfully binds.
+Hi Anthony,
+
+On 12/2/26 11:22, Anthony PERARD wrote:
+> Hi Milan,
 > 
-> Neither vhost_vdpa nor virtio_vdpa opted in, so the driver core now
-> rejects matches via driver_override for both drivers by default.
+>> To configure IOMMU in guest for passthrough devices, user will need to
+>> copy the unmodified "iommus" property from host device tree to partial
+>> device tree. To enable the dom0 linux kernel to configure the IOMMU
+>> correctly replace the phandle in partial device tree with virtual
+>> IOMMU phandle when "iommus" property is set.
+>>
+>> Signed-off-by: Rahul Singh <rahul.singh@arm.com>
+>> Singed-off-by: Milan Djokic <milan_djokic@epam.com>
 > 
-> Set .support_driver_override for both drivers to restore explicit driver
-> selection.
+> A misspelled tag ;-)
 > 
-> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
+I'll fix it, thanks for noticing.
 
-But can actually limit what is the override?
-
-Because the reason we have these is just so people
-can bind virtio-vdpa as an option.
-
-It is not an arbitrary driver.
-
-> ---
->  drivers/vhost/vdpa.c         | 1 +
->  drivers/virtio/virtio_vdpa.c | 1 +
->  2 files changed, 2 insertions(+)
+>> Reviewed-by: Luca Fancellu <luca.fancellu@arm.com>
+>>
+>> diff --git a/tools/libs/light/libxl_arm.c b/tools/libs/light/libxl_arm.c
+>> index 72b19d68af10..0dc3789d08ea 100644
+>> --- a/tools/libs/light/libxl_arm.c
+>> +++ b/tools/libs/light/libxl_arm.c
+>> @@ -1342,6 +1342,41 @@ static int copy_partial_fdt(libxl__gc *gc, void *fdt, void *pfdt)
+>>       return 0;
+>>   }
+>>   
+>> +static int modify_partial_fdt(libxl__gc *gc, void *pfdt)
+>> +{
+>> +    int nodeoff, proplen, i, r;
+>> +    const fdt32_t *prop;
+>> +    fdt32_t *prop_c;
+>> +
+>> +    nodeoff = fdt_path_offset(pfdt, "/passthrough");
+>> +    if (nodeoff < 0)
+>> +        return nodeoff;
+>> +
+>> +    for (nodeoff = fdt_first_subnode(pfdt, nodeoff);
+>> +         nodeoff >= 0;
+>> +         nodeoff = fdt_next_subnode(pfdt, nodeoff)) {
+>> +
+>> +        prop = fdt_getprop(pfdt, nodeoff, "iommus", &proplen);
+>> +        if (!prop)
+>> +            continue;
+>> +
+>> +        prop_c = libxl__zalloc(gc, proplen);
+>> +
+>> +        for (i = 0; i < proplen / 8; ++i) {
 > 
-> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-> index c912ac40ca37..44efe17b297e 100644
-> --- a/drivers/vhost/vdpa.c
-> +++ b/drivers/vhost/vdpa.c
-> @@ -1761,6 +1761,7 @@ static void vhost_vdpa_remove(struct vdpa_device *vdpa)
->  static struct vdpa_driver vhost_vdpa_driver = {
->  	.driver = {
->  		.name	= "vhost_vdpa",
-> +		.support_driver_override = true,
->  	},
->  	.probe	= vhost_vdpa_probe,
->  	.remove	= vhost_vdpa_remove,
-> diff --git a/drivers/virtio/virtio_vdpa.c b/drivers/virtio/virtio_vdpa.c
-> index f9559b6b2e0b..47b745ff2a49 100644
-> --- a/drivers/virtio/virtio_vdpa.c
-> +++ b/drivers/virtio/virtio_vdpa.c
-> @@ -534,6 +534,7 @@ static void virtio_vdpa_remove(struct vdpa_device *vdpa)
->  static struct vdpa_driver virtio_vdpa_driver = {
->  	.driver = {
->  		.name	= "virtio_vdpa",
-> +		.support_driver_override = true,
->  	},
->  	.probe	= virtio_vdpa_probe,
->  	.remove = virtio_vdpa_remove,
-> -- 
-> 2.56.1
+> What happen if `proplen` isn't divisible by 8? Especially as `proplen`
+> is used as is in the `fdt_setprop` call below.
+> 
 
+My understanding is that, for the IOMMU device configuration,
+each `iommus` entry consists of a phandle and a Stream ID, making
+each entry 8 bytes. Therefore, the property length must be divisible
+by 8 to contain only complete entries.
+A property with a length that does not meet this requirement would
+be invalid in this case. The best we can do is explicitly check for
+this and return an error (e.g. "Invalid iommus property") rather
+than silently processing a malformed property.
+
+>> +            prop_c[i * 2] = cpu_to_fdt32(GUEST_PHANDLE_VSMMUV3);
+>> +            prop_c[i * 2 + 1] = prop[i * 2 + 1];
+>> +        }
+>> +
+>> +        r = fdt_setprop(pfdt, nodeoff, "iommus", prop_c, proplen);
+>> +        if (r) {
+>> +            LOG(ERROR, "Can't set the iommus property in partial FDT");
+>> +            return r;
+>> +        }
+>> +    }
+>> +
+>> +    return 0;
+>> +}
+>> +
+>>   #else
+>>   
+>>   static int check_partial_fdt(libxl__gc *gc, void *fdt, size_t size)
+>> @@ -1360,6 +1395,13 @@ static int copy_partial_fdt(libxl__gc *gc, void *fdt, void *pfdt)
+>>       return -FDT_ERR_INTERNAL;
+>>   }
+>>   
+>> +static int modify_partial_fdt(libxl__gc *gc, void *pfdt)
+>> +{
+>> +    LOG(ERROR, "partial device tree not supported");
+>> +
+>> +    return ERROR_FAIL;
+> 
+> That's a libxl error code, not an FDT_* one. You could return
+> -FDT_ERR_INTERNAL like copy_partial_fdt() instead.
+> 
+
+I'll update this to return FDT error code.
+
+>> +}
+>> +
+>>   #endif /* ENABLE_PARTIAL_DEVICE_TREE */
+>>   
+>>   #define FDT_MAX_SIZE (1<<20)
+>> @@ -1482,8 +1524,11 @@ static int libxl__prepare_dtb(libxl__gc *gc, libxl_domain_config *d_config,
+>>           if (d_config->num_pcidevs)
+>>               FDT( make_vpci_node(gc, fdt, ainfo, dom) );
+>>   
+>> -        if (info->arch_arm.viommu_type == LIBXL_VIOMMU_TYPE_SMMUV3)
+>> +        if (info->arch_arm.viommu_type == LIBXL_VIOMMU_TYPE_SMMUV3) {
+>>               FDT( make_vsmmuv3_node(gc, fdt, ainfo, dom) );
+>> +            if (pfdt)
+>> +                FDT( modify_partial_fdt(gc, pfdt) );
+> 
+> What happens if you call this function repeatedly? Wouldn't it be better
+> to call it once before the "next_resize" loop?
+> 
+Good point. Since pfdt is modified in place, I'll move the call before 
+the resize loop to avoid processing it multiple times.
+
+BR,
+Milan
 
