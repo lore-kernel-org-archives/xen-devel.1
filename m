@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8071606A31A
-	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A266F606A31A
+	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 23:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6OxQIJ5
-Received: from list by lists.xenproject.org with outflank-mailman.1543442.1718853 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC7ahzHz
+Received: from list by lists.xenproject.org with outflank-mailman.1543450.1718860 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfQ9C-0004Pz-9V; Sun, 20 Dec 2026 23:16:58 +0000
+	id 1xfQ9J-0004tG-F2; Sun, 20 Dec 2026 23:17:05 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543442.1718853; Sun, 20 Dec 2026 23:16:58 +0000
+Received: by outflank-mailman (output) from mailman id 1543450.1718860; Sun, 20 Dec 2026 23:17:05 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfQ9C-0004Oy-3Y; Sun, 20 Dec 2026 23:16:58 +0000
-Received: by outflank-mailman (input) for mailman id 1543442;
- Sun, 20 Dec 2026 23:16:56 +0000
+	id 1xfQ9J-0004t0-Bz; Sun, 20 Dec 2026 23:17:05 +0000
+Received: by outflank-mailman (input) for mailman id 1543450;
+ Sun, 20 Dec 2026 23:17:03 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <dakr@kernel.org>) id 1xfQ9A-0004JA-EK
- for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 23:16:56 +0000
+ (envelope-from <dakr@kernel.org>) id 1xfQ9H-0004on-Os
+ for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 23:17:03 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfQ99-00Aj2M-QJ
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 00:16:55 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xfQ9H-00G6OL-4b
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 00:17:03 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <dakr@kernel.org>)
- id 6b2861e0-8faa-0a2a0a5109dd-0a2a450aa4d0-2
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 00:16:55 +0100
+ id 6b2861b5-e002-0a2a0a5209dd-0a2a450990ea-34
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 00:17:03 +0100
 Received: from [172.234.252.31] (helo=sea.source.kernel.org)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <dakr@kernel.org>)
- id 6b2861e6-f2d2-0a2a450a0019-aceafc1fcfb0-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 00:16:55 +0100
+ id 6b2861ed-be1a-0a2a45090019-aceafc1fa604-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 00:17:02 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 087CE430C8;
+ by sea.source.kernel.org (Postfix) with ESMTP id 33AB944177;
+ Sun, 20 Dec 2026 23:17:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54EA91F000DA;
  Sun, 20 Dec 2026 23:16:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29BE41F000D9;
- Sun, 20 Dec 2026 23:16:47 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,15 +49,15 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="From:To:Cc:Subject:Date:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808613;
-	bh=i/xj/2dPpilIRnKCzcKsSzEDOSqGGdgalV0LNuN0hoY=;
+	s=k20260515; t=1797808621;
+	bh=kFn42XhqgeK/vB9pHKD+Eysbb/Sd2ZP2vMLe1WR3bjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H6OxQIJ5oJog0o9yFaUPb8m/vkZTsiSF18g6Nd0m7F0f4UIs7dCF9ZN8nWRO7Kuse
-	 EbAM5UXpfi/ts6cRgxv/muMprmlCEnAVE4dVCP73tlaNZ2oavj5Iq5fiEcb66jAn0l
-	 dLZVIFlWLHAYhWysQLuOYmMbTyXC+p27CaezFXGmZOQu6dCYMYOJkREbbXbWRU5wsZ
-	 uMPVFMH/ZeI5EOoA4bzPJj9H7EIkCA/x8yMzoA1lYDj5fw6cAxkr90NybzLn5m4uRW
-	 Ox3EUIAKxIt8b6Hk/yNMRObpRp2EPJrGwFpJDsjRfU7/nLlS+W5kdkjVZ3SHRTDTKa
-	 Wx8pfYoCdbmWA==
+	b=CC7ahzHzx1PBo4yOjnrg/vxKjmV6jeUXgI7EAqxcNctUhE3HTKfCQ/CY3OzPZA6Pt
+	 lupVcWKjZ142LyNgrnZIQgie/ijYfr547GhYfmJq+bkycMg+YwyJSwSffy/JKf6BiB
+	 7pHISSrhgoVZFWA8pKTd5ULSLKeW5yHqz562ojSs/876aqegUK9EunzRO3j9OR75+T
+	 WHkgTNtK5UgSS/L0eh42WFMenMoU/GaPko9f5j8oir6tdk5s1TmKTsb4GdJqSHguoB
+	 F9hpRb+5hmmOw3/xtCeRnJfjreh0IdsgI/o3gIjVh4DhG8PBjwLybDT/rG/IGjNCi3
+	 eeh615h+1DAcA==
 From: Danilo Krummrich <dakr@kernel.org>
 To: gregkh@linuxfoundation.org,
 	rafael@kernel.org,
@@ -97,18 +97,18 @@ Cc: driver-core@lists.linux.dev,
 	netdev@vger.kernel.org,
 	xen-devel@lists.xenproject.org,
 	iommu@lists.linux.dev
-Subject: [PATCH 04/10] gpio: aggregator: Allow untainted use of driver_override
-Date: Mon, 21 Dec 2026 00:15:48 +0100
-Message-ID: <20261220231616.2142382-5-dakr@kernel.org>
+Subject: [PATCH 05/10] bus: simple-pm-bus: Allow untainted use of driver_override
+Date: Mon, 21 Dec 2026 00:15:49 +0100
+Message-ID: <20261220231616.2142382-6-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
 References: <20261220231616.2142382-1-dakr@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-4011c0/1797808615-4B2D8CFC-DC7511E9/0/0
+X-purgate-ID: tlsNG-bad1c0/1797808623-3A4DB034-6E55D924/0/0
 X-purgate-type: clean
-X-purgate-size: 1023
+X-purgate-size: 1056
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -117,28 +117,30 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The GPIO Aggregator can serve as a generic driver for GPIO-operated
-devices described in DT. Userspace can bind such a device to the driver
-via driver_override without adding its compatible string to
-gpio_aggregator_dt_ids[].
+Commit 98e96cf80045 ("drivers: bus: simple-pm-bus: Add support for
+probing simple bus only devices") added an early return to
+simple_pm_bus_probe() for devices matched via driver_override.
 
-Set .support_driver_override to restore the manual binding procedure
-documented in Documentation/admin-guide/gpio/gpio-aggregator.rst.
+As the comment explains, this lets userspace bind simple-pm-bus to
+transparent buses whose compatible strings are not listed in
+simple_pm_bus_of_match.
+
+Set .support_driver_override to restore this binding path.
 
 Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/gpio/gpio-aggregator.c | 1 +
+ drivers/bus/simple-pm-bus.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-aggregator.c b/drivers/gpio/gpio-aggregator.c
-index dbf5115edceb..39d85693ba0e 100644
---- a/drivers/gpio/gpio-aggregator.c
-+++ b/drivers/gpio/gpio-aggregator.c
-@@ -1660,6 +1660,7 @@ static struct platform_driver gpio_aggregator_driver = {
- 		.name = DRV_NAME,
- 		.groups = gpio_aggregator_groups,
- 		.of_match_table = gpio_aggregator_dt_ids,
+diff --git a/drivers/bus/simple-pm-bus.c b/drivers/bus/simple-pm-bus.c
+index 535658ba5e4b..e2bbe0110952 100644
+--- a/drivers/bus/simple-pm-bus.c
++++ b/drivers/bus/simple-pm-bus.c
+@@ -159,6 +159,7 @@ static struct platform_driver simple_pm_bus_driver = {
+ 		.name = "simple-pm-bus",
+ 		.of_match_table = simple_pm_bus_of_match,
+ 		.pm = pm_ptr(&simple_pm_bus_pm_ops),
 +		.support_driver_override = true,
  	},
  };
