@@ -2,45 +2,45 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C27E606A33F
-	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 14:53:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9612606A31A
+	for <xen-devel@archiver.kernel.org>; Sun, 20 Dec 2026 14:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGFh9N8F
-Received: from list by lists.xenproject.org with outflank-mailman.1543133.1718754 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kkbdIMwp
+Received: from list by lists.xenproject.org with outflank-mailman.1543134.1718762 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfIHB-0000YY-Ex; Sun, 20 Dec 2026 14:52:41 +0000
+	id 1xfIHI-0000mm-Nu; Sun, 20 Dec 2026 14:52:48 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543133.1718754; Sun, 20 Dec 2026 14:52:41 +0000
+Received: by outflank-mailman (output) from mailman id 1543134.1718762; Sun, 20 Dec 2026 14:52:48 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfIHB-0000YR-BW; Sun, 20 Dec 2026 14:52:41 +0000
-Received: by outflank-mailman (input) for mailman id 1543133;
- Sun, 20 Dec 2026 14:52:39 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xfIHI-0000md-LB; Sun, 20 Dec 2026 14:52:48 +0000
+Received: by outflank-mailman (input) for mailman id 1543134;
+ Sun, 20 Dec 2026 14:52:46 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <haseebashraf091@gmail.com>) id 1xfIH9-0000YL-RF
- for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 14:52:39 +0000
+ (envelope-from <haseebashraf091@gmail.com>) id 1xfIHG-0000lE-L9
+ for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 14:52:46 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfIH9-00FHk1-0x
- for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 15:52:39 +0100
-Received: from [10.42.69.9] (helo=localhost)
+ id 1xfIHE-005wAx-4g
+ for xen-devel@lists.xenproject.org; Sun, 20 Dec 2026 15:52:44 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <haseebashraf091@gmail.com>)
- id 6b27ebac-2eae-0a2a0a5409dd-0a2a45099e24-8
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 15:52:38 +0100
-Received: from [209.85.128.54] (helo=mail-wm1-f54.google.com)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b27ebbc-e002-0a2a0a5209dd-0a2a4504a298-0
+ for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 15:52:44 +0100
+Received: from [209.85.128.47] (helo=mail-wm1-f47.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <haseebashraf091@gmail.com>)
- id 6b27ebb6-be1a-0a2a45090019-d1558036e1e4-3
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 15:52:38 +0100
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4bc2a925194so29442225e9.3
- for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 06:52:38 -0800 (PST)
+ id 6b27ebbb-b57f-0a2a45040019-d155802fb40d-3
+ for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 15:52:44 +0100
+Received: by mail-wm1-f47.google.com with SMTP id
+ 5b1f17b1804b1-4bd8154f27bso28721935e9.0
+ for <xen-devel@lists.xenproject.org>; Sun, 20 Dec 2026 06:52:44 -0800 (PST)
 Received: from PKL-HASEEBA-LT.. ([39.36.1.6]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4ad3e6esm141395115e9.2.2026.12.20.06.52.32
+ 5b1f17b1804b1-4bda4ad3e6esm141395115e9.2.2026.12.20.06.52.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 06:52:37 -0800 (PST)
+ Sun, 20 Dec 2026 06:52:42 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,44 +49,45 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797778358; x=1798383158; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FYw6TU1kvcL2N4/NfiWJ+yoSOXvANv/PXPE3LV+YxYI=;
-        b=qGFh9N8FJ8KGDirncUTWkdA6baikr7iffAHI5JPO2E27cF/PAVJg2gaeGtSMLovdN4
-         GAmIgiSLAD9ykz1N2NRTUgfjDh2BOSICMTCYegWyDUobNAE6zSctfwxUMAuG1RMX8m23
-         8xEfF4syonBnTFnrdSkgH2jLwjoN2Stkvy5Bd5lLDM7ZsIfpxlYALXJG0MKZ1RIxbNju
-         NH+6wSsRVnO1kEHW+9D0QY13dsbfUmD+jUX++Renf2ADcOleksrb5W2wN3+6HLpUbtwl
-         RmK99QNpcK36au0TaaK4o0YB/V1hivO+dQWlk9+iv0juWvsazEBSnjLybvqZT5NDN9X8
-         9pNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797778358; x=1798383158;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797778363; x=1798383163; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FYw6TU1kvcL2N4/NfiWJ+yoSOXvANv/PXPE3LV+YxYI=;
-        b=DSAvnNSi9Xw02/JO+IHLVot/0iMfSU8e/H+qOn7iyDP1K6aWK+AhSX5D3Cw0/oZfPI
-         lTTjRnn8q3haQpam4f1T/r1xZ9lWJlSoUDPhOCOZqGsq3ZkGzyI4BJ+Yu/MhlicCJeuY
-         neo6y5ZbroNWIDfX2RIke+dQluWhbK9op3JMZ+32orof2KxunuNxkH59W4yZi79OQdiV
-         AD3t7326KOJgEgELTrY8Ge9X/ObDs0oQVbxhW64Mc+FJ9iFCnmMi9MNpLzjWRaRz6UvE
-         c4/yxHYT2ylECET/beYDPfF5vzMfFVUuv37wGJTkphCV5AYk1HJXeMqngWi3JtuXN3Ak
-         Izng==
-X-Gm-Message-State: AB4q+uHpCIuz3hYhHMy4OZAFf6rc7d6vZxJsSFHqlDcpxuuDMmQ+WW22
-	eEFwMZ4OkrNFx4EDFDIld+UG/i3GCcQKjNgM9m9wH4hF7je+nFUtKytKrTKIJj5u
-X-Gm-Gg: AZFdTZfGW7AjcWRiP5PwyfkiS8at+BtQShsPBfD5HBy7ag3jHVF46Jfk8E/QhhFE6Hf
-	F5ytZqDkF/m1gIZ2/+SMqGtreTbWfE1ynTnmH+lM+05UZIh9I0Um73C4SIILx5vmGknTZXcSov2
-	8oi9mnsSK1R7eBomxjnK4z2GQQPIzpiI4vTkUxouRySp/9aF0pTADx2WGesJCgpQItZ45X1971f
-	i0txAplJxEtPNYdgNin9f/sIRRVMJmWCdgAnhqDKpXTXNwZciPze/GbHlqLJKzjXvR6eSrZoLbQ
-	mDavX0IlTeP2ndMkVdFh112DsgkWrWXgjLTXUkmA1kOWLL+Lyt1PVA8jznYTgJ2E+it3/ag90h6
-	GaljUpVmkbNq8nhrNRpqHIXgv3ck5veXA0toKN2Rcp3zc1reJnUYD0W1sTlbE8/QRcwaZG4914B
-	YHV8oCTdIJ+FRElCZ+n4WwFp4yYYvh0Lb+EOd2TAoIBGACR7RkjureX5W+meKjG98DNMU2MlfV8
-	F7PN+iJwgqEFjb9sEKbumSajLeeqKDVvj8S6tXv/IC/wa0AAsadMPoBhevue+TXdQgnbHF4d9CH
-	gIHAJ2bETRlSuWBK5b32HlLMwRgNRuNIT5Oi6p2PfAfmGVLc5yFr2svmsJZVL52Nt1CVX3UfpXF
-	AxWbY3ntO2s2EdNZzX/pJeTXv0b7MTboLzXR2XZEhsCC58rv6cLQxU4NlycMH4bw=
-X-Received: by 2002:a05:600c:8b6c:b0:4bd:a1d9:f159 with SMTP id 5b1f17b1804b1-4bdb254037emr74336815e9.6.1797778358014;
-        Sun, 20 Dec 2026 06:52:38 -0800 (PST)
+        bh=kmzLzEpMPsdwzybswmd3e3wG/DJ2ca+o2Hak2EvrVy0=;
+        b=kkbdIMwpTUtfTl7Z/7fZzInsB0S7NQCZ1SNl2A8LmI7M7ZzVfg0sju5dvO68QW6iCz
+         hinOlkFH9mgF2u3wi4GtMzCEMzPGbDFEABqREU2H2e6ZfuuZivj3lbg0DM36wcKHImQ5
+         u17OcgPfA8OU9YG28VXLZx9PyVdFXaw60XseNrwtBEdUJRfsK2OjFgmciKpGucnGAjhR
+         KPZYZOrXonOgJ8fcX+7lTXnW4ZfOPJnh7Yyqz53He7tvNAh5dSmEt5nbxIH10ceCIEB/
+         5ExNOJL+evlG4MJysWdKrqmGToGaAav5Ap5Wdx/8sxiF+YZuV2LOfZnwvFVoXNaAt7Hq
+         3MNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797778363; x=1798383163;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kmzLzEpMPsdwzybswmd3e3wG/DJ2ca+o2Hak2EvrVy0=;
+        b=yU8uEcTLEjYrj9f7H2m6xSCFQjH8Am14lgMXGEbJ8lzRy63yyew/C0ZTpmXKtMjzoS
+         sZsgVMzyhAwG8Fk5xpi0IFIt6UrB93PBt0joxCfmb7feLcowNoUEe7pPx1yh6sZHOsGM
+         u+rNndtYyfn3x0kFwOJLFh9LNqRhI1Ekjq7ZL9BYMThPgEqcIy3wjYKIzFFtsM4W1OQ0
+         Fw4iEBwVC+WRJtvtIaleIP0O1KVKR8UfedyToyb6CqPs07ZZPIlGbhNxPExbn5aFXjZl
+         wDFx5yAhTaQ1IPDf7Hy29dIw6tGPqkCgAXmFm2BzkWR9lrqGW0vhS/Ti7s5UqGCq062u
+         o0uw==
+X-Gm-Message-State: AB4q+uHIYqzhtwPNenmb9hvxxAJ2CoHMaRU9KSS2iNhCsaoTzEQJCXqO
+	xhXzdQJDHdbSYoSXEo69wrxAxDhexpF+Br3+vge/RhTt/Dvn9KGb3aV/MxoT5GJx
+X-Gm-Gg: AZFdTZcX4NrJbXC686v0VuGJRjUmoeNuRDaXRkQl5nZfMkAn19JsMFjMXBuSaaiKDOq
+	aNT7fFrgSSUc3DTBUNGn385cfhPXl9eP/TvbAJyudnqKDYd8FwL3wpQyEbWOO53ygYSFBd0+wEI
+	YoQ96i/iD3KVtigmoQpd0W4NHCl++gro03rt/t8Rt7PHehgUeZPSM4nMTCcefaF0quFSDydNzbj
+	kHIUou8PgIAyLYTvYjYA1zs2NxpqClTpJl4rAk6kVXlrD+S/u3tLwXXbDowO4XR4ChFnH/Wb4ya
+	KR3Ry5ujD0GY0H53huSpzeL/mKmAYDQRLW0smodXAWX8xOGQ4yNSjCh/R8DQ4kw/8a/VLca1PG5
+	nj82XIp8p6u18+3GmVGAyvLAkqiabi5aRT766aBXYx/CusJIfseLcvu+5P6nK10tKY/HBXmWbT+
+	Cj0y71+Q2pnR2F6waRrXVetiWwd5gxUSSqGhqPlVnmlibDtqXCpfLNJ3fYCo4ue86Y0BTwNAPm5
+	tr8iHZ7RFkDujWl8E0715kQ0brlLXJYR8ZhEfNvuQsKdAvTJu25DWAoUSW291WDjclHSle0EoA9
+	BrQ/wLSkwJmSRQJM26vf06FurYj2asJfcm25vAzTmkWjeUzJ0Nijab/6sJcLA3EFniU/MwIwbui
+	JPJPlORUaHR6HupJA6b6A17AdGGipBLRzWmWWjviHRA==
+X-Received: by 2002:a05:600c:8716:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bdb258397amr73697525e9.23.1797778363065;
+        Sun, 20 Dec 2026 06:52:43 -0800 (PST)
 From: Haseeb Ashraf <haseebashraf091@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: haseeb.ashraf@siemens.com,
@@ -102,120 +103,73 @@ Cc: haseeb.ashraf@siemens.com,
 	oleksii.kurochko@gmail.com,
 	community.manager@xenproject.org,
 	dpsmith@apertussolutions.com
-Subject: [XEN][PATCH v9 0/1] xen/arm: batch removal of guest pages
-Date: Sun, 20 Dec 2026 19:52:28 +0500
-Message-ID: <20261220145229.482298-1-haseebashraf091@gmail.com>
+Subject: [XEN][PATCH v9 1/1] xen/memory: add XENMEM_remove_from_physmap_batch
+Date: Sun, 20 Dec 2026 19:52:29 +0500
+Message-ID: <20261220145229.482298-2-haseebashraf091@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220145229.482298-1-haseebashraf091@gmail.com>
+References: <20261220145229.482298-1-haseebashraf091@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-bad1c0/1797778358-BF6D2034-40A9A1AE/0/0
+X-purgate-ID: tlsNG-ebf023/1797778364-C38C1B50-50D75994/0/0
 X-purgate-type: clean
-X-purgate-size: 11461
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 23924
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-This series adds a batched removal of guest pages for Arm: the
-XENMEM_remove_from_physmap_batch hypercall and its Arm implementation,
-which invalidates the TLBs once per batch and uses range operations where
-they pay off. It is a single patch.
+Removing guest pages one per hypercall costs a p2m lock round trip and
+a TLB invalidation per page. This is expensive when Xen runs under
+another hypervisor, where invalidations trap, and it prevents use of
+range TLBI.
 
-It is what remains of v5. Three of the v5 patches are merged: IPA-based
-invalidation (f90d1d932afb), Arm64 range TLBI (f7ae86262ea2) and removal of
-the translation-fault flush (63bf1201ae8d). The two FEAT_nTLBPA patches (v5
-patches 2 and 3) are dropped, as FEAT_nTLBPA does not establish that an IPA
-invalidation covers combined stage-1 and stage-2 translations (Stefano
-Stabellini).
+Add XENMEM_remove_from_physmap_batch to remove several pages from a
+domain with one hypercall. Each entry receives the result of
+XENMEM_remove_from_physmap. As with XENMEM_add_to_physmap_batch,
+errors are reported per entry in errs[] and the operation is not
+transactional, so -EFAULT can follow removals that completed. Entries
+are staged on the stack in chunks of up to 128, and the hypercall can
+be preempted between chunks.
 
-Patch:
+On Arm, each chunk is looked up, referenced and unmapped under one p2m
+write lock; a missing or duplicate GFN gives -ENOENT. If the removed
+pages fill at least a quarter of the GFNs from the lowest to the
+highest removed one, or on Arm32, that range is invalidated with one
+call of the range helper. With FEAT_TLBIRANGE that is one stage-1
+invalidation and at most four range operations. The 128-entry chunk and
+density limits cap the range at 512 pages, below the helper's 8 GiB
+whole-VMID threshold. On Arm32 the helper flushes the whole VMID.
 
-  #  Change                            Condition and bound
-  -- --------------------------------- --------------------------------
-  1  XENMEM_remove_from_physmap_batch  Opt-in for callers, Arm with an
-     hypercall and its Arm helper      MMU (HAS_PHYSMAP_REMOVE_BATCH),
-     (one p2m lock per chunk, one      -EOPNOTSUPP elsewhere
-     TLB invalidation per batch)
+In a sparser batch, and without FEAT_TLBIRANGE, where a range costs a
+TLBI per page including the pages that were not removed, invalidate
+the stage-2 entries of the removed pages one by one and the stage-1
+entries once, with one VTTBR switch. A batch of N pages then issues
+N+1 TLBIs, where N removals with one hypercall each issue 2N, so a
+batch never costs more than the same number of single removals. Arm32
+never takes this path, as its range helper flushes the whole VMID; its
+version of p2m_force_tlb_flush_pages_sync() only exists to build, and
+asserts that it is not reached.
 
-Invalidation of a batch
+The interface includes a zero-required padding field. Architectures
+that do not select HAS_PHYSMAP_REMOVE_BATCH return -EOPNOTSUPP; older
+hypervisors return -ENOSYS. The XSM check matches single-page removal.
 
-A batch is invalidated in one of two ways. Either with one call of the
-range helper for the range from the lowest to the highest removed GFN,
-which also invalidates the GFNs in between, or page by page: the stage-2
-entries of the removed pages one by one and the stage-1 entries once. The
-range is used on Arm32, where the helper flushes the whole VMID, and with
-FEAT_TLBIRANGE if the removed pages fill at least a quarter of the GFNs of
-the range. Page by page costs N+1 TLBIs for N pages, where N removals with
-one hypercall each cost 2N, so a batch never costs more than the same
-removals one by one. Without FEAT_TLBIRANGE a range costs a TLBI per page,
-also for pages that were not removed, so batches go page by page there.
-
-The quarter limits the cost of a range when the removed GFNs are far apart,
-which Julien Grall asked about (for example GFN 0 and GFN 0xFFFFF) and
-Stefano Stabellini raised in v7 (two pages 510 apart). v8 used range
-operations for the whole span, however the batch looked. Such a batch now
-goes page by page.
-
-Dropped: bulk copy of XENMEM_add_to_physmap_batch
-
-The bulk-copy patch of v8 (3/3) is dropped. It reduced the guest address
-translations of XENMEM_add_to_physmap_batch, which are costly with AT
-instructions when Xen runs nested. As Julien Grall pointed out, AT is used
-by the guest copies of all hypercalls, and get_page_from_gva() already has
-a software walk of the stage-1 tables as a fallback. The software walk gave
-relatively better performance than AT in my tests, which makes a workaround
-in one hypercall less attractive. I will evaluate AT against the software
-walk separately, including how Xen could detect that it runs nested, and
-leave the bulk copy out for now.
-
-Use from Linux
-
-Julien Grall asked how the hypercall fits into the use by Linux and the
-toolstack. On Linux the caller is xen_xlate_unmap_gfn_range() in
-drivers/xen/xlate_mmu.c, which unmaps foreign mappings of auto-translated
-guests (Arm, x86 PVH), for example when a device model drops an entry of
-its mapcache. It removes the frames of the range one
-XENMEM_remove_from_physmap at a time, so a 64 KiB mapping costs sixteen
-hypercalls. The Linux patch removes them up to 128 (64 on 32-bit) per
-XENMEM_remove_from_physmap_batch, remembers an -ENOSYS or -EOPNOTSUPP
-result and falls back to XENMEM_remove_from_physmap, as it does when a
-batch fails. The toolstack needs no change: libxenforeignmemory unmaps with
-munmap() and the kernel does the rest. I posted the Linux patch as an RFC
-in reply to Julien [1]; I plan to send it to LKML once the interface is
-agreed.
-
-[1] https://lore.kernel.org/all/20261220144323.478851-1-haseebashraf091@gmail.com/
-
-Results
-
-There are no new measurements for v9. The results are in the cover letters
-of v8 and v7:
-
-  v8: https://lore.kernel.org/all/20261217075036.173978-1-haseebashraf091@gmail.com/
-  v7: https://lore.kernel.org/all/cover.1797310505.git.haseeb.ashraf@siemens.com/
-
-v8 has the TLBI handler counts without FEAT_TLBIRANGE; its Tables 2 and 3
-show the invalidation of stage-1 once per batch, which is part of this
-patch since the squash. v7 has the wall clock and TLBI traps of creating
-and destroying an L2 guest with FEAT_TLBIRANGE. v9 differs from v8 only for
-batches whose removed pages are sparse in their range on CPUs with
-FEAT_TLBIRANGE; dense batches, such as the contiguous ones of the guest
-creation measured before, take the same path as in v8 and v7.
-
+Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+---
 Changes in v9:
-- Drop the bulk copy of XENMEM_add_to_physmap_batch (v8 3/3), see above.
-- Squash v8 patch-1 and patch-2, which invalidates the stage-1 entries once
-  per batch, into patch 1.
+- Squash v8 2/3, which invalidates the stage-2 entries of the removed
+  pages one by one and the stage-1 entries once, into this patch.
 - Invalidate the range from the lowest to the highest removed GFN only
   if at least a quarter of its GFNs are removed pages, otherwise each
   removed page on its own, so that a sparse batch never costs more than
-  single removals (Julien Grall, Stefano Stabellini).
+  single removals (Julien Grall).
 - Clarify that Arm32 flushes the whole VMID and that the batch range
   stays below the helper's 8 GiB whole-VMID threshold. Reword two
   comments (Stefano Stabellini).
@@ -223,109 +177,43 @@ Changes in v9:
   it in the Arm32 version of the helper (Stefano Stabellini).
 
 Changes in v8:
-- Patch 1: without FEAT_TLBIRANGE, invalidate each page right after its
-  removal, as XENMEM_remove_from_physmap does, instead of one range over the
-  span, which costs a TLBI per page of the span. Unchanged with
-  FEAT_TLBIRANGE and on Arm32 (Stefano Stabellini).
-- Patch 1: stage the entries on the stack, in chunks of 128, instead of
-  three runtime allocations, and keep the page references inside
-  guest_physmap_remove_page_batch(), which loses its pages[] argument (Jan
-  Beulich).
-- Patch 1: use a case label next to the other pass-through operations in
-  the compat layer, and one case label with IS_ENABLED() in
-  do_memory_op(). Rename the field size to nr_gpfns (Jan Beulich).
-- Patch 2 is new. Patch 3 remains optional.
-- Patch 3: default the chunk size to one on all architectures, share the
-  space of errs[] with idxs[] (2 KiB of stack at 128 entries), increment i
-  once in the loop (Jan Beulich). The INVALID_GFN check was also dropped;
-  Jan later clarified that he had suggested replacing INVALID_GFN, not
-  removing the check. Stefano Stabellini's Reviewed-by is dropped, as the
-  patch changed.
+- Without FEAT_TLBIRANGE, invalidate each page right after its removal,
+  as XENMEM_remove_from_physmap does, instead of one range over the
+  span, which costs one TLBI per page of the span. Keep the single range
+  call with FEAT_TLBIRANGE and on Arm32 (Stefano Stabellini).
+- Stage the entries on the stack, in chunks of 128, instead of three
+  runtime allocations, and keep the page references inside
+  guest_physmap_remove_page_batch(), so that its interface no longer
+  has a pages[] argument (Jan Beulich).
+- Let compat guests reach do_memory_op() with a case label next to
+  the other pass-through operations, instead of a case of their own
+  (Jan Beulich).
+- Use one case label and IS_ENABLED() in do_memory_op(), so that the
+  code is parsed on all architectures (Jan Beulich).
+- Rename the field size to nr_gpfns (Jan Beulich).
 
 Changes in v7:
-- Patch 1: invalidate the range from the lowest to the highest removed GFN
-  with one call of the range helper, instead of one call per run of GFNs.
-  Stefano suggested flushing up to 16 runs and the whole VMID otherwise;
-  that adds a tunable threshold. Here the helper's existing limits choose
-  between RIPAS2E1IS, IPAS2E1IS and VMALLS12E1IS. The GFNs between removed
-  ones are invalidated too. Feedback welcome.
-- Patch 1: define and validate the ABI padding field, and clarify in the
-  changelog that Arm MPU does not support the operation.
-- Patch 2: document the 2.5 KiB stack use on both Arm32 and Arm64, as
-  pointed by Stefano Stabellini.
+- Invalidate the range from the lowest to the highest removed GFN with
+  one call of the range helper, instead of one call per run of GFNs
+  (Stefano Stabellini).
+- Add a zero-required padding field to the interface (Stefano
+  Stabellini).
+- State in CHANGELOG.md that Arm with an MPU returns -EOPNOTSUPP
+  (Stefano Stabellini).
 
 Changes in v6:
-- v5 patches 1, 4 and 5 are merged.
-- Drop the FEAT_nTLBPA patches (Stefano Stabellini).
-- Patch 1: merge the v5 helper and hypercall (Stefano Stabellini), hold
-  the p2m lock from lookup to removal (Jan Beulich), return -EOPNOTSUPP
-  where not implemented.
-- Patch 2: make the chunk size a Kconfig option, 128 on Arm and one
-  elsewhere.
+- Combine the Arm helper and the hypercall in one patch (Stefano
+  Stabellini).
+- Hold the p2m write lock across lookup, reference and removal (Jan
+  Beulich). Use the same gfn_t conversion for removal and invalidation
+  and avoid runs across gfn_t wraparound (Stefano Stabellini).
+- Return -EOPNOTSUPP where the hypercall is not implemented, including
+  compat guests (Jan Beulich). Use a pointer to const, xvfree() and a
+  single unlock path.
+- Document that entries remove the mappings present when processed and
+  chunks are not atomic; move the next free subop number to 30.
 
-Changes in v5 (patch numbers refer to the original eight-patch series):
-- Replace the 256MB limit, measured on one platform, with
-  TLBI_MAX_PAGE_OPS, the limit of Linux, and use the Linux limit for
-  range operations (patches 1 and 4).
-- Keep the deferred flush of removals: p2m_remove_mapping() flushes
-  its range once, other removals are flushed by p2m_write_unlock() as
-  before. Keep the deferred flush of permission-only changes with
-  memaccess (patch 1).
-- Keep patch 1 independently usable with the MPU stub for
-  p2m_force_tlb_flush_range_sync(); defer the locked-helper refactor
-  until patch 6, its first user.
-- Move Arm32 nTLBPA and UniTLB capability detection from patch 2 to
-  patch 3, where the Arm32 IPA-based invalidation first uses it.
-- Invalidate the whole old block when a superpage is split (patch 1).
-- Do not skip the stage-1 invalidation of the vCPU switch with
-  FEAT_nTLBPA: it separates the vCPUs, it is not about walk caches
-  (patch 2).
-- Complete the stage-2 invalidation before the stage-1 one, as the Arm
-  ARM requires, and complete the broadcast sequence before the
-  repeat-TLBI workaround (patch 1).
-- Fix the Arm64 helper macros of patch 1 so that it builds on its own.
-- Put the TLBI instructions in one-instruction helpers (MISRA C
-  Directive 4.3) and drop the unused inner-shareable stage-1 helper.
-- Add patches 4 to 8. Cite DDI 0487 M.d.
-
-Changes in v4:
-- Rebased on master branch
-- Reworked the Arm64 IPA-based TLBI sequence to make completion of the
-  broadcast TLBI explicit instead of relying on a stage-1 helper for the
-  final barriers/workaround.
-- Reused __tlb_repeat_sync() for repeat-TLBI workaround handling in the
-  Arm64 completion path.
-- Fixed the Arm32 IPA-based TLBI helper to fall back to a full guest TLB
-  flush when the required capability combination is unavailable, instead
-  of becoming a no-op.
-- Added a small robustness check in p2m_force_tlb_flush_range_sync().
-- Refined comments and commit messages to make the architectural intent
-  clearer.
-
-Changes in v3:
-- Mainly reworked handling of the repeat-TLBI workaround with IPA-based
-  TLBI so that the extra TLBI and DSB are applied only at completion of
-  the overall sequence.
-- Updated code comments as per feedback. Further details are available in
-  each commit's changelog.
-- Minor code updates as per feedback. Further details are available in
-  each commit's changelog.
-
-Changes in v2:
-- Split the original change into three commits. The first commit
-  implements the baseline implementation without adding new CPU
-  capabilities. CPU capability handling is introduced in follow-up
-  commits to make each optimization clearer.
-- Moved Arm32 and Arm64 specific TLBI implementations to the respective
-  architecture-specific flushtlb.h.
-- Added ARM ARM references in code comments.
-- Added a threshold to select between IPA-based invalidation and
-  fallback to full guest invalidation above that threshold.
-- Introduced ARM_HAS_NTLBPA CPU capability for both Arm32 and Arm64.
-- Introduced ARM32_HAS_TLB_IPA CPU capability for Arm32 IPA-based TLBI.
-
-Haseeb Ashraf (1):
-  xen/memory: add XENMEM_remove_from_physmap_batch
+New in v5.
 
  CHANGELOG.md                       |    4 +
  xen/arch/arm/Kconfig               |    1 
@@ -339,7 +227,522 @@ Haseeb Ashraf (1):
  xen/include/xen/p2m-common.h       |   18 +++++
  10 files changed, 341 insertions(+), 11 deletions(-)
 
-base-commit: 2bd1a40c2a3405c2cebdd92c60bcf3ad2c08fdbb
--- 
-2.43.0
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 110925bc74..e161b9c549 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -25,6 +25,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+ ### Added
+  - On Arm:
+    - R-Car Gen5 PCI host controller support.
++   - XENMEM_remove_from_physmap_batch, which removes several pages from the
++     physical address space of a domain with one hypercall, instead of one
++     hypercall per page. Arm with an MPU and other architectures return
++     -EOPNOTSUPP for it.
+ 
+ ### Removed
+  - On Arm:
+diff --git a/xen/arch/arm/Kconfig b/xen/arch/arm/Kconfig
+index b9c5c40678..7ad676940b 100644
+--- a/xen/arch/arm/Kconfig
++++ b/xen/arch/arm/Kconfig
+@@ -85,6 +85,7 @@ config MMU
+ 	bool "MMU"
+ 	select ARCH_PAGING_MEMPOOL
+ 	select HAS_LLC_COLORING if !NUMA && ARM_64
++	select HAS_PHYSMAP_REMOVE_BATCH
+ 	select HAS_PMAP
+ 	select HAS_VMAP
+ 	select HAS_PASSTHROUGH
+diff --git a/xen/arch/arm/include/asm/mmu/p2m.h b/xen/arch/arm/include/asm/mmu/p2m.h
+index 8a16722b82..81ed3ad675 100644
+--- a/xen/arch/arm/include/asm/mmu/p2m.h
++++ b/xen/arch/arm/include/asm/mmu/p2m.h
+@@ -12,6 +12,11 @@ struct p2m_domain;
+ void p2m_force_tlb_flush_sync(struct p2m_domain *p2m);
+ void p2m_force_tlb_flush_range_sync(struct p2m_domain *p2m, uint64_t start_ipa,
+                                     uint64_t page_count);
++struct page_info;
++void p2m_force_tlb_flush_pages_sync(struct p2m_domain *p2m,
++                                    const xen_pfn_t *gpfns,
++                                    struct page_info *const *pages,
++                                    unsigned int count);
+ void p2m_tlb_flush_sync(struct p2m_domain *p2m);
+ 
+ void p2m_clear_root_pages(struct p2m_domain *p2m);
+diff --git a/xen/arch/arm/mmu/p2m.c b/xen/arch/arm/mmu/p2m.c
+index 8cbd504fdc..5d94c7b8d9 100644
+--- a/xen/arch/arm/mmu/p2m.c
++++ b/xen/arch/arm/mmu/p2m.c
+@@ -353,6 +353,58 @@ void p2m_force_tlb_flush_range_sync(struct p2m_domain *p2m, uint64_t start_ipa,
+     p2m_restore_vttbr(ovttbr, flags);
+ }
+ 
++/*
++ * Force a synchronous P2M TLB flush of the pages at gpfns[i] for which
++ * pages[i] is set: the stage-2 entries of each page, then the stage-1 entries
++ * once for all of them.
++ *
++ * Must be called with the p2m lock held.
++ */
++void p2m_force_tlb_flush_pages_sync(struct p2m_domain *p2m,
++                                    const xen_pfn_t *gpfns,
++                                    struct page_info *const *pages,
++                                    unsigned int count)
++{
++#ifdef CONFIG_ARM_64
++    unsigned long flags = 0;
++    uint64_t ovttbr;
++    unsigned int i;
++
++    ASSERT(p2m_is_write_locked(p2m));
++
++    /*
++     * ARM only provides an instruction to flush TLBs for the current
++     * VMID. So switch to the VTTBR of a given P2M if different.
++     */
++    ovttbr = p2m_load_vttbr(p2m, &flags);
++
++    /*
++     * Same sequence as flush_guest_tlb_range_ipa(), with the stage-1
++     * invalidation once after the stage-2 ones. See Arm ARM (DDI 0487 M.d),
++     * D8.17.6.1 (Invalidating TLB entries from stage 2 translations).
++     */
++    dsb(ishst); /* Ensure prior page-table updates have completed */
++    for ( i = 0; i < count; i++ )
++        if ( pages[i] )
++            tlbi_ipas2e1is(gfn_to_gaddr(_gfn(gpfns[i])));
++
++    /* The stage-2 invalidations have to be complete before the stage-1 one. */
++    dsb(ish);
++    tlbi_vmalle1is();
++
++    tlbi_complete_broadcast();
++
++    p2m_restore_vttbr(ovttbr, flags);
++#else
++    /*
++     * Arm32 batches always take the range path, as its range helper flushes
++     * the whole VMID.
++     */
++    ASSERT_UNREACHABLE();
++    p2m_force_tlb_flush_sync(p2m);
++#endif
++}
++
+ void p2m_tlb_flush_sync(struct p2m_domain *p2m)
+ {
+     if ( p2m->need_flush )
+diff --git a/xen/arch/arm/p2m.c b/xen/arch/arm/p2m.c
+index a39351ede9..9b67ffa388 100644
+--- a/xen/arch/arm/p2m.c
++++ b/xen/arch/arm/p2m.c
+@@ -50,25 +50,24 @@ mfn_t p2m_lookup(struct domain *d, gfn_t gfn, p2m_type_t *t)
+     return mfn;
+ }
+ 
+-struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+-                                        p2m_type_t *t)
++/*
++ * Get a reference on the page mapped at @gfn, if it is RAM. The caller must
++ * hold the p2m lock, for reading or for writing.
++ */
++static struct page_info *p2m_get_page_from_gfn_locked(
++    struct domain *d, struct p2m_domain *p2m, gfn_t gfn, p2m_type_t *t)
+ {
+-    struct p2m_domain *p2m = p2m_get_hostp2m(d);
+     struct page_info *page;
+     p2m_type_t p2mt;
+     mfn_t mfn;
+ 
+-    p2m_read_lock(p2m);
+     mfn = p2m_get_entry(p2m, gfn, &p2mt, NULL, NULL, NULL);
+ 
+     if ( t )
+         *t = p2mt;
+ 
+     if ( !p2m_is_any_ram(p2mt) || !mfn_valid(mfn) )
+-    {
+-        p2m_read_unlock(p2m);
+         return NULL;
+-    }
+ 
+     page = mfn_to_page(mfn);
+ 
+@@ -80,8 +79,6 @@ struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+     {
+         const struct domain *fdom = page_get_owner_and_reference(page);
+ 
+-        p2m_read_unlock(p2m);
+-
+         if ( fdom )
+         {
+             if ( fdom != d )
+@@ -92,9 +89,20 @@ struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
+         return NULL;
+     }
+ 
++    return get_page(page, d) ? page : NULL;
++}
++
++struct page_info *p2m_get_page_from_gfn(struct domain *d, gfn_t gfn,
++                                        p2m_type_t *t)
++{
++    struct p2m_domain *p2m = p2m_get_hostp2m(d);
++    struct page_info *page;
++
++    p2m_read_lock(p2m);
++    page = p2m_get_page_from_gfn_locked(d, p2m, gfn, t);
+     p2m_read_unlock(p2m);
+ 
+-    return get_page(page, d) ? page : NULL;
++    return page;
+ }
+ 
+ int guest_physmap_mark_populate_on_demand(struct domain *d,
+@@ -181,6 +189,107 @@ static inline int p2m_remove_mapping(struct domain *d,
+     return rc;
+ }
+ 
++#ifdef CONFIG_HAS_PHYSMAP_REMOVE_BATCH
++/*
++ * A range flush also invalidates the GFNs between the removed pages. Use it
++ * when the removed pages fill at least a quarter of the GFNs of the range. A
++ * sparser batch invalidates the removed pages one by one, which never costs
++ * more than removing them with one hypercall each.
++ */
++#define P2M_BATCH_DENSITY_DIV 4UL
++
++/* Whether to invalidate the removed pages of a batch with one range. */
++static bool p2m_batch_use_range(gfn_t lowest, gfn_t highest, unsigned int nr)
++{
++    /* The flush of the whole VMID of Arm32 costs the same for any range. */
++    if ( IS_ENABLED(CONFIG_ARM_32) )
++        return true;
++
++    /* Without range operations a range costs a TLBI per page. */
++    if ( !cpus_have_const_cap(ARM64_HAS_TLBI_RANGE) )
++        return false;
++
++    return nr * P2M_BATCH_DENSITY_DIV >= gfn_x(highest) - gfn_x(lowest) + 1;
++}
++
++void guest_physmap_remove_page_batch(struct domain *d,
++                                     const xen_pfn_t *gpfns,
++                                     int *errs,
++                                     unsigned int count)
++{
++    struct p2m_domain *p2m = p2m_get_hostp2m(d);
++    struct page_info *pages[XENMEM_RFPB_CHUNK];
++    gfn_t lowest = INVALID_GFN, highest = _gfn(0);
++    unsigned int i, nr = 0;
++
++    ASSERT(count <= XENMEM_RFPB_CHUNK);
++
++    p2m_write_lock(p2m);
++
++    /*
++     * p2m_write_unlock() flushes, so nothing should be pending. Flush
++     * anyway, as the flush below only covers the entries of this batch.
++     */
++    p2m_tlb_flush_sync(p2m);
++
++    /*
++     * Look the page up and remove its mapping without dropping the p2m lock,
++     * so that the mapping cannot change in between. The reference keeps the
++     * page from being freed until the TLBs have been invalidated.
++     * __p2m_set_entry() only sets p2m->need_flush for a removed entry.
++     */
++    for ( i = 0; i < count; i++ )
++    {
++        pages[i] = p2m_get_page_from_gfn_locked(d, p2m, _gfn(gpfns[i]), NULL);
++        if ( !pages[i] )
++        {
++            errs[i] = -ENOENT;
++            continue;
++        }
++
++        errs[i] = p2m_set_entry(p2m, _gfn(gpfns[i]), 1, INVALID_MFN,
++                                p2m_invalid, p2m_access_rwx);
++
++        /* The entry may have changed, even if its removal failed. */
++        lowest = gfn_min(lowest, _gfn(gpfns[i]));
++        highest = gfn_max(highest, _gfn(gpfns[i]));
++        nr++;
++    }
++
++    /*
++     * Invalidate the TLBs for the entries that may have changed, which are
++     * those that had a page. If the removed pages fill enough of the range
++     * from the lowest to the highest GFN, one call covers it, and the GFNs in
++     * between are invalidated too, which is harmless. The range helper
++     * uses range TLBI on Arm64, or flushes the whole VMID on Arm32. On
++     * Arm64 the chunk and density limits keep the range below the helper's
++     * whole-VMID threshold. Otherwise invalidate the stage-2 entries of
++     * the removed pages one by one, and the stage-1 entries once.
++     */
++    if ( p2m->need_flush )
++    {
++        if ( p2m_batch_use_range(lowest, highest, nr) )
++        {
++            ASSERT(gfn_x(lowest) <= gfn_x(highest));
++
++            p2m_force_tlb_flush_range_sync(p2m, gfn_to_gaddr(lowest),
++                                           gfn_x(highest) - gfn_x(lowest) + 1);
++        }
++        else
++            p2m_force_tlb_flush_pages_sync(p2m, gpfns, pages, count);
++
++        p2m->need_flush = false;
++    }
++
++    p2m_write_unlock(p2m);
++
++    /* The TLBs are invalidated and the lock is dropped, the pages may go. */
++    for ( i = 0; i < count; i++ )
++        if ( pages[i] )
++            put_page(pages[i]);
++}
++#endif /* CONFIG_HAS_PHYSMAP_REMOVE_BATCH */
++
+ int map_regions_p2mt(struct domain *d,
+                      gfn_t gfn,
+                      unsigned long nr,
+diff --git a/xen/common/Kconfig b/xen/common/Kconfig
+index a619f2cef1..e687b59e8f 100644
+--- a/xen/common/Kconfig
++++ b/xen/common/Kconfig
+@@ -152,6 +152,9 @@ config HAS_KEXEC
+ config HAS_LLC_COLORING
+ 	bool
+ 
++config HAS_PHYSMAP_REMOVE_BATCH
++	bool
++
+ config HAS_PIRQ
+ 	bool
+ 
+diff --git a/xen/common/compat/memory.c b/xen/common/compat/memory.c
+index 2ec3a3a1db..54adae70b7 100644
+--- a/xen/common/compat/memory.c
++++ b/xen/common/compat/memory.c
+@@ -246,6 +246,7 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+         case XENMEM_maximum_reservation:
+         case XENMEM_maximum_gpfn:
+         case XENMEM_maximum_ram_page:
++        case XENMEM_remove_from_physmap_batch:
+             nat.hnd = arg;
+             break;
+ 
+@@ -603,6 +604,7 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+         case XENMEM_maximum_gpfn:
+         case XENMEM_add_to_physmap:
+         case XENMEM_remove_from_physmap:
++        case XENMEM_remove_from_physmap_batch:
+         case XENMEM_access_op:
+             break;
+ 
+diff --git a/xen/common/memory.c b/xen/common/memory.c
+index 4afa2271b7..141a39b11a 100644
+--- a/xen/common/memory.c
++++ b/xen/common/memory.c
+@@ -1147,6 +1147,56 @@ static int xenmem_add_to_physmap_batch(struct domain *d,
+     return 0;
+ }
+ 
++static int xenmem_remove_from_physmap_batch(
++    struct domain *d, const struct xen_remove_from_physmap_batch *xrfpb,
++    unsigned int extent)
++{
++    /*
++     * Entries are staged in per hypercall buffers because the guest handles
++     * cannot be accessed with the p2m lock held: the target may be the caller.
++     */
++    xen_pfn_t gpfns[XENMEM_RFPB_CHUNK];
++    int errs[XENMEM_RFPB_CHUNK];
++
++    if ( unlikely(xrfpb->nr_gpfns < extent) )
++        return -EILSEQ;
++
++    if ( unlikely(xrfpb->nr_gpfns == extent) )
++        return extent ? -EILSEQ : 0;
++
++    if ( !guest_handle_subrange_okay(xrfpb->gpfns, extent,
++                                     xrfpb->nr_gpfns - 1) ||
++         !guest_handle_subrange_okay(xrfpb->errs, extent,
++                                     xrfpb->nr_gpfns - 1) )
++        return -EFAULT;
++
++    while ( xrfpb->nr_gpfns > extent )
++    {
++        unsigned int n = min_t(unsigned int, xrfpb->nr_gpfns - extent,
++                               XENMEM_RFPB_CHUNK);
++
++        if ( __copy_from_guest_offset(gpfns, xrfpb->gpfns, extent, n) )
++            return -EFAULT;
++
++        /*
++         * The pages are looked up, their mappings removed and the TLBs
++         * invalidated with the p2m locked, see the helper.
++         */
++        guest_physmap_remove_page_batch(d, gpfns, errs, n);
++
++        if ( __copy_to_guest_offset(xrfpb->errs, extent, errs, n) )
++            return -EFAULT;
++
++        extent += n;
++
++        /* Ask for a continuation if there is more work to do. */
++        if ( xrfpb->nr_gpfns > extent && hypercall_preempt_check() )
++            return extent;
++    }
++
++    return 0;
++}
++
+ static int construct_memop_from_reservation(
+                const struct xen_memory_reservation *r,
+                struct memop_args *a)
+@@ -1787,6 +1837,48 @@ long do_memory_op(unsigned long cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+         break;
+     }
+ 
++    case XENMEM_remove_from_physmap_batch:
++    {
++        struct xen_remove_from_physmap_batch xrfpb;
++
++        if ( !IS_ENABLED(CONFIG_HAS_PHYSMAP_REMOVE_BATCH) )
++            return -EOPNOTSUPP;
++
++        BUILD_BUG_ON((typeof(xrfpb.nr_gpfns))-1 >
++                     (UINT_MAX >> MEMOP_EXTENT_SHIFT));
++
++        /* Check for malicious or buggy input. */
++        if ( start_extent != (typeof(xrfpb.nr_gpfns))start_extent )
++            return -EDOM;
++
++        if ( copy_from_guest(&xrfpb, arg, 1) )
++            return -EFAULT;
++
++        if ( xrfpb.pad )
++            return -EINVAL;
++
++        d = rcu_lock_domain_by_any_id(xrfpb.domid);
++        if ( !d )
++            return -ESRCH;
++
++        rc = paging_mode_translate(d)
++             ? xsm_remove_from_physmap(XSM_TARGET, curr_d, d)
++             : -EACCES;
++        if ( !rc )
++            rc = xenmem_remove_from_physmap_batch(d, &xrfpb, start_extent);
++        else
++            ASSERT(rc < 0);
++
++        rcu_unlock_domain(d);
++
++        if ( rc > 0 )
++            rc = hypercall_create_continuation(
++                    __HYPERVISOR_memory_op, "lh",
++                    op | (rc << MEMOP_EXTENT_SHIFT), arg);
++
++        return rc;
++    }
++
+     case XENMEM_access_op:
+         rc = mem_access_memop(cmd, guest_handle_cast(arg, xen_mem_access_op_t));
+         break;
+diff --git a/xen/include/public/memory.h b/xen/include/public/memory.h
+index bd9fc37b52..fc1993bb0d 100644
+--- a/xen/include/public/memory.h
++++ b/xen/include/public/memory.h
+@@ -302,6 +302,50 @@ struct xen_remove_from_physmap {
+ typedef struct xen_remove_from_physmap xen_remove_from_physmap_t;
+ DEFINE_XEN_GUEST_HANDLE(xen_remove_from_physmap_t);
+ 
++/*
++ * A batched version of XENMEM_remove_from_physmap: remove several pages from
++ * the guest physical address space of a domain with a single hypercall.
++ * Each entry gets the result XENMEM_remove_from_physmap would have returned.
++ *
++ * The entries are processed in order, a chunk at a time. A chunk is processed
++ * with the p2m of the domain locked, so each entry removes the mapping that
++ * is present at its GPFN when the entry is processed. The interface carries
++ * GPFNs only, it does not check that a mapping is the one the caller saw
++ * earlier, and the chunks are not processed atomically with respect to other
++ * changes of the p2m.
++ *
++ * The return value is 0 if the list was processed, and then errs[] holds the
++ * per entry results, or a negative error. -EOPNOTSUPP is returned where the
++ * operation is not implemented, and callers can fall back to
++ * XENMEM_remove_from_physmap. A hypervisor that predates the operation
++ * returns -ENOSYS, so callers should handle both.
++ * Processing is not transactional: a negative return may follow completed
++ * removals, including a chunk whose result copy failed.
++ *
++ * arg == addr of xen_remove_from_physmap_batch_t.
++ */
++#define XENMEM_remove_from_physmap_batch 29
++struct xen_remove_from_physmap_batch {
++    /* IN */
++    /* Which domain to change the mapping for. */
++    domid_t domid;
++
++    /* Number of entries in gpfns[] and errs[]. */
++    uint16_t nr_gpfns;
++
++    /* Must be zero. */
++    uint32_t pad;
++
++    /* GPFNs of the current mappings of the pages. */
++    XEN_GUEST_HANDLE(xen_pfn_t) gpfns;
++
++    /* OUT */
++    /* Per entry error code, 0 on success. */
++    XEN_GUEST_HANDLE(int) errs;
++};
++typedef struct xen_remove_from_physmap_batch xen_remove_from_physmap_batch_t;
++DEFINE_XEN_GUEST_HANDLE(xen_remove_from_physmap_batch_t);
++
+ /*** REMOVED ***/
+ /*#define XENMEM_translate_gpfn_list  8*/
+ 
+@@ -740,7 +784,7 @@ struct xen_vnuma_topology_info {
+ typedef struct xen_vnuma_topology_info xen_vnuma_topology_info_t;
+ DEFINE_XEN_GUEST_HANDLE(xen_vnuma_topology_info_t);
+ 
+-/* Next available subop number is 29 */
++/* Next available subop number is 30 */
+ 
+ #endif /* __XEN_PUBLIC_MEMORY_H__ */
+ 
+diff --git a/xen/include/xen/p2m-common.h b/xen/include/xen/p2m-common.h
+index 0eb0619912..30e610b5ed 100644
+--- a/xen/include/xen/p2m-common.h
++++ b/xen/include/xen/p2m-common.h
+@@ -12,6 +12,24 @@ int __must_check
+ guest_physmap_remove_page(struct domain *d, gfn_t gfn, mfn_t mfn,
+                           unsigned int page_order);
+ 
++/* Maximum number of entries of one guest_physmap_remove_page_batch() call. */
++#define XENMEM_RFPB_CHUNK 128U
++
++/*
++ * Remove a batch of pages from a domain's p2m table.
++ *
++ * gpfns[] lists the frames, at most XENMEM_RFPB_CHUNK. For each of them,
++ * in order, the page that is mapped there is looked up and its mapping
++ * removed, with the p2m write lock held all along. errs[] receives a result
++ * per entry, -ENOENT if there is no page. The TLBs are invalidated before the
++ * lock is dropped, and the references taken on the pages are dropped after
++ * that, before this returns.
++ */
++void guest_physmap_remove_page_batch(struct domain *d,
++                                     const xen_pfn_t *gpfns,
++                                     int *errs,
++                                     unsigned int count);
++
+ /* Map MMIO regions in the p2m: start_gfn and nr describe the range in
+  *  * the guest physical address space to map, starting from the machine
+  *   * frame number mfn. */
 
