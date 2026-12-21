@@ -2,48 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB375606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E92606A31A
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=vV47qOPR
-Received: from list by lists.xenproject.org with outflank-mailman.1543963.1719381 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=A8I8MhR/
+Received: from list by lists.xenproject.org with outflank-mailman.1544022.1719409 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbTW-0001TR-4H; Mon, 21 Dec 2026 11:22:42 +0000
+	id 1xfbUC-00050s-Ei; Mon, 21 Dec 2026 11:23:24 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543963.1719381; Mon, 21 Dec 2026 11:22:42 +0000
+Received: by outflank-mailman (output) from mailman id 1544022.1719409; Mon, 21 Dec 2026 11:23:24 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbTV-0001Sx-Td; Mon, 21 Dec 2026 11:22:41 +0000
-Received: by outflank-mailman (input) for mailman id 1543963;
- Mon, 21 Dec 2026 11:22:40 +0000
+	id 1xfbUC-00050h-9g; Mon, 21 Dec 2026 11:23:24 +0000
+Received: by outflank-mailman (input) for mailman id 1544022;
+ Mon, 21 Dec 2026 11:23:23 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xfbTU-00016t-04
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:22:40 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xfbUA-0004zX-UQ
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:23:23 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfbTT-00Gd1X-Cx
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:22:39 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xfbUA-002hgz-B4
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:23:22 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b290bfe-8faa-0a2a0a5109dd-0a2a4507dc86-8
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:39 +0100
-Received: from [52.101.228.85]
- (helo=OS0P286CU011.outbound.protection.outlook.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b290bf9-b4ea-0a2a45070019-3465e45590f3-5
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:38 +0100
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
- by TYCP286MB1828.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:101::13)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 11:22:35 +0000
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
- 11:22:35 +0000
+ (envelope-from <jbeulich@aol.com>)
+ id 6b290c21-2eae-0a2a0a5409dd-0a2a4502cec8-16
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:23:21 +0100
+Received: from [74.6.130.40] (helo=sonic308-1.consmr.mail.bf2.yahoo.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b290c29-4900-0a2a45020019-4a06822885b1-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:23:21 +0100
+Received: from sonic.gate.mail.ne1.yahoo.com by
+ sonic308.consmr.mail.bf2.yahoo.com with HTTP; Mon, 21 Dec 2026 11:23:20 +0000
+Received: by hermes--production-ir2-7c4859dc89-fxzr8 (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID 85afd56079e5278746002d99e349627b; 
+ Mon, 21 Dec 2026 11:23:19 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,211 +47,174 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vzKlbUCW2+11S0MMKYUUmIAd4vSAMhybd9Zg015tNOkuxyEOy9fECa6VaSm+5D+TDcXrcD9TRs8H7o5aLDgReH1BDAm8BUHoUv0OvO4L0oBBirtKOoxe+kSZgrIxTmrKSYchINwh/KQsiH/G4BrbBD2WEwNLdTI8emj5SYkMeyNCmn2UgWcEgexS/bd++9YdnwORbPUHMHgfeNfNt0/fB7ZD1EWemalQA5pFpZbfhosMWaQFq5PvDrIRCnj0ES8I/n7EgLqBkvaFLeUNv9HSrcUY3WXr8/GWy/1eXkhx4AwWWwbP0U7JtYozOEX7MadQHPIANb/7uceEh5UskYvvUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Z3meYZXNnZgS9AHJpYmrtXrq+LRbWxgmnELSomVSKtI=;
- b=IGa9DHvhniT4NxXKt+UNVGWAoCt6RAgmLENBf0vgHvlRyZkm/8eEyLZA6ezO7aeUryRDF9rAOOoVwg0csbinqVnoNs8azZXgxYKMOkJvVOJnrBsuahKiq3ym594dMWJlyQw64PfVXodpJOaVzrlP8+WKoSRBx4oBktt05QS9jzFO6P2tSAwnVNmS2rPl7kHWncZ9hzWJNJDr0e6Ai2AEcqVB5cf1cGMCLPHaAluf+ZlCKn9MYqrWDogDdbg4jrR4hG/4mxfiAOmhktSf7Kkt5Jat4yv8Fgybk6tdfQlC2jf8lRmy7Ux1w6ZJsR0+YZSbmZc7pnUp4tVxUxVzscjQkg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Z3meYZXNnZgS9AHJpYmrtXrq+LRbWxgmnELSomVSKtI=;
- b=vV47qOPRJINPh/Ac5URlRkc9QLOZ+4ER2h8a5xFtaE7Kdbj6nDkgL6Q4KFRmb5CHTWij3Hm1y/JU3uE9glnw8zIiQXT9AOGL8Npabq4Ks7GOp4t7ff7Q58nkv7nxxf0+6uYmjqX5E+PjLcbKpgJUqVBNm48Kn5Do2CiHXnqF3Ck=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-From: Hirokazu Takahashi <taka@valinux.co.jp>
-To: xen-devel@lists.xenproject.org
-Cc: michal.orzel@amd.com,
-	jbeulich@suse.com,
-	Hirokazu Takahashi <taka@valinux.co.jp>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Juergen Gross <jgross@suse.com>
-Subject: [PATCH v4 28/30] tools/libxl: Add 'numa-node-id' property to DomU memory nodes
-Date: Mon, 21 Dec 2026 20:21:04 +0900
-Message-ID: <20261221112107.338468-29-taka@valinux.co.jp>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221112107.338468-1-taka@valinux.co.jp>
-References: <20261221112107.338468-1-taka@valinux.co.jp>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TY6P286CA0041.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b7::18) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:458::18)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
+ t=1797852200; bh=okxvUm3IxbDzTjoZT9h+L0OKiC6Z3+Q+r8v4H1Jb8po=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=A8I8MhR/dIV1NzYN7nLgGK0+BvRPxPtJa87gAzMugsebWv+zS1CrI4T3pcCkLlQKbKBnYL+T5FE
+ K/W/p951ovjHSiiPQNiL5sowtL4fblG3vh+EqBJKMaKNwdPE5bOXkoWt5juYX0KMfg9sCK7rCFxZ1
+ ThH+zIJv7sPtGaCn9x97a6tF7BuoJWZVousd3vwwn+vwwanEZ61HZY4+dChAnCKgbvVTVff3zI/Xb
+ 5uVUQw/CyJ2ruQkS8kdi1J+ijHgUSVCWDAQZBmfChZFf4oY/367qqYUa9/c1VxiTpSRAu/r4w1hLf
+ kaYcCpPu2xP80lQo8sPSZtSZCSQsEtgRsMNw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797852200; bh=HSFAv1cuk6rm8nObKjhIl4Yqs+m+RQ/cz96YMcFsaha=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=n+i3US5EX0qzw7J+1fxS5AogKHI
+ 4XKljvOV7U89HqKqNDG9VUV/h1sC38tZnNyGxC6ERpCr8XD/bnLEOQvEaf7o4dcZCK3XqZTgXwD/n
+ iSdRnWRX39kUfOJrvEgatMLBCQu6CnOdOR8kXKqgRw4h/EWAhbE33OL6QHZ3I7bhRC31MbU1glA76
+ FMsrLuWqDA5iYhWU3B8LS/GZXOLgMA1rclNdOc7CEha+XX3rM/rkIWD55EI5lZS2McEnB+KLMpNCd
+ 4H4rzmfvFDtV3PGbDmdGGSUr6Mj90ujNodTrsVRp9Qm9HXD9tnIuVdUFaIWrS6AylyW0EDMxsrf70
+ zEcVqHQ==
+X-YMail-OSG: VcWwLXIVM1mjiJCMrP_bykhBuvLTAiMGuLTm.FH4bE_iisPQaVRiRj.hLhvJbIl
+ PvOsVWIxl_RZTHkKT9UnxFxMhO5C8N.h9Snz6cEpCyBiTzth9wedVo0f.8VSpM0mqmRM17ex1ryI
+ JeYLAC2w9h2qKXsdjamHM5GQXTeYC5efhbGbs6Nuv2I2faFWcjN2S_GRciXarDJHYJ03o0PjWDwx
+ LOlDhqeaoLt6qguaSt2OxOjf0FOBbuCvo5RG.Cd8JDL87c4AkIisV2X5lAvoNHkYdhMSKhddLGoH
+ H2Vw2RqTSBXfJvw5pwhqCnu3FXUOBvQCmqlxVOv87uyL6vwIlmiVM4zGXk9UQxo6CYF6v8V_pLu8
+ v7PvzzSstjsAPEboUkjy1EJ_W3qM5kJAvlwMuoK3IhSMHssmf6P4ONHKYGuRmOn9dF.GYH82Pwt.
+ VnYqS8ODHKPLHT2Nu3C.tpO6rXuNUTzG53r1H95AeZCuobsguJSceaFpXObTOj7tX7uZ57EiwTSZ
+ wzM.aHAKDubM.i96KRwKTru.XXKEmi1uK6Bma2Djkh7Z3YjxPT09MuicjD_.vEBKvX4WrkiLQGL.
+ kt9QIGHyPFyYVZl3t2c_3PmeuN9.Y9R7F.o6gdIhJ_4gSrcrUgZGitzcptRZTV1Awi7.qpuCI7zI
+ fqtXJQJPEHMD52A55khUntuE.6P6j4g4j5_0JSrFpqMFpk7ZPCHKrvPT04tOzNVkaBXnxHBwuBKU
+ FixRAH3KYE_h5VZi8ujC_25JKhc0HKgda54tJyZsNz2PkdEiYMU3cFdgfs_mgCr93GaxG0_v2FzO
+ 0XaNrFrh.RpaqrwkH8tq5XAhrX63rKf_gYr53ZLNHU0YNmRXqKkMNq.Iq3ubsuqg9eLwYb125xm0
+ DSkkW.SKTlDfVTrot4iKoZTRO80vlK5WOEbRLLYbWyx22vLJtLOXjI1WgBgU8uNfbqlTM8G1KK6a
+ cUV0LL235ytW32IED53OzfpXvO7BJzcIxXgeG3o7RfAFzNgH..b65_pFeKX3aIGJuJIHcShCMDUz
+ 2Jim9ofpJ_m_qTNYHNGrk8mVKeGbkFQwEufDIeh1ySeg.N_eKuVr2cQ5dJvQbhNMNtcp7l_auyKb
+ Bk9Iti1FgRUZQ07_IyqNqWx8kzXdFCQZ3ErI8gut9lyTXIvExBWADIDX0zG6yn9VBjmBQ3tJChtu
+ olDLigv4LNtG4ydkx98AKA505x0MmraQNgAQEYwlNscoTfo4k7mkIDdbCrYp0fvzTjWSJwB6w8cT
+ aPU.RRNDd2_hTw0UWOWSxjbQfsKG3IgqoOqHt_Xs.rgdZUKH6_mU2AdxFDqMrNxCKMvM8dRzFBZ7
+ .DVG_0vD3r7gjoKWo.UXA9m7NhsHY2Bx_25pZmWJ8kj08oJ.O03pFJrvQHgejPHBNBW6alOvbfDz
+ 3dfaS2bCIBkkEo2hNgXHOzjSlXhgGBBRiRZRPjhOK2Tg9_UYLLFVQI5UFEQi3NFnyUexid7qZxhu
+ kHM3JLkwIYMDVWMhlxK0OxdN3iIi4NJqgSWFemnHHquJgzNnlr7nwipRrdL0e1qMf1Fy7ncurJfr
+ 2Jm3dtgUj6qoq46kQurZNg8L3dwqMoasaJKq5HaM8oLMT3gBPH7U9FLbFdJhrZkA_SY3324fG8y4
+ 7Zp2ysnnIr8zi0YVyZGOAmNtlYPTSA61hkSFPbtoDpVqijSgCepi8hVe91t8JpC1aumJaiptxNRM
+ rHVBwE7xnHv8cbv297BD2sSQeg7CBOKCGQ_lfX8WFK5Ltgr2TbIiw9yxQABKU.AmyUB6rGuUfpJ7
+ PCggiuXW67E9gp6rekKbMIIs1BQ0u36EaGfh.vF1Syisp0LOKqx1Gx7QkGwUIrjFK0XHKsM_FwbI
+ QNor.F1ysLA7eM2sIiBnsL1U7r0GyEyFo4m4Z.7nUeQTuCVGgdypR2Nf4RxqGB.FrA8npe6x6Plq
+ v0d0S_0WVPQETaHDdliVe3X7sjwGNNN_lRQmQmD3nhPRpj3nZ1yWtL4BzK2C.TgIarjkvw8YBOHY
+ c_I7jtsLv0ghZFT0pLv_cnvkIDHVtpA6cFNwvqOezIPb3Y7MbbvX8hjzvOrIVie4._Ov6mgDaVgl
+ C6gXcieWl14ce2A_5C35n9NwvYTAT7wv6cxMD4XmfaQ7cWNHjDWnoyTAXKZk6zAD9fq5zwp3_Ov5
+ CySNAxcsELJu7pOx4lr9H.nOK_rc07tzYLVR2FtItbedzRx4v_EfZAQfb.XdDTyKskX35.HrMmAj
+ qtZgLeV8QKE4spQg.CK3xKWsLcDJJRojAjA8JWiFryGJDY9D4zDVZaCDg6jmx0aJ9XDYhcQ--
+X-Sonic-MF: <jbeulich@aol.com>
+X-Sonic-ID: 5907ddb1-30ed-4a9d-b0e5-145669d4d354
+Message-ID: <4793d889-fbce-4aea-8d5d-2dd08c306ee5@aol.com>
+Date: Mon, 21 Dec 2026 12:23:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|TYCP286MB1828:EE_
-X-MS-Office365-Filtering-Correlation-Id: fcee872e-6cd4-43b7-9afd-08df5f54b669
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|10070799003|1800799024|10067099003|6133799003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261022115727099003|261009223027099003|261021123027099003|261026140227099003|261026121527099003|261102123227099003|56012099006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	kwXNjLOyppFGIDm2RIfOVCk0kbKWH4OLy7ydAvaHU4Z8Cm7lRiSqpG3IMm4Ql3m0nvHQ5uhjxSDVZ/WOv7bAHrgZ/q5gBqPi3lijlnqFzh4pYth2sOL6EeFqkbMfu+DrrQCv9ixU3viUP7t5JCeSQeweQVzIaPOZCLaQdAB30sbA8XvocvTEdBlWtFHrRGLu+GR7YRfpQUeqI4fXfJsJhxBpGMuqI6pa3H8DHLpyDs9gGgr9v2aQapxAq1dYoE3ZWCT2yv9CzNuArGt9D0yOmJlvr6rp6x2xG7aphdKApjf5NsRYIE6Lcu7+i9Fu4L5sxKG63PnuwiEaUn1dy3VXPrpsyIPeDOoVYOXRrxpUMXkfyjJY+dFCd1MA6N5OjMdcfoNo1qk7+qppC21DhTfCBqtGtspqdVHFL2tbMXUw9x+Cf8cl3HxlJxEFgFL9tD8RAgGiqZCL33b2QIQaXxmB8ygUwtsbw9V8aS3REt2iTgNXnSzRmMbOoRyMzK0lSJBkpVAtne4oum3zl7vMHCzOpEFGQGVthjNfSnAq14fDFxOtAKqTRs3GGoPtPOkS86/vVzonWcO7O7INBcAsKp93K9wS8FdMvFzooEcytgqtEssHjgC+BKXUqXYGkgG0iKRuBv3uQC3MGX5mIDoPNF61QnSuRoeQ/3f6vOkpn+q0fd4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(10070799003)(1800799024)(10067099003)(6133799003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261022115727099003)(261009223027099003)(261021123027099003)(261026140227099003)(261026121527099003)(261102123227099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?DtG7iz9Sn7FianO7LGVBmeEb3hFX+UuKvboZKgCdWLjxdv5UoL7gWz6Gz7w+?=
- =?us-ascii?Q?crypK/RMo2y0/iBbSvSe8kMIWPh6zghRzk2rLt85sdxo6y0TOrOnz54jvVLW?=
- =?us-ascii?Q?MfjnzG1D8ENxYe+pvo5yXKmhUPa2Q5zOQu3DMx/6B17KwU77K9Kbm2w8TU9z?=
- =?us-ascii?Q?a+rR9DuJj7TSPhIo19BcQYauUD354sHLduVE53kA61MWU3z9pXhpbHJpBAT+?=
- =?us-ascii?Q?8eUlUP5cyykzdsqSzeNlOhTKc/DuU8rexSZcLQl/891dctrnFl5m1V5SqlFs?=
- =?us-ascii?Q?hrd27bfFiR3irv/uCEYCLWhOWhNoVtn3+I5hxTetas6J6f6/iBrlhsoctW4A?=
- =?us-ascii?Q?jEZQVVBIbITIzV4DDiqohAGlffZ5239GuzWdjZqeb882Gc/0pxFRWrALlS1y?=
- =?us-ascii?Q?V8Qw/OnWHEv2I8YgTzCad2KBCI5ppOm1kor2o4iyIPOcrzK2iE5EiVLW95t5?=
- =?us-ascii?Q?Zq7i8kReKpXmhH5nBtBvvCN99JSEGIIOgKE/tIJsZ3EsjVn70zwSPigLMGSy?=
- =?us-ascii?Q?2NC10kQ1G3hZZykLuzyTIs9kFkZ71OkjRrWfCQh1z0BEu1rgrw+84NlhXp69?=
- =?us-ascii?Q?C/hJGRGBBvZeXDH+ygpebZlENW8PzN+pmVD3GOOis2eysduThEOxsJHPivOX?=
- =?us-ascii?Q?6T+Kcsq4kS0gcgNTaMY8JzKfz2NLQdC0YTZ8kVZb6Ycjf9P8Q8FXy8B71JiI?=
- =?us-ascii?Q?NRvzN5LyfPDq5V63h6pviS9UyO+06yVdzY4ktoH1VKJCLaWCvPjJdSMYt8ww?=
- =?us-ascii?Q?RYBjXlIrXBoVa+eeHHXTUcvEfEyx2200v6MWNGBN7LFgLIkGn4rTo7dsBIwy?=
- =?us-ascii?Q?RuZz1Y+JNzIOfjN1pnZue95+Xy6Y8ptqsBKp8jYO2S5aTJ2vzG9VxsVQXTjA?=
- =?us-ascii?Q?GUiOqoqqWHf0K6NctfIyWW82uPnomn2rosWCE9XL1Npbjo01KEz+Ty1oonxY?=
- =?us-ascii?Q?7pVUGDRKqlkFnion/FB6Q/PCZrEb93psTUoLHaBdj13XsEv5G5tfXsY6dZna?=
- =?us-ascii?Q?gLR1DZeXVrjwKDrMOg+OeOuiW5FKHkzDAyP4K2KPEHjUh/aqloVO9g+Ui8e5?=
- =?us-ascii?Q?6UTYnq/qt73kiiIsixZtClmk5dN8IRdnaB1Ek5ISjxvzxRDV8FvNCXJ27L/L?=
- =?us-ascii?Q?IeO5Hqlv1OxFnh80FqPiR2knVs692FyZ9BMNvm3BIFSaLgmUx4v0AZCzxmIe?=
- =?us-ascii?Q?LtSaKTd/JqGodRgrK4xsfitSHko6SRuv+eDieMfqrCJkdRi1ehMsRSTrLdLh?=
- =?us-ascii?Q?ayJsKE56Zhzh6MXqHxh54UZsfmxlZTkNhgjHM89MmwSS2kyGsXmj2DavmzsC?=
- =?us-ascii?Q?uidnC6Lj/iyjzUuDuL514w9zm3fz5C7Bo6zUoCd2K/pBXU9VGRVSgzGewhX/?=
- =?us-ascii?Q?GhOPyspWFzhP23F8cmXwco2DzbU6Hil4JDp6JZGt5jNOVMLLIFwRzwDLZz6f?=
- =?us-ascii?Q?V983Mo9uumJH1SKi6tTwHh5BfLaYCz8nypFpmuM0LskvTUV4mOhM6JD3qnQR?=
- =?us-ascii?Q?BTI3d9wZFaFh0PD9MzhZfupMLdVDr2x3NwENss8MNT4E7VaDWSaq2HcfAtv0?=
- =?us-ascii?Q?9h/c2+MB+ynWvFb6E8iHl7KIDsAcAiu46R5KBTrxHLOt8tmd/zKZuALBKCaG?=
- =?us-ascii?Q?a2FZQYP6wwr01L5cxptQ8nTdUweFdo7Btj2xuZxIh96HmF0rN+KUcfaTQzjK?=
- =?us-ascii?Q?IiXfg25oxRKp5Dc13yxNUwUXemxXAwSNCPTa4z/CznU45kbGZ63/VNmNWzt5?=
- =?us-ascii?Q?oRzh00EOzD36+bcx0nj10/WewQXnxf0qgcNQZThJkPLPJrUME9G0v3agdTBW?=
-X-MS-Exchange-AntiSpam-MessageData-1: JkYI9otEIfsPIg==
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: fcee872e-6cd4-43b7-9afd-08df5f54b669
-X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:22:35.2822
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RQSpKy3QB/l4slRYsFAqeXgFmzSujf8hwGsrtk70l0qYlu2mc7PPYGpnQR3u+aiI1Ue5nTWpCEXxyXMv3pRdoA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCP286MB1828
-X-purgate-ID: tlsNG-ef75cf/1797852159-36CDFAE4-F39F7036/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 28/42] xen/riscv: introduce IMSIC h/w interrupt file
+ attaching to vcpu
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: Romain Caritey <Romain.Caritey@microchip.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+ Connor Davis <connojdavis@gmail.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+ Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
+References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
+ <76f940e802db7ac8c4b02c3891678c3e5acb6971.1794562488.git.oleksii.kurochko@gmail.com>
+Content-Language: en-US
+From: Jan Beulich <jbeulich@aol.com>
+In-Reply-To: <76f940e802db7ac8c4b02c3891678c3e5acb6971.1794562488.git.oleksii.kurochko@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
+X-purgate-ID: tlsNG-720697/1797852201-32D906C6-7306DD77/0/0
 X-purgate-type: clean
-X-purgate-size: 3892
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-purgate-size: 3148
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the 'numa-node-id' property to the memory nodes in the Device
-Tree passed to DomU. The NUMA node to which each memory node
-belongs is determined based on the virtual NUMA configuration
-specified in the xl domain configuration file.
+On 13.11.2026 16:48, Oleksii Kurochko wrote:
+> @@ -435,6 +479,77 @@ int cf_check vcpu_imsic_init(struct vcpu *v)
+>      return 0;
+>  }
+>  
+> +/*
+> + * Arguments of the imsic_vsfile_local_*() helpers, which work on a guest
+> + * interrupt file of the pCPU they run on.
+> + */
+> +struct imsic_vsfile_data {
+> +    /* Guest interrupt file to work on, i.e. the hstatus.VGEIN selecting it. */
+> +    unsigned int hgei;
+> +    /* Number of 64-bit EIx groups to cover, see imsic_cfg.nr_eix. */
+> +    unsigned int nr_eix;
+> +};
+> +
+> +/* The state of this hart imsic_vsfile_select() changes. */
+> +struct imsic_vsfile_ctx {
+> +    unsigned long hstatus;
+> +    unsigned long vsiselect;
+> +};
+> +
+> +/*
+> + * vsiselect/vsireg only reach the guest interrupt file selected by
+> + * hstatus.VGEIN, so point VGEIN at file @hgei of this hart for the accesses
+> + * which follow. hstatus and vsiselect hold the state of the vCPU running on
+> + * this pCPU: save them into @ctx, for imsic_vsfile_deselect() to restore.
+> + */
+> +static void imsic_vsfile_select(unsigned int hgei,
+> +                                struct imsic_vsfile_ctx *ctx)
+> +{
+> +    unsigned long hstatus;
+> +
+> +    ctx->vsiselect = csr_read(CSR_VSISELECT);
+> +    ctx->hstatus = csr_read(CSR_HSTATUS);
+> +
+> +    hstatus = ctx->hstatus & ~HSTATUS_VGEIN;
+> +    hstatus |= MASK_INSR(hgei, HSTATUS_VGEIN);
+> +    csr_write(CSR_HSTATUS, hstatus);
+> +}
+> +
+> +static void imsic_vsfile_deselect(const struct imsic_vsfile_ctx *ctx)
+> +{
+> +    csr_write(CSR_HSTATUS, ctx->hstatus);
+> +    csr_write(CSR_VSISELECT, ctx->vsiselect);
+> +}
 
-Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
----
- tools/libs/light/libxl_arm.c | 50 +++++++++++++++++++++++++++++-------
- 1 file changed, 41 insertions(+), 9 deletions(-)
+What does "deselect" mean here? Not "nothing is selected afterwards", aiui?
+Is "deselect" the right wording choice then? Else what guarantees that it's
+"nothing" which is selected, when you only restore a previously saved value?
 
-diff --git a/tools/libs/light/libxl_arm.c b/tools/libs/light/libxl_arm.c
-index df8a13af5d..025030a4e3 100644
---- a/tools/libs/light/libxl_arm.c
-+++ b/tools/libs/light/libxl_arm.c
-@@ -694,25 +694,53 @@ static int make_optee_node(libxl__gc *gc, void *fdt)
- }
- 
- static int make_memory_nodes(libxl__gc *gc, void *fdt,
-+                             const libxl_domain_build_info *b_info,
-                              const struct xc_dom_image *dom)
- {
-     int res, i;
-     const char *name;
-     const uint64_t bankbase[] = GUEST_RAM_BANK_BASES;
- 
--    for (i = 0; i < GUEST_RAM_BANKS; i++) {
--        name = GCSPRINTF("memory@%"PRIx64, bankbase[i]);
-+    if (dom->nr_vmemranges == 0) {
-+        for (i = 0; i < GUEST_RAM_BANKS; i++) {
-+            name = GCSPRINTF("memory@%"PRIx64, bankbase[i]);
- 
--        LOG(DEBUG, "Creating placeholder node /%s", name);
-+            LOG(DEBUG, "Creating placeholder node /%s", name);
- 
-+            res = fdt_begin_node(fdt, name);
-+            if (res) return res;
-+
-+            res = fdt_property_string(fdt, "device_type", "memory");
-+            if (res) return res;
-+
-+            res = fdt_property_regs(gc, fdt, GUEST_ROOT_ADDRESS_CELLS,
-+                                    GUEST_ROOT_SIZE_CELLS, 1, 0, 0);
-+            if (res) return res;
-+
-+            res = fdt_end_node(fdt);
-+            if (res) return res;
-+        }
-+
-+        return 0;
-+    }
-+
-+    for (i = 0; i < dom->nr_vmemranges; i++) {
-+        uint64_t start_addr = dom->vmemranges[i].start;
-+        uint64_t size = dom->vmemranges[i].end - start_addr;
-+        uint32_t nid = dom->vmemranges[i].nid;
-+        uint64_t regs[2] = { cpu_to_fdt64(start_addr), cpu_to_fdt64(size) };
-+
-+        name = GCSPRINTF("memory@%"PRIx64, start_addr);
-         res = fdt_begin_node(fdt, name);
-         if (res) return res;
- 
-         res = fdt_property_string(fdt, "device_type", "memory");
-         if (res) return res;
- 
--        res = fdt_property_regs(gc, fdt, GUEST_ROOT_ADDRESS_CELLS, GUEST_ROOT_SIZE_CELLS,
--                                1, 0, 0);
-+        res = fdt_property(fdt, "reg", regs, sizeof(regs));
-+        if (res) return res;
-+
-+        res = fdt_property_u32(fdt, "numa-node-id", nid);
-         if (res) return res;
- 
-         res = fdt_end_node(fdt);
-@@ -1389,7 +1417,7 @@ next_resize:
-         FDT( make_cpus_node(gc, fdt, info->max_vcpus, ainfo) );
-         FDT( make_psci_node(gc, fdt) );
- 
--        FDT( make_memory_nodes(gc, fdt, dom) );
-+        FDT( make_memory_nodes(gc, fdt, info, dom) );
- 
-         switch (info->arch_arm.gic_version) {
-         case LIBXL_GIC_VERSION_V2:
-@@ -1740,10 +1768,14 @@ int libxl__arch_domain_finalise_hw_description(libxl__gc *gc,
-     if (res)
-         return res;
- 
--    for (i = 0; i < GUEST_RAM_BANKS; i++) {
--        const uint64_t size = (uint64_t)dom->rambank_size[i] << XC_PAGE_SHIFT;
-+    if (d_config->b_info.num_vnuma_nodes == 0) {
-+        for (i = 0; i < GUEST_RAM_BANKS; i++) {
-+            const uint64_t size = (uint64_t)dom->rambank_size[i] << XC_PAGE_SHIFT;
- 
--        finalise_one_node(gc, fdt, "/memory", bankbase[i], size);
-+            finalise_one_node(gc, fdt, "/memory", bankbase[i], size);
-+        }
-+    } else {
-+        LOG(DEBUG, "vNUMA enabled: skipping memory node finalisation as nodes are already populated");
-     }
- 
-     if (dom->acpi_modules[0].data) {
--- 
-2.43.0
+> @@ -736,3 +851,109 @@ int __init vimsic_make_domu_dt_node(struct kernel_info *kinfo,
+>  
+>      return fdt_end_node(fdt);
+>  }
+> +
+> +/*
+> + * Take a h/w guest interrupt file on the pCPU @v runs on and make it the
+> + * vCPU's one.
+> + *
+> + * hstatus.VGEIN is deliberately left alone: it must only point at a file
+> + * which already holds the vCPU's interrupt state, and the file taken here is
+> + * zeroed, which is all the state only a vCPU which hasn't run yet has. Hence
+> + * it is up to the caller to set hstatus.VGEIN at the right moment, see
+> + * imsic_vsfile_set_vgein().
+> + *
+> + * Returns the id of the file, or 0, with the domain crashed, if none could be
+> + * taken.
+> + */
+> +static unsigned int imsic_vsfile_acquire(struct vcpu *v)
+> +{
+> +    unsigned int cpu = v->processor;
+> +    struct imsic_vsfile_data vsfile_data = { .nr_eix = imsic_cfg.nr_eix };
+> +    unsigned int vsfile_id;
+> +    int rc;
+> +
+> +    /* @v gets a file of the pCPU it runs on, which clears it below. */
+> +    ASSERT(cpu == smp_processor_id());
 
+Is it the pCPU which clear the file (without us explicitly telling it to), or
+is it rather the code below which does the clearing? (Asking because the
+comment is a little odd for me to read.)
+
+Jan
 
