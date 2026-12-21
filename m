@@ -2,41 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CFF7606A641
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956A3606A33D
 	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=bjG5LkoC
-Received: from list by lists.xenproject.org with outflank-mailman.1544374.1719640 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=AzAPXYaX
+Received: from list by lists.xenproject.org with outflank-mailman.1544373.1719631 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfhio-0008Jh-Lj; Mon, 21 Dec 2026 18:02:54 +0000
+	id 1xfhio-0008EX-6X; Mon, 21 Dec 2026 18:02:54 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544374.1719640; Mon, 21 Dec 2026 18:02:54 +0000
+Received: by outflank-mailman (output) from mailman id 1544373.1719631; Mon, 21 Dec 2026 18:02:54 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfhio-0008HE-Fr; Mon, 21 Dec 2026 18:02:54 +0000
-Received: by outflank-mailman (input) for mailman id 1544374;
+	id 1xfhio-0008EQ-3P; Mon, 21 Dec 2026 18:02:54 +0000
+Received: by outflank-mailman (input) for mailman id 1544373;
  Mon, 21 Dec 2026 18:02:53 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xfhin-0008EK-Hu
+ (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xfhim-0008E9-TS
  for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 18:02:53 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfhim-003w3K-Uq
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 19:02:52 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xfhil-006KlQ-RI
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 19:02:51 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b2969cb-bab6-0a2a0a5309dd-0a2a450cdf52-2
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:02:52 +0100
+ id 6b2969b4-e002-0a2a0a5209dd-0a2a45059ad8-42
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:02:51 +0100
 Received: from [213.182.54.11] (helo=mailo.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b2969cc-f479-0a2a450c0019-d5b6360bcb9c-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:02:52 +0100
+ id 6b2969cb-4cb1-0a2a45050019-d5b6360bb882-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:02:51 +0100
 Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Mon, 21 Dec 2026 19:02:52 +0100 (CET)
+ Mon, 21 Dec 2026 19:02:50 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,24 +47,24 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mailo header.d=bernhard.kaindl.dev header.i="@bernhard.kaindl.dev" header.h="X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:X-Mailer"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bernhard.kaindl.dev;
-	s=mailo; t=1797876172;
-	bh=P59lvT8NJ5bwARMSJy6puobgR+hA2klIGixSjSq8yCU=;
+	s=mailo; t=1797876171;
+	bh=rpdsKdCorXrE/gqvFV9CUn0znY7cs++LWyMylLc/zq4=;
 	h=X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	b=bjG5LkoCTDHc+uHM0l9thxwEQ2cizIkEZG8Txo0Fh2YRTAUnI5pjlmWmK661Ihd3g
-	 6cavIkJMgGxqiSNG0pfqePWmLpO2HqA6QIqcmc76tl6VDeg/rU5GH3yVugMjryQ98+
-	 E/VU+T/ZJwwLmhc43klfZTWdC6PKXOlNE7Wpw64c=
-X-EA-Auth: s2Ysp822C+nX9TrVMUf1yjl8OPzU3jdt8JsJLQtbAkW3ye9QDJoDwAT2TGHjMrs67QZbILmQRywb5aQ/J6TQ8b8mVEVg5oa9sR01K931eQ458oPzBouadw==
+	b=AzAPXYaXgGni9d6lkXQmJShnBtZzm+mFsI1KEVMN77j7efYRtwoObqRB551l4Z1vs
+	 oJF3lgf8/8/3ZoDcixxTfK3eNDvdnrJw/EDMXpTpZD52k9aFH939vsZX1gEAotH5UM
+	 st+TcoJLdHQ/BdLAzbrSog0vHkL5ODuBhr5t7OGc=
+X-EA-Auth: 9K3Vc4jkcjmRv1AJtLgHwpuo55XpVJXQ33VQcmbdYq2Q9XvhLWnJmz4Mw7NqXSofqXFX0zVR+rY17tBY7kAxNzNQzYlpNv2dd1me+/Gi0vIQgmK01zz/NQ==
 From: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
-Date: Mon, 21 Dec 2026 19:02:29 +0100
-Subject: [PATCH v2 2/7] docs: Add sphinx-autobuild and support selecting
- the theme
+Date: Mon, 21 Dec 2026 19:02:28 +0100
+Subject: [PATCH v2 1/7] docs: Include Markdown design docs in the Sphinx
+ doc site
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-claims-docs-v8-v2-2-e941685ace3d@bernhard.kaindl.dev>
+Message-Id: <20261221-claims-docs-v8-v2-1-e941685ace3d@bernhard.kaindl.dev>
 References: <20261221-claims-docs-v8-v2-0-e941685ace3d@bernhard.kaindl.dev>
 In-Reply-To: <20261221-claims-docs-v8-v2-0-e941685ace3d@bernhard.kaindl.dev>
 To: xen-devel@lists.xenproject.org
@@ -78,214 +78,277 @@ Cc: Stefano Stabellini <sstabellini@kernel.org>,
  "Daniel P. Smith" <dpsmith@apertussolutions.com>, 
  Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797876168; l=7230;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797876168; l=9071;
  i=xen-devel@bernhard.kaindl.dev; s=20261024; h=from:subject:message-id;
- bh=noPSuTHH8BFsjdpOG81p/E8r4pLQRUUchUQ5Jc2lw/4=;
- b=kZMk+a+PIm6uZLpcoZiK75Mc2wMe+19BbgtDF9j6B2XUug8YAgi2kjMh4Vbbh42S6hsrI+ALo
- 52jzmhlzIbtD+5imJ6q7H0WLLi7iMuLvupj1IGCHTZ8QlNgvrej0Swk
+ bh=dM5p8JztalJ36kyw/CHknTU4hOmnLtx9znvhlfBzL7A=;
+ b=KJC9ajtBheiCQTep+ZCFLcWQy8QPAH0VepNj2FSNkQwd+Qr+0CBhKSxWdBqeBQ7IJKDkGETu9
+ ZbgRG38vOnEC+MQerCux7Iu2UVtUsWYDkem5OzFSmkDW3Vtn/N7pNAO
 X-Developer-Key: i=xen-devel@bernhard.kaindl.dev; a=ed25519;
  pk=oIjnI/us0Uh5d/WP18V5IQq/FrLPUp+W0JAhJ9QCQIs=
-X-purgate-ID: tlsNG-d25034/1797876172-03CD3A5B-F668D8B8/0/0
+X-purgate-ID: tlsNG-c201ff/1797876171-F62AB2A1-16FFF647/0/0
 X-purgate-type: clean
-X-purgate-size: 7236
-X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 9077
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,NUMERIC_HTTP_ADDR,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT,WEIRD_PORT autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for building the docs with sphinx-autobuild.
+Some design docs are written in Markdown. With m2r2, the Sphinx site
+gets Markdown support including alert blocks.
 
-It auto-renders the docs site on each change and also refreshes
-the web browser on each change, so you can edit docs and see
-the effect within seconds in the browser window:
+The Hyperlaunch Design Documents need rearranging and section levels
+fixes. Rearrange them in the Hypervisor Guide and fix the section
+level bugs that cause the title "1 Hypervisor Design Document".
 
-    https://github.com/sphinx-doc/sphinx-autobuild#readme
-
-Command:
-
-    $ make -C docs sphinx-autobuild
-    [Sphinx build output as usual]
-    Serving on http://127.0.0.1:8000
-
-While at it, support changing the Sphinx theme in an easy way.
+As Sphinx issues big WARNING messages for documents not included in
+the documentation, and we don't want to include outdated docs, move
+the non-cooperative migration and qemu-deprivileged design docs to
+designs/orphaned/ and add */orphaned to conf.py's exclude_patterns.
 
 Signed-off-by: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
 ---
 v2:
-- Use $(PYTHON) instead of `python`.
-- Moved venv creation to docs/sphinx/.venv to avoid gitignore changes
+- Added a Sphinx warning message when the m2r2 module is not found.
+- Skip the rename of the nested virt document, but still fix its heading
+  levels to fix WARNING messages issued by Sphinx when including it.
+- Move docs on non-cooperative migration and qemu-deprivileged to orphaned
+  and exclude whem while parsing to postpone decisions about them.
+- Updated the Commit message
+- Changed the venv for the sphinx-autobuild target to docs/sphinx/.venv
+  to keep all sphinx build files below docs/sphinx.
+- Note: While sphinx-autobuild declares that it ignores .venv dirs, this
+  support is actually non-functional and venv dirs must be excluded on
+  the Sphinx level in docs/conf.py itself to prevent Sphinx itself from
+  parsing files inside the Python venv directory. The exclusions on the
+  sphinx-autobuild level are to avoid triggering parsing runs that are
+  not needed, while the exclusions on the Sphinx conf.py level are for
+  which files Sphinx itself must never attempt to parse.
 ---
- docs/Makefile         | 19 ++++++++++++-
- docs/conf.py          | 78 +++++++++++++++++++++++++++++++++++++++++++--------
- docs/requirements.txt |  1 +
- 3 files changed, 86 insertions(+), 12 deletions(-)
+ .readthedocs.yaml                                       |  9 +++++----
+ docs/conf.py                                            | 14 +++++++++++++-
+ docs/designs/index.rst                                  | 17 +++++++++++++++++
+ docs/designs/launch/hyperlaunch.rst                     |  4 ++--
+ docs/designs/launch/index.rst                           | 10 ++++++++++
+ docs/designs/nested-svm-cpu-features.md                 |  8 +++++---
+ .../designs/{ => orphaned}/non-cooperative-migration.md |  0
+ docs/designs/{ => orphaned}/qemu-deprivilege.md         |  0
+ docs/hypervisor-guide/index.rst                         | 12 ++++++++++--
+ docs/index.rst                                          |  2 --
+ docs/requirements.txt                                   |  2 ++
+ 11 files changed, 64 insertions(+), 14 deletions(-)
 
-diff --git a/docs/Makefile b/docs/Makefile
-index 8e68300e3b..036a3682f1 100644
---- a/docs/Makefile
-+++ b/docs/Makefile
-@@ -55,6 +55,23 @@ build: html txt pdf man-pages figs
- sphinx-html:
- 	sphinx-build -b html . sphinx/html
+diff --git a/.readthedocs.yaml b/.readthedocs.yaml
+index d3aff7662e..edf79dc3d4 100644
+--- a/.readthedocs.yaml
++++ b/.readthedocs.yaml
+@@ -9,10 +9,11 @@ build:
+   tools:
+     python: "latest"
  
-+.PHONY: sphinx/.venv
-+sphinx/.venv:
-+	if [ ! -d sphinx/.venv ]; then python -m venv sphinx/.venv; fi
-+	. sphinx/.venv/bin/activate && pip install -r requirements.txt
-+
-+.PHONY: sphinx-build
-+sphinx-build: sphinx/.venv
-+	. sphinx/.venv/bin/activate && $(MAKE) sphinx-html
-+
-+.PHONY: sphinx-autobuild
-+# Target for running sphinx-autobuild to automatically rebuild HTML on changes
-+# The re-ingore option tells sphinx-autobuild which files or directories to
-+# ignore when watching for changes as they are not part of Sphinx HTML output.
-+sphinx-autobuild: sphinx/.venv
-+	. sphinx/.venv/bin/activate && sphinx-autobuild \
-+		--re-ignore '(^|/)(html|man[0-9]|pdf|txt|Makefile)(/|$$)' . sphinx/html
-+
- .PHONY: html
- html: $(DOC_HTML) html/index.html
+-  jobs:
+-    post_install:
+-      # Instead of needing a separate requirements.txt
+-      - python -m pip install --upgrade --no-cache-dir sphinx-rtd-theme
++python:
++  install:
++    # Avoids fragmentation of the dependencies across multiple files,
++    # and makes it easier to maintain the dependencies in one place.
++    - requirements: docs/requirements.txt
  
-@@ -77,7 +94,7 @@ clean: clean-man-pages
- 	$(MAKE) -C figs clean
- 	rm -rf .word_count *.aux *.dvi *.bbl *.blg *.glo *.idx *~
- 	rm -rf *.ilg *.log *.ind *.toc *.bak *.tmp core
--	rm -rf html txt pdf sphinx/html
-+	rm -rf html txt pdf sphinx/html sphinx/.venv
- 
- .PHONY: distclean
- distclean: clean
+ sphinx:
+   configuration: docs/conf.py
 diff --git a/docs/conf.py b/docs/conf.py
-index cd3941b494..70955fe0a9 100644
+index 2fb8bafe65..cd3941b494 100644
 --- a/docs/conf.py
 +++ b/docs/conf.py
-@@ -6,6 +6,8 @@
- # For the full list of built-in configuration values, see the documentation:
- # https://www.sphinx-doc.org/en/master/usage/configuration.html
+@@ -22,7 +22,9 @@ import sys
+ # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
  
-+import importlib
-+import os
- import sys
+ import sphinx
++import sphinx.util.logging
  
- # -- Path setup --------------------------------------------------------------
-@@ -28,6 +30,7 @@ logger = sphinx.util.logging.getLogger(__name__)
++logger = sphinx.util.logging.getLogger(__name__)
  project = u'Xen'
  copyright = u'2019-%Y, The Xen development community'
  author = u'The Xen development community'
-+theme = os.environ.get("XEN_SPHINX_THEME", "rtd")
+@@ -63,6 +65,14 @@ needs_sphinx = '1.4'
+ # ones.
+ extensions = []
  
- if sphinx.version_info < (8, 1):
-     from datetime import datetime
-@@ -58,7 +61,7 @@ finally:
- 
- # If your documentation needs a minimal Sphinx version, state it here.
- #
--needs_sphinx = '1.4'
-+needs_sphinx = "1.4"
- 
- # Add any Sphinx extension module names here, as strings. They can be
- # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
-@@ -105,16 +108,6 @@ highlight_language = 'none'
- # -- Options for HTML output -------------------------------------------------
- # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
- 
--# The theme to use for HTML and HTML Help pages.  See the documentation for
--# a list of builtin themes.
--#
--try:
--    import sphinx_rtd_theme
--    html_theme = 'sphinx_rtd_theme'
--    html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
--except ImportError:
--    sys.stderr.write('Warning: The Sphinx \'sphinx_rtd_theme\' HTML theme was not found. Make sure you have the theme installed to produce pretty HTML output. Falling back to the default theme.\n')
--
- # Theme options are theme-specific and customize the look and feel of a theme
- # further.  For a list of options available for each theme, see the
- # documentation.
-@@ -136,6 +129,69 @@ html_static_path = []
- #
- # html_sidebars = {}
- 
-+# The theme to use for HTML and HTML Help pages.  See the documentation for
-+# a list of builtin themes.
-+#
-+if theme == "rtd":  # RTD is the familiar theme by Read the Docs
-+    theme_mod = "sphinx_rtd_theme"
-+    theme_deb = "python3-sphinx-rtd-theme"
-+elif theme == "book":  # Theme with bright&dark modes based on the pydata theme
-+    theme_mod = "sphinx_book_theme"
-+    theme_deb = "python3-sphinx-book-theme"
-+else:  # pydata and other themes:
-+    theme_mod = f"{theme}_sphinx_theme"
-+    theme_deb = f"python3-{theme}-sphinx-theme"
-+
++# Markdown to reStructuredText conversion using M2R2
 +try:
-+    importlib.import_module(theme_mod)
-+    html_theme = theme_mod
++    import m2r2
++
++    extensions.append("m2r2")
 +except ImportError:
-+    logger.warning(f"{theme_mod} not found, falling back to the default.")
++    logger.warning("m2r2 not found, Markdown files will not be converted.")
 +
-+
-+# Notify users about missing dependencies and how to install them,
-+# and do so after the build is finished to be seen more easily:
-+def on_build_finished(app, exception):
-+    """
-+    Hook to run after the build is finished, to check for missing
-+    theme and extensions and print instructions for installing them.
-+    """
-+    if exception:  # If an exception don't add unrelated instructions
-+        return
-+
-+    theme_pip = theme_mod.replace('_', '-')
-+    common_install = f"""\n
-+        Alternatively, you can use pipx to install sphinx and the needed
-+        extras in an isolated environment with:\n
-+            pipx install sphinx
-+            pipx runpip sphinx install -r docs/requirements.txt {theme_pip}\n
-+        Alternatively, `make -C docs sphinx-build` builds the docs
-+        in a suitable Python environment with all dependencies.\n"""
-+
-+    # See https://sphinx-book-theme.readthedocs.io for more info:
-+    if sys.modules.get(theme_mod):
-+        print(f"Using the `{html_theme}` HTML theme for rendering the docs.")
-+    else:
-+        logger.warning(f"""To fix rendering the theme, install `{theme_pip}`.
-+        On Debian-based systems, you can install it with:\n
-+            sudo apt install {theme_deb}""" + common_install)
-+
-+    # See https://github.com/sphinx-doc/sphinx-autobuild#readme for more info:
-+    try:
-+        import sphinx_autobuild
-+    except ImportError:
-+        logger.info(f"""The generated documentation is available at:\n
-+            file://{app.outdir}/index.html\n
-+            To auto-rebuild and auto-refresh on changes, install
-+            `sphinx-autobuild` in your Python venv and run:
-+            sphinx-autobuild docs {app.outdir}\nor use
-+            `make -C docs sphinx-autobuild` to build & serve the documentation
-+            with auto-rebuild and auto-refresh on changes.""")
-+
-+
-+def setup(app):
-+    app.connect("build-finished", on_build_finished)
-+
+ # Add any paths that contain templates here, relative to this directory.
+ templates_path = ['_templates']
  
- # -- Options for HTMLHelp output ---------------------------------------------
+@@ -82,7 +92,9 @@ language = 'en'
+ # List of patterns, relative to source directory, that match files and
+ # directories to ignore when looking for source files.
+ # This pattern also affects html_static_path and html_extra_path.
+-exclude_patterns = [u'sphinx/output', 'Thumbs.db', '.DS_Store']
++exclude_patterns = [
++    "sphinx/output", "sphinx/.venv", "Thumbs.db", ".DS_Store", "*/orphaned"
++]
  
+ # The name of the Pygments (syntax highlighting) style to use.
+ pygments_style = None
+diff --git a/docs/designs/index.rst b/docs/designs/index.rst
+new file mode 100644
+index 0000000000..274aa6483c
+--- /dev/null
++++ b/docs/designs/index.rst
+@@ -0,0 +1,17 @@
++.. SPDX-License-Identifier: CC-BY-4.0
++
++Design documents
++================
++
++Design documents and implementation details for the Xen hypervisor.
++
++These are intended for developers working on the Xen hypervisor,
++and for those interested in the internal workings of Xen.
++
++.. toctree::
++   :maxdepth: 2
++   :numbered: 2
++
++   launch/index
++   nested-svm-cpu-features
++   xenstore-migration
+diff --git a/docs/designs/launch/hyperlaunch.rst b/docs/designs/launch/hyperlaunch.rst
+index 3bed36f976..aa7c2798a3 100644
+--- a/docs/designs/launch/hyperlaunch.rst
++++ b/docs/designs/launch/hyperlaunch.rst
+@@ -2,8 +2,6 @@
+ Hyperlaunch Design Document
+ ###########################
+ 
+-.. sectnum:: :depth: 4
+-
+ This post is a Request for Comment on the included v4 of a design document that
+ describes Hyperlaunch: a new method of launching the Xen hypervisor, relating
+ to dom0less and work from the Hyperlaunch project. We invite discussion of this
+@@ -13,6 +11,8 @@ Xen Development mailing list.
+ 
+ 
+ .. contents:: :depth: 3
++   :backlinks: entry
++   :local:
+ 
+ 
+ Introduction
+diff --git a/docs/designs/launch/index.rst b/docs/designs/launch/index.rst
+new file mode 100644
+index 0000000000..afd845296d
+--- /dev/null
++++ b/docs/designs/launch/index.rst
+@@ -0,0 +1,10 @@
++.. SPDX-License-Identifier: CC-BY-4.0
++
++Hyperlaunch
++===========
++
++.. toctree::
++   :maxdepth: 2
++
++   hyperlaunch
++   hyperlaunch-devicetree
+diff --git a/docs/designs/nested-svm-cpu-features.md b/docs/designs/nested-svm-cpu-features.md
+index ce168e68e1..4a1971ec84 100644
+--- a/docs/designs/nested-svm-cpu-features.md
++++ b/docs/designs/nested-svm-cpu-features.md
+@@ -1,4 +1,4 @@
+-# Nested SVM (AMD) CPUID requirements
++# Nested SVM
+ 
+ The first step in making nested SVM production-ready is to make sure
+ that all features are implemented and well-tested.  To make this
+@@ -7,10 +7,12 @@ nested virt to a specific subset of host and guest features.  This
+ document describes the criteria for deciding on features, and the
+ rationale behind each feature.
+ 
++## CPUID requirements
++
+ For AMD, all virtualization-related features can be found in CPUID
+ leaf 8000000A:edx
+ 
+-# Criteria
++### Criteria
+ 
+ - Processor support: At a minimum we want to support processors from
+   the last 5 years.  All things being equal, we'd prefer to cover
+@@ -36,7 +38,7 @@ leaf 8000000A:edx
+   L0 / L1 CPUID bits that are faster than slower.
+ 
+ 
+-# Bits
++### Bits
+ 
+ - 0 `NP` *Nested Paging*: Required both for L0 and L1.
+ 
+diff --git a/docs/designs/non-cooperative-migration.md b/docs/designs/orphaned/non-cooperative-migration.md
+similarity index 100%
+rename from docs/designs/non-cooperative-migration.md
+rename to docs/designs/orphaned/non-cooperative-migration.md
+diff --git a/docs/designs/qemu-deprivilege.md b/docs/designs/orphaned/qemu-deprivilege.md
+similarity index 100%
+rename from docs/designs/qemu-deprivilege.md
+rename to docs/designs/orphaned/qemu-deprivilege.md
+diff --git a/docs/hypervisor-guide/index.rst b/docs/hypervisor-guide/index.rst
+index 520fe01554..9c80333055 100644
+--- a/docs/hypervisor-guide/index.rst
++++ b/docs/hypervisor-guide/index.rst
+@@ -1,11 +1,19 @@
+ .. SPDX-License-Identifier: CC-BY-4.0
+ 
+-Hypervisor documentation
+-========================
++Hypervisor Guide
++================
++
++The Hypervisor Guide provides an overview of the Xen hypervisor's
++architecture and design, covering its core components, features,
++and how it manages resources for :term:`guest` domains.
++
++It serves as a comprehensive reference for developers and users interested
++in understanding the inner workings of the Xen hypervisor.
+ 
+ .. toctree::
+    :maxdepth: 2
+ 
++   ../designs/index
+    code-coverage
+ 
+    x86/index
+diff --git a/docs/index.rst b/docs/index.rst
+index 57da8c2708..32c4dcdcae 100644
+--- a/docs/index.rst
++++ b/docs/index.rst
+@@ -62,8 +62,6 @@ Documents in need of some rearranging.
+ .. toctree::
+    :maxdepth: 2
+ 
+-   designs/launch/hyperlaunch
+-   designs/launch/hyperlaunch-devicetree
+    misc/xen-makefiles/makefiles
+    misra/index
+    fusa/index
 diff --git a/docs/requirements.txt b/docs/requirements.txt
-index 46304f71c8..243d89a306 100644
---- a/docs/requirements.txt
+new file mode 100644
+index 0000000000..46304f71c8
+--- /dev/null
 +++ b/docs/requirements.txt
-@@ -1,2 +1,3 @@
- m2r2==2.1.0
- sphinx-rtd-theme==3.1.0
-+sphinx-autobuild==2025.08.25
+@@ -0,0 +1,2 @@
++m2r2==2.1.0
++sphinx-rtd-theme==3.1.0
 
 -- 
 2.43.0
