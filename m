@@ -2,52 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1311606A338
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 09:58:27 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1543760.1719014 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC58606A680
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 10:11:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tqwy1lEu
+Received: from list by lists.xenproject.org with outflank-mailman.1543768.1719024 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfa9c-0007q0-MV; Mon, 21 Dec 2026 09:58:04 +0000
+	id 1xfaLu-0002Gs-Rq; Mon, 21 Dec 2026 10:10:46 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543760.1719014; Mon, 21 Dec 2026 09:58:04 +0000
+Received: by outflank-mailman (output) from mailman id 1543768.1719024; Mon, 21 Dec 2026 10:10:46 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfa9c-0007pt-J5; Mon, 21 Dec 2026 09:58:04 +0000
-Received: by outflank-mailman (input) for mailman id 1543760;
- Mon, 21 Dec 2026 09:58:03 +0000
+	id 1xfaLu-0002Gl-OE; Mon, 21 Dec 2026 10:10:46 +0000
+Received: by outflank-mailman (input) for mailman id 1543768;
+ Mon, 21 Dec 2026 10:10:45 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Anandu.Padinhare@electrifex.com>) id 1xfa9a-0007pn-VS
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 09:58:03 +0000
+ (envelope-from <Roger.Pau@amd.com>) id 1xfaLt-0002Ge-Bi
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 10:10:45 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfa9a-00GJJ8-88
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 10:58:02 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xfaLs-002RgJ-2x
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:10:44 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Anandu.Padinhare@electrifex.com>)
- id 6b28f826-2eae-0a2a0a5409dd-0a2a450ac0b8-18
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 10:58:02 +0100
-Received: from [3.110.59.166] (helo=repost.tmes-in.trendmicro.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Anandu.Padinhare@electrifex.com>)
- id 6b28f827-f2d2-0a2a450a0019-036e3ba6a5ff-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 10:58:01 +0100
-Received: from 40.107.57.126_.trendmicro.com (unknown [172.26.63.112])
- by repost.tmes-in.trendmicro.com (Postfix) with SMTP id 85F72C0001F6;
- Mon, 21 Dec 2026 09:57:58 +0000 (UTC)
-Received: from MA0PR01CU012.outbound.protection.outlook.com (unknown
- [40.107.57.126])
- by repre.tmes-in.trendmicro.com (Trend Micro Email Security) with ESMTPS id
- 033C9C000439; Mon, 21 Dec 2026 09:57:53 +0000 (UTC)
-Received: from MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:cc::6)
- by PN4PR01MB11683.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:2c7::15) with
- Microsoft SMTP Server (version=TLS1_2,
+ (envelope-from <Roger.Pau@amd.com>)
+ id 6b28fb15-2eae-0a2a0a5409dd-0a2a4507e010-28
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:10:43 +0100
+Received: from [52.101.52.38]
+ (helo=BL2PR02CU003.outbound.protection.outlook.com)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Roger.Pau@amd.com>)
+ id 6b28fb22-b4ea-0a2a45070019-3465342670a3-4
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:10:43 +0100
+Received: from SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13) by SA1PR12MB6918.namprd12.prod.outlook.com
+ (2603:10b6:806:24d::8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 09:57:51 +0000
-Received: from MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
- ([fe80::c284:c893:95b6:d2a3]) by MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
- ([fe80::c284:c893:95b6:d2a3%3]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 09:57:51 +0000
+ 2026 10:10:39 +0000
+Received: from SAWPR12MB999315.namprd12.prod.outlook.com
+ ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
+ ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 10:10:39 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -56,209 +52,238 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; none
-X-TM-MAIL-RECEIVED-TIME: 1797847074.013000
-X-TM-MAIL-UUID: 0a6f87f8-1b32-4876-b6cc-e07160ad93f8
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ch3PBd0FJfWLLKMSOA2/Fj1Oq4ajquJujuhFjC16U8faY6yA9NSVGsu1cUR0aQPSq64m/D8HnixPoiAjvUecLR9/6OWvxcFV/81n9z78ZEox5SggCtuZenm/MMrBl6bFk+CHHWrF6NK0U6pIgyTva4oFuPfjS5va7RpWzkPu8+ZubSMjab4iVJzx/v9msj8uF42dAA9qrust7Li43+pXjeD3RL5TmdwSDGfeCoaHJadnGVOO4lRTSzikBiOPouEOrgKXa0dZpfgTcvNUdEHdtvI80VgaxOqWq3hYHe/txs+rADRMLPbb8mlERmNOrsn8M4Io83PCN/qg9a7nFvKIfQ==
+ b=vA/8jk7aEDuAFCOiaO9/+8gdkIz0tG4vUJqcHPfBT5AaoV20pAzY8bCPh8tQnNEXqGozriDuuEYDNKG/a2XJuqLN6bUX2IWszMEPBhFW+bVwPIckPsJ3+8e59EYrfEFdgRW2kurwFNPxn6OrJKqEeqwyNGI0GcL6x+GpYJKwuwVYKLBBf3w3VZW+EN27zXrUHKV3okSwAc7KUeMyw/gKKpSkqEivkGrM5hehh3gHwWTCcW4PZ0N1TeANsQaMNH1qt60dey2LZSEe6yF7DyGO3oRA5VoqhLiLigBRzJai+S9ujuArZLS30NGyvrYkGEK5Z10xdX6PUXi6Bqj0zj95qA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1L+g3A7pJz6MwgK3pepbnt9cUymJdSubFz/5p1Z/oF4=;
- b=kx4wiWk0Ass2cZY6N87F46uLyiYyzRsOmDWiWwYpiRdDQAtuNUrlvH7iWBtbQ4S23P40XTD2Ys75kxyO02ELUcGi1BZ4bTau23GY/gWBiNd/1719dNvX/30S/pGrHr4lCtYCrwNVjH737FuiUGSOAn2TUvsXvqo10myN75+lsoDO9NP3hwKh4KsoKXzDGOjleFzCbBuNgHPunP3ziveqgVadSX1XJ2MUGpcsd62QRFPQwwb0BBHFJvhxCN3XL1H4hn5W4AGxVeRP38XT02loetLB766MRieCJeGEVOjvxSKkQFkAntfdVsiiD7PtP3n073ecHXyONc2wggSoiFeOKQ==
+ bh=o02F7D/mZlXn5GNlj1N9J2qmZutF/nDOmei80RLrjCI=;
+ b=Xek20G5jcbRisLizvFqtkVwY6Y663lBnzlRysV27YKS56Ur5LvyjRqGraSnCDjCvChAtamh4lngjySIjosmb1L/o9jvb4ODihG7Xnz9xbOnp4FL0mLGkCmAIpjt4a6b/oyDOnHMhyp9ehmaJT0imkPSewIWCjQz0OSx9SWGAf0zkAQpcfbz0dstbz4gZ7BWGuCOVbxonlKK5zazV9u9W0iveTZN0GR80Dd8gwK0qMnyBFhFVR26vQD0gcBJgvEIFPkOoz6L3k6XIZlgyD+VOcDbjv0fUChirZJJouutCsD2BV+h1qDKXenJpYdl4Mm4IODat4E1crsFhKKX5Uc4ctw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=electrifex.com; dmarc=pass action=none
- header.from=electrifex.com; dkim=pass header.d=electrifex.com; arc=none
-From: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-To: Xen-devel <xen-devel@lists.xenproject.org>
-CC: Alistair Francis <alistair.francis@wdc.com>, Baptiste Le Duc
-	<baptiste.le-duc@vates.tech>, Connor Davis <connojdavis@gmail.com>, Oleksii
- Kurochko <oleksii.kurochko@gmail.com>, Andrew Cooper
-	<andrew.cooper3@citrix.com>, Anthony PERARD <anthony.perard@vates.tech>,
-	"Orzel, Michal" <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>,
-	Julien Grall <julien@xen.org>, =?iso-8859-1?Q?Roger_Pau_Monn=E9?=
-	<roger.pau@amd.com>, Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH] xen/riscv: use the SBI SRST extension to power off in
- machine_halt()
-Thread-Topic: [PATCH] xen/riscv: use the SBI SRST extension to power off in
- machine_halt()
-Thread-Index: AQHdkTEFNAzzz5d16EesHKGqrn5NxQ==
-Date: Mon, 21 Dec 2026 09:57:51 +0000
-Message-ID:
- <MA0PR01MB9217C5C2D22325A14A11B077FD592@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-Accept-Language: en-IN, en-US
-Content-Language: en-IN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=electrifex.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MA0PR01MB9217:EE_|PN4PR01MB11683:EE_
-x-ms-office365-filtering-correlation-id: b6a7521f-2492-4a40-7cf1-08df5f48e063
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|10067099003|3023799007|261028144727099003|261021135927099003|261022105027099003|261022075727099003|261009223027099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|56012099006|38070700021|260925021911599003|260925021311599003|260925022911599003|18002099003;
-x-microsoft-antispam-message-info:
- JZyjJgsEa4AjcuFRzSL6hkpxBOdfz2Gx89G4ewq/JZ2K3YeXS04+2k+gLgA64Huia240fku3egnSWPhvj3fFj45tOziBAbGLDDmebxqYt36rT3YHBxirO8MJ3p+/Y2e9CxOhD1WTOCM7frLEfeo34AeKxVnBSS/r0fb4FYUKn+boMwo1l8tXTq5MmxfhLeqBoL9DPnPnF0qTnksLAH4dcdyqgHoVzc2Q8xsvd7PW5X8gem52MZVoXLUVPa1bYpfVWPbHGTjj8eBDYAPtKIcey3GX01jgOMHTWubpl4+/SBo0EBvRe+qRHCBFWPnmwcHtF+ssJmwprAtYdEh7ubi7Py5k33saJrip18Dd9s85I5Hagmhv000p4pO0YLkey1fZAxS7Q1r/JsRY0dJ9cUCZCgM6QzRdS4WfA+kABcL1mgyRCDorOMoxV7K93zEAfE5o+Np8ExXKrQ02dqJRxZcrgMAh1O3sDOiwgZWRTvCBx9SvuuefjNXkrrTiqO1CsykXPDlTxp8uAt/OBT4pZQz2QEWzEEhLnyqkYbxS/n8PtQM2xi4mX2OTppsjad9vtG1jfuvgVCOG4Iv5m85XgXsI9sebOex46G0K2jJN6w2cX/8PpVfVMbq/o85J4EUP60h3LzIZI5Zsqssruvyi4Ib/oBXSPO3z+jBj5JhpEuUxl42j2+SVuhPtCz4Gesgpb+vROGp0rQONeHx2AdUU/SBKMHryLkYTz7ZT6xLdpdNWuk0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(10067099003)(3023799007)(261028144727099003)(261021135927099003)(261022105027099003)(261022075727099003)(261009223027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(56012099006)(38070700021)(260925021911599003)(260925021311599003)(260925022911599003)(18002099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?JnV/v5xM52vpNoAtBulIfpfrK6kN/cYjjalBA8gGibgCFtyIsJZ1wKRoJL?=
- =?iso-8859-1?Q?OhQ7LvMFbAIBAxAITDIHBQ7EwiDtYzSDvCJPnanh0Cug1sx6BCjd5Ez/Va?=
- =?iso-8859-1?Q?gvlK/B+QaNveJmfx5Q70ScShdHsbF0jmqDqUB9NIHlIPKflwjJGffg1HEc?=
- =?iso-8859-1?Q?vjqjrfJKirPfiC13qTsmIKKPDp3jrnJXh2LKzh52OjER3g7fTy7+JTASk0?=
- =?iso-8859-1?Q?Kew04/LejMK+4wXJjRRMdxQIm9keOMo8evcf0DhN8qSmWdE1dzJJfcwJoy?=
- =?iso-8859-1?Q?A5JUUGiaCJErMHAiXEGpvQAL4De/pmhoyzyAkWaOhGWopaPeQXkxbZt5FQ?=
- =?iso-8859-1?Q?u5Y3lEC4xIhOGHg0nx3wV0PzyOcBoKqGV4ECVBBnlUDRPepBnApu0sgmxX?=
- =?iso-8859-1?Q?w6HPbrMgOGEpRHqdccxulFE/CpZzLd2+8GZ/wJBe0KhEI7KSLvjGLFp7kc?=
- =?iso-8859-1?Q?j+jr/knby0a/rOLZWQ9ZaUoQB8/osDiWjHxvgJ+ifnFzgWCeMV5r++TOAx?=
- =?iso-8859-1?Q?yleoUQLHjEoxL+DPcqBJ1J9PspO2/RIpoikTxkt1JKr/tGodTR1U96PO/t?=
- =?iso-8859-1?Q?+5m33AMXhbpBw7fDPNTLq7XAK62TpLKEsqn1XiJlRlKz3zuWyeuj9S8qKu?=
- =?iso-8859-1?Q?VQv3f1NyF9wiow1Eq+xjf8mi0ycHt0RNoHXCqwtG6U5wwVIew1B/Wp0qaL?=
- =?iso-8859-1?Q?rwyX/O5g6mxxaCYKHHqOhag+byOU0+AYC0N+WigiPEllNtIrg/H7rfDLWL?=
- =?iso-8859-1?Q?BzbcX0O3a0d+Nd6BEAZV/lCoWprCaYJKVZuSn0j/lOP3vpWOEchzItHsE5?=
- =?iso-8859-1?Q?h7VtvgsJJ0/n7vcnA2VoFOu92IY6rYSpYZmHIAjxw7kd5D76dPzW4Ae52U?=
- =?iso-8859-1?Q?gv2YJqTdem8DYy6MXyImqJFw0jvgUR1W190lpmY/OGsNXr+Yl4gYPjwg+2?=
- =?iso-8859-1?Q?J8G1cTAq0rKUHPgQhfE25INtzcjE4ATQ3tqkuSOTK0xSeLhgRLwnbfTjRb?=
- =?iso-8859-1?Q?iL9CaUhdkTDOV1+UEdJY7T/oLbSTCAdfFSAZlnAdMzeD2ja72JPhF2nCQY?=
- =?iso-8859-1?Q?ISPYlj3/+szHJCvZW4INimXxnjlX5KtrlOZfUkKAs+K31PrDAc/MQatvZO?=
- =?iso-8859-1?Q?lyqYOaGarUjPj3zCZQz76VSOF89o3HzOuVXIqomMcnYAKeEBx6hxQPTHZf?=
- =?iso-8859-1?Q?trH7ZaLa6ALEiZCXhLZ7WBN6LpLF7BS7XKCpR4iDNvOyxM+FsusReuXnsI?=
- =?iso-8859-1?Q?26EbXX4s91k0u763CGJtvRtLxRmPDtDVn/x7aB9bBFxI5+NZHWc1CHH5D5?=
- =?iso-8859-1?Q?tTmSSsGnQlAFAzCGI5j2K9wlW/egO4kZlxeP8b8HJi0NFQXuDA5kZZsKff?=
- =?iso-8859-1?Q?6Ecfb0enBWRo2n4ZCQTa1s1NSKtWU80xc7EePt/ZnVclqgYJGUiM2TZyuA?=
- =?iso-8859-1?Q?2IttcutCJdWaLWfUsACjanrZW1gh+rE2CWKb2k5X+TU0xtrmHihL+gnVtn?=
- =?iso-8859-1?Q?ycsWhuSzPtUpkuk/DOuJ6kBOMDj3hTEypydV3W7ai9z4rSKlszD9/9mhCs?=
- =?iso-8859-1?Q?NgdpMXQI6nQNhf12WEFAwdsC0y5SzBpGakpEXy9YG90VVJ/zmhjDy08o5G?=
- =?iso-8859-1?Q?wro/p6QLIBchfDKH4hNpL8ru9+LUUn2AkJDEiVhkFkLpIA+QCZDLales66?=
- =?iso-8859-1?Q?WuXhjAeDtUDm6VCKnEF1UajEOn71DThVVPhxFajV0OdPU0bPkqKQS/tLOU?=
- =?iso-8859-1?Q?b8u8D1jjxokDqDlyjKoCx4Z+iOS8f/MvnukOUwqbq6rt7kzBSN9Zx8rI3R?=
- =?iso-8859-1?Q?LVB02zmed3yk2XReAPZEY6D5qarw14garVHlviKsLQTtSofcmsdO?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=o02F7D/mZlXn5GNlj1N9J2qmZutF/nDOmei80RLrjCI=;
+ b=tqwy1lEutYbCeD4Vpjl1sjGufzjF8gXLXjHAMYgWaceONfifk3IhagGgTkYk7Yqy4prarDx8wAp/P+4EcCfAyJMMMTKAmOb4mjEeWHYOFW4CkS6Hgy0rCRRGTO1FbDvL0zDZaBlCt12OG8deYq0H3Zcj6j2FSwnt7Clx05fVY0w=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Date: Mon, 21 Dec 2026 11:10:36 +0100
+From: Roger Pau =?utf-8?B?TW9ubsOp?= <roger.pau@amd.com>
+To: Stefano Stabellini <sstabellini@kernel.org>
+Cc: xen-devel@lists.xenproject.org, alejandro.garciavallejo@amd.com,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Jan Beulich <jan@xenproject.org>, Julien Grall <julien@xen.org>
+Subject: Re: [PATCH v3 1/3] xen/rcu: introduce the concept of RCU epoch
+Message-ID: <ayj7HCgYhwfCPNK4@Mac.lan>
+References: <cover.1797620983.git.roger.pau@amd.com>
+ <f7a050b98cc52699b77d3c4a89fd7f8ecc85c4a6.1797620983.git.roger.pau@amd.com>
+ <bbd87bec-3bf2-b80d-2275-d2054d9ba862@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bbd87bec-3bf2-b80d-2275-d2054d9ba862@kernel.org>
+X-ClientProxiedBy: MR1PEPF0000EF81.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:508:1::739) To SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	IuGuVG2Su4Hkw2PbgGShDzwNdWhmuEMPOzp7KOywV6sT9xzOAcyT8Vh1pBw6A6mdXTzLs9IDPQLGp1PpxRRLctxaXT8gK1Vts8lhWzBhtNejsrvw0vVg/wsGfKdd6m+oSgm9XxIDmO5gBc82VhKy7nIFZzkGUtG0Bow6XehYZ8svjpWEDYtbb5oJREDMyHJsjVPMK66h844AZYeYF3FbACmH2LyTP4Bmk5tDH+jTm/3gMdIZanwJPveRIGt4OhcEk9cMlgl3nbd5T28fOyU0dZNl0DiKsKpJcozfJ9G5CjU8smk2ULttZ99ej1k/FYKNn9XtXcu+HP8UccKl7Gxt5w==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	xczQG2ZnOTA05WiyeJhHq3EqK7/uC29pPyBA87TB8hylGzqzpZ4Ris7CUsKLt6W4/8D5OVBVaG1HdQ5T3pVWvg6hqzOnF4xj0p3r+1lz+tfCelz2d9ITCUM7ei2+oe7bF7EVHHBQ/YDbl33gtG8K2XnSjCCy8VpGNuR0qDhodFDLZMbZgBq98roTLQ9ef/WMaStwVChB9fGYXxOAxMftsnxqqE+Een8WpsDhVBqJvJ9Rm+NQ628CxwYc0b8pG/wUcy7h/zTo0ls/S97nNaD3fo7jk8Jzj/5k8mOM1R6wLhte4YJkEGC7RmwjjcllcFCnuI1eU8svlZHjZpHxhYibsTZ1PBuqZJNb4B3xhw7rEZ/0V49zKf3cnAe6vgTw4nyvc7Gao+8ChlKqlK5Kv1fSs2gNhYb2PqFj2+txN0S31IALBRn++dT0Ba9mOydxan0ixM3/4QqvduDav+UNMVS9rHOxy7Bo1n6g52RIa4C8+8pYvvinl8+tk38EYeKpGBJz33eZJQvWrmKUdE2Ep+mOWTXy241yFPCDBTPe+QvhIT+s31yb+sHZyc8OLiUTbcsWPGrRu7Q906gPEUJb6qMOZI3bypSfGiW21FfY41MoWFM=
-X-OriginatorOrg: electrifex.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|SA1PR12MB6918:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5eb3f1fb-aa57-448e-8b53-08df5f4aa9d5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|18002099003|22082099003|261021121427099003|261102123227099003|261009223027099003|261021123027099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	1VZy5X9BtRG14kpSV7a2MxUhWZmUW95QCRDhyJVW4r468rjabynHka7G7k4jvSfwThGai6e1ME3B2Juk34OjDKURfSbGiW5Vdqn2bkV/d5tMPO5Ck2rwUJh1F/J7LO3HEA8ud+xBQbC7hBR0CnMu2JS+PIRNlbrreTf65vmCjQOiOAiZ9KdXSZ0znJRd+LibYnR2oeL5j4psCoyrR7HmW6ClQq86c/nMcjCzVwifOUGd4neHgpVhUp3b4mpetW5z9sBEdWwj4/Ua50XTS8G4GFHK8KmuX38Uy71FX2SUCTbe05bahHN78PVq49k1J6WatVRsGV+rsHDFr1ykeyQcDY0HuES0Jd9UfLJhAujlcjLUrDcz4TKnMGGqlL2EE7EsYRisPRtL4wFdzyTITr1MsGxILNbp7mAoJBezXLarbqC25g9riGKvePCqU0fWCz5gK5flAcOyEqtqpBtXlcpp9+d+hoNuKB6fbjvBMc0NwfWdII4mB04HwIWuAeMjBlJQh5ElY3QCJCMttAPDENuHRUGwc4iMefFddEabPRxcjih68xs4bizvrOVmqrCr9oc+q6X+IZ4HHCwA4YQKNPQH5T7CWGm9BvWb6FWebfCOs5PQ3qojSlVGCu9TXNcD3oFadCtqSn0MF90ceXu3deCgqFreCHrHVSVG4QIk3E17JdQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261009223027099003)(261021123027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NUVxaURmaDQycUNaaXpSdlFpNG1na3gyVE94aC9sZ2IwS0d5VzNJL0Rob0Rh?=
+ =?utf-8?B?RFJ2UEZUUGF5M3Y1bGZQMGFmaDhnSlBycFJ6Nk40MDRjZmluRFRFM0JkK0pX?=
+ =?utf-8?B?UjBadGdFRHZGWmhuQVFQM2VYOUhueUhuWDVCK2JIaHpZbkRadjd1Z2kzN2NE?=
+ =?utf-8?B?OUR2a0ZxVlhwbUxMUTUvMlZYMHEyd3U1bzY0ZWg4Rjc3RFBYQlBqS2Y1Vnll?=
+ =?utf-8?B?NUROd3VqRTQ4OWpCTlgwOG9nQlBlYnc4NWl2UTRFYXZrSFlkSjZsMncxc3JK?=
+ =?utf-8?B?L01PMHBWVVFKVnlpZlJUcGxRbFZBb1Y3OEI2RjFrelNZQ1YrdzJGaGUrem9u?=
+ =?utf-8?B?UTlXYXM1V1VtQVZrS0kwL0ZiNTJIWEhJZjVuSUdQNExLZGNPWVpTK3FwTXcz?=
+ =?utf-8?B?bC8yTTErdHc0UzJGY3lBZVRZaTM1OWZqWEtFRlpFY1dwbmlqNjJsRmYrZHNw?=
+ =?utf-8?B?WHN1OHkyT08wNUh3T1p6aXA0YnUwRkJhWXV6ZEwyT1ZFZVN5MVBoQkppU0h1?=
+ =?utf-8?B?aG12UU0xenJQN3NrVlZ0VkQxaDdLVG9UVzRNbmxJNDQrVCtodmNBWkxQaksw?=
+ =?utf-8?B?dUFTcnFsT0R4N1hhd050L2xTMFg0WUs3QURJL3AzU3BFbDd4Wlc0ck5uUXJO?=
+ =?utf-8?B?TEFsTXdyV04yMy9HbEhsamZEKy9RcDVZNEVkZ2tFRnlseWovSVdBaEdWWHQy?=
+ =?utf-8?B?a1NTcm9YQlNwbis2c2hCNFJkVnFPWHh3aEhaQzVsY3VodDV2eVVmZHNXdW1r?=
+ =?utf-8?B?UnVaNDBtbTVBK3BTVjJOWmRwa3VCaHZqazNzbXBoODF1Q0xpVi9pZXNnd21Q?=
+ =?utf-8?B?ZkJBcXQxenUzUUFCME8yMFR1cjVjVjJDVG9ZRHgvSXBuNmx4NHZXbUMyWnFr?=
+ =?utf-8?B?aDRxcFMrdzllT0pmWXl3cHpyUGhhNGFsSU14QzlnR1RFWi9LdERFVitUSFlp?=
+ =?utf-8?B?MlIyVHA1dStaNXZNbEdyU2pRTG1ibWJpUVgxaWlDQm5LZnlvcnh0blQ3Z1dQ?=
+ =?utf-8?B?SEZkd2VTUWEyRVFXSGViR2EwZmY1OE5qd3o0M3ZPVXpjT0Z6KzRtU25EWXpr?=
+ =?utf-8?B?bm9IdXlFRE50ZVp0Slp1RnQ0SHVoSFRkZDlEZnJ3U3locDFnQUxiZVlwSHQx?=
+ =?utf-8?B?R0s4d0pvTnRDditKLzVlSWNBd1U5UVhzY3lZTVViRmNCNVFGeEZjMnM3MExV?=
+ =?utf-8?B?TzZYNVVLOHExS0VEcEFEYkQvNjl5b2RjdElYbUVLQUx4SHEreFJkZGZuNWNF?=
+ =?utf-8?B?NmFaSEdkemxtenVJTXF0ZGwwNmsvVnYrd3BzWlcyZU9CeG9iZTh4NFVhZHFY?=
+ =?utf-8?B?bHFFL2FmZWVRT1A2N3lHRS9FN0NPNjd6ZzVVcDZQbDN1cHhLby8vbWdoM2F1?=
+ =?utf-8?B?V2JMYWllTFRJa0V5eDlnTG1VUnptYmdHN2ltajRhT1dwc24vL2xmSng0cEZI?=
+ =?utf-8?B?c0lGaEhlSXBhM1Z4dFpZalk2WkFwZW9XQzk0ZTRqcDlmd0g1ZmNtdUVyYjho?=
+ =?utf-8?B?VXVHaWgwbWNjZFZGczA0Mk1BTXczSkx5NHFFbWxtNzJwcDFRV2VUQmM5U2dM?=
+ =?utf-8?B?VDNwUWxnL2ZYeVpiTksrdHlqVEZXaXpIdkNWclo5MW1lVXJjSHpyUHpVTHZF?=
+ =?utf-8?B?b0dLeU1JQ3kyV2VDRWFiTGZ4Y0k1OVV3dG9EQWpnempNZ1pjWDZlMStudHVr?=
+ =?utf-8?B?YVc3UGIzbnRidEVEbUZHMnU1LzRIeGxxcEttMktBb1RocHBpMWx3MVVOakJx?=
+ =?utf-8?B?bEJLbVR1WGdEZk8yRFoxazB2QVhXS2dNY3BLaGhqa01OeU5CWDV1ZGRsNitk?=
+ =?utf-8?B?MVQ1dHlQRWU3RkNOWWlKYklSelRzaTNvckkyNDhaRGJvNE4rOUZSN29nZ2ND?=
+ =?utf-8?B?QmI2c01yUkFPOGlwMzdhRURKKzI2K0FnWlRwQ3RiNnA1Ny9La3pYUHBiWHVp?=
+ =?utf-8?B?dGJlWVY2TXdhKzZjNXRWaVRSaHpKOEN2SjRvelJMKzhPSVZrZXAyek1Yc3Fy?=
+ =?utf-8?B?eXFicVJ5T3MvRUkyMlpKaU42Zzl6QmhTcHFOcDNGejNWY3RZZ2dlT005SDJT?=
+ =?utf-8?B?TWxSa2hmV0N2aWx5QUdUU25XVHYvNHkvTzRQaGhzMmp2RVRtUGc3bWNvWk8r?=
+ =?utf-8?B?VDV2bXBmYm1vL21CcHBmV0N0cFdhNUJQTEZnYURyK2JkWHN6YjhTbytJV3hG?=
+ =?utf-8?B?UWVKTDM5aGNWRWpiLzAwS2R6WG1Ib3pOQlNVazcxODVCdzI2M3ZidTRwWDA3?=
+ =?utf-8?B?dWZRVDRYd21YSGNETmprc3dUclo5SkprQXFrVjViakxmTGpkV2pPQ3RLZWVS?=
+ =?utf-8?Q?qa8GzRB3hF2DnSpJQb?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5eb3f1fb-aa57-448e-8b53-08df5f4aa9d5
+X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: b6a7521f-2492-4a40-7cf1-08df5f48e063
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 09:57:51.6711
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 10:10:39.3373
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f2626450-e675-4872-bae6-db17376f7643
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: u6l03AUAcfw6VcRR6exYM7dQFGTKwRhaRCWV17qumgEhpBx6lh5hGfcrOX1kFPVkACFvb4iIhIry3Gb9qkA/AOJ2loumEP3/yoKu6zT5ihc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN4PR01MB11683
-X-TM-AS-ERS: 40.107.57.126-0.0.0.0
-X-TMASE-Version: StarCloud-1.3-9.2.1014-30394.004
-X-TMASE-Result: 10--13.184800-7.000000
-X-TMASE-MatchedRID: 2X9VYDt4MB7ETpOOFxqwI0fsGpJ79clYEAcRQPO2TziW56JO955kYIgD
-	86Jhdetw9/vL8o72RwQb25mb1JUxQsgQrXecJrZFYdhOdiv4miZYQBWvYci7djGUDJFOqiWC6E+
-	sc5vJuBKnt79zCnnK1HwIYTx/fkhfmxyqvVIUIkdZ8cJol8IyRJSIYuRjwBnj1dSaOHXTV2n92L
-	3Q/aGJQ0CNbNcRkkNF/ZJJJlB4Alat12LbDh9v0EWDYc7mWY0QDYubAdPuL6fW6I4Shu1jquihC
-	Tu0kel4rOgtKN46VjcLgXaeIFHdZeerSjt0aAEbgngGSNsNcydaOxpgjiWHdTudE/QO+BwrthRF
-	AcCnfMrG85JzL631ZxBNwHtBLfcvtwDwiIGMdhHkXuQs0cfFAKMsV7CxOU1E
-X-TMASE-XGENCLOUD: 7a1d0fda-9a35-475b-afba-2ce5053b0999-0-0-200-0
-X-TM-Addin-Auth: fcPjH9/3ekAUJWWlRotUN1wqrqvAFSaqZ7uOwciNR3maWZ12xnTyP78wK5Y
-	KYoKpZuGT+aYVOBctHgV9cDQ6lKUASefSCDnldvbJ4h+hviVYNnqjv8XRxfTvS1vwDiQu/b8PsD
-	znuCQUbJ1Kg8mx2PM1BQF8BEuZB9f3mPCszwbYtRKfgzxPlBsxZPg9XsWdJSctozKE7tcvb9nZ/
-	tfDbYqnbYYqdleQcZq/E+fOMMU+ksRlXZrkhn36SNSTQ/Pmm6fqm0XC5YHo+9BE7ehDgKqTnrXz
-	BhzmdJ2M318cgjrWvxlkHViJn3FZynNPjMu5teZeffBsUUi6U3MCMQVn1g==.BM/Y3BTuk24+Ma
-	41+eyfT6wIiHS32NQYAplB2kQ1I/VnMl6bHUDavue9OawTP4yBknW+Ok7uoTBAQsS32JVIaRoC3
-	zuCRm/LY7mK1J+IwOR4pCZho3Ola2HWmWWKwiAF57VFW3W+p84753Krv3h+HSPHaOgh632USops
-	QaIHH9zKpMFK8Ijc2MNA2YUZKmNS66n4VVgXhGpuVfRv6UN6bgvxDxf98ITlq1u2UpDY46hvXpg
-	9g3MUUfEGdpL6C2Dp5dtMIrso9GarcYIerMTy/ZKjZ0zo6vtGJhZquVRvtLztkVxF7OIh9WbLx3
-	SEWjuh4wEm3X03PKXiTbiPMjxTHQ==
-X-TM-Addin-ProductCode: EMS
-X-TM-Deliver-Signature: F04D743194D8CEFC5E1AA712E845637E
-X-purgate-ID: tlsNG-4011c0/1797847082-4AEDACFC-547AC9E0/0/0
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: s8V2B2lVX08JUJIu2H+YRd4jXXFfM1P/n65oErXAuF/UiS+RWcbxBlKpz2ZxKl1eGXd0NFchP3K8MSAMhZ0Vmw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6918
+X-purgate-ID: tlsNG-ef75cf/1797847843-378D1AE4-80BC49AF/0/0
 X-purgate-type: clean
-X-purgate-size: 3125
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 4911
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-machine_halt() only uses the legacy SBI v0.1 SHUTDOWN call, which the=0A=
-SBI specification deprecates in favour of the System Reset (SRST)=0A=
-extension. Commit 5cf9c567c40d ("xen/riscv: use the SBI SRST extension=0A=
-to reboot in machine_restart()") already moved machine_restart() to=0A=
-SRST.=0A=
-=0A=
-Request the shutdown through SRST first, and keep the legacy call as a=0A=
-fallback for when SRST isn't available or the call returns. Firmware=0A=
-that implements SRST but not the legacy extension (e.g. RustSBI) now=0A=
-powers off instead of hanging. If the SRST shutdown fails, an error is=0A=
-printed before the fallback. Without SRST, only the legacy call is=0A=
-made, as before. This also applies when machine_restart() falls back=0A=
-to machine_halt() after a failed reboot.=0A=
-=0A=
-As Arm and x86 do, call console_start_sync() before the SBI calls, so=0A=
-that pending console output is flushed. panic() and machine_restart()=0A=
-already do this before calling machine_halt(), but start_xen() doesn't.=0A=
-=0A=
-Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>=0A=
----=0A=
-Tested in QEMU (virt, OpenSBI v1.8, debug and release builds), also=0A=
-with OpenSBI built without the legacy extension. With SRST, halt powers=0A=
-off through SRST and the legacy call isn't reached. Without the legacy=0A=
-extension, the old code hangs and this powers off. When the SRST=0A=
-shutdown isn't supported, the error is printed and the legacy call is=0A=
-still made. Without SRST, behaviour is unchanged. Not tested on=0A=
-hardware.=0A=
-=0A=
-I left the TODO in machine_halt() as is. It is now only reached when=0A=
-neither SBI call powered the system off. Should it stay, or be dropped?=0A=
-=0A=
- xen/arch/riscv/include/asm/sbi.h | 1 +=0A=
- xen/arch/riscv/shutdown.c        | 7 +++++++=0A=
- 2 files changed, 8 insertions(+)=0A=
-=0A=
-diff --git a/xen/arch/riscv/include/asm/sbi.h b/xen/arch/riscv/include/asm/=
-sbi.h=0A=
-index 5b56c6b072..7499019891 100644=0A=
---- a/xen/arch/riscv/include/asm/sbi.h=0A=
-+++ b/xen/arch/riscv/include/asm/sbi.h=0A=
-@@ -54,6 +54,7 @@=0A=
- #define SBI_EXT_SRST_RESET              0x0=0A=
- =0A=
- /* SBI SRST reset types */=0A=
-+#define SBI_SRST_RESET_TYPE_SHUTDOWN    0x0=0A=
- #define SBI_SRST_RESET_TYPE_COLD_REBOOT 0x1=0A=
- =0A=
- /* SBI SRST reset reasons */=0A=
-diff --git a/xen/arch/riscv/shutdown.c b/xen/arch/riscv/shutdown.c=0A=
-index 7047a0df3e..ee04dea037 100644=0A=
---- a/xen/arch/riscv/shutdown.c=0A=
-+++ b/xen/arch/riscv/shutdown.c=0A=
-@@ -7,6 +7,13 @@=0A=
- =0A=
- void machine_halt(void)=0A=
- {=0A=
-+    /* Flush pending console output and make later printk() synchronous. *=
-/=0A=
-+    console_start_sync();=0A=
-+=0A=
-+    sbi_system_reset(SBI_SRST_RESET_TYPE_SHUTDOWN,=0A=
-+                     SBI_SRST_RESET_REASON_NONE);=0A=
-+=0A=
-+    /* Fall back to the legacy call if SRST isn't supported or failed. */=
-=0A=
-     sbi_shutdown();=0A=
- =0A=
-     /* TODO: Cope with sbi_shutdown() not being implemented. */=0A=
-=0A=
-base-commit: 4d908c5ec815a81eb4c98108ec3eb5492fa62671=0A=
--- =0A=
-2.53.0=0A=
+On Fri, Dec 18, 2026 at 03:34:18PM -0800, Stefano Stabellini wrote:
+> On Fri, 18 Dec 2026, Roger Pau Monne wrote:
+> > An RCU epoch signals the lifetime of RCU references.  Each CPU records the
+> > epoch in force when it enters an RCU critical section.  When a callback is
+> > queued the current epoch is stored in the callback and the global epoch is
+> > then bumped, as a way to know when all CPUs have moved past a specific
+> > epoch.  At that point there can be no remaining references to objects
+> > fetched during the callback's epoch.
+> > 
+> > The compiler barrier is switched to a full memory barrier, as future uses
+> > of rcu_lock_cnt must ensure the count is increased before taking a
+> > reference to any RCU protected object.
+> > 
+> > Access rcu_lock_cnt, rcu_lock_epoch and rcu_epoch through ACCESS_ONCE()
+> > to stop the compiler shattering the loads and stores.  The reordering
+> > prevention aspect of ACCESS_ONCE() is not what we rely on here (the memory
+> > barriers cover that); what matters is that these variables now have remote
+> > consumers, so each access must be a single, non-torn memory operation.
+> > 
+> > Signed-off-by: Roger Pau Monné <roger.pau@amd.com>
+> > ---
+> > Can possibly be folded into the next patch, as it's lacking context on its
+> > own to understand the need to introduce the logic.
+> > ---
+> > Changes since v2:
+> >  - Rename the rcu_head field from added to epoch.
+> >  - Remove stray newline in rcu_quiesce_enable().
+> > 
+> > Changes since v1:
+> >  - Do the setting of head->added in the interrupt disabled section.
+> >  - Unconditionally do a memory barrier when enter/exit RCU critical
+> >    regions.  Attempting to do selectively is too complex.
+> > 
+> >  xen/common/rcupdate.c      |  6 ++++++
+> >  xen/include/xen/rcupdate.h | 16 ++++++++++++----
+> >  2 files changed, 18 insertions(+), 4 deletions(-)
+> > 
+> > diff --git a/xen/common/rcupdate.c b/xen/common/rcupdate.c
+> > index c1b6b2ae768b..ebd6df756c87 100644
+> > --- a/xen/common/rcupdate.c
+> > +++ b/xen/common/rcupdate.c
+> > @@ -49,6 +49,11 @@
+> >  #include <asm/atomic.h>
+> >  
+> >  DEFINE_PER_CPU(unsigned int, rcu_lock_cnt);
+> > +/* Store epoch when CPU entered the RCU critical section. */
+> > +DEFINE_PER_CPU(unsigned int, rcu_lock_epoch);
+> > +
+> > +/* Current RCU epoch, bumped every time a new callback is queued. */
+> > +unsigned int rcu_epoch;
+> >  
+> >  /* Global control variables for rcupdate callback mechanism. */
+> >  static struct rcu_ctrlblk {
+> > @@ -283,6 +288,7 @@ void call_rcu(struct rcu_head *head,
+> >      head->func = func;
+> >      head->next = NULL;
+> >      local_irq_save(flags);
+> > +    head->epoch = arch_fetch_and_add(&rcu_epoch, 1);
+> >      rdp = &this_cpu(rcu_data);
+> >      *rdp->nxttail = head;
+> >      rdp->nxttail = &head->next;
+> > diff --git a/xen/include/xen/rcupdate.h b/xen/include/xen/rcupdate.h
+> > index c57f628107cf..7cb950eb27ae 100644
+> > --- a/xen/include/xen/rcupdate.h
+> > +++ b/xen/include/xen/rcupdate.h
+> > @@ -34,24 +34,31 @@
+> >  #include <xen/compiler.h>
+> >  #include <xen/spinlock.h>
+> >  #include <xen/cpumask.h>
+> > +#include <xen/lib.h>
+> >  #include <xen/percpu.h>
+> >  #include <xen/preempt.h>
+> >  
+> >  #define __rcu
+> >  
+> >  DECLARE_PER_CPU(unsigned int, rcu_lock_cnt);
+> > +DECLARE_PER_CPU(unsigned int, rcu_lock_epoch);
+> > +
+> > +extern unsigned int rcu_epoch;
+> >  
+> >  static inline void rcu_quiesce_disable(void)
+> >  {
+> > +    unsigned int cpu = smp_processor_id();
+> > +
+> >      preempt_disable();
+> 
+> Nit: read the CPU number after preempt_disable()
+
+I think the proposed way in the patch is more compact, and Xen is
+non-preemptive, so the call to smp_processor_id() will return the same
+on both sides of preempt_disable().
+
+> 
+> > -    this_cpu(rcu_lock_cnt)++;
+> > -    barrier();
+> > +    if ( !ACCESS_ONCE(per_cpu(rcu_lock_cnt, cpu))++ )
+> > +        ACCESS_ONCE(per_cpu(rcu_lock_epoch, cpu)) = ACCESS_ONCE(rcu_epoch);
+> > +    smp_mb();
+> 
+> An interrupt between the increment and the epoch store that takes
+> rcu_read_lock() sees a non-zero count and runs with the previous
+> section's epoch.  An older epoch is only more conservative, unless
+> rcu_epoch has wrapped in the meantime, and then the (int) compare in
+> patch 2 lets the callback run early. Storing the epoch before raising
+> the count should resolve the issue:
+> 
+>     if ( !ACCESS_ONCE(per_cpu(rcu_lock_cnt, cpu)) )
+>         ACCESS_ONCE(per_cpu(rcu_lock_epoch, cpu)) = ACCESS_ONCE(rcu_epoch);
+>     barrier();
+>     ACCESS_ONCE(per_cpu(rcu_lock_cnt, cpu))++; 
+>     smp_mb();
+> 
+> With this:
+> 
+> Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+
+I've dropped the barrier() as I don't think it's necessary with the
+usage of ACCESS_ONCE(), that already guarantees the ordering of the
+accesses.
+
+Thanks, Roger.
 
