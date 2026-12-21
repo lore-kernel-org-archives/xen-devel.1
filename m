@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B371606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71901606A31A
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=Hfu3adxl
-Received: from list by lists.xenproject.org with outflank-mailman.1543959.1719372 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=YS3jffKs
+Received: from list by lists.xenproject.org with outflank-mailman.1543965.1719389 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbTU-0001A0-Dl; Mon, 21 Dec 2026 11:22:40 +0000
+	id 1xfbTX-0001kE-PN; Mon, 21 Dec 2026 11:22:43 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543959.1719372; Mon, 21 Dec 2026 11:22:40 +0000
+Received: by outflank-mailman (output) from mailman id 1543965.1719389; Mon, 21 Dec 2026 11:22:43 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbTU-00018t-17; Mon, 21 Dec 2026 11:22:40 +0000
-Received: by outflank-mailman (input) for mailman id 1543959;
- Mon, 21 Dec 2026 11:22:38 +0000
+	id 1xfbTX-0001jG-Ac; Mon, 21 Dec 2026 11:22:43 +0000
+Received: by outflank-mailman (input) for mailman id 1543965;
+ Mon, 21 Dec 2026 11:22:41 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xfbTS-0000iy-0w
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:22:38 +0000
+ (envelope-from <taka@valinux.co.jp>) id 1xfbTV-0001Iz-A2
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:22:41 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfbTR-002hV7-Cm
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:22:37 +0100
+ id 1xfbTU-00Gd1X-KN
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:22:40 +0100
 Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b290bf2-2eae-0a2a0a5409dd-0a2a4507d4f8-42
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:37 +0100
+ id 6b290bfe-8faa-0a2a0a5109dd-0a2a4507dc86-16
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:40 +0100
 Received: from [52.101.228.85]
  (helo=OS0P286CU011.outbound.protection.outlook.com)
  by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b290bf9-b4ea-0a2a45070019-3465e45590f3-4
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:37 +0100
+ id 6b290bf9-b4ea-0a2a45070019-3465e45590f3-6
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:40 +0100
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
  by TYCP286MB1828.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:101::13)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 11:22:33 +0000
+ 2026 11:22:37 +0000
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
- 11:22:33 +0000
+ 11:22:37 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,20 +54,20 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=s0as8y0XUwrQrn9hdbp1vN0VZGpFx+LEYPd8aeRqOsyKPsSk/3hTDf531G84kdUv2UaeBvk8b2d+CygYDKRlQOOohRfeY4Y+3ByCcanl7hK0+BQrY4ozeWFhMyWy5cIDcBGnEq/HpXTULalPOczFUF2LUkcxkepqVX/Rpixluqnc1Oldw0bLGMq2G/ncoYGLhUF9AdLLsbyIQjwHU+DCQnoJ4j9h8/QHSUdsNLb/2c5OOYT+dkqwJK7HIJk4crmsPyBdHRr5DKaAaH//74qz2nFbIXWR5Kh0a7MRCI/hwulimLx901OjXKongY0/gP7YIGX7LDLC1OQ1yIVc9grD7Q==
+ b=kHSxiaSSRyEySLqCOraFdHPwcPuIjn3C6xTEkuDXWN/E2V01KSQP6aYy1QnqslH3mTFMvdgKUn3GpBYKQt+atg3jKlUfpwOXdFlIRSjyHpy1DrDXgBmwhd+0Wfr3++eln2u6MtXE9ndMcRK5EmXcEQO0wenkA1dPY61zRl8nYrpS0hOK5J5Z9ZuVjNgOYHkaFKh7O4OB/otjNlwZ4+WMsRgwS7/xk4YHhUq6vkWzY77XwqQH4W8liD2XpNFU/O8i+fqZtdzZsrooTSOTt1avwnbM6gmBw35kWoGCpw//+BKVgnEZRE2WYwpx53mOfPlAUl4Yz8W8yu/sLSoiVC7Ewg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4Re0tlMjgfR79H1eEoAuagxJ9XGpo5SPQY7mYv3qjRA=;
- b=xXJPFCyHLfk+uK7XYP25hC3EoVEMvyhB7fwHzDxewG8jh/QHY6Nyhas7s0wtbwaP3ANz/3jTYQYtZIeUhJdDw4MZgeLZakuwlXKnfu0uCKKIKFDKrpQZchDDb9fX2I1SgGoF2EnRMgKfFUXk8oCV0TnvdvYdPSiGbJCaQu6mzP7IvZsbd23lO8qKgQdBLYaTKBGGOr9rym59iyg7lVhkYnkMcyHc+VGlP/PtYy1ZLPirVcF03m8PoRpi236gRv/DKXV1LZP21PI0BsPgRIodNwa+fawX18GSHeVFXOUN+rniIucVI+WsPTzCsc7Y51/jvPzpR3iVyPoKYxvJHm0NRg==
+ bh=DKxalNCWDet3do3fj0uosyLCLpL7aN1S6JS0fa2zWvQ=;
+ b=gibyg63OfNtM9jCCnZxsAaDfRA37OFpv5vbF8lE0bawISES9NsmsBzJ0esldunm1dmG8/VM1ncPNh1+7aB8xq+bgdMhPsvq7jNn/PF60iTUg6FmYMe8yNjmuNDyhxqEg9zYtwsMa39GDveA4Yp5unPwXrkyKD13hf4gZGqQ7d1Un0ttSRxHxFiN24QLqaZYpvtVBhSIf87bRonAPy4jbFQg9dFt2TMkqWIiqCZPOgaVPHIeVkjuv6CenAIsnxt4ZeJOzu1Fl7cBTGkKYrUsU4cRoDadeZQxRSuTVrNlz14ZWdnxdRS+HpizuHGhcWOFVWVf6ZTeJYiXZweOSscX+eA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
  header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4Re0tlMjgfR79H1eEoAuagxJ9XGpo5SPQY7mYv3qjRA=;
- b=Hfu3adxlWVGjwnjyUCsOpbbMxZgVj6PPjciuQu63veFsBqWy3zfyTnGPwJ8j4Ow9XvQXvieoe9vRNBCEAvadjDaU1NAvef539SiQBqi09As69SBr23XSHpbSwe9njpRtw01jcHucnzIREKC7Fs1IrRHHHMeVoOqBvb6B3qCuA64=
+ bh=DKxalNCWDet3do3fj0uosyLCLpL7aN1S6JS0fa2zWvQ=;
+ b=YS3jffKsV33Uad5a2NhMnUZC1VfJz12M1pM/p5h0k4se9KFCN4Xizyuc9DCMpmGThqfJk3T9hRm7p806C/MFcPQf/s2TxJIyf6KKOD4E4Xloq+KV7n61msiYfpmkh2VUfzbAsIQoJ6/Be+QYe2VSKNBUD/Ij/sP0Uj4JLLVGesw=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=valinux.co.jp;
 From: Hirokazu Takahashi <taka@valinux.co.jp>
@@ -77,77 +77,77 @@ Cc: michal.orzel@amd.com,
 	Hirokazu Takahashi <taka@valinux.co.jp>,
 	Anthony PERARD <anthony.perard@vates.tech>,
 	Juergen Gross <jgross@suse.com>
-Subject: [PATCH v4 27/30] tools/libs/guest: Allocate vNUMA memory from associated pNUMA nodes
-Date: Mon, 21 Dec 2026 20:21:03 +0900
-Message-ID: <20261221112107.338468-28-taka@valinux.co.jp>
+Subject: [PATCH v4 29/30] tools/libxl: Add 'numa-node-id' property to DomU CPU nodes
+Date: Mon, 21 Dec 2026 20:21:05 +0900
+Message-ID: <20261221112107.338468-30-taka@valinux.co.jp>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221112107.338468-1-taka@valinux.co.jp>
 References: <20261221112107.338468-1-taka@valinux.co.jp>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TY6P286CA0033.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b7::17) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
+X-ClientProxiedBy: TY6P286CA0037.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:3b7::11) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  (2603:1096:604:458::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|TYCP286MB1828:EE_
-X-MS-Office365-Filtering-Correlation-Id: f95876a0-3e9c-4dd4-b98e-08df5f54b563
+X-MS-Office365-Filtering-Correlation-Id: 9f510e84-87e4-47e1-ad53-08df5f54b764
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|10070799003|1800799024|10067099003|6133799003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261022115727099003|261009223027099003|261021123027099003|261026140227099003|261026121527099003|261102123227099003|56012099006|18002099003|22082099003;
+	BCL:0;ARA:13230040|376014|366016|23010399003|10070799003|1800799024|10067099003|6133799003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261021123027099003|261026140227099003|261026121527099003|261102123227099003|56012099006|18002099003|22082099003;
 X-Microsoft-Antispam-Message-Info:
-	GwovYOoN6sk/wO0RSH649G4/su6sbpzvMQFEwzOnArhuFKq/c6Rxr6zzZuFPnKjVttNr+BKmOHJiRFivHNuVbvOz6plnuNZ1Jxaw3kWnN4mbXtsfL7dzQ1HpPk6nEzepUsp6fwHeVVsWvc9x80tEPc0l5Up4vYpbpINWRTy6ItaaIZc9AkfKy+Vntcdt7DnN4Ndh7lWa3AprSfhZ18L2E9/yqpvaj5qt1iYEfU8wfPJbVQM+AMrnDblKWkfCs0hROxyhfYqCNXHPEf6BsCFYId1GihqBAujTH3TwSitFVhzyQ/GoDAm+kWioE04yMCq7s5d0DDkHbayncpwVEDbqWRBG3qWjyy1qVnTba2a1p+ZdB5ckAof4MuiJyKRVXtZMfyWhvtZXNeHyxKQMKGDD4Kh7TR698ojuusefG7zjw/umVSv9nQEZAaVq8tb61kEX8saSwcyXpxNl4sRX3+tkS1yzAQpLzfSSTiJLIx1FKnWtXo/rbNMZCXF6UXX/PDdWgfhX4/lyR8V7aieLUqP6Z7iWV9HW7N1MT4vfbw/S6ABmPhPovpFmJ80Vj8dBdcJC0xq0s8KSg/QRI7ypmHu+mRwUXcw4TL/lvWdbutsqwLnjV+LjjCcBZDvXNMR45duwS3zDqgUuP39bh9jiTtMmhm9OENh3NAoYhYwJNxTdJDw=
+	AQ3nrB95Rm+HX2efCLKqC73ouiqLapdml7jjsadBBZZEDyxcFbfTa/KOnygkUNYsLY/ZjLwzTRgC9u3RvHLz2PdUypU3lUPGWtTemofqXYKSz6gC/ROsAvCqXuqLjbCf7aedp+jYE1ow6Od406vw2kynfEj5CxyFOnWDq5j8+9WiNfVTAFN7Xf5fr9Lb00VAct2qXrQKp/pmCcvU6Ph4d9sJ48DKy9SLQC5C+6R6Iem0PC06ejK32TPy677z/BY8ZA6jAtD/ApslCD9ehN75ckS0GwA+Ow4tpllHi8TXUneSUg2hmvL0cL7SyRS4m5MQWVbQ/nrrCNI3lp/2vOTjS0Iv03xxkQ3F+wjXQzPZMMBlmPYvdelAPHLbv6Pw58sEgJgEqChELO6OEdi6ker6cfpnc6Syo3mbgfnD8lfV3ODBl8VNFhI09b9dCrImIMzD9zm7kZjOcXnCBpHkiYlMxobMMGk4nlpIwECAo5ScTQ3pA7BbBts3yvmgWZB1PpLFVhekuj2z7IQr2fVrHOf+0z9GXxNxbgDX66Zn6uQalJyYC2pCtSp9zoTmKtrez2WGRNwJ/dxA/SkSBiCFH87D6/2VsQzqcZ0wZWPFUb4s/f/JpGIsXcGkSfxbwJZtxWbu9JFZ65+Dx8bq2hS/hpekJDaOXs9yIVsqKftdfip9oxA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(10070799003)(1800799024)(10067099003)(6133799003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261022115727099003)(261009223027099003)(261021123027099003)(261026140227099003)(261026121527099003)(261102123227099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(10070799003)(1800799024)(10067099003)(6133799003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261021123027099003)(261026140227099003)(261026121527099003)(261102123227099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tHzHgaKFk+SV1T4ZPyIYzpWoL/U02xNragcmjaY5rB4NTt301SjYXV2JFjSP?=
- =?us-ascii?Q?yb6Fjq4KBDjA8yGpuwS/KJTyQ7Ni3HvO+D60AkHtOXYgykGVXtYhYGQmNSc6?=
- =?us-ascii?Q?/0qLyXJsSa0C9/e1z97EKpr1gs4rBr2EjHfkO6w3Fd/VNOFRcThmIDxlJ+4o?=
- =?us-ascii?Q?2Rd5HxYZ7lf1O+JSnf80O9wqzqUyivULAaDFb3/62jmK05NV93ac5QAXR4HU?=
- =?us-ascii?Q?HoeKyl+yv7psNMhyznvlyTWc727zkXBOd04XUMOQt/97hdJOnZLTeOaXaZ0u?=
- =?us-ascii?Q?kMRUMc+q2jrxU1agw1/S/kgTKr3Ie47CJn+2dB4X/U7lSF4NsBIH6bWZzJLW?=
- =?us-ascii?Q?jVF2VezjZ4BxF8v0IKadnm1jIX5ZhG0p/9xpxMBE/hquAEgubW+BGSIhQJBS?=
- =?us-ascii?Q?BqYVpcboqEF/Y4WxsqUyXuJ3saySJQAYb1bAkdsEoa6DKX4XqcTL19nkBlS2?=
- =?us-ascii?Q?DbmH/7x4GGN5LD+5iQqaGtmFIraT6PFNr1Fzc5hlpgkjjVl167lLiKgWwz2k?=
- =?us-ascii?Q?QRztelX8fBY58n9v6qwEzPjGZJ3yIGoWYXJZoBkWwQVUL9cf7x8YvZatCt0/?=
- =?us-ascii?Q?D7/ThCXJI66/rm/fboYho2x6MyRqM0gmo9MvCSTUaJGDKhvqMqrvabqpFkph?=
- =?us-ascii?Q?p7LuZRq7mu1rwJN1tvPY6y7viI2kcBOpzlviRVYgT0sa0F0n8h39FjGaLLlD?=
- =?us-ascii?Q?twEr3cea3XKFN8u0l5oMobt8eWJ/TttGwH2h0D4JeHZ5jWAMyGDCztShW72l?=
- =?us-ascii?Q?0e/nR5bf+7vlHC+aU0ZFNe9zoj661ZeHELgH/4jC6PA+VjhgV/5IPqgktEb6?=
- =?us-ascii?Q?wzRFDR1CjlM4Csi24iPKzLyUUd0B3v3S1SfEkx5InkeOHmaLn4tYdlSbxRLT?=
- =?us-ascii?Q?rauDd9eIdHxEkKQbeQDOn2/XNt0VN2vI5OJVYu/uRehOpCLMno7lN8OVWYch?=
- =?us-ascii?Q?lClei9Y3uYgHHigEDkXYVBAxuOXMvcsqCKmRIzH2aZbDo+moaIo0Y81Oi+iZ?=
- =?us-ascii?Q?M0jsAO/sNSULswkm+LOla+L+uU2eJGLNJbX79UO5GSZRhCowvjgY8X1lc5lB?=
- =?us-ascii?Q?MKIQ7GtADIBAzl3ZgWougzw71slQjavCf+8NNEgVl0aTUI/VuZpgomwCNvAc?=
- =?us-ascii?Q?jvIoyd4qdv7G9vu4WNqXJRMDaH8K6efo0urvyg9FaUJ1hmOclYjBaHjf9N+U?=
- =?us-ascii?Q?bjcBWsnSlK4WN2ZU2iQS/BH8mamG43T5IX8bsXQhtmKLYQUsPeWyyxODmoMb?=
- =?us-ascii?Q?dqueXqJZtKOYR4ZhzVZxpiXMtZI59VKJJEA/Ve2Lja3Y5WwTAMpWv3P2/M+A?=
- =?us-ascii?Q?OUAY2qM61wClJDzQofEB+CN4ymsjBA+n1FIIiFlgXUgxc5/HOc6s2gq5NPvj?=
- =?us-ascii?Q?bApj3VV7Yg7kIOs4+7vvQ39bFlSt+A4Ya6DNnGfGGpHHYvQNu/DLJq0gPFx6?=
- =?us-ascii?Q?nurswafkccFIGWWd4RRQpiK3Jkl5+WyIYwwZB/Nq/uyUyxg9TGd5vvqZ/u8f?=
- =?us-ascii?Q?O9gQ2dm/pIvZ9AJuR1X19sYUMEiQzzAM3CryvrGwnwsV6Tx5Ui2PO1TyR9NA?=
- =?us-ascii?Q?tUheRleNFy2c+05/EAgo7f+LYvvWedxDDsfBT0n5/irqAWKcmD6+jEDphjNN?=
- =?us-ascii?Q?QpAPI78cPXJ0UrpIub8grY7ais4EkQz37m651keNm5/S3kYaK6OeDFimguol?=
- =?us-ascii?Q?Wk1DgYRQZlCJH/ltpZkCPHt3zbvBHWLRSk5rACUeR8QGAqhNZgt88PQJNLgK?=
- =?us-ascii?Q?+nMRzBtES9xx+0Pi2iIoEHLv1SK6+Sdj8FqUldqEhThA/esyqw6NUHhwzHXG?=
-X-MS-Exchange-AntiSpam-MessageData-1: VI/7K++AyK540A==
+	=?us-ascii?Q?hY2IrNpIO6vtbcWGM+YuTz0b+Jmm97jz4lBlE6cuJ/ZUDTiwIK1EupPo71WI?=
+ =?us-ascii?Q?pZZuZWO2+0XD12HXJd5VlnQaFUyCm9450lrDscLtfvE8OZpR1AMtHt8si7pi?=
+ =?us-ascii?Q?5gn2PWbEH4zeiReEbZnsiqlVEWihHiHzXVy050uWizXLjjkW9Q1PuX0756QK?=
+ =?us-ascii?Q?g5AbMS6Zn3SM/VEW4X3pik7bcEDFaWyRqWXou6pzPBw7q+SBpvQhei9TbmCI?=
+ =?us-ascii?Q?WWLXjn4OyOTbeRU6kQBoFbkVcl2OoUH2vLaIPDkyO1dSRQuIXOZvXxeb7yp1?=
+ =?us-ascii?Q?l7l1GXf4HEp4m3j3IEh+06gr7+oXgdNuQoYdy1nCKV/bjNE29Z/lLfCgHQYk?=
+ =?us-ascii?Q?8kzl63eaY83jKkEDISd+DBWQnOj/eBzAnR+XAJv6RiCvoII+DhAReRNKaWWS?=
+ =?us-ascii?Q?Y9urrTbrHuGq4j683ZCZt/omBRpvz3DIzfYjFZlQ+Yw3iS+yDmWcfow0xAbq?=
+ =?us-ascii?Q?XIBPypa9zimIet3n2k/jucSyuR2MKhj/QdFppGBBDlgjmyL5rJPFVOb2zqln?=
+ =?us-ascii?Q?l/Smglyl2kCxndeIiJtmD4gCn7nCqWxv3wZw6ua41Smk9X9JgD6Yg6lsqL+7?=
+ =?us-ascii?Q?EeDc7qKCzqs2dQc65+6Ahwoho/528YJmO5C8KXvAOe09MdQ7rPA135Ez7D0p?=
+ =?us-ascii?Q?0qq4BcMte5l1+0eiI0Cxhfa5xzpF0xm9yc0oJqcBNY9G75V2gTgm/CTFPnBN?=
+ =?us-ascii?Q?x4nrkwdf0FUcHpBkg0ZpH6hxfKs5sRd7lFveLUwmG82wSnlvClPkxHopQptW?=
+ =?us-ascii?Q?fQSGHZoHCajwlfkmWFtbk571V2TG6loSpTnPA5w5pPY8xZvvpTN0hT4OyLt0?=
+ =?us-ascii?Q?61u9ZnSCdnBNQLPtIYyQbfXVqYXPc5aTj1jm7KmQqKgHXS6HIcvR1DHnD6Ll?=
+ =?us-ascii?Q?EOsQbKQY8BqrACHxcYDZM4xhOK90wSRQJ3OrIEW4kWWyun1ekp4umRy3ENwT?=
+ =?us-ascii?Q?H4MAnto+SOF5uUgq7LJUSXMzsTJdbKuYR9n509EmTRFPA6Xn7ceslyoOvnPj?=
+ =?us-ascii?Q?ztigRfbkZUnAHPucn78CbdLMxQQOt9UmSsDDve3tkcDz3V1EXoeGFZVF6ix6?=
+ =?us-ascii?Q?xUwr0jnAwwZ+9vaXWESFlW9GSKgQvJ76vMrs+m3VX3pGWJOR/bLS/2cDYQIh?=
+ =?us-ascii?Q?uBOEbG/xZITOLXxNTNusT4uLUZ4Ti3OyXT1M5saZSRcVee+HPJVsFksZG28n?=
+ =?us-ascii?Q?f1f0P/218FEL5pL1biJzWo0Opve+mEOvCG5vxJZYoCcCVZF/yyAa7O9ZGCPG?=
+ =?us-ascii?Q?MB+sodJETtboVsvYdC1dnY9fzEcPfXn63fjHCRZ3FjW6bAFWjTlLMxbuWri/?=
+ =?us-ascii?Q?mxvE3dKs6z4daiE9Bn2ZYztPZy8w5bxtjKedrU/DuIDflGzIm4dXm5y7+Ttf?=
+ =?us-ascii?Q?uVc1RGXnGtD6CxlYGH+TYLCs4TEzKwtEZnHnHQcDCND60BNXBAhVOmXiBIRj?=
+ =?us-ascii?Q?UmLBEsn3knM+tGLYiEO3FNa1EcDnqVYrOWYmA/fDDojEqqR0RJpKl9FR+xkM?=
+ =?us-ascii?Q?O5j9lNVdHTm1XmkL6iZYtF2FY0uM/uWZ0+DVNSmgEQatSVzqgysr2id04qJU?=
+ =?us-ascii?Q?qS9YXIGvk+ZDTjTD8d2ucVlRigST8MLuXtO4pBgHgU8X8xYSId8gPRLwqHsa?=
+ =?us-ascii?Q?SeS7HwvGmdBaRn1TDyRk3iDQKrQSVBFA7nAQx3hZCzf19lfn+vsMtBHMSxyb?=
+ =?us-ascii?Q?JIdo8xL/0IagWG1Uj4wnSlH64X+FfvrVvEG0ztKJwEQEAyafu55pPa9s8wwr?=
+ =?us-ascii?Q?LqQHwSaHam2mE+B0uV/Dsdh5PgnMtffC02qXGbvl5n2KCCb3CKHC7LPwhO0l?=
+X-MS-Exchange-AntiSpam-MessageData-1: 6GyBcca4G/lPNg==
 X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: f95876a0-3e9c-4dd4-b98e-08df5f54b563
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f510e84-87e4-47e1-ad53-08df5f54b764
 X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:22:33.5905
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:22:36.9588
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4jMJapFQ9kpzIAyOyRdc/N4X5pMrFynSwftgFsvo0Nx3Vwk6T5A4d43aCNiYumpa/ImkT/bdWOvSAGt51S8qZg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5E5LLXOABUr3I/oog2e3odiuLYtEO8fKw7bGU5S7JkGK/8ZxiYn0ApoW2xKZ7vAEgF1Q12jfvBFnlBE4+bR7pw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCP286MB1828
-X-purgate-ID: tlsNG-ef75cf/1797852157-A76D2AE4-741803AF/0/0
+X-purgate-ID: tlsNG-ef75cf/1797852160-A4AC8AE4-79EB5419/0/0
 X-purgate-type: clean
-X-purgate-size: 5708
+X-purgate-size: 2356
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -156,141 +156,65 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allocate memory for domU vNUMA nodes from the physical NUMA
-nodes specified in the domU configuration file.
+Add the 'numa-node-id' property to the cpu nodes in the Device
+Tree passed to DomU. This information is retrieved from the
+virtual NUMA configuration in the xl domain configuration file.
 
 Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
 ---
- tools/libs/guest/xg_dom_arm.c | 58 +++++++++++++++++++++++++++--------
- 1 file changed, 45 insertions(+), 13 deletions(-)
+ tools/libs/light/libxl_arm.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/tools/libs/guest/xg_dom_arm.c b/tools/libs/guest/xg_dom_arm.c
-index cb0af9f35a..fd75b133f5 100644
---- a/tools/libs/guest/xg_dom_arm.c
-+++ b/tools/libs/guest/xg_dom_arm.c
-@@ -236,7 +236,7 @@ static int set_mode(xc_interface *xch, uint32_t domid, const char *guest_type)
-  */
- static int populate_one_size(struct xc_dom_image *dom, int pfn_shift,
-                              xen_pfn_t base_pfn, xen_pfn_t *nr_pfns,
--                             xen_pfn_t *extents)
-+                             xen_pfn_t *extents, unsigned int memflags)
- {
-     /* The mask for this level */
-     const uint64_t mask = ((uint64_t)1<<(pfn_shift))-1;
-@@ -274,7 +274,7 @@ static int populate_one_size(struct xc_dom_image *dom, int pfn_shift,
-         extents[i] = base_pfn + (i<<pfn_shift);
- 
-     nr = xc_domain_populate_physmap(dom->xch, dom->guest_domid, count,
--                                    pfn_shift, 0, extents);
-+                                    pfn_shift, memflags, extents);
-     if ( nr <= 0 ) return nr;
-     DOMPRINTF("%s: populated %#x/%#x entries with shift %d",
-               __FUNCTION__, nr, count, pfn_shift);
-@@ -285,10 +285,12 @@ static int populate_one_size(struct xc_dom_image *dom, int pfn_shift,
+diff --git a/tools/libs/light/libxl_arm.c b/tools/libs/light/libxl_arm.c
+index 025030a4e3..46deaf2e19 100644
+--- a/tools/libs/light/libxl_arm.c
++++ b/tools/libs/light/libxl_arm.c
+@@ -595,7 +595,8 @@ static int make_chosen_node(libxl__gc *gc, void *fdt, bool ramdisk,
+     return 0;
  }
  
- static int populate_guest_memory(struct xc_dom_image *dom,
--                                 xen_pfn_t base_pfn, xen_pfn_t nr_pfns)
-+                                 xen_pfn_t base_pfn, xen_pfn_t nr_pfns,
-+                                 unsigned int nid)
+-static int make_cpus_node(libxl__gc *gc, void *fdt, int nr_cpus,
++static int make_cpus_node(libxl__gc *gc, void *fdt,
++                          const libxl_domain_build_info *b_info,
+                           const struct arch_info *ainfo)
  {
-     int rc = 0;
-     xen_pfn_t allocsz, pfn, *extents;
-+    unsigned int memflags = 0;
+     int res, i;
+@@ -610,7 +611,7 @@ static int make_cpus_node(libxl__gc *gc, void *fdt, int nr_cpus,
+     res = fdt_property_cell(fdt, "#size-cells", 0);
+     if (res) return res;
  
-     extents = calloc(1024*1024,sizeof(xen_pfn_t));
-     if ( extents == NULL )
-@@ -303,6 +305,14 @@ static int populate_guest_memory(struct xc_dom_image *dom,
-               (uint64_t)(base_pfn + nr_pfns) << XC_PAGE_SHIFT,
-               (uint64_t)nr_pfns >> (20-XC_PAGE_SHIFT));
+-    for (i = 0; i < nr_cpus; i++) {
++    for (i = 0; i < b_info->max_vcpus; i++) {
+         const char *name;
  
-+    if ( dom->nr_vmemranges > 0 )
-+    {
-+        memflags = XENMEMF_exact_node(dom->vnode_to_pnode[nid]);
-+
-+        DOMPRINTF("%s:     on pNODE%u for vNODE%u",
-+                  __FUNCTION__, dom->vnode_to_pnode[nid], nid);
-+    }
-+
-     for ( pfn = 0; pfn < nr_pfns; pfn += allocsz )
-     {
-         allocsz = min_t(int, 1024*1024, nr_pfns - pfn);
-@@ -312,7 +322,7 @@ static int populate_guest_memory(struct xc_dom_image *dom,
-         {
-             allocsz = 1;
-             rc = populate_one_size(dom, PFN_4K_SHIFT,
--                                   base_pfn + pfn, &allocsz, extents);
-+                                   base_pfn + pfn, &allocsz, extents, memflags);
-             if (rc < 0) break;
-             if (rc > 0) continue;
-             /* Failed to allocate a single page? */
-@@ -321,22 +331,22 @@ static int populate_guest_memory(struct xc_dom_image *dom,
- #endif
+         mpidr_aff = libxl__compute_mpdir(i);
+@@ -631,6 +632,17 @@ static int make_cpus_node(libxl__gc *gc, void *fdt, int nr_cpus,
+         res = fdt_property_regs(gc, fdt, 1, 0, 1, mpidr_aff);
+         if (res) return res;
  
-         rc = populate_one_size(dom, PFN_512G_SHIFT,
--                               base_pfn + pfn, &allocsz, extents);
-+                               base_pfn + pfn, &allocsz, extents, memflags);
-         if ( rc < 0 ) break;
-         if ( rc > 0 ) continue;
- 
-         rc = populate_one_size(dom, PFN_1G_SHIFT,
--                               base_pfn + pfn, &allocsz, extents);
-+                               base_pfn + pfn, &allocsz, extents, memflags);
-         if ( rc < 0 ) break;
-         if ( rc > 0 ) continue;
- 
-         rc = populate_one_size(dom, PFN_2M_SHIFT,
--                               base_pfn + pfn, &allocsz, extents);
-+                               base_pfn + pfn, &allocsz, extents, memflags);
-         if ( rc < 0 ) break;
-         if ( rc > 0 ) continue;
- 
-         rc = populate_one_size(dom, PFN_4K_SHIFT,
--                               base_pfn + pfn, &allocsz, extents);
-+                               base_pfn + pfn, &allocsz, extents, memflags);
-         if ( rc < 0 ) break;
-         if ( rc == 0 )
-         {
-@@ -415,12 +425,34 @@ static int meminit(struct xc_dom_image *dom)
-     assert(ramsize == 0); /* Too much RAM is rejected above */
- 
-     /* setup initial p2m and allocate guest memory */
--    for ( i = 0; i < GUEST_RAM_BANKS && dom->rambank_size[i]; i++ )
-+    if ( dom->nr_vmemranges > 0 )
-+    {
-+        ramsize = (uint64_t)dom->total_pages << XC_PAGE_SHIFT;
-+
-+        for ( i = 0; i < dom->nr_vmemranges; i++ )
-+            ramsize -= dom->vmemranges[i].end - dom->vmemranges[i].start;
-+
-+        assert(ramsize == 0);
-+
-+        for ( i = 0; i < dom->nr_vmemranges; i++ )
-+        {
-+            if ( (rc = populate_guest_memory(dom,
-+                dom->vmemranges[i].start >> XC_PAGE_SHIFT,
-+                (dom->vmemranges[i].end - dom->vmemranges[i].start)
-+                    >> XC_PAGE_SHIFT,
-+                dom->vmemranges[i].nid)) )
-+                return rc;
++        if (b_info->num_vnuma_nodes) {
++            unsigned int vnode;
++            for (vnode = 0; vnode < b_info->num_vnuma_nodes; vnode++) {
++                if (libxl_bitmap_test(&b_info->vnuma_nodes[vnode].vcpus, i)) {
++                    res = fdt_property_u32(fdt, "numa-node-id", vnode);
++                    if (res) return res;
++                    break;
++                }
++            }
 +        }
-+    }
-+    else
-     {
--        if ((rc = populate_guest_memory(dom,
--                                        bankbase[i] >> XC_PAGE_SHIFT,
--                                        dom->rambank_size[i])))
--            return rc;
-+        for ( i = 0; i < GUEST_RAM_BANKS && dom->rambank_size[i]; i++ )
-+        {
-+            if ( (rc = populate_guest_memory(dom,
-+                                             bankbase[i] >> XC_PAGE_SHIFT,
-+                                             dom->rambank_size[i], 0)) )
-+                return rc;
-+        }
++
+         res = fdt_end_node(fdt);
+         if (res) return res;
      }
+@@ -1414,7 +1426,7 @@ next_resize:
  
-     /*
+         FDT( make_root_properties(gc, vers, fdt) );
+         FDT( make_chosen_node(gc, fdt, !!dom->modules[0].blob, state, info) );
+-        FDT( make_cpus_node(gc, fdt, info->max_vcpus, ainfo) );
++        FDT( make_cpus_node(gc, fdt, info, ainfo) );
+         FDT( make_psci_node(gc, fdt) );
+ 
+         FDT( make_memory_nodes(gc, fdt, info, dom) );
 -- 
 2.43.0
 
