@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50215606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEB8606A31A
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=iyQkDsV3
-Received: from list by lists.xenproject.org with outflank-mailman.1543850.1719156 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=TlE8IRXu
+Received: from list by lists.xenproject.org with outflank-mailman.1543852.1719170 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbSk-00006M-DR; Mon, 21 Dec 2026 11:21:54 +0000
+	id 1xfbSn-0000Ow-6e; Mon, 21 Dec 2026 11:21:57 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543850.1719156; Mon, 21 Dec 2026 11:21:54 +0000
+Received: by outflank-mailman (output) from mailman id 1543852.1719170; Mon, 21 Dec 2026 11:21:57 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbSk-00006A-A9; Mon, 21 Dec 2026 11:21:54 +0000
-Received: by outflank-mailman (input) for mailman id 1543850;
- Mon, 21 Dec 2026 11:21:53 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xfbSm-0000NW-Ux; Mon, 21 Dec 2026 11:21:56 +0000
+Received: by outflank-mailman (input) for mailman id 1543852;
+ Mon, 21 Dec 2026 11:21:54 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xfbSj-00004q-5T
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:21:53 +0000
+ (envelope-from <taka@valinux.co.jp>) id 1xfbSk-000055-Fm
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:21:54 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfbSi-001PoG-IP
+ id 1xfbSi-0057qz-RX
  for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:21:52 +0100
-Received: from [10.42.69.1] (helo=localhost)
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b290bc2-8faa-0a2a0a5109dd-0a2a4501df86-46
+ id 6b290bc9-bab6-0a2a0a5309dd-0a2a4509e2e0-18
  for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:21:52 +0100
-Received: from [40.107.74.125]
- (helo=OS0P286CU010.outbound.protection.outlook.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+Received: from [52.101.229.120]
+ (helo=TY3P286CU002.outbound.protection.outlook.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b290bcd-5bcc-0a2a45010019-286b4a7d7bbc-3
+ id 6b290bce-be1a-0a2a45090019-3465e578ce35-3
  for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:21:52 +0100
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
- by TYCP286MB1828.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:101::13)
+ by OS9P286MB7953.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:474::16)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 11:21:45 +0000
+ 2026 11:21:48 +0000
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
- 11:21:37 +0000
+ 11:21:48 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,20 +54,20 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZFxZn9wwGUKoRn2bg8xwdJcI+E+HMBV32aZNI2e96CdtpS4f6z1vOx/vtuQcetnsSvTXrDKifNJAUllGi1+Qw/8cpM2aw7Hr1rNgp/1kOZlMkslAejCmPOZ4bGhL5LcgBtVmddqd4DKO1o2RhjISBvN6B7+hZYMpghCinhHwI8+F+SmPQ5WrEbcv/ht15WAjvO+GX0t2R7fV7FTox40sK3xDy+LOpyoBwsmsSeNUcb8pH3M/JUXgGWGPu2h+drSlmG6vl9aBBj0WE3IY5NG/3qv/+WwkE45Zgbb3/dd6PZwomHpTvRRo+gI1oImCoGwg0XliF8ZukkZQ69Ky4O+qiQ==
+ b=Aw8jCY80QU1qvlIoC29/2O91OfoD+5q1SILQGas8Ooo0pGtj9qu6VkutkDTtah/jkEfjUO9rvh9EWdt85wiQQ9qvJgoW4MZA0cQypIulhBri5XUTKro9RAG6ACYWUyfZeUFO7rmmrlKwQHn6Oej9dh08LT76mDMr+gr6oYQWCXlwoxAQ5poL0OJ5+BkHp55m0VPmtnrBxOD7Nx/hptdQuPMAD7/a9F1kDGFBOW7pTnG066iYSuwi0i/2cEzrHzsVVc/rPAaui8mSquuaANDKdutbaqFd7p9Ghk1CiT/8Au5ZreHOkUlo7p2YJWR1C4oD7reYYpDfKflA4Yem10seHQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bBEDcs8Pl7jBtQ43ijJ/voCo53jWjcMk/0obPN0au/Y=;
- b=gVYlJMdQXDts0cVUmBpWZ1oJ63y//M9b57vBPxq6s5RggwiWkai9ttk/kc4vUOgGUKWX8RAy93YASNeAPYOLQJVAysGF1aPgA+Sc3D4/gIblZnB7Ne0W7zdW5qI0gBIaGveApgOtGfJCGh653t2uFL+3c0xUtRxq9/YicX0B9LJyvQW/soFXuKNBcNLlZofyalvqrmIZzPAvBtFM7ei7qAAlvyNSBaKsy7zjbvItXa74yIFpMYoNoyzVKEIzY9vSUTtDXQ7p4WrzisNNiHWT0vAOT3ZA5o5JMYix/6bBbvbbsUdYnu3t77ZMxE5Jjm5SRbsy74UXNZ+ZZ6D/+rUN2g==
+ bh=y3EKYg2lDu08rKlk1hFdbkZwaBjZs+WFzfnp/+/C66M=;
+ b=HgNbxL2NkRg0DvkD7i9LcYzROqxH7PTFYeIkkXKBAHBa3nEX1ExxlAo1+ykEtJCuJE5btIQm3AJZtRcmtwocWzwKb5iLISxk7Ps5BlKLeHrAAa995DJEgQRBkYPMzi6Z721a9SZS1TZpx90EIxxqR8UgXaXoklzPEyhm7JMvsdyDCtv5FMxoqtGqZciDRVLB5fkKlCS7GNT6RJS1uJnIO/Zs3JNuxFDbD+MPKu5GqMMcr6dWKExY3Q8eW/hVL/cmSKH6b5chb5w0c68YjzCxTrtgLZHwHIFF4q1LP1H5e44k7qDtne8/gFDRgkWixCJ7l56RTTLq56cqFc0t6u4Q3Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
  header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bBEDcs8Pl7jBtQ43ijJ/voCo53jWjcMk/0obPN0au/Y=;
- b=iyQkDsV3idO0OqW04oNMVDzj3XUT42MkHsyCq5T5Pf6kIlWX446uJTB9Iv2UJab27YvsqQ8jH3JBxbUq9nVd76oWnga0hRxCWvqbby1id63icQgzU+UMfSdEJk3DPOy9aKzKUNtjRD4W/yY38Lbf6qoMCL1HyKp+sasqdLd1kng=
+ bh=y3EKYg2lDu08rKlk1hFdbkZwaBjZs+WFzfnp/+/C66M=;
+ b=TlE8IRXutRGVt1QO8mkFgkGD367crxAhokxdx+7I2NSgrrqqPpHqr+LH2aD3iX4Aihg3pBefw5km3W9S+dxddkITyQ1WfvOmwsuKc9JLaRUwFM/W98W5Dpp4+UYqNpZBeZMl0u716KOh9MarnpHCJaXsfrTv8Fp11TPDr9Fz69A=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=valinux.co.jp;
 From: Hirokazu Takahashi <taka@valinux.co.jp>
@@ -83,77 +83,77 @@ Cc: michal.orzel@amd.com,
 	Anthony PERARD <anthony.perard@vates.tech>,
 	Jan Beulich <jan@xenproject.org>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>
-Subject: [PATCH v4 03/30] xen/arm: Map populated CPUs to their respective NUMA nodes
-Date: Mon, 21 Dec 2026 20:20:39 +0900
-Message-ID: <20261221112107.338468-4-taka@valinux.co.jp>
+Subject: [PATCH v4 05/30] xen/device-tree: Read NUMA node distance from Device Tree 'distance-map'
+Date: Mon, 21 Dec 2026 20:20:41 +0900
+Message-ID: <20261221112107.338468-6-taka@valinux.co.jp>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221112107.338468-1-taka@valinux.co.jp>
 References: <20261221112107.338468-1-taka@valinux.co.jp>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TY4P286CA0123.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:37c::13) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
+X-ClientProxiedBy: TY4P286CA0118.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:37c::14) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  (2603:1096:604:458::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|TYCP286MB1828:EE_
-X-MS-Office365-Filtering-Correlation-Id: 310f1146-afe0-4073-bee0-08df5f5493f4
+X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|OS9P286MB7953:EE_
+X-MS-Office365-Filtering-Correlation-Id: 12e0f897-409e-4ccf-3a0e-08df5f54967f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|10070799003|1800799024|10067099003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261026140227099003|261102123227099003|56012099006|18002099003|22082099003;
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|10070799003|10067099003|261009223027099003|22082099003|18002099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|56012099006|261102123227099003|260925022911599003|260925021311599003|260925021911599003;
 X-Microsoft-Antispam-Message-Info:
-	v/PM2H5ztUEywWXX0Yu34zg26T+e0D+yrqBCQQQPHFibX0tAArUzc559R1c3T4dC1NuSsEpYXxZnYjcMYqfcPqabFn2CrL0h9ECNLUiC4A3IQVcNwHFIwcoGzIbCJgC53mAsSUFwOqtVJW+XZfnjVs2bur7nUUBcrzx0CW8AFoH7G20MXze8FztBLUiZeDjtspNuJMfpfpYK1sB0pwWf7sJ2/vnSw9eXeKOQmx3iE6n6N5WaTZFoutxbny/jVa1yW3sz6bOvF3AsuFmSAYsfM1nvq7hkDAdu4H5hi6UOlRSy97fjzbKbNTimaPFnZBA53nNAd10cUut2cXc9ZemYIwTcCUYZLVyG4bwD7myXtnofe925GiLXmWgFiD17MpEA94YMPgxj4PXq89/NIv4uX+by4lEB3e8gZBa0DVWZIv4MPDGViSbHXAmDZQCn4EVITMg4U6RL/AqvorkQc943amcC4TFYRG/j/Fmq+viinyhhN0DfObLe3vir4day2coSGBWzrnp01JdJdKpXmkz1WsglOorIK/WXQW4RtZBY+l2QEycGTd8L6KBlgr+dDd6/tRIQhSSoJBLWlfbUo3gs2LJRQ+NgnK/F8goUwUIXm47yzeIHPLDzYDVNVEUKGlWdxWr+RD/ooPnKU0DK+u1JEtnbyAXp8aMXi6l1NksGaGg=
+	JQHXDF0wuAwg5k1oeqvmj7fgWKwKK3ECU5An2RfPIRnEY2G4qhl2mqb3v5mFkGNF4Wwi253+HTfyrzkwAcCiWsK3h/fxuW7G7KZUtO2JgYAMU8Ry4bO9anSSHli3LZ/wTIITkUBb6cHk/GKpJdm91lVtKOOeh2irrJJTE3ewA8L6xHDAwIL81nH36f0D5OA8LMmQvQbhchZ5fE9iL0f0yLx6giBL0nvsXmD2LvGQV8S1eXGB/X1qjdCWvYH0iuqwV9KnQitg5Vy+HflVlmBvTTmv6XvaIk0VKhlKHd3OHb9BI5wnn3sqTkPkuICfkh/2v8wGkWZS+QE+sJ8ZY3KzQZJwH7uuvx6S86r175MD56AajiKfGskhRfR77R9JiNu8i1EVPawH1Xk/xXSvH7rx4GVH/3RaZwrqhJHMrZGAcEnpgbGcTjlcNHyCHQNSDI6e0wOF8KQZEg768xUg3LDSK+R8sYN9VAdFvWs0xBcSHaGg1rzAIdK5TSeKAKJB/bTdLfNeNaAWIu9mk8EFR/3519CwL2pqx4iaXazsiPwwGL8efXVn091ruls6zIxgumdBglRyJKQk3oHS1oLxbOFak9/cX45yjLrN5sB+Txe+150xYxR6mKroT95LGJnGZ6zItrA824UO5de9VImS8uWHkqTDXQAHJR+okbEomCn8p74=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(10070799003)(1800799024)(10067099003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261026140227099003)(261102123227099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(10070799003)(10067099003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(56012099006)(261102123227099003)(260925022911599003)(260925021311599003)(260925021911599003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ZrbAn/jXwwcfP9aQQ+g1pPd1xM5IGylYystt/XOHpecQ+7iFo4JO9ppAp3Iu?=
- =?us-ascii?Q?3v3S+8BOYs54ZATxFWNeKtJpyoo6WVA+VV8ml+ZUrlyABEhacbjO+pOVQpxF?=
- =?us-ascii?Q?ikIX+WOxSFH8xlAuy3SWVBxUQz4l1KA9PA5q5yKkKkHulTBS3PAVVt36xiY8?=
- =?us-ascii?Q?qqBx6RdOqFkGXpjwytPR+29kleeOwPsTjhwj3W9krteTFbz/6mJFHJH6Ffup?=
- =?us-ascii?Q?uVdWoPoLqAqkWW/wXjXgUZCxDjuBqP44E9mu/4bCHMhmhdyTVmBa120DBP3I?=
- =?us-ascii?Q?kbwMgLrR5NRXRVa7xWcO62W1Dkb2u6BveD1Gj6ij1Q447vnTh5rSvSzx4PnA?=
- =?us-ascii?Q?J2UoihVaB7NKByYwbM90FgJaZbTrMtsU0hR6xWo3Ua566h2m5oMS1Jh/w8+X?=
- =?us-ascii?Q?8depuLGYfYWE4TsuEXYeSb0TPm4zzEo1nNxc4ugSka2l3eIP4Gg/hYyJnEss?=
- =?us-ascii?Q?gdr5yi92bBgpOCtCLH6GgPFXAzH+a0xDh4UieHbrl8Yjo3FHWTSNF4xXHWo6?=
- =?us-ascii?Q?8BZOvZP+E78407+KMhrXv8pgMiu/geT8nXe1hkOkmXjQ5qIPqFvtBpAc8dX/?=
- =?us-ascii?Q?KSTspJJ0X/Fgmz5a4I9EzjeDKWStE55yyAEy5/eBJzFG+le4RWH685htf04K?=
- =?us-ascii?Q?7zuAxHLSvwwNYnByXn8WIppW99dIom3hODHjYPEA75CWiyhB1naptKf+ohKt?=
- =?us-ascii?Q?V7b8uviL+xsaxceE66Dl4vUfwk1l9jxlawYikI75dZyNhfjNgN+dR/WaF4CO?=
- =?us-ascii?Q?K1MXYN5kDAHTnGfcJILbRXdCMrM+kFIhVJKc5OpJsKfOHOdXLf5gy9Fj9OpY?=
- =?us-ascii?Q?4ljQYM9r4akpBjezsi+HqGN2ionDywnoaJnFXqQxCNOjJ40RZiGH1gJfoF0O?=
- =?us-ascii?Q?+QEL5EZzGQwhwdGcTDIdNGlyJViRyvZy+DB5yqDK9u1iMgjp7TwPR+GaK+IA?=
- =?us-ascii?Q?D+0qwRhJtqih2w6I/HHUTDKSvXs3bbtj4O8PY8mXnduNC8ji5v2MZOCee1bi?=
- =?us-ascii?Q?HwrBP53kzxZ54qr8zlh7mrT4ud+0aR9Y+C1TLKngCRhnVvGPgQe6nXDs2arF?=
- =?us-ascii?Q?mDPtFuuaSGVclvOVCdoJNCKEmrhtwafX3UZO/8xTpZ2QjW+HDvKbO9XaeBK1?=
- =?us-ascii?Q?4jgUOpudeHhkuS0+ZbWETqvSM/lOLml4SFwSRTnb+WtSAdzlKDbj40ktKskI?=
- =?us-ascii?Q?UUSJU24lYAwuelXKYudYfyUMi1vfHK0VENRUvW1J3H8RQcDsJexI9HSZFp3b?=
- =?us-ascii?Q?KUOS+n94a2IselgTeZH0UMcNVLA4Ao8ogimfKb80Icyoftjn9tNNqNtAVwR7?=
- =?us-ascii?Q?r8E8Etm5Op8TSgH2a8+1P7ivB1D8/gEJUd3B+qFTA3JNNY7nA42wOn9rLjT5?=
- =?us-ascii?Q?SOC/d+BStCi0TLa+QLTYIlAwFukmTcxWqDC/xqhdpMhxLbnxp5S34rjloxPA?=
- =?us-ascii?Q?Il0WBzAdlKbQplE/1lDM6PRZHbWCbnYe0HmE2BqfpjbS8iguc+WnSDCZJEb9?=
- =?us-ascii?Q?/MERZYVBmcJwYIAIF7pS4NMxKUKKjz1EMBwIPyejp2WIGtglkEBKKmakInrr?=
- =?us-ascii?Q?vvJWnkUGH9wvOby1BqV4iWcSRDByLS5aek2HWa1HNqBWwnWIUuVj5qChGE4g?=
- =?us-ascii?Q?6LFCrvVw7A++Bou9kqs8wDXA+5zR8y03ktqaMPBo6iuWEnT69BYPWq8AUON+?=
- =?us-ascii?Q?cScjeXF9Do6vfRx37Ep5kFk2dhTmyH561grPxp0yoFRPctuCEgM5ud8p/h7X?=
- =?us-ascii?Q?R1sB9ET5KLZWbOYnPayKen09WSD9+xkXAt4VJViueNToLEqrmEvrKwm/83PV?=
-X-MS-Exchange-AntiSpam-MessageData-1: VnTyJc4k5uNCgA==
+	=?us-ascii?Q?vL0qaw9hide4o9wXDR+ovmW89YghdGj7wSdKdv4oORAiZJjw15L/6pSE/Gmc?=
+ =?us-ascii?Q?pVkIh17pByNcVf1MdcF4/VYtt3TQoyWH5YWI0HCxaS1Lr/uvpc6Kk0uYhCrw?=
+ =?us-ascii?Q?5oymztSLnGzrvMdvbeQvxRrQlT3GADW+dtIp1g1TYIh1MgaywtCL04LvznSC?=
+ =?us-ascii?Q?IS8XssP8F8Dn+cLFSgB6O9/yikujZKqYKA0bqmeXZ82tV1TJPZj4yYl5deF1?=
+ =?us-ascii?Q?Sf2KDEVUoSfLI8zfJB0DhLNMsHpFyX9fBLcRw59SwTcfqgas5ap0ML7KMvNZ?=
+ =?us-ascii?Q?8I6/1GqYspIIXIrD25Jd7SnTXLWhR7xr7xln/n00HU6ddIsrGVjAWJUwiy4K?=
+ =?us-ascii?Q?13RA6vRsgeMoSYgvXuD9oNALCDrbWETZAyjSb1KhthPGeOvO/+dG0xCTYxe/?=
+ =?us-ascii?Q?blSBl4OrWlZ539EE3Ne+7Zbz5lnsl9p951wHeOoO9Tc65tXv1te3wmjqZyzZ?=
+ =?us-ascii?Q?U4bgYB/uxRWmGyBSt4cj0F0LbH0quOol2rp9wCY16SdNMRResb7bSdW8PP+G?=
+ =?us-ascii?Q?ghF8W0Xis3vEOBF19FY0Bmd8DAehZshJi+4fdgK4TLVRWvz6vbYq/0VD65qQ?=
+ =?us-ascii?Q?HOQYKx0Gj6jlKLvTntMehltBPOWR7H9X4NRt2h2ZP6hSED/uIU6RQeZQv/WZ?=
+ =?us-ascii?Q?ADGtYZIZnrcZQ2Q+Fz3bsQbCK59/lMZD0UaGKrrqu07kD3MdgQ2S42Qz2HY1?=
+ =?us-ascii?Q?dBc6wDMWTtin3Gr+lSKxjlwbFb9O3/iGEJCdQC1rw+fDvwQFd062VVSI8qDv?=
+ =?us-ascii?Q?I5eUz3l0Ru9QNcRrsZCHqOvjuMKhMrQ78WC05ZhjdhVh4Hi+W5jV6YjE6FRN?=
+ =?us-ascii?Q?79NMZrPLsfuJxNaNKZDYgE5z82Jg37dnfS4g4gIRqdiT2xIgYUKJmNNEwHB+?=
+ =?us-ascii?Q?NbYQZ9DyxEa84SpdCF9M7Qb/O+HrYeElD2IRhHbAXDxLkgOVDrCHxN6VeQKw?=
+ =?us-ascii?Q?YE8LLA5Twpd6hp+H2e7i2IlkU7tHmPLbZP+jY6Na7caDWzKAyQKAtXZWq3DM?=
+ =?us-ascii?Q?B7vHlfIQum+L6x7vNmuJ4rPSR3Enu2Zw68V6saUZdqmQ8+9wG+xl61W8RHMm?=
+ =?us-ascii?Q?ogkzBLLCZGFiFqYtU7NaWKVInqVmwwT9+aCSwDAM+bdGU4CTcZAGuoGGMAJs?=
+ =?us-ascii?Q?hJb3NYolnDIX3ZssQvpqvh3glh/GexqPRrfaqCrCBhxWIbeAHZ1jXGG7gevr?=
+ =?us-ascii?Q?xy8+XrT//DELtz7jMEZ+FQbB1pYzLab5gaFF3TH4tjPmAGwTkmZdPRX1/kpu?=
+ =?us-ascii?Q?s+O8vKxE7icMFlMoV5w/fDejk2p7kboEYN8RegUgsi2++KoxwOSTqwbJXFxO?=
+ =?us-ascii?Q?wZqjWLatVyVO9ACku7wdX+r0BosBMSQCjwcaLt4nFDEi4crw/RrM6qP9si3Q?=
+ =?us-ascii?Q?GmypW9mbzPrvjDhq9lbrErNiUMVlFRvH/YE5Dn9s+TH9itjUVSfUymzuwtaB?=
+ =?us-ascii?Q?2Z6Sk1AcTd+Qm2J9PmdkosQBP/AcPB19fvUprc3WmjOepwD1bP1523XBn8H3?=
+ =?us-ascii?Q?FJhs9MN51qy8CIthCgjP5zcX60IQmKor0WLmRNFhhycoB5wxZJm4cu3fxgfk?=
+ =?us-ascii?Q?dvFj4plassUKEqNakjm4AeejjxMhXIAWBrBpm57SAyIvgBoR9HOm0Sf75IUj?=
+ =?us-ascii?Q?J3G+o/IrMsOWFAgY8UF+1P/Qg/vblvUQrTti6M6tb4EV3SbHafT2Hcp8nvcy?=
+ =?us-ascii?Q?CDpPMiqPor3FGkRqK3rG8zWLh+OMZAIj9oge5Y6IRXp8zq+sYxJU0PovZsg9?=
+ =?us-ascii?Q?4PsIErAoST/SI8Nt9dPLhj3v5clU+fB6yudE0z5aWZk4dBYDHQIgc7rKjm2P?=
+X-MS-Exchange-AntiSpam-MessageData-1: HoSDLfovoBUQag==
 X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 310f1146-afe0-4073-bee0-08df5f5493f4
+X-MS-Exchange-CrossTenant-Network-Message-Id: 12e0f897-409e-4ccf-3a0e-08df5f54967f
 X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:21:37.4825
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:21:41.7438
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8FBfNA4idGgCsqGEXQyDXmTrdFchwfDBwBke86UTi3gacGx9ujVtXNUJ7vCeBq45Z6tWOhVL7DcXuMJei0arEw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCP286MB1828
-X-purgate-ID: tlsNG-d62444/1797852112-BCEE25FD-A0DF0B8B/0/0
+X-MS-Exchange-CrossTenant-UserPrincipalName: LwKVPlbxT00GWy6/AdXFT6ZwExwTKVLoCLVKGA+rUMQRGynsab7Xg9Dj4onfoh9nRurcCWBDxOVgjYLThN/+EQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9P286MB7953
+X-purgate-ID: tlsNG-bad1c0/1797852112-3B6D2034-C6B00529/0/0
 X-purgate-type: clean
-X-purgate-size: 3374
+X-purgate-size: 8273
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -162,106 +162,263 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Map the populated CPUs to their respective NUMA nodes. The NUMA
-node ID for each CPU is retrieved from the Device Tree.
+Read the distance between NUMA nodes from the Device Tree's
+'distance-map' node.
 
 Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
 ---
 Changes in v4:
-- Allow the boot CPU to belong to a NUMA node other than node 0.
-- Validate `numa-node-id` values for memory and CPU nodes.
+- Dispatch to `dt_numa_parse_distance_map_v1()` on `numa-distance-map-v1`
+  in `dt_numa_distance_table_init()` to prepare for a future
+  `numa-distance-map-v2` binding.
+- Do not log an error when a `distance-map` node is absent from the
+  Device Tree.
 
- xen/arch/arm/smpboot.c | 40 ++++++++++++++++++++++++++++++++++++++++
- xen/include/xen/numa.h |  3 +++
- 2 files changed, 43 insertions(+)
+ xen/arch/arm/numa.c           |  5 ---
+ xen/arch/arm/setup.c          |  2 ++
+ xen/common/Makefile           |  1 +
+ xen/common/device-tree/numa.c | 59 +++++++++++++++++++++++++++++++
+ xen/common/gen-numa.c         | 66 +++++++++++++++++++++++++++++++++++
+ xen/include/xen/dt-numa.h     |  2 ++
+ xen/include/xen/numa.h        |  7 ++++
+ 7 files changed, 137 insertions(+), 5 deletions(-)
+ create mode 100644 xen/common/gen-numa.c
 
-diff --git a/xen/arch/arm/smpboot.c b/xen/arch/arm/smpboot.c
-index 9db1021ea6..1ae1dde3b8 100644
---- a/xen/arch/arm/smpboot.c
-+++ b/xen/arch/arm/smpboot.c
-@@ -151,6 +151,8 @@ void __init smp_prepare_boot_cpu(void)
-     cpumask_set_cpu(0, &cpu_online_map);
-     cpumask_set_cpu(0, &cpu_possible_map);
-     cpu_logical_map(0) = READ_SYSREG(MPIDR_EL1) & MPIDR_HWID_MASK;
-+    numa_set_node(0, 0);
-+    numa_add_cpu(0);
+diff --git a/xen/arch/arm/numa.c b/xen/arch/arm/numa.c
+index d3a332fb5d..145f38cb04 100644
+--- a/xen/arch/arm/numa.c
++++ b/xen/arch/arm/numa.c
+@@ -22,11 +22,6 @@ unsigned int numa_node_to_arch_nid(nodeid_t n)
+     return numa_node_to_dt_nid(n);
  }
  
- /* Parse the device tree and build the logical map array containing
-@@ -170,6 +172,9 @@ static void __init dt_smp_init_cpus(void)
-     };
-     bool bootcpu_valid = false;
-     int rc;
-+#ifdef CONFIG_DEVICE_TREE_NUMA
-+    static nodeid_t __initdata cpu_to_numa[NR_CPUS];
-+#endif /* CONFIG_DEVICE_TREE_NUMA */
- 
-     mpidr = system_cpuinfo.mpidr.bits & MPIDR_HWID_MASK;
- 
-@@ -289,8 +294,39 @@ static void __init dt_smp_init_cpus(void)
-          * even if arch_cpu_init() fails (e.g. due to a missing enable-method).
-          */
-         if ( (rc >= 0) || (i == 0) )
-+        {
-             /* Pass the info to dt_init_cpu_topology() */
-             map_cpu_to_dt_node(i, cpu);
-+
-+#ifdef CONFIG_DEVICE_TREE_NUMA
-+            {
-+                unsigned int nid;
-+
-+                if ( numa_disabled() ||
-+                     !dt_property_read_u32(cpu, "numa-node-id", &nid) )
-+                    nid = 0; /* default node */
-+
-+                if ( nid >= MAX_NUMNODES )
-+                {
-+                    printk(XENLOG_WARNING
-+                           "Numa node id %u exceeds maximum value\n", nid);
-+                    nid = 0;
-+                }
-+
-+                if ( (i == 0) && (nid != 0) )
-+                {
-+                    printk(XENLOG_WARNING
-+                           "The boot cpu belongs to Numa node %u\n", nid);
-+
-+                    clear_node_cpumask(0);
-+                    numa_set_node(0, nid);
-+                    numa_add_cpu(0);
-+                }
-+
-+                cpu_to_numa[i] = nid;
-+            }
-+#endif /* CONFIG_DEVICE_TREE_NUMA */
-+        }
+-uint8_t __node_distance(nodeid_t a, nodeid_t b)
+-{
+-    return 10;  /* temporary */
+-}
+-
+ int __init arch_numa_setup(const char *opt)
+ {
+     /* parse "numa=" option */
+diff --git a/xen/arch/arm/setup.c b/xen/arch/arm/setup.c
+index f55c259cb1..0746ebea7d 100644
+--- a/xen/arch/arm/setup.c
++++ b/xen/arch/arm/setup.c
+@@ -364,6 +364,8 @@ void asmlinkage __init noreturn start_xen(unsigned long fdt_paddr)
+         device_tree_flattened = NULL;
      }
  
-     if ( !bootcpu_valid )
-@@ -305,6 +341,10 @@ static void __init dt_smp_init_cpus(void)
-     {
-         cpumask_set_cpu(i, &cpu_possible_map);
-         cpu_logical_map(i) = tmp_map[i];
-+#ifdef CONFIG_DEVICE_TREE_NUMA
-+        numa_set_node(i, cpu_to_numa[i]);
-+        numa_add_cpu(i);
-+#endif /* CONFIG_DEVICE_TREE_NUMA */
-     }
- }
++    numa_distance_table_init();
++
+     init_IRQ();
+ 
+     platform_init();
+diff --git a/xen/common/Makefile b/xen/common/Makefile
+index 25a9feef10..fcbf329316 100644
+--- a/xen/common/Makefile
++++ b/xen/common/Makefile
+@@ -17,6 +17,7 @@ obj-y += domid.o
+ obj-$(CONFIG_HAS_SHARED_INFO) += event_2l.o
+ obj-y += event_channel.o
+ obj-$(CONFIG_EVTCHN_FIFO) += event_fifo.o
++obj-$(CONFIG_GENERIC_NUMA) += gen-numa.o
+ obj-$(CONFIG_GRANT_TABLE) += grant_table.o
+ obj-y += gzip/
+ obj-$(CONFIG_HYPFS) += hypfs.o
+diff --git a/xen/common/device-tree/numa.c b/xen/common/device-tree/numa.c
+index a3e61d4c64..5094fbe92f 100644
+--- a/xen/common/device-tree/numa.c
++++ b/xen/common/device-tree/numa.c
+@@ -3,10 +3,69 @@
+ #include <xen/bootinfo.h>
+ #include <xen/bootfdt.h>
+ #include <xen/device_tree.h>
++#include <xen/errno.h>
+ #include <xen/init.h>
+ #include <xen/libfdt/libfdt.h>
++#include <xen/nodemask.h>
+ #include <xen/numa.h>
+ 
++/*
++ * Derived from Linux kernel 7.0's $drivers/of/of_numa.c
++ * Parse the '/distance-map' node from the flattened device tree
++ * and extract the 3-tuple triplets <node-a, node-b, distance>.
++ */
++static void __init dt_numa_parse_distance_map_v1(const void *fdt, int node)
++{
++    const struct fdt_property *prop;
++    const __be32 *matrix;
++    int len = 0;
++    unsigned int entry_count;
++    unsigned int i;
++
++    prop = fdt_get_property(fdt, node, "distance-matrix", &len);
++    if ( !prop || len <= 0 )
++    {
++        return;
++    }
++
++    matrix = (const __be32 *)prop->data;
++    entry_count = len / sizeof(*matrix);
++
++    if ( entry_count % 3 )
++    {
++        printk(XENLOG_WARNING "Invalid distance-matrix\n");
++        return;
++    }
++
++    for ( i = 0; i + 2 < entry_count; i += 3 )
++    {
++        unsigned int nodea, nodeb, distance;
++
++        nodea = dt_next_cell(1, &matrix);
++        nodeb = dt_next_cell(1, &matrix);
++        distance = dt_next_cell(1, &matrix);
++
++        numa_set_distance(nodea, nodeb, distance);
++
++        /* Set default distance of node B->A same as A->B */
++        if ( nodeb > nodea )
++            numa_set_distance(nodeb, nodea, distance);
++    }
++}
++
++void __init dt_numa_distance_table_init(void)
++{
++    const void *fdt = device_tree_flattened;
++    int node;
++
++    node = fdt_path_offset(fdt, "/distance-map");
++    if ( node < 0 )
++        return;
++
++    if ( fdt_node_check_compatible(fdt, node, "numa-distance-map-v1") == 0 )
++        dt_numa_parse_distance_map_v1(fdt, node);
++}
++
+ /*
+  * Initialize memory affinity by registering bootinfo memory banks into Xen's
+  * NUMA subsystem.
+diff --git a/xen/common/gen-numa.c b/xen/common/gen-numa.c
+new file mode 100644
+index 0000000000..0f887c01cd
+--- /dev/null
++++ b/xen/common/gen-numa.c
+@@ -0,0 +1,66 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Derived from Linux kernel 7.0's $mm/numa_memblks.c
++ */
++
++#include <xen/acpi.h>
++#include <xen/dt-numa.h>
++#include <xen/init.h>
++#include <xen/nodemask.h>
++#include <xen/numa.h>
++#include <xen/xvmalloc.h>
++
++static uint8_t *__ro_after_init numa_distance;
++
++uint8_t __node_distance(nodeid_t from, nodeid_t to)
++{
++    const unsigned int nr_nodes = last_node(node_online_map) + 1;
++
++    /* Out-of-bounds or invalid nodes */
++    if ( from >= nr_nodes || to >= nr_nodes )
++        return NUMA_NO_DISTANCE;
++
++    if ( numa_distance )
++        return numa_distance[from * nr_nodes + to];
++
++    return from == to ? NUMA_LOCAL_DISTANCE : NUMA_REMOTE_DISTANCE;
++}
++
++void __init numa_set_distance(unsigned int from, unsigned int to,
++                              unsigned int distance)
++{
++    const unsigned int nr_nodes = last_node(node_online_map) + 1;
++
++    if ( (from == to && distance != NUMA_LOCAL_DISTANCE) ||
++         (from != to && distance <= NUMA_LOCAL_DISTANCE) ||
++         distance > NUMA_NO_DISTANCE || from >= nr_nodes || to >= nr_nodes )
++        printk(XENLOG_WARNING "Invalid distance[node%u -> node%u] = %u\n",
++               from, to, distance);
++    else if ( numa_distance )
++        numa_distance[from * nr_nodes + to] = distance;
++}
++
++void __init numa_distance_table_init(void)
++{
++    const unsigned int nr_nodes = last_node(node_online_map) + 1;
++    unsigned int i, j;
++
++    numa_distance = xvmalloc_array(uint8_t, nr_nodes, nr_nodes);
++    if ( !numa_distance )
++    {
++        printk(XENLOG_ERR
++               "Failed to allocate memory for numa distance-map table\n");
++        return;
++    }
++
++    /* Fill with the default distances */
++    for ( i = 0; i < nr_nodes; i++ )
++        for ( j = 0; j < nr_nodes; j++ )
++            numa_distance[i * nr_nodes + j] =
++                i == j ? NUMA_LOCAL_DISTANCE : NUMA_REMOTE_DISTANCE;
++
++    if ( acpi_disabled )
++        dt_numa_distance_table_init();
++    else
++        ; /* TODO: Initialize the distance-map table with ACPI SLIT */
++}
+diff --git a/xen/include/xen/dt-numa.h b/xen/include/xen/dt-numa.h
+index 6f9fc762dd..6acb18ca25 100644
+--- a/xen/include/xen/dt-numa.h
++++ b/xen/include/xen/dt-numa.h
+@@ -8,10 +8,12 @@
+ #ifdef CONFIG_DEVICE_TREE_NUMA
+ 
+ void dt_numa_memory_affinity_init(void);
++void dt_numa_distance_table_init(void);
+ 
+ #else /* CONFIG_DEVICE_TREE_NUMA */
+ 
+ static inline void dt_numa_memory_affinity_init(void) {}
++static inline void dt_numa_distance_table_init(void) {}
+ 
+ #endif /* CONFIG_DEVICE_TREE_NUMA */
  
 diff --git a/xen/include/xen/numa.h b/xen/include/xen/numa.h
-index f58f9f9326..0c24b65bb9 100644
+index 0c24b65bb9..97aefab0d2 100644
 --- a/xen/include/xen/numa.h
 +++ b/xen/include/xen/numa.h
-@@ -158,6 +158,9 @@ static inline nodeid_t mfn_to_nid(mfn_t mfn)
-     return 0;
- }
+@@ -13,6 +13,8 @@ typedef uint8_t nodeid_t;
  
-+#define numa_set_node(cpu, node)
-+#define numa_add_cpu(cpu)
+ #define NUMA_NO_NODE     0xFF
+ #define NUMA_NO_DISTANCE 0xFF
++#define NUMA_LOCAL_DISTANCE      10
++#define NUMA_REMOTE_DISTANCE     20
+ 
+ #ifdef CONFIG_NR_NUMA_NODES
+ #define MAX_NUMNODES CONFIG_NR_NUMA_NODES
+@@ -137,6 +139,10 @@ extern bool numa_update_node_memblks(nodeid_t node, unsigned int arch_nid,
+                                      paddr_t start, paddr_t size, bool hotplug);
+ extern void numa_set_processor_nodes_parsed(nodeid_t node);
+ 
++extern void numa_set_distance(unsigned int from, unsigned int to,
++                              unsigned int distance);
++extern void numa_distance_table_init(void);
 +
+ #else
+ 
+ /* Fake one node for now. See also node_online_map. */
+@@ -163,6 +169,7 @@ static inline nodeid_t mfn_to_nid(mfn_t mfn)
+ 
  static inline void numa_initmem_init(unsigned long start_pfn,
                                       unsigned long end_pfn) {}
++static inline void numa_distance_table_init(void) {}
+ 
+ #endif
  
 -- 
 2.43.0
