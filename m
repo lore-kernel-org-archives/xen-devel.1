@@ -2,43 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EA8606A338
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3200606A31A
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=f6SUGup/
-Received: from list by lists.xenproject.org with outflank-mailman.1544310.1719586 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V4IuwLp6
+Received: from list by lists.xenproject.org with outflank-mailman.1544325.1719604 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfgPg-00020i-DD; Mon, 21 Dec 2026 16:39:04 +0000
+	id 1xfgcR-0005JW-OF; Mon, 21 Dec 2026 16:52:15 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544310.1719586; Mon, 21 Dec 2026 16:39:04 +0000
+Received: by outflank-mailman (output) from mailman id 1544325.1719604; Mon, 21 Dec 2026 16:52:15 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfgPg-00020b-9v; Mon, 21 Dec 2026 16:39:04 +0000
-Received: by outflank-mailman (input) for mailman id 1544310;
- Mon, 21 Dec 2026 16:39:03 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xfgcR-0005JP-LY; Mon, 21 Dec 2026 16:52:15 +0000
+Received: by outflank-mailman (input) for mailman id 1544325;
+ Mon, 21 Dec 2026 16:52:14 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xfgPf-00020V-9Y
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 16:39:03 +0000
+ (envelope-from <gabi.qs.mail@gmail.com>) id 1xfgcQ-00057D-PL
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 16:52:14 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfgPe-00DRBr-An
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 17:39:02 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xfgcP-004Nnn-Jv
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 17:52:13 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b295619-8faa-0a2a0a5109dd-0a2a450185ce-32
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:39:01 +0100
-Received: from [74.6.130.41] (helo=sonic308-2.consmr.mail.bf2.yahoo.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b295624-5bcc-0a2a45010019-4a0682298327-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:39:01 +0100
-Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic308.consmr.mail.bf2.yahoo.com with HTTP; Mon, 21 Dec 2026 16:39:00 +0000
-Received: by hermes--production-ir2-7c4859dc89-lmzdv (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID 41a9254e7175e86b0bc47fe65b8277a9; 
- Mon, 21 Dec 2026 16:38:55 +0000 (UTC)
+ (envelope-from <gabi.qs.mail@gmail.com>)
+ id 6b295932-e002-0a2a0a5209dd-0a2a4504e796-12
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:52:13 +0100
+Received: from [209.85.128.43] (helo=mail-wm1-f43.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <gabi.qs.mail@gmail.com>)
+ id 6b29593d-b57f-0a2a45040019-d155802bcdca-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:52:13 +0100
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a14so43922425e9.1
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 08:52:13 -0800 (PST)
+Received: from ws-fedora.tail006fee.ts.net ([139.47.60.222])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bda4ad3e6esm198103255e9.2.2026.12.21.08.52.11
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 08:52:12 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,102 +50,220 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:To:Cc:From:Subject:Content-Type:References"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1797871140; bh=YVvMcZxf3DnJlvDO8Osnl7kOJK61020aWSQh3Pgx6Gg=;
- h=Date:To:Cc:From:Subject:Content-Type:References:From:Subject:Reply-To:Content-Type;
- b=f6SUGup/lSV/znqn8SEwITvmVnO+C8JL3xi36zXdTfdFgBNdI33+8jZX+9t+pUfDTPA/6u+Zboz
- uFDISvel7BQmIYxj6mllkhkUVOS2w4+ww6bCkWqkHpRqXtP3RPD7AKUjTxtthu4ug7BLdW7C6um+8
- +81Gz0X6SIA7e2UrKmUVqjJx7t40xhz8IvcqIWb3t1ZPulhubBTjl2iVHREq0DteH1ypylQzcZ7yH
- qyOzUyJ2VApST9KReHWLfkzhqwdWkR8xKhw0uXqIxYCbxtC+9hyaBy78BEDw5HhaZdudAGZRxvr1N
- QpZxGsNgzvOHCTbIIUz2Ytxca3jr62W2EyBw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797871140; bh=DvO9ivnpAhiyztCrzPBGrUJmHUhazKVj89ikDtio6j6=;
- h=X-Sonic-MF:Date:To:From:Subject:From:Subject; b=O3d6NWV1DQhI2Sc0CYPhP+1rcRe
- wKEwAa835GQ3d/XuBsXP4E0O+DyNWpZXiM3pbJuMmbPjnBuZ6hN/vzHnMM8i+3ZAHhUmrZ0YosaMy
- WwXDwS/uoEOlJfmgLyu9+Kuo7hY55ih6Gm2YkZhZn7u4jYhr8FXlt47D75pIPmZl74cfi6tV+EOIP
- 3/Slmu1oRlcG4GQXJnRYbfq6rrpg2/w3vMakBY0bZJBH4RslkyuftN0PZcUqeS9ksLfQ7571OJm64
- Wp+PsUYz3ZGAVIuMZN96+BwHP3TOMSTuSus/ta7dI98fSTmvdd9kABXJdBy27yb0/miGHR3khD2xo
- I+lta/A==
-X-YMail-OSG: QhM0g1wVM1nnQYCe6Wmn7x3Vb4uH3LkM3IDSt8CIc_3Md5Fm8nnkXWPdBQxOPHj
- nGBeX.ZqjEOnZ82yPSTE3WraNS8ELCMjlliIPdiX3zqDazhzrKIb7SDOEe1Q0.YZC4VBZXFPWefG
- _j85KQaPO7kIpBxmzZUotLBXky.vqApuhfwVnPV.sECnN2MX5CM6.BTGSs_dRMfRc1mTwFJmMTOz
- uACUStdoeNW6b1fwwWvqqbNwu.BWZ.3OCnPv7PKltrny5lrCwvYRRx39jeNEDUw0_tHo6FXi34m7
- KAmqzchZw9neOJEDQaHr6QhF3ZQeP_gB9JIjl.kB8fp59ElJuinN2.FiYVFo9iFyX646FcCtZsy_
- LSn19rwVqoImoZCswk5FVXcuTN45qMsBznqkCmd.rkvgWkEbmvWByUZ4C8wskGBssBAfew1hth88
- 3lRgYtLtYpCjBXy6EVoFNfq1oT7yzvZqKWxd01jktco0MPRUOoUYv47_B8Sn3NTsnvWJ58QLdZa8
- ATgXEYDurIPzUdNzM9JC.HjveBPiSSBmVFNLCGQbbw1pAPyHnQMN9onoDzorasY3xAsdu2BKwj6f
- htQsHiMKwxsJzUTPcTWJqBwDw6bPO1sys_zWtrKwnqw8k4vhY.6a9O4uFq06LIAN6wPQi5xhphha
- _qB7YeiWH.fVwxRhTxZn2pD9NQB.AD3cl4MHF6OM8_mV9g6EzEnwQSisY2SdrUXtwcRxysoG0Z2K
- hXuaaiTT6WmkxJ1omtCMZfJGYGOZ8RQR_GPL8GfzKdpN.U37bj.7E96zwearDrpSa5iTdqzQPQK2
- YPTME9SMSySxcVa.DMOslX9U440VDqKFUpWpfIwuD3zZlK3vq0YJ35BxAknpyxL5NdC3Ed8MWZf4
- ZEXzzY.y56ccwXVW7Un3cb69V6RT5PXr4kwXovOgSWUv26Ee5XxXhN8kliUgMgsNcY._J9FcxFzl
- NvauIpIzfsMlUo0hoQdtPGOr8n.ihuRaVHVcGUr.hVvLlZK4xfRTFAmhXOLDz_mby9l0LhY6Nh.t
- j6LL1scfDOdvkPFc0Rft4oO2_b_jQ.6f6QOIETpA.WBNdZgJwgaXdgMj.BK8MDFtocHU7nRtC.s2
- j19_GHMv9FeMZ2M82sUIeN0N3Rk7MQXUgTo6S4LJB.8Z2ugsJYCtwLilbGrdGn5KabIyLX3H4GCM
- gO8334fl5ksjnIFt3InJ_xq8rEPKDEpzzd9zHNXIHfaJOwlXK2Mhnu.9BSYm3w_2nebTqlTHs1VJ
- kO4NRsBSxuWhICVM3tFgOaIUyXyO139ItIacSc2Gl8S2FwxOjZEJ13QWURSw_f2B5kSXGMfx8gwy
- 4DQK_Tzq1wKeBa5I7MJqSkQEOFPJ1p_15vvhgDgIor_J_UJxW436C4y2eafh.A6Kcmi7.DTtoKs.
- P9dexGGfSdsJ0TRrc.14gnvsC6dJBhfpX_CoP8HsTXbcjk2jyfMS6EUMJ9qMONU0rRqVmT2_M23X
- 091LTMDTvtWiV_XTZ9tLCklVjHEUtePs8DgDscpBAI.UE.foSWdRUsI6iOxOhsKhN5gHhf4NrAUF
- ypkBZAqsSnLSmXYV8EkksDS1j25PdDyVqTrdYIJp5Nd6rbbqaZma4LjWADI8l6.VJNelXcT12F4o
- .zb.DerHRxNraOxW3Fd7VDgJJyVC33Vav.V7LoIPQgC5l69UIKWz_pkAsf3DaJ2MPVuA6KMrx1bl
- e20XWlO2X0HUaArorJYQlTSDnpFrH7odKgjwojxsoKSfPpW7ydlnrUZR.v4xLGBixAD5x4y.ouyX
- GPv._NPz3Vy9WyaI7jsp2uEW4x36ZFoyQryd2I84hw2ZcFhC9X.58XQ_N0o8cIq_dHja2_VEete4
- .muqJjdv11VK5DeCJR7H5RQgG8YETJqhKZnl2tsq5gTE4G9Pa_gS1HAOmsdGoaJ7cLPtrhh2geJz
- kIuN4PqxOpGfmgPu1AlU2InA1zNNwT6EVnPXYqSexl1nEhxim4FChgdarSOvBOYoN5kknMStCXcO
- MGGSyrx8tKBbBGhiRKHkrx7OuAzbIr0Hd1_EKb6NwRpKBeYu6Nj70DQmyZ8Ajs9C5AuwtdJZ9aBT
- 0eRUEfYL9inZ8BcPJf9tR1XdXjx4Tpo4xA1Q0_EsQTHJ7MkO4daxb2FIi8ggbSO.s5HR7hnIO8CE
- muHJLco4n9TacqDvnWGhsh8iU4fQYPCgzwGA_FK1UIktErQa0k5TS4Twudp.7oGyGtJGkUB3Fpgy
- vDvVc8tana8MyDNaIa9mX.hool5OKfHMPxt5FJ4H2HIfxJzY_Ja.MXutjbmLraVr0ag--
-X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 63a43dd1-6c21-4423-9afc-e34f37375490
-Message-ID: <bf69cbf8-6847-49d7-961c-1745a56dfe40@aol.com>
-Date: Mon, 21 Dec 2026 17:38:53 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797871933; x=1798476733; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3RGC6mfcLykini3nGQNAhweVb2b9n4ERkIUTE4PAGek=;
+        b=V4IuwLp66V3DH65ueNr2Zow1cJ1G13eIMaSvliWTnpdSq2sa0DODcpZas45CqqCQZY
+         N+xPF8uEgrvLPKKzi2GxaBulgAqGn5gVkjwmxy5LHxn89b8CWfowLymVMmYigZ2hT+qU
+         xRZEmw1tXePQNP21TlZgpXDAzDJL2e/UKDIJbnqk66oeJ5Tkmgnff/b6IaX1pvnSQ7Sm
+         jgiiliTHVR1+aw5roPh/dYykpoNyd2+VU7H/dUyjbSFVl+aXCFTBj9dSbXohzMfMqqnO
+         Xxmy1Kr+ZiyxA44w2VaDbgSjYQdparg5r3xy/ypSSWqaqhc1p7rHEkshynib8VDAlV+f
+         ETxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797871933; x=1798476733;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3RGC6mfcLykini3nGQNAhweVb2b9n4ERkIUTE4PAGek=;
+        b=ptatQYSUGr7uhofwJfrzNzlDz1aEU11i7OArow+Kc9UQyO5W1Rff6REzkYmX7flpqG
+         rnM9cAcmpu1Rjqf/aDRv4LLHCCZD+PTBIUHvm9KTH2Ag93UEIMzqmHszOjF70PaD4qpf
+         hk7w/5Wq12FTmxxE6QudSVWPgUUrdxGXvngqYSG+Oh69P48ExALgRdt3+UxKF6Z2vWU9
+         +AyPt/0ipZwpJt+DzQbqBXnxW2WoN8m5iZP4Oeldb7x8UogEGvQsPcT45EECiKWsOGct
+         VeV8B30q8S+XfdfDpDgzcKh6f4MIUXqNvn0N9EXO6gNzPElIL4XPnBtL5CLagDpMV5mW
+         MfHw==
+X-Gm-Message-State: AB4q+uE22nr2rmqYijlpFtUlf/utdYRWSGLMt8Hang8s1f//CCX7W0Wd
+	I9w/y++wqRanNRo0jUEFQoQ/eVA1d0Cv9vTeTJkb3F4TQGeel1CNlmQLBjRWxtJU
+X-Gm-Gg: AZFdTZfxrGwB8nQT7gpC9Q/vZonOm0OpoqXBmNeqh/dwpCMeul9LOwZKfVt21il14cn
+	iyVel1o/rv9Bun/8zpRHAR2YgeWhDtvRl7luxL9w5skLU+PEe85d1yKf6UW/VXnt6L9SJQ9eznw
+	fvm9zLLZmI/tKh+hBivXe+RURfeGVSPP75nHcbbgVku4BSwHiajCZdAJ2AYcQlS9KMeT+Zx5o4g
+	kiKxJd5qU4S6eCFwRvuxLyuBooqTMwTCMBr+2RPSXv5gCNSb5Ysi1oOfiGWMj1yIfSg/NuZ/lSJ
+	1rbFixZFQsNgVbCY/M81wwfhmo3kGPMdHx2JBy+qKqzcj97oxU4S80YuZjgbC3gU24lFqRX5Ysk
+	cdh3xm3wHltK9FtLl25PvTZvKnTy/4g9MYuwahPWlBXavQ6cYRl23OTYTgMMqEpxpUXK/kp9pDh
+	nPX1u6XVkfYwpcdPs2LGWQ+4hVjHxEkdxVTSq4UOPntS0TIkZ6Sl2CoAVYy/L7i0H6STsQWYi/q
+	FzQ67Jxigzq+W77sbDSfjV5OztvQNHlwHyDxSfcaK6xbuYHPYK6y9PMBLWzb0pRtf2+rF0EwaoD
+	JzwKLSMQaMnMfgCE7JfoPYzjG/qKyzR1a9uMGDb3hT8YsbIhBwjmaAnKEcnMd8j2vUAr9anciw=
+	=
+X-Received: by 2002:a05:600c:1f86:b0:4bd:8494:a60a with SMTP id 5b1f17b1804b1-4bdb28ca44dmr136782515e9.23.1797871932853;
+        Mon, 21 Dec 2026 08:52:12 -0800 (PST)
+From: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Julien Grall <julien@xen.org>,
+	Bertrand Marquis <bertrand.marquis@arm.com>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Subject: [PATCH 1/2] xen/arm: new VGIC: use ELRSR to skip empty LRs when folding
+Date: Mon, 21 Dec 2026 17:51:54 +0100
+Message-ID: <20261221165155.57204-2-gabi.qs.mail@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221165155.57204-1-gabi.qs.mail@gmail.com>
+References: <20261221165155.57204-1-gabi.qs.mail@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Teddy Astie <teddy.astie@vates.tech>
-From: Jan Beulich <jbeulich@aol.com>
-Subject: [PATCH] x86emul: restrict 0FAE decoding special case to
- {,V}{LD,ST}MSCSR
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-References: <bf69cbf8-6847-49d7-961c-1745a56dfe40.ref@aol.com>
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-d62444/1797871141-4EF405FD-63C8D651/0/0
+X-purgate-ID: tlsNG-ebf023/1797871933-508D9B50-DD8CD4CD/0/0
 X-purgate-type: clean
-X-purgate-size: 819
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 5689
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While code comments suggest this, not taking embedded (VEX) or
-explicit 66/F3/F2 (legacy) prefixes into account corrupts state for
-WR{F,G}SBASE: REX.W ends up being ignored, when it controls whether a 32-
-or full 64-bit base is written.
+vgic_v2_fold_lr_state() reads and clears every LR in use on each guest
+exit, even when the guest has already handled the interrupt and the LR
+is empty. On GICv2 each of those is an MMIO access to GICH.
 
-Fixes: 9a4496a35b20 ("x86emul: support {,V}{LD,ST}MXCSR")
-Reported-by: Roger Pau Monné <roger.pau@amd.com>
-Signed-off-by: Jan Beulich <jan@xenproject.org>
+GICH_ELRSR reports which LRs are empty, so a single read is enough to
+know which ones need to be looked at. Save the INTID when populating an
+LR, so that the LRs reported as empty can be handled without reading or
+clearing them, as an LR in the invalid state is ignored by the GIC and
+is fully rewritten when populated again. LRs with EOI set are not
+reported as empty, so they still go through read_lr() and clear_lr().
 
---- a/xen/arch/x86/x86_emulate/decode.c
-+++ b/xen/arch/x86/x86_emulate/decode.c
-@@ -843,6 +843,8 @@ decode_twobyte(struct x86_emulate_state
-         ctxt->opcode |= MASK_INSR(s->vex.pfx, X86EMUL_OPC_PFX_MASK);
-         /* fall through */
-     case X86EMUL_OPC_VEX(0, 0xae):
-+        if ( s->vex.pfx )
-+            break;
-         switch ( s->modrm_reg & 7 )
-         {
-         case 2: /* {,v}ldmxcsr */
+KVM clears the empty LRs anyway, but Xen saves and restores all LRs on
+context switch, so an LR left in the invalid state never reaches
+another vCPU.
+
+On a Raspberry Pi 4 (GIC-400, 4 LRs), with the guest handling four SGIs
+before each exit, the average cost of a hypercall goes from 13.66 us to
+13.25 us.
+
+Signed-off-by: Gabriel Quintáns Souto <gabi.qs.mail@gmail.com>
+---
+ xen/arch/arm/gic-v2.c               | 11 +++++++++++
+ xen/arch/arm/include/asm/gic.h      |  2 ++
+ xen/arch/arm/include/asm/new_vgic.h |  2 ++
+ xen/arch/arm/vgic/vgic-v2.c         | 30 +++++++++++++++--------------
+ 4 files changed, 31 insertions(+), 14 deletions(-)
+
+diff --git a/xen/arch/arm/gic-v2.c b/xen/arch/arm/gic-v2.c
+index 67caf1c..5b2bd00 100644
+--- a/xen/arch/arm/gic-v2.c
++++ b/xen/arch/arm/gic-v2.c
+@@ -576,6 +576,16 @@ static void gicv2_write_lr(int lr, const struct gic_lr *lr_reg)
+     writel_gich(lrv, GICH_LR + lr * 4);
+ }
+ 
++static uint64_t gicv2_read_elrsr(void)
++{
++    uint64_t elrsr = readl_gich(GICH_ELSR0);
++
++    if ( gicv2_info.nr_lrs > 32 )
++        elrsr |= (uint64_t)readl_gich(GICH_ELSR1) << 32;
++
++    return elrsr;
++}
++
+ static void gicv2_hcr_status(uint32_t flag, bool status)
+ {
+     uint32_t hcr = readl_gich(GICH_HCR);
+@@ -1571,6 +1581,7 @@ static const struct gic_hw_operations gicv2_ops = {
+     .clear_lr            = gicv2_clear_lr,
+     .read_lr             = gicv2_read_lr,
+     .write_lr            = gicv2_write_lr,
++    .read_elrsr          = gicv2_read_elrsr,
+     .read_vmcr_priority  = gicv2_read_vmcr_priority,
+     .read_apr            = gicv2_read_apr,
+     .read_pending_state  = gicv2_read_pending_state,
+diff --git a/xen/arch/arm/include/asm/gic.h b/xen/arch/arm/include/asm/gic.h
+index 4051fad..258155d 100644
+--- a/xen/arch/arm/include/asm/gic.h
++++ b/xen/arch/arm/include/asm/gic.h
+@@ -445,6 +445,8 @@ struct gic_hw_operations {
+     void (*read_lr)(int lr, struct gic_lr *lr_reg);
+     /* Write LR register from gic_lr structure */
+     void (*write_lr)(int lr, const struct gic_lr *lr_reg);
++    /* Read ELRSR registers */
++    uint64_t (*read_elrsr)(void);
+     /* Read VMCR priority */
+     unsigned int (*read_vmcr_priority)(void);
+     /* Read APRn register */
+diff --git a/xen/arch/arm/include/asm/new_vgic.h b/xen/arch/arm/include/asm/new_vgic.h
+index 6f7af0e..ef72707 100644
+--- a/xen/arch/arm/include/asm/new_vgic.h
++++ b/xen/arch/arm/include/asm/new_vgic.h
+@@ -162,6 +162,8 @@ struct vgic_cpu {
+ 
+     unsigned int used_lrs;
+ 
++    uint16_t lr_intid[VGIC_V2_MAX_LRS];
++
+     /*
+      * List of IRQs that this VCPU should consider because they are either
+      * Active or Pending (hence the name; AP list), or because they recently
+diff --git a/xen/arch/arm/vgic/vgic-v2.c b/xen/arch/arm/vgic/vgic-v2.c
+index f6a58ed..7582293 100644
+--- a/xen/arch/arm/vgic/vgic-v2.c
++++ b/xen/arch/arm/vgic/vgic-v2.c
+@@ -63,6 +63,7 @@ void vgic_v2_fold_lr_state(struct vcpu *vcpu)
+ {
+     struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic;
+     unsigned int used_lrs = vcpu->arch.vgic.used_lrs;
++    uint64_t elsr = 0;
+     unsigned long flags;
+     unsigned int lr;
+ 
+@@ -71,6 +72,9 @@ void vgic_v2_fold_lr_state(struct vcpu *vcpu)
+ 
+     gic_hw_ops->update_hcr_status(GICH_HCR_UIE, false);
+ 
++    if ( used_lrs >= 2 )
++        elsr = gic_hw_ops->read_elrsr();
++
+     for ( lr = 0; lr < used_lrs; lr++ )
+     {
+         struct gic_lr lr_val;
+@@ -78,20 +82,17 @@ void vgic_v2_fold_lr_state(struct vcpu *vcpu)
+         struct vgic_irq *irq;
+         struct irq_desc *desc = NULL;
+ 
+-        gic_hw_ops->read_lr(lr, &lr_val);
+-
+-        /*
+-         * TODO: Possible optimization to avoid reading LRs:
+-         * Read the ELRSR to find out which of our LRs have been cleared
+-         * by the guest. We just need to know the IRQ number for those, which
+-         * we could save in an array when populating the LRs.
+-         * This trades one MMIO access (ELRSR) for possibly more than one (LRs),
+-         * but requires some more code to save the IRQ number and to handle
+-         * those finished IRQs according to the algorithm below.
+-         * We need some numbers to justify this: chances are that we don't
+-         * have many LRs in use most of the time, so we might not save much.
+-         */
+-        gic_hw_ops->clear_lr(lr);
++        if ( (elsr >> lr) & 1 )
++        {
++            lr_val.virq = vgic_cpu->lr_intid[lr];
++            lr_val.active = false;
++            lr_val.pending = false;
++        }
++        else
++        {
++            gic_hw_ops->read_lr(lr, &lr_val);
++            gic_hw_ops->clear_lr(lr);
++        }
+ 
+         intid = lr_val.virq;
+         irq = vgic_get_irq(vcpu->domain, vcpu, intid);
+@@ -199,6 +200,7 @@ void vgic_v2_populate_lr(struct vcpu *vcpu, struct vgic_irq *irq, int lr)
+     struct gic_lr lr_val = {0};
+ 
+     lr_val.virq = irq->intid;
++    vcpu->arch.vgic.lr_intid[lr] = irq->intid;
+ 
+     if ( irq_is_pending(irq) )
+     {
+-- 
+2.56.1
+
 
