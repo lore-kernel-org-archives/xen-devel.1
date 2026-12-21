@@ -2,46 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674B0606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1564A60C218B
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErNDcGeg
-Received: from list by lists.xenproject.org with outflank-mailman.1544324.1719595 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9hqZNvY
+Received: from list by lists.xenproject.org with outflank-mailman.1544354.1719622 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfgcQ-00057L-IC; Mon, 21 Dec 2026 16:52:14 +0000
+	id 1xfhOA-000589-FT; Mon, 21 Dec 2026 17:41:34 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544324.1719595; Mon, 21 Dec 2026 16:52:14 +0000
+Received: by outflank-mailman (output) from mailman id 1544354.1719622; Mon, 21 Dec 2026 17:41:34 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfgcQ-00057E-Fh; Mon, 21 Dec 2026 16:52:14 +0000
-Received: by outflank-mailman (input) for mailman id 1544324;
- Mon, 21 Dec 2026 16:52:13 +0000
+	id 1xfhOA-000581-Cf; Mon, 21 Dec 2026 17:41:34 +0000
+Received: by outflank-mailman (input) for mailman id 1544354;
+ Mon, 21 Dec 2026 17:41:32 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <gabi.qs.mail@gmail.com>) id 1xfgcP-000577-JZ
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 16:52:13 +0000
+ (envelope-from <sashal@kernel.org>) id 1xfhO8-00057v-Jo
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 17:41:32 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfgcO-0017dL-4w
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 17:52:12 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xfhO7-001DPm-Ii
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 18:41:31 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b29592d-bab6-0a2a0a5309dd-0a2a4506a728-22
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:52:12 +0100
-Received: from [209.85.128.44] (helo=mail-wm1-f44.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <gabi.qs.mail@gmail.com>)
- id 6b29593b-195a-0a2a45060019-d155802ce4f2-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:52:12 +0100
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bd8c5f3c53so31933345e9.0
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 08:52:12 -0800 (PST)
-Received: from ws-fedora.tail006fee.ts.net ([139.47.60.222])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4ad3e6esm198103255e9.2.2026.12.21.08.52.09
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 08:52:10 -0800 (PST)
+ (envelope-from <sashal@kernel.org>)
+ id 6b2964c2-2eae-0a2a0a5409dd-0a2a4504879a-10
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 18:41:31 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <sashal@kernel.org>)
+ id 6b296325-b57f-0a2a45040019-aceafc1fb008-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 18:34:30 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 538C240A11;
+ Mon, 21 Dec 2026 17:34:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BBCC1F000DE;
+ Mon, 21 Dec 2026 17:34:27 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,125 +47,351 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797871931; x=1798476731; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p4p1fVG+mE7BB8z4UKHQuBkEcroeMnu84pbBsilAou8=;
-        b=ErNDcGegMyI9zJ/SlwdEWMugEbCJmASaFEnMRMRloqo1y3auxl7y8ki0kojWqRNvk2
-         mZYtGtA0ZmYZlj/WWB4GNDhdN6ZTq5t7ndXwdKOaeMFEmXXzPNLtpCvRI7qC/7uqVkH9
-         bcFQen5SZ1HZvuffZVcNrGBjpU5AE4bfykGjpzEj+zRDMvCi9xJ/VvOuf41F8M0b4NeP
-         5/ouPv5imFeXX0dPo1RHneP9PRMx3INe1nXEwqZinReWsZ+VVXSsUDPDlOfEdYwdinri
-         gYvBGlHDhktKf6uzIjOjaxBXaTokT3lxFmxzq1hdzEFHYA18n40Cv2dEJw/xghKKr8m+
-         2Axg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871931; x=1798476731;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=p4p1fVG+mE7BB8z4UKHQuBkEcroeMnu84pbBsilAou8=;
-        b=MtVkwtZJ5me0yDD4DF3YUFcOjOWsV1bsrp0pj21rD9PLUuzX70lgR7ruf6YMGYJEJl
-         Od3xrChIMOcpsDyi2iUUui5eEbjE0ENL64AFWcapjA7Q8lw10qSQojV6s61Wy8R9ba12
-         Vxs/v7s91bFZNti+bNhROES12APnGaX0QHa2OmVJ6y2IKVkq8ZP+G+pGX28wygvUnPSA
-         9pmdu3M91Hv8pvOcYfrRnr6OGeeTESHsP0BObSOmMwLdTWxB4/X3TjDZ4j0TrZaPve9d
-         pWTY4nA/P/Apn6qlCB270DAGxixiyhtnxa5X92mitLQHxSzwVgB/Q46ppxaX+0GtZWFB
-         0joA==
-X-Gm-Message-State: AB4q+uEeUGG/3rN5xj36U5VisXwVhJWUbeebeoyMeetCysnDUhE/Nb1I
-	6L5TxoJM84X3J9KHBLt4NKnP/weD2/76+C6oWAsxh3sb7ss7up3zwp9I0xGlwdsW
-X-Gm-Gg: AZFdTZeXAymtK3drXvUBSLpGvMF2BrcSeMrAbsYNIi9mWHAt+0fdjWjBm8L15IfBa9O
-	wqeMKoutPqxkM1eH0po90zrcP/X4eHVKykM8lqkLhOZNLbcxdkhm/lRwmsaxJzyYN6gS1TkmymW
-	mrk4fFjJD0L1GE1oPJh1QmEWgzOBPY+jKloUzFHEg+uKPe2DP6OHbRJEqkKwyeWGFuHXYqJ5VT0
-	cBu8o4G1m9ZHU/fVRNKwn4M1sd92Fp1lS1e/cQrbik4wBsB++CxH+usoImVePu2Hy3PbG0JgrIa
-	+ljrp3ySG7YZuB0EsDcKZ9n2hqmmNtximcbOY6sWBN8C31G4h+qH8yc1mzdyDkKZrhe0axr44XA
-	9mI1sr24lGJDWoe1ZrD+uLKO8z+7DjLl66yPlBwXWnfBhir/M7RgodoXP69n5BT8iFsXmCYN7cn
-	UnqPYHCWo7JEEWjjYWkkOV8XkJiPyDFW7SUQ5DyAl0d3mHsHAUCaAAajo8DXSs2la+UTq8AhHTU
-	N0nnQ/GjJ/XUQdCQ74hcmj4lne8q3ZNbFrFuB245GeV+q1kjQjgW5kI/ac3398vnLlOzr4qZ57p
-	9/wGJbhk+hxbaTKDAHPsqO09iLFej0s7E2VHhIW44b78WUqk8ltArldAZXstvDY+uJ6jZ5NJ/g=
-	=
-X-Received: by 2002:a05:600c:3e8f:b0:4bc:ae4:81f3 with SMTP id 5b1f17b1804b1-4bdb2568944mr123083795e9.32.1797871931463;
-        Mon, 21 Dec 2026 08:52:11 -0800 (PST)
-From: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>
-To: xen-devel@lists.xenproject.org
-Cc: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Julien Grall <julien@xen.org>,
-	Bertrand Marquis <bertrand.marquis@arm.com>,
-	Michal Orzel <michal.orzel@amd.com>,
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: [PATCH 0/2] xen/arm: new VGIC: reduce MMIO accesses when folding LRs
-Date: Mon, 21 Dec 2026 17:51:53 +0100
-Message-ID: <20261221165155.57204-1-gabi.qs.mail@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="From:To:Cc:Subject:Date:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874468;
+	bh=T1Qjs4E04WdvQZFyzYIHgjB6z0ZlzbnG+pYyg+8AC+U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=B9hqZNvYgKt6U/TZ2BDm4MpwfeJLevYqvnqYoreSRynb71gv78pGLXop34MR4urqX
+	 gY0gJwi67XN5MrDkHc9iiQJ+b8Nk0eNjPuemrYqKqxsEMRKCnhtsLS13XaQUCB0nSz
+	 fyuAJRbbFiOldpGfj11FhYLXpVkienhEFbpXzMAO46ztiCCduivnShGIXrdHM+Uhr3
+	 LyQrBw8wCSMK7/qtT/JeOu59B52x7zxzJylcvdYe2RoGiiiMWbOc/Yk+QbOXesd6Bp
+	 OZgfn8jHxXG/i0ZeypEnxRCd+qVNFMzwX8PcD+nfpHZl62PHo7KbbvArPijm9jvnR9
+	 055/83Bh1LBQA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Teshan Kannangara <tpk.teshan@gmail.com>,
+	Juergen Gross <jgross@suse.com>,
+	Sasha Levin <sashal@kernel.org>,
+	sstabellini@kernel.org,
+	xen-devel@lists.xenproject.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] xen/platform-pci: Disable device before releasing PCI regions
+Date: Mon, 21 Dec 2026 11:59:57 -0500
+Message-ID: <20261221171316.1184659-682-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-16d1c6/1797871932-F667277B-EA80A696/0/0
+X-purgate-ID: tlsNG-ebf023/1797874470-C3AC0B50-8D70A747/0/0
 X-purgate-type: clean
-X-purgate-size: 2256
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 14211
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Every guest exit with LRs in use goes through vgic_v2_fold_lr_state(),
-which on GICv2 reads and clears each LR and does a read-modify-write of
-GICH_HCR, all of them MMIO accesses to GICH. This series removes the
-ones that aren't needed.
+From: Teshan Kannangara <tpk.teshan@gmail.com>
 
-Tested on a Raspberry Pi 4 (GIC-400, 4 LRs) with a domU with one vCPU
-pinned to its own pCPU. I used a module in the guest that sends itself
-four SGIs, waits until they have been handled (GICC_HPPIR reads 1023)
-and then times a hypercall with CNTVCT. The exit for that hypercall
-folds the four LRs the SGIs used, which are empty by then. I did 3 runs
-per build, each of 1e6 iterations.
+[ Upstream commit 8fd530e85649c9cfb974605c8482aee5ff6d8091 ]
 
-                  average     minimum
-  baseline        13.66 us    4.00-4.02 us
-  patch 1         13.25 us    4.00-4.13 us
-  patch 1 + 2     13.04 us    3.87-4.04 us
+   The probe error paths release the PCI regions before disabling the
+   device. Documentation/PCI/pci.rst specifies that drivers should disable
+   the device before releasing its regions to prevent devices from
+   colliding on the same address range.
 
-This is the measurement loop.
+   Track successfully requested BARs in a bitmask and use a common cleanup
+   path to disable the device before releasing those regions.
 
-    for (u64 i = 0; i < reps; i++) {
-        dmb(ishst);
-        writel_relaxed(val1, gicd_base + GICD_SGIR_OFFSET);
-        writel_relaxed(val4, gicd_base + GICD_SGIR_OFFSET);
-        writel_relaxed(val5, gicd_base + GICD_SGIR_OFFSET);
-        writel_relaxed(val6, gicd_base + GICD_SGIR_OFFSET);
-        local_irq_restore(flags);
-        while ((readl_relaxed(gicc_base + 0x18) & 0x3FF) != 1023)
-            cpu_relax();    /* GICC_HPPIR, with a timeout in the module */
-        local_irq_save(flags);
-        start = read_cntvct();
-        HYPERVISOR_xen_version(XENVER_version, NULL);
-        end = read_cntvct();
+Signed-off-by: Teshan Kannangara <tpk.teshan@gmail.com>
+Reviewed-by: Juergen Gross <jgross@suse.com>
+Signed-off-by: Juergen Gross <jgross@suse.com>
+Message-ID: <20261013053614.1337340-1-tpk.teshan@gmail.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-        delta = end - start;
-        total_ticks += delta;
-        if (delta < min_ticks)
-            min_ticks = delta;
-    }
+LLM Generated explanations, may be completely bogus:
 
-Full module: https://gitlab.com/gabi.qs/xen-test-modules/-/blob/6a27bf8f3aa611d8779352c4b2ec061bff82ae42/fold_elrsr_path/fold_elrsr_path.c
+I recommend backporting `8fd530e85649` to the checked-out **Linux
+v7.3.6** tree. On a failed Xen platform probe, this tree can make a PCI
+address range available for another claimant before calling
+`pci_disable_device()`. The patch keeps each successfully requested BAR
+reserved through that call. It applies cleanly, the patched driver
+builds, and a controlled test verified the cleanup order. An actual
+address collision in a Xen guest remains unverified.
 
-Gabriel Quintáns Souto (2):
-  xen/arm: new VGIC: use ELRSR to skip empty LRs when folding
-  xen/arm: new VGIC: avoid reading GICH_HCR when clearing UIE
+## Verification
 
- xen/arch/arm/gic-v2.c               | 17 +++++++++++++++
- xen/arch/arm/include/asm/gic.h      |  4 ++++
- xen/arch/arm/include/asm/new_vgic.h |  4 ++++
- xen/arch/arm/vgic/vgic-v2.c         | 33 ++++++++++++++++-------------
- xen/arch/arm/vgic/vgic.c            |  5 +++++
- 5 files changed, 48 insertions(+), 15 deletions(-)
+### Phase 1 — Commit message
 
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `xen/platform-pci` is the subsystem. **Disable** is the
+action. The stated intent is to disable the PCI device before releasing
+its regions on probe failure. |
+| 1.2 Tags | `git show` found `Signed-off-by: Teshan Kannangara
+<tpk.teshan@gmail.com>`, `Reviewed-by: Juergen Gross <jgross@suse.com>`,
+`Signed-off-by: Juergen Gross <jgross@suse.com>`, and `Message-ID:
+<20261013053614.1337340-1-tpk.teshan@gmail.com>`. There are no other
+trailers. |
+| 1.3 Body | The author identifies premature release as the defect and
+an address-range collision as the hazard. The body gives no incident,
+crash trace, reproducer, or affected version. The cited PCI guide does
+prescribe this exact ordering. [Local PCI
+documentation](/home/sasha/linux-cve/Documentation/PCI/pci.rst:246) |
+| 1.4 Hidden fix | The fix is explicit. The bitmask and common exit
+implement the ordering change while preserving which regions each
+failure path releases. |
+
+### Phase 2 — Diff and fix quality
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat` reports **7 insertions and 7
+deletions** in `drivers/xen/platform-pci.c`. All three hunks are in
+`platform_pci_probe()`. |
+| 2.2 Hunk behavior | The first hunk initializes an empty BAR mask. The
+second sets bit 1 after the BAR 1 request succeeds and bit 0 after the
+BAR 0 request succeeds. The third disables the device, then releases the
+recorded BARs. Missing resources or a failed BAR 1 request release
+nothing. A failed BAR 0 request releases only BAR 1. Later failures
+release BAR 0 followed by BAR 1. [Local probe](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:94) |
+| 2.3 Mechanism | This is a resource-lifetime ordering bug.
+`__release_region()` removes the busy reservation and drops
+`resource_lock` before returning. In the old probe, the subsequent
+disable call therefore runs after that reservation has ended. [Resource
+release](/home/sasha/linux-cve/kernel/resource.c:1409) |
+| 2.4 Quality | `pci_release_selected_regions()` iterates set bits in
+ascending BAR order and calls the same `pci_release_region()` helper the
+driver used directly. Inspection and the tests below verified the return
+codes, acquired resource sets, IRQ and grant cleanup, and successful
+probe behavior. Regression risk is low. [PCI helper](/home/sasha/linux-
+cve/drivers/pci/pci.c:3957) |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `git blame` and `git show` trace release-
+before-disable to `183d03cc4ff39` (“xen: Xen PCI platform device
+driver.”). Its original cleanup released the I/O and memory regions
+before disabling. Ancestry checks place it in v2.6.36, outside v2.6.35,
+and in local `HEAD`. `00f28e4037c8d` later switched to PCI
+request/release helpers and retained the order. |
+| 3.2 Introducing tag | There is no `Fixes:` target to follow. The
+original driver and the helper conversion were independently verified
+from their diffs and ancestry. |
+| 3.3 File history | The path-limited 20-commit history includes
+`c53717e1e3f0d`, which added missing IRQ cleanup, and `74b94fc5bb7a5`,
+which simplified the device ID table. The candidate preserves the IRQ
+cleanup. Neither change supplies a missing prerequisite. |
+| 3.4 Author | A path-limited author search through the candidate found
+this commit as Teshan Kannangara’s only match under `drivers/xen`.
+`MAINTAINERS` lists reviewer Juergen Gross as a Xen hypervisor interface
+maintainer covering this file. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:29780) |
+| 3.5 Dependencies | The function-name history search, local helper
+declaration and implementation, and successful build establish that the
+candidate can stand alone. [PCI declaration](/home/sasha/linux-
+cve/include/linux/pci.h:1586) |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig -c 8fd530e85649` matched the
+October 13 submission by patch ID. `-a` identified v1. The `-m` thread
+contains the patch and Gross’s November 9 `Reviewed-by` reply. There was
+no objection, change request, test report, or stable nomination in that
+thread. [Original submission](https://lore.kernel.org/all/20261013053614
+.1337340-1-tpk.teshan@gmail.com/) · [Review
+reply](https://lists.xen.org/archives/html/xen-
+devel/2026-11/msg00776.html) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify Juergen
+Gross, Stefano Stabellini, Oleksandr Tyshchenko, `xen-devel`, and
+`linux-kernel`. Gross supplied the review. |
+| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
+retrieved discussion supplies no affected-user count or observed
+collision. |
+| 4.4 Series | The author-and-subsystem archive search returned two
+unnumbered October 13 postings. I fetched both and computed their patch
+IDs. Both are `937500455f9ba4d19a524cc1428ddd7e850d189c`. They contain
+the same diff. No companion patch or later revision surfaced. |
+| 4.5 Stable discussion | Direct archive HTML fetches failed. The
+public-inbox mailbox endpoint worked. Stable-list searches for the exact
+subject and for Xen platform PCI address-range collisions both returned
+“No results found.” |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | Hunk headers identify only
+`platform_pci_probe()`. No function is added. Semcode was unavailable,
+so I traced symbols in the checkout. |
+| 5.2 Callers | `platform_driver.probe` points to
+`platform_pci_probe()`. The PCI core invokes it through
+`local_pci_probe()` after matching a device. This is driver-binding
+context. [Driver registration](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:186) · [PCI callback
+invocation](/home/sasha/linux-cve/drivers/pci/pci-driver.c:354) |
+| 5.3 Callees | The probe enables PCI, requests BAR 1 then BAR 0,
+optionally sets up an IRQ and event callback, and sets up grant frames
+and the grant table. Verified failure returns include `-EBUSY` from a
+region request and `-ENOMEM` from grant setup. Both can reach cleanup
+after at least one successful BAR request. [PCI
+request](/home/sasha/linux-cve/drivers/pci/pci.c:3900) · [Grant
+setup](/home/sasha/linux-cve/drivers/xen/grant-table.c:819) |
+| 5.4 Reachability | Driver attach reaches `pci_device_probe()` →
+`__pci_device_probe()` → `pci_call_probe()` → `local_pci_probe()` → the
+Xen probe. Manual binding also enters through an owner-write-only sysfs
+attribute, mode `0200`. I found no direct unprivileged trigger. [PCI
+matching](/home/sasha/linux-cve/drivers/pci/pci-driver.c:467) · [Sysfs
+bind](/home/sasha/linux-cve/drivers/base/bus.c:258) |
+| 5.5 Similar code | A search under `drivers/xen` found the relevant
+BAR-release sequence in this driver. The local `hpsa` driver provides an
+independent example of disabling PCI before releasing regions. [hpsa
+teardown](/home/sasha/linux-cve/drivers/scsi/hpsa.c:7934) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Target and defect | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The checked-out probe releases BARs
+at lines 168 and 170 and disables at line 172. [Local
+teardown](/home/sasha/linux-cve/drivers/xen/platform-pci.c:167) |
+| 6.2 Backport difficulty | The working file, `HEAD` blob, and
+candidate-parent blob all hash to
+`f2438232518c2cc93572e18643ea53f6dab39ac7`. `git apply --check
+--verbose` succeeded. No adjustment is needed. |
+| 6.3 Equivalent fixes | The local file history and cleanup body
+establish that the earlier IRQ fix is present and the BAR ordering
+defect persists. The candidate’s commit is outside local `HEAD`
+ancestry. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, platform-specific.** This built-in Xen
+guest driver handles event callback and grant-table setup for matching
+Xen platform PCI devices. Its build is gated by
+`CONFIG_XEN_PVHVM_GUEST`, which depends on Xen and PCI. [Build
+rule](/home/sasha/linux-cve/drivers/xen/Makefile:25) ·
+[Kconfig](/home/sasha/linux-cve/arch/x86/xen/Kconfig:53) |
+| 7.2 Activity | The local 20-commit Xen directory history shows active
+maintenance, including `gntdev` and `xen-pciback` fixes. The narrower
+file history and blame show that this specific teardown order dates back
+to the original driver. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Xen guests with this driver enabled and a
+matching platform device. The table contains the Xen platform and
+XenServer 6.1 platform device IDs. [Device table](/home/sasha/linux-
+cve/drivers/xen/platform-pci.c:176) |
+| 8.2 Trigger | Probe must fail after at least one BAR request has
+succeeded. The faulty order occurs deterministically on those exits. A
+competing claim during the interval would be timing-dependent. Its
+frequency is unknown. |
+| 8.3 Severity | **MEDIUM for the verified defect.** The driver
+surrenders its busy reservation before completing its PCI disable call.
+The PCI guide identifies overlapping use as the hazard. The generic
+disable path conditionally clears bus mastering and calls platform
+hooks. The x86 hook handles IRQ disable. Neither establishes that this
+patch turns off BAR decoding or that a guest experienced corruption.
+[Generic PCI disable](/home/sasha/linux-cve/drivers/pci/pci.c:2218) ·
+[x86 hook](/home/sasha/linux-cve/arch/x86/pci/common.c:703) |
+| 8.4 Benefit and risk | **Targeted benefit, low regression risk.** I
+compiled and ran the original and patched probe bodies with mocked
+PCI/Xen services across 20 cases each, covering partial acquisition,
+later failures, both callback modes, and success. Eight original cases
+released a BAR before disable. Zero patched cases did. All expected
+return values, resource sets, and teardown sequences passed. I also
+built the patched `platform-pci.o` against the local tree with x86-64,
+Xen PVHVM guest support, and PCI enabled. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | The documented ordering violation, reachable
+error exits, exact source match, maintainer review, successful build,
+and controlled tests favor inclusion. The benefit is confined to failed
+probes. **Unverified:** live Xen behavior, occurrence of a competing
+claim, and any resulting guest-visible damage. The recommendation rests
+on the verified reservation-lifetime defect. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Driver-object
+build and 20 patched control-flow cases. **2. Real bug — PASS.**
+Reachable exits give up an acquired reservation prematurely. **3.
+Important issue — PASS.** Preserving ownership of I/O and MMIO ranges
+through teardown meets the local rules’ correctness threshold. **4.
+Small and contained — PASS.** One function, +7/−7. **5. No new feature
+or API — PASS.** Uses the existing PCI release helper. **6. Applies
+locally — PASS.** Identical preimage and successful dry-run application.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7) |
+| 9.3 Exceptions | No exception is needed. This is a driver error-path
+correction. |
+| 9.4 Decision | Backport the candidate unchanged to **v7.3.6**. |
+
+**YES**
+
+ drivers/xen/platform-pci.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/xen/platform-pci.c b/drivers/xen/platform-pci.c
+index f2438232518c2..a12ac57274a69 100644
+--- a/drivers/xen/platform-pci.c
++++ b/drivers/xen/platform-pci.c
+@@ -95,6 +95,7 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 			      const struct pci_device_id *ent)
+ {
+ 	int i, ret;
++	int requested_bars = 0;
+ 	long ioaddr;
+ 	long mmio_addr, mmio_len;
+ 	unsigned int max_nr_gframes;
+@@ -115,16 +116,18 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 	if (mmio_addr == 0 || ioaddr == 0) {
+ 		dev_err(&pdev->dev, "no resources found\n");
+ 		ret = -ENOENT;
+-		goto pci_out;
++		goto out;
+ 	}
+ 
+ 	ret = pci_request_region(pdev, 1, DRV_NAME);
+ 	if (ret < 0)
+-		goto pci_out;
++		goto out;
++	requested_bars |= BIT(1);
+ 
+ 	ret = pci_request_region(pdev, 0, DRV_NAME);
+ 	if (ret < 0)
+-		goto mem_out;
++		goto out;
++	requested_bars |= BIT(0);
+ 
+ 	platform_mmio = mmio_addr;
+ 	platform_mmiolen = mmio_len;
+@@ -165,11 +168,8 @@ static int platform_pci_probe(struct pci_dev *pdev,
+ 	if (!xen_have_vector_callback)
+ 		free_irq(pdev->irq, pdev);
+ out:
+-	pci_release_region(pdev, 0);
+-mem_out:
+-	pci_release_region(pdev, 1);
+-pci_out:
+ 	pci_disable_device(pdev);
++	pci_release_selected_regions(pdev, requested_bars);
+ 	return ret;
+ }
+ 
 -- 
-2.56.1
+2.53.0
 
 
