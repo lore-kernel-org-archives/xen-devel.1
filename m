@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E517606A332
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF98606A31A
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=YCHA3cEI
-Received: from list by lists.xenproject.org with outflank-mailman.1543920.1719324 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=mFYWy3xh
+Received: from list by lists.xenproject.org with outflank-mailman.1543932.1719344 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbTH-0006vF-83; Mon, 21 Dec 2026 11:22:27 +0000
+	id 1xfbTL-0007v8-DJ; Mon, 21 Dec 2026 11:22:31 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543920.1719324; Mon, 21 Dec 2026 11:22:27 +0000
+Received: by outflank-mailman (output) from mailman id 1543932.1719344; Mon, 21 Dec 2026 11:22:31 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbTG-0006tN-QD; Mon, 21 Dec 2026 11:22:26 +0000
-Received: by outflank-mailman (input) for mailman id 1543920;
- Mon, 21 Dec 2026 11:22:25 +0000
+	id 1xfbTL-0007uW-51; Mon, 21 Dec 2026 11:22:31 +0000
+Received: by outflank-mailman (input) for mailman id 1543932;
+ Mon, 21 Dec 2026 11:22:28 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xfbTE-0006Ob-P7
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:22:24 +0000
+ (envelope-from <taka@valinux.co.jp>) id 1xfbTI-0007EO-HG
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:22:28 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfbTE-00Gcwt-5e
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:22:24 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xfbTH-00Gcwt-T9
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:22:27 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b290bdf-8faa-0a2a0a5109dd-0a2a4505d95e-36
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:24 +0100
-Received: from [40.107.74.114]
- (helo=OS0P286CU010.outbound.protection.outlook.com)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b290be7-8faa-0a2a0a5109dd-0a2a4503d11c-26
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:27 +0100
+Received: from [52.101.229.130]
+ (helo=TY3P286CU002.outbound.protection.outlook.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b290bec-4cb1-0a2a45050019-286b4a72bcd2-4
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:23 +0100
+ id 6b290bf0-fae8-0a2a45030019-3465e58211e2-4
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:27 +0100
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
- by OS9P286MB7953.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:474::16)
+ by TYCP286MB1828.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:101::13)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 11:22:20 +0000
+ 2026 11:22:25 +0000
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
- 11:22:20 +0000
+ 11:22:24 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,20 +54,20 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=y8LBhIgtzyqd1ur82oVhi7xPikwv8QJDH7ztla2WoaRZ71o9jzPXOn2sgaeAwcR3vlz0dK9oQARiGwR7yLV/VGXjz3rl+rd+ucb89o5WkM7h92V+pS0MPp2+7y3F2XLslSlary0octEuGdck0UqWpxtWtG/h059bs/yKq5ehIwcGoEexGhAmo28bKwceRksON1C0UiUdF5qfLsJFcNYzWxQdVBr446H4DDNOg+c/fUUpBW71JSCNz9jUlwdDZedSECISP0Jj9MnMmm287Hm0OlYyFrg8zCIrHgwcDnIQV+aSXUFPv3oYCeim+WuYGwZjiib/g5e+LQKcYS+fdDTOsA==
+ b=zHShgBt5k3T6D7+nfFvJbfgDvHdK+KZlYimSxEqOBjXR+85vekcFRsxmEeDq5+PPobSVAx5lzdRMo+XlzQzz775NcccoW0Fl+ld37GOaM7rWk4RnmDQwCclS0vkUwH3Gysall8Jli51G/b+RL7IzbDPPS+td+yWVqfFwrk1AyBggcD7oleDMNiAjnL8A5Dt6WR5PjMsOc3N3SI18wOGVKf9MZ2flv1SCitdUSu83jbX8jqlysOnjOydaba4jcpdcZNUiKMt4Q2eV644JZs2iBMSG1SaS9BrTosd4aVregEIoArP0BT3iQLS5Pp6SSbpT+BAapF6O9lCqdaO5EXpRaw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EwGuxkOrks9sjGhPIvoAwM0+3aiPozgx2OkmutJfIxo=;
- b=hJ3SXR/mAPqWeppTwu5AfiB23Ny5EXiQGKpB3dMM4er/jw9WWE0ewXkmomrW5Xx5UxjAnTSTADbmjhBDD+1laR54brkSraaZF+ailaEPltCbpUroraBmGAX58g9ncxnab9jTsIx3Lf+tA1Tp6m4XSeET3yqZ6yZzFB0tWjQhqcutGR69gxCMh3TUGSGiwMMTU+ctbPpRrIaPvJG1O/AYRWC/VmZruXU5MKxKbVb3pna1wku/lfUJ9vnaEU9x/gokynyXiHCeVTLeckjzOEpdZHD54hMYthiq+Y+XvlKJmVdhPAZ5rXJgJIRcc4f4R8AVOJH6pCXFAuvaFQhtKwHT6g==
+ bh=4e9xdKNbj9tMVpo6COULBYuY+OVx15ih3OW8GwPkXDw=;
+ b=iejmN9GdpWMy2fVDnbA60xSd0kE90Pzasi1yFWh1SmLwtiO+Y7Cu0NRUQevKvqM3Iezt/EHlZcrQy04KrnarRsYZP+mtZadyndylO0OuO2nxp5u2Z5ZTvWjlK9rKXOQktUYvnnk2R6PZIdI02af40HDn9HqSJKBzmw1/RhmMoG/3m3DMNWl/cGlan4kOZGl63gLPEVehZp8stxlhQlYTdTWDfJdesPFZ9Rda83DIOGihpZU67g1rUBZmm4YEbe7SrF9mZY9MJzWqoO+4noCTkDQxYmCQbu/qTTjiimd9adSBGjjgIA4c4TfOjKzUmh04j1g2XZ7j2yt7xjgg0lmmzQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
  header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EwGuxkOrks9sjGhPIvoAwM0+3aiPozgx2OkmutJfIxo=;
- b=YCHA3cEILor6I80RbVVWlyAXhE1MQ0jFq5XVLAOqA4wLX3xfbgSudNBgm+XNh/xroKoEYRiL4kIMjJTah3VFJyb9GFEvcwylMG7gaHfXID9NLeY01zAcqWcLu5+KS1xaOnp5O4CY0uArgzqDTg/fsUHPI/HlLei5XCAy5DnFDnU=
+ bh=4e9xdKNbj9tMVpo6COULBYuY+OVx15ih3OW8GwPkXDw=;
+ b=mFYWy3xhZ1++iWNdgIXrTKM1wMApSHAVQH9MHb7U+zuRj/NkwEZ2t8fMgwCWX1X/LR1wpovr5kg2AXIlVUBB3NQeQNW6ejJ1pWO8aNnfUqqiLouwPeaaqeFYvKwG3gczg3kLVZLNPUOa5umTAKm4Y/qWOZ/UzRMtNMvSsknxpC0=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=valinux.co.jp;
 From: Hirokazu Takahashi <taka@valinux.co.jp>
@@ -79,77 +79,77 @@ Cc: michal.orzel@amd.com,
 	Julien Grall <julien@xen.org>,
 	Bertrand Marquis <bertrand.marquis@arm.com>,
 	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: [PATCH v4 22/30] xen/arm: Balance Dom0 memory allocation across allowed NUMA nodes
-Date: Mon, 21 Dec 2026 20:20:58 +0900
-Message-ID: <20261221112107.338468-23-taka@valinux.co.jp>
+Subject: [PATCH v4 24/30] xen/arm: acpi: Generate SRAT for Dom0
+Date: Mon, 21 Dec 2026 20:21:00 +0900
+Message-ID: <20261221112107.338468-25-taka@valinux.co.jp>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221112107.338468-1-taka@valinux.co.jp>
 References: <20261221112107.338468-1-taka@valinux.co.jp>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TY4P301CA0031.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:2be::17) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
+X-ClientProxiedBy: TYCP286CA0348.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:7c::11) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  (2603:1096:604:458::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|OS9P286MB7953:EE_
-X-MS-Office365-Filtering-Correlation-Id: 28a9171f-bb1e-4bdb-d006-08df5f54ad88
+X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|TYCP286MB1828:EE_
+X-MS-Office365-Filtering-Correlation-Id: 33f3ec26-e1a9-4f38-c009-08df5f54b01b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|10070799003|6133799003|10067099003|261009223027099003|22082099003|18002099003|3023799007|261028144727099003|261022075727099003|261022105027099003|261022115727099003|261026140227099003|261026121527099003|261021135927099003|261021123027099003|261021121427099003|5023799004|56012099006|261102123227099003;
+	BCL:0;ARA:13230040|376014|366016|23010399003|10070799003|1800799024|10067099003|261028144727099003|261021130227099003|261021121427099003|261022105027099003|261022113327099003|261022075727099003|261022115727099003|261021135927099003|261021133027099003|261009223027099003|261021123027099003|261026140227099003|261026121527099003|261026130827099003|261102123227099003|261026135527099003|56012099006|18002099003|22082099003;
 X-Microsoft-Antispam-Message-Info:
-	AASAzeo7cKQWaCvRYH2MkOHlPE9sDvdKD0C7qkTT87HXfIfkGjBGqy03teL1tu3Dk9zk0v+q0eCAssP9CASa3YkwAoSo/oequSkbLYgr2BiKj7JsjXC12kVRCGJ1cN23CxzbsWgb0yNklR8X7wjCq3l459plucpGgXMG3l4kxdPns8tO8rfDpCN/L9iGrQVIehsC1TLT4BAtFJzIIxz9ctA6+O0L28IdHuv0y66N+EN8DRcDGOi/xS/5E0J/yRMZ8jRukomjd6VaGB4PBvoNGo1qoae9fg8bt24RI2bH6RnvY/UpDJ7C+SOkcE4K7+NSLga2QXbEEkpS1y8BorOAOV3lrpSMOJOiAwKu6UQhMx6aPxUc4TRX8cwyKp/qLuhFflOVbEaDNO5XQGrMiUQiAXCEaF2vk1QmH3/MUz0E12e83U/BP34Td8USkoyVwO1L8mzh+k8QerRmCzFue01suwwwfqYIYFk74+7BPIpl4vbOM97KqkmHFvy2WqDdQT/h8E/8HH1fzYs+G7zBF0mNvweLz5hHf0lKyfAgzY42/kgU4AQIyuN1bBBWps8CKZoQSXvn1XmNGXWr4D1dx2Tk6WzjXh50vEjfriZNJ4jNL0fDcAzIZUKIb9bsME915eHq5RBz7QunX3rje/mKz2C1aAyQvf90ySo4sbgSymRpsF8=
+	QF9GzhbG4edA3is3cAg1DKa0WlfuZybwwIqEr4U1v4YqDN9cTTYHcNDRij0xxlyGTadRb9EwEFY4qRlTyIN1cW6mIAjDV1uuF1TgG0DU8hr3YGKCyn3/5wrlXc495BL+bOab9lm6WVeQBJNrPFOmuolxL+2e81/eh6PHnzr1vCwEr63D955nvi01Kp8P4hcpqtx0ww8YpAX56C2uf24A63lPEA2WxdEqF6lSL5xIQlhT+5zPbeAY0VV0n5MJJEG8EYv2SrcnqTwti2PiyakLNzBZFku1UFs9f+AZ811//m5VGIh7YAh7vnwMehtm+ZhlCDWml4b7eJmLJqrBAURS++fYLOX6wGZrdpFlyZNs/xsgivyeEG6frPDhK3hdc9kjIgHbpVZ4v78PlSoHynf0CT1u/DvbTLtuQL+ZT3qYHM9LSQLHd2ASs5vyvhkvIfw+HLk2S1OxymHAHzeauN0tA7Sf0b3KDbLR4CJ/sEnbwJZxTX4f3gm7VTkkyVHGe0ayFjnCn1cINacDa2JLxQIMAbmBqbOIJ8f+O4k4SrZHIDT+3/A9LhZ2semlf/CRh5fySDObJjUfjD6t4Pqxc4frLNP31XSgl5vPTApcoDXH+uw8uCXfauxzhbUs78GcHWmH1uKz87w7+tu4eVBnOfpGi7ILLS0VBGJWNnCsQDoY1rc=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(10070799003)(6133799003)(10067099003)(261009223027099003)(22082099003)(18002099003)(3023799007)(261028144727099003)(261022075727099003)(261022105027099003)(261022115727099003)(261026140227099003)(261026121527099003)(261021135927099003)(261021123027099003)(261021121427099003)(5023799004)(56012099006)(261102123227099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(10070799003)(1800799024)(10067099003)(261028144727099003)(261021130227099003)(261021121427099003)(261022105027099003)(261022113327099003)(261022075727099003)(261022115727099003)(261021135927099003)(261021133027099003)(261009223027099003)(261021123027099003)(261026140227099003)(261026121527099003)(261026130827099003)(261102123227099003)(261026135527099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ywzeLUTs161yEaedD8lIW4SRNF59kHhQ83Rq/Rbh+U7ARGm69BuU4BHAwTes?=
- =?us-ascii?Q?B9SvSWS67Fw8+LdRlf1u32M1oK/c0YgP+cqoGRcQ13OEOTN2hpo/IHUTu2GO?=
- =?us-ascii?Q?iGPEm4Ilwx7UnaXf4VweMXCK8VYBl8buHt6Z3zKD1RWlrPMWkZsK3S8MYqpU?=
- =?us-ascii?Q?VGrBfXmmVQ/Q5n6+nq8yAJufElAY+TZDNJMCvAj9FsOhFbY5pg6XR+p15Hn4?=
- =?us-ascii?Q?nTjH04xOu259OVfhkX0mFtogJVU/xAh9Pg1YHJjLzbfZHQuIcZHqfAY1Kler?=
- =?us-ascii?Q?jRdwJYE6tQkx927QxxKQPRxHmp8GW1ZK2TIlavDJYKPUNQoWDtp2OVSdyJeX?=
- =?us-ascii?Q?ynZl/SuG4rTK6kRvykzm+MFZUk7dm64sWdB4iJ0DuroLQFYd+R0t4W4yKiKw?=
- =?us-ascii?Q?kdpU7LIeNdXJIfejoD4XN6ZUIw7DBkbqNB5LcexPPVyPH3o8BsjbBhicnnYa?=
- =?us-ascii?Q?RXi8sUs0I55bKd3sH3dymjXxyVy6TfKlDEemSelr2p+sL/d0v/TwzJcQ7y2A?=
- =?us-ascii?Q?gG/CyjBL773xEVLbenETMYA31LpB2g1wDZIYEOVkt938EtBUVtxN3C/YKz83?=
- =?us-ascii?Q?9I8UQDyXn/hfDc5cFx9HS55jUeGWt0RVKb0aj/I5498FqL1IVoc2XLCnX81v?=
- =?us-ascii?Q?80s//zoa8F1TiATs/4AmMTN324RPnyScxy9P7Bx99oI2spLrLmWc44JvH89K?=
- =?us-ascii?Q?rQNErpgnU/6jnAqIjEXC/FgrrRRPm5Q5YVCti/SMt6+z77axd+24tI2e9nHT?=
- =?us-ascii?Q?3LxAwoJl7eh6JjGxfqSQ8Q43lJz9IqDXIDNtODgW5h5f2XBG0eeFrj7BYOOL?=
- =?us-ascii?Q?OT3AnBbTwnRO45V1Y3BPm6fo8FcYduxxmYjQbb6Bu05TAFP0H5+cfG+nJQ43?=
- =?us-ascii?Q?h+wp1mNrgG4zm5nB8EEPG3ASRBDi9DR0vIH5p7Mbmqi9MnLi/KOevFicn/zP?=
- =?us-ascii?Q?6M8qeZlle4wuP8WZ5h+yDwMrzZCDVmLtVtx670ul4/SBi+5xkChcRpWZYLFA?=
- =?us-ascii?Q?PXG/xPiKv1JYuLK2t4iUJqFiF1dJ1DcTROG0u4bEpYRFxLFoED3UD2U78Xde?=
- =?us-ascii?Q?ldiCxW8SrjqGk4MnrFVzwwWZHk6QACqRvv5AQZVAf69FIJhph4mtQigO5p2X?=
- =?us-ascii?Q?E2w29KnVHqjTiASzKwF6r5rjL/tnHTjNNZ4oPIwOSVr9lUw+/b5688RKe4V5?=
- =?us-ascii?Q?X4rTuy/DqhikoherWrxjibACl7MCA/dUUrMZG3jZWdYgAQ0bYBntDNZAmlCt?=
- =?us-ascii?Q?yy8H6Ag8dSg9A6sRcy5pPuYuKZnUdDj5kVLoxYLu0n6jgaq0y/SleIYRcSY/?=
- =?us-ascii?Q?jNN1u+iGVFncPvaYMVY3aLh+hLOqkFmML+SyG+a7TpUtEvPmlFaDqfbRjIYn?=
- =?us-ascii?Q?fElfby+8wp5rFQkzhs3j/9y+FPmsMQS0Uuj/Cv6ioOCCoA+4Mk2M7k3hcY6v?=
- =?us-ascii?Q?wwcti21G4Tm6JCHAzDXGb1dxZ+YwrASrcF9SAf0t0ITfcZxwXJzNFoh9rODe?=
- =?us-ascii?Q?M7/L3SWtqrNfK4Q3F1V2g25loEu0UKqEmNpbR3cOW4lv+ew7u5t2d3ULPO3n?=
- =?us-ascii?Q?yQt3+itlDv4MFoMD2obqCRHtTdsKK0Sc/PDAUO2VHq5qroH80KZSTZ0LbHq0?=
- =?us-ascii?Q?/QvD0WDZhA4mKBBiu0UL+WZG3eBYncbBk8Er+X8w6j67a0z1WsqQVJnqB7eN?=
- =?us-ascii?Q?iQs4TUFKcDm6SPNNmxNokdrEwGT9lNnktkxI/DM0KJzNf+1P/B9ZT5jBIcku?=
- =?us-ascii?Q?Ud1ZtfZpkhFXo0a8zHjzGL7Pyhf3kfBD4dvViKH3LX8l7mjVQO1Sgr1mrYqI?=
-X-MS-Exchange-AntiSpam-MessageData-1: eHOZI3N5i3/6vQ==
+	=?us-ascii?Q?a8Ve+NpU1v/uxTPaqOMS9DXdwjxkPfLFl/yZPY0lt+yxJ84GFhtenJCRc4I7?=
+ =?us-ascii?Q?lJ34V3wpWR01yF5DeurSPNf9XfH6MUciCMYsUE/9M1L+q6xw4guFmi6lOkcq?=
+ =?us-ascii?Q?tXjb33wY+5Yrhm2nziwx/KOOt7rqosBRPFATJuNRiIvCHGEQhhQbj/+i5wpJ?=
+ =?us-ascii?Q?3bQ1OtNcwcTFMhBL/2iKL/rA0QSZAFxvmK4r2ho06lv/0enpkf5NKJZC/HCL?=
+ =?us-ascii?Q?NyO3ThEjMbJGRhvCJx8qE0A/34PiJgfP3p6/zizT4t8dH+7RXG5MKMhRM2wv?=
+ =?us-ascii?Q?RKlvpx9J0y7ecrRzFl+qGKTuwSgGQ82TX1Smrvf60K4BMRLHkWd4SmBuFTjR?=
+ =?us-ascii?Q?cvhz3gH17wql/BfPT7EFI5mZlreXCfbVaCoTZDUIKxfO6KE4ovtIaOsUylaM?=
+ =?us-ascii?Q?gxe52UifuPLICFdp+ktIXFVUVIxhIPRMmKNVmiTp96jR7uqFpzP9naLWBgf+?=
+ =?us-ascii?Q?N4ruk3RSSjqdu/IlVASJDvlOyAOofAnmkSG/8khw/XGtA0rMeRggXHH3dI/M?=
+ =?us-ascii?Q?qN3SwTxOXB8E74Jk2gXV0rllrZBLH6Q/X7XDoBYYsmRPs4et5jcVVS58oiUa?=
+ =?us-ascii?Q?/eA4TwgIQGJRocTYOQMqmZ7VfmpOxe4CYc7VAzkuZdTsAysyy0U/z1JQHgwj?=
+ =?us-ascii?Q?OjYrz3Ws++kMBRzSjb9jZS4905TCKY8AcuTatIMQ0APmzWvxhDrMrlNcVzpe?=
+ =?us-ascii?Q?Kmmmr1Qn/VVtBLVu/nBW/9ubyylGHoA14kfwthTr1KaIge1A5NwfdZ+9m/Ch?=
+ =?us-ascii?Q?YYK61gjYtDGIv0OJvmj4VgQfNeoJQfjncrBiulASBmI0Mr3OO/nZpH9bmnls?=
+ =?us-ascii?Q?QElH3eXaYzPAALEYBvC/OhRDBqkAh4yZubTEXazN2d6AUo+TPtgc5a3Rp/J8?=
+ =?us-ascii?Q?8gyvOoB3bGhLt5gwySynKUhcI6/hozAGt4vtwb90D4NzAWwqUN5moHrTj3n1?=
+ =?us-ascii?Q?xqWxPHkTgXLJC8Cr83iKIOjzkzG8SJBeNpZCikW1Ohsm3kA5BQz1AshHRZgM?=
+ =?us-ascii?Q?NMHDwXE7SM4LW83rOBfv8aoTk3exfyjxzWTKwg0AFUa+w/VkdxUE4j79PRXq?=
+ =?us-ascii?Q?3jGw5hKiOrkCspYiXMZLysCgrpJFv8h5CmJBon340DkWdivIZoRU7hoBXwmd?=
+ =?us-ascii?Q?smGLcWcU4TUSaX/5WJ17xVn4eoSBQD5Y7QI1RThbrtC3TE0ioV60lr/4dvUa?=
+ =?us-ascii?Q?1Ii9VuK+xYqtWBf7T0OU5kPNePyhZ7YpZ7YQhsraSy7yNlVRqypL88Fvwk+K?=
+ =?us-ascii?Q?vJX9B9ya4q5dZII+tdg9jyIpLgO9dukvSFRbc2cVeTcDNTQqp4xJQulSmH/G?=
+ =?us-ascii?Q?JZabUMEY2zv7We4VnhnTdDrCsfJlIaGZ6AvNwLkgKR4Jhpe3R6y6m1quPf/0?=
+ =?us-ascii?Q?YWuGjvdMB/uyT8sv7XWqwNTwYhbHIVQi7cbLtt612CyUcuPvlwH7fatIwnsK?=
+ =?us-ascii?Q?MEpD5fgAB1E6jglsd0CvYsorTwAVUcxE3VTQEFOBF3CAlTgLNu1ZHZzxJo0v?=
+ =?us-ascii?Q?D5eA4Z3tjyoGkeogUvrfkU/MYbmjzdc8BMBTtJwFb8NMQREa3u0S0zQAbjxr?=
+ =?us-ascii?Q?2cEhJowCC8yEoc/eS5S4P8cqTcP90lNR9HfW/FcjxbUXxgtZS2RoHtNgP/0m?=
+ =?us-ascii?Q?hEySdI4pirVYaUQAePcpg6hE/6Va8zZcZN2sLwTUZjmeUPl4ZucBLuPR1r8w?=
+ =?us-ascii?Q?86kK+nyyqBjGp4nsGPWBNoae+u+dvRDC3MxMszx0C8q5hU/xxtPFOfJ14KF4?=
+ =?us-ascii?Q?MKi7FY3HfQj+9AfoyjP0uHVt4rWuIQfT94J+zRdNStVm1hGFZZPl1BnTJzNV?=
+X-MS-Exchange-AntiSpam-MessageData-1: 6mOfEVNURYz4DA==
 X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28a9171f-bb1e-4bdb-d006-08df5f54ad88
+X-MS-Exchange-CrossTenant-Network-Message-Id: 33f3ec26-e1a9-4f38-c009-08df5f54b01b
 X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:22:20.5065
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:22:24.8448
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: O8XazZA6mS50IkrRk/m/14ruOrPRvhNGo/Q1RqND27lX5TmcXECJEh+CNtTmK1LOPy/46tAJ84j4xANpBvJXJg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9P286MB7953
-X-purgate-ID: tlsNG-c201ff/1797852144-24D1E2A1-5F96A7FE/0/0
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4eyZKWYYGaQ+vhggURJA6Ldqf1wjUPeHKOU6cRYbuw2sWNj3DtYUx1v0vN92dGAEOcqJZ9wDi3GRQ5qnNfxp2Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCP286MB1828
+X-purgate-ID: tlsNG-33051d/1797852147-6DAD44E9-42784A09/0/0
 X-purgate-type: clean
-X-purgate-size: 15944
+X-purgate-size: 8905
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -158,395 +158,262 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allocate memory for Domain-0 exclusively from the permitted NUMA nodes.
-When multiple NUMA nodes are available, distribute the allocation in a
-balanced manner across each of these nodes.
+Generate a modified SRAT for Dom0 when booting with ACPI so that
+Dom0 can recognize its NUMA topology.
+Preserve the host SRAT subtables except for GICC Affinity entries,
+which are replaced with entries for Dom0's vCPUs using each vCPU
+ID as the ACPI Processor UID and the PXM of its assigned NUMA node.
 
 Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
 ---
 Changes in v4:
-- With `dom0_nodes=strict`, if memory cannot be allocated solely from
-  the nodes specified for Dom0, log a warning and fall back to nodes
-  with available memory.
+- Support passing NUMA information to Xen when booting via ACPI as well.
 
- xen/arch/arm/domain_build.c | 302 ++++++++++++++++++++++++------------
- 1 file changed, 204 insertions(+), 98 deletions(-)
+ xen/arch/arm/acpi/domain_build.c        | 151 ++++++++++++++++++++++++
+ xen/arch/arm/domain_build.c             |   3 +-
+ xen/arch/arm/include/asm/acpi.h         |   3 +
+ xen/arch/arm/include/asm/domain_build.h |   3 +
+ 4 files changed, 158 insertions(+), 2 deletions(-)
 
+diff --git a/xen/arch/arm/acpi/domain_build.c b/xen/arch/arm/acpi/domain_build.c
+index 1bd4536aa5..cd2783825a 100644
+--- a/xen/arch/arm/acpi/domain_build.c
++++ b/xen/arch/arm/acpi/domain_build.c
+@@ -19,6 +19,7 @@
+ #include <xen/iocap.h>
+ #include <xen/device_tree.h>
+ #include <xen/libfdt/libfdt.h>
++#include <xen/numa.h>
+ #include <acpi/actables.h>
+ #include <asm/domain_build.h>
+ 
+@@ -326,6 +327,21 @@ static int __init acpi_create_xsdt(struct domain *d, struct membank tbl_add[])
+                            ACPI_SIG_FADT, tbl_add[TBL_FADT].start);
+     acpi_xsdt_modify_entry(xsdt->table_offset_entry, entry_count,
+                            ACPI_SIG_MADT, tbl_add[TBL_MADT].start);
++#ifdef CONFIG_ACPI_NUMA
++    if ( tbl_add[TBL_SRAT].size )
++        acpi_xsdt_modify_entry(xsdt->table_offset_entry, entry_count,
++                               ACPI_SIG_SRAT, tbl_add[TBL_SRAT].start);
++    else
++#endif /* CONFIG_ACPI_NUMA */
++    {
++        if ( acpi_xsdt_remove_entry(xsdt->table_offset_entry, &entry_count,
++                                    ACPI_SIG_SRAT) )
++            table_size -= sizeof(uint64_t);
++        if ( acpi_xsdt_remove_entry(xsdt->table_offset_entry, &entry_count,
++                                    ACPI_SIG_SLIT) )
++            table_size -= sizeof(uint64_t);
++    }
++
+     if ( acpi_xsdt_remove_entry(xsdt->table_offset_entry, &entry_count,
+                                 ACPI_SIG_PPTT) )
+         table_size -= sizeof(uint64_t);
+@@ -379,6 +395,136 @@ static int __init acpi_create_stao(struct domain *d, struct membank tbl_add[])
+     return 0;
+ }
+ 
++#ifdef CONFIG_ACPI_NUMA
++static size_t __init estimate_srat_size(const struct domain *d)
++{
++    struct acpi_table_header *table = NULL;
++    const uint8_t *ptr, *end;
++    size_t size = sizeof(struct acpi_table_srat);
++    acpi_status status;
++
++    if ( numa_disabled() )
++        return 0;
++
++    status = acpi_get_table(ACPI_SIG_SRAT, 0, &table);
++    if ( ACPI_FAILURE(status) )
++        return 0;
++
++    ptr = (const uint8_t *)table + sizeof(struct acpi_table_srat);
++    end = (const uint8_t *)table + table->length;
++
++    while ( ptr + sizeof(struct acpi_subtable_header) <= end )
++    {
++        const struct acpi_subtable_header *sub =
++            (const struct acpi_subtable_header *)ptr;
++
++        if ( sub->length < sizeof(*sub) || ptr + sub->length > end )
++            break;
++
++        if ( sub->type != ACPI_SRAT_TYPE_GICC_AFFINITY )
++            size += sub->length;
++
++        ptr += sub->length;
++    }
++
++    size += d->max_vcpus * sizeof(struct acpi_srat_gicc_affinity);
++
++    return size;
++}
++
++static int __init acpi_create_srat(struct domain *d, struct membank tbl_add[])
++{
++    struct acpi_table_header *table = NULL;
++    struct acpi_table_srat *srat;
++    const uint8_t *ptr, *end;
++    u32 offset = acpi_get_table_offset(tbl_add, TBL_SRAT);
++    u32 table_size;
++    u8 *base_ptr, *dst, checksum;
++    unsigned int i;
++    acpi_status status;
++
++    if ( numa_disabled() )
++        return 0;
++
++    status = acpi_get_table(ACPI_SIG_SRAT, 0, &table);
++    if ( ACPI_FAILURE(status) )
++        return 0;
++
++    base_ptr = d->arch.efi_acpi_table + offset;
++    memcpy(base_ptr, table, sizeof(struct acpi_table_srat));
++    dst = base_ptr + sizeof(struct acpi_table_srat);
++
++    /*
++     * Copy all SRAT subtables (e.g. Memory Affinity, GIC ITS Affinity)
++     * except host GICC Affinity entries, which will be replaced with
++     * entries matching Dom0's vCPUs.
++     */
++    ptr = (const uint8_t *)table + sizeof(struct acpi_table_srat);
++    end = (const uint8_t *)table + table->length;
++
++    while ( ptr + sizeof(struct acpi_subtable_header) <= end )
++    {
++        const struct acpi_subtable_header *sub =
++            (const struct acpi_subtable_header *)ptr;
++
++        if ( sub->length < sizeof(*sub) || ptr + sub->length > end )
++            break;
++
++        if ( sub->type != ACPI_SRAT_TYPE_GICC_AFFINITY )
++        {
++            memcpy(dst, sub, sub->length);
++            dst += sub->length;
++        }
++
++        ptr += sub->length;
++    }
++
++    /*
++     * Generate GICC Affinity structures for Dom0 vCPUs.
++     * gicv2_make_hwdom_madt() and gicv3_make_hwdom_madt() set each vCPU's
++     * MADT GICC UID to its vCPU ID (0 .. d->max_vcpus - 1), so use the
++     * same ID for acpi_processor_uid here.
++     */
++    for ( i = 0; i < d->max_vcpus; i++ )
++    {
++        struct acpi_srat_gicc_affinity *gicc_aff =
++            (struct acpi_srat_gicc_affinity *)dst;
++        nodeid_t node = map_vcpu_to_node(d, i);
++
++        memset(gicc_aff, 0, sizeof(*gicc_aff));
++        gicc_aff->header.type = ACPI_SRAT_TYPE_GICC_AFFINITY;
++        gicc_aff->header.length = sizeof(*gicc_aff);
++        gicc_aff->proximity_domain = numa_node_to_pxm(node);
++        gicc_aff->acpi_processor_uid = i;
++        gicc_aff->flags = ACPI_SRAT_GICC_ENABLED;
++
++        dst += sizeof(*gicc_aff);
++    }
++
++    table_size = dst - base_ptr;
++    srat = (struct acpi_table_srat *)base_ptr;
++    srat->header.length = table_size;
++    srat->header.checksum = 0;
++    checksum = acpi_tb_checksum(ACPI_CAST_PTR(u8, srat), table_size);
++    srat->header.checksum -= checksum;
++
++    tbl_add[TBL_SRAT].start = d->arch.efi_acpi_gpa + offset;
++    tbl_add[TBL_SRAT].size = table_size;
++
++    return 0;
++}
++#else /* CONFIG_ACPI_NUMA */
++static inline size_t estimate_srat_size(const struct domain *d)
++{
++    return 0;
++}
++
++static inline int acpi_create_srat(struct domain *d, struct membank tbl_add[])
++{
++    return 0;
++}
++#endif /* CONFIG_ACPI_NUMA */
++
+ static int __init acpi_create_madt(struct domain *d, struct membank tbl_add[])
+ {
+     struct acpi_table_header *table = NULL;
+@@ -485,6 +631,7 @@ static int __init estimate_acpi_efi_size(struct domain *d,
+ 
+     acpi_len = ROUNDUP(sizeof(struct acpi_table_fadt), 8);
+     acpi_len += ROUNDUP(sizeof(struct acpi_table_stao), 8);
++    acpi_len += ROUNDUP(estimate_srat_size(d), 8);
+ 
+     madt_size = gic_get_hwdom_madt_size(d);
+     acpi_len += ROUNDUP(madt_size, 8);
+@@ -566,6 +713,10 @@ int __init prepare_acpi(struct domain *d, struct kernel_info *kinfo)
+     if ( rc != 0 )
+         return rc;
+ 
++    rc = acpi_create_srat(d, tbl_add);
++    if ( rc != 0 )
++        return rc;
++
+     rc = acpi_create_xsdt(d, tbl_add);
+     if ( rc != 0 )
+         return rc;
 diff --git a/xen/arch/arm/domain_build.c b/xen/arch/arm/domain_build.c
-index a6f9b3c532..c3f766cd4c 100644
+index 1e15d0afb0..9e6d82beed 100644
 --- a/xen/arch/arm/domain_build.c
 +++ b/xen/arch/arm/domain_build.c
-@@ -321,7 +321,13 @@ fail:
+@@ -1399,8 +1399,7 @@ int __init make_psci_node(void *fdt)
+ /*
+  * Map vCPU IDs to NUMA node IDs
+  */
+-static nodeid_t __init map_vcpu_to_node(const struct domain *d,
+-                                         unsigned int vcpu_id)
++nodeid_t __init map_vcpu_to_node(const struct domain *d, unsigned int vcpu_id)
+ {
+     unsigned int nr_nodes = nodes_weight(d->node_affinity);
+     unsigned int vcpus_per_node = (d->max_vcpus + nr_nodes - 1) / nr_nodes;
+diff --git a/xen/arch/arm/include/asm/acpi.h b/xen/arch/arm/include/asm/acpi.h
+index 13756dd341..a3df348d95 100644
+--- a/xen/arch/arm/include/asm/acpi.h
++++ b/xen/arch/arm/include/asm/acpi.h
+@@ -33,6 +33,9 @@ typedef enum {
+     TBL_FADT,
+     TBL_MADT,
+     TBL_STAO,
++#ifdef CONFIG_ACPI_NUMA
++    TBL_SRAT,
++#endif /* CONFIG_ACPI_NUMA */
+     TBL_XSDT,
+     TBL_RSDP,
+     TBL_EFIT,
+diff --git a/xen/arch/arm/include/asm/domain_build.h b/xen/arch/arm/include/asm/domain_build.h
+index 85cf46a958..55d178c0e1 100644
+--- a/xen/arch/arm/include/asm/domain_build.h
++++ b/xen/arch/arm/include/asm/domain_build.h
+@@ -2,6 +2,7 @@
+ #define __ASM_DOMAIN_BUILD_H__
+ 
+ #include <xen/fdt-kernel.h>
++#include <xen/numa.h>
+ #include <xen/sched.h>
+ 
+ typedef __be32 gic_interrupt_t[3];
+@@ -33,6 +34,8 @@ static inline bool has_v8r_vmsa_support(void)
  }
+ #endif /* CONFIG_MPU */
+ 
++nodeid_t map_vcpu_to_node(const struct domain *d, unsigned int vcpu_id);
++
+ #endif
  
  /*
-- * This is all pretty horrible.
-+ * Allocate NUMA-aware memory for hwdom with 1:1 mapping.
-+ *
-+ * This function distributes the requested hwdom memory across the allowed
-+ * physical NUMA nodes in a balanced manner. It implements a multi-pass
-+ * scavenging loop to allow nodes to dynamically back up each other if a
-+ * particular node runs out of memory, maintaining a balanced distribution
-+ * while ensuring the maximum amount of requested memory is satisfied.
-  *
-  * Requirements:
-  *
-@@ -341,54 +347,42 @@ fail:
-  * 6. We want to have a few largers banks rather than many smaller ones.
-  *
-  * For the first two requirements we need to make sure that the lowest
-- * bank is sufficiently large.
-- *
-- * For convenience we also sort the banks by physical address.
-- *
-- * The memory allocator does not really give us the flexibility to
-- * meet these requirements directly. So instead of proceed as follows:
-+ * bank (Bank 0) is sufficiently large to hold all boot modules.
-  *
-- * We first allocate the largest allocation we can as low as we
-- * can. This then becomes the first bank. This bank must be at least
-- * 128MB (or memory size requested for domain if that is smaller).
-+ * The memory allocator does not really give us the flexibility to meet
-+ * these requirements directly under NUMA topologies. So instead we proceed
-+ * as follows:
-  *
-- * Then we start allocating more memory, trying to allocate the
-- * largest possible size and trying smaller sizes until we
-- * successfully allocate something.
-+ * We first calculate the total size required for the kernel, ramdisk, and
-+ * DTB to establish a safe minimum size constraint for the first bank (Bank 0).
-  *
-- * We then try and insert this memory in to the list of banks. If it
-- * can be merged into an existing bank then this is trivial.
-+ * We then enter a multi-pass outer loop that runs until the full memory
-+ * request is met. In each pass, we dynamically calculate the target allocation
-+ * amount for each remaining active node to ensure a balanced distribution.
-  *
-- * If the new memory is before the first bank (and cannot be merged into it)
-- * and is at least 128M then we allow it, otherwise we give up. Since the
-- * allocator prefers to allocate high addresses first and the first bank has
-- * already been allocated to be as low as possible this likely means we
-- * wouldn't have been able to allocate much more memory anyway.
-- *
-- * Otherwise we insert a new bank. If we've reached MAX_NR_BANKS then
-- * we give up.
-- *
-- * For 32-bit domain we require that the initial allocation for the
-- * first bank is part of the low mem. For 64-bit, the first bank is preferred
-- * to be allocated in the low mem. Then for subsequent allocation, we
-- * initially allocate memory only from low mem. Once that runs out out
-- * (as described above) we allow higher allocations and continue until
-- * that runs out (or we have allocated sufficient hwdom memory).
-+ * For the initial chunk (Bank 0), we try to allocate the largest possible size
-+ * as low as possible, honoring the 32-bit lowmem/DMA constraints. If it fails
-+ * to find lowmem space and the domain is 64-bit, it falls back to highmem
-+ * without violating the minimum size needed for the boot modules.
-  */
- static void __init allocate_memory_11(struct domain *d,
-                                       struct kernel_info *kinfo)
- {
--    const unsigned int min_low_order =
--        get_order_from_bytes(min_t(paddr_t, kinfo->unassigned_mem, MB(128)));
-+    const unsigned int max_chunk_order = get_order_from_bytes(MB(128));
-     const unsigned int min_order = get_order_from_bytes(MB(4));
-+    unsigned int min_bank0_order;
-+    bool is_bank0 = true;
-+    bool exact_node = true;
-+    const struct boot_module *kernel_mod =
-+        boot_module_find_by_kind(BOOTMOD_KERNEL);
-+    const struct boot_module *ramdisk_mod =
-+        boot_module_find_by_kind(BOOTMOD_RAMDISK);
-+    const struct boot_module *dtb_mod =
-+        boot_module_find_by_kind(BOOTMOD_FDT);
-+    paddr_t required_size = 0;
-+    nodemask_t exhausted_nodes;
-+    nodemask_t valid_nodes;
-     struct membanks *mem = kernel_info_get_mem(kinfo);
--    struct page_info *pg;
--    unsigned int order = get_allocation_size(kinfo->unassigned_mem);
--    unsigned int i;
--
--    bool lowmem = true;
--    unsigned int lowmem_bitsize = min(32U, arch_get_dma_bitsize());
--    unsigned int bits;
- 
-     /*
-      * TODO: Implement memory bank allocation when hwdom is not direct
-@@ -403,88 +397,199 @@ static void __init allocate_memory_11(struct domain *d,
-     mem->nr_banks = 0;
- 
-     /*
--     * First try and allocate the largest thing we can as low as
--     * possible to be bank 0.
-+     * Calculate the absolute minimum size required to fit the kernel,
-+     * initrd and DTB inside Bank 0
-      */
--    while ( order >= min_low_order )
-+    if ( kernel_mod )
-     {
--        for ( bits = order ; bits <= lowmem_bitsize; bits++ )
--        {
--            pg = alloc_domheap_pages(d, order, MEMF_bits(bits));
--            if ( pg != NULL )
--            {
--                if ( !insert_11_bank(d, kinfo, pg, order) )
--                    BUG(); /* Cannot fail for first bank */
-+        paddr_t ksize = kernel_mod->size;
- 
--                goto got_bank0;
--            }
--        }
--        order--;
-+        /*
-+         * ARM32 hwdom kernels (e.g. self-decompressing zImage) require
-+         * headroom for decompression expansion, whereas ARM64 kernels
-+         * only need headroom for execution space (BSS, page tables, etc.).
-+         * Calculate the estimated memory size required for hwdom.
-+         */
-+        if ( is_32bit_domain(d) )
-+            ksize = max(ksize * 4, ksize + (paddr_t)MB(64));
-+        else
-+            ksize = ksize + MB(64);
-+
-+        required_size += ROUNDUP(ksize, MB(2));
-     }
- 
--    /* Failed to allocate bank0 in the lowmem region. */
--    if ( is_32bit_domain(d) )
--        panic("Unable to allocate first memory bank\n");
-+    if ( ramdisk_mod )
-+        required_size += ROUNDUP(ramdisk_mod->size, PAGE_SIZE);
-+    if ( dtb_mod )
-+        required_size += ROUNDUP(dtb_mod->size, PAGE_SIZE);
- 
--    /* Try to allocate memory from above the lowmem region */
--    printk(XENLOG_INFO "No bank has been allocated below %u-bit.\n",
--           lowmem_bitsize);
--    lowmem = false;
-+    min_bank0_order = get_order_from_bytes(required_size);
- 
-- got_bank0:
-+    nodes_clear(exhausted_nodes);
-+    nodes_and(valid_nodes, d->node_affinity, node_online_map);
- 
--    /*
--     * If we failed to allocate bank0 in the lowmem region,
--     * continue allocating from above the lowmem and fill in banks.
--     */
--    order = get_allocation_size(kinfo->unassigned_mem);
--    while ( kinfo->unassigned_mem && mem->nr_banks < mem->max_banks )
-+    BUG_ON(nodes_empty(valid_nodes));
-+
-+    while ( kinfo->unassigned_mem > 0 )
-     {
--        pg = alloc_domheap_pages(d, order,
--                                 lowmem ? MEMF_bits(lowmem_bitsize) : 0);
--        if ( !pg )
--        {
--            order --;
-+        paddr_t last_todo = kinfo->unassigned_mem;
-+        nodemask_t active_nodes;
-+        unsigned int active_nodes_count;
-+        unsigned int nodes_left;
-+        nodeid_t node;
- 
--            if ( lowmem && order < min_low_order)
-+        /* Filter out exhausted nodes to find active candidates */
-+        nodes_andnot(active_nodes, valid_nodes, exhausted_nodes);
-+        active_nodes_count = nodes_weight(active_nodes);
-+
-+        if ( active_nodes_count == 0 )
-+        {
-+            /*
-+             * If strict node allocation failed to satisfy total memory,
-+             * fallback to non-exact allocation across all available nodes.
-+             */
-+            if ( exact_node )
-             {
--                D11PRINT("Failed at min_low_order, allow high allocations\n");
--                order = get_allocation_size(kinfo->unassigned_mem);
--                lowmem = false;
-+                printk(XENLOG_INFO
-+                       "Hwdom NUMA: Strict node allocation exhausted, falling back to non-exact allocation\n");
-+                exact_node = false;
-+                nodes_clear(exhausted_nodes);
-                 continue;
-             }
--            if ( order >= min_order )
--                continue;
- 
--            /* No more we can do */
-+            printk(XENLOG_WARNING
-+                   "Hwdom NUMA: All specified nodes are completely exhausted\n");
-             break;
-         }
- 
--        if ( !insert_11_bank(d, kinfo, pg, order) )
-+        nodes_left = active_nodes_count;
-+
-+        /*
-+         * NUMA Node Allocation Balancing Loop.
-+         * To prevent memory allocation from skewing heavily towards a single
-+         * node, we divide the remaining required memory
-+         * (`kinfo->unassigned_mem`) by the remaining number of nodes
-+         * (`nodes_left`) to calculate a target chunk size (`target_per_node`)
-+         * for each node in this pass.
-+         */
-+        for_each_node_mask(node, active_nodes)
-         {
--            if ( mem->nr_banks == mem->max_banks )
--                /* Nothing more we can do. */
--                break;
-+            paddr_t target_per_node;
-+            paddr_t node_todo;
- 
--            if ( lowmem )
-+            /* Target chunk size per node */
-+            target_per_node = DIV_ROUND_UP(kinfo->unassigned_mem, nodes_left);
-+            target_per_node = DIV_ROUND_UP(target_per_node, MB(128)) * MB(128);
-+
-+            node_todo = min(kinfo->unassigned_mem, target_per_node);
-+
-+            while ( node_todo > 0 )
-             {
--                D11PRINT("Allocation below bank 0, allow high allocations\n");
--                order = get_allocation_size(kinfo->unassigned_mem);
--                lowmem = false;
--                continue;
-+                struct page_info *pg = NULL;
-+                unsigned int max_order = get_allocation_size(node_todo);
-+                unsigned int order;
-+                paddr_t bank_size;
-+
-+                /*
-+                 * Enforce a maximum chunk cap of 128MB for all allocations
-+                 * except Bank 0
-+                 */
-+                if ( !is_bank0 && max_order > max_chunk_order )
-+                    max_order = max_chunk_order;
-+
-+                for ( order = max_order; order >= min_order; order-- )
-+                {
-+                    unsigned int memflags = MEMF_node(node);
-+
-+                    if ( exact_node )
-+                        memflags |= MEMF_exact_node;
-+
-+                    if ( is_bank0 )
-+                    {
-+                        /*
-+                         * Low-Memory (DMA Zone) Restrictions for Bank 0.
-+                         * 32-bit domains and certain hardware require the
-+                         * first boot memory bank (Bank 0) to reside in
-+                         * low physical memory.
-+                         */
-+                        unsigned int bits;
-+                        const unsigned int lowmem_bitsize =
-+                            arch_get_dma_bitsize();
-+
-+                        for ( bits = order; bits <= lowmem_bitsize; bits++ )
-+                        {
-+                            unsigned int flags = memflags | MEMF_bits(bits);
-+
-+                            pg = alloc_domheap_pages(d, order, flags);
-+                            if ( pg )
-+                                break;
-+                        }
-+
-+                        if ( !pg && order <= min_bank0_order )
-+                        {
-+                            if ( is_32bit_domain(d) )
-+                                panic("Unable to allocate first memory bank below %u-bit\n",
-+                                      lowmem_bitsize);
-+
-+                            /*
-+                             * If low memory cannot satisfy the request, and
-+                             * we ignore the DMA zone constraint as a last
-+                             * resort and attempt allocation from anywhere in
-+                             * physical memory.
-+                             */
-+                            pg = alloc_domheap_pages(d, order, memflags);
-+                        }
-+                    }
-+                    else
-+                    {
-+                        pg = alloc_domheap_pages(d, order, memflags);
-+                    }
-+
-+                    if ( pg )
-+                        break;
-+                }
-+
-+                if ( !pg )
-+                {
-+                    /*
-+                     * No memory can be allocated from this node. Mark this
-+                     * node as exhausted.
-+                     */
-+                    node_set(node, exhausted_nodes);
-+                    break;
-+                }
-+
-+                is_bank0 = false;
-+
-+                if ( !insert_11_bank(d, kinfo, pg, order) )
-+                    break;
-+
-+                bank_size = 1ULL << (PAGE_SHIFT + order);
-+                node_todo -= bank_size;
-             }
--            else
--            {
--                D11PRINT("Allocation below bank 0\n");
-+
-+            nodes_left--;
-+            if ( kinfo->unassigned_mem == 0 )
-                 break;
--            }
-         }
- 
-         /*
--         * Success, next time around try again to get the largest order
--         * allocation possible.
-+         * Prevent infinite loop if a full pass across all active nodes
-+         * yields zero progress
-          */
--        order = get_allocation_size(kinfo->unassigned_mem);
-+        if ( kinfo->unassigned_mem == last_todo )
-+        {
-+            if ( exact_node )
-+            {
-+                printk(XENLOG_INFO
-+                       "Dom0 NUMA: Allocation stuck in strict mode, falling back to non-exact allocation\n");
-+                exact_node = false;
-+                nodes_clear(exhausted_nodes);
-+                continue;
-+            }
-+
-+            break;
-+        }
-     }
- 
-     if ( kinfo->unassigned_mem )
-@@ -492,14 +597,15 @@ static void __init allocate_memory_11(struct domain *d,
-         panic("Failed to allocate requested %pd memory. %ldMB unallocated\n",
-               d, (unsigned long)kinfo->unassigned_mem >> 20);
- 
--    for( i = 0; i < mem->nr_banks; i++ )
-+    for ( unsigned int i = 0; i < mem->nr_banks; i++ )
-     {
--        printk("BANK[%d] %#"PRIpaddr"-%#"PRIpaddr" (%ldMB)\n",
-+        printk("BANK[%d] %#"PRIpaddr"-%#"PRIpaddr" (%ldMB) NODE:%u\n",
-                i,
-                mem->bank[i].start,
-                mem->bank[i].start + mem->bank[i].size,
-                /* Don't want format this as PRIpaddr (16 digit hex) */
--               (unsigned long)(mem->bank[i].size >> 20));
-+               (unsigned long)(mem->bank[i].size >> 20),
-+               get_numa_nodeid(&mem->bank[i]));
-     }
- }
- 
 -- 
 2.43.0
 
