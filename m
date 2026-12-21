@@ -2,41 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B40F606CB69
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F48F60726D8
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=QJ8YO+xU
-Received: from list by lists.xenproject.org with outflank-mailman.1544425.1719704 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=jtDbZixe
+Received: from list by lists.xenproject.org with outflank-mailman.1544432.1719713 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfiAN-0000re-S9; Mon, 21 Dec 2026 18:31:23 +0000
+	id 1xfiGa-0001Wy-ER; Mon, 21 Dec 2026 18:37:48 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544425.1719704; Mon, 21 Dec 2026 18:31:23 +0000
+Received: by outflank-mailman (output) from mailman id 1544432.1719713; Mon, 21 Dec 2026 18:37:48 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfiAN-0000rX-OU; Mon, 21 Dec 2026 18:31:23 +0000
-Received: by outflank-mailman (input) for mailman id 1544425;
- Mon, 21 Dec 2026 18:31:22 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xfiGa-0001Wr-Aa; Mon, 21 Dec 2026 18:37:48 +0000
+Received: by outflank-mailman (input) for mailman id 1544432;
+ Mon, 21 Dec 2026 18:37:46 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xfiAM-0000rR-E1
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 18:31:22 +0000
+ (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xfiGY-0001WY-Kv
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 18:37:46 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfiAL-002ekD-0S
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 19:31:21 +0100
+ id 1xfiGY-00A2Qf-1p
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 19:37:46 +0100
 Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b29705e-2eae-0a2a0a5409dd-0a2a45098958-34
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:31:20 +0100
-Received: from [213.182.54.8] (helo=mailo.com)
+ id 6b2971e3-8faa-0a2a0a5109dd-0a2a4509c090-14
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:37:45 +0100
+Received: from [213.182.54.11] (helo=mailo.com)
  by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b297078-be1a-0a2a45090019-d5b63608af7a-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:31:20 +0100
-Received: by be1-5.in.mailobj.net [192.168.91.15] with ESMTP
+ id 6b2971f9-be1a-0a2a45090019-d5b6360be2ac-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:37:45 +0100
+Received: by be1-2.in.mailobj.net [192.168.91.12] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Mon, 21 Dec 2026 19:31:14 +0100 (CET)
+ Mon, 21 Dec 2026 19:37:41 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,35 +47,37 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mailo header.d=bernhard.kaindl.dev header.i="@bernhard.kaindl.dev" header.h="X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bernhard.kaindl.dev;
-	s=mailo; t=1797877876;
-	bh=4NAoZoq7YR8HFm8FYRItm944JC9Pp/xK/KoD5n2uKBs=;
+	s=mailo; t=1797878262;
+	bh=7ni7+qK7AbPxeI+qPx7X3UI3kxFXWyTTPDLT5RbDFNQ=;
 	h=X-EA-Auth:Message-ID:Date:MIME-Version:Subject:To:Cc:References:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	b=QJ8YO+xUKLoR2qTYWcJbKsjNKdr4htRw+pS2QHExeC+EDf+xcm8tKDjVkFMtA/9/2
-	 DUuoA+bSNZv4KeqxJWGyatVJQv9J0IRgSxvCFNQ3iEchQWe5oinMGo/lFhD7P4TF8h
-	 iBJZAK5tr3PWw4sOmEypu+ktewiGGpShgV38MIuI=
-X-EA-Auth: sGB+hXNmA992zuRdQFTxBaz+RCyJYky9LVX12mU9P8OyISW/4zeFqV67LG2xM2hag6YHU81Ly2CX+otSfUQ7YPbYykASSE07RDLPK98hpx60oBo7MgVmww==
-Message-ID: <7cc52975-1f95-4045-9cc3-4887ea0af22b@bernhard.kaindl.dev>
-Date: Mon, 21 Dec 2026 19:31:09 +0100
+	b=jtDbZixemUVBhXSoZTJTm5ukCFi8T+Jij3C8jfhqLF2ydH5S1tGBR9iq+4L89zGeF
+	 bfyoBwHwJvIyh1anDzgZaav4XerzJ85E++rOUwd1UNM/XYEDP9slTwzLcvRS7xnkCF
+	 B6acLdsbaCiFO0IzkVZIRKEtJmG5xyGm8xd9ViL4=
+X-EA-Auth: 9MCsc1Lz2CrfZCbHQGWJtwIveGBJnAkCzXgHYAtvUtiqy8EI38Dq1qrA3LDqs8ipsfw6IO+OsqK83SebFyu4Y6uaOm5RGKP5VR3PvQJXSbj4f6X6baz+tw==
+Message-ID: <253d2cdf-2797-4d37-8612-a4b1aa246aa6@bernhard.kaindl.dev>
+Date: Mon, 21 Dec 2026 19:37:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/8] docs: Add autobuild and support selecting the theme
+Subject: Re: [PATCH 4/8] docs: Switch to the PyData theme with light and dark
+ mode
 To: Stefano Stabellini <sstabellini@kernel.org>
 Cc: xen-devel@lists.xenproject.org,
  Baptiste Le Duc <baptiste.le-duc@vates.tech>,
- Bernhard Kaindl <bernhard.kaindl@citrix.com>
+ Bernhard Kaindl <bernhard.kaindl@citrix.com>,
+ Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
 References: <20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev>
- <20261216-claims-docs-v8-v1-2-1bd2471c83f7@bernhard.kaindl.dev>
- <28c31d37-e57d-b1d7-f480-91675afe38c8@kernel.org>
+ <20261216-claims-docs-v8-v1-4-1bd2471c83f7@bernhard.kaindl.dev>
+ <d2fd1950-f60f-bbb3-91df-e7739964f8ca@kernel.org>
 Content-Language: en-US
 From: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
-In-Reply-To: <28c31d37-e57d-b1d7-f480-91675afe38c8@kernel.org>
+In-Reply-To: <d2fd1950-f60f-bbb3-91df-e7739964f8ca@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-bad1c0/1797877880-BE6DA034-8652F2B0/0/0
+X-purgate-ID: tlsNG-bad1c0/1797878265-3A6DA034-AB8E1162/0/0
 X-purgate-type: clean
-X-purgate-size: 2173
+X-purgate-size: 434
 X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
@@ -86,47 +88,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Hello Stefano,
 
 Thank you for your review of v1!
+I addressed all your v1 review comments with v2, just one explanation 
+here is needed:
 
-1. I addressed all your v1 review comments with v2.
-2. I should answer some review comments with remarks below as explanation.
-
-On 17/12/2026 02:13, Stefano Stabellini wrote:
->> +sphinx-autobuild: .sphinx
->> +	. .sphinx/bin/activate && sphinx-autobuild \
->> +		--re-ignore '(^|/)(html|man[0-9]|pdf|txt|Makefile)(/|$$)' . sphinx/html
-> The venv is created inside docs/, and sphinx-autobuild watches all of
-> docs/. It skips .venv/ and venv/ by default, but not .sphinx/, so any
-> change in the venv (e.g. "make sphinx-build" in another terminal
-> re-running pip install) triggers a full rebuild Adding .sphinx to
-> the --re-ignore pattern, or naming the venv .venv, avoids it.
-See my the comment I added in v2:
-
-     - Note: While sphinx-autobuild declares that it ignores .venv dirs, 
-this
-       support is actually non-functional and venv dirs must be excluded on
-       the Sphinx level in docs/conf.py itself to prevent Sphinx itself from
-       parsing files inside the Python venv directory. The exclusions on the
-       sphinx-autobuild level are to avoid triggering parsing runs that are
-       not needed, while the exclusions on the Sphinx conf.py level are for
-       which files Sphinx itself must never attempt to parse.
-
-I moved the venv to docs/sphinx/.venv (avoids gitignore changes).
-As no other rule updates .venv/, the exclusion from watching it
-for autobuild is not needed, but as Sphinx itself does not ignore
-.venv dirs (and as said, the automatic ignore of .venv in sphinx-autobuild
-is broken by hacks for Windows...), I added the exclusion of the .venv in conf.py,
-which needs to exclude it from parsing in Sphinx itself.
-
-Submitted with v2 in:
-
-https://patch.msgid.link/20261221-claims-docs-v8-v2-0-e941685ace3d@bernhard.kaindl.dev 
-
-> -needs_sphinx = '1.4'
-> +# Current Sphinx themes will soon depend on Sphinx >= 8.0 (released in 2024)
-> +needs_sphinx = "8.0"
-> A follow up patch requires 8.2, why bumping to 8.0 now?
-Moved this change to the later patch in v2, it still has the change '->" 
-(will omit it in v3).
+On 17/12/2026 03:04, Stefano Stabellini wrote:
+>> +            out = os.path.join(app.outdir, "_static", version_switcher_json)
+> nothign seems to read this file, can it be dropped?
+No, it is read by the installed theme, which is why you can't see it  in 
+the patch.
 cu, Bernhard
 
 
