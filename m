@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10470606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06CEF606A31A
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=iG5jUHUC
-Received: from list by lists.xenproject.org with outflank-mailman.1543872.1719255 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=p/i/NfJI
+Received: from list by lists.xenproject.org with outflank-mailman.1543859.1719207 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbSy-0002wB-6P; Mon, 21 Dec 2026 11:22:08 +0000
+	id 1xfbSq-0001QA-Sl; Mon, 21 Dec 2026 11:22:00 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543872.1719255; Mon, 21 Dec 2026 11:22:07 +0000
+Received: by outflank-mailman (output) from mailman id 1543859.1719207; Mon, 21 Dec 2026 11:22:00 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbSx-0002t8-C3; Mon, 21 Dec 2026 11:22:07 +0000
-Received: by outflank-mailman (input) for mailman id 1543872;
- Mon, 21 Dec 2026 11:22:06 +0000
+	id 1xfbSq-0001NT-Kd; Mon, 21 Dec 2026 11:22:00 +0000
+Received: by outflank-mailman (input) for mailman id 1543859;
+ Mon, 21 Dec 2026 11:21:59 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xfbSv-0002NA-GM
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:22:05 +0000
+ (envelope-from <taka@valinux.co.jp>) id 1xfbSp-00011C-97
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:21:59 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfbSu-0057vu-Pb
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:22:04 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xfbSo-0057vu-Ln
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:21:58 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b290bcd-bab6-0a2a0a5309dd-0a2a450ad232-40
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:04 +0100
-Received: from [52.101.229.119]
+ id 6b290bc9-bab6-0a2a0a5309dd-0a2a4509e2e0-34
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:21:58 +0100
+Received: from [52.101.229.120]
  (helo=TY3P286CU002.outbound.protection.outlook.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <taka@valinux.co.jp>)
- id 6b290bda-f2d2-0a2a450a0019-3465e577f1e1-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:22:04 +0100
+ id 6b290bce-be1a-0a2a45090019-3465e578ce35-8
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:21:58 +0100
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
  by OS9P286MB7953.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:474::16)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 11:22:00 +0000
+ 2026 11:21:50 +0000
 Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0731.009; Mon, 21 Dec 2026
- 11:22:00 +0000
+ 11:21:50 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,20 +54,20 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rvcd8nMF9K7lH2CIy+XxkIlyGGyfomhE6YbsMpSQGt9Tbrd0+vW/bMy+PIxehMElLqjwjuKo0KQgJv0oqRIR/xcklvEorfM50I7/kkzE+Xpo2rxqixwvpLLuf/qsFGCXiRYr8fgED0wt4iQbuyZC4hqYKGWj3+KIuJat1CMGl6QmMby+JneVKUurWLy26ic+1+fNH3KDa4diEsnDc13ycKXrRiJoE62uZOEBgd1V2F7j1uCCnSjQpYiFk2kir72DrbDy3KO3RdPHtzBhP3528LBl2gMtPbbNPMFVouNdksbfQKud8MkrdX8DF4y3A/q13qzdIrRUapVoWOF8+3swSA==
+ b=l5cdo6Wa26HyqTOhD3ZZANXvPFUYW0+stnNPq3Ste/kd1eAvM2+mxAqQ+jjrgl1s16BHMSoD3MipbsmTqqRnUbFjgrsGpG27NAznStUu3pHlxupk/qZCX1KLYZ73NOnhECjlhwi2HfjyYZxpQb5ma0qduaMhr9lW7Ul2uEGvz/0A4g4KEYo0Pv+iUW1ykz9LUB0MyehjyIfn3gt4gEEFRXNhEuTyRSuJK6uSzVri4O53KUEp8L5/7wD7sNKnyi0D9uqDncoxtmPtoeHIxus5smucAPQUw7Ln0ZHz2nEdw6JuaMr9j7oC6yId6Js3y7r60HDoy4nkqu4AW1XxtJGrgg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JcP6L56+4NSPWKJfg61Hnn5N9Q2paM2Lk9LKIwnL8Zg=;
- b=mW17KC9VgiVKnLozHNue/vQy0EkkdsGaoJ+fqkIBNddJ10hy3aIWdDQT+QPvQj52nIkudNPDD0UelZp80II900J3iVaK6SSCG+HNirv6xeJhmfEcTMGpAEAF6cB1/ln2zyuBFHLZE3dqtc8uBek6bM+AapajqbzYj3u4ZDg+ONmrJQ9MmZw/L92uH2aFwQLA7XuPl5U8og5vTPsXL0mYy58vwYg18ZrlWhkoBE7t+YvLgvhqBM+hx9fkPfO/1B/rQ1/LG2Kd/3vKg7jEqqo2IajLI2y3nC4LNIYS+7kB/YwBfYjvbSmusYotqy02PGPvDL2JfhSjR8Eprtovf5Igew==
+ bh=yQrAxVf6oSfkcIZdwGTGOwj+ofAE41/nRCHXYAm+nfo=;
+ b=xv/rLjX42xtE7KNTwvdlcG/H70/tCDP4yWDfHF8FCNkPO3he8qWhR4hPUe/uuu6nXYOqhTzs6dHE/RNN1NT4mwN3+pv/o7jiVhhpcQpiofAbd+wD5JsuoaIKMpww/iCa4u3mQhfczepcU/JGn+whHOfLqXuxQ+dTMTwLf0vTgcNXw4/Gpq+yAjVslINPe3i0Bc9nA0q/Yu+Qto3sJLFGcLO+S0ixWslaYPbOYWiL3TQEAWbQsgHr+gEon3fxWwKfSKdssMvmLSjlGuvW12fQJeLPtJxpGSbAw3y64iHduXq2EsBjlWeX+uubq4Pi8E/hQvAiw+Baw+UQ1V9ttWcrsg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
  header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JcP6L56+4NSPWKJfg61Hnn5N9Q2paM2Lk9LKIwnL8Zg=;
- b=iG5jUHUCF9i2GK+to6S4e/TbVRdX/yrkBRswUB5AWlwgmrIuGruS3u2deeRPVm8Q99E3pn+EOyK3j+6uKiAuuAhBYYo+ZcHd2uZeE30kjlFRZpM0Lk68K1gTtPt63LjO5ettVoDGEu/uwG5PXbASv8PRGGVLkedgVoEb4zoC2N0=
+ bh=yQrAxVf6oSfkcIZdwGTGOwj+ofAE41/nRCHXYAm+nfo=;
+ b=p/i/NfJI3Kw2jUipUqIMPDXV520Mzvu0No8nSsBDm9QqEt72Mk5pPfzXE8JGgB5MfZEaje+61mZeDDglVdVzvG+aTqjxXgNzpeFu04EZwQaj60/pZVyg3Stn/0LSjzutLcuJZBgGrD724uk5oJo50NKcAgIeykJR3nmQJc/7Igg=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=valinux.co.jp;
 From: Hirokazu Takahashi <taka@valinux.co.jp>
@@ -78,78 +78,82 @@ Cc: michal.orzel@amd.com,
 	Stefano Stabellini <sstabellini@kernel.org>,
 	Julien Grall <julien@xen.org>,
 	Bertrand Marquis <bertrand.marquis@arm.com>,
-	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: [PATCH v4 15/30] xen/arm: Set Domain-0 node affinity from dom0_nodes option
-Date: Mon, 21 Dec 2026 20:20:51 +0900
-Message-ID: <20261221112107.338468-16-taka@valinux.co.jp>
+	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Jan Beulich <jan@xenproject.org>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>
+Subject: [PATCH v4 10/30] xen/arm: acpi: Initial framework for ACPI NUMA support
+Date: Mon, 21 Dec 2026 20:20:46 +0900
+Message-ID: <20261221112107.338468-11-taka@valinux.co.jp>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221112107.338468-1-taka@valinux.co.jp>
 References: <20261221112107.338468-1-taka@valinux.co.jp>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TY4PR01CA0064.jpnprd01.prod.outlook.com
- (2603:1096:405:370::15) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
+X-ClientProxiedBy: TYWP286CA0024.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:262::9) To OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
  (2603:1096:604:458::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: OS9P286MB7222:EE_|OS9P286MB7953:EE_
-X-MS-Office365-Filtering-Correlation-Id: 83063f8c-d7ab-4026-54f4-08df5f54a18f
+X-MS-Office365-Filtering-Correlation-Id: 832478dd-87e3-4295-d410-08df5f549b9d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|10070799003|10067099003|261009223027099003|22082099003|18002099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|261021135927099003|261021121427099003|56012099006|261102123227099003;
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|10070799003|6133799003|10067099003|261009223027099003|22082099003|18002099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261021123027099003|261021121427099003|5023799004|56012099006|261102123227099003|260925022911599003|260925021311599003|260925021911599003;
 X-Microsoft-Antispam-Message-Info:
-	SqETVfV5sAEm867L65u2+kIW+X8H9ipYwqJWesquB0ejxsaJaeOlCmMofvuiFIMmH4TvgcuKgW9QQvT6I4cSTXWoKZvuuTkk9j4OVev3egq29kdGE6bfU4ir14KZNukIYAgOWeTaNxPoavrqpkJfnN9NjjS6PQG+m0kDZ4rh5YJMHwPL+8HE6Eqy496x34wxbglgGUYl8ONO6IRk5ZU8PJJ+Zd43zieVv0mhM52wDH7BpJLHZWjntU51lWR4z9ayB2KIjE08aBG9o7KVXe+h+mW3vIK976+RvreUSo9iRSGK8x1DePigBkzBTt3CHmEA8nyChPbwBpD7cNCUWpsZtzDp1o46/FM5SByngAn/rfjCnqIBYw6wv1lVj17a5Rd7tLjoqi4ELjpO4e+kHov8cVzlc+KK8MBj6+NQ8LpE+snT0rfkYi5rE8271wD7nN/4DGTrJwYoIhBIAzRH7pnQQ6QOkVNfmNsm7RngnlAgid496YsscFF4rHM2gkqsiQ9abnn9X/jau9/7fL0BTX0L5CQsqVEZIXcwIr6B9tWjswi9iJmtQLj7wgP7U7tMgh2sNm0OHdA0vEZVLIFY3xm23lJMKvBBa9vCovsKoUK8/NWiUhkBanXhumQp44Fa8ILA0Emd7V7kYmECLn7ltFBsCiwa4qRBWZnM9t8DW7b0lJA=
+	WJ8Qax/koc69SQj1iaWVYUl4BCn3GiXjES8B23VeUBb0G+FBdDYecdG1fXToRfYQAX35nQ1DfvqKZxAxuohC6pVsysKOKjTrHc0uqoZrVflXUjxMl+W3EACJW0ecb3L9+rthyWz5QpHQKcNesnajtaiv52fpi3bmdk0g/lm9VqWg0qxUptIoB7vPRrxNZn+zClhfNaWRtKUxmaW+J3gBIKK0odLgmZMBF9i4Ga5CmJWzAt8ijOLPxcBUyBHWyo5psYgV9ltqd1EL2veZdb5pwTjknZ2/digOCeH60a8+/fTmUWIV+0dDrGElJKXfQL+3EdsAM9FXyK8bHHBBVcla+zM+2AWmXN05o25Y8nY62Fq8htmp/jVeywm9hBaegkxa3HeM4d9XSFQIHVML+4SUphE/C+buhbJnI/2gHwgkSg7iMRhcQrM1STahVC4kyPx1jS4kNukZTsZuEQWIvfa5+9GtDszVe4yorYVjASv/6ka5ssos6bYK0Rn5rAsB/mEHXyWxnF6HSGMT6EpVtFRSLEfenIaUhJsiV6C8KxMgeeX1BUI2Rb4HgnSsais75nolxbwj2+TFl6Zbe2+ggzCKU7A41Mt13qQuW5Yw/Ea3hG6DFcuqfFIS1Dr1WOr8sEuABDnjBCkbVG8sE5KjbM3JgSfhRH7TPR0b6oKTynWcEuc=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(10070799003)(10067099003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021135927099003)(261021121427099003)(56012099006)(261102123227099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(10070799003)(6133799003)(10067099003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261021123027099003)(261021121427099003)(5023799004)(56012099006)(261102123227099003)(260925022911599003)(260925021311599003)(260925021911599003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?p2/QPiIDZyvoaq8N7kF0UFF8YU1ibvudfzTVD6zPh+eySLGfORwUk87FDnvb?=
- =?us-ascii?Q?YeqHFjFIWdDVwDjeVtL0LGr3NCyty7/B5B9TqC4PVn6yadRf6piumjq5GcD+?=
- =?us-ascii?Q?vMwSUBfU1IB/ZDJBbR8StVxhcj4foIltSRx660jyKlbIa81XJrm9i7fBjncy?=
- =?us-ascii?Q?Ni7fTQPrHkD0DhTp4+NXbbPRyI502THIuN9A30yWtjvrSbFyruvV//fBI4KQ?=
- =?us-ascii?Q?2e9dpTi308evd6shu3EcibcmatZsdC652tceU40lPdoYNc8mPLDSNK+uhMXi?=
- =?us-ascii?Q?HIsC3vx8ZNNWli31LaE8raxVMByOnepqJCLxS0pagHNpD46iST1Pf4lqzzWu?=
- =?us-ascii?Q?OoVkCWQZsmbjxSwI7hkawgAShxXO500hHLI4xGKSQbaESlPKo7pR/7yGZmI1?=
- =?us-ascii?Q?UtPPo0FGn/ZO81zGWYf8PPD5bEZ3OPKHzNOr9XBIOK5oay6sylUzDS0hbLO9?=
- =?us-ascii?Q?p+TgrNwY8Nl/ydcQ+4saoDCMS/IR2R2pkLQAmLalDKtwt/QgHKaDs3BAM9iA?=
- =?us-ascii?Q?uTjXo7n79zvNh5LaClh5f1sUyByifRwAbx2f5zqS0J/aUG78mLErtySOYqV8?=
- =?us-ascii?Q?O/pAcIAhtKCdGh4KMBZTjQ+yJ/+Yu+uRLwoiW48pm1DGxlMYvmV5ccYfeefZ?=
- =?us-ascii?Q?YoWWSetbrsDsUQndjP2qVqlS4J2DMdvWC1wlpLi2QRTsvPjFdLMhfcDxfZW3?=
- =?us-ascii?Q?rB+Iaf8R0FLJ9ml+l4bT7rpayIDXZeQKcEMHsIDmccR3ueP4tCIT0ckETE3P?=
- =?us-ascii?Q?DFckQiFIuLE3sqR1YSTNM1fZGd0TUFcd2M9pdq5O6d6KJpLAZhnqTh/psTTn?=
- =?us-ascii?Q?X5MSBV0QKWtj0mRwMHNbr0pGwssBc0LMRHYteIWmwdkc3nUvS++WGTT93stF?=
- =?us-ascii?Q?Pp+VcL8718+g4lKptn1hVjpMW9Vgh7OMuGF21vCanS3ZKbCknkERIbcl6Ary?=
- =?us-ascii?Q?JDWO7s0Ithn7byOExaUN988xiZyNboQDPv7A2ueu7ri8dlPjbbeVrL7EJPiP?=
- =?us-ascii?Q?VDP0+dckOpT7WG2egcHnN993DoRym5xWgtMgkVEnzvIjQFhuXHph3MdgKkAx?=
- =?us-ascii?Q?+cI2Lz2+SMHJGnBSpH7L/JZFtlNJUQ2EeluzFEOX/jLgf12Q3KlhiSJuBrBx?=
- =?us-ascii?Q?EBS33uB+VJD3BqGFN+Rrr7SPoHquow9//1VVOxIdm6bO2Wih7SrzWNX0tKvO?=
- =?us-ascii?Q?/wYQ6VgrRDDKgc3PAYTw6L190iBmbIBe4kIY7Y9RNgCFaRsULNCBK8x2fIpL?=
- =?us-ascii?Q?j8EgeEzbXloBTzkKyMibZPAu7Hr98TogSw35AhYaeMcxhlfu+/zHFRWr14VY?=
- =?us-ascii?Q?UTRctWpSYkUZd4w/Zgtq65AOgBUWz31zybgDcWegW6chjHjFHgRsiL+bxIy7?=
- =?us-ascii?Q?iNt4icKzSRJ8aL9HX3KWQB2tST6xtvAdIfbAH5IHTMJnZ6Q1TJhUrgCtNw/y?=
- =?us-ascii?Q?q1oL6NmrzAATEJSvCtsCpY1P5xncOzxwZw1NAmQ1BdRGpRwI6/fKBw8M31zm?=
- =?us-ascii?Q?7n5TpkWdmGTOwqtIwlasR1a99fo+/wBy6h7FJKr3kK08ddhzBMJCj9wxQINN?=
- =?us-ascii?Q?kamvWuAZczpSidVFDrSC0Hd5fEPJ9SzTwOUq3d6YtEbFJN7quyYpdHlrypP8?=
- =?us-ascii?Q?IFoqw88wtQ8KZen04zLUGpKYiLxqi6J8x3X7DBazvavQtOqBAfSgs91UaCnm?=
- =?us-ascii?Q?7mUAEYePURlueFje2WYC7/XAzozNtNoANzqaDBvYrqpClDxVfZ7ke59wCwG3?=
- =?us-ascii?Q?r1UhgcBQfv6qtCAQbpEo90dyVTPTvLcEt8W844bryf2HfpGPUOaDHROI8TuS?=
-X-MS-Exchange-AntiSpam-MessageData-1: jHI0dxV7QjM5WQ==
+	=?us-ascii?Q?ldYGwpWqtbONuatZ5vwfrsP+M0J/ZC4WFMlL3OfJRQPFWxmbkNjBiyEfQMhJ?=
+ =?us-ascii?Q?KRoHYaCNF1Tk0i5cVflBUxCykGSzQHzpU60ye00BTRwy/I0R4VrfKYzOI8na?=
+ =?us-ascii?Q?RdwOm3/XiP/tkQK8zxJhbXyzlMWqOmJ3kL2kXcf5uUoiP7g5NpM7jjE5E83q?=
+ =?us-ascii?Q?HhUQSRNn5FIIya8PqNomx7o1by8MI+nSR3a3PndrP75ly1XlOMx5mhMEmZn8?=
+ =?us-ascii?Q?LkdRgxYwnA2yyGiZjmpwiRTAKcgfip1sif1LNiyWmsrflWLwHsWXCBvUYVHx?=
+ =?us-ascii?Q?pFVJZ/3mI6xx8xMkCiD2qRevlRT7kixhpMvLytegxzq6MkTG3PO8cDpRT/aj?=
+ =?us-ascii?Q?jQl65HWzR/hwUNkjSHPcaIyCeS3Z5zRUaUFNFqSCXSF+pr4S3mf2nS+Bipye?=
+ =?us-ascii?Q?Kj+L5W45RkCQQinCKVMDU/3yXK8XQxHTA0PoZyOhxidS2J2xH52VS2L08awo?=
+ =?us-ascii?Q?sbDuQTOfCWFx5g8LYaQCwIVoS8ojlxFiDOunU1DJfNCQc7uiBj18jaFkxIQQ?=
+ =?us-ascii?Q?3ii8V4KiCiEzR5vMHCBDEswfp89QcXxasTrOz+r8l4kFOZiOARCNoIrTp0ix?=
+ =?us-ascii?Q?JfonEIw551V8z0l44aM12n0rv6qfV+fsI1Qg92p0UulCTeMZ0QPb03Io3k01?=
+ =?us-ascii?Q?NOBfkKzGLjJH51J8CN0C4FQxis+Nh0wReXY20nnCLXgVtU1m6qjD7jDg0Mzf?=
+ =?us-ascii?Q?Y8tzlWfZ8cvblp97UduOHtVi9+iAEve8QTUu1aF53Wwi9wSEF2eUgTOFyIrk?=
+ =?us-ascii?Q?TpJPm72RBPLDIpB8Id2DuAmzX764POlmaFwf0JvnXAP09ulhMKjnlJJbbpxh?=
+ =?us-ascii?Q?hPmN7im/xWsvZG2qbdPhEYunCTcSczG8S+eW33osbMUBIT41K2ISWXhCCI8x?=
+ =?us-ascii?Q?RlZwgRpjZzIeopvg9rM8n3ZVQyz5dWisV6zP7SoIGnb6m1GnfBnbtBq2e1+C?=
+ =?us-ascii?Q?Z3AKDgHhnkraITPWGceYXNnVWVUuRSD2VZs5tpPl9QXVv/vM1v/HLEUPwG1A?=
+ =?us-ascii?Q?fw3vNhuev6a78SXQyVGFhh/d5IZjbK12/3yvUp3/uU6hmJO1oUeQkheF0+7m?=
+ =?us-ascii?Q?/pHgfR5XbAjwRy5jRgXXU/Zb1vciiO6xcphOfBngPf2MVSvTJD0MqxsufecH?=
+ =?us-ascii?Q?+jviQz4gmqe9WrUpIdiCSzxAq3uAMTsUZy0fET1XvL3Hav2Gfd6t3i4y0gFx?=
+ =?us-ascii?Q?61FHLiKEjxiTeo4QALnmY2OqU/WB8D6BYFW2A8gIQVJQT83dMsyp4KaMNTU1?=
+ =?us-ascii?Q?xymQQ3CXE8NnQEgtTjMykf0cnCzlMGZa3zR6eHa3Odn6JYn5lFOXVdQySpjF?=
+ =?us-ascii?Q?BapnfksuEzKF7wwuCYRazKzjvxoTil+B82vwFJm7RsN5D/qQq8/0ryTv2PVI?=
+ =?us-ascii?Q?lU04D+ZoraA/uPhgpK3uGg/guC8NOlNG/9fAIuhRkg4aZUWGMD3DMAPngVnQ?=
+ =?us-ascii?Q?IRdFgXCwrlQaLYtATE7R8GRwlOn3AaZeG7GoF+5X0NBC9XNBPDeFDYp94zvw?=
+ =?us-ascii?Q?JYmNxidbpNmW8Wl2M7G8qP8KcXdNYKgPpCTzOixb4JEYFnLcqIKzoBtKp1T4?=
+ =?us-ascii?Q?NkXM3i/V3gmFJlEDUsBjbz9bK0YGfWDZiP19drFuadmCuJ2ESvE+Ogo62aTl?=
+ =?us-ascii?Q?Ewj79K40fXTKK+zjQpSxB4mrnxP4peoqzCahHVTw28o8aQwZ57i/GXff5JGJ?=
+ =?us-ascii?Q?Bff5hXMIGiwQvRstE9ViWRn4FC813k4L6n7EUm3arwNU9rYqKtsO5CIE5R9j?=
+ =?us-ascii?Q?Ctz37R9eHJzm4fpxJN174PcgVXjV8cGcP9gCQOUFnuK+6msm/CFFZO1SnM2S?=
+X-MS-Exchange-AntiSpam-MessageData-1: UuSpftIBJCQTew==
 X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 83063f8c-d7ab-4026-54f4-08df5f54a18f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 832478dd-87e3-4295-d410-08df5f549b9d
 X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:22:00.6167
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:21:50.3462
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1wjJZJ+nrosYhigT+Fvtn9yEFRO6UnvA6qsJ6of7cBwyLvHhpRcbjJZ1jhlz4wbIfQeJ8v1j8gneeP2G0dNw+A==
+X-MS-Exchange-CrossTenant-UserPrincipalName: FNaf8h1RbcNyNmR451SjdWsI4nrmlEU6rw9njCZInAtWGAYZBeAJEJ+IDc0tVFmq4XX3wEfKYLWc+AO3oURsdQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9P286MB7953
-X-purgate-ID: tlsNG-4011c0/1797852124-50ECACFC-1899FC26/0/0
+X-purgate-ID: tlsNG-bad1c0/1797852118-BFAD0034-40F78995/0/0
 X-purgate-type: clean
-X-purgate-size: 1182
+X-purgate-size: 4387
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -158,35 +162,152 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Set Domain-0's node affinity to run on the NUMA nodes specified via the
-'dom0_nodes' boot command line option. If the option is omitted, the
-node affinity is configured to use all available NUMA nodes managed by
-Xen. When Xen is built with CONFIG_NUMA disabled, the node affinity
-falls back to using only NUMA node 0.
+Implement generic ACPI-based NUMA support under CONFIG_ACPI_NUMA.
+When CONFIG_ACPI_NUMA is enabled, provide the architecture-specific
+functions for ARM that are invoked during ACPI table parsing at
+Xen boot time.
 
 Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
 ---
- xen/arch/arm/domain_build.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changes in v4:
+- Support passing NUMA information to Xen when booting via ACPI as well.
 
-diff --git a/xen/arch/arm/domain_build.c b/xen/arch/arm/domain_build.c
-index e14cf4562e..fcda65b8f3 100644
---- a/xen/arch/arm/domain_build.c
-+++ b/xen/arch/arm/domain_build.c
-@@ -2135,6 +2135,13 @@ void __init create_dom0(void)
-     if ( llc_coloring_enabled && (rc = dom0_set_llc_colors(dom0)) )
-         panic("Error initializing LLC coloring for %pd (rc = %d)\n", dom0, rc);
+ xen/arch/arm/numa.c       |  4 ----
+ xen/arch/arm/setup.c      |  2 ++
+ xen/common/Kconfig        | 10 ++++++++--
+ xen/drivers/acpi/Makefile |  1 +
+ xen/drivers/acpi/srat.c   | 38 ++++++++++++++++++++++++++++++++++++++
+ xen/include/xen/acpi.h    |  4 +++-
+ 6 files changed, 52 insertions(+), 7 deletions(-)
+ create mode 100644 xen/drivers/acpi/srat.c
+
+diff --git a/xen/arch/arm/numa.c b/xen/arch/arm/numa.c
+index 145f38cb04..9286428d5a 100644
+--- a/xen/arch/arm/numa.c
++++ b/xen/arch/arm/numa.c
+@@ -8,10 +8,6 @@
+ #include <xen/init.h>
+ #include <xen/numa.h>
  
-+    nodes_and(dom0_nodes, dom0_nodes, node_online_map);
-+    if ( nodes_empty(dom0_nodes) )
-+        dom0_nodes = node_online_map;
-+
-+    dom0->node_affinity = dom0_nodes;
-+    dom0->auto_node_affinity = false;
-+
-     if ( vcpu_create(dom0, 0) == NULL )
-         panic("Error creating %pdv0\n", dom0);
+-#if CONFIG_ACPI_NUMA
+-#error "ACPI NUMA isn't supported yet."
+-#endif /* CONFIG_ACPI_NUMA */
+-
+ bool arch_numa_disabled(void)
+ {
+     return false;
+diff --git a/xen/arch/arm/setup.c b/xen/arch/arm/setup.c
+index 0746ebea7d..c5a579fc9a 100644
+--- a/xen/arch/arm/setup.c
++++ b/xen/arch/arm/setup.c
+@@ -341,6 +341,8 @@ void asmlinkage __init noreturn start_xen(unsigned long fdt_paddr)
  
+     if ( acpi_disabled )
+         dt_numa_memory_affinity_init();
++    else
++        acpi_numa_init();
+ 
+     numa_initmem_init(0x0UL, 0x1UL << (PADDR_BITS - 12));
+ 
+diff --git a/xen/common/Kconfig b/xen/common/Kconfig
+index 79694d9356..24620de012 100644
+--- a/xen/common/Kconfig
++++ b/xen/common/Kconfig
+@@ -244,8 +244,14 @@ config DEVICE_TREE_NUMA
+ 	  the CPU and memory nodes of a Device Tree defines the NUMA node
+ 	  to which they belong.
+ 
+-	  Note: Implementation for parsing NUMA info from the ACPI SRAT
+-	  is currently missing.
++config GENERIC_ACPI_NUMA
++	bool "ACPI based NUMA support"
++	depends on HAS_GENERIC_NUMA && ACPI
++	select ACPI_NUMA
++	select GENERIC_NUMA
++	help
++	  ACPI based NUMA support.
++	  Parsing NUMA information from the ACPI SRAT and SLIT.
+ 
+ config STATIC_MEMORY
+ 	bool "Static Allocation Support (UNSUPPORTED)" if UNSUPPORTED
+diff --git a/xen/drivers/acpi/Makefile b/xen/drivers/acpi/Makefile
+index 8337f4cc8b..60feac4b93 100644
+--- a/xen/drivers/acpi/Makefile
++++ b/xen/drivers/acpi/Makefile
+@@ -7,6 +7,7 @@ obj-$(CONFIG_ACPI_NUMA) += numa.o
+ obj-y += osl.o
+ obj-$(CONFIG_PM_STATS) += pmstat.o
+ obj-$(CONFIG_PM_OP) += pm-op.o
++obj-$(CONFIG_GENERIC_ACPI_NUMA) += srat.o
+ obj-$(CONFIG_ACPI_CPU_TOPOLOGY) += cpu-topology.init.o
+ 
+ obj-$(CONFIG_X86) += hwregs.o
+diff --git a/xen/drivers/acpi/srat.c b/xen/drivers/acpi/srat.c
+new file mode 100644
+index 0000000000..32c530c2a5
+--- /dev/null
++++ b/xen/drivers/acpi/srat.c
+@@ -0,0 +1,38 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * ACPI SRAT (System Resource Affinity Table) support
++ */
++
++#include <xen/acpi.h>
++#include <xen/init.h>
++
++void __init acpi_numa_slit_init(struct acpi_table_slit *slit)
++{
++}
++
++void __init
++acpi_numa_memory_affinity_init(const struct acpi_srat_mem_affinity *ma)
++{
++}
++
++void __init acpi_numa_arch_fixup(void) {}
++
++void __init
++acpi_numa_processor_affinity_init(const struct acpi_srat_cpu_affinity *pa)
++{
++}
++
++void __init
++acpi_numa_x2apic_affinity_init(const struct acpi_srat_x2apic_cpu_affinity *pa)
++{
++}
++
++/*
++ * Local variables:
++ * mode: C
++ * c-file-style: "BSD"
++ * c-basic-offset: 4
++ * tab-width: 4
++ * indent-tabs-mode: nil
++ * End:
++ */
+diff --git a/xen/include/xen/acpi.h b/xen/include/xen/acpi.h
+index ba3f08f33a..b3dc3e8c46 100644
+--- a/xen/include/xen/acpi.h
++++ b/xen/include/xen/acpi.h
+@@ -82,7 +82,6 @@ char * __acpi_map_table (paddr_t phys, unsigned long size);
+ bool __acpi_unmap_table(const void *ptr, unsigned long size);
+ int acpi_boot_init (void);
+ int acpi_boot_table_init (void);
+-int acpi_numa_init (void);
+ int erst_init(void);
+ void acpi_hest_init(void);
+ 
+@@ -155,6 +154,9 @@ static inline int acpi_init_cpu_topology(void)
+ 
+ #ifdef CONFIG_ACPI_NUMA
+ nodeid_t pxm_to_node(unsigned int pxm);
++int acpi_numa_init(void);
++#else /* CONFIG_ACPI_NUMA */
++static inline int acpi_numa_init(void) {return 0;}
+ #endif /* CONFIG_ACPI_NUMA */
+ 
+ int get_cpu_id(u32 acpi_id);
 -- 
 2.43.0
 
