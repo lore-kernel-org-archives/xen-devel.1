@@ -2,41 +2,41 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04FA9606A33D
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB2B606A33D
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:03:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=b5+mSuSh
-Received: from list by lists.xenproject.org with outflank-mailman.1544372.1719637 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=bernhard.kaindl.dev header.i=@bernhard.kaindl.dev header.a=rsa-sha256 header.s=mailo header.b=R5vaY1gI
+Received: from list by lists.xenproject.org with outflank-mailman.1544375.1719658 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfhio-0008Gf-Ey; Mon, 21 Dec 2026 18:02:54 +0000
+	id 1xfhir-0000Pv-19; Mon, 21 Dec 2026 18:02:57 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544372.1719637; Mon, 21 Dec 2026 18:02:54 +0000
+Received: by outflank-mailman (output) from mailman id 1544375.1719658; Mon, 21 Dec 2026 18:02:57 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfhio-0008GU-9c; Mon, 21 Dec 2026 18:02:54 +0000
-Received: by outflank-mailman (input) for mailman id 1544372;
- Mon, 21 Dec 2026 18:02:53 +0000
+	id 1xfhiq-0000Pm-TX; Mon, 21 Dec 2026 18:02:56 +0000
+Received: by outflank-mailman (input) for mailman id 1544375;
+ Mon, 21 Dec 2026 18:02:54 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xfhim-0008E8-PB
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 18:02:53 +0000
+ (envelope-from <xen-devel@bernhard.kaindl.dev>) id 1xfhio-0008Gw-Ku
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 18:02:54 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfhil-006KlQ-GD
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 19:02:51 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xfhio-004Yr3-0w
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 19:02:54 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b2969c1-e002-0a2a0a5209dd-0a2a450b87c2-20
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:02:51 +0100
-Received: from [213.182.54.8] (helo=mailo.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2969c2-8faa-0a2a0a5109dd-0a2a4503900c-22
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:02:54 +0100
+Received: from [213.182.54.15] (helo=mailo.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <xen-devel@bernhard.kaindl.dev>)
- id 6b2969ca-b7e8-0a2a450b0019-d5b63608eab0-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:02:50 +0100
-Received: by be1-1.in.mailobj.net [192.168.91.11] with ESMTP
+ id 6b2969cd-fae8-0a2a45030019-d5b6360f8fd2-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 19:02:53 +0100
+Received: by be1-3.in.mailobj.net [192.168.91.13] with ESMTP
  via ip-206.mailobj.net [213.182.55.206]
- Mon, 21 Dec 2026 19:02:49 +0100 (CET)
+ Mon, 21 Dec 2026 19:02:53 +0100 (CET)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,30 +45,27 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mailo header.d=bernhard.kaindl.dev header.i="@bernhard.kaindl.dev" header.h="X-EA-Auth:From:Subject:Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=mailo header.d=bernhard.kaindl.dev header.i="@bernhard.kaindl.dev" header.h="X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:X-Mailer"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bernhard.kaindl.dev;
-	s=mailo; t=1797876170;
-	bh=sSEveheJG7d4AtK6ri+Fp+Yjvu+EhMApt1FBZ4mpL1g=;
-	h=X-EA-Auth:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Cc:X-Mailer;
-	b=b5+mSuSh52AtOJvg1Reu/D7QE2n6ZIeGH+e9IVPLhUaStPuYZ8Fidmn85ULLQM47y
-	 2ug9C9JfN4j5bWOwzp2RsvobaKiMs/tJgQKRylxKYOVaFs3O7uIiWhE6fr8ITo/5VV
-	 Jvi+/G6EN/80XLsBI/kRlz/SPeaFvuRx5LvrTG64=
-X-EA-Auth: B1ZoEjB1z0BIbGTHVqH0U1SgwjEUU9Fu5cp9EjkFivbm0ZG+01kLweJAA72pMXkp33IAbyE+f+2N6Vf4g9x8L4Ez+us6p2PPFhM5EN3hfltYyTA3y2NyXw==
+	s=mailo; t=1797876173;
+	bh=FAS+6zxQ9qbWG0R+c5P+OBFfuaC7oJZZtYU3P46dawU=;
+	h=X-EA-Auth:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	b=R5vaY1gId6aUANGO8zs4GVarxFxM0xAjA1JVrnoiR/f4XCOxJBnM56pJkL1qpiup/
+	 WaukF5NWLGpK6yiTbmu9d0U6u62WrY/54K2Q8L+8ebSnSo4b0vzE95OMwrrsDV+KYY
+	 yH6CSYFA44aDbVlahEUQ5KcPISAVM85VyQoDGa0s=
+X-EA-Auth: 4AduH9pQbOBMhtwannVdV24F3WpG+lSpiKx9QW0YnfQIfkNefgCqSKmYvsg6n/hRmOYEk9h4YVprdol4GUOLualyswJlWcED6RWkDwqYEMtdB+SXII2Oxw==
 From: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
-Subject: [PATCH v2 0/7] docs: Update the Sphinx docs site and add the NUMA
- claims v8 design
-Date: Mon, 21 Dec 2026 19:02:27 +0100
-Message-Id: <20261221-claims-docs-v8-v2-0-e941685ace3d@bernhard.kaindl.dev>
+Date: Mon, 21 Dec 2026 19:02:30 +0100
+Subject: [PATCH v2 3/7] docs: Show the Xen Project logo in the sidebar
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALVpKWsC/12Nyw6CMBBFf8V07RCmNICu/A/Doo9BRrGYFhsN4
- d8FjBuXJzn33ElECkxRHHeTCJQ48uAXkPudsJ32FwJ2CwuZyxIlIthe8z2CG2yEVEN+MEoZVZR
- oSSyjR6CWX1vw3Hw5Ps2V7LhWVqPjOA7hvT0mXL1fvPyPJ4Qc0DipKrR10VYnQ8F3Orjsptm7P
- nOURDPP8weAZgSOyAAAAA==
-X-Change-ID: 20261211-claims-docs-v8-09b44b4361ce
+Message-Id: <20261221-claims-docs-v8-v2-3-e941685ace3d@bernhard.kaindl.dev>
+References: <20261221-claims-docs-v8-v2-0-e941685ace3d@bernhard.kaindl.dev>
+In-Reply-To: <20261221-claims-docs-v8-v2-0-e941685ace3d@bernhard.kaindl.dev>
 To: xen-devel@lists.xenproject.org
 Cc: Stefano Stabellini <sstabellini@kernel.org>, 
  Andrew Cooper <andrew.cooper3@citrix.com>, 
@@ -80,129 +77,864 @@ Cc: Stefano Stabellini <sstabellini@kernel.org>,
  "Daniel P. Smith" <dpsmith@apertussolutions.com>, 
  Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797876168; l=5637;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797876168; l=31596;
  i=xen-devel@bernhard.kaindl.dev; s=20261024; h=from:subject:message-id;
- bh=3xukWtNM9/I6QtsSJFnasNefSUXe5fy2SCFEgUrjdJ4=;
- b=RdlGFXCkTMwIGklVsRNolCAVjR5Oc8AFLoYfFjSL0fypLJHii1ObMOzaeYRuDXZvouVZIz/YO
- GNceiJ25WUQCm5aETaHvC2Wa/WYHxKsbn6PzMDp/kcSZt/f2P/lBy/2
+ bh=Khp/CQkdgHyUTGdW5oeM0IKcdth3Rb5OtTP9MOL2uxE=;
+ b=ey/0WM81Z7ND9ZFE328eGJc6RnGZeJ1KpK/IQUk8GS0FRtnGpoH9MgJD/HGMSxikeTOsWBqEy
+ 6f6QfMZsjj4DfM9IXCbD7GVWQVfWbbxmCKvITQGDT/o0ZvUd9BPLKb3
 X-Developer-Key: i=xen-devel@bernhard.kaindl.dev; a=ed25519;
  pk=oIjnI/us0Uh5d/WP18V5IQq/FrLPUp+W0JAhJ9QCQIs=
-X-purgate-ID: tlsNG-42698a/1797876170-A96C29EA-04016DD1/0/0
+X-purgate-ID: tlsNG-33051d/1797876173-770F64E9-606949ED/0/0
 X-purgate-type: clean
-X-purgate-size: 5643
-X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 31602
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,NUMERIC_HTTP_ADDR,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT,WEIRD_PORT autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks to Stefano Stabellini for the review of the v1 series.
-
-This v2 series provides design docs for NUMA claims v8 from 1st December:
-https://lore.kernel.org/xen-devel/20261201-claims-main-v8-v8-0-d0e0d1630cc1@citrix.com/
-
-It:
-
-1. fixes problems in the document structure of the Sphinx docs site,
-2. creates a table of contents for design documents,
-3. adds support for sphinx-autobuild, which uses inotify to watch for
-   changes, builds them, hosts a localhost URL and makes a web browser
-   that opened that localhost URL reload that URL after each change,
-   which is an immense time saver when working on the Sphinx docs, and
-4. adds the NUMA claims design for the NUMA claims v8 from 1st December.
-
-It also modernizes the site using the current state-of-the-art PyData
-theme with support for dark/light modes (manual and system-defined)
-and a documentation branch selector that lets you switch branches
-for different Xen versions or different patch submissions.
-
-The changes can be reviewed on this readthedocs branch, and the design
-docs are in Hypervisor Guide -> Design Documents -> Memory Claims:
-https://xen.kaindl.dev/claims-docs-v8/designs/claims/
-
-The new hypercalls are documented in the guest guide:
-https://xen.kaindl.dev/claims-docs-v8/guest-guide/dom/set_memory_claims.html
-https://xen.kaindl.dev/claims-docs-v8/guest-guide/dom/get_memory_claims.html
-
-The docs can be built and viewed locally (and updated live) with autobuild:
-
-git pull git@gitlab.com:bernhardkaindl/xen.git claims-docs-v8
-make -C docs/ sphinx-autobuild, then open http://127.0.0.1:8000
+As also shown by the new Xen Project Contributor Handbook site at
+https://handbook.xenproject.org, modern Sphinx themes support showing
+the project logo in the sidebar. Do so for the Xen docs site as well.
 
 Signed-off-by: Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
 ---
-Changes in v2:
-- Review comments by Stefano Stabellini applied (see the individual mails)
-- Omit Patch 8(results of the pre-reviews of language models) as not needed
-- Link to v1: https://patch.msgid.link/20261216-claims-docs-v8-v1-0-1bd2471c83f7@bernhard.kaindl.dev
-
+v2:
+- Wrap overly long SVG path lines to fix the submission to xen-devel
 ---
-Bernhard Kaindl (7):
-      docs: Include Markdown design docs in the Sphinx doc site
-      docs: Add sphinx-autobuild and support selecting the theme
-      docs: Show the Xen Project logo in the sidebar
-      docs: Switch to the PyData theme with light and dark mode
-      docs: Enable autosectionlabels and pre-endered Mermaid support
-      docs: Move the unsorted documents to the hypervisor guide
-      docs: Design Document for per-node memory claims
+ docs/_static/favicon-xen-32x32.png | Bin 0 -> 1841 bytes
+ docs/_static/logo-xen-reverse.svg  | 363 ++++++++++++++++++++++++++++++++++++
+ docs/_static/logo-xen.svg          | 368 +++++++++++++++++++++++++++++++++++++
+ docs/conf.py                       |  15 ++
+ 4 files changed, 746 insertions(+)
 
- .readthedocs.yaml                                  |   9 +-
- docs/Makefile                                      |  19 +-
- docs/_static/favicon-xen-32x32.png                 | Bin 0 -> 1841 bytes
- docs/_static/logo-xen-reverse.svg                  | 363 +++++++++++++++++++
- docs/_static/logo-xen.svg                          | 368 ++++++++++++++++++++
- docs/_static/pydata-custom.css                     |  32 ++
- docs/_static/rtd-versions.js                       |  79 +++++
- docs/_static/version-switcher.json                 |   1 +
- docs/conf.py                                       | 387 ++++++++++++++++++++-
- docs/{misc => designs}/cache-coloring.rst          |   4 +-
- docs/designs/claims/accounting.rst                 | 320 +++++++++++++++++
- docs/designs/claims/design.rst                     | 240 +++++++++++++
- docs/designs/claims/domain-install-claims.mmd      |  28 ++
- docs/designs/claims/domain-install-claims.rst      |  10 +
- docs/designs/claims/domain-set-claims.mmd          |  27 ++
- docs/designs/claims/domain-set-claims.rst          |  10 +
- .../claims/domain-validate-claim-request.mmd       |  38 ++
- .../claims/domain-validate-claim-request.rst       |  13 +
- docs/designs/claims/implementation.rst             | 313 +++++++++++++++++
- docs/designs/claims/index.rst                      |  21 ++
- docs/designs/claims/installation.rst               | 133 +++++++
- docs/designs/claims/invariants.mmd                 |  19 +
- docs/designs/claims/protection.rst                 | 205 +++++++++++
- docs/designs/claims/redeeming.rst                  |  53 +++
- docs/designs/claims/terminology.rst                | 181 ++++++++++
- docs/designs/index.rst                             |  19 +
- docs/designs/launch/hyperlaunch.rst                |   4 +-
- docs/designs/launch/index.rst                      |  10 +
- docs/designs/nested-svm-cpu-features.md            |   8 +-
- .../{ => orphaned}/non-cooperative-migration.md    |   0
- docs/designs/{ => orphaned}/qemu-deprivilege.md    |   0
- docs/faq.rst                                       |   4 +-
- docs/glossary.rst                                  |   6 +
- docs/guest-guide/dom/DOMCTL-claims-get-data.mmd    |  24 ++
- docs/guest-guide/dom/DOMCTL-claims-set-data.mmd    |  40 +++
- .../guest-guide/dom/DOMCTL_claim_memory-seqdia.mmd |  16 +
- .../dom/DOMCTL_claim_memory-workflow.mmd           |  25 ++
- docs/guest-guide/dom/get_memory_claims.rst         |  47 +++
- docs/guest-guide/dom/index.rst                     |  15 +
- docs/guest-guide/dom/set_memory_claims.rst         |  97 ++++++
- docs/guest-guide/index.rst                         |  27 +-
- docs/guest-guide/mem/XENMEM_claim_pages.rst        |  92 +++++
- docs/guest-guide/mem/index.rst                     |  12 +
- docs/hypervisor-guide/index.rst                    |  18 +-
- docs/index.rst                                     |  18 +-
- docs/requirements.txt                              |   6 +
- 46 files changed, 3313 insertions(+), 48 deletions(-)
----
-base-commit: 43574145f7b2b9ac89d0b59d7ddb7f2781ddb279
-change-id: 20261211-claims-docs-v8-09b44b4361ce
+diff --git a/docs/_static/favicon-xen-32x32.png b/docs/_static/favicon-xen-32x32.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..a89c3082bbe7b3bf541cd576defb34bf0e1b377a
+GIT binary patch
+literal 1841
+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
 
-Best regards,
---  
-Bernhard Kaindl <xen-devel@bernhard.kaindl.dev>
+literal 0
+HcmV?d00001
+
+diff --git a/docs/_static/logo-xen-reverse.svg b/docs/_static/logo-xen-reverse.svg
+new file mode 100755
+index 0000000000..df3c1e92f5
+--- /dev/null
++++ b/docs/_static/logo-xen-reverse.svg
+@@ -0,0 +1,363 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 64" fill="none">
++  <g>
++    <path
++      d="
++        M117.049 21.5311
++        C111.908 21.5311 107.752 24.1761 105.561 25.9228
++        L106.19 22.5652
++        H93.4495
++        L88.9616 43.3506
++        H102.279
++        L104.553 31.2559
++        C105.663 29.8406 107.513 28.0209 109.661 28.0209
++        C113.171 28.0209 112.412 30.8217 112.12 33.0325
++        L110.32 43.0291
++        L123.307 43.0556
++        C123.307 43.0556 124.821 35.0875 125.004 34.2124
++        C126.823 25.4886 124.715 21.5344 117.042 21.5344
++        L117.049 21.5311
++        Z"
++      fill="white"/>
++    <path
++      d="
++        M88.6766 34.6499
++        C88.6766 34.6499 93.7445 21.4781 75.0705 21.4781
++        C56.3965 21.4781 54.948 34.6499 54.948 34.6499
++        C54.948 34.6499 52.6312 44.2322 70.7252 44.2322
++        C88.8191 44.2322 88.0965 37.1557 88.0965 37.1557
++        H74.7788
++        C74.7788 37.1557 73.7646 39.9565 71.0135 39.9565
++        C68.2625 39.9565 66.5257 38.9257 67.2482 34.6499
++        H88.6733
++        H88.6766
++        Z
++        M73.622 26.2476
++        C78.2524 26.2476 76.8073 30.5234 76.8073 30.5234
++        H68.8458
++        C68.8458 30.5234 68.9917 26.2476 73.6254 26.2476
++        H73.622
++        Z"
++      fill="white"/>
++    <path
++      d="
++        M88.6501 45.2564
++        H95.1664
++        C96.121 45.2564 96.9662 45.3757 97.702 45.6143
++        C98.4378 45.853 99.0344 46.201 99.4985 46.6584
++        C99.9592 47.1158 100.274 47.676 100.443 48.3422
++        C100.609 49.0084 100.612 49.7608 100.45 50.6027
++        L100.44 50.6458
++        C100.264 51.544 99.9493 52.3329 99.4918 53.0124
++        C99.0344 53.6918 98.471 54.2652 97.8014 54.7293
++        C97.1319 55.1933 96.3729 55.5413 95.5244 55.77
++        C94.6759 56.002 93.7809 56.1181 92.8396 56.1181
++        H90.7548
++        L89.9096 60.4601
++        H85.6968
++        L88.6534 45.2564
++        H88.6501
++        Z
++        M93.3931 52.8135
++        C94.1455 52.8135 94.772 52.6345 95.2658 52.2798
++        C95.763 51.9219 96.0713 51.438 96.1906 50.8281
++        L96.2005 50.785
++        C96.3265 50.1287 96.2105 49.6315 95.8492 49.2901
++        C95.4879 48.9488 94.9244 48.7764 94.1588 48.7764
++        H92.1833
++        L91.3978 52.8168
++        H93.3964
++        L93.3931 52.8135
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M102.356 48.7101
++        H106.505
++        L106.045 51.0767
++        C106.532 50.2812 107.112 49.6448 107.785 49.1642
++        C108.458 48.6869 109.28 48.4682 110.257 48.5112
++        L109.412 52.8566
++        H109.064
++        C107.977 52.8566 107.082 53.1748 106.379 53.8112
++        C105.677 54.4475 105.193 55.4485 104.928 56.8075
++        L104.218 60.4568
++        H100.069
++        L102.352 48.7068
++        L102.356 48.7101
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M115.305 60.7418
++        C114.364 60.7418 113.529 60.5827 112.803 60.2645
++        C112.077 59.9463 111.477 59.5088 111.006 58.952
++        C110.536 58.3952 110.211 57.7455 110.039 57.0097
++        C109.863 56.2705 109.856 55.4817 110.022 54.6431
++        L110.032 54.6
++        C110.194 53.7615 110.513 52.9693 110.983 52.2235
++        C111.454 51.4778 112.034 50.8281 112.72 50.268
++        C113.406 49.7111 114.182 49.2703 115.04 48.9422
++        C115.899 48.6173 116.8 48.4516 117.742 48.4516
++        C118.683 48.4516 119.515 48.614 120.241 48.9422
++        C120.967 49.267 121.567 49.7045 122.037 50.2547
++        C122.508 50.8049 122.833 51.4479 123.008 52.1871
++        C123.184 52.9262 123.187 53.7151 123.025 54.5536
++        L123.018 54.5967
++        C122.856 55.4386 122.538 56.2308 122.067 56.9765
++        C121.596 57.7223 121.016 58.3753 120.33 58.9321
++        C119.644 59.4889 118.869 59.9298 118.01 60.2579
++        C117.152 60.5827 116.25 60.7451 115.309 60.7451
++        L115.305 60.7418
++        Z
++        M116.031 57.2251
++        C116.409 57.2251 116.76 57.1555 117.092 57.0196
++        C117.423 56.8837 117.715 56.6981 117.974 56.4595
++        C118.229 56.2241 118.444 55.9457 118.623 55.6308
++        C118.799 55.316 118.922 54.9845 118.991 54.6398
++        L119.001 54.5967
++        C119.071 54.2387 119.074 53.9007 119.014 53.5858
++        C118.951 53.2709 118.832 52.9925 118.653 52.7572
++        C118.474 52.5218 118.249 52.3296 117.97 52.1871
++        C117.695 52.0445 117.374 51.9716 117.012 51.9716
++        C116.651 51.9716 116.283 52.0412 115.952 52.1771
++        C115.62 52.313 115.329 52.5019 115.07 52.7373
++        C114.815 52.9726 114.596 53.251 114.42 53.5659
++        C114.241 53.8808 114.122 54.2122 114.053 54.5569
++        L114.043 54.6
++        C113.973 54.9613 113.97 55.2961 114.029 55.6143
++        C114.092 55.9291 114.212 56.2076 114.391 56.4429
++        C114.57 56.6782 114.795 56.8705 115.073 57.013
++        C115.348 57.1555 115.667 57.2284 116.031 57.2284
++        V57.2251
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M122.949 64
++        C122.614 64 122.316 63.9801 122.047 63.947
++        C121.779 63.9105 121.523 63.8773 121.285 63.8475
++        L121.815 61.1097
++        C121.898 61.123 121.987 61.1329 122.084 61.1329
++        H122.355
++        C122.76 61.1329 123.085 61.0302 123.327 60.828
++        C123.568 60.6258 123.738 60.2712 123.837 59.764
++        L125.985 48.7101
++        H130.135
++        L127.954 59.9397
++        C127.811 60.6788 127.592 61.3086 127.304 61.829
++        C127.012 62.3494 126.658 62.7703 126.24 63.0885
++        C125.822 63.4067 125.335 63.6387 124.785 63.7845
++        C124.231 63.9304 123.622 64.0033 122.952 64.0033
++        L122.949 64
++        Z
++        M126.697 44.6068
++        H131.02
++        L130.43 47.6462
++        H126.107
++        L126.697 44.6068
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M135.938 60.7418
++        C135.01 60.7418 134.192 60.5927 133.482 60.2977
++        C132.773 60.0027 132.19 59.5884 131.735 59.0613
++        C131.281 58.5343 130.97 57.8913 130.807 57.1389
++        C130.642 56.3865 130.648 55.5546 130.827 54.6431
++        L130.837 54.6
++        C131.003 53.7449 131.305 52.9461 131.739 52.2003
++        C132.173 51.4545 132.71 50.8049 133.346 50.2447
++        C133.983 49.6879 134.695 49.2504 135.481 48.9322
++        C136.266 48.614 137.095 48.4549 137.963 48.4549
++        C138.978 48.4549 139.823 48.6272 140.502 48.9753
++        C141.179 49.3233 141.706 49.7906 142.077 50.3773
++        C142.448 50.964 142.677 51.6435 142.766 52.4191
++        C142.856 53.1947 142.813 54.0167 142.644 54.8851
++        C142.617 55.0143 142.591 55.1535 142.564 55.2994
++        C142.534 55.4452 142.501 55.591 142.458 55.7336
++        H134.596
++        C134.629 56.3865 134.835 56.8704 135.216 57.1886
++        C135.597 57.5068 136.111 57.6659 136.764 57.6659
++        C137.254 57.6659 137.728 57.5731 138.176 57.3842
++        C138.623 57.1953 139.1 56.8937 139.601 56.4727
++        L141.513 58.362
++        C140.807 59.0879 139.995 59.6646 139.08 60.0988
++        C138.162 60.533 137.118 60.7484 135.945 60.7484
++        L135.938 60.7418
++        Z
++        M139.017 53.6189
++        C139.071 52.9693 138.954 52.4489 138.666 52.0644
++        C138.378 51.6799 137.954 51.4877 137.387 51.4877
++        C136.82 51.4877 136.353 51.6799 135.928 52.0644
++        C135.507 52.4489 135.173 52.966 134.931 53.6189
++        H139.014
++        H139.017
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M148.925 60.7418
++        C148.043 60.7418 147.254 60.5794 146.565 60.2546
++        C145.875 59.9297 145.312 59.4922 144.878 58.942
++        C144.443 58.3918 144.142 57.7455 143.973 56.9964
++        C143.807 56.2506 143.804 55.4651 143.963 54.6398
++        L143.973 54.5967
++        C144.132 53.7714 144.44 52.9858 144.897 52.2401
++        C145.355 51.4943 145.912 50.8447 146.571 50.2845
++        C147.231 49.7277 147.977 49.2868 148.815 48.9587
++        C149.654 48.6339 150.535 48.4715 151.463 48.4715
++        C152.68 48.4715 153.648 48.7101 154.364 49.1874
++        C155.083 49.6647 155.617 50.3011 155.968 51.0999
++        L152.763 53.1847
++        C152.547 52.7936 152.299 52.4887 152.007 52.2732
++        C151.715 52.0545 151.318 51.9484 150.811 51.9484
++        C150.479 51.9484 150.158 52.018 149.846 52.1539
++        C149.538 52.2931 149.256 52.4787 149.007 52.7174
++        C148.759 52.956 148.547 53.2311 148.368 53.5427
++        C148.192 53.8542 148.069 54.189 147.996 54.5536
++        L147.987 54.5967
++        C147.914 54.9745 147.904 55.3259 147.957 55.6507
++        C148.01 55.9755 148.112 56.2573 148.272 56.4959
++        C148.427 56.7346 148.636 56.9235 148.901 57.0594
++        C149.163 57.1986 149.468 57.2649 149.816 57.2649
++        C150.31 57.2649 150.748 57.1555 151.129 56.9401
++        C151.51 56.7213 151.904 56.4263 152.312 56.0485
++        L154.682 58.0471
++        C153.973 58.8592 153.16 59.5088 152.239 60.0027
++        C151.318 60.4932 150.214 60.7418 148.925 60.7418
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M160.313 60.6987
++        C159.06 60.6987 158.146 60.4004 157.562 59.8071
++        C156.979 59.2138 156.823 58.2128 157.098 56.8108
++        L158.026 52.0313
++        H156.637
++        L157.284 48.7068
++        H158.673
++        L159.253 45.7304
++        H163.402
++        L162.822 48.7068
++        H165.56
++        L164.914 52.0313
++        H162.179
++        L161.407 56.0054
++        C161.324 56.4263 161.361 56.7246 161.513 56.9069
++        C161.666 57.0892 161.931 57.1787 162.309 57.1787
++        C162.584 57.1787 162.859 57.1423 163.134 57.0693
++        C163.409 56.9964 163.681 56.9036 163.949 56.7876
++        L163.319 60.0226
++        C162.905 60.2248 162.444 60.3872 161.944 60.5098
++        C161.443 60.6324 160.9 60.6954 160.323 60.6954
++        L160.313 60.6987
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M70.2081 13.868
++        H49.0747
++        L37.1027 23.0359
++        L30.1091 13.868
++        H13.1719
++        L26.4101 31.2261
++        L0 51.4579
++        H21.1367
++        L34.2025 41.448
++        L41.8358 51.4579
++        H58.773
++        L44.8951 33.2579
++        L70.2081 13.868
++        Z"
++      fill="white"/>
++    <path
++      d="
++        M21.6537 51.0601
++        C18.0078 48.677 15.0678 45.3128 13.2083 41.3387
++        L6.77819 46.264
++        C7.77254 48.1135 8.94588 49.8536 10.275 51.4579
++        H21.1334
++        L21.6504 51.0601
++        H21.6537
++        Z"
++      fill="white"/>
++    <path
++      d="
++        M15.7638 17.262
++        C16.6985 16.029 17.7526 14.8921 18.9093 13.868
++        H13.1752
++        L15.7638 17.262
++        Z"
++      fill="white"/>
++    <path
++      d="
++        M46.6551 51.4579
++        H58.6537
++        C58.6736 51.4314 58.6968 51.4082 58.7167 51.385
++        L53.7084 44.8189
++        C51.8457 47.4904 49.4426 49.7575 46.6551 51.4579
++        Z"
++      fill="white"/>
++    <path
++      d="
++        M34.4643 54.8685
++        C30.056 54.8685 25.9328 53.6488 22.4094 51.5341
++        L21.6438 52.1208
++        L21.4184 52.2931
++        H11.0009
++        C16.7549 58.7531 25.1307 62.8267 34.4643 62.8267
++        C43.798 62.8267 52.1738 58.7531 57.9278 52.2931
++        H45.147
++        C41.9419 53.9371 38.3125 54.8685 34.4643 54.8685
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M56.771 24.1595
++        L63.3736 19.1016
++        C62.588 17.2587 61.6334 15.5053 60.5264 13.8646
++        H50.0227
++        C53.1085 16.6024 55.4684 20.1423 56.7744 24.1595
++        H56.771
++        Z"
++      fill="#ffffff"/>
++    <path
++      d="
++        M11.0075 31.415
++        C11.0075 26.4134 12.5786 21.7797 15.2468 17.9713
++        L12.5057 14.3751
++        L11.4782 13.0294
++        H19.907
++        C23.9076 9.85737 28.9622 7.95815 34.461 7.95815
++        C39.9598 7.95815 45.0178 9.85737 49.0151 13.0294
++        H59.9231
++        C54.2222 5.1375 44.9449 0 34.4643 0
++        C17.1162 0 3.04935 14.0635 3.04935 31.415
++        C3.04935 36.4829 4.25584 41.269 6.39039 45.505
++        L12.857 40.5531
++        C11.6671 37.7457 11.0108 34.6566 11.0108 31.415
++        H11.0075
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M62.2566 23.4403
++        C63.0156 23.0259 63.7812 22.6746 64.5436 22.3829
++        C64.2917 21.5443 64.0099 20.719 63.6918 19.9136
++        L57.0263 25.0213
++        C57.2251 25.724 57.3909 26.4399 57.5234 27.1658
++        C58.7531 25.7704 60.3574 24.481 62.2533 23.4436
++        L62.2566 23.4403
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M56.0286 40.6293
++        C55.5115 41.8325 54.905 42.9893 54.2023 44.0797
++        L59.2503 50.7021
++        C60.765 48.7565 62.0478 46.622 63.0786 44.3482
++        C60.1021 43.6721 57.6063 42.3197 56.0286 40.6293
++        Z"
++      fill="#85C241"/>
++  </g>
++</svg>
+diff --git a/docs/_static/logo-xen.svg b/docs/_static/logo-xen.svg
+new file mode 100755
+index 0000000000..1e641f8af4
+--- /dev/null
++++ b/docs/_static/logo-xen.svg
+@@ -0,0 +1,368 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 64" fill="none">
++  <g clip-path="url(#clip0_125_42723)">
++    <path
++      d="
++        M117.049 21.5311
++        C111.908 21.5311 107.752 24.1761 105.561 25.9228
++        L106.19 22.5652
++        H93.4495
++        L88.9616 43.3506
++        H102.279
++        L104.553 31.2559
++        C105.663 29.8406 107.513 28.0209 109.661 28.0209
++        C113.171 28.0209 112.412 30.8217 112.12 33.0325
++        L110.32 43.0291
++        L123.307 43.0556
++        C123.307 43.0556 124.821 35.0875 125.004 34.2124
++        C126.823 25.4886 124.715 21.5344 117.042 21.5344
++        L117.049 21.5311
++        Z"
++      fill="black"/>
++    <path
++      d="
++        M88.6766 34.6499
++        C88.6766 34.6499 93.7445 21.4781 75.0705 21.4781
++        C56.3965 21.4781 54.948 34.6499 54.948 34.6499
++        C54.948 34.6499 52.6312 44.2322 70.7252 44.2322
++        C88.8191 44.2322 88.0965 37.1557 88.0965 37.1557
++        H74.7788
++        C74.7788 37.1557 73.7646 39.9565 71.0135 39.9565
++        C68.2625 39.9565 66.5257 38.9257 67.2482 34.6499
++        H88.6733
++        H88.6766
++        Z
++        M73.622 26.2476
++        C78.2524 26.2476 76.8073 30.5234 76.8073 30.5234
++        H68.8458
++        C68.8458 30.5234 68.9917 26.2476 73.6254 26.2476
++        H73.622
++        Z"
++      fill="black"/>
++    <path
++      d="
++        M88.6501 45.2564
++        H95.1664
++        C96.121 45.2564 96.9662 45.3757 97.702 45.6143
++        C98.4378 45.853 99.0344 46.201 99.4985 46.6584
++        C99.9592 47.1158 100.274 47.676 100.443 48.3422
++        C100.609 49.0084 100.612 49.7608 100.45 50.6027
++        L100.44 50.6458
++        C100.264 51.544 99.9493 52.3329 99.4918 53.0124
++        C99.0344 53.6918 98.471 54.2652 97.8014 54.7293
++        C97.1319 55.1933 96.3729 55.5413 95.5244 55.77
++        C94.6759 56.002 93.7809 56.1181 92.8396 56.1181
++        H90.7548
++        L89.9096 60.4601
++        H85.6968
++        L88.6534 45.2564
++        H88.6501
++        Z
++        M93.3931 52.8135
++        C94.1455 52.8135 94.772 52.6345 95.2658 52.2798
++        C95.763 51.9219 96.0713 51.438 96.1906 50.8281
++        L96.2005 50.785
++        C96.3265 50.1287 96.2105 49.6315 95.8492 49.2901
++        C95.4879 48.9488 94.9244 48.7764 94.1588 48.7764
++        H92.1833
++        L91.3978 52.8168
++        H93.3964
++        L93.3931 52.8135
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M102.356 48.7101
++        H106.505
++        L106.045 51.0767
++        C106.532 50.2812 107.112 49.6448 107.785 49.1642
++        C108.458 48.6869 109.28 48.4682 110.257 48.5112
++        L109.412 52.8566
++        H109.064
++        C107.977 52.8566 107.082 53.1748 106.379 53.8112
++        C105.677 54.4475 105.193 55.4485 104.928 56.8075
++        L104.218 60.4568
++        H100.069
++        L102.352 48.7068
++        L102.356 48.7101
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M115.305 60.7418
++        C114.364 60.7418 113.529 60.5827 112.803 60.2645
++        C112.077 59.9463 111.477 59.5088 111.006 58.952
++        C110.536 58.3952 110.211 57.7455 110.039 57.0097
++        C109.863 56.2705 109.856 55.4817 110.022 54.6431
++        L110.032 54.6
++        C110.194 53.7615 110.513 52.9693 110.983 52.2235
++        C111.454 51.4778 112.034 50.8281 112.72 50.268
++        C113.406 49.7111 114.182 49.2703 115.04 48.9422
++        C115.899 48.6173 116.8 48.4516 117.742 48.4516
++        C118.683 48.4516 119.515 48.614 120.241 48.9422
++        C120.967 49.267 121.567 49.7045 122.037 50.2547
++        C122.508 50.8049 122.833 51.4479 123.008 52.1871
++        C123.184 52.9262 123.187 53.7151 123.025 54.5536
++        L123.018 54.5967
++        C122.856 55.4386 122.538 56.2308 122.067 56.9765
++        C121.596 57.7223 121.016 58.3753 120.33 58.9321
++        C119.644 59.4889 118.869 59.9298 118.01 60.2579
++        C117.152 60.5827 116.25 60.7451 115.309 60.7451
++        L115.305 60.7418
++        Z
++        M116.031 57.2251
++        C116.409 57.2251 116.76 57.1555 117.092 57.0196
++        C117.423 56.8837 117.715 56.6981 117.974 56.4595
++        C118.229 56.2241 118.444 55.9457 118.623 55.6308
++        C118.799 55.316 118.922 54.9845 118.991 54.6398
++        L119.001 54.5967
++        C119.071 54.2387 119.074 53.9007 119.014 53.5858
++        C118.951 53.2709 118.832 52.9925 118.653 52.7572
++        C118.474 52.5218 118.249 52.3296 117.97 52.1871
++        C117.695 52.0445 117.374 51.9716 117.012 51.9716
++        C116.651 51.9716 116.283 52.0412 115.952 52.1771
++        C115.62 52.313 115.329 52.5019 115.07 52.7373
++        C114.815 52.9726 114.596 53.251 114.42 53.5659
++        C114.241 53.8808 114.122 54.2122 114.053 54.5569
++        L114.043 54.6
++        C113.973 54.9613 113.97 55.2961 114.029 55.6143
++        C114.092 55.9291 114.212 56.2076 114.391 56.4429
++        C114.57 56.6782 114.795 56.8705 115.073 57.013
++        C115.348 57.1555 115.667 57.2284 116.031 57.2284
++        V57.2251
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M122.949 64
++        C122.614 64 122.316 63.9801 122.047 63.947
++        C121.779 63.9105 121.523 63.8773 121.285 63.8475
++        L121.815 61.1097
++        C121.898 61.123 121.987 61.1329 122.084 61.1329
++        H122.355
++        C122.76 61.1329 123.085 61.0302 123.327 60.828
++        C123.568 60.6258 123.738 60.2712 123.837 59.764
++        L125.985 48.7101
++        H130.135
++        L127.954 59.9397
++        C127.811 60.6788 127.592 61.3086 127.304 61.829
++        C127.012 62.3494 126.658 62.7703 126.24 63.0885
++        C125.822 63.4067 125.335 63.6387 124.785 63.7845
++        C124.231 63.9304 123.622 64.0033 122.952 64.0033
++        L122.949 64
++        Z
++        M126.697 44.6068
++        H131.02
++        L130.43 47.6462
++        H126.107
++        L126.697 44.6068
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M135.938 60.7418
++        C135.01 60.7418 134.192 60.5927 133.482 60.2977
++        C132.773 60.0027 132.19 59.5884 131.735 59.0613
++        C131.281 58.5343 130.97 57.8913 130.807 57.1389
++        C130.642 56.3865 130.648 55.5546 130.827 54.6431
++        L130.837 54.6
++        C131.003 53.7449 131.305 52.9461 131.739 52.2003
++        C132.173 51.4545 132.71 50.8049 133.346 50.2447
++        C133.983 49.6879 134.695 49.2504 135.481 48.9322
++        C136.266 48.614 137.095 48.4549 137.963 48.4549
++        C138.978 48.4549 139.823 48.6272 140.502 48.9753
++        C141.179 49.3233 141.706 49.7906 142.077 50.3773
++        C142.448 50.964 142.677 51.6435 142.766 52.4191
++        C142.856 53.1947 142.813 54.0167 142.644 54.8851
++        C142.617 55.0143 142.591 55.1535 142.564 55.2994
++        C142.534 55.4452 142.501 55.591 142.458 55.7336
++        H134.596
++        C134.629 56.3865 134.835 56.8704 135.216 57.1886
++        C135.597 57.5068 136.111 57.6659 136.764 57.6659
++        C137.254 57.6659 137.728 57.5731 138.176 57.3842
++        C138.623 57.1953 139.1 56.8937 139.601 56.4727
++        L141.513 58.362
++        C140.807 59.0879 139.995 59.6646 139.08 60.0988
++        C138.162 60.533 137.118 60.7484 135.945 60.7484
++        L135.938 60.7418
++        Z
++        M139.017 53.6189
++        C139.071 52.9693 138.954 52.4489 138.666 52.0644
++        C138.378 51.6799 137.954 51.4877 137.387 51.4877
++        C136.82 51.4877 136.353 51.6799 135.928 52.0644
++        C135.507 52.4489 135.173 52.966 134.931 53.6189
++        H139.014
++        H139.017
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M148.925 60.7418
++        C148.043 60.7418 147.254 60.5794 146.565 60.2546
++        C145.875 59.9297 145.312 59.4922 144.878 58.942
++        C144.443 58.3918 144.142 57.7455 143.973 56.9964
++        C143.807 56.2506 143.804 55.4651 143.963 54.6398
++        L143.973 54.5967
++        C144.132 53.7714 144.44 52.9858 144.897 52.2401
++        C145.355 51.4943 145.912 50.8447 146.571 50.2845
++        C147.231 49.7277 147.977 49.2868 148.815 48.9587
++        C149.654 48.6339 150.535 48.4715 151.463 48.4715
++        C152.68 48.4715 153.648 48.7101 154.364 49.1874
++        C155.083 49.6647 155.617 50.3011 155.968 51.0999
++        L152.763 53.1847
++        C152.547 52.7936 152.299 52.4887 152.007 52.2732
++        C151.715 52.0545 151.318 51.9484 150.811 51.9484
++        C150.479 51.9484 150.158 52.018 149.846 52.1539
++        C149.538 52.2931 149.256 52.4787 149.007 52.7174
++        C148.759 52.956 148.547 53.2311 148.368 53.5427
++        C148.192 53.8542 148.069 54.189 147.996 54.5536
++        L147.987 54.5967
++        C147.914 54.9745 147.904 55.3259 147.957 55.6507
++        C148.01 55.9755 148.112 56.2573 148.272 56.4959
++        C148.427 56.7346 148.636 56.9235 148.901 57.0594
++        C149.163 57.1986 149.468 57.2649 149.816 57.2649
++        C150.31 57.2649 150.748 57.1555 151.129 56.9401
++        C151.51 56.7213 151.904 56.4263 152.312 56.0485
++        L154.682 58.0471
++        C153.973 58.8592 153.16 59.5088 152.239 60.0027
++        C151.318 60.4932 150.214 60.7418 148.925 60.7418
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M160.313 60.6987
++        C159.06 60.6987 158.146 60.4004 157.562 59.8071
++        C156.979 59.2138 156.823 58.2128 157.098 56.8108
++        L158.026 52.0313
++        H156.637
++        L157.284 48.7068
++        H158.673
++        L159.253 45.7304
++        H163.402
++        L162.822 48.7068
++        H165.56
++        L164.914 52.0313
++        H162.179
++        L161.407 56.0054
++        C161.324 56.4263 161.361 56.7246 161.513 56.9069
++        C161.666 57.0892 161.931 57.1787 162.309 57.1787
++        C162.584 57.1787 162.859 57.1423 163.134 57.0693
++        C163.409 56.9964 163.681 56.9036 163.949 56.7876
++        L163.319 60.0226
++        C162.905 60.2248 162.444 60.3872 161.944 60.5098
++        C161.443 60.6324 160.9 60.6954 160.323 60.6954
++        L160.313 60.6987
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M70.2081 13.868
++        H49.0747
++        L37.1027 23.0359
++        L30.1091 13.868
++        H13.1719
++        L26.4101 31.2261
++        L0 51.4579
++        H21.1367
++        L34.2025 41.448
++        L41.8358 51.4579
++        H58.773
++        L44.8951 33.2579
++        L70.2081 13.868
++        Z"
++      fill="black"/>
++    <path
++      d="
++        M21.6537 51.0601
++        C18.0078 48.677 15.0678 45.3128 13.2083 41.3387
++        L6.77819 46.264
++        C7.77254 48.1135 8.94588 49.8536 10.275 51.4579
++        H21.1334
++        L21.6504 51.0601
++        H21.6537
++        Z"
++      fill="black"/>
++    <path
++      d="
++        M15.7638 17.262
++        C16.6985 16.029 17.7526 14.8921 18.9093 13.868
++        H13.1752
++        L15.7638 17.262
++        Z"
++      fill="black"/>
++    <path
++      d="
++        M46.6551 51.4579
++        H58.6537
++        C58.6736 51.4314 58.6968 51.4082 58.7167 51.385
++        L53.7084 44.8189
++        C51.8457 47.4904 49.4426 49.7575 46.6551 51.4579
++        Z"
++      fill="black"/>
++    <path
++      d="
++        M34.4643 54.8685
++        C30.056 54.8685 25.9328 53.6488 22.4094 51.5341
++        L21.6438 52.1208
++        L21.4184 52.2931
++        H11.0009
++        C16.7549 58.7531 25.1307 62.8267 34.4643 62.8267
++        C43.798 62.8267 52.1738 58.7531 57.9278 52.2931
++        H45.147
++        C41.9419 53.9371 38.3125 54.8685 34.4643 54.8685
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M56.771 24.1595
++        L63.3736 19.1016
++        C62.588 17.2587 61.6334 15.5053 60.5264 13.8646
++        H50.0227
++        C53.1085 16.6024 55.4684 20.1423 56.7744 24.1595
++        H56.771
++        Z"
++      fill="black"/>
++    <path
++      d="
++        M11.0075 31.415
++        C11.0075 26.4134 12.5786 21.7797 15.2468 17.9713
++        L12.5057 14.3751
++        L11.4782 13.0294
++        H19.907
++        C23.9076 9.85737 28.9622 7.95815 34.461 7.95815
++        C39.9598 7.95815 45.0178 9.85737 49.0151 13.0294
++        H59.9231
++        C54.2222 5.1375 44.9449 0 34.4643 0
++        C17.1162 0 3.04935 14.0635 3.04935 31.415
++        C3.04935 36.4829 4.25584 41.269 6.39039 45.505
++        L12.857 40.5531
++        C11.6671 37.7457 11.0108 34.6566 11.0108 31.415
++        H11.0075
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M62.2566 23.4403
++        C63.0156 23.0259 63.7812 22.6746 64.5436 22.3829
++        C64.2917 21.5443 64.0099 20.719 63.6918 19.9136
++        L57.0263 25.0213
++        C57.2251 25.724 57.3909 26.4399 57.5234 27.1658
++        C58.7531 25.7704 60.3574 24.481 62.2533 23.4436
++        L62.2566 23.4403
++        Z"
++      fill="#85C241"/>
++    <path
++      d="
++        M56.0286 40.6293
++        C55.5115 41.8325 54.905 42.9893 54.2023 44.0797
++        L59.2503 50.7021
++        C60.765 48.7565 62.0478 46.622 63.0786 44.3482
++        C60.1021 43.6721 57.6063 42.3197 56.0286 40.6293
++        Z"
++      fill="#85C241"/>
++  </g>
++  <defs>
++    <clipPath id="clip0_125_42723">
++      <rect width="165.553" height="64" fill="white"/>
++    </clipPath>
++  </defs>
++</svg>
+diff --git a/docs/conf.py b/docs/conf.py
+index 70955fe0a9..ca3221d04e 100644
+--- a/docs/conf.py
++++ b/docs/conf.py
+@@ -129,6 +129,12 @@ html_static_path = []
+ #
+ # html_sidebars = {}
+ 
++# -- Options for HTML themes -------------------------------------------------
++
++html_logo_bright_mode = "_static/logo-xen.svg"
++html_logo_dark_mode = "_static/logo-xen-reverse.svg"
++html_favicon = "_static/favicon-xen-32x32.png"
++
+ # The theme to use for HTML and HTML Help pages.  See the documentation for
+ # a list of builtin themes.
+ #
+@@ -145,6 +151,15 @@ else:  # pydata and other themes:
+ try:
+     importlib.import_module(theme_mod)
+     html_theme = theme_mod
++
++    # Theme options are theme-specific and customize the look and feel
++    # of a theme further. For a list of options available for each theme,
++    # see the documentation of that theme. e.g. for sphinx_book_theme, see
++    # https://sphinx-book-theme.readthedocs.io/en/latest/configure.html#options
++
++    if html_theme == "sphinx_rtd_theme":
++        html_logo = html_logo_dark_mode  # Logo is on a darker background in rtd
++
+ except ImportError:
+     logger.warning(f"{theme_mod} not found, falling back to the default.")
+ 
+
+-- 
+2.43.0
 
 
 
