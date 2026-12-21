@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F709606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 10:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698C3606A332
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 10:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=C1vxQNBT
-Received: from list by lists.xenproject.org with outflank-mailman.1543788.1719050 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=dqlm31MK
+Received: from list by lists.xenproject.org with outflank-mailman.1543793.1719060 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfadU-0005GM-Mz; Mon, 21 Dec 2026 10:28:56 +0000
+	id 1xfank-0006zI-GR; Mon, 21 Dec 2026 10:39:32 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543788.1719050; Mon, 21 Dec 2026 10:28:56 +0000
+Received: by outflank-mailman (output) from mailman id 1543793.1719060; Mon, 21 Dec 2026 10:39:32 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfadU-0005GF-KM; Mon, 21 Dec 2026 10:28:56 +0000
-Received: by outflank-mailman (input) for mailman id 1543788;
- Mon, 21 Dec 2026 10:28:55 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xfank-0006zB-C7; Mon, 21 Dec 2026 10:39:32 +0000
+Received: by outflank-mailman (input) for mailman id 1543793;
+ Mon, 21 Dec 2026 10:39:30 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xfadS-0005FN-Vh
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 10:28:55 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xfani-0006z5-Ka
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 10:39:30 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfadS-002W00-78
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:28:54 +0100
-Received: from [10.42.69.8] (helo=localhost)
+ id 1xfanh-008UsM-Aa
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:39:29 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@aol.com>)
- id 6b28ff66-8faa-0a2a0a5109dd-0a2a4508df5a-0
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:28:54 +0100
-Received: from [74.6.132.40] (helo=sonic306-1.consmr.mail.bf2.yahoo.com)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2901dd-2eae-0a2a0a5409dd-0a2a450284e0-28
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:39:29 +0100
+Received: from [74.6.128.82] (helo=sonic312-20.consmr.mail.bf2.yahoo.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@aol.com>)
- id 6b28ff65-f659-0a2a45080019-4a0684289f45-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:28:54 +0100
+ id 6b2901df-4900-0a2a45020019-4a068052a575-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:39:28 +0100
 Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic306.consmr.mail.bf2.yahoo.com with HTTP; Mon, 21 Dec 2026 10:28:52 +0000
-Received: by hermes--production-ir2-7c4859dc89-lmzdv (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID 93e8acabb0f97aad82ec78f0f2950df0; 
- Mon, 21 Dec 2026 10:28:48 +0000 (UTC)
+ sonic312.consmr.mail.bf2.yahoo.com with HTTP; Mon, 21 Dec 2026 10:39:27 +0000
+Received: by hermes--production-ir2-7c4859dc89-vw2vb (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID 9d55cae57073e6e5e2198ea4bae36564; 
+ Mon, 21 Dec 2026 10:39:21 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,105 +49,249 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1797848932; bh=1ioIktoxPeKs9vcNaWQT4C+hoD1jHY45hVfTCaRRUL0=;
+ t=1797849567; bh=p9nPwoausANhMUl6fza06zdtPFNdBzjGDBGHJd0L9mc=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=C1vxQNBTp37aCSJuBXU2YOz3+LTDeusE8rz1rYcJeZz662rK2bQQ9dor4LgAqNAurzNmbsu2NaU
- 7Z7d4jxyiWv5ro+Th6QdsR5L/11LRvTKrg/lqRQ5Di5TOnY6JXBWRVZwrQu+LqojZf0fLqJBi/wlq
- rDifqLeYsCB6nbIVzYW4fNkK2cxn9pErzRzLq6JrdCnsDL56qB4xTkvOovqlmsC+YIExVAElYt3LZ
- Xl7yuhvdl+B64j9zH2TOJAbinVpGsqqySkYFCHWed+hD60asOXBkPfYyecImeDtqY3qnBd9CcYUPc
- 32Eb6ADj0Hc+CaA9CwzZfr+kRKDk/0AhFdPg==
+ b=dqlm31MKnADi/kidxkb7azmE+lzVHCxG/6tVeuKP7MfMjvWgSWcGuj2cvz3SQYUYxfcr6gpdXAw
+ ZFC3huqp+vsywy3YUn5eoySJiLI/M01T36ej8mLW2yAlHadiY9o5UURv2EIz6cMrBxO7xdaoBVEHf
+ b+7+3s1uqGJPOv/K0f1vvWLy1rtkxSul3AKCmzxnla0kvSaZQzGUAC1JxWv5SWKXizjj3UZijcJkF
+ vTkngOcnzoF0dsnm/x2KiytYhlhB/wkV2yWAO5N7JtSfXOY9aK1yVmLPW3Bp2Vc+VwY1cXV3o+bLA
+ uBxMNgb2qtKicZCLAxxKA6sNOv6sEwAfd4+w==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797848932; bh=zudZ6U0cgivLCoSDcA/iDJfMcyQkaEjCSgmPf6KR1tp=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=M2M3M0BE49gZZMz5SscXrZizK/9
- JYlpEmVdDWH8VihE6RtjlCv+HRQzh/VCyHgLnukVByFupK59QKVVyAUei8InLedoXzpa/9iJz2DNM
- PwNHUgck7qTi3LNC/nIp/r9K7S0O/kWkmO9TYOWYO0FlBp05MTbkKJf3rUXYYA1Lv3vZPCoUz2sYL
- f1E/6vDHRRGsP9yvZMPgieUTBGs+A1fiGiYafYiSiVni6v19krJRlhRSuJUwrv9kgqs7zdzYndCIr
- 8WM9FxzX5qTI8cPriR9M0AODpZt/tftVkxFZSP6Jnt8tCwS/OvRde5I+MY9ThSY3n9t2zoSY9dySx
- pCqqutQ==
-X-YMail-OSG: kfCm6uAVM1klGQ2rfpxwSnk4b2bvmq0SvcMZrrRhUmWlII_ObUcimZUwU_KHUbq
- PeIdYb5LS8CN1ajACLxcT5kM5moiChiFETAuYw5il78Y4lIsGGbHi7mixw0Y4U.j1cEQqIuDn6J_
- oQvC8ou.CQbRxDL1ssdN_53rkBzk2BM2Tm5Tj7Upr.lNst404Dqkbkt0fna_y9M29L5K6E8WttEG
- MtRO_zTa3ZA34wcE3mlSIoFxlf_gYLRcXHAYKz_SzEuvIaFuPlO_zujwmyRSTThneqgofqO26XNY
- ZYftiQ5ZONiWNxQRT4jJ8jK6cFyPBr6bSujL5j9U8yL47kZkF.nJ1AxZ6t1xDv6zNTNF7VpSUciE
- iC9gv1OdDm2s72c7Lk1iaGdbFJ0eY_ErWQllgArL7eJ.iS1SsZJtf2Sf9dHBTnIXgVBzkpbIv6b3
- oYaMXlpC7M3EWYIe5zBY6O7dslzBa0ECasMWXKQ0QkM1yDpMy0_NwRWjQxQDc40rV0FxGiJFwEvb
- pnwv.oQED26lb97mNtd15FkIhfSHgi3A9VkKYl8TFSXLn3Sx1lcaJQZ2CJfiXOagnCDCUIS1Q2Rs
- nKisFQ.hrLavJWQ16DzYaH9fr8ISpg0udgpCupH.ZrMwadaoquXgAjTbdTN6CE4BP3qBWR1qWH4y
- 3hNS0wJrwr5Mjjk3PeboWRHkHjrRQuHi85PNYNzaNxGcEazLLzOx0XU34u0PFX25q6qdYNv1BOro
- yV_a08LEkyRMbyl7EQR4nOunQPvWIK7rviFnZjLXM0Y4Or8bEx7JgQJMv68cVXMZ3lOsIeGlOWh_
- HfzF6haKOI3gPzB.pzSkNz8v01_5bRY3AgmmjoiCEoa_9vO63cXA1oNukQFNrr_PbdxFfGJMoKq3
- u5teMuMzCseOQH_dUZhYTFBwJD4345HYWzYAnpVM_9lORpdy9h37_udV0XwbJk_Y4.YMigmuz8hR
- w19o7HlPVxAPPvddQegLB9B4qOxb2w159ZtidrJGr12qDp5hg3cnKBIf7a2phYCSJN_GeV3UonhK
- PM4kO0gODMTcusVWnjtja4TUupJc7Forgo0nd3cucu4kYvPHM1zn4emuXG4vKBozltUU94FkyLwe
- EGXFEDIZbxid4p41TSUR1Qr6JZ.XRK0Wt8EvnQt0j5cTiIPt_8i9_CONMTYZR1BvOvVkgTqPOCsP
- kSP8b7PdP_zZRwlQQt.C9y.WniXr7U9uwtfzthkmg6HINHJSqlpGPPk17bpv8PbhAk_jOl4boE.C
- HK7hEOe1qL7MX77ZEncG26jN29gEOBVcK1erQsrz7zIoSwUk6kpoygWNcfxVLG3bSf2m2v3vdwrT
- XtZjodqTCMxsMFJi.goMcPeCG.21jCSN82nGStuEUOCORQAycjY5ECXIICpe_F1Aqk2_k_CO7bHx
- dZz3s6uHbfpzGxonc9MLv_8ecjga34K.iobp3fhHVqcGOwO5fO.DsUhEqAg0ZXIk.rr0HGvZDIeL
- BJQ3rixWwy_yi9Ta4AzZT0zKCyEUcvO5ktR3HhmYVoTW5nhckHmrVCNornHfA9XhKqXPf8i5CJGc
- 3Pq6Ol8N4mjjC7cv62N0GaS0a52fjV5Q9vY3YTLSZKq136W1mwVEiL6Uh.0R8p0mShK0l85a.obS
- dvZM38CdvKb0Ossq21yrTt4f.2To15vEyMm5sVQwliMdidEmnXMaX98lXoYwx3v7E3dOdNx7Q.xY
- OoAuh2.44xV1i20UT_gVLLKoZxl8FHTPvUbzZkvy2q6d_a6v7i_05m_Eixfq2RyoKWAsbEMhxEWp
- oeqK1v.XhfhZs5wR3hOwPHPZ4H9UQfh8WHfpJ_0LaNOY652YdLvrgj58RVhvLo7vwXpHLrQhQ._D
- jrmkrlT9AOvgpIVrlxlP92j2a99Tk5YxjjU55G1Ao2rIa0boBV28qx0GRNLJT7dWMT3qDMPIqV2R
- snUMRxgo1J6_x0LQOJ14dIeDqqT8B0AzIYEI5xQtGolwoN3hTio1ykXyTaN3h..7jQ1bP6LsAG_z
- powwQr4QPV3cKGuy3lJ0yc_tqpCXPbnsvKyWu5rnmMpAta0D8YFogLhL2P7EeTXB0hJlUNCazXGi
- c3yvCO71jFOno.pMI1npUvAun8fHDN8EFjvlhHexSBn6PnFS0oM_DfI5HZlL9so8aP.i4_aqqICI
- LZIFwIjFQ9H7D2uIQxfd.uCcyGzI7jnzfm1xfEx5agbqdmfNavq5szpc8e.w9Jfi7KGABa0AgS_Q
- Xs8bvuz3gwWQyYXTrwQxOuUvp1rz2UtafkDPjQQdS_sc24DrU4.DZtpo5_Q--
+ t=1797849567; bh=Yu0AePGTEOphLMWVJz+cMan1RIGW7D+G7xkMUSW188l=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=orowTSFRLpAquz6n3OwsIo5JuYY
+ k32m7016TbJQILc9VCHeNJ18tcgFuZ/X2oB2gpCnqqXrhEiTj2+r7C2wZwyjGqa/hbPBtlIlxMb02
+ tLzMFUBC7c98/HhwAG8W0bUwajlORNe2LOXDBT2W44N2eMgJyG76BoaYfmKowdiARm8nfL9vMTCJn
+ uxOLo2pX4gQjetoQXr63lRNBHgviipTRmNcfq0nz4D6YHXc6bePnwKoFqBrDIq3poAUHXELctCRon
+ +uFUpmA1ilkQSOGAphNHpOAFGgzIW9LAb2YBtD5zn2OeSs+yCLVI933AqfC20o0NbdBVdpHS6VuUP
+ +sWCcVw==
+X-YMail-OSG: CANUS54VM1mOKuq8SxIbqgVVU4_VNkMqi04_5hir2DDpRjE83eJREHHIbbnIuq1
+ 2z428MrOdP3nOkZFi90U3u9iDjJCBuqFp6v3Rba.537KNUP6aiWFoa.BeK5bS8kFkfGEDZHQ7y7Q
+ sA2mzN0YCNW9_7QCtTVOGT3nA2P7GD9UM.tN6Cpwlde130lakEDgdtwowDFVj7jC7vxEgfeXn_X.
+ pNtn.K.U7dliGhWql2LfAY_t.YYwOyRcdr0wtY_DLedDW.dsphKrYDelGGCmDqXdKCWLD74LaO0K
+ UdEC5SzfmsKFpv.yH2oZWziZwXJjTBSi6cYxULmMGtqSU.M6njKuumZnAJCFR22t8j_o1u7UUkk6
+ lyBo6ue88a4Jyt.BAV08UbXMg1frRfcu7I1RMG8SoR89mlNAYThPQWg5xlRdQQ1tS.0uKkNAUCeb
+ Z5pvOBKuL53AIpkOz6p4itPIkIUa5HO76Lv3sEG0ECGVv0r0PAp72zcEPGP0NCWz8zWRBPZANSId
+ QHSKGttnPgceXM18XzCyca0Pire0a2X.9ltXoEA7Cwo4mvC7_KTquiJ6T02YJioj3wzqJlpoX8.Z
+ 5PhTxq9dzUtohpJCyYYKFu3QGqopgn9fq3tgFH6s.l2v5VFNcDLdHPqaaTaAbbyu0IDSMvBI3pys
+ 7cPMS.3ezIjjp1xYP3_Le2jlBReDA9hHHIPstdTZ0xaboiKfqbcEPc0SOxNtxNOmYP_8h43Qsr8v
+ wOtj1fHLCHbWOOfOIrnLK8bTM0Z6XlXW8.Pu9YEJfndf12prKCJbCBIYFt1FHlABRGg7xmE9EQju
+ zfYnddPE.xJJSg5I1iKMuEGvbGJOiVEGmYOD7YMnLxW.NlnaKJN4QPWtdAJvSlC8aktIR0Sdygkp
+ SeyA2Jb2v029WstVem79GX_ETymywDCN5SU.5ARZc88yypfSGdo780TSqoocYWRkI6qJlnebEosJ
+ 7sXb3k.jYwz3315fHH4iqaFZNF6KFfz2sthdMyRina7ECVCEx3c.Hq87qcXSkCgfKYa0Tcsb09rI
+ Q.mlhLngbSn_d9SvDaxrHLWZNaPNSQt0Uo.aaKlsozRkq.BYpfAzF878cI5Oi64lfm2DtiXiLbnR
+ H4MsWM0QSwnSXsPvRwxrSjSfk8q_voPzkDY9exsdxZ3vGF15Y2x0WgPeANucCJnM4d58GsyRML4r
+ CgAJLNqmZD3D09LvnBIQT6An1RTcv6.oN7VXC8lRLgP0.vTdvHSKloyjD0NosHwq4dlQfOyYhyJW
+ iYtEYDc09W0Yt3llxCXq.7CM56chazYA6wnm3Tc6GAKwVhof9hbG.nhZi8m0V.e5Pl8pRHvAMR9u
+ 4jqj_.7VsVXJ5sZPExcCUCTWXB076PG3Uaim1oPRH62Ski9P8Gyvn8us5ADruMdOVag11h9hR4SJ
+ do9qShfd_wL.Lxqv7DiYhnv5mud.EpwQI3ThT2hQsPhODtVkUrFMzSV7UpZLQM.ysWQwK6uJjtdY
+ trv4dmSgj4A6c6lZ8e6pI8OBaBY21SpAi1lTG85ujhQV34S73FJ5ASDFx2twspuscjmg6v1M6v.7
+ zfZPDfuTMTQLd_Sc.80CyPyJD6XuNCMsOkHE5ciYBh3d_4tykQqe013P0YegT._ZEoDqqybTo_bO
+ uYpwi_UyQiiJcjBrEhIotKt7QTJqSpEEjgolhwy8YtlGLlhOo9GMhNis08R6kQ5lz1EZxrKAeQeS
+ yKGpAJZlKEgvWx1.XNxpe5kNqxpHjpZTRBrwWMNtYL.sR4AnDd_CtrEfuPcgNADXUtm7mKNxRnrI
+ 0VCWnET64n5.UNe4tyhfYfsNydLKVIb9l7BXX0JeguLgvZKcyyog1IkdxThH_HxuI38BoaRaz0jn
+ degtRqt9AUrXLhd.bkoKYXuSPKxynDMQKUw8POtWRgwNE3OKI4nUm85SYsiDVzZzPhjUjO7fBAVW
+ Ql7NPfxEL0UjwGv20kbkVzFozAqmK7eB_0jok26Q5RlC_TQRDEX17.gQqrlr3kD7WVtb18XUV3Ca
+ t12IPxNXU.AYnuGX.fy_8Nrq43FmrtiPtziXKnhMJNIdHrk3naI4ON1Y.rQw0h7JT71BGq5Rez7y
+ P6VXcsFAvIpCDITpR8WctnSlQ_.TMOXviFUV2PkZ3NWVH6m4YzdmJSaQkRzh29LU8PwCTI4fK7DP
+ nql8IYaQS62e0uZmGsZAnmDuMf1zfDFGNSuVNHMkpWrlS1KSCS0AUL.EFQ66LhifCjz19WtPMXNe
+ Yx7XYHgTUWrl.y6tjUJE8mOcpECeRQhVIPcOTtGpPlbjq9_NHKhIVFC.Bp9UYr1QEn4c-
 X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 796fb36f-b296-4609-a7bc-dba6a40955aa
-Message-ID: <392db27e-c24f-4717-a1c1-f4593eaabfbf@aol.com>
-Date: Mon, 21 Dec 2026 11:28:46 +0100
+X-Sonic-ID: 2047fd76-2ebe-4495-b9cb-5bf8ae0fd270
+Message-ID: <870f8f25-f2fa-4101-812a-f3d7c35a0fa1@aol.com>
+Date: Mon, 21 Dec 2026 11:39:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] xen/rcu: introduce the concept of RCU epoch
-To: Roger Pau Monne <roger.pau@amd.com>
-Cc: alejandro.garciavallejo@amd.com, Andrew Cooper
- <andrew.cooper3@citrix.com>, Anthony PERARD <anthony.perard@vates.tech>,
+Subject: Re: [PATCH v4 20/42] xen/riscv: add helpers for decoding a trapped
+ load or store
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: Romain Caritey <Romain.Caritey@microchip.com>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+ Connor Davis <connojdavis@gmail.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
  Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
  Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
-References: <cover.1797620983.git.roger.pau@amd.com>
- <f7a050b98cc52699b77d3c4a89fd7f8ecc85c4a6.1797620983.git.roger.pau@amd.com>
+References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
+ <6cf77156985468c82e060c0788be83da2e24714f.1794562488.git.oleksii.kurochko@gmail.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <f7a050b98cc52699b77d3c4a89fd7f8ecc85c4a6.1797620983.git.roger.pau@amd.com>
+In-Reply-To: <6cf77156985468c82e060c0788be83da2e24714f.1794562488.git.oleksii.kurochko@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-c1860d/1797848934-CE74387B-8CDA4B4C/0/0
+X-purgate-ID: tlsNG-720697/1797849568-33D986C6-962CF91E/0/0
 X-purgate-type: clean
-X-purgate-size: 1210
-X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 6417
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 18.12.2026 21:31, Roger Pau Monne wrote:
-> An RCU epoch signals the lifetime of RCU references.  Each CPU records the
-> epoch in force when it enters an RCU critical section.  When a callback is
-> queued the current epoch is stored in the callback and the global epoch is
-> then bumped, as a way to know when all CPUs have moved past a specific
-> epoch.  At that point there can be no remaining references to objects
-> fetched during the callback's epoch.
-> 
-> The compiler barrier is switched to a full memory barrier, as future uses
-> of rcu_lock_cnt must ensure the count is increased before taking a
-> reference to any RCU protected object.
-> 
-> Access rcu_lock_cnt, rcu_lock_epoch and rcu_epoch through ACCESS_ONCE()
-> to stop the compiler shattering the loads and stores.
+On 13.11.2026 16:48, Oleksii Kurochko wrote:
+> --- a/xen/arch/riscv/emulate.c
+> +++ b/xen/arch/riscv/emulate.c
+> @@ -13,9 +13,40 @@
+>  #include <asm/csr.h>
+>  #include <asm/current.h>
+>  #include <asm/emulate.h>
+> +#include <asm/guest_access.h>
+> +#include <asm/processor.h>
+> +#include <asm/regs.h>
+>  #include <asm/riscv_encoding.h>
+>  #include <asm/traps.h>
+>  
+> +/*
+> + * Determine the trapped load or store instruction which caused a guest MMIO
+> + * trap.
+> + */
+> +struct decoded_insn {
+> +    /*
+> +     * The trapped instruction: as read from guest memory, or the 32-bit
+> +     * equivalent the hardware transformed it into (see insn_fetch_faulted()).
+> +     * None of the extensions exposed to guests has instructions wider than
+> +     * 32 bits, and insn_fetch_faulted() rejects anything longer.
+> +     */
+> +    uint32_t insn;
+> +    /*
+> +     * Length in bytes of the trapped instruction in guest memory: 2 or 4.
+> +     * This need not be the length of the encoding in insn, as a compressed
+> +     * instruction may have been transformed into its 32-bit equivalent.
+> +     */
+> +    uint8_t insn_len;
+> +    /* Width of the memory access, in bytes. */
+> +    uint8_t len;
+> +    /* Number of the register operand: rd for a load, rs2 for a store. */
+> +    uint8_t reg;
 
-Didn't we say several times though that such shattering is guaranteed to
-not happen with the compilers we use, even if this isn't clearly written
-down anywhere? (As long as the datum is no wider than a machine word and
-properly aligned, that is.) As I think I indicated earlier, especially
-ACCESS_ONCE() in read-modify-write operations look suspicious to me, at
-least at the first and second glance.
+I think the use of fixed-width types is violating ./CODING_STYLE here. It can
+maybe be justified for "insn" (yet unsigned int would do there, afaict), but
+the 8-bit fields can surely be bitfields, just like ...
+
+> +    /* The access is a store rather than a load. */
+> +    bool is_write:1;
+> +    /* The load zero-extends its result rather than sign-extending it. */
+> +    bool is_unsigned:1;
+> +};
+
+... the booleans are.
+
+> @@ -39,6 +70,65 @@ struct guest_fault {
+>      paddr_t gpa;
+>  };
+>  
+> +static void advance_pc(struct cpu_user_regs *regs, unsigned int step)
+> +{
+> +    regs->sepc += step;
+> +}
+> +
+> +/*
+> + * The effective XLEN of the guest at the point of the trap: hstatus.VSXL for a
+> + * trap taken from VS-mode, vsstatus.UXL for one taken from VU-mode.
+> + *
+> + * VSXL is consulted whichever mode the trap came from: if VSXL says 32,
+> + * vsstatus has no UXL field, so VU-mode is 32-bit as well and there is
+> + * nothing to configure.
+> + *
+> + * It is needed to decode a trapped instruction: the encodings which exist only
+> + * for XLEN=64 must not be recognized for a 32-bit guest. Besides those simply
+> + * being reserved there, the compressed ones are ambiguous: C.LD and C.FLW
+> + * share the encoding 0x6000 (mask 0xe003), and likewise C.SD/C.FSW,
+> + * C.LDSP/C.FLWSP and C.SDSP/C.FSWSP.
+> + *
+> + * IS_ENABLED() can't be used here as HSTATUS_VSXL is defined for
+> + * __riscv_xlen == 64 only, the field not existing on RV32 in the first place.
+> + */
+> +static unsigned int guest_xlen(const struct cpu_user_regs *regs)
+> +{
+> +#ifdef CONFIG_RISCV_32
+> +    return 32;
+> +#else
+> +    unsigned int xl = MASK_EXTR(regs->hstatus, HSTATUS_VSXL);
+> +
+> +    if ( (xl > XLEN_FIELD_32) && !(regs->sstatus & SSTATUS_SPP) )
+> +        xl = MASK_EXTR(csr_read(CSR_VSSTATUS), SSTATUS64_UXL);
+> +
+> +    switch ( xl )
+> +    {
+> +    case XLEN_FIELD_32:
+> +        return 32;
+> +
+> +    case XLEN_FIELD_64:
+> +        return 64;
+> +
+> +    default:
+> +        /*
+> +         * The field holds nothing else in practice: XLEN_FIELD_128 would mean
+> +         * RV128, which no implementation provides, and the only value left is
+> +         * reserved. ASSERT_UNREACHABLE() being debug-only, a width still has
+> +         * to be answered in release builds.
+> +         *
+> +         * Answer 32, that being the safe way to be wrong: the decoder then
+> +         * fails to recognize the RV64-only encodings and emulation gives up.
+
+That's because of you only support a limited set of extensions now. What about
+Zilsd, which (iirc) is RV32-only? IOW ...
+
+> +         * Answering 64 for what may well be a 32-bit guest would instead have
+> +         * it take C.FLW for C.LD and C.FSW for C.SD (see above), i.e. quietly
+> +         * emulate an access of the wrong width against the wrong register.
+> +         */
+> +        ASSERT_UNREACHABLE();
+> +        return 32;
+
+... I think you want to return 0 here, requiring callers to check.
+
+> @@ -86,8 +176,253 @@ static int resolve_faulting_gpa(struct guest_fault *gf)
+>      return 0;
+>  }
+>  
+> +/*
+> + * Where the value of a decoded instruction's register operand is held.
+> + *
+> + * The register is held at its full width, whatever the guest's XLEN is (see
+> + * guest_xlen()). Where XLEN is narrower, the bits above it are not guaranteed
+> + * to be zero, nor even a sign extension: hardware only ignores them in source
+> + * operands, so they may have been left there by more privileged code running
+> + * at a wider XLEN. Hence callers must not rely on those bits when reading a
+> + * value, and must sign-extend what they write from bit XLEN-1, as hardware
+> + * does for the result of an operation.
+> + */
+> +static unsigned long *guest_gpr(struct cpu_user_regs *regs,
+> +                                const struct decoded_insn *di)
+> +{
+> +    /*
+> +     * decode_ldst_insn() is what fills @di in, and it rejects an access
+> +     * wider than a guest register.
+> +     */
+> +    ASSERT(di->len <= (guest_xlen(regs) / BITS_PER_BYTE));
+> +
+> +    return regs_gpr_ptr(regs, di->reg);
+> +}
+> +
+> +/*
+> + * Obtain the instruction which caused a guest MMIO trap, filling in
+> + * @di->insn and @di->insn_len. It either comes transformed in htinst, or has
+> + * to be fetched from guest memory.
+> + *
+> + * Returns true if the fetch faulted in turn; the resulting trap has then
+> + * already been redirected to the guest and there is nothing further for the
+> + * caller to do. Where it returns false, @di has been filled in and emulation
+> + * is to continue.
+> + */
+> +static bool insn_fetch_faulted(const struct guest_fault *gf,
+> +                               struct decoded_insn *di)
+> +{
+
+I think name and polarity of return value are potentially confusing to the
+reader. A function of this name (to me) is predicate-like, i.e. doesn't
+itself fetch. If the function was named insn_fetch() and returned false upon
+having encountered a fault, things would feel more natural to me.
 
 Jan
 
