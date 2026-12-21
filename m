@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03D1606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 10:19:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F709606A31A
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 10:29:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=UbkUp+PZ
-Received: from list by lists.xenproject.org with outflank-mailman.1543778.1719040 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=C1vxQNBT
+Received: from list by lists.xenproject.org with outflank-mailman.1543788.1719050 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfaUD-0003TQ-Ps; Mon, 21 Dec 2026 10:19:21 +0000
+	id 1xfadU-0005GM-Mz; Mon, 21 Dec 2026 10:28:56 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543778.1719040; Mon, 21 Dec 2026 10:19:21 +0000
+Received: by outflank-mailman (output) from mailman id 1543788.1719050; Mon, 21 Dec 2026 10:28:56 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfaUD-0003TJ-NL; Mon, 21 Dec 2026 10:19:21 +0000
-Received: by outflank-mailman (input) for mailman id 1543778;
- Mon, 21 Dec 2026 10:19:20 +0000
+	id 1xfadU-0005GF-KM; Mon, 21 Dec 2026 10:28:56 +0000
+Received: by outflank-mailman (input) for mailman id 1543788;
+ Mon, 21 Dec 2026 10:28:55 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xfaUC-0003TD-8W
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 10:19:20 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xfadS-0005FN-Vh
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 10:28:55 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfaUB-002TwK-Dk
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:19:19 +0100
-Received: from [10.42.69.9] (helo=localhost)
+ id 1xfadS-002W00-78
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:28:54 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@aol.com>)
- id 6b28fd14-e002-0a2a0a5209dd-0a2a45099cc0-48
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:19:18 +0100
+ id 6b28ff66-8faa-0a2a0a5109dd-0a2a4508df5a-0
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:28:54 +0100
 Received: from [74.6.132.40] (helo=sonic306-1.consmr.mail.bf2.yahoo.com)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@aol.com>)
- id 6b28fd26-be1a-0a2a45090019-4a0684288d49-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:19:18 +0100
+ id 6b28ff65-f659-0a2a45080019-4a0684289f45-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:28:54 +0100
 Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic306.consmr.mail.bf2.yahoo.com with HTTP; Mon, 21 Dec 2026 10:19:17 +0000
-Received: by hermes--production-ir2-7c4859dc89-jz229 (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID 1e6034251adb62e78764372fd82693da; 
- Mon, 21 Dec 2026 10:19:13 +0000 (UTC)
+ sonic306.consmr.mail.bf2.yahoo.com with HTTP; Mon, 21 Dec 2026 10:28:52 +0000
+Received: by hermes--production-ir2-7c4859dc89-lmzdv (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID 93e8acabb0f97aad82ec78f0f2950df0; 
+ Mon, 21 Dec 2026 10:28:48 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,169 +49,105 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1797848357; bh=QchIWjftWFsiTHU2jKk/j7q3J/hoI1GEGMwvynCzTQE=;
+ t=1797848932; bh=1ioIktoxPeKs9vcNaWQT4C+hoD1jHY45hVfTCaRRUL0=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=UbkUp+PZRIOogTdq80LxjrwO+Hnvm/9mn/UQDFCaAcfDJcfzqCPiIAiKkBIElSo3suLZRuV1sZG
- 2YCIRSX5Jl6bliEKW5OUVV70jGaYXW0GP65VxQmxO5leUqK6dkFkCElQBR2nByNpXRdqHOp+3m9bn
- 1znwTdXypVBe2JHvLmCGos36e1uUBZaVcXZoUVBk4g32+Bd21A++r0g8jXkVVmJXWK5MmDFbxhTg5
- eKVZG/QhJlGkNJhL/yl3y7M4lRyU92ictktpgXAnpnPa/A84AFgg6lToR+OZdcuPWLF/ui/6lT+mV
- 1leOi3GUFua2hLhypD3rFzKrh0vnbkLxaKmw==
+ b=C1vxQNBTp37aCSJuBXU2YOz3+LTDeusE8rz1rYcJeZz662rK2bQQ9dor4LgAqNAurzNmbsu2NaU
+ 7Z7d4jxyiWv5ro+Th6QdsR5L/11LRvTKrg/lqRQ5Di5TOnY6JXBWRVZwrQu+LqojZf0fLqJBi/wlq
+ rDifqLeYsCB6nbIVzYW4fNkK2cxn9pErzRzLq6JrdCnsDL56qB4xTkvOovqlmsC+YIExVAElYt3LZ
+ Xl7yuhvdl+B64j9zH2TOJAbinVpGsqqySkYFCHWed+hD60asOXBkPfYyecImeDtqY3qnBd9CcYUPc
+ 32Eb6ADj0Hc+CaA9CwzZfr+kRKDk/0AhFdPg==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797848357; bh=fpjziuxbWDrHBhgAAyqmxyJujvZiMRwQHlzcfZKOwHy=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=LRvhoHCsBA21KPUF/FXb+jUme4a
- +drd7uRgoR+4Clem18azI5Fw3+aerRgQ0/EYTGFqta/iFWyx6/VJaiy6Jy1qlQgbj02zC0uUtGXst
- DDyvyvKW6V7W9o6j0mUNTECtsdSXhIYF//b9rIdHV9steryGtFnCshWCf7C/Z0sKUXiCGcTb2A1DR
- aoeBF6k4pHAUMS+/DqFXKSaIX0eX82ZZ/P7zLugPlcqxBFpGMWOx3hFtGByjMKjNUn8bPdVWVXvkY
- QxD+PVgIs3VxJGLXasIbULC/XjgdJrPbeDzf2c2+YwKSd3PNjh3KU/iQ2XGtZXeWH9eaBoJGwaErd
- sMpz7HQ==
-X-YMail-OSG: sQteEKQVM1lXS3XL4jDuNgIpj9ehDHyvv5qwOCpZkvq8RbutKYsvDvGK71Uwszj
- uDNwkLzy1xrZ.8Ey1XKBUtJSo2Px6peeR2FtE0SFGYk22KeYAIbFftsXqFAh5gr..uanJmpk7pF.
- Qek9hnFLoBfSUX.5bYsSmGPyz_L8kfT_gUc3QqIPyjeOD3q0LMRjXx4KtsiwAt4iD8pA430QNei6
- sMk.dNIx89fUU7NBapvWbz9vd4Fxodr_ihduHhj99IVOyJSDD0I.talEUlJXbpgX8k9Ga.ho3i7w
- uLWNhRAF7OanxC.9LEpVNGahsx9SUOwXBiGg8o4eOXgIBaXevxqOnMANPSaECGQaFKmdWfeEx0iQ
- eQhTpT8n_4y78e3spc29BtiRtq8pP19_PNn9vXs4BVCL3D95cmzwE05mp7k0g6UGJkjcy7XdsVo1
- mYr8y6xV95swgD9sOMI5BeSXruBux84AWK02eNqGwNEMzVIj.5CROVvzcNY1jidNsE4XNa6_gc4C
- 2ssSVRnsXc0cQwnpxMK9H1UkgcZC5NPo8RJ2R4wrQZO3kp04l02JlskzxziPK3rV22Y94J25D75P
- ZIsdVQQOn.0A2KvhC2nxf1VgLKAxz1vWFxsOguqHB9dk7SyOSuSEchnpP05L3ok_uVvfem4NDYps
- zNlycdnjATY6pm8XTPZSwyFfAnPYq2sQ94HpZDuzTVmxGLAXsWF.gwvGPSyetGQ3jAHFB60sJmip
- stX1p8u.XHaK.xlO1D5bxtXlJAIEFp_fw7daSovYNHeFgSJpgwGQwl4FJ2x.lKcyfTe9fJ9jWBnI
- X.Wsj4OWlqlu.1tjHF3xjvRnLfNdNmIrBSj44ES0.ON2v2w2UgcWv1fXCeD2i97y7WNy866cOm3Y
- MokS9nxyg0fajhAlo6d288DIHZ1Iii.vuJ6gj7HPpJb5iQe6P7gFmJsQLzqxUGailSJRBQuNJoBY
- tpinV2So_RO9Z7GiF1JgKcE.Fp5tlaju7RAHddmHzInCig0xG543kcZQ1LeGKjwRxNgOE20G3o_F
- n5D2HgsQBV.fRZH88jNAenCld1tRhOuRTMk2K3e9_OM6Dptx82J2mE8e1PviQM_HxNega3pVu9ik
- AXzngbAtBmqZdEg6oG6xFwFE1qyGuK3NwGi1dYuj6dfnxqALnucJOmdzPi0JBJYcQuX0XMHEs4db
- Fjr_LfpJxaW8NjyPqpSU0r.C7WcG3noru1lrb0QOpaKMgjoNikHzbC5oE3pelyP4VWM4ZiTkWXEg
- 7tnwvjd8GdgfOxH9ZjBhPzc8PFy_RoQed8v3uoIi9J2aR2Na6knzSKyoyD_RYV_hmzjbfFWmuiNF
- 7.Z0Mdy4rwt63AQV5F9RlPDTgP3TgkrZMARLmve68OIVjrQteQJ3GtFMQsZ6WGf3tL6Sete0lTZz
- 4Qc3A6BtGAbYxT747IABLUQYVIeEJf2QHfkRED2N.Mv0PH.ei0UNT9YMVnRHLdFk8fH2CyHgtuT.
- 9u2JPbiu.69_ezvLWs5FzxvAX_0tiJ6Knwcz4mbpAogMkRaox_YUCequDyDA6Bj8cjMe8K.DQfNk
- 7BcljN_RxCfMNaEwUNGe0NpkcRUIAgWrMSTMITfjXN1M2Q5pmiJEvJ7Hcr5OQHFes5ODRVQKTjFl
- yweCVGVEWjUUdwVrQPbc9UVzX5BC95buNk7Q.NIJjhHWNVTUfPU_7GZUOPEr0GZYDCE5lcz59IMc
- J40.rNLR2QAwfhxkE7d98qJWFrQVcme8Y9.vk0rS0kMKGZER9ECoe4siJ0VkBvyrjURDRwRcLyep
- aW1UgXMvgFsQWzYbB78pE6faA.JZFnprvbTCVFeC1riNIe.EaKrLXaGPDWlq0Ypr_PxQ2.RMwUe0
- UzgywMms1QkaXzF9qbq6BHOqCi9TPsvKeAi._6A1Nk47qoaZFK5hieEmkipvxnqcriSWxvK6.bfd
- 0JDQGNC3UCVwR60gVssXx7Tyn8ZT7LfZXDWomQiIZ__CO527CtOoBXhb5zwdS6iHFQH2shibwXdn
- fwREy3pR6G5WwhrwVHGmW5kgvhwLDmUkZGa4H3t3PcrHIOw3qgk1bM8HuQgkOVSxpH9BZOis2Gnp
- mBcfoAPPmak6.a1h8MP7PastJxqWNSBW5a1zwL0nrjZJVYILf7G8vU_Kbb.ldP0d.tGOFGwLXT4Z
- sUNJLhsgwGOz.nT0_Qv1Sl3ir..otWqVdn9Prz8uP804lbtLYVsHd4M4WdAca9R.QwedM92PsvBA
- K_PDq1ue0pirLd0FZqCcZJeeph4iXdlsfUzykwPp2IY8u2yAWP_Fd1rYjfN9Gxp4-
+ t=1797848932; bh=zudZ6U0cgivLCoSDcA/iDJfMcyQkaEjCSgmPf6KR1tp=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=M2M3M0BE49gZZMz5SscXrZizK/9
+ JYlpEmVdDWH8VihE6RtjlCv+HRQzh/VCyHgLnukVByFupK59QKVVyAUei8InLedoXzpa/9iJz2DNM
+ PwNHUgck7qTi3LNC/nIp/r9K7S0O/kWkmO9TYOWYO0FlBp05MTbkKJf3rUXYYA1Lv3vZPCoUz2sYL
+ f1E/6vDHRRGsP9yvZMPgieUTBGs+A1fiGiYafYiSiVni6v19krJRlhRSuJUwrv9kgqs7zdzYndCIr
+ 8WM9FxzX5qTI8cPriR9M0AODpZt/tftVkxFZSP6Jnt8tCwS/OvRde5I+MY9ThSY3n9t2zoSY9dySx
+ pCqqutQ==
+X-YMail-OSG: kfCm6uAVM1klGQ2rfpxwSnk4b2bvmq0SvcMZrrRhUmWlII_ObUcimZUwU_KHUbq
+ PeIdYb5LS8CN1ajACLxcT5kM5moiChiFETAuYw5il78Y4lIsGGbHi7mixw0Y4U.j1cEQqIuDn6J_
+ oQvC8ou.CQbRxDL1ssdN_53rkBzk2BM2Tm5Tj7Upr.lNst404Dqkbkt0fna_y9M29L5K6E8WttEG
+ MtRO_zTa3ZA34wcE3mlSIoFxlf_gYLRcXHAYKz_SzEuvIaFuPlO_zujwmyRSTThneqgofqO26XNY
+ ZYftiQ5ZONiWNxQRT4jJ8jK6cFyPBr6bSujL5j9U8yL47kZkF.nJ1AxZ6t1xDv6zNTNF7VpSUciE
+ iC9gv1OdDm2s72c7Lk1iaGdbFJ0eY_ErWQllgArL7eJ.iS1SsZJtf2Sf9dHBTnIXgVBzkpbIv6b3
+ oYaMXlpC7M3EWYIe5zBY6O7dslzBa0ECasMWXKQ0QkM1yDpMy0_NwRWjQxQDc40rV0FxGiJFwEvb
+ pnwv.oQED26lb97mNtd15FkIhfSHgi3A9VkKYl8TFSXLn3Sx1lcaJQZ2CJfiXOagnCDCUIS1Q2Rs
+ nKisFQ.hrLavJWQ16DzYaH9fr8ISpg0udgpCupH.ZrMwadaoquXgAjTbdTN6CE4BP3qBWR1qWH4y
+ 3hNS0wJrwr5Mjjk3PeboWRHkHjrRQuHi85PNYNzaNxGcEazLLzOx0XU34u0PFX25q6qdYNv1BOro
+ yV_a08LEkyRMbyl7EQR4nOunQPvWIK7rviFnZjLXM0Y4Or8bEx7JgQJMv68cVXMZ3lOsIeGlOWh_
+ HfzF6haKOI3gPzB.pzSkNz8v01_5bRY3AgmmjoiCEoa_9vO63cXA1oNukQFNrr_PbdxFfGJMoKq3
+ u5teMuMzCseOQH_dUZhYTFBwJD4345HYWzYAnpVM_9lORpdy9h37_udV0XwbJk_Y4.YMigmuz8hR
+ w19o7HlPVxAPPvddQegLB9B4qOxb2w159ZtidrJGr12qDp5hg3cnKBIf7a2phYCSJN_GeV3UonhK
+ PM4kO0gODMTcusVWnjtja4TUupJc7Forgo0nd3cucu4kYvPHM1zn4emuXG4vKBozltUU94FkyLwe
+ EGXFEDIZbxid4p41TSUR1Qr6JZ.XRK0Wt8EvnQt0j5cTiIPt_8i9_CONMTYZR1BvOvVkgTqPOCsP
+ kSP8b7PdP_zZRwlQQt.C9y.WniXr7U9uwtfzthkmg6HINHJSqlpGPPk17bpv8PbhAk_jOl4boE.C
+ HK7hEOe1qL7MX77ZEncG26jN29gEOBVcK1erQsrz7zIoSwUk6kpoygWNcfxVLG3bSf2m2v3vdwrT
+ XtZjodqTCMxsMFJi.goMcPeCG.21jCSN82nGStuEUOCORQAycjY5ECXIICpe_F1Aqk2_k_CO7bHx
+ dZz3s6uHbfpzGxonc9MLv_8ecjga34K.iobp3fhHVqcGOwO5fO.DsUhEqAg0ZXIk.rr0HGvZDIeL
+ BJQ3rixWwy_yi9Ta4AzZT0zKCyEUcvO5ktR3HhmYVoTW5nhckHmrVCNornHfA9XhKqXPf8i5CJGc
+ 3Pq6Ol8N4mjjC7cv62N0GaS0a52fjV5Q9vY3YTLSZKq136W1mwVEiL6Uh.0R8p0mShK0l85a.obS
+ dvZM38CdvKb0Ossq21yrTt4f.2To15vEyMm5sVQwliMdidEmnXMaX98lXoYwx3v7E3dOdNx7Q.xY
+ OoAuh2.44xV1i20UT_gVLLKoZxl8FHTPvUbzZkvy2q6d_a6v7i_05m_Eixfq2RyoKWAsbEMhxEWp
+ oeqK1v.XhfhZs5wR3hOwPHPZ4H9UQfh8WHfpJ_0LaNOY652YdLvrgj58RVhvLo7vwXpHLrQhQ._D
+ jrmkrlT9AOvgpIVrlxlP92j2a99Tk5YxjjU55G1Ao2rIa0boBV28qx0GRNLJT7dWMT3qDMPIqV2R
+ snUMRxgo1J6_x0LQOJ14dIeDqqT8B0AzIYEI5xQtGolwoN3hTio1ykXyTaN3h..7jQ1bP6LsAG_z
+ powwQr4QPV3cKGuy3lJ0yc_tqpCXPbnsvKyWu5rnmMpAta0D8YFogLhL2P7EeTXB0hJlUNCazXGi
+ c3yvCO71jFOno.pMI1npUvAun8fHDN8EFjvlhHexSBn6PnFS0oM_DfI5HZlL9so8aP.i4_aqqICI
+ LZIFwIjFQ9H7D2uIQxfd.uCcyGzI7jnzfm1xfEx5agbqdmfNavq5szpc8e.w9Jfi7KGABa0AgS_Q
+ Xs8bvuz3gwWQyYXTrwQxOuUvp1rz2UtafkDPjQQdS_sc24DrU4.DZtpo5_Q--
 X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 7061ad2d-7eea-4b71-9930-c083191d279b
-Message-ID: <35e50354-3e2c-482e-9e46-4cc81b462e20@aol.com>
-Date: Mon, 21 Dec 2026 11:19:11 +0100
+X-Sonic-ID: 796fb36f-b296-4609-a7bc-dba6a40955aa
+Message-ID: <392db27e-c24f-4717-a1c1-f4593eaabfbf@aol.com>
+Date: Mon, 21 Dec 2026 11:28:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 19/42] xen/riscv: add guest memory read helper
-To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-Cc: Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Baptiste Le Duc <baptiste.le-duc@vates.tech>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
+Subject: Re: [PATCH v3 1/3] xen/rcu: introduce the concept of RCU epoch
+To: Roger Pau Monne <roger.pau@amd.com>
+Cc: alejandro.garciavallejo@amd.com, Andrew Cooper
+ <andrew.cooper3@citrix.com>, Anthony PERARD <anthony.perard@vates.tech>,
  Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
  Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <3fceebfe7b50e267c57d8c2af9fe75e9e9ef3146.1794562488.git.oleksii.kurochko@gmail.com>
+References: <cover.1797620983.git.roger.pau@amd.com>
+ <f7a050b98cc52699b77d3c4a89fd7f8ecc85c4a6.1797620983.git.roger.pau@amd.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <3fceebfe7b50e267c57d8c2af9fe75e9e9ef3146.1794562488.git.oleksii.kurochko@gmail.com>
+In-Reply-To: <f7a050b98cc52699b77d3c4a89fd7f8ecc85c4a6.1797620983.git.roger.pau@amd.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-bad1c0/1797848358-FC411034-18FF97F8/0/0
+X-purgate-ID: tlsNG-c1860d/1797848934-CE74387B-8CDA4B4C/0/0
 X-purgate-type: clean
-X-purgate-size: 3151
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1210
+X-Spam-Status: No, score=-4.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 13.11.2026 16:48, Oleksii Kurochko wrote:
-> @@ -114,3 +115,70 @@ unsigned long copy_to_guest_phys(struct domain *d, paddr_t gpa, void *buf,
->      return copy_guest(buf, gpa, len, GPA_INFO(d),
->                        COPY_to_guest | COPY_gpa);
->  }
-> +
-> +unsigned long read_guest(unsigned long guest_addr, bool read_insn,
-> +                         struct trap_info *trap)
-> +{
-> +    /*
-> +     * Poison the result: if the very first access faults, the fixup skips
-> +     * over the loads without writing it. Callers must check trap->scause.
-> +     */
-> +    unsigned long val = ~0UL, tmp;
-> +
-> +    /*
-> +     * hlv/hlvx use hstatus.SPVP for the privilege of the access, and the
-> +     * live vsatp/hgatp for the translation. Xen never installs a value of
-> +     * its own in hstatus (it is only saved on trap entry and restored
-> +     * before sret) and it doesn't reschedule before returning to the
-> +     * guest, so all three still belong to the vCPU which trapped.
-> +     */
-> +    if ( read_insn )
-> +    {
-> +        asm volatile ( "\n"
-> +            "1: hlvx.hu %[val], (%[addr])\n"
-> +            ASM_EXTABLE_TRAP_INFO(1b, 3f, %[ti])
-> +            /*
-> +             * bits[1:0] != 0b11: 16-bit (compressed) instruction, nothing
-> +             * more to read.
-> +             */
-> +            "   andi %[tmp], %[val], 3\n"
-> +            "   addi %[tmp], %[tmp], -3\n"
-> +            "   bnez %[tmp], 3f\n"
-> +            "   addi %[addr], %[addr], 2\n"
-> +            "\n"
+On 18.12.2026 21:31, Roger Pau Monne wrote:
+> An RCU epoch signals the lifetime of RCU references.  Each CPU records the
+> epoch in force when it enters an RCU critical section.  When a callback is
+> queued the current epoch is stored in the callback and the global epoch is
+> then bumped, as a way to know when all CPUs have moved past a specific
+> epoch.  At that point there can be no remaining references to objects
+> fetched during the callback's epoch.
+> 
+> The compiler barrier is switched to a full memory barrier, as future uses
+> of rcu_lock_cnt must ensure the count is increased before taking a
+> reference to any RCU protected object.
+> 
+> Access rcu_lock_cnt, rcu_lock_epoch and rcu_epoch through ACCESS_ONCE()
+> to stop the compiler shattering the loads and stores.
 
-Might this logic not better be left to the compiler, avoiding open-coding of
-some macros you have (I think)?
-
-> +            "2: hlvx.hu %[tmp], (%[addr])\n"
-> +            ASM_EXTABLE_TRAP_INFO(2b, 3f, %[ti])
-> +            "   slli %[tmp], %[tmp], 16\n"
-> +            "   or %[val], %[val], %[tmp]\n"
-
-Same for this part perhaps.
-
-> +            "3:\n"
-> +        : [val] "+&r" (val), [tmp] "=&r" (tmp), [addr] "+&r" (guest_addr),
-> +          "+m" (*trap)
-> +        : [ti] "r" (trap) );
-> +
-> +        /*
-> +         * Although HLVX instructions' explicit memory accesses require execute
-> +         * permissions, they still raise the same exceptions as other load
-> +         * instructions, rather than raising fetch exceptions instead.
-> +         */
-> +        if ( trap->scause == CAUSE_LOAD_PAGE_FAULT )
-> +            trap->scause = CAUSE_FETCH_PAGE_FAULT;
-> +    }
-> +    else
-> +    {
-> +        asm volatile ( "\n"
-> +            "1: "
-> +#if defined(CONFIG_RISCV_64)
-> +            "hlv.d %[val], (%[addr])\n"
-> +#elif defined(CONFIG_RISCV_32)
-> +            "hlv.w %[val], (%[addr])\n"
-> +#else
-> +# error "unsupported RISC-V variant: no hlv for a machine word"
-> +#endif
-> +            "2:\n"
-> +            ASM_EXTABLE_TRAP_INFO(1b, 2b, %[ti])
-> +        : [val] "+&r" (val), "+m" (*trap)
-> +        : [addr] "r" (guest_addr), [ti] "r" (trap) );
-> +    }
-
-How come you always read full (hypervisor) xlen quantities? For insn fetch
-you don't need a size passed in, but can you really get away without size
-for reads (and later also writes)?
+Didn't we say several times though that such shattering is guaranteed to
+not happen with the compilers we use, even if this isn't clearly written
+down anywhere? (As long as the datum is no wider than a machine word and
+properly aligned, that is.) As I think I indicated earlier, especially
+ACCESS_ONCE() in read-modify-write operations look suspicious to me, at
+least at the first and second glance.
 
 Jan
 
