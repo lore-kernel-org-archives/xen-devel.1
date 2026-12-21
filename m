@@ -2,48 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1205606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EA8606A338
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 16:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=o2R/bybr
-Received: from list by lists.xenproject.org with outflank-mailman.1544284.1719568 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=f6SUGup/
+Received: from list by lists.xenproject.org with outflank-mailman.1544310.1719586 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfgGW-0007BE-9G; Mon, 21 Dec 2026 16:29:36 +0000
+	id 1xfgPg-00020i-DD; Mon, 21 Dec 2026 16:39:04 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544284.1719568; Mon, 21 Dec 2026 16:29:36 +0000
+Received: by outflank-mailman (output) from mailman id 1544310.1719586; Mon, 21 Dec 2026 16:39:04 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfgGW-0007B2-5i; Mon, 21 Dec 2026 16:29:36 +0000
-Received: by outflank-mailman (input) for mailman id 1544284;
- Mon, 21 Dec 2026 16:29:35 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xfgPg-00020b-9v; Mon, 21 Dec 2026 16:39:04 +0000
+Received: by outflank-mailman (input) for mailman id 1544310;
+ Mon, 21 Dec 2026 16:39:03 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <Roger.Pau@amd.com>) id 1xfgGU-00078v-VZ
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 16:29:35 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xfgPf-00020V-9Y
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 16:39:03 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfgGT-004Bah-PA
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 17:29:33 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xfgPe-00DRBr-An
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 17:39:02 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <Roger.Pau@amd.com>)
- id 6b2953eb-bab6-0a2a0a5309dd-0a2a450a8ebe-2
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:29:33 +0100
-Received: from [40.107.201.16]
- (helo=CH4PR04CU002.outbound.protection.outlook.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <Roger.Pau@amd.com>)
- id 6b2953ec-f2d2-0a2a450a0019-286bc910ada2-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:29:33 +0100
-Received: from SAWPR12MB999315.namprd12.prod.outlook.com
- (2603:10b6:806:560::13) by IA0PR12MB8976.namprd12.prod.outlook.com
- (2603:10b6:208:485::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 16:29:28 +0000
-Received: from SAWPR12MB999315.namprd12.prod.outlook.com
- ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
- ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 16:29:28 +0000
+ (envelope-from <jbeulich@aol.com>)
+ id 6b295619-8faa-0a2a0a5109dd-0a2a450185ce-32
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:39:01 +0100
+Received: from [74.6.130.41] (helo=sonic308-2.consmr.mail.bf2.yahoo.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b295624-5bcc-0a2a45010019-4a0682298327-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 17:39:01 +0100
+Received: from sonic.gate.mail.ne1.yahoo.com by
+ sonic308.consmr.mail.bf2.yahoo.com with HTTP; Mon, 21 Dec 2026 16:39:00 +0000
+Received: by hermes--production-ir2-7c4859dc89-lmzdv (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID 41a9254e7175e86b0bc47fe65b8277a9; 
+ Mon, 21 Dec 2026 16:38:55 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,135 +47,102 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PZMjac0cWnLDsk3rMJW1QTcs4RhnV/lzLOvP+ngMnae2Z7kdDIo6w9pf7ZTt2ptNezUdoptstlAIjduvXUTcLcmHbVbWePZBRlfhxsC+0Fr95w2yD0nTxvDS9nJCpVPYMWpH9THcjZ73l0Tr5u+UpH5KVf2iWBrGrY9h/zezfBzMdzrUKSVqGKgC/5MSqI5zxD/5sPkVl6HIhi4DKt4lx4TiNnuwJ0I9SUlYrB2vUqfk7wpfARdtch2lUk6k2bCL9JjXrCKNe2wS5pm9wMhk4HchhpeHXX+SZcxF+HuCitGwLL4nZQKN6uzX4qXMC3NtUoOqtU4/fWmUIfiZ7hix4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VL/IGSAWujPwR1J07wuxvL1LTAUao44Trqjd6qI3RZc=;
- b=xVQx2eTE+c9MyuguaI4PSTxSQJq6cVH8j8B/9TeYkyLiKluTIrNjtEG7fg6mUtHp54/1JlFCXIOD/o0raR8MXbud8qqk/5IAKXG+sJigo1xJlRK8tRNx4/To4nNmzXbQtXtXKLs7pIdPUMsdxrXvLEIUIld+d426g9C9t06KG7OgzqeCB7UY0sTW+w0n5J2Tw4D9fxyakuKH6+NPE/L9/eusfKvkqx7labFGU9vW0cY55KtHnKId1kpeysvfMk60CB/Pp64qwkFIwgEuTcKVBNRh0UQgjK4hWs75NCTZe10kTB+NOVQpRLsvLtJVNlvZdly3UQFlhf8FKcuhOg34BA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VL/IGSAWujPwR1J07wuxvL1LTAUao44Trqjd6qI3RZc=;
- b=o2R/bybrb3Llxvu3RoEx++kpb06dy/T5AlRlSh24ilDeXDbLvuHL9/v8D8FnrZ4WVYBYlLUSSGuxB0IzIlbUxMNzyXcG8vtBwts5Lfwz94EmpPHvArFQ6i6SsMe/AdzqT7xEI6r6lQTJVrl5Jp5HB3megbzy7PECWMdhfuwVZsk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-From: Roger Pau Monne <roger.pau@amd.com>
-To: xen-devel@lists.xenproject.org
-Cc: Roger Pau Monne <roger.pau@amd.com>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH v5 3/4] tests/pdx: check the ranges of examples that are not compressed
-Date: Mon, 21 Dec 2026 17:26:49 +0100
-Message-ID: <6c353c0e5863fbcd99ebbe7d6fe73c39929d0d78.1797869501.git.roger.pau@amd.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797869501.git.roger.pau@amd.com>
-References: <cover.1797869501.git.roger.pau@amd.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CPH1EPF0000054A.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::649) To SAWPR12MB999315.namprd12.prod.outlook.com
- (2603:10b6:806:560::13)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:To:Cc:From:Subject:Content-Type:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
+ t=1797871140; bh=YVvMcZxf3DnJlvDO8Osnl7kOJK61020aWSQh3Pgx6Gg=;
+ h=Date:To:Cc:From:Subject:Content-Type:References:From:Subject:Reply-To:Content-Type;
+ b=f6SUGup/lSV/znqn8SEwITvmVnO+C8JL3xi36zXdTfdFgBNdI33+8jZX+9t+pUfDTPA/6u+Zboz
+ uFDISvel7BQmIYxj6mllkhkUVOS2w4+ww6bCkWqkHpRqXtP3RPD7AKUjTxtthu4ug7BLdW7C6um+8
+ +81Gz0X6SIA7e2UrKmUVqjJx7t40xhz8IvcqIWb3t1ZPulhubBTjl2iVHREq0DteH1ypylQzcZ7yH
+ qyOzUyJ2VApST9KReHWLfkzhqwdWkR8xKhw0uXqIxYCbxtC+9hyaBy78BEDw5HhaZdudAGZRxvr1N
+ QpZxGsNgzvOHCTbIIUz2Ytxca3jr62W2EyBw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797871140; bh=DvO9ivnpAhiyztCrzPBGrUJmHUhazKVj89ikDtio6j6=;
+ h=X-Sonic-MF:Date:To:From:Subject:From:Subject; b=O3d6NWV1DQhI2Sc0CYPhP+1rcRe
+ wKEwAa835GQ3d/XuBsXP4E0O+DyNWpZXiM3pbJuMmbPjnBuZ6hN/vzHnMM8i+3ZAHhUmrZ0YosaMy
+ WwXDwS/uoEOlJfmgLyu9+Kuo7hY55ih6Gm2YkZhZn7u4jYhr8FXlt47D75pIPmZl74cfi6tV+EOIP
+ 3/Slmu1oRlcG4GQXJnRYbfq6rrpg2/w3vMakBY0bZJBH4RslkyuftN0PZcUqeS9ksLfQ7571OJm64
+ Wp+PsUYz3ZGAVIuMZN96+BwHP3TOMSTuSus/ta7dI98fSTmvdd9kABXJdBy27yb0/miGHR3khD2xo
+ I+lta/A==
+X-YMail-OSG: QhM0g1wVM1nnQYCe6Wmn7x3Vb4uH3LkM3IDSt8CIc_3Md5Fm8nnkXWPdBQxOPHj
+ nGBeX.ZqjEOnZ82yPSTE3WraNS8ELCMjlliIPdiX3zqDazhzrKIb7SDOEe1Q0.YZC4VBZXFPWefG
+ _j85KQaPO7kIpBxmzZUotLBXky.vqApuhfwVnPV.sECnN2MX5CM6.BTGSs_dRMfRc1mTwFJmMTOz
+ uACUStdoeNW6b1fwwWvqqbNwu.BWZ.3OCnPv7PKltrny5lrCwvYRRx39jeNEDUw0_tHo6FXi34m7
+ KAmqzchZw9neOJEDQaHr6QhF3ZQeP_gB9JIjl.kB8fp59ElJuinN2.FiYVFo9iFyX646FcCtZsy_
+ LSn19rwVqoImoZCswk5FVXcuTN45qMsBznqkCmd.rkvgWkEbmvWByUZ4C8wskGBssBAfew1hth88
+ 3lRgYtLtYpCjBXy6EVoFNfq1oT7yzvZqKWxd01jktco0MPRUOoUYv47_B8Sn3NTsnvWJ58QLdZa8
+ ATgXEYDurIPzUdNzM9JC.HjveBPiSSBmVFNLCGQbbw1pAPyHnQMN9onoDzorasY3xAsdu2BKwj6f
+ htQsHiMKwxsJzUTPcTWJqBwDw6bPO1sys_zWtrKwnqw8k4vhY.6a9O4uFq06LIAN6wPQi5xhphha
+ _qB7YeiWH.fVwxRhTxZn2pD9NQB.AD3cl4MHF6OM8_mV9g6EzEnwQSisY2SdrUXtwcRxysoG0Z2K
+ hXuaaiTT6WmkxJ1omtCMZfJGYGOZ8RQR_GPL8GfzKdpN.U37bj.7E96zwearDrpSa5iTdqzQPQK2
+ YPTME9SMSySxcVa.DMOslX9U440VDqKFUpWpfIwuD3zZlK3vq0YJ35BxAknpyxL5NdC3Ed8MWZf4
+ ZEXzzY.y56ccwXVW7Un3cb69V6RT5PXr4kwXovOgSWUv26Ee5XxXhN8kliUgMgsNcY._J9FcxFzl
+ NvauIpIzfsMlUo0hoQdtPGOr8n.ihuRaVHVcGUr.hVvLlZK4xfRTFAmhXOLDz_mby9l0LhY6Nh.t
+ j6LL1scfDOdvkPFc0Rft4oO2_b_jQ.6f6QOIETpA.WBNdZgJwgaXdgMj.BK8MDFtocHU7nRtC.s2
+ j19_GHMv9FeMZ2M82sUIeN0N3Rk7MQXUgTo6S4LJB.8Z2ugsJYCtwLilbGrdGn5KabIyLX3H4GCM
+ gO8334fl5ksjnIFt3InJ_xq8rEPKDEpzzd9zHNXIHfaJOwlXK2Mhnu.9BSYm3w_2nebTqlTHs1VJ
+ kO4NRsBSxuWhICVM3tFgOaIUyXyO139ItIacSc2Gl8S2FwxOjZEJ13QWURSw_f2B5kSXGMfx8gwy
+ 4DQK_Tzq1wKeBa5I7MJqSkQEOFPJ1p_15vvhgDgIor_J_UJxW436C4y2eafh.A6Kcmi7.DTtoKs.
+ P9dexGGfSdsJ0TRrc.14gnvsC6dJBhfpX_CoP8HsTXbcjk2jyfMS6EUMJ9qMONU0rRqVmT2_M23X
+ 091LTMDTvtWiV_XTZ9tLCklVjHEUtePs8DgDscpBAI.UE.foSWdRUsI6iOxOhsKhN5gHhf4NrAUF
+ ypkBZAqsSnLSmXYV8EkksDS1j25PdDyVqTrdYIJp5Nd6rbbqaZma4LjWADI8l6.VJNelXcT12F4o
+ .zb.DerHRxNraOxW3Fd7VDgJJyVC33Vav.V7LoIPQgC5l69UIKWz_pkAsf3DaJ2MPVuA6KMrx1bl
+ e20XWlO2X0HUaArorJYQlTSDnpFrH7odKgjwojxsoKSfPpW7ydlnrUZR.v4xLGBixAD5x4y.ouyX
+ GPv._NPz3Vy9WyaI7jsp2uEW4x36ZFoyQryd2I84hw2ZcFhC9X.58XQ_N0o8cIq_dHja2_VEete4
+ .muqJjdv11VK5DeCJR7H5RQgG8YETJqhKZnl2tsq5gTE4G9Pa_gS1HAOmsdGoaJ7cLPtrhh2geJz
+ kIuN4PqxOpGfmgPu1AlU2InA1zNNwT6EVnPXYqSexl1nEhxim4FChgdarSOvBOYoN5kknMStCXcO
+ MGGSyrx8tKBbBGhiRKHkrx7OuAzbIr0Hd1_EKb6NwRpKBeYu6Nj70DQmyZ8Ajs9C5AuwtdJZ9aBT
+ 0eRUEfYL9inZ8BcPJf9tR1XdXjx4Tpo4xA1Q0_EsQTHJ7MkO4daxb2FIi8ggbSO.s5HR7hnIO8CE
+ muHJLco4n9TacqDvnWGhsh8iU4fQYPCgzwGA_FK1UIktErQa0k5TS4Twudp.7oGyGtJGkUB3Fpgy
+ vDvVc8tana8MyDNaIa9mX.hool5OKfHMPxt5FJ4H2HIfxJzY_Ja.MXutjbmLraVr0ag--
+X-Sonic-MF: <jbeulich@aol.com>
+X-Sonic-ID: 63a43dd1-6c21-4423-9afc-e34f37375490
+Message-ID: <bf69cbf8-6847-49d7-961c-1745a56dfe40@aol.com>
+Date: Mon, 21 Dec 2026 17:38:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|IA0PR12MB8976:EE_
-X-MS-Office365-Filtering-Correlation-Id: fee5e712-cfcd-4c0d-93eb-08df5f7f951f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|261026140227099003|10067099003|261026121527099003|261028144727099003|261021123027099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	nw5Fr1/LxsuVGQN/mMhdYNAeyenniIL7+3exfGT4X/bkGZoe1Y6Eynrfq7DwCY4FhQl47VSh6bTZIHcTCFzZjA4szDtolH3hp1aHQR5RRpsNoeIq3ZzEtcd5U+gbEVXjvTCgvWD8hkhFKCi/NorboaVU7ZMM5WXyz5MvUiA7CHNyJYvrkeOhwynHOVYxfVl6+FiQrf83oUCMIbIiOsuWJfy5AyidOTAx5NaH7cVYwcG7tud096bUDE5ud8NMKDxcf6YsJkuBurTtEb1PzORw4xNN1x1VoT3sCzzDblxLc6XlMJi+PGdh1FznhqTt00zPqig3PoqAjohUR3Pty6BhqoXzQ0JJTn3XxCeeJh1+TGB9XK0Dtkiyud+BwdW8XKIblqLt57uqFn/676+Jw62zBOcUpPiAUbzfo2fbPldKu3FNOMKM3kYCI9+TlgpPEwi45hYbQriJvpUNxmN2y8ynwRnl53G6cysWALGPtV2HZuulZRFAMNIhPSIV1oX72ATz7zL1qJ3E1sK1NOJMCkPP4TCFbbOiuUJMRG6K7s/EFO9VMUeL0beEHaUujfRR3S9e0/zudjIK+Ylj/5A+gig+cZ97ivDDGtVeKOzf9jvdWX8KeZkmUTtLYA0L/6OV1NcJQGIJSjiTXITAM7v1/zT5vvVmh0y3XMfMJwrDRRGiNA8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(261026140227099003)(10067099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Pa9px0mddirz4IQ02hVRXiHOH02+kb3+08XxXM8HeUWyAsRXWsmqcw+h1G7P?=
- =?us-ascii?Q?IcKUJhe2kUp+R15dwzj7LDJGvPBiutfoRvkreqJ8EE7OwW9y2WdyTlzNc/Ks?=
- =?us-ascii?Q?gjiDLw23CEwJm002D/adDcWBrF+q3Rc335Wg7TWI0Ywm9jeqhlBD6wps6yFj?=
- =?us-ascii?Q?VKV8IlJZz01V4a0fslq00Xt2DoJuFNliH3CRvNzSxE5Dxf3+EEon12WnUnc5?=
- =?us-ascii?Q?ZXr88bLpgFzvJo+9hfTPdbB5pSR4cHPDICayEkXXR3UOuilWrRiAFZkQRlQk?=
- =?us-ascii?Q?3MNy+GsyLSHRQS0x0KmVnk3TFcHkhLIkpZCV6ke7srFr0qcNVkSLDOBRQ9le?=
- =?us-ascii?Q?MZ8nlkUd0dcRV0bpLiZxtrVAQJTlCz1tOPFj21nQ7bPvZ8uZlyr/6zV6g4te?=
- =?us-ascii?Q?GyU+IoO74Kcx8XZp+RjnrpxnmUGtmckBDVmlasztNSSa2MsrnoDYKoVqvx4Z?=
- =?us-ascii?Q?r5oc9NeQLVv4DhMwqd0hfAy5BsQ8KBJ8MnLnXvILSYxT4mwlJOcjYvSo2Vs5?=
- =?us-ascii?Q?U0XiVkl9JcIIyM7dLC+21Hu5AldpP2iBqv0wWpFYOceRrZPSI7Ma3vr2M2pj?=
- =?us-ascii?Q?viNNinkJDvFkYXfX7UyoQJ5QpcZFTaX+mbOEFQUtTFU9CozgsbRTIw7x21Nn?=
- =?us-ascii?Q?DriqekMBFrXj5eQkxAa2oC2YAlEAmZ/QlCe9Gi2c+dz39ow9JUT3Iwsim5ow?=
- =?us-ascii?Q?76JYirAD+MVcOZ1/TbC0lYu/CEIus8qJyRZF+IBxGv7Ep3Fy23Jn0W1LOqF8?=
- =?us-ascii?Q?jjUZ5GO8FQLQVP0/GhQ1FhqC/S02hS0U9qQ9G+reG2lrnB9fEfO0Asirodg3?=
- =?us-ascii?Q?gez9r5EuT5xUcOeVLPuz5LpDYnWHPxir5lpn5JdQKFX2acHMeWGppIK3dYBz?=
- =?us-ascii?Q?wmhW3j4NVCKkAoSd6/jZMTsQ1Pk4e8aWFBiw3vyHkjEUr4HzFkS2V+q8EqET?=
- =?us-ascii?Q?V/sYSJzJnmgMZiLB1kHTr6w/Fq4lFssrxftTM2MltCHVJdkb/lxP98I5heMo?=
- =?us-ascii?Q?/L1YlqlXOR2b+ZmlKURCtFHYuZr+J5s4+pSkxke8L3wTMsQgtI3bvGJaVxhR?=
- =?us-ascii?Q?VvkV80do40VB9d9VqFAgTq44V5mdEmLdOgJms48UkYzBRtiXujavUaQsAykn?=
- =?us-ascii?Q?pFm0MzL2KMoLw9sNCYLRvgCbxqiKicsNIIzSTG545BE1tRUnIwUEj85j7Q00?=
- =?us-ascii?Q?wwxADYW8wkd3naoylgRqyUTcOcYVMJy/1AJOdlfF3JuyEF7ssQ/d0FDpf5fI?=
- =?us-ascii?Q?rMa8/KfTe6+esdbpIxMqr4XbP1OLtI74W6PMsSPXNPJtlA++5DU0y9/BsO+q?=
- =?us-ascii?Q?7JT+uP9LX9X5tB6DO7VWUq7wXXVoUatsMtb5niCqrzd4dKrx6FOchoBCHx/i?=
- =?us-ascii?Q?2tiNsOJ7+ZiJhUdztKeQMduokOj/Ix8BbXWQZXqUosS1I/D3SayWSf5QEbOB?=
- =?us-ascii?Q?vBcfZpvphOOUEpLoFAbmyROAWWj12PPtg3KQerrRs+d5fwADrGSBNcd9AB2Y?=
- =?us-ascii?Q?nq3N+3U2Dh7fnk1v8YQaSvesmkiDvWTYSURIgD9KMRmT3YxyHOyI7QqK9RAn?=
- =?us-ascii?Q?w9ranDAWPy8y9wiS+Cv13Axrx8bT1QYMuf4y9zcUiSkr65DURtwxigzjGzd/?=
- =?us-ascii?Q?zdafotD/MWLP7pu6UeJ8BVETJX+5KDoIETl6oxASNfHWvfbIPchO4yyPx2Bx?=
- =?us-ascii?Q?lc+LLxE8DqqZjCsVZz+L8KWy2AuRyTSyqF1QPGs/VVJxx6Pa?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fee5e712-cfcd-4c0d-93eb-08df5f7f951f
-X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 16:29:27.7821
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ApTpMC3XRDPLf/aZLpZOPVvSoBvC7EgVb/t4S/zHG7D0euBKDtpHct0137YfDzbEjKfIP3D9OTpNsDDraC5ZvQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8976
-X-purgate-ID: tlsNG-4011c0/1797870573-5A7DACFC-36C6956A/0/0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+ Teddy Astie <teddy.astie@vates.tech>
+From: Jan Beulich <jbeulich@aol.com>
+Subject: [PATCH] x86emul: restrict 0FAE decoding special case to
+ {,V}{LD,ST}MSCSR
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+References: <bf69cbf8-6847-49d7-961c-1745a56dfe40.ref@aol.com>
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
+X-purgate-ID: tlsNG-d62444/1797871141-4EF405FD-63C8D651/0/0
 X-purgate-type: clean
-X-purgate-size: 968
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-purgate-size: 819
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The checks on the ranges of an example are only done when the example is
-expected to be compressed.  They hold without compression as well: every
-page is compressible then, and a PFN and its PDX are the same.
+While code comments suggest this, not taking embedded (VEX) or
+explicit 66/F3/F2 (legacy) prefixes into account corrupts state for
+WR{F,G}SBASE: REX.W ends up being ignored, when it controls whether a 32-
+or full 64-bit base is written.
 
-Do the checks for every example.
+Fixes: 9a4496a35b20 ("x86emul: support {,V}{LD,ST}MXCSR")
+Reported-by: Roger Pau Monné <roger.pau@amd.com>
+Signed-off-by: Jan Beulich <jan@xenproject.org>
 
-Signed-off-by: Roger Pau Monne <roger.pau@amd.com>
-Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
----
-Changes since v3:
- - New in this version.
-
- tools/tests/pdx/test-pdx.c | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/tools/tests/pdx/test-pdx.c b/tools/tests/pdx/test-pdx.c
-index abd7e043251d..7ba6b0427dcf 100644
---- a/tools/tests/pdx/test-pdx.c
-+++ b/tools/tests/pdx/test-pdx.c
-@@ -252,9 +252,6 @@ int main(int argc, char **argv)
-             continue;
-         }
- 
--        if ( !tests[i].compress )
--            continue;
--
-         for ( j = 0; j < ARRAY_SIZE(tests[i].ranges); j++ )
+--- a/xen/arch/x86/x86_emulate/decode.c
++++ b/xen/arch/x86/x86_emulate/decode.c
+@@ -843,6 +843,8 @@ decode_twobyte(struct x86_emulate_state
+         ctxt->opcode |= MASK_INSR(s->vex.pfx, X86EMUL_OPC_PFX_MASK);
+         /* fall through */
+     case X86EMUL_OPC_VEX(0, 0xae):
++        if ( s->vex.pfx )
++            break;
+         switch ( s->modrm_reg & 7 )
          {
-             unsigned long start = tests[i].ranges[j].start;
--- 
-2.47.3
-
+         case 2: /* {,v}ldmxcsr */
 
