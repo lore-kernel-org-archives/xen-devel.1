@@ -2,50 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD107606A31A
-	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:07:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A057606A31A
+	for <xen-devel@archiver.kernel.org>; Mon, 21 Dec 2026 11:16:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=fMiWlno2
-Received: from list by lists.xenproject.org with outflank-mailman.1543827.1719111 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ErFbbUWV
+Received: from list by lists.xenproject.org with outflank-mailman.1543838.1719119 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbEf-0004GT-8g; Mon, 21 Dec 2026 11:07:21 +0000
+	id 1xfbMu-00062V-0l; Mon, 21 Dec 2026 11:15:52 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1543827.1719111; Mon, 21 Dec 2026 11:07:21 +0000
+Received: by outflank-mailman (output) from mailman id 1543838.1719119; Mon, 21 Dec 2026 11:15:51 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfbEf-0004GM-5U; Mon, 21 Dec 2026 11:07:21 +0000
-Received: by outflank-mailman (input) for mailman id 1543827;
- Mon, 21 Dec 2026 11:07:19 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a29848c22b0004c70@swg.vates.tech>)
- id 1xfbEd-0004GG-8d
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:07:19 +0000
+	id 1xfbMt-00062O-UC; Mon, 21 Dec 2026 11:15:51 +0000
+Received: by outflank-mailman (input) for mailman id 1543838;
+ Mon, 21 Dec 2026 11:15:50 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <Roger.Pau@amd.com>) id 1xfbMr-00062I-Rp
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 11:15:50 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfbEc-0006p0-I4
- for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:07:18 +0100
-Received: from [10.42.69.12] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a29848c22b0004c70@swg.vates.tech>)
- id 6b290861-2eae-0a2a0a5409dd-0a2a450cc55c-16
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:07:18 +0100
-Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a29848c22b0004c70@swg.vates.tech>)
- id 6b290866-f479-0a2a450c0019-b9ff1c228f53-3
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:07:18 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a29848c22b0004c70.001 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 21 Dec 2026 11:07:14 +0000
-Received: from [192.168.1.41] (lfbn-idf1-1-1082-132.w82-125.abo.wanadoo.fr
- [82.125.185.132])
- (Authenticated sender: emmanuel.varagnat@vates.tech)
- by mail2.vates.fr (Postfix) with ESMTPSA id 28279920197
- for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 11:07:14 +0000 (UTC)
+ id 1xfbMq-003JE8-Vz
+ for xen-devel@lists.xenproject.org; Mon, 21 Dec 2026 12:15:49 +0100
+Received: from [10.42.69.2] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <Roger.Pau@amd.com>)
+ id 6b290a5d-2eae-0a2a0a5409dd-0a2a4502c3a0-38
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:15:48 +0100
+Received: from [40.107.201.67]
+ (helo=CH4PR04CU002.outbound.protection.outlook.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Roger.Pau@amd.com>)
+ id 6b290a63-4900-0a2a45020019-286bc94395f1-3
+ for <xen-devel@lists.xenproject.org>; Mon, 21 Dec 2026 12:15:48 +0100
+Received: from SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13) by MN0PR12MB5882.namprd12.prod.outlook.com
+ (2603:10b6:208:37a::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
+ 2026 11:15:44 +0000
+Received: from SAWPR12MB999315.namprd12.prod.outlook.com
+ ([fe80::5382:815f:5b37:73b9]) by SAWPR12MB999315.namprd12.prod.outlook.com
+ ([fe80::5382:815f:5b37:73b9%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 11:15:44 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,116 +52,153 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:MIME-Version:Content-Type:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=qYpidXLmlQtCFVBJJOIfOuz0jyi7lHiXjNoHhcROf44=;
- h=from:subject:date:message-id:to:mime-version:content-type:in-reply-to:references:feedback-id;
- b=fMiWlno2LgLo+k6DLFs4vJSwBe2r+8sezBbJYBfSyfjCkbhMBEaQbtI9IVV4pTV1e0A/XPWyo
- g/kF1xIv9JLbYcvLmjuXzH8RTPdU/9mfoK5pE+nUIArYUDIUSzJ8/TLh/yMUoKjN2CW9MLsIWZQ
- POcqlhLOVy3hWeGdwpFHrM9vAW4a95vKUvzAGY3NDX62trFl6VghlgTQI1wXNfL44VW8CsEKbQ9
- 0CRITKO5AJbkEtb4brCrJS3uZsx8n5jSjZgb/1cezZTI33uWJ7e5+4CKrjvi4l5P4v4La2qQ5Tn
- TO0lWu/WX75z7E3yLduQbvkXpU7Qrb+VbKUO13Az3PUQ==
-X-Zone-Loop: 950609df31e34389a67261791f076119226cf7f8ca53
-x-campaign-type: default
-x-transaction-id: 12d4d7c4-0db2-413d-8483-f4c39f7a3d55
-x-swg-uid: 01-e0cd4222-bf4e-4967-8121-bf68db83d305
-X-Mailer: Sweego
-Message-ID:
- <1797851234.8631fc262581453bbf619ec5b2062170.1a29848c22b0004c70@vates.tech>
-x-swg-bid: 1797851234.8631fc262581453bbf619ec5b2062170.1a29848c22b0004c70
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Mon, 21 Dec 2026 12:07:14 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RjjEey0TyLGpJspgdLpzO3OmE851luhkNTBsQj+M66/EaAQldeQgi9VAlCpkhIOwgnHpfaE2fLabrv/gn7iZyD1pQx17kafcVRxVWPyhau+Rl8xXiEr/OkcU6ywW8kDvTrKGQdfHUfuRiSwcmVOzGgMc9TlA2P+A4g5Pftm+4lytGx8u4BhLpaJtb2Y7L3skBzZomTrW1yH9XoTvftjuG3nLBZSkuUoL6l8V2QJv1oKTa2FpbvVfZil772nDL3KX/5UJQz5ypubz2xGuPWpUMeUPgu2J/1cXpmwp+aWD2/gCJYOfMHtMCfhYN6fMXTXO34LDFZooCAG/fKSLTByQfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=U1wcV1Pyf0ROItDkjPG3movBI/7REwhZjUQkcqJSXJI=;
+ b=gb3BMyAuoO4OoKZ/WVUpvm30mnwOcoUpfBYobo/pQBhquY8Ml2felgp6fiTPmXZbHgmgU7pqD6A2kZx0L+9eMIqe3gvO/ebeY/eCztOGj+AflTb7IdP5TvJoqTgbmgd6/qqdAkc3abde29ReVR4gOUjrqVYEKYO3iSXpR44mzNNNHNtpNii/jGTcO++2HVpCfYACvBfRQgwIN21O/dNA/vdjGSmwMMzm/yUN4xTuEidAj1skTznoD9Thfm63ctgRqVjwMQ8SWVZhIVQNghPawIhlaZer+3QnvgW1Q7e+Gp03X2G4Zco1MUigVnSYtmrVeNEsYjxzQybc2zECjnuYTg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=U1wcV1Pyf0ROItDkjPG3movBI/7REwhZjUQkcqJSXJI=;
+ b=ErFbbUWVcw9ELmyKs0aAslcsT08rqkTVjb+wMy18SWJtAC40Y2Vh1C3pTfJjnZbVAboxtWhcVD9Axvoopw05BDOscIveNzdOn3UOdxbuW1tBX13KCXV+71/3Recf4PImrU6VzhHl9ggJKqHVonTffWxpjscL8hXO/env3alHUkw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Date: Mon, 21 Dec 2026 12:15:42 +0100
+From: Roger Pau =?utf-8?B?TW9ubsOp?= <roger.pau@amd.com>
+To: Jan Beulich <jbeulich@aol.com>
+Cc: alejandro.garciavallejo@amd.com,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	xen-devel@lists.xenproject.org
+Subject: Re: [PATCH v3 1/3] xen/rcu: introduce the concept of RCU epoch
+Message-ID: <aykKXhjL5TLMCH6p@Mac.lan>
+References: <cover.1797620983.git.roger.pau@amd.com>
+ <f7a050b98cc52699b77d3c4a89fd7f8ecc85c4a6.1797620983.git.roger.pau@amd.com>
+ <392db27e-c24f-4717-a1c1-f4593eaabfbf@aol.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <392db27e-c24f-4717-a1c1-f4593eaabfbf@aol.com>
+X-ClientProxiedBy: MA3P292CA0005.ESPP292.PROD.OUTLOOK.COM
+ (2603:10a6:250:2c::18) To SAWPR12MB999315.namprd12.prod.outlook.com
+ (2603:10b6:806:560::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] rombios: fix the LBA CHS geometry of large disks
-To: xen-devel@lists.xenproject.org
-References: <1797604580.8631fc262581453bbf619ec5b2062170.1a289951d20000b203@vates.tech>
- <859710e2-2a3b-46dc-8b2a-a1c58d965e30@citrix.com>
-Content-Language: en-US, fr
-From: Emmanuel Varagnat <emmanuel.varagnat@vates.tech>
-In-Reply-To: <859710e2-2a3b-46dc-8b2a-a1c58d965e30@citrix.com>
-X-BM-Disclaimer: Yes
-Content-Type: multipart/alternative; boundary="-=Part.58.5be5572160733f06.1a29848bfac.ed18ec3909056cd6=-"
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1797851234220
-X-purgate-ID: tlsNG-d25034/1797851238-50F3BA5B-BFE31844/0/0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SAWPR12MB999315:EE_|MN0PR12MB5882:EE_
+X-MS-Office365-Filtering-Correlation-Id: b7eb8209-7b08-4169-c776-08df5f53c1aa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|18002099003|22082099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	hKbXxVLhajiVqHT/O7h8N8Jb8Za1ELwIgmkpdPRXGP7/2Hf7YOeaXaYWVTULMx/ckrkPTLVNk3i/jYoUz1r1RhVkiHZvh4vkGFPRAoDIjMvJq5bfXP1fxa0sWWXMLGBgiHfJ5wR+Z6EVhfMP+4eGnIUghk3BIrKtLO7GssOWz9H6MaFSCWk1GfqZ0HPsukT3vNNlXo6BjgIz5sjq/0wBcHijQjxsy48Y/r43nvMo/R6VCnBTEJ0ZYTeh1Nl1/RrHw0KRx82PpcUwxNlkKrOgDUJaPdAFu6WJG/eL7c4E3cYeEMZdCiHG221om3coCyzeoCu2MmaAQ98ssHegtBXjS+S6OxgAba97AjBowJWOOdcP3v2J3AFDECggKnRGEswD/yLJnNXcJXlUGtFTVojN8d5TypStCKZeBsPJXMS05WbdKoaxIh/VxENYMqegyl+X6qu9FkjDj1+tQxUWkRPUMALQ1lmPT9iD6WQo/Hph3HN0JVIv5rfu3jccnAi1SSNpXXK4GHdh4V8DTzDvLJPMSo0ZNYD3pXHljLTKwHqROounp2a7BsS32lYrI3ycd1E+sMqfesBmvl8JAEQ6pEzIMTmB4oIKLOh1aVaqsPTDm2NYZ0Ty92n2RtZ+97QjIEIRiQbvaB6YOow77j2BBnIUDoPRHu2dtS3CUK2UVoQDWXY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR12MB999315.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TVdFZnYvS05ycTl5YzYvTVNYWkVXNmxDYllqbkliYTEySkRLY2lWOWhIMnNL?=
+ =?utf-8?B?RUpSb3NFZE5nU1B5Q013Y2o1RSt2QTVwcEpRR2VRYTNVakMydW9MV1Qrd1BX?=
+ =?utf-8?B?L0VXQmdzUGxHbTJPZ0JvUDBOeGVYUXJoZjNseXZPeGVoUE1aQXFMM0FRNnh6?=
+ =?utf-8?B?RlFFcklXb0VRTWVNaDR5YlFyZWRzM3NtOWdYSU5YK3lZOERVY3MyUWxMMkU3?=
+ =?utf-8?B?ckJHdG42MFBobHJodGd1b1oyWUF4S0hrUlFmYjdVNHAxQ09rYmN6b3FqblNh?=
+ =?utf-8?B?SUFIbXI0MU9QQWcvM2JBNElCKzZZZnFPWVl4Q1lGMjZmOWNtNTZSR01uS2RQ?=
+ =?utf-8?B?MHo5YkZESkVsYVlOVXFDcHNONGhGeEl5bWN0Y2tYVUp0YjVmcXl1Yyt3S3ZY?=
+ =?utf-8?B?aVFLdFVIa0UwOUpuNGcydytOLy85Um5XWWUvNVFPVjBQd0FRUnRYYS91RlhL?=
+ =?utf-8?B?c0g4Q1pXK2J6QmJocHFhU2FOVnhqR2YyY2ZxOU1DQ2pqWTZCeXRSQTZLcmNo?=
+ =?utf-8?B?VzlIYi9FZ0VOK0tNWml2Unl2UzduNGlnOGRFMFJYMkpyaUV3ZkdKWjNJUnBz?=
+ =?utf-8?B?eXppSUFOR0JnYTVsV2d1T0ZadWpZbjV2Ky8wSENwM05mZk43ejBBOTJiRUVm?=
+ =?utf-8?B?YmxEc3ZJK1E0RnFDVExaOERFUWZ3aTJGSmY2RGoweDBTcXRtTUZlQTFvRGNq?=
+ =?utf-8?B?WnlRZWIxVDFWWVdhbXNqVjFMWWdyaDJSaVc5VS9VYlNmNENOQ1BJcHlWR1NW?=
+ =?utf-8?B?bllkV0ZWbGg0Wk11eUw5dkp6NjE0UXRZaWlmNFhMYXpWcnd2SHorZll0WnpK?=
+ =?utf-8?B?ZnZuWXpTRytPWmRQMVpLTmIwRnkya0lqVXZ1SkpWNHNwQXM4eXY5WmVtU2VR?=
+ =?utf-8?B?a0FQWE9CMm9pNi9CYUNHMHlxd0Z6MzkxcDh6UjlPL3Y0akllcCtkYkhuSGdX?=
+ =?utf-8?B?NVF3eFZvUXB2VnpuaUVoQmx6akY3aUJoWjlVOXBwSW5HK2UwNHNqV25WNTE2?=
+ =?utf-8?B?dzhCZUFPZGlzakdXNHVGOW5iVDJIeVpzQ0ttNHZaZG42UDNIRDRBM3UxcEF2?=
+ =?utf-8?B?SGlERUgxUktKeG1JZWZwSy9HdFJIcnBjdGZhN2x2VlJJWnArVlhGME10QlNk?=
+ =?utf-8?B?ZFVtQ3FTTmFnNmc5cko3eElCRGtSelpadGU3ZjF2eHZadll3Q20wN1lxMXBo?=
+ =?utf-8?B?bCs1QVBqUFZ0OFFrOWFnbDJDZEFXMHFQWnJKaWcrVWV0ZHJOSUZSOGFHci9Q?=
+ =?utf-8?B?dm5Mb2tna2NpaDVZR2hvMGJOTmJ0YmtveXM4VjV3d0ZDKzd6ZDJ1RllrZExW?=
+ =?utf-8?B?dmJNalYycEJoOUt2Rm5IOGU5ZkJhSkZBWnBMbkFxMVkvY1VBdk1FZDVLM3N5?=
+ =?utf-8?B?QUs1VFQrcjlpTzdVR1R2cWowZG1NdUd0WnRGVjJEdEZiK1Z3UWp4V1pYV2hn?=
+ =?utf-8?B?eWZudlZzcVhPSlBmamZ5ZjNQMytDbFdKbDlwVEJKTkExRXJrVGx3QVNRR3hr?=
+ =?utf-8?B?cmF3Rk9BYS95M3Bwa3NPWVRVaVlLcnBoMFM3Z0JscWw4RVBsekE2NWRXd1A2?=
+ =?utf-8?B?SnIybG02Z2crdVpSRXBzeHkwbGFBRHFHcGpNWWVOc3hZYTY2bU9LQUh4MHIy?=
+ =?utf-8?B?OXVPNlZYVXZGdW91ejkyUTJFVHcyb1g2cUoxdnVNL09rUWdZSGRoQ3ZwamRO?=
+ =?utf-8?B?ZDhHSVRXclhYVHZCSzBLeklURCt3OWI5M1Rid084WWd0ZjhKWVNzYmJldTVu?=
+ =?utf-8?B?d3lXTkQvdkU0K2RjT21rTzZqUDk0bXgzcFNmSW50WmMyTUxqTk8rTTBBOVdi?=
+ =?utf-8?B?WjkzR3NCZCtjSGV1STVKNVU1bkc2S3FwSk1DK3lMekpKaWtHYkpDWTRZNGRN?=
+ =?utf-8?B?WDIvWEl3U0NpdmpXRUs5bkk0dzZGcWIxbjh5bUhPemVET1lJRkQ3dm1VR2lw?=
+ =?utf-8?B?TjJkdzgrWDNxNFpFWXJ4SktqVlRmOUxrVnVvemVyNGVtOG5nMFJQU2tyaEQ4?=
+ =?utf-8?B?Mnp4Rzc0eVM3KzFTQjdrV05HRDVGN3p3dkcrL2VCT2tYaVpJY3VwZjZ6WG5o?=
+ =?utf-8?B?K0I5aDQyUkNqdVVUQ1pQSUZmaERBZ081K0hyN0creTV3NDdaQVFxeTJneWkr?=
+ =?utf-8?B?S2pmbkZwTXBJUldoT1ZEM2tocGxMSG9GQXR5NlNRbGpLSlc5aTR5ejJxNW1N?=
+ =?utf-8?B?Q1M5Qlg0Y1hvbFgzYmowZHY0TW1seG14cWlrMHZhRkdMOFZQMjlCdDhQYlIy?=
+ =?utf-8?B?RUFzVTVrWlBqem5ReHIvTnR0MUFmWjhqaUd2RWwxSWlIN2JXNFhZVjZzNkw2?=
+ =?utf-8?Q?93K0xnD3s+QCO68nJ2?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7eb8209-7b08-4169-c776-08df5f53c1aa
+X-MS-Exchange-CrossTenant-AuthSource: SAWPR12MB999315.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:15:44.7643
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: N+gRdd+D1BLMc8xPV3qQwBOQHfUpaVv39EcpisA++ysLSllQlU7ZNSRlQsQM6hLyLfkHOfpvWLzHPAWYcPucvg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5882
+X-purgate-ID: tlsNG-720697/1797851748-F33936C6-0230DDCF/0/0
 X-purgate-type: clean
-X-purgate-size: 2602
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_MUA_MOZILLA,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 1906
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
----=Part.58.5be5572160733f06.1a29848bfac.ed18ec3909056cd6=-
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, Dec 21, 2026 at 11:28:46AM +0100, Jan Beulich wrote:
+> On 18.12.2026 21:31, Roger Pau Monne wrote:
+> > An RCU epoch signals the lifetime of RCU references.  Each CPU records the
+> > epoch in force when it enters an RCU critical section.  When a callback is
+> > queued the current epoch is stored in the callback and the global epoch is
+> > then bumped, as a way to know when all CPUs have moved past a specific
+> > epoch.  At that point there can be no remaining references to objects
+> > fetched during the callback's epoch.
+> > 
+> > The compiler barrier is switched to a full memory barrier, as future uses
+> > of rcu_lock_cnt must ensure the count is increased before taking a
+> > reference to any RCU protected object.
+> > 
+> > Access rcu_lock_cnt, rcu_lock_epoch and rcu_epoch through ACCESS_ONCE()
+> > to stop the compiler shattering the loads and stores.
+> 
+> Didn't we say several times though that such shattering is guaranteed to
+> not happen with the compilers we use, even if this isn't clearly written
+> down anywhere?
 
-Le 18/12/2026 =C3=A0 17:22, Andrew Cooper a =C3=A9crit=C2=A0:
-> On 18/12/2026 2:36 pm, Emmanuel Varagnat wrote:
->> An HVM guest booting with ROMBIOS from a disk of exactly 2 TiB
->> (2^32 =3D 4294967296 sectors of 512 bytes) fails with:
->>
->>      Boot from Hard Disk failed: could not read the boot disk
->>
->> The same disk with one sector less (2^32 - 1 sectors) boots=2E
->>
->> With LBA translation, ata_detect() computes the logical CHS geometry of
->> an ATA disk in two steps that can both give 0 cylinders=2E A disk canno=
-t
->> have 0 cylinders: int13_harddisk() checks every CHS address against the
->> logical geometry, and rejects all of them as "parameters out of range",
->> before any ATA command:
->>
->> - the sector count of an LBA48 disk is a 48-bit value (IDENTIFY words
->>    100-103), but the geometry is computed from its low 32 bits only=2E
->>    A disk of exactly 2^32 sectors gets the geometry of 0 sectors, LCHS
->>    0/16/63=2E With DEBUG_ROMBIOS:
->>
->>      ata0-0: PCHS=3D16383/16/63 translation=3Dlba LCHS=3D0/16/63
->>      int13_harddisk: function 02, parameters out of range 0000/0000/000=
-1!
->>
->> - the cylinder count is computed in a 16-bit variable=2E A disk of
->>    65536 x 255 x 63 =3D 1052835840 sectors (502 GiB), or a multiple of =
-it,
->>    also gets 0 cylinders and fails to boot the same way=2E
->>
->> The Bochs BIOS, where this code comes from, still has the bug=2E SeaBIO=
-S,
->> which started from the Bochs BIOS, fixed it in commit 1bb3b5c2
->> ("Add full support for drives with more that 2<<32 sectors")=2E Take th=
-e
->> same approach: give a disk of more than 63 x 255 x 1024 sectors the
->> biggest geometry, LCHS 1024/255/63, before the computation=2E
->>
->> Signed-off-by: Emmanuel Varagnat <emmanuel=2Evaragnat@vates=2Etech>
->=20
-> Acked-by: Andrew Cooper <andrew=2Ecooper3@citrix=2Ecom>
->=20
-> I'm surprised that we never encountered this in testing=2E
+I think we do, but I couldn't find any reference.  I also recalled
+that at some point we said ACCESS_ONCE() was assumed to provide such
+non-shattered access guarantees.  I'm happy to switch to plain
+accesses plus barriers for ordering when needed.  I just want to
+avoid this becoming another discussion about ACCESS_ONCE() vs
+{read,write}_atomic() vs plain accesses.
 
-That surprised me too=2E That came with QCOW2 and support for bigger VDI=
-=2E
-Only tests with raw VDI could have caught that if I understand it well=2E
+> (As long as the datum is no wider than a machine word and
+> properly aligned, that is.) As I think I indicated earlier, especially
+> ACCESS_ONCE() in read-modify-write operations look suspicious to me, at
+> least at the first and second glance.
 
-I don't know the process for that, but we would like it to be=20
-back-ported; for Xen 4=2E17 at least=2E
-Teddy might correct me if I'm wrong ;)
+OK, let me switch to plain accesses then and note in the commit
+message that supported compilers guarantee those to be non-shattered.
+There's one barrier() needed then, to guarantee the ordering.
 
-
-
--- 
-Emmanuel Varagnat | Vates Hypervisor & Kernel Developer
-
-XCP-ng & Xen =
-Orchestra - Vates solutions
-
-web: https://vates=2Etech
----=Part.58.5be5572160733f06.1a29848bfac.ed18ec3909056cd6=---
+Thanks, Roger.
 
