@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8939E606A33C
-	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B600606A31A
+	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o2EK4Ctt
-Received: from list by lists.xenproject.org with outflank-mailman.1544987.1720125 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C3WuIE11
+Received: from list by lists.xenproject.org with outflank-mailman.1545012.1720132 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfy5S-0000iw-5E; Tue, 22 Dec 2026 11:31:22 +0000
+	id 1xfySu-00040L-48; Tue, 22 Dec 2026 11:55:36 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544987.1720125; Tue, 22 Dec 2026 11:31:22 +0000
+Received: by outflank-mailman (output) from mailman id 1545012.1720132; Tue, 22 Dec 2026 11:55:36 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfy5S-0000io-1U; Tue, 22 Dec 2026 11:31:22 +0000
-Received: by outflank-mailman (input) for mailman id 1544987;
- Tue, 22 Dec 2026 11:31:21 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xfySu-00040E-1S; Tue, 22 Dec 2026 11:55:36 +0000
+Received: by outflank-mailman (input) for mailman id 1545012;
+ Tue, 22 Dec 2026 11:55:34 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xfy5R-0000ii-3B
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 11:31:21 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xfySs-000408-3Y
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 11:55:34 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfy5Q-006xWh-GO
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 12:31:20 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xfySr-007B9q-AI
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 12:55:33 +0100
+Received: from [10.42.69.1] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2a5f86-2eae-0a2a0a5409dd-0a2a4506c854-6
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 12:31:20 +0100
-Received: from [209.85.221.49] (helo=mail-wr1-f49.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2a6518-2eae-0a2a0a5409dd-0a2a4501a91e-16
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 12:55:33 +0100
+Received: from [209.85.128.43] (helo=mail-wm1-f43.google.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2a5f88-195a-0a2a45060019-d155dd31d4c5-3
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 12:31:20 +0100
-Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-4efa36da9ccso412496f8f.0
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 03:31:20 -0800 (PST)
+ id 6b2a6535-5bcc-0a2a45010019-d155802bf16f-3
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 12:55:33 +0100
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bd8d604435so6425595e9.3
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 03:55:33 -0800 (PST)
 Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
  [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f0a61d2a20sm2880850f8f.7.2026.12.22.03.31.18
+ 5b1f17b1804b1-4bdae4f74adsm283717105e9.14.2026.12.22.03.55.31
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 22 Dec 2026 03:31:19 -0800 (PST)
+ Tue, 22 Dec 2026 03:55:32 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,52 +52,53 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797939080; x=1798543880; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1797940533; x=1798545333; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=q8gAceX1Tyq7AhJfJEtbm0WfvdUHcDaxL9EcTKVX2ck=;
-        b=o2EK4Ctt/uHURQwODQAVvcxv3DFpDFgVaKA4YMsy9ntoOem1b+gwJiBbZjuj4wGVOb
-         5m1s7KFAMZsb48/MdllanBdxIxycNTXvNqdRG62MRDS5fnBQO/3RzXj8BlDkzl8wuCdL
-         A+f5/raiBooPUi9UxPfrzKCcEDMSjYG38PJgBE3vkGaAjmi6Mu87ef3ksFEzCyfwIr41
-         EyOhSuwoVcj/elAL2qwB/kpurCux9ykhE3Ukf08sZ3JLwRdUfjKDMxuH0ScqzL8aOyEK
-         e5NX2TUlg7xrDTbNl5c/dm0d6BIvJcbMEV4TTL+RBhcNBJwrQlRj0yJtZqwxgdKXLsuz
-         MbUQ==
+        bh=LJ5Lx3mnqe8Gd7qm3yEsWOYC2Ns/LhD9Bzq/ZM/qZl8=;
+        b=C3WuIE11oLUbjOFGCROtLcrmwQHKtQ/dD4Gx/n7lv926JM4yPTmH6fE23JsjIyNUnJ
+         auslLjXwvToSmqerxQQx7mG2dhSzhz+xlKZlSDDpVZCQO6nf3rNn+FhhhRzUGcrdXHHA
+         jTzyFxG0tE+4Xa0B015SIbSnJ/QA+6cAKtHqDlJPz74QMgQGDTSgpt4CZNiHCXX0Pa4b
+         eaq7lJtyLlC6uuJgXHcD5nFaYHIP1Qi8IqxxjjnOXPJSItyiot9StGjN/QlVzFqSE+/J
+         syvhcTMGAiYIsIVSsi5xHNzyI5XcuK6B3V7wAkbvIzxU3K2KlBHwRQN2U+WkoYL/wH2h
+         5rKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797939080; x=1798543880;
+        d=1e100.net; s=20260707; t=1797940533; x=1798545333;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q8gAceX1Tyq7AhJfJEtbm0WfvdUHcDaxL9EcTKVX2ck=;
-        b=ruLypr3qdci8wFkelljFmRZeBzOikxgOyDkfYoDq0HOvQZkGcjSgsrERkCb8HJVp85
-         /kyEmO9rIZxHAo2aeQue10YVF3IspbS8ZC/dQ7hwEY2CdjVCkoLS5n/cIIALuTNNxfPG
-         4TLtVqvXkxRY3rEzIhVd8v7kehW1lRxxPC5yje2hTEJ15iA2bMr+zKweu2aEYwESjdiy
-         ALcvMQ9oEHKcdQH4PFPEDgRwOlmMQms+o7Ks+awfcc6VCoQXcgCDD3ZTEmPGrHI9vQVl
-         rDA2p05jhVPAqif6FutosmA5uJD7CRAb4etgPqaDHE+qTioF6unnjwlZwwyNKcmj8R0l
-         dTsw==
-X-Forwarded-Encrypted: i=1; AL+hErHaKgH5MonD5M8IGShT0aV/N7JUZccXUHZCMsT2W8lxdj8CUwAQ5pkSI8dc7OzDoRMcvYbz6mHHOrs=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uFz6zpiFLofco5K0hGPRrnArOH3+hGj+gNRs4X7tKGax4iPUG/2
-	RnIJYalfFsi3RzY2wH3Tx6xbnH5hq2XjfDyaPyzTENv/zdo3EaiEYyBf
-X-Gm-Gg: AZFdTZdwiwWTmSr3pRbyj6U/aR/YqZqj7xwqIDVl+urxFuLvA0Etj2meGG5/JkeSVf/
-	O6w5NRrHUusUK33JIpkoXZLQyDe0soN8eDgBqULUhKq4gMxg0V+LVpHsFs+MmqOrJ25T9P0E5Ei
-	c9PUuqNp//3SECB+ZAN8lOh7J6nlRY2Dc7yhTwwoyCzEGfA+ZRB7VUihv9uRURjY2hRExo81VZE
-	b7VYP2JDHlPgREZ53NAcFgdNVzSUzGxTHGKdOw3fXr1IYvIWTnEm+Uyuj50n/1T5h+bgOnjDiXj
-	dMpLrPE/URt0ikqThtD95CfCVakOGb+VzxYLccsqLuEcFY+XKMicJrmKxkDJ05GOf6jSiQXr05D
-	owYn8V/o9skaRvzQZyyrZUjXFli+tpUtmzpipiwd4QMGEYwokQ9VA+Hwc2QxG/Ar/SNGU+kyEaO
-	kaH3j2ZUNsT7wwK/fnrhSvSDCSvzeU1SVJinmdNBGlXLIFOQfADuNs9LvIsh2T+Z14fXR9YodZF
-	uPxFUikC+9UBmQmtge7Kl+gNjT7qOiOk8BvqyRs6YTrr3eZ6bmU7nX8TkWRuoZytIkfN37qcA8f
-	LUFHTWOYlTL/xyb5XbJgDnHb4fjq7JSR1lkF2d+RN7Z9CV2A11hCHxCyxLn6JoNF74T1AXJNCyK
-	Oe8jdFlP5JOJemjltwWgK2Eo=
-X-Received: by 2002:a05:6000:41de:b0:4a8:a1fe:ea94 with SMTP id ffacd0b85a97d-4effb7b554dmr3778236f8f.3.1797939079554;
-        Tue, 22 Dec 2026 03:31:19 -0800 (PST)
-Message-ID: <6a0fca8b-652a-4756-aae1-a8835eef5a6e@gmail.com>
-Date: Tue, 22 Dec 2026 12:31:17 +0100
+        bh=LJ5Lx3mnqe8Gd7qm3yEsWOYC2Ns/LhD9Bzq/ZM/qZl8=;
+        b=WSdA6igE3+e+8Ixh76O9lWHYnpPHXt+QpP2ftxtJbpdkSyWSom97Ay6fAR1zK7rbvR
+         ofgwumUfzsXu+DErO+juO7z5+RRspuURVFl5kRgMEca94gtdn0lcrKfQobv7Hk2DmVO1
+         hPFl2SFHAJuv1o+lSrrKxM7F1B06qRUNG/w0vfZ4/MTMQtmnxx8a/hzFUVWDLp5YfYCd
+         FepgozvKjXxHCxZHAlH4KQm/gFSP7cKVUbC545z/xyBDUNspMnz4ik6Sdx9qNiuPOwvY
+         uhmp1SlccymPwNnoHELMwC6oYpSj1+tzzAL/09IqV7N1CMesZxEVPph9oTgKTxKKzQJp
+         Ti+A==
+X-Forwarded-Encrypted: i=1; AL+hErHbSTfTKqskAbKS90q9hrNQGnd27eR8fT+KIjaOH9u7+VCZ1GrOH01UCXelvCtCHm47bPSzYpEqOhk=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uHXABzkXzNGxfcpnbGydaFUtVxyycVDgjSBw3X4FFnkC8ucUTe0
+	8b39HFoGh6e5ba6lRbZK6qHQfyBhrB9+ROakPxJlQ5ADeLiF7LB2z8vs
+X-Gm-Gg: AZFdTZfnhmAaxKBsmcAcqqSxnPnNrLuRjdHzTnKt0PwAOvLs1Tqgqs9W2Fhs/A7qfRh
+	2JkueH1lFTsHt2S9WBOoXm8fJ/zXAVyPEprSdhAUqLH5m4FFaR7nMzbleQgRqUOcHkSlH6C18ze
+	zR2FWW7cIyz0PE2IZF12CFYzD5hgjOTEgK6rMy2gpc++ol0XzTw2pzF5q7Q7O53qAICgatlPQ83
+	D3xii+VlPzE1+hguY6zFAyVS9j17nvmceDa4GQGbTiqydKL++gfOmct2Z25b9IdLU4i+gVNSxvU
+	L997AH+rbAwx3HfXzfvQvTdLV5Ahr7iEyotDDF8lASGLmHyKJ2DD23vgCQmd5Sf69rjtXjBuxX5
+	QDznXv6V+8eIczjd4xPws8NA1FPu+AdlzOCqgUnSkp3Jr1cYGl95RS6zC8zD01XrnY6k+2CwDOq
+	Gb9evDMD4qDmaSUZ8Usu7Wv0DVIeMLDbPoT8mDLXXVIX4nDVdfELgXkxDoWYSwe5HjrnkIpBIOl
+	GpxonD6mq8YloE5veH8T6fHufFoNHV3eV1IOH3SDOy+TtHwmx8Tkyoy86f4pGSH75mJ+wkGrXCg
+	0AHkiPpPWPsurEuGnEJjZjKhTvkc6/KxGgq1GYwHW0ZRgSo0V2f88rwgMPPoUsF6w2V2OujI/b1
+	gOXCL3DasqzPwAc4gx3iSebw=
+X-Received: by 2002:a05:600c:3ba7:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdcf8b92e8mr35150895e9.10.1797940532675;
+        Tue, 22 Dec 2026 03:55:32 -0800 (PST)
+Message-ID: <db3b934b-65a3-4ff8-896c-e5dcbadfc43d@gmail.com>
+Date: Tue, 22 Dec 2026 12:55:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 19/42] xen/riscv: add guest memory read helper
+Subject: Re: [PATCH v4 20/42] xen/riscv: add helpers for decoding a trapped
+ load or store
 To: Jan Beulich <jbeulich@aol.com>
 Cc: Romain Caritey <Romain.Caritey@microchip.com>,
  Alistair Francis <alistair.francis@wdc.com>,
@@ -109,16 +110,16 @@ Cc: Romain Caritey <Romain.Caritey@microchip.com>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
  Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
 References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <3fceebfe7b50e267c57d8c2af9fe75e9e9ef3146.1794562488.git.oleksii.kurochko@gmail.com>
- <35e50354-3e2c-482e-9e46-4cc81b462e20@aol.com>
+ <6cf77156985468c82e060c0788be83da2e24714f.1794562488.git.oleksii.kurochko@gmail.com>
+ <870f8f25-f2fa-4101-812a-f3d7c35a0fa1@aol.com>
 Content-Language: en-US
 From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <35e50354-3e2c-482e-9e46-4cc81b462e20@aol.com>
+In-Reply-To: <870f8f25-f2fa-4101-812a-f3d7c35a0fa1@aol.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-16d1c6/1797939080-F440377B-44D1BDE3/0/0
+X-purgate-ID: tlsNG-d62444/1797940533-BCCE35FD-F2D65072/0/0
 X-purgate-type: clean
-X-purgate-size: 6365
+X-purgate-size: 7275
 X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
@@ -129,172 +130,182 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 12/21/26 11:19 AM, Jan Beulich wrote:
+On 12/21/26 11:39 AM, Jan Beulich wrote:
 > On 13.11.2026 16:48, Oleksii Kurochko wrote:
->> @@ -114,3 +115,70 @@ unsigned long copy_to_guest_phys(struct domain *d, paddr_t gpa, void *buf,
->>       return copy_guest(buf, gpa, len, GPA_INFO(d),
->>                         COPY_to_guest | COPY_gpa);
->>   }
+>> --- a/xen/arch/riscv/emulate.c
+>> +++ b/xen/arch/riscv/emulate.c
+>> @@ -13,9 +13,40 @@
+>>   #include <asm/csr.h>
+>>   #include <asm/current.h>
+>>   #include <asm/emulate.h>
+>> +#include <asm/guest_access.h>
+>> +#include <asm/processor.h>
+>> +#include <asm/regs.h>
+>>   #include <asm/riscv_encoding.h>
+>>   #include <asm/traps.h>
+>>   
+>> +/*
+>> + * Determine the trapped load or store instruction which caused a guest MMIO
+>> + * trap.
+>> + */
+>> +struct decoded_insn {
+>> +    /*
+>> +     * The trapped instruction: as read from guest memory, or the 32-bit
+>> +     * equivalent the hardware transformed it into (see insn_fetch_faulted()).
+>> +     * None of the extensions exposed to guests has instructions wider than
+>> +     * 32 bits, and insn_fetch_faulted() rejects anything longer.
+>> +     */
+>> +    uint32_t insn;
+>> +    /*
+>> +     * Length in bytes of the trapped instruction in guest memory: 2 or 4.
+>> +     * This need not be the length of the encoding in insn, as a compressed
+>> +     * instruction may have been transformed into its 32-bit equivalent.
+>> +     */
+>> +    uint8_t insn_len;
+>> +    /* Width of the memory access, in bytes. */
+>> +    uint8_t len;
+>> +    /* Number of the register operand: rd for a load, rs2 for a store. */
+>> +    uint8_t reg;
+> 
+> I think the use of fixed-width types is violating ./CODING_STYLE here. It can
+> maybe be justified for "insn" (yet unsigned int would do there, afaict), but
+> the 8-bit fields can surely be bitfields, just like ...
+> 
+>> +    /* The access is a store rather than a load. */
+>> +    bool is_write:1;
+>> +    /* The load zero-extends its result rather than sign-extending it. */
+>> +    bool is_unsigned:1;
+>> +};
+> 
+> ... the booleans are.
+
+Indeed, none of them is a fixed width quantity. I'll use unsigned int
+for insn, and unsigned int bitfields of 3, 4 and 5 bits for insn_len,
+len and reg.
+
+> 
+>> @@ -39,6 +70,65 @@ struct guest_fault {
+>>       paddr_t gpa;
+>>   };
+>>   
+>> +static void advance_pc(struct cpu_user_regs *regs, unsigned int step)
+>> +{
+>> +    regs->sepc += step;
+>> +}
 >> +
->> +unsigned long read_guest(unsigned long guest_addr, bool read_insn,
->> +                         struct trap_info *trap)
+>> +/*
+>> + * The effective XLEN of the guest at the point of the trap: hstatus.VSXL for a
+>> + * trap taken from VS-mode, vsstatus.UXL for one taken from VU-mode.
+>> + *
+>> + * VSXL is consulted whichever mode the trap came from: if VSXL says 32,
+>> + * vsstatus has no UXL field, so VU-mode is 32-bit as well and there is
+>> + * nothing to configure.
+>> + *
+>> + * It is needed to decode a trapped instruction: the encodings which exist only
+>> + * for XLEN=64 must not be recognized for a 32-bit guest. Besides those simply
+>> + * being reserved there, the compressed ones are ambiguous: C.LD and C.FLW
+>> + * share the encoding 0x6000 (mask 0xe003), and likewise C.SD/C.FSW,
+>> + * C.LDSP/C.FLWSP and C.SDSP/C.FSWSP.
+>> + *
+>> + * IS_ENABLED() can't be used here as HSTATUS_VSXL is defined for
+>> + * __riscv_xlen == 64 only, the field not existing on RV32 in the first place.
+>> + */
+>> +static unsigned int guest_xlen(const struct cpu_user_regs *regs)
+>> +{
+>> +#ifdef CONFIG_RISCV_32
+>> +    return 32;
+>> +#else
+>> +    unsigned int xl = MASK_EXTR(regs->hstatus, HSTATUS_VSXL);
+>> +
+>> +    if ( (xl > XLEN_FIELD_32) && !(regs->sstatus & SSTATUS_SPP) )
+>> +        xl = MASK_EXTR(csr_read(CSR_VSSTATUS), SSTATUS64_UXL);
+>> +
+>> +    switch ( xl )
+>> +    {
+>> +    case XLEN_FIELD_32:
+>> +        return 32;
+>> +
+>> +    case XLEN_FIELD_64:
+>> +        return 64;
+>> +
+>> +    default:
+>> +        /*
+>> +         * The field holds nothing else in practice: XLEN_FIELD_128 would mean
+>> +         * RV128, which no implementation provides, and the only value left is
+>> +         * reserved. ASSERT_UNREACHABLE() being debug-only, a width still has
+>> +         * to be answered in release builds.
+>> +         *
+>> +         * Answer 32, that being the safe way to be wrong: the decoder then
+>> +         * fails to recognize the RV64-only encodings and emulation gives up.
+> 
+> That's because of you only support a limited set of extensions now. What about
+> Zilsd, which (iirc) is RV32-only? IOW ...
+> 
+>> +         * Answering 64 for what may well be a 32-bit guest would instead have
+>> +         * it take C.FLW for C.LD and C.FSW for C.SD (see above), i.e. quietly
+>> +         * emulate an access of the wrong width against the wrong register.
+>> +         */
+>> +        ASSERT_UNREACHABLE();
+>> +        return 32;
+> 
+> ... I think you want to return 0 here, requiring callers to check.
+> 
+
+Agree, 32 is the safe answer only for the encodings handled now, which
+Zilsd/Zclsd would change. I'll return 0 for an XLEN which can't be
+determined, and have decode_ldst_insn() refuse to decode anything then.
+
+>> @@ -86,8 +176,253 @@ static int resolve_faulting_gpa(struct guest_fault *gf)
+>>       return 0;
+>>   }
+>>   
+>> +/*
+>> + * Where the value of a decoded instruction's register operand is held.
+>> + *
+>> + * The register is held at its full width, whatever the guest's XLEN is (see
+>> + * guest_xlen()). Where XLEN is narrower, the bits above it are not guaranteed
+>> + * to be zero, nor even a sign extension: hardware only ignores them in source
+>> + * operands, so they may have been left there by more privileged code running
+>> + * at a wider XLEN. Hence callers must not rely on those bits when reading a
+>> + * value, and must sign-extend what they write from bit XLEN-1, as hardware
+>> + * does for the result of an operation.
+>> + */
+>> +static unsigned long *guest_gpr(struct cpu_user_regs *regs,
+>> +                                const struct decoded_insn *di)
 >> +{
 >> +    /*
->> +     * Poison the result: if the very first access faults, the fixup skips
->> +     * over the loads without writing it. Callers must check trap->scause.
+>> +     * decode_ldst_insn() is what fills @di in, and it rejects an access
+>> +     * wider than a guest register.
 >> +     */
->> +    unsigned long val = ~0UL, tmp;
+>> +    ASSERT(di->len <= (guest_xlen(regs) / BITS_PER_BYTE));
 >> +
->> +    /*
->> +     * hlv/hlvx use hstatus.SPVP for the privilege of the access, and the
->> +     * live vsatp/hgatp for the translation. Xen never installs a value of
->> +     * its own in hstatus (it is only saved on trap entry and restored
->> +     * before sret) and it doesn't reschedule before returning to the
->> +     * guest, so all three still belong to the vCPU which trapped.
->> +     */
->> +    if ( read_insn )
->> +    {
->> +        asm volatile ( "\n"
->> +            "1: hlvx.hu %[val], (%[addr])\n"
->> +            ASM_EXTABLE_TRAP_INFO(1b, 3f, %[ti])
->> +            /*
->> +             * bits[1:0] != 0b11: 16-bit (compressed) instruction, nothing
->> +             * more to read.
->> +             */
->> +            "   andi %[tmp], %[val], 3\n"
->> +            "   addi %[tmp], %[tmp], -3\n"
->> +            "   bnez %[tmp], 3f\n"
->> +            "   addi %[addr], %[addr], 2\n"
->> +            "\n"
-> 
-> Might this logic not better be left to the compiler, avoiding open-coding of
-> some macros you have (I think)?
-> 
->> +            "2: hlvx.hu %[tmp], (%[addr])\n"
->> +            ASM_EXTABLE_TRAP_INFO(2b, 3f, %[ti])
->> +            "   slli %[tmp], %[tmp], 16\n"
->> +            "   or %[val], %[val], %[tmp]\n"
-> 
-> Same for this part perhaps.
-
-Indeed, only the loads themselves need to be in asm(), for their
-exception table entries. I'll split out read_guest_insn_parcel(),
-doing a single hlvx.hu, and check for a compressed encoding with
-INSN_IS_16BIT() and combine the two parcels in C. Something like:
-
---- a/xen/arch/riscv/guestcopy.c
-+++ b/xen/arch/riscv/guestcopy.c
-@@ -116,6 +116,25 @@ unsigned long copy_to_guest_phys(struct domain *d, 
-paddr_t gpa, void *buf,
-                        COPY_to_guest | COPY_gpa);
-  }
-
-+/*
-+ * Read the 16-bit instruction parcel at @addr with hlvx.hu. On a fault,
-+ * @trap is filled in and ~0 is returned.
-+ */
-+static unsigned long read_guest_insn_parcel(unsigned long addr,
-+                                            struct trap_info *trap)
-+{
-+    unsigned long val = ~0UL;
-+
-+    asm volatile ( "\n"
-+        "1: hlvx.hu %[val], (%[addr])\n"
-+        "2:\n"
-+        ASM_EXTABLE_TRAP_INFO(1b, 2b, %[ti])
-+        : [val] "+&r" (val), "+m" (*trap)
-+        : [addr] "r" (addr), [ti] "r" (trap) );
-+
-+    return val;
-+}
-+
-  unsigned long read_guest(unsigned long guest_addr, bool read_insn,
-                           struct trap_info *trap)
-  {
-@@ -123,7 +142,7 @@ unsigned long read_guest(unsigned long guest_addr, 
-bool read_insn,
-       * Poison the result: if the very first access faults, the fixup skips
-       * over the loads without writing it. Callers must check trap->scause.
-       */
--    unsigned long val = ~0UL, tmp;
-+    unsigned long val = ~0UL;
-
-      /*
-       * hlv/hlvx use hstatus.SPVP for the privilege of the access, and the
-@@ -134,26 +153,10 @@ unsigned long read_guest(unsigned long guest_addr, 
-bool read_insn,
-       */
-      if ( read_insn )
-      {
--        asm volatile ( "\n"
--            "1: hlvx.hu %[val], (%[addr])\n"
--            ASM_EXTABLE_TRAP_INFO(1b, 3f, %[ti])
--            /*
--             * bits[1:0] != 0b11: 16-bit (compressed) instruction, nothing
--             * more to read.
--             */
--            "   andi %[tmp], %[val], 3\n"
--            "   addi %[tmp], %[tmp], -3\n"
--            "   bnez %[tmp], 3f\n"
--            "   addi %[addr], %[addr], 2\n"
--            "\n"
--            "2: hlvx.hu %[tmp], (%[addr])\n"
--            ASM_EXTABLE_TRAP_INFO(2b, 3f, %[ti])
--            "   slli %[tmp], %[tmp], 16\n"
--            "   or %[val], %[val], %[tmp]\n"
--            "3:\n"
--        : [val] "+&r" (val), [tmp] "=&r" (tmp), [addr] "+&r" (guest_addr),
--          "+m" (*trap)
--        : [ti] "r" (trap) );
-+        val = read_guest_insn_parcel(guest_addr, trap);
-+
-+        if ( !trap->scause && !INSN_IS_16BIT(val) )
-+            val |= read_guest_insn_parcel(guest_addr + 2, trap) << 16;
-
-
-
-
->> +            "3:\n"
->> +        : [val] "+&r" (val), [tmp] "=&r" (tmp), [addr] "+&r" (guest_addr),
->> +          "+m" (*trap)
->> +        : [ti] "r" (trap) );
+>> +    return regs_gpr_ptr(regs, di->reg);
+>> +}
 >> +
->> +        /*
->> +         * Although HLVX instructions' explicit memory accesses require execute
->> +         * permissions, they still raise the same exceptions as other load
->> +         * instructions, rather than raising fetch exceptions instead.
->> +         */
->> +        if ( trap->scause == CAUSE_LOAD_PAGE_FAULT )
->> +            trap->scause = CAUSE_FETCH_PAGE_FAULT;
->> +    }
->> +    else
->> +    {
->> +        asm volatile ( "\n"
->> +            "1: "
->> +#if defined(CONFIG_RISCV_64)
->> +            "hlv.d %[val], (%[addr])\n"
->> +#elif defined(CONFIG_RISCV_32)
->> +            "hlv.w %[val], (%[addr])\n"
->> +#else
->> +# error "unsupported RISC-V variant: no hlv for a machine word"
->> +#endif
->> +            "2:\n"
->> +            ASM_EXTABLE_TRAP_INFO(1b, 2b, %[ti])
->> +        : [val] "+&r" (val), "+m" (*trap)
->> +        : [addr] "r" (guest_addr), [ti] "r" (trap) );
->> +    }
+>> +/*
+>> + * Obtain the instruction which caused a guest MMIO trap, filling in
+>> + * @di->insn and @di->insn_len. It either comes transformed in htinst, or has
+>> + * to be fetched from guest memory.
+>> + *
+>> + * Returns true if the fetch faulted in turn; the resulting trap has then
+>> + * already been redirected to the guest and there is nothing further for the
+>> + * caller to do. Where it returns false, @di has been filled in and emulation
+>> + * is to continue.
+>> + */
+>> +static bool insn_fetch_faulted(const struct guest_fault *gf,
+>> +                               struct decoded_insn *di)
+>> +{
 > 
-> How come you always read full (hypervisor) xlen quantities? For insn fetch
-> you don't need a size passed in, but can you really get away without size
-> for reads (and later also writes)?
+> I think name and polarity of return value are potentially confusing to the
+> reader. A function of this name (to me) is predicate-like, i.e. doesn't
+> itself fetch. If the function was named insn_fetch() and returned false upon
+> having encountered a fault, things would feel more natural to me.
+> 
+Fair enough. I'll rename it to insn_fetch() and have it return false
+when it has redirected a trap to the guest, i.e. when the fetch faulted
+or what was fetched isn't a valid instruction for the guest.
 
-There's no user of the data path: the only caller fetches an
-instruction. I'll drop it, together with @read_insn, and rename the
-function to read_guest_insn(). A data read (or write) indeed needs a
-size, and the guest's XLEN rather than Xen's, so it's better introduced,
-with both, by whichever patch first needs it.
-
-Thanks.
+Thanks for the comments!
 
 ~ Oleksii
 
