@@ -2,46 +2,60 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC24606A333
-	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:29:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E978606A31A
+	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 22:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=google header.b=vzcw9WaO
-Received: from list by lists.xenproject.org with outflank-mailman.1545562.1720551 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=V1c+kDEs
+Received: from list by lists.xenproject.org with outflank-mailman.1545592.1720584 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xg8MJ-0008EB-3F; Tue, 22 Dec 2026 22:29:27 +0000
+	id 1xg8eC-00044u-Om; Tue, 22 Dec 2026 22:47:56 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1545562.1720551; Tue, 22 Dec 2026 22:29:27 +0000
+Received: by outflank-mailman (output) from mailman id 1545592.1720584; Tue, 22 Dec 2026 22:47:56 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xg8MI-0008CY-UM; Tue, 22 Dec 2026 22:29:26 +0000
-Received: by outflank-mailman (input) for mailman id 1545562;
- Tue, 22 Dec 2026 22:29:25 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xg8eC-00044n-KZ; Tue, 22 Dec 2026 22:47:56 +0000
+Received: by outflank-mailman (input) for mailman id 1545592;
+ Tue, 22 Dec 2026 22:47:55 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <andrew.cooper3@citrix.com>) id 1xg8MH-00081Y-GX
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 22:29:25 +0000
+ (envelope-from <Jason.Andryuk@amd.com>) id 1xg8eB-00044c-1u
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 22:47:55 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xg8MG-00AT6C-E4
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 23:29:24 +0100
-Received: from [10.42.69.9] (helo=localhost)
+ id 1xg8eA-008eau-2s
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 23:47:54 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <andrew.cooper3@citrix.com>)
- id 6b2af97e-e002-0a2a0a5209dd-0a2a45098c6c-34
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 23:29:24 +0100
-Received: from [209.85.128.53] (helo=mail-wm1-f53.google.com)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <andrew.cooper3@citrix.com>)
- id 6b2af9c4-be1a-0a2a45090019-d1558035d803-3
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 23:29:24 +0100
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bdbf05de88so9645175e9.2
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 14:29:24 -0800 (PST)
-Received: from localhost.localdomain ([84.64.189.253])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdcec99e9asm72383455e9.10.2026.12.22.14.29.23
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 14:29:23 -0800 (PST)
+ (envelope-from <Jason.Andryuk@amd.com>)
+ id 6b2afe15-bab6-0a2a0a5309dd-0a2a4507c5b6-4
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 23:47:53 +0100
+Received: from [40.93.194.33]
+ (helo=SN4PR0501CU005.outbound.protection.outlook.com)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Jason.Andryuk@amd.com>)
+ id 6b2afe17-b4ea-0a2a45070019-285dc221cca7-3
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 23:47:53 +0100
+Received: from PH7PR17CA0024.namprd17.prod.outlook.com (2603:10b6:510:324::21)
+ by EA3PR12MB178636.namprd12.prod.outlook.com (2603:10b6:303:308::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 22 Dec
+ 2026 22:47:48 +0000
+Received: from PH1PEPF00062F32.namprd03.prod.outlook.com
+ (2603:10b6:510:324:cafe::9e) by PH7PR17CA0024.outlook.office365.com
+ (2603:10b6:510:324::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 22:47:48 +0000
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ PH1PEPF00062F32.mail.protection.outlook.com (10.167.243.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 22:47:48 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 16:47:47 -0600
+Received: from [192.168.19.2] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 22 Dec 2026 16:47:46 -0600
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,243 +64,93 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=citrix.com header.i="@citrix.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=citrix.com; s=google; t=1797978564; x=1798583364; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0Y1mOJrSkfpJY1GNg3i9IejYxcBrbAR2L9NRmyCp+BA=;
-        b=vzcw9WaO/dBc9KXtTnTfBZg6dvf2zuP3O444am9/pwgHdlPFaBjo3WZeUo+zXBjZH0
-         yUTQjI2MoPEuOu1Qazl3k+WaeB891Bq+kObkBZXeUtBkDMWKHpy6RDpEqlR3lgngDb/Q
-         BtJXoMbjmPTFdlD/GSldnEMowve6tSjdElFV8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797978564; x=1798583364;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0Y1mOJrSkfpJY1GNg3i9IejYxcBrbAR2L9NRmyCp+BA=;
-        b=PGiiGu6q4DPTshfeAvaEaBa5/nil8Po8YxbiJeB5522kldJleaV860isNujIrBE6GQ
-         Poq1Aaz7+gsbOjYZXKbh2VBmNKh5DEl5zrfU5QWzdFjrqEsdUpm9mMHEklaSH39KqS5O
-         sN5unHTYdVQK1yg/3KOPwW955FHun4JxxJXSk8WqVqvVwrOTiBtLmCHSONydOkk9BaT7
-         PpnfbafMAtTFd9Fv0dazhYla6QaVKMQmqDcGePy2swI4KqIPNyNkeWTQBZ28ubbEIyZp
-         s+1gGB+aVHhjE8lcFE/h0deYTEKAzizFaiymEm0EI//E4KuYbL9b1oktgxpa8ML0eIGg
-         Y85w==
-X-Gm-Message-State: AB4q+uEPE1nerxW9Bl5V7PX4ztIDbpQHrHnekpmsW883peGjgjdrlnLU
-	kSoi4DTj+8mtsIOi75+fKC0XGk81u88l34pEhnAFo5POiuMS/TDyYTJF4KF4hhuALLeDzPPzYis
-	W6nUX
-X-Gm-Gg: AZFdTZesxqaLds9kuG78IxTIBoL4B11E0Arb5Any4re9P53SkDzXSkyXiRaW10GOVMw
-	q76irsCI5fFayhlw+B3qU5ctMDc9CB2cV3CuLa+/47bmoBz6d3B4UgtYHeVVa2XIppGbr0nbssi
-	HCtfMOxQYdPk8RTIOgE6RhVnsq4lzwaFQDNEgr84rP+6KBLalRQ7cyB5l3qnuTdpyUZ4+UId/QT
-	j7rgTPZGDRbb5Qlg6p88QTN9fckqhdQB6EX4nXIeTvGwPC6iL43xDo729wAeTjUhHXN2voa/0Pe
-	sGZIlpg2ZM3D+zypjUL3zKnad7cqzq64R4n0ePO0ZoLca5j9eBGymVNtxmFtD0H35jtSUFYp9rm
-	9+BFv7ebP5meP79zH9cNkXWBrssSn7bRMKz9ncrIq0y3f/pMuSsk/T5W+BpopAKiVBhnQazV8yR
-	BvK74q0+fehfNeoXVPArwDKqf+YzaExSP9KKkni/vv2q6wob7TrL2NyMy6C9s2iNj/gK2C6oQ/C
-	e0Kb8ptHArR4ISzW9RxjIBLxkguksCgGXfvozh1Midef7GTrMKFeyz2JC5At5AjyIxWNa0MBYmy
-	73uRBAVKWNsS0CNfAgH0gODbG0gauWEQsx+lm3+kqyRdJvoAZli5nm3HK/q4PgpiNLnR
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:b730:83b7 with SMTP id 5b1f17b1804b1-4bdcf891a75mr62966035e9.5.1797978563523;
-        Tue, 22 Dec 2026 14:29:23 -0800 (PST)
-From: Andrew Cooper <andrew.cooper3@citrix.com>
-To: Xen-devel <xen-devel@lists.xenproject.org>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
-	Jan Beulich <jan@xenproject.org>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
-	Teddy Astie <teddy.astie@vates.tech>
-Subject: [PATCH v2 2/3] x86/xstate: Rework XSAVE/XRSTOR given a newer toolchain baseline
-Date: Tue, 22 Dec 2026 22:29:12 +0000
-Message-Id: <20261222222913.99730-3-andrew.cooper3@citrix.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261222222913.99730-1-andrew.cooper3@citrix.com>
-References: <20261222222913.99730-1-andrew.cooper3@citrix.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=amd.com header.i="@amd.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V9//Z+HPs5k3pSDLHJ/UWq3nihsUQd/2I8pjAxLWuQ0T4iO14btfaI3wIIUco1mWhuxjKOxU4Vpeq5SC82m0V7EQc13Ap2zBEa+j+AeXkGKyXMSGUo9pcNCyXAP3dHPfrq23t+tdytq3mtLqYtAeu/gJN73COZm7SGpfTgEbIFDTXtDrjsP4Sa6mNlroSB8d4lsMwgcU6tlYKpM4M26NzNYVqmeprw/oCapd7X2TUzG2QkV7kxFjNTJjisV2RhAHvXJepNJzobT3uCSxJbVCjqpWVLQYUmLNPH81gTMViq5keu39NAtObS+AZqX2RpTfLGFNVQhSrpYPRdbLK48ImA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=l4Fh56WYsRstq3f91W3ZFXxoIcaOC5U4ZnMsgDJFmtA=;
+ b=awR2rYLrbgdSA015q6ZEVeVhM9Mvq8+xtozlFWGoPX/J9N5nAlV5cD0uTX2Mu5KlTvxWtADjBnNyDURHvetwqRrqbRKZ0kSqFCmoYlxlOjv9AKIwkawd5SVsx+r8Y+KMz0vtYO08i/kEhaXvzlUurw9Sez5LSm0tJPWMlSDVOZnORDZiftJJQpy+42TzqUjXxrjTbnlQPXGm3gTh+kmn6V2dpvWD2E9uI+JpL5QTDRc19vuQo7dOqcQyVHxrHz63w7M8xgHJib8utvUPn3B50fU5Jq0iQeSJOEZhjN6mtPDOfxs0KQouE2osUjHtH4ZXP2sXjGTDnNeQs2JkYe55pw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vates.tech smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=l4Fh56WYsRstq3f91W3ZFXxoIcaOC5U4ZnMsgDJFmtA=;
+ b=V1c+kDEsZLq7vhgR6x1aDdWGvxNzdKcM2rvR+a82B/0SqNl/vzfUzUvYrywbI1FA9C0kwjAneajkIIefgK8SJ/2x6x7yGINnGRPuh5zld7LWuauOVxOQrJ+sJwDouYreVijLXY3uDSPOpawXIOh6hNia3DCn+OUn9LaOqEFH20o=
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Message-ID: <dc50700b-0d4b-43d0-962b-02e6b36a6984@amd.com>
+Date: Tue, 22 Dec 2026 16:48:01 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-bad1c0/1797978564-3A0C5034-AEEB68ED/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] tools/xl: Don't wait 1 second with "xl create -c"
+To: Teddy Astie <teddy.astie@vates.tech>, <xen-devel@lists.xenproject.org>
+CC: Anthony PERARD <anthony.perard@vates.tech>, Andrew Cooper
+	<andrew.cooper3@citrix.com>
+References: <1797593552.8631fc262581453bbf619ec5b2062170.1a288ecd81c000ddb7@vates.tech>
+Content-Language: en-US
+From: Jason Andryuk <jason.andryuk@amd.com>
+In-Reply-To: <1797593552.8631fc262581453bbf619ec5b2062170.1a288ecd81c000ddb7@vates.tech>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH1PEPF00062F32:EE_|EA3PR12MB178636:EE_
+X-MS-Office365-Filtering-Correlation-Id: a95bf1c1-cb55-4974-b10e-08df607d9a12
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|82310400026|1800799024|36860700016|56012099006|261021121427099003|10067099003|261021123027099003|11063799006|261028144727099003|261022075727099003|261026140227099003|261022105027099003|261102123227099003|261026121527099003|5023799004|6133799003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	DBUZHVLMajvmYZIvrDLYV1eH/XJM4vW59Cf4wu+ycE+Rjr4LFD47nihxsq0fBDKdsjiSYTc45lYU7ecZp6eY0fTQ5xMKU2Ey9hDb+l2NRjAvcmK4IIO7xV5Zp8shCSJD5bBDJMYlfWmZFN4h5h9bjaMbyWRU7sx2wVdugRrwdQLhIjiYgKCGBxO7js5E6vhsoqkwoTc1i7K34sLQJJwB3v3Xrqkkjbj/3siDSX9e9vdme4Yj7aEl68477XtzIpMQuuJ+hqxzkG+vFNs+TvVofeumQLgxm14Tf63Fm4Vl+JhOlTgMvUFCmojtg+cvCsXW4qzZ14vrMHdCVKbRK3BR7ba2M1WHCwGI6tFeA2NH1vjSIOlO0R3jaZujNmROp39DXOyTs/g5p/fFAD34PJh+xFviaTU4Haf1kBTg1Qnl2n3Nt2h8qrp7g0Ig6nNR12uXlja8v5BmQoYtPYSfgWWJugNfneaXk3HorbUazRe4mHynz42TPqhQS+2N+2d20VYjUmdQXqrBhCG7N0BUdFL6eKPDklYXSHReI0WF18PRRWWHb/KrsryUFpm24YRzu4aYwmzl3//NScdNXFVyg5SYAeLaalAbDp3hnPYLptmWVVj6xAD2ZQu+5p+4EkEzfNmkVqNKIsnByZ6X5mVZklBpfHIqytg3bpdUHWtu69q+qnup7cezEbeJ2Wi0IdQI3P65Ks01+xytoG+m51PqaeHjgg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(376014)(82310400026)(1800799024)(36860700016)(56012099006)(261021121427099003)(10067099003)(261021123027099003)(11063799006)(261028144727099003)(261022075727099003)(261026140227099003)(261022105027099003)(261102123227099003)(261026121527099003)(5023799004)(6133799003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	sahYk65pS3uUUR6+/kqgsK0veAGb8VkxI76q1HAe1HJBho8cb5rSoi/nprAnttXqZeLCWq3Fid73Ju83SN0eUhiqju0VX2dudDVHXF/06bkgJvMDIf32+xBtKcLkShaq0Aff6RjymJb792DBhYaQweundafsOfHN5PSLHHJwGmnLxXYRyytU86HI1nPUfvFwplswBjy3IpS/J9Id9PWqXtrNoOYi+7WHFoF9A30iZ+08su3aIPMwu5NRqEYW/Mm8ite/Zav0nhqkeHAyb/Zee23tqsyRhkBbz40bctPZwhk91ZlT/rqP76vzTH6Hnzsfnj3bTjCJPEVUiJPBKqOALkggSA5Fc5AUZWhBjNoAe1i5U8ULt/RDP7tPEq/tyPdftHb7bzfA1Hp1wiULNMSvx/B8L3n1XRVYTabKSncsIGB0ZMagX6EU+TzMlJ4WHRq1
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 22:47:48.0876
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a95bf1c1-cb55-4974-b10e-08df607d9a12
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH1PEPF00062F32.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EA3PR12MB178636
+X-purgate-ID: tlsNG-ef75cf/1797979673-A4AC8AE4-FB6274AE/0/0
 X-purgate-type: clean
-X-purgate-size: 7033
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 837
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The new toolchain baseline knows all the mnemonics, so a plain memory operand
-can be used, rather than needing to hard-code the ModRM byte as (%rdi).
-
-The existing "0x48" cannot be swapped for "rex64", as Clang-IAS/LLVM produces
-a corrupt instruction stream if any part of the memory operand is encoded
-using %r8-15.  Swap to using a suffix instead, which does get assembled
-correctly.
-
-For xrstor(), use asm goto rather than hiding the increment of the faults
-variable inside the .fixup section.  Remove the loop and replace it with a
-goto retry pattern.  Put the domain_crash() into the default case for fault
-handling, and provide a concrete error message rather than leaving it as an
-exercise for extra code diving.
-
-No functional change.
-
-Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
----
-CC: Jan Beulich <jan@xenproject.org>
-CC: Roger Pau Monné <roger@xenproject.org>
-CC: Teddy Astie <teddy.astie@vates.tech>
-
-v2:
- * Switch to using suffixes.
-
-https://github.com/llvm/llvm-project/issues/255449 for the IAS bug.
----
- xen/arch/x86/xstate.c | 73 ++++++++++++++++++++-----------------------
- 1 file changed, 34 insertions(+), 39 deletions(-)
-
-diff --git a/xen/arch/x86/xstate.c b/xen/arch/x86/xstate.c
-index 5219f12940e3..eb535cba5e14 100644
---- a/xen/arch/x86/xstate.c
-+++ b/xen/arch/x86/xstate.c
-@@ -310,21 +310,21 @@ void xsave(struct vcpu *v, uint64_t mask)
-     uint32_t hmask = mask >> 32;
-     uint32_t lmask = mask;
-     unsigned int fip_width = v->domain->arch.x87_fip_width;
--#define XSAVE(pfx) \
--        if ( v->arch.xcr0_accum & XSTATE_XSAVES_ONLY ) \
--            asm volatile ( ".byte " pfx "0x0f,0xc7,0x2f\n" /* xsaves */ \
--                           : "=m" (*ptr) \
--                           : "a" (lmask), "d" (hmask), "D" (ptr) ); \
--        else \
--            alternative_io(".byte " pfx "0x0f,0xae,0x27\n", /* xsave */ \
--                           ".byte " pfx "0x0f,0xae,0x37\n", /* xsaveopt */ \
--                           X86_FEATURE_XSAVEOPT, \
--                           "=m" (*ptr), \
--                           "a" (lmask), "d" (hmask), "D" (ptr))
-+
-+#define XSAVE(suf)                                                      \
-+    if ( v->arch.xcr0_accum & XSTATE_XSAVES_ONLY )                      \
-+        asm volatile ( "xsaves" suf " %0"                               \
-+                       : "=m" (*ptr)                                    \
-+                       : "a" (lmask), "d" (hmask) );                    \
-+    else                                                                \
-+        alternative_io("xsave" suf " %0",                               \
-+                       "xsaveopt" suf " %0", X86_FEATURE_XSAVEOPT,      \
-+                       "=m" (*ptr),                                     \
-+                       "a" (lmask), "d" (hmask) )
- 
-     if ( fip_width == 8 || !(mask & X86_XCR0_X87) )
-     {
--        XSAVE("0x48,");
-+        XSAVE("64");
-     }
-     else if ( fip_width == 4 )
-     {
-@@ -349,7 +349,7 @@ void xsave(struct vcpu *v, uint64_t mask)
- 
-         ptr->fpu_sse.fip.addr = bad_fip;
- 
--        XSAVE("0x48,");
-+        XSAVE("64");
- 
-         /* FIP/FDP not updated? Restore the old FIP value. */
-         if ( ptr->fpu_sse.fip.addr == bad_fip )
-@@ -384,7 +384,7 @@ void xrstor(struct vcpu *v, uint64_t mask)
-     uint32_t hmask = mask >> 32;
-     uint32_t lmask = mask;
-     struct xsave_struct *ptr = v->arch.xsave_area;
--    unsigned int faults, prev_faults;
-+    unsigned int faults = 0;
- 
-     /*
-      * Some CPUs don't save/restore FDP/FIP/FOP unless an exception
-@@ -405,24 +405,17 @@ void xrstor(struct vcpu *v, uint64_t mask)
-      * possibility, which may occur if the block was passed to us by control
-      * tools or through VCPUOP_initialise, by silently adjusting state.
-      */
--    for ( prev_faults = faults = 0; ; prev_faults = faults )
--    {
-+ retry:
-     switch ( __builtin_expect(ptr->fpu_sse.x[FPU_WORD_SIZE_OFFSET], 8) )
-     {
--        BUILD_BUG_ON(sizeof(faults) != 4); /* Clang doesn't support %z in asm. */
--#define _xrstor(insn)                                               \
--        asm volatile ( "1: .byte " insn "\n"                        \
--                       "3:\n"                                       \
--                       "   .section .fixup,\"ax\"\n"                \
--                       "2: incl %[faults]\n"                        \
--                       "   jmp 3b\n"                                \
--                       "   .previous\n"                             \
--                       _ASM_EXTABLE(1b, 2b)                         \
--                       : [mem] "+m" (*ptr), [faults] "+g" (faults)  \
--                       : [lmask] "a" (lmask), [hmask] "d" (hmask),  \
--                         [ptr] "D" (ptr) )
--
--#define XRSTOR(pfx) \
-+#define _xrstor(insn)                                       \
-+        asm_inline volatile goto (                          \
-+            "1: " insn " %0\n"                              \
-+            _ASM_EXTABLE(1b, %l[fault])                     \
-+            :: "m" (*ptr), "a" (lmask), "d" (hmask)         \
-+            :: fault )
-+
-+#define XRSTOR(suf) \
-         if ( v->arch.xcr0_accum & XSTATE_XSAVES_ONLY ) \
-         { \
-             if ( unlikely(!(ptr->xsave_hdr.xcomp_bv & \
-@@ -432,13 +425,13 @@ void xrstor(struct vcpu *v, uint64_t mask)
-                 ptr->xsave_hdr.xcomp_bv = ptr->xsave_hdr.xstate_bv | \
-                                           XSTATE_COMPACTION_ENABLED; \
-             } \
--            _xrstor(pfx "0x0f,0xc7,0x1f"); /* xrstors */ \
-+            _xrstor("xrstors" suf); \
-         } \
-         else \
--            _xrstor(pfx "0x0f,0xae,0x2f") /* xrstor */
-+            _xrstor("xrstor" suf)
- 
-     default:
--        XRSTOR("0x48,");
-+        XRSTOR("64");
-         break;
- 
-     case 4: case 2:
-@@ -449,8 +442,10 @@ void xrstor(struct vcpu *v, uint64_t mask)
- #undef _xrstor
-     }
- 
--    if ( likely(faults == prev_faults) )
--        break;
-+    return;
-+
-+ fault:
-+    faults++;
- 
- #ifdef CONFIG_DEBUG
-     gprintk(XENLOG_WARNING, "fault#%u: mxcsr=%08x\n",
-@@ -489,17 +484,17 @@ void xrstor(struct vcpu *v, uint64_t mask)
-             ptr->xsave_hdr.xcomp_bv = 0;
-         }
-         memset(ptr->xsave_hdr.reserved, 0, sizeof(ptr->xsave_hdr.reserved));
--        continue;
-+        goto retry;
- 
-     case 2: /* Stage 2: Reset all state. */
-         ptr->fpu_sse.mxcsr = MXCSR_DEFAULT;
-         ptr->xsave_hdr.xstate_bv = 0;
-         ptr->xsave_hdr.xcomp_bv = v->arch.xcr0_accum & XSTATE_XSAVES_ONLY
-             ? XSTATE_COMPACTION_ENABLED : 0;
--        continue;
--    }
-+        goto retry;
- 
--        domain_crash(current->domain);
-+    default: /* Stage 3: Nothing else to do. */
-+        domain_crash(v->domain, "Uncorrectable XRSTOR fault\n");
-         return;
-     }
- }
--- 
-2.39.5
-
+On 2026-12-18 06:31, Teddy Astie wrote:
+> This sleep(1) was a hack meant to deal with cases when xenconsoled
+> wasn't ready yet, however we're already using another mecanism to wait
+> for the console to get ready since 373f99d2eaf
+> ("tools/console: introduce --start-notify-fd option for console client").
+> 
+> Drop this sleep(1) to reduce the delay to get the console, this effectively
+> makes guest started using `xl create -c` boot 1s faster (which can be very
+> significant on systems capable of launching guests in <1s).
+> 
+> Fixes: 731df78226 ("libxl: libxl_{primary_,}console_exec now take notify_fd argument")
+> Fixes: e01988a3a3 ("xl: do not continue in the child and exec xenconsole in the parent").
+> Signed-off-by: Teddy Astie <teddy.astie@vates.tech>
+> ---
+Reviewed-by: Jason Andryuk <jason.andryuk@amd.com>
 
