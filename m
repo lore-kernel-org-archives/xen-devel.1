@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D914606A31A
-	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0F1606A31A
+	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXnWyDZ9
-Received: from list by lists.xenproject.org with outflank-mailman.1545482.1720461 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8dj3qWC
+Received: from list by lists.xenproject.org with outflank-mailman.1545489.1720471 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xg7B4-0003oa-Ld; Tue, 22 Dec 2026 21:13:46 +0000
+	id 1xg7Go-0004Z5-8s; Tue, 22 Dec 2026 21:19:42 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1545482.1720461; Tue, 22 Dec 2026 21:13:46 +0000
+Received: by outflank-mailman (output) from mailman id 1545489.1720471; Tue, 22 Dec 2026 21:19:42 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xg7B4-0003oT-J0; Tue, 22 Dec 2026 21:13:46 +0000
-Received: by outflank-mailman (input) for mailman id 1545482;
- Tue, 22 Dec 2026 21:13:44 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xg7Go-0004Yx-5r; Tue, 22 Dec 2026 21:19:42 +0000
+Received: by outflank-mailman (input) for mailman id 1545489;
+ Tue, 22 Dec 2026 21:19:41 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xg7B2-0003oN-Uf
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 21:13:44 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xg7Gn-0004Yr-H9
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 21:19:41 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xg7B1-008T1Y-I3
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 22:13:43 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xg7Gm-0081fv-34
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 22:19:40 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b2ae798-2eae-0a2a0a5409dd-0a2a4506e886-42
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 22:13:43 +0100
-Received: from [172.105.4.254] (helo=tor.source.kernel.org)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2ae95e-2eae-0a2a0a5409dd-0a2a4509de6c-12
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 22:19:40 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b2ae806-195a-0a2a45060019-ac6904fed056-3
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 22:13:43 +0100
+ id 6b2ae96a-be1a-0a2a45090019-aceafc1fe978-3
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 22:19:39 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id ADD5A6020D;
- Tue, 22 Dec 2026 21:13:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0D01F000D9;
- Tue, 22 Dec 2026 21:13:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7C6BF4040A;
+ Tue, 22 Dec 2026 21:19:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2101F000D9;
+ Tue, 22 Dec 2026 21:19:36 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,16 +49,16 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974021;
-	bh=hsdSyi2GWF4OYSa5J+fg7tx1dHSK3hGpWuURowaV1ls=;
+	s=k20260515; t=1797974377;
+	bh=L28jvF9C3GazOUvzh/60jNCte7/ygLTv4m6W4RokJ1Y=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=NXnWyDZ96d2iei011uaO58AxM018WOU5L9569eVX+WFt1UFaS5B0YeR8quA3+O1j/
-	 QZ+fzgheNQETlASegqL5nM220U5NwKv73mfVDpgfQ2EDLMOvJY/jQ4Sc0fOas9ggyz
-	 CSmoG2nqsspaeJEGkdpGFPPygzPL0ZdmFKaapOTT4L7CmykZKI2VBypRBIixSojM3t
-	 WXxyJxDHLcLpkNtZGlrceVDYmdxa2dB4BxICtuDzv/tfJ3IArokRsqjLjmIIpYurIp
-	 M33msX0x8Ct+1JOwEOzTlPJhDv1lU5odxBAJDWuavrVyq1afS+r+3jY0nRU1qHLLNP
-	 NkYNtvTPtsWlg==
-Date: Tue, 22 Dec 2026 13:13:39 -0800 (PST)
+	b=a8dj3qWCqb4MbkEm2K7uXg1Lcfl25awc5BjAdJp/J2lXxWU1r2eT/j0udVFCN9Um1
+	 rp2QOIb7UX0nMdLOpinLW9KiOF4ZUCDa1v7VBGk2L1q7pVFvabOIbiB8krnLAbne6t
+	 i8K7PSwSrXjBJ9KaoXiMlxI9j8sTXI8kNBDUCzmPR48fOfxAfJxe9T9RAC8Cbw4TUd
+	 yQvbD4wxTiSDQSm4vZWAAbK/1XFvS4K4TjgCiF5QbkAKyz+v1O+ntlTxkMTEWx3tcb
+	 bzuKHdrrL+mobxwjtOO++c7iDKsRmgKvnQhT2scMjd4/F9u1qBB/UcD3a598PPyM9K
+	 FBOa9oIKukXeQ==
+Date: Tue, 22 Dec 2026 13:19:35 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
 To: Mykola Kvach <Mykola_Kvach@epam.com>
 cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
@@ -66,89 +66,78 @@ cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
     Bertrand Marquis <bertrand.marquis@arm.com>, 
     "michal.orzel | Guest" <michal.orzel@amd.com>, 
     Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: Re: [PATCH 1/3] xen/arm: gic: set desc->handler before connecting
- hw IRQ to vGIC
-In-Reply-To: <20261221124603.131497-2-mykola_kvach@epam.com>
-Message-ID: <3a519b6d-3557-79e9-a80c-54d4fe193b52@kernel.org>
-References: <20261221124603.131497-1-mykola_kvach@epam.com> <20261221124603.131497-2-mykola_kvach@epam.com>
+Subject: Re: [PATCH 2/3] xen/arm: gic: protect desc->affinity with GIC lock
+ in irq_set_affinity()
+In-Reply-To: <20261221124603.131497-3-mykola_kvach@epam.com>
+Message-ID: <94e20231-a3a0-3d57-da8e-f248c349c1ac@kernel.org>
+References: <20261221124603.131497-1-mykola_kvach@epam.com> <20261221124603.131497-3-mykola_kvach@epam.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-16d1c6/1797974023-FDA0C77B-2B818E2D/0/0
+X-purgate-ID: tlsNG-bad1c0/1797974380-3BCD7034-C468EB5E/0/0
 X-purgate-type: clean
-X-purgate-size: 2561
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 2963
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Mon, 21 Dec 2026, Mykola Kvach wrote:
-> The scheduler can migrate a vCPU while a physical IRQ is being assigned
-> to a running domain. In the classic vGIC, SPIs target vCPU 0 by default.
-> Moving that vCPU can therefore make arch_move_irqs() update the affinity
-> of a newly mapped SPI even before the guest enables it.
+> Commit 99e102b06d8c ("arm/irq: Keep track of irq affinities") required
+> desc->lock in irq_set_affinity() to update desc->affinity, and added
+> spin_lock(&p->desc->lock) around irq_set_affinity() in classic vGIC.
+> This introduces a lock inversion in classic vGIC and a potential
+> recursive acquisition of desc->lock on hardware-mapped SPIs:
 > 
-> gic_route_irq_to_guest() installs the guest IRQ handler after
-> vgic_connect_hw_irq() releases rank->lock in the classic vGIC or
-> irq->irq_lock in new-vgic. Taking desc->lock around irq_set_affinity()
-> currently serializes the call with the bind. Dropping desc->lock to
-> avoid a lock inversion would let a caller see the new mapping while
-> desc->handler still points to no_irq_type, whose set_affinity is NULL.
+> - ABBA deadlock between two CPUs (desc->lock <-> v->arch.vgic.lock):
+>   * CPU A: do_IRQ() takes desc->lock and calls vgic_inject_irq(),
+>     which takes v->arch.vgic.lock.
+>   * CPU B: GICD_ITARGETSR / GICD_IROUTER writes call
+>     vgic_migrate_irq() before updating rank->vcpu[offset].
+>     vgic_migrate_irq() takes old->arch.vgic.lock and then takes
+>     p->desc->lock in both the empty-inflight and lr_queue paths.
+>     Because rank->vcpu[offset] still points to old, a physical SPI on
+>     old's pCPU deadlocks both CPUs with IRQs off.
 > 
-> Install the guest IRQ handler before calling vgic_connect_hw_irq() and
-> restore the previous handler if the bind fails.
+> - Potential recursive desc->lock in gic_update_one_lr():
+>   * gic_update_one_lr() runs with v->arch.vgic.lock held and can be
+>     reached from do_IRQ() -> vgic_inject_irq() ->
+>     gic_raise_inflight_irq() while do_IRQ() already holds desc->lock.
+>     Dropping desc->lock here avoids recursive locking of the same
+>     descriptor.
 > 
-> Keep setting _IRQ_GUEST only after a successful bind. The GIC affinity
-> callbacks do not inspect this bit, and do_IRQ() takes desc->lock before
-> testing it.
+> Move cpumask_copy(desc->affinity, ...) into gicv2_irq_set_affinity()
+> and gicv3_irq_set_affinity() under the existing leaf locks gicv2.lock
+> and gicv3.lock (keeping the desc->affinity update for per-CPU local
+> IRQs on GICv3 under desc->lock so GICv2 and GICv3 stay consistent).
+> Also switch both functions to spin_lock_irqsave() /
+> spin_unlock_irqrestore() so they do not depend on the caller's IRQ
+> state, matching gicv{2,3}_irq_{enable,disable}().
 > 
+> Drop desc->lock from vgic_migrate_irq() and gic_update_one_lr(), and
+> replace desc->lock with vgic_lock_rank() in classic vGIC's
+> arch_move_irqs():
+> - vgic_connect_hw_irq() (bind/unbind), vgic_store_itargetsr(),
+>   vgic_store_irouter() (now also asserting rank->lock), and
+>   arch_move_irqs() all serialize on rank->lock. This keeps the
+>   p->desc mapping, target vCPU, and desc->handler valid across
+>   irq_set_affinity(), preventing both NULL handler calls and stale
+>   affinity writes if an IRQ is unbound and reassigned (for example
+>   when XEN_DOMCTL_setvcpuaffinity races with XEN_DOMCTL_unbind_pt_irq
+>   on a dying domain).
+> - gic_update_one_lr() only runs when v == current, while
+>   gic_remove_irq_from_guest() requires d->is_dying, which domain_kill()
+>   sets only after domain_pause(d).
+> 
+> The only reader of desc->affinity is balance_irq(), which skips
+> _IRQ_GUEST IRQs. For Xen-owned IRQs, both setup_irq() and balance_irq()
+> already hold desc->lock.
+> 
+> Fixes: 99e102b06d8c ("arm/irq: Keep track of irq affinities")
 > Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
 
 Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
 
-
-> ---
->  xen/arch/arm/gic.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/xen/arch/arm/gic.c b/xen/arch/arm/gic.c
-> index 3fb0a56d94..3b167d0b58 100644
-> --- a/xen/arch/arm/gic.c
-> +++ b/xen/arch/arm/gic.c
-> @@ -151,6 +151,7 @@ void gic_route_irq_to_xen(struct irq_desc *desc, unsigned int priority)
->  int gic_route_irq_to_guest(struct domain *d, unsigned int virq,
->                             struct irq_desc *desc, unsigned int priority)
->  {
-> +    hw_irq_controller *old_handler = desc->handler;
->      int ret;
->  
->      ASSERT(spin_is_locked(&desc->lock));
-> @@ -158,11 +159,20 @@ int gic_route_irq_to_guest(struct domain *d, unsigned int virq,
->      ASSERT(vgic_is_spi(d, virq));
->      ASSERT(!is_lpi(virq));
->  
-> +    /*
-> +     * Set desc->handler before connecting the IRQ to vGIC so concurrent
-> +     * vGIC paths (e.g. irq_set_affinity() under vGIC locks) never see
-> +     * no_irq_type.
-> +     */
-> +    desc->handler = gic_hw_ops->gic_guest_irq_type;
-> +
->      ret = vgic_connect_hw_irq(d, NULL, virq, desc, true);
->      if ( ret )
-> +    {
-> +        desc->handler = old_handler;
->          return ret;
-> +    }
->  
-> -    desc->handler = gic_hw_ops->gic_guest_irq_type;
->      set_bit(_IRQ_GUEST, &desc->status);
->  
->      if ( !irq_type_set_by_domain(d) )
-> -- 
-> 2.53.0
-> 
 
