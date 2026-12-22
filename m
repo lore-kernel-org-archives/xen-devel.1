@@ -2,46 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF580606A33F
-	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 16:45:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9384606A336
+	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 21:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MmqRpbTD
-Received: from list by lists.xenproject.org with outflank-mailman.1545338.1720427 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzJjMUF4
+Received: from list by lists.xenproject.org with outflank-mailman.1545477.1720454 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xg2zL-0008Nv-Qa; Tue, 22 Dec 2026 16:45:23 +0000
+	id 1xg6zW-00021D-Nk; Tue, 22 Dec 2026 21:01:50 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1545338.1720427; Tue, 22 Dec 2026 16:45:23 +0000
+Received: by outflank-mailman (output) from mailman id 1545477.1720454; Tue, 22 Dec 2026 21:01:50 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xg2zL-0008No-Ni; Tue, 22 Dec 2026 16:45:23 +0000
-Received: by outflank-mailman (input) for mailman id 1545338;
- Tue, 22 Dec 2026 16:45:22 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xg6zW-000212-Iz; Tue, 22 Dec 2026 21:01:50 +0000
+Received: by outflank-mailman (input) for mailman id 1545477;
+ Tue, 22 Dec 2026 21:01:48 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xg2zK-0008Ni-HS
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 16:45:22 +0000
+ (envelope-from <kuba@kernel.org>) id 1xg6zU-00020w-Jb
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 21:01:48 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xg2zJ-003d2S-UG
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 17:45:21 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xg6zT-00E5Yu-8G
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 22:01:47 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2aa910-2eae-0a2a0a5409dd-0a2a4501aa82-30
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 17:45:21 +0100
-Received: from [209.85.221.48] (helo=mail-wr1-f48.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2aa921-5bcc-0a2a45010019-d155dd30ed71-3
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 17:45:21 +0100
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-4efce28383aso646818f8f.1
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 08:45:21 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efe04844c1sm15101783f8f.6.2026.12.22.08.45.20
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 22 Dec 2026 08:45:20 -0800 (PST)
+ (envelope-from <kuba@kernel.org>)
+ id 6b2ae523-e002-0a2a0a5209dd-0a2a450cb062-24
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 22:01:47 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <kuba@kernel.org>)
+ id 6b2ae539-f479-0a2a450c0019-aceafc1f858c-3
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 22:01:46 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id AAADC410BE;
+ Tue, 22 Dec 2026 21:01:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BBEE1F000DA;
+ Tue, 22 Dec 2026 21:01:44 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,128 +47,60 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797957921; x=1798562721; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P1T6HEMqNAQyq/85BxWjM3d/Y7R70lGlGFdtLKoxp/4=;
-        b=MmqRpbTDEWfm3hUyTH+35vDzVl+9VT1g89tAX4LtKUZ2Ui5nyE8FskjgZL8+m5bOdc
-         s4cD0d3CGeCLf7qbetU/sB+kyfGDFUo1+ns7bAaDXuiZePktIKr+DAAFXC3EvjA/Syu8
-         PMKlHZKVu/hVc80wIC9qnIuInA87U758WRx6HKu28SSrLTgUh0Vu2rZO0GvxEgjh2Nuh
-         66nJxMvpQ0a3fCHvrCRLCoZNGMh37Xm14HcE40VYwk/JtGczIKeQ19ArH4BK3XucwH0I
-         YNoL/uQIcEYEa1wDd+v6QxXZsQETEYEB0RrFHmLuyyZp5dRcuscxk5elS5EpAC1hb3d/
-         gZgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797957921; x=1798562721;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P1T6HEMqNAQyq/85BxWjM3d/Y7R70lGlGFdtLKoxp/4=;
-        b=qeveQ2LS7CJyYPsc88H5NkRTGAFB20ov5vSuiLgwhrEKRlnXgSMtqxqS6KrDwOyyEu
-         jDUgHMLsMKNsvdd0wAj9bI4DdNL2kPUNITWRmJBCVKYB6gy1MTk06itFIQjkN3gyalNT
-         ZTCkfvf2nmabMfWVl3fXZglBJq1dDc/Y+q/v2zDB2dDHykwLW7VePFedScgtoGePBObC
-         YYnw+i4G2k8RJfaGBAft4/IiSMerqsS0NFtDMiBZNR6XV+38fGyJrf/9xFbeThqmxlx4
-         FvzMgN1wEWUXUAcYJPuqtmXB1p4Gd8BlrR1VbsJ5P91oQy7VCY64OSN1VacMhTHW2quV
-         H4pg==
-X-Forwarded-Encrypted: i=1; AL+hErEFlYH1crhdX/dcm9HDjDl7uLYiSQzkx6dVxBUFJLfZY4rMcL9fsbl3L798ixiS0yw8rsSkte+tM5c=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uFZaE5zymGNn+My6WXwxcmLwjocBp3ZAde3moJIfmDSAF43q+S2
-	V8xSMBpZ75LsUjRUK4nN6Y7LLxwIQEM1XN1r4TyjoCI9rk73txcyPt1c
-X-Gm-Gg: AZFdTZf18Mb2/JEoO1pt3QAQAA2ARhUHJKyNozBcObo4jswXCBQgUl0UUAZ/oAQ0cuR
-	h0X/eWSuh6TmsG0S1f1RUEvKCV66iIpVJBz+YJ0Ek9e7mkQElmOp7vwtjXXYwOe/xkj41ivC8FC
-	tQw8tBHBkFDQTWcOCgIYziTs1+PZg05++KudjODe+lUybtm0sIhLnMHc2mVXXL7eRtNeBGC+nfJ
-	yy8QCAWNcJLt98nVYGoT+DK2YfZbl7egm0x18ErPXNqPqDpud/1X03dxipWpF2IA20/SkCMI8Zr
-	VcoXevwrm/bz1HknVHUqde4dqZr7uw9dA6a8bKMTeZ5IG8y33s78y+FHKMrVBNXU0Ge0983/DJT
-	EGZsdlgWQM4TII3z5YqMOU72x0M96I7bAmKZhpSgsDFvktdcYWPDpUaXBUxJ1DurcICZsPDixK1
-	uS8R/wzveqnxkbWvkpk6W66zm0Y7hOkz0+6ftZbyL4pSyb3G+DaBkY/2TzB7PFrif6T6GmvI+nT
-	pq95BM/nZPWcejon9QouSyuweAKawNVOwQjiWfF70Y+MhoVCS/JVtbhOQZFIZsCNxGXfTIGHnTh
-	V+85yRxY1EHwoWDtqSEx8pB+ubU89WqrhB6wbQ5Q3TIMCfa4IH27iRxOwzJqK1Mp3poX53hFP6G
-	vi0REqwCa1LFOS53eZVfunQKICS3O7WLGTmKy39IaRy9Q
-X-Received: by 2002:a05:6000:290c:b0:4eb:67e3:f272 with SMTP id ffacd0b85a97d-4f00dc0458amr4609994f8f.36.1797957921040;
-        Tue, 22 Dec 2026 08:45:21 -0800 (PST)
-Message-ID: <4b8c8324-42ac-4a8f-b6dd-ad76e4b7a0d7@gmail.com>
-Date: Tue, 22 Dec 2026 17:45:19 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:Cc:Subject:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797973304;
+	bh=xZIDtdSwAWbiozCbRQ6ZEk5a0ds8BfHVwaVvLVOBUzI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mzJjMUF4Uc83qN/RD0uHoCBhnXYV583X8oDIBHEVts+qvg+NHdB+anvSLtq6ccipR
+	 zseiAIbhN+W6A9dMEZ/5wGbwzPe4PLhHuRS8dWah8cZGn22RnESZvwYdC67TUbbhNt
+	 eIuLHKmXPQZ6yYA6QXoMu4NLTgeoffG82nTIpBeRSi84QzEotMfOkZTWk4xVUMmAU0
+	 qM4r6pj35txObTZ9n9F8W+HTnPdw+jZAvg9N5IenmX8v7xjqo3iF1hgRAub8fi6s+A
+	 +NanFXX1vjSBZ4ksjskHCG0ZKJ2eEYgyllkEqX70xqX39uY+wgTAZGElh7NruQCcg4
+	 VIGCxQKfHxmGA==
+Date: Tue, 22 Dec 2026 13:01:43 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Juergen Gross <jgross@suse.com>
+Cc: Yuho Choi <oss.patchbox@gmail.com>, Stefano Stabellini
+ <sstabellini@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Oleksandr Tyshchenko
+ <oleksandr_tyshchenko@epam.com>, Jan Beulich <jbeulich@suse.com>,
+ xen-devel@lists.xenproject.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/2] xen-netfront: release TX grants safely on
+ disconnect
+Message-ID: <20261222130143.47a6c10f@kernel.org>
+In-Reply-To: <20261211213852.642577-4-oss.patchbox@gmail.com>
+References: <20261211213852.642577-4-oss.patchbox@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 31/42] xen/riscv: introduce imsic_migrate_vcpu()
-To: Jan Beulich <jbeulich@aol.com>
-Cc: Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Baptiste Le Duc <baptiste.le-duc@vates.tech>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <9fc0a0e78859f22b93b2ed222c684425733676fd.1794562488.git.oleksii.kurochko@gmail.com>
- <b2609f1c-d424-4a4c-a0fb-390946a6283b@aol.com>
-Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <b2609f1c-d424-4a4c-a0fb-390946a6283b@aol.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-d62444/1797957921-CB54D5FD-572792D6/0/0
+X-purgate-ID: tlsNG-d25034/1797973307-014C7A5B-0DB794F5/0/0
 X-purgate-type: clean
-X-purgate-size: 1649
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 732
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/22/26 4:09 PM, Jan Beulich wrote:
-> On 13.11.2026 16:48, Oleksii Kurochko wrote:
->> --- a/xen/arch/riscv/imsic.c
->> +++ b/xen/arch/riscv/imsic.c
->> @@ -1070,3 +1070,40 @@ void imsic_vsfile_attach(struct vcpu *v)
->>        */
->>       imsic_vsfile_set_vgein(v, hgei);
->>   }
->> +
->> +/*
->> + * Whether the h/w guest interrupt file of @v, the vCPU running on this pCPU,
->> + * belongs to another pCPU, i.e. has to be moved here by imsic_migrate_vcpu().
->> + * A vCPU without a h/w file has none to move.
->> + *
->> + * No lock is needed: vsfile_cpu of a running vCPU is changed only by the vCPU
->> + * itself, when it acquires a file in imsic_vsfile_attach().
->> + *
->> + * TODO: a s/w file, once supported, has to be moved too.
->> + */
->> +static bool imsic_vsfile_needs_move(const struct vcpu *v)
->> +{
->> +    unsigned int cpu = ACCESS_ONCE(v->arch.vimsic_state->vsfile_cpu);
->> +
->> +    ASSERT(v == current);
-> Both here and ...
+On Fri, 11 Dec 2026 21:38:30 +0000 Yuho Choi wrote:
+> Two fixes for TX slots whose grant the backend still uses.
 > 
->> +    return cpu != CPU_NONE && cpu != smp_processor_id();
->> +}
->> +
->> +/*
->> + * Make the h/w guest interrupt file of @v belong to the pCPU @v runs on.
->> + *
->> + * Has to be called by @v itself (see the ASSERT() below), right before it
->> + * enters the guest: as long as @v runs on this pCPU, it can neither run on
->> + * nor be moved to another one, so its file can't be in use elsewhere while
->> + * it is moved.
->> + */
->> +void imsic_migrate_vcpu(struct vcpu *v)
->> +{
->> +    ASSERT(v == current);
-> ... here: Why are the parameters named "v" (and not "curr") then?
+> Patch 1 makes xennet_release_tx_bufs() free a TX skb only after its
+> grant has been ended. The skb head is usually slab memory, which
+> get_page() cannot pin, so today the head can be freed while the backend
+> still maps it, and get_page() warns about it since v6.14.
+> 
+> Patch 2 keeps a TX slot in place when xennet_tx_buf_gc() fails to end
+> its grant, so that the disconnect path can still release it instead of
+> losing track of the skb. It relies on patch 1.
 
-No good reason: they're always current, so I'll rename them to curr.
-
-~ Oleksii
+Juergen, these needs your eyes even tho they are tagged for net.
+Please take them via your tree if they look good.
+-- 
+pw-bot: nap
 
