@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071D0606A31A
-	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C93606A31A
+	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 01:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxtHoh/Z
-Received: from list by lists.xenproject.org with outflank-mailman.1544688.1719865 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9NcF7uh
+Received: from list by lists.xenproject.org with outflank-mailman.1544697.1719877 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfozR-0000wd-JB; Tue, 22 Dec 2026 01:48:33 +0000
+	id 1xfp7t-0002Zi-Dm; Tue, 22 Dec 2026 01:57:17 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544688.1719865; Tue, 22 Dec 2026 01:48:33 +0000
+Received: by outflank-mailman (output) from mailman id 1544697.1719877; Tue, 22 Dec 2026 01:57:17 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfozR-0000wW-GT; Tue, 22 Dec 2026 01:48:33 +0000
-Received: by outflank-mailman (input) for mailman id 1544688;
- Tue, 22 Dec 2026 01:48:31 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xfp7t-0002Zb-Az; Tue, 22 Dec 2026 01:57:17 +0000
+Received: by outflank-mailman (input) for mailman id 1544697;
+ Tue, 22 Dec 2026 01:57:15 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xfozP-0000wQ-Pu
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 01:48:31 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xfp7r-0002ZV-U4
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 01:57:15 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfozO-0017bQ-9V
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 02:48:30 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xfp7q-00EYtd-UJ
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 02:57:14 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b29d6db-2eae-0a2a0a5409dd-0a2a450cade8-4
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 02:48:30 +0100
-Received: from [172.234.252.31] (helo=sea.source.kernel.org)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b29d8f4-2eae-0a2a0a5409dd-0a2a4505c8f4-6
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 02:57:14 +0100
+Received: from [172.105.4.254] (helo=tor.source.kernel.org)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b29d6ec-f479-0a2a450c0019-aceafc1facc8-3
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 02:48:29 +0100
+ id 6b29d8f9-4cb1-0a2a45050019-ac6904fec0f0-3
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 02:57:14 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B19AF417A5;
- Tue, 22 Dec 2026 01:48:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4EC11F000DA;
- Tue, 22 Dec 2026 01:48:25 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3C7F360CEC;
+ Tue, 22 Dec 2026 01:57:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143CC1F000DB;
+ Tue, 22 Dec 2026 01:57:10 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,38 +49,40 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797904107;
-	bh=J2ZvVDAJZEdqBxjoljFv/SAe4tsSxHoZ93zEYzvxei0=;
+	s=k20260515; t=1797904632;
+	bh=K8adC5BxlDYOemL8h1f2OcVzavh3DQjRT9XqWz4edU8=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=VxtHoh/ZrTGJw8RcxrXkZzUGBzZzc7GZIjf0UfOZhAqU5kBVMbjrnF2ereUJba5hj
-	 6/bM1KI2vTFzQ2QNkq3M8StH3EOffNIHTW03NlMFlDnpEPRX6IK8+Qijb1BY+4rSgH
-	 sgkZL6F8NQrCu/YreHvLdUzQHIKRR2nOvBUvqCzaOTWI2CIKljTRQI4o4opsBDsrKZ
-	 ha9tBaAmLoc7Ep0sBnfYD2FCZ1LsYwu1RUTMyjGIXUuyobSBiYtUfqL+RsP8/J0dbi
-	 10ZnLYUiAkLUml2QywStd413pdKAdcYXZRO8psWRWsocMUv927xD091r8j9gKga/GK
-	 r013mNnG7GBZw==
-Date: Mon, 21 Dec 2026 17:48:24 -0800 (PST)
+	b=c9NcF7uhXjOySNJ1Ks5VhkK+8jvuy95X8yYit1PX/e12WnOJ1OpdYbE0VOct0YAMS
+	 tpH1j36UGnn3wDwItXGHATWRh5h0QQZ3QAn2dpdlfAGkUkQozKtMSCRDb8vqTQxYh+
+	 zXLtorOhYOOUjq2pfjV5WShLNlIsnLoCLZGxHiRFE8gOwNTLgE86tTCnKHGzH6/ouD
+	 7xuq47hFqC7Vw0ZMEKQvLeSgp6MEWkpyUGOEjufrmqGyICpnUrWx5klqbkz7r5rTaK
+	 DAB1SEg808clm3RdW8fqSH9dNyXbEsy9CXl2ycQN4wUf4lf30zqq3TiATmjEtl2adL
+	 TYU0ractyMF4w==
+Date: Mon, 21 Dec 2026 17:57:10 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
-To: Mykola Kvach <Mykola_Kvach@epam.com>
-cc: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
-    Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>, 
-    Bertrand Marquis <bertrand.marquis@arm.com>, 
-    "michal.orzel | Guest" <michal.orzel@amd.com>, 
-    Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>, 
+To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
+cc: Xen-devel <xen-devel@lists.xenproject.org>, 
+    Alistair Francis <alistair.francis@wdc.com>, 
+    Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+    Connor Davis <connojdavis@gmail.com>, 
+    Oleksii Kurochko <oleksii.kurochko@gmail.com>, 
     Andrew Cooper <andrew.cooper3@citrix.com>, 
     Anthony PERARD <anthony.perard@vates.tech>, 
-    Jan Beulich <jan@xenproject.org>, 
-    =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>
-Subject: Re: [PATCH v2] xen/domctl: require a completed shutdown before
- resuming a domain
-In-Reply-To: <20261220224315.388719-1-mykola_kvach@epam.com>
-Message-ID: <4ddb2b5e-404b-c39e-b889-2d7f7441c38a@kernel.org>
-References: <20261220224315.388719-1-mykola_kvach@epam.com>
+    "Orzel, Michal" <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>, 
+    Julien Grall <julien@xen.org>, 
+    =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
+    Stefano Stabellini <sstabellini@kernel.org>
+Subject: Re: [PATCH] xen/riscv: use the SBI SRST extension to power off in
+ machine_halt()
+In-Reply-To: <MA0PR01MB9217C5C2D22325A14A11B077FD592@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+Message-ID: <e872cf89-a593-2bfd-fe76-4ef1959f70eb@kernel.org>
+References: <MA0PR01MB9217C5C2D22325A14A11B077FD592@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-d25034/1797904110-52530A5B-FAC1CC38/0/0
+X-purgate-ID: tlsNG-c201ff/1797904634-71AAF2A1-BB48D14E/0/0
 X-purgate-type: clean
-X-purgate-size: 5831
+X-purgate-size: 3092
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -89,156 +91,76 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 20 Dec 2026, Mykola Kvach wrote:
-> XEN_DOMCTL_resumedomain can clear a reason set with SCHEDOP_shutdown_code
-> before shutdown starts. It can also undo a shutdown while a vCPU is
-> still deferring it.
+On Mon, 21 Dec 2026, Anandu Padinhare wrote:
+> machine_halt() only uses the legacy SBI v0.1 SHUTDOWN call, which the
+> SBI specification deprecates in favour of the System Reset (SRST)
+> extension. Commit 5cf9c567c40d ("xen/riscv: use the SBI SRST extension
+> to reboot in machine_restart()") already moved machine_restart() to
+> SRST.
 > 
-> Check for completed shutdown under shutdown_lock before changing the
-> domain state. Return -EINVAL if shutdown has not started or is still in
-> progress. A repeated resume therefore also returns -EINVAL.
+> Request the shutdown through SRST first, and keep the legacy call as a
+> fallback for when SRST isn't available or the call returns. Firmware
+> that implements SRST but not the legacy extension (e.g. RustSBI) now
+> powers off instead of hanging. If the SRST shutdown fails, an error is
+> printed before the fallback. Without SRST, only the legacy call is
+> made, as before. This also applies when machine_restart() falls back
+> to machine_halt() after a failed reboot.
 > 
-> Soft reset already checks the vCPUs before resetting domain resources.
-> After a successful reset, clear the old shutdown state and release the
-> shutdown pauses without calling arch_domain_resume(). This also works
-> with on_reboot="soft-reset", where the shutdown reason is reboot.
+> As Arm and x86 do, call console_start_sync() before the SBI calls, so
+> that pending console output is flushed. panic() and machine_restart()
+> already do this before calling machine_halt(), but start_xen() doesn't.
 > 
-> Commit ce24d6ae8cd5 ("xen/arm: Add host system suspend backend") added
-> a domain_resume() call in system_suspend(). Check its return value with
-> BUG_ON(), since failing to resume the last awake control domain leaves
-> no control domain to resume the others.
-> 
-> Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
+> Signed-off-by: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
 
 Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
 
 
-> Changes in v2:
-> - Check the return value in system_suspend() with BUG_ON() and explain
->   the last-control-domain requirement (Stefano).
-> - Rebase the RFC onto current staging.
+> ---
+> Tested in QEMU (virt, OpenSBI v1.8, debug and release builds), also
+> with OpenSBI built without the legacy extension. With SRST, halt powers
+> off through SRST and the legacy call isn't reached. Without the legacy
+> extension, the old code hangs and this powers off. When the SRST
+> shutdown isn't supported, the error is printed and the legacy call is
+> still made. Without SRST, behaviour is unchanged. Not tested on
+> hardware.
 > 
-> RFC: https://lore.kernel.org/xen-devel/20261120143631.145677-1-mykola_kvach@epam.com/
+> I left the TODO in machine_halt() as is. It is now only reached when
+> neither SBI call powered the system off. Should it stay, or be dropped?
 > 
->  xen/arch/arm/suspend.c      |  2 +-
->  xen/common/domain.c         | 22 +++++++++++++++++++---
->  xen/common/domctl.c         |  2 +-
->  xen/include/public/domctl.h |  1 +
->  xen/include/xen/sched.h     |  2 +-
->  5 files changed, 23 insertions(+), 6 deletions(-)
+>  xen/arch/riscv/include/asm/sbi.h | 1 +
+>  xen/arch/riscv/shutdown.c        | 7 +++++++
+>  2 files changed, 8 insertions(+)
 > 
-> diff --git a/xen/arch/arm/suspend.c b/xen/arch/arm/suspend.c
-> index 815e41242a3308a3f2dcdf666930de8fab0a397d..8001cf16d98bf8cb409ce50d56f09963b4e709e3 100644
-> --- a/xen/arch/arm/suspend.c
-> +++ b/xen/arch/arm/suspend.c
-> @@ -181,7 +181,7 @@ static void system_suspend(void *data)
->      else
->          printk(XENLOG_INFO "Xen resumed\n");
+> diff --git a/xen/arch/riscv/include/asm/sbi.h b/xen/arch/riscv/include/asm/sbi.h
+> index 5b56c6b072..7499019891 100644
+> --- a/xen/arch/riscv/include/asm/sbi.h
+> +++ b/xen/arch/riscv/include/asm/sbi.h
+> @@ -54,6 +54,7 @@
+>  #define SBI_EXT_SRST_RESET              0x0
 >  
-> -    domain_resume(d);
-> +    BUG_ON(domain_resume(d));
->  }
+>  /* SBI SRST reset types */
+> +#define SBI_SRST_RESET_TYPE_SHUTDOWN    0x0
+>  #define SBI_SRST_RESET_TYPE_COLD_REBOOT 0x1
 >  
->  static DECLARE_TASKLET(system_suspend_tasklet, system_suspend, NULL);
-> diff --git a/xen/common/domain.c b/xen/common/domain.c
-> index 5e08889ecc6a07b613125a869ce2dac2852329a5..62c05f26624f95243a4a52fa62533470881971d9 100644
-> --- a/xen/common/domain.c
-> +++ b/xen/common/domain.c
-> @@ -1431,9 +1431,10 @@ int domain_shutdown(struct domain *d, u8 reason)
->      return 0;
->  }
+>  /* SBI SRST reset reasons */
+> diff --git a/xen/arch/riscv/shutdown.c b/xen/arch/riscv/shutdown.c
+> index 7047a0df3e..ee04dea037 100644
+> --- a/xen/arch/riscv/shutdown.c
+> +++ b/xen/arch/riscv/shutdown.c
+> @@ -7,6 +7,13 @@
 >  
-> -void domain_resume(struct domain *d)
-> +static int domain_leave_shutdown_state(struct domain *d, bool resume)
+>  void machine_halt(void)
 >  {
->      struct vcpu *v;
-> +    int rc = 0;
->  
->      /*
->       * Some code paths assume that shutdown status does not get reset under
-> @@ -1443,9 +1444,16 @@ void domain_resume(struct domain *d)
->  
->      spin_lock(&d->shutdown_lock);
->  
-> +    if ( resume && !domain_shutdown_completed(d) )
-> +    {
-> +        rc = -EINVAL;
-> +        goto out_unlock;
-> +    }
+> +    /* Flush pending console output and make later printk() synchronous. */
+> +    console_start_sync();
 > +
->      d->shutdown_state = DOMSHUTDOWN_none;
->  
-> -    arch_domain_resume(d);
-> +    if ( resume )
-> +        arch_domain_resume(d);
->  
->      d->shutdown_code = SHUTDOWN_CODE_INVALID;
->  
-> @@ -1456,9 +1464,17 @@ void domain_resume(struct domain *d)
->          v->paused_for_shutdown = 0;
->      }
->  
-> + out_unlock:
->      spin_unlock(&d->shutdown_lock);
->  
->      domain_unpause(d);
+> +    sbi_system_reset(SBI_SRST_RESET_TYPE_SHUTDOWN,
+> +                     SBI_SRST_RESET_REASON_NONE);
 > +
-> +    return rc;
-> +}
-> +
-> +int domain_resume(struct domain *d)
-> +{
-> +    return domain_leave_shutdown_state(d, true);
->  }
+> +    /* Fall back to the legacy call if SRST isn't supported or failed. */
+>      sbi_shutdown();
 >  
->  int vcpu_start_shutdown_deferral(struct vcpu *v)
-> @@ -1813,7 +1829,7 @@ int domain_soft_reset(struct domain *d, bool resuming)
->  
->      rc = arch_domain_soft_reset(d);
->      if ( !rc )
-> -        domain_resume(d);
-> +        rc = domain_leave_shutdown_state(d, false);
->      else
->          domain_crash(d);
->  
-> diff --git a/xen/common/domctl.c b/xen/common/domctl.c
-> index 746d269f97b1931ecbf51f4608eaf4be84401f4c..be1051e0108f49e2fd7772ac5adf6946444c7e7e 100644
-> --- a/xen/common/domctl.c
-> +++ b/xen/common/domctl.c
-> @@ -673,7 +673,7 @@ long do_domctl(XEN_GUEST_HANDLE_PARAM(xen_domctl_t) u_domctl)
->          if ( d == current->domain ) /* no domain_pause() */
->              ret = -EINVAL;
->          else
-> -            domain_resume(d);
-> +            ret = domain_resume(d);
->          break;
->  
->      case XEN_DOMCTL_createdomain:
-> diff --git a/xen/include/public/domctl.h b/xen/include/public/domctl.h
-> index 4ca8a2d7ca65e21c3c1020d9428d6f180f7fe783..974c9327e74d2288e582708e2eb6b62d9cc3cbac 100644
-> --- a/xen/include/public/domctl.h
-> +++ b/xen/include/public/domctl.h
-> @@ -1311,6 +1311,7 @@ struct xen_domctl {
->  #define XEN_DOMCTL_settimeoffset                 24
->  #define XEN_DOMCTL_getvcpuaffinity               25
->  #define XEN_DOMCTL_real_mode_area                26 /* Obsolete PPC only */
-> +/* Return -EINVAL unless the domain has completed shutdown. */
->  #define XEN_DOMCTL_resumedomain                  27
->  #define XEN_DOMCTL_sendtrigger                   28
->  #define XEN_DOMCTL_subscribe                     29
-> diff --git a/xen/include/xen/sched.h b/xen/include/xen/sched.h
-> index 29ecc97c11d9ae35855bb6cae97b0acb98a94639..9ac93580a98755e63b8a05b169d1bb6b2610e5a5 100644
-> --- a/xen/include/xen/sched.h
-> +++ b/xen/include/xen/sched.h
-> @@ -849,7 +849,7 @@ static inline void put_pg_owner(struct domain *pg_owner)
->  void domain_destroy(struct domain *d);
->  int domain_kill(struct domain *d);
->  int domain_shutdown(struct domain *d, u8 reason);
-> -void domain_resume(struct domain *d);
-> +int domain_resume(struct domain *d);
->  
->  int domain_soft_reset(struct domain *d, bool resuming);
->  
+>      /* TODO: Cope with sbi_shutdown() not being implemented. */
 > 
 > base-commit: 4d908c5ec815a81eb4c98108ec3eb5492fa62671
 > -- 
