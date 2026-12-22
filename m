@@ -2,43 +2,44 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085A9606A31A
-	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 03:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8AF606A33E
+	for <xen-devel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8z2CkMP
-Received: from list by lists.xenproject.org with outflank-mailman.1544759.1719944 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ChE+ds/2
+Received: from list by lists.xenproject.org with outflank-mailman.1544831.1719952 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfqhv-0003OM-EA; Tue, 22 Dec 2026 03:38:35 +0000
+	id 1xfv1S-0006fC-DR; Tue, 22 Dec 2026 08:15:02 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1544759.1719944; Tue, 22 Dec 2026 03:38:35 +0000
+Received: by outflank-mailman (output) from mailman id 1544831.1719952; Tue, 22 Dec 2026 08:15:02 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xfqhv-0003OF-BD; Tue, 22 Dec 2026 03:38:35 +0000
-Received: by outflank-mailman (input) for mailman id 1544759;
- Tue, 22 Dec 2026 03:38:33 +0000
+	id 1xfv1S-0006f5-Ap; Tue, 22 Dec 2026 08:15:02 +0000
+Received: by outflank-mailman (input) for mailman id 1544831;
+ Tue, 22 Dec 2026 08:13:07 +0000
 Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xfqht-0003O9-NC
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 03:38:33 +0000
+ (envelope-from <2024302183046@whu.edu.cn>) id 1xfuzZ-0006ax-8D
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 08:13:07 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xfqhs-0054E2-7v
- for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 04:38:32 +0100
+ id 1xfuzY-005kjw-3X
+ for xen-devel@lists.xenproject.org; Tue, 22 Dec 2026 09:13:04 +0100
 Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <sstabellini@kernel.org>)
- id 6b29f0a8-e002-0a2a0a5209dd-0a2a4508eada-12
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 04:38:32 +0100
-Received: from [172.105.4.254] (helo=tor.source.kernel.org)
- by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <sstabellini@kernel.org>)
- id 6b29f0b7-f659-0a2a45080019-ac6904fe88aa-3
- for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 04:38:31 +0100
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7B0D061871;
- Tue, 22 Dec 2026 03:38:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC51F1F000D9;
- Tue, 22 Dec 2026 03:38:28 +0000 (UTC)
+ (envelope-from <2024302183046@whu.edu.cn>)
+ id 6b2a3104-8faa-0a2a0a5109dd-0a2a4508bd0e-36
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 09:13:02 +0100
+Received: from [206.189.79.184] (helo=zg8tmja2lje4os43os4xodqa.icoremail.net)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTP (eXpurgate 4.57.1)
+ (envelope-from <2024302183046@whu.edu.cn>)
+ id 6b2a310c-f659-0a2a45080019-cebd4fb8c1d1-1
+ for <xen-devel@lists.xenproject.org>; Tue, 22 Dec 2026 09:13:01 +0100
+Received: from whu.edu.cn (unknown [10.1.14.8])
+ by app2 (Coremail) with UTF8SMTP id Bw4BCgDXzBcJMSprQoOMAA--.31642S2;
+ Tue, 22 Dec 2026 16:12:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+ by mtasvr (Coremail) with SMTP id _____wBXXl4HMSprprUdAQ--.2293S2;
+ Tue, 22 Dec 2026 16:12:57 +0800 (CST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,333 +48,147 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797910710;
-	bh=m7jXtNEbFVkSV4EENHkW5uGY6EkAZKwFD/oCdZWAZRM=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=B8z2CkMPQaqdy5/LehDPIA7keviegkwpKCd1fAtFHpERhGdpL06UBscSZnRzES2Ge
-	 3yQ/cE928oRYeep2p77caFjn2TdWqYYvfV3q2YdP1h/HU6jbawl4KgsbchBbP6fIrq
-	 3d1wsH1ImXra0to2G9eCj0Zx90NhPG3wH1kZsMmXN6zTUcuISExhsrnjoId/ef2oPZ
-	 EugxMXbJPtyLOLSgubf6u8Oxb7f35z0yT7y/wO03bGML+8zHQrH7XtahBVb4fbFFeC
-	 TOxg05xTnWJW1xdrtCoQr669MsD+6HcQCcLctbya/ZmbdZYRM1BIXeKU8TjrrMkkf3
-	 RTbSpEcLADlwQ==
-Date: Mon, 21 Dec 2026 19:38:26 -0800 (PST)
-From: Stefano Stabellini <sstabellini@kernel.org>
-To: Roger Pau Monne <roger.pau@amd.com>
-cc: xen-devel@lists.xenproject.org, alejandro.garciavallejo@amd.com, 
-    Andrew Cooper <andrew.cooper3@citrix.com>, 
-    Anthony PERARD <anthony.perard@vates.tech>, 
-    Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>, 
-    Julien Grall <julien@xen.org>, Stefano Stabellini <sstabellini@kernel.org>
-Subject: Re: [PATCH v4 2/4] xen/rcu: simplify RCU implementation
-In-Reply-To: <2c0f4a036d1afed151074d81b44d372135775543.1797859711.git.roger.pau@amd.com>
-Message-ID: <f28bfb36-32c4-a959-60d8-2777300e68ad@kernel.org>
-References: <cover.1797859711.git.roger.pau@amd.com> <2c0f4a036d1afed151074d81b44d372135775543.1797859711.git.roger.pau@amd.com>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=dkim header.d=whu.edu.cn header.i="@whu.edu.cn" header.h="Received:Received:From:To:Cc:Subject:Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=fBvJ1GQV3pNKRTAIG9lx7V5xU6q/DVPei1k7KW29Nlo=;
+	b=ChE+ds/2zxETTxqLa0yQDRbp32W4IbnduUSncaH/AAJxnj+LaDkP05NGoYw+Xl
+	pBWCMOqyjxY4UA3XZCTelOZ+tTkg19B0NIGpTNcRE+lXxpS7EvhymAT9Esl/E8sV
+	CNdgeBG3kRIYUgzta1unMrKIigJc1hjks6w9NhZ+YJbEc=
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To:
+ Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
+Subject: [BUG] xen/pvcalls: deadlock in backend_disconnect() holding
+ socket_lock across destroy_workqueue()
+Date: Tue, 22 Dec 2026 16:12:56 +0800
+Message-ID: <179792717634.243262.9598188321358830915@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-c1860d/1797910712-CCB7187B-603F66CE/0/0
+X-CM-TRANSID:Bw4BCgDXzBcJMSprQoOMAA--.31642S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxXrykAFyrAr1UCFy8GFy7trb_yoWrKw4DpF
+	y3Gr43tr4kArn3Zr9rAa1xWryUZw47Kw13Gw1UGF9ayrsFkr4Yq3yjya1FyrWUKF9rAF4U
+	Jw4xKry7CFnFk3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
+	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
+	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
+	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2
+	z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYJCGspRzUlQQAAsR
+X-purgate-ID: tlsNG-c1860d/1797927182-CDD4887B-9700B58E/0/0
 X-purgate-type: clean
-X-purgate-size: 9936
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 4619
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026, Roger Pau Monne wrote:
-> The current implementation has two shortcomings for certain Xen usages:
-> 
->  * When using the null scheduler it's possible for a CPU to never enter Xen
->    context.  A CPU not entering Xen context can block other CPUs from
->    executing RCU callbacks, as there will be no quiescent state observed if
->    the CPU doesn't enter Xen context.
-> 
->  * If a certain amount of callbacks are pending, RCU will try to force a
->    quiescent state, by sending an IPI to remote CPUs.  This causes unwanted
->    interference.
-> 
-> Keep track of the RCU epoch when a callback was added, and only execute it
-> once all CPUs are either outside of RCU critical regions, or any CPUs
-> inside of RCU critical regions have entered such past the epoch when the
-> callback was queued.  Knowing whether a CPU is inside a RCU critical region
-> is done based on the CPU rcu_lock_cnt value.
+Hi,
 
+During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+deadlock in the Xen pvcalls backend driver when backend_disconnect()
+tears down passive socket mappings while holding fedata->socket_lock.
 
-In a few places the code doesn't call rcu_read_lock() as it should
-(e.g. do_IRQ_guest()). To make it safe, we could hold rcu_read_lock()
-while running in Xen, dropping it when entering the guest or idle and
-at softirq points, see below.
+I am sending this as a bug report rather than a patch because simply
+dropping fedata->socket_lock around teardown while fedata->irq is still
+bound opens concurrent request-ring races, whereas moving
+unbind_from_irqhandler() earlier conflicts with work items still calling
+notify_remote_via_irq(fedata->irq).
 
-Separately, we also need to add the corresponding smp_rmb() to match
-with the smp_wmb() that I mentioned on a comment to the previous patch.
+1. Deadlock between backend_disconnect() and __pvcalls_back_accept()
+--------------------------------------------------------------------
+In drivers/xen/pvcalls-back.c:1003, backend_disconnect() acquires
+fedata->socket_lock via down(&fedata->socket_lock) at line 1014 and
+iterates fedata->socketpass_mappings (lines 1020-1032), calling
+pvcalls_back_release_passive() (line 1030) while still holding
+fedata->socket_lock:
 
-diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
-index 589dd480028d..42d0fe1ba80d 100644
---- a/xen/arch/arm/domain.c
-+++ b/xen/arch/arm/domain.c
-@@ -50,8 +50,10 @@ static void do_idle(void)
-     local_irq_disable();
-     if ( cpu_is_haltable(cpu) )
-     {
-+        __rcu_read_unlock();
-         dsb(sy);
-         wfi();
-+        __rcu_read_lock();
-     }
-     local_irq_enable();
- 
-diff --git a/xen/arch/arm/traps.c b/xen/arch/arm/traps.c
-index 2c34c6f9db5b..a916a5a0b52e 100644
---- a/xen/arch/arm/traps.c
-+++ b/xen/arch/arm/traps.c
-@@ -1995,6 +1995,8 @@ void asmlinkage enter_hypervisor_from_guest_preirq(void)
- {
-     struct vcpu *v = current;
- 
-+    __rcu_read_lock();
-+
-     /* If the guest has disabled the workaround, bring it back on. */
-     if ( needs_ssbd_flip(v) )
-         arm_smccc_1_1_smc(ARM_SMCCC_ARCH_WORKAROUND_2_FID, 1);
-@@ -2341,6 +2343,8 @@ void asmlinkage leave_hypervisor_to_guest(void)
-      */
-     if ( needs_ssbd_flip(current) )
-         arm_smccc_1_1_smc(ARM_SMCCC_ARCH_WORKAROUND_2_FID, 0);
-+
-+    __rcu_read_unlock();
- }
- 
- /*
-diff --git a/xen/arch/x86/acpi/cpu_idle.c b/xen/arch/x86/acpi/cpu_idle.c
-index 874346199ed3..c51b6e5d8929 100644
---- a/xen/arch/x86/acpi/cpu_idle.c
-+++ b/xen/arch/x86/acpi/cpu_idle.c
-@@ -780,7 +780,9 @@ static void cf_check acpi_processor_idle(void)
-             update_last_cx_stat(power, cx, t1);
- 
-             /* Invoke C2 */
-+            __rcu_read_unlock();
-             acpi_idle_do_entry(cx);
-+            __rcu_read_lock();
-             /* Get end time (ticks) */
-             t2 = alternative_call(cpuidle_get_tick);
-             trace_exit_reason(irq_traced);
-@@ -842,7 +844,9 @@ static void cf_check acpi_processor_idle(void)
-         }
- 
-         /* Invoke C3 */
-+        __rcu_read_unlock();
-         acpi_idle_do_entry(cx);
-+        __rcu_read_lock();
- 
-         if ( (cx->type == ACPI_STATE_C3) &&
-              power->flags.bm_check && power->flags.bm_control )
-diff --git a/xen/arch/x86/cpu/mwait-idle.c b/xen/arch/x86/cpu/mwait-idle.c
-index 735ba961a909..85ce06ccf3c7 100644
---- a/xen/arch/x86/cpu/mwait-idle.c
-+++ b/xen/arch/x86/cpu/mwait-idle.c
-@@ -1109,8 +1109,10 @@ static void cf_check mwait_idle(void)
- 
- 	update_last_cx_stat(power, cx, before);
- 
-+	__rcu_read_unlock();
- 	mwait_idle_with_hints(cx->address,
- 			      cx->irq_enable_early ? 0 : MWAIT_ECX_INTERRUPT_BREAK);
-+	__rcu_read_lock();
- 
- 	after = alternative_call(cpuidle_get_tick);
- 
-diff --git a/xen/arch/x86/domain.c b/xen/arch/x86/domain.c
-index 1601604313dd..2ed838e05685 100644
---- a/xen/arch/x86/domain.c
-+++ b/xen/arch/x86/domain.c
-@@ -90,9 +90,11 @@ static void cf_check default_idle(void)
-     local_irq_disable();
-     if ( cpu_is_haltable(smp_processor_id()) )
-     {
-+        __rcu_read_unlock();
-         spec_ctrl_enter_idle(info);
-         safe_halt();
-         spec_ctrl_exit_idle(info);
-+        __rcu_read_lock();
-     }
-     else
-         local_irq_enable();
-diff --git a/xen/arch/x86/hvm/svm/svm.c b/xen/arch/x86/hvm/svm/svm.c
-index b15de1b2d7a8..f570a5a977a3 100644
---- a/xen/arch/x86/hvm/svm/svm.c
-+++ b/xen/arch/x86/hvm/svm/svm.c
-@@ -1035,6 +1035,8 @@ void asmlinkage svm_vmenter_helper(void)
-     vmcb->rip = regs->rip;
-     vmcb->rsp = regs->rsp;
-     vmcb->rflags = regs->rflags | X86_EFLAGS_MBS;
-+
-+    __rcu_read_unlock();
- }
- 
- static void svm_guest_osvw_init(struct domain *d)
-@@ -2577,6 +2579,8 @@ void asmlinkage svm_vmexit_handler(void)
-     bool vcpu_guestmode = false;
-     struct vlapic *vlapic = vcpu_vlapic(v);
- 
-+    __rcu_read_lock();
-+
-     regs->rax = vmcb->rax;
-     regs->rip = vmcb->rip;
-     regs->rsp = vmcb->rsp;
-diff --git a/xen/arch/x86/hvm/vmx/vmcs.c b/xen/arch/x86/hvm/vmx/vmcs.c
-index e84f3be46adb..3626357fe4de 100644
---- a/xen/arch/x86/hvm/vmx/vmcs.c
-+++ b/xen/arch/x86/hvm/vmx/vmcs.c
-@@ -1832,6 +1832,8 @@ void vmx_vmentry_failure(void)
-     struct vcpu *curr = current;
-     unsigned long error;
- 
-+    __rcu_read_lock();
-+
-     __vmread(VM_INSTRUCTION_ERROR, &error);
-     gprintk(XENLOG_ERR, "VM%s error: %#lx\n",
-             curr->arch.hvm.vmx.launched ? "RESUME" : "LAUNCH", error);
-diff --git a/xen/arch/x86/hvm/vmx/vmx.c b/xen/arch/x86/hvm/vmx/vmx.c
-index 6d2bddc3f8b7..a35e9f86fe72 100644
---- a/xen/arch/x86/hvm/vmx/vmx.c
-+++ b/xen/arch/x86/hvm/vmx/vmx.c
-@@ -4173,6 +4173,8 @@ void asmlinkage vmx_vmexit_handler(struct cpu_user_regs *regs)
-     struct vcpu *v = current;
-     struct domain *currd = v->domain;
- 
-+    __rcu_read_lock();
-+
-     __vmread(GUEST_RIP,    &regs->rip);
-     __vmread(GUEST_RSP,    &regs->rsp);
-     __vmread(GUEST_RFLAGS, &regs->rflags);
-@@ -5019,6 +5021,8 @@ bool asmlinkage vmx_vmenter_helper(const struct cpu_user_regs *regs)
-     __vmwrite(GUEST_RSP,    regs->rsp);
-     __vmwrite(GUEST_RFLAGS, regs->rflags | X86_EFLAGS_MBS);
- 
-+    __rcu_read_unlock();
-+
-     return true;
- }
- 
-diff --git a/xen/arch/x86/irq.c b/xen/arch/x86/irq.c
-index 5493b548966d..3de7660ec85e 100644
---- a/xen/arch/x86/irq.c
-+++ b/xen/arch/x86/irq.c
-@@ -1985,6 +1985,7 @@ void do_IRQ(struct cpu_user_regs *regs)
-     int               irq = this_cpu(vector_irq)[vector];
-     const struct cpu_user_regs *old_regs = set_irq_regs(regs);
- 
-+    __rcu_read_lock();
-     perfc_incr(irqs);
-     this_cpu(irq_count)++;
-     irq_enter();
-@@ -2124,6 +2125,7 @@ void do_IRQ(struct cpu_user_regs *regs)
-  out_no_unlock:
-     irq_exit();
-     set_irq_regs(old_regs);
-+    __rcu_read_unlock();
- }
- 
- static inline bool is_free_pirq(const struct domain *d,
-diff --git a/xen/common/rcupdate.c b/xen/common/rcupdate.c
-index 2935054038ca..995d8a3068f4 100644
---- a/xen/common/rcupdate.c
-+++ b/xen/common/rcupdate.c
-@@ -466,6 +466,9 @@ static void rcu_init_percpu_data(int cpu, struct rcu_data *rdp)
-     memset(rdp, 0, sizeof(*rdp));
-     INIT_LIST_HEAD(&rdp->pending);
-     init_timer(&rdp->idle_timer, rcu_idle_timer_handler, rdp, cpu);
-+    /* The CPU starts running in Xen: implicit read-side critical section. */
-+    per_cpu(rcu_lock_epoch, cpu) = rcu_epoch;
-+    per_cpu(rcu_lock_cnt, cpu) = 1;
- }
- 
- static int cf_check cpu_callback(
-diff --git a/xen/common/softirq.c b/xen/common/softirq.c
-index dc3aabce3330..38e5b017336a 100644
---- a/xen/common/softirq.c
-+++ b/xen/common/softirq.c
-@@ -41,6 +41,12 @@ static void __do_softirq(unsigned long ignore_mask)
-          */
-         cpu = smp_processor_id();
- 
-+        if ( rcu_allowed )
-+        {
-+            /* Quiescent state: refresh the implicit read-side section. */
-+            __rcu_read_unlock();
-+            __rcu_read_lock();
-+        }
-         if ( rcu_allowed && rcu_pending(cpu) )
-             rcu_check_callbacks(cpu);
- 
-diff --git a/xen/include/xen/rcupdate.h b/xen/include/xen/rcupdate.h
-index 3916f80e8d0c..9ff0fdbb3ddd 100644
---- a/xen/include/xen/rcupdate.h
-+++ b/xen/include/xen/rcupdate.h
-@@ -45,32 +45,47 @@ DECLARE_PER_CPU(unsigned int, rcu_lock_epoch);
- 
- extern unsigned int rcu_epoch;
- 
--static inline void rcu_quiesce_disable(void)
-+/*
-+ * Code running in Xen is an implicit RCU read-side critical section: the
-+ * count is 1 there, and is only dropped while the CPU is halted in idle or
-+ * running guest code, and refreshed at every softirq processing point.
-+ */
-+static inline void __rcu_read_lock(void)
- {
-     unsigned int cpu = smp_processor_id();
- 
--    preempt_disable();
-     /*
-      * Store the epoch ahead of increasing the count: an interrupt taking the
-      * RCU lock must not find the count raised and a stale epoch.
-      */
-     if ( !per_cpu(rcu_lock_cnt, cpu) )
-         per_cpu(rcu_lock_epoch, cpu) = rcu_epoch;
--    barrier();
-+    smp_wmb();
-     per_cpu(rcu_lock_cnt, cpu)++;
-     smp_mb();
- }
- 
--static inline void rcu_quiesce_enable(void)
-+static inline void __rcu_read_unlock(void)
- {
-     smp_mb();
-     this_cpu(rcu_lock_cnt)--;
-+}
-+
-+static inline void rcu_quiesce_disable(void)
-+{
-+    preempt_disable();
-+    __rcu_read_lock();
-+}
-+
-+static inline void rcu_quiesce_enable(void)
-+{
-+    __rcu_read_unlock();
-     preempt_enable();
- }
- 
- static inline bool rcu_quiesce_allowed(void)
- {
--    return !this_cpu(rcu_lock_cnt);
-+    return this_cpu(rcu_lock_cnt) == 1;
- }
- 
- /**
-@@ -144,7 +159,7 @@ static inline void rcu_read_lock(rcu_read_lock_t *lock)
-  */
- static inline void rcu_read_unlock(rcu_read_lock_t *lock)
- {
--    ASSERT(!rcu_quiesce_allowed());
-+    ASSERT(this_cpu(rcu_lock_cnt));
-     rcu_quiesce_enable();
- }
- 
+  backend_disconnect() (drivers/xen/pvcalls-back.c:1014, holds fedata->socket_lock)
+  -> pvcalls_back_release_passive() (pvcalls-back.c:467)
+  -> destroy_workqueue(mappass->wq) (pvcalls-back.c:478)
+
+Meanwhile, pvcalls_back_accept() (pvcalls-back.c:754) queues
+mappass->register_work (__pvcalls_back_accept) onto mappass->wq.
+__pvcalls_back_accept() (pvcalls-back.c:522) calls
+pvcalls_new_active_socket() (line 567), which attempts to acquire
+fedata->socket_lock:
+
+  __pvcalls_back_accept() (drivers/xen/pvcalls-back.c:567)
+  -> pvcalls_new_active_socket() (pvcalls-back.c:316)
+  -> down(&fedata->socket_lock) (pvcalls-back.c:372)
+
+If __pvcalls_back_accept() is pending or running on mappass->wq when
+backend_disconnect() calls pvcalls_back_release_passive(),
+destroy_workqueue(mappass->wq) waits for __pvcalls_back_accept() while
+__pvcalls_back_accept() blocks on fedata->socket_lock held by
+backend_disconnect().
+
+Note also that backend_disconnect() currently drains
+fedata->socket_mappings (lines 1015-1018) before
+fedata->socketpass_mappings (lines 1020-1032), so any active
+sock_mapping created by __pvcalls_back_accept() during passive
+teardown would be added to fedata->socket_mappings after active sockets
+were already drained.
+
+2. Why a simple lock-drop in backend_disconnect() is unsafe
+-----------------------------------------------------------
+In backend_disconnect(), unbind_from_irqhandler(fedata->irq, dev) is
+called at line 1035, after the socket teardown loops and up(&fedata->socket_lock)
+at line 1033.
+
+1) Dropping fedata->socket_lock while fedata->irq is still active:
+   Releasing fedata->socket_lock around pvcalls_back_release_passive() /
+   pvcalls_back_release_active() allows the threaded IRQ handler
+   pvcalls_back_event() (pvcalls-back.c:896) -> pvcalls_back_work()
+   (pvcalls-back.c:868) to run concurrently and call pvcalls_back_bind()
+   (line 667), pvcalls_back_connect() -> pvcalls_new_active_socket()
+   (line 372), pvcalls_back_accept() (line 734), or pvcalls_back_poll()
+   (line 782).  New entries can be inserted into socketpass_mappings or
+   socket_mappings after backend_disconnect() finishes draining them and
+   before kfree(fedata) (line 1039), causing leaked sockets/workqueues
+   and use-after-free of fedata.
+
+2) Moving unbind_from_irqhandler(fedata->irq, dev) before teardown:
+   Simply unbinding fedata->irq before draining passive sockets is also
+   unsafe because __pvcalls_back_accept() (pvcalls-back.c:584-591) and
+   pvcalls_pass_sk_data_ready() (pvcalls-back.c:612-624) write to
+   fedata->ring and call notify_remote_via_irq(fedata->irq) before
+   mappass->sock is released and mappass->wq is destroyed.
+
+3. Possible fix directions
+--------------------------
+1) Quiesce incoming frontend requests first (e.g. disable_irq(fedata->irq)
+   or mark fedata as disconnecting under socket_lock so pvcalls_back_event()
+   stops dispatching new commands), then tear down passive sockets
+   (releasing socket_lock around pvcalls_back_release_passive()) before
+   active sockets (releasing socket_lock around
+   pvcalls_back_release_active()), and finally call
+   unbind_from_irqhandler(fedata->irq, dev) before unmapping the ring and
+   freeing fedata.
+2) Ensure pvcalls_back_accept() / pvcalls_back_poll() / pvcalls_back_listen()
+   also do not race with sockpass_mapping lookup-then-unlock against
+   pvcalls_back_release() while the event IRQ is active.
+
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.  Maintainer guidance on the preferred teardown order
+would be appreciated.
+
+Thanks.
+
 
