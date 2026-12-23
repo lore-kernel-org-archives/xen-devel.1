@@ -2,46 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7906D606A33A
-	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 08:54:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C581C606A336
+	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 09:00:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WyBhabz8
-Received: from list by lists.xenproject.org with outflank-mailman.1546302.1721254 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=agVf1iu5
+Received: from list by lists.xenproject.org with outflank-mailman.1546311.1721265 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgI73-0003LW-SN; Wed, 23 Dec 2026 08:54:21 +0000
+	id 1xgICW-0004Dh-J9; Wed, 23 Dec 2026 09:00:00 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1546302.1721254; Wed, 23 Dec 2026 08:54:21 +0000
+Received: by outflank-mailman (output) from mailman id 1546311.1721265; Wed, 23 Dec 2026 09:00:00 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgI73-0003LP-Pk; Wed, 23 Dec 2026 08:54:21 +0000
-Received: by outflank-mailman (input) for mailman id 1546302;
- Wed, 23 Dec 2026 08:54:21 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xgICW-0004Da-FI; Wed, 23 Dec 2026 09:00:00 +0000
+Received: by outflank-mailman (input) for mailman id 1546311;
+ Wed, 23 Dec 2026 08:59:59 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xgI73-0003LJ-3G
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 08:54:21 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xgICV-0004DU-Ew
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 08:59:59 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xgI71-00AD49-RI
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 09:54:19 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xgICU-00Fapx-S3
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 09:59:58 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2b8c30-2eae-0a2a0a5409dd-0a2a45039452-32
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 09:54:19 +0100
-Received: from [209.85.218.47] (helo=mail-ej1-f47.google.com)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2b8c3b-fae8-0a2a45030019-d155da2fe873-3
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 09:54:19 +0100
-Received: by mail-ej1-f47.google.com with SMTP id
- a640c23a62f3a-c559e9bf774so217224066b.2
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 00:54:19 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a6374fdsm310848166b.62.2026.12.23.00.54.18
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 23 Dec 2026 00:54:18 -0800 (PST)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b2b8d70-2eae-0a2a0a5409dd-0a2a4508a644-36
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 09:59:58 +0100
+Received: from [74.6.129.83] (helo=sonic317-28.consmr.mail.bf2.yahoo.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b2b8d8d-f659-0a2a45080019-4a068153b625-3
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 09:59:58 +0100
+Received: from sonic.gate.mail.ne1.yahoo.com by
+ sonic317.consmr.mail.bf2.yahoo.com with HTTP; Wed, 23 Dec 2026 08:59:57 +0000
+Received: by hermes--production-ir2-7c4859dc89-zhdpz (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID cdc3f9cfb21807ead0ef7813e36fbb97; 
+ Wed, 23 Dec 2026 08:59:54 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,127 +47,155 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798016059; x=1798620859; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ADF6KxtcJyOhM4UJUZgUK38JaR2Sdyk0cxvp7UQWIP4=;
-        b=WyBhabz8umKEDBcLw7jfdP7Z8rKWB5Q9zGXq675xjZrWAu9kY6oSEHxgA5pehq7mKq
-         M7PvlZ4G8F21YSc+QX8pjWhqsedBk2zVC7gYY7QxkwcKEXbZj77TLY5rTPMt0uKHMbLW
-         5HT6HYx6j/nc8xaxxDdVFR7JD/WDZMupatokkI6XLmxVFePAgi910XKzVi5Z26K1j11S
-         awMAwMfepy7b5QARuFEI0jFWzB18Gy5CQtsRjt5SyjsSS2zeTJUpIdJsxjjTqfzdglRK
-         NsALal/3TpXOFHDsi0dqDqQXw0sSLG+9beSqVA+CEaJheQZqOm/qF+2UdlsamtuCbecp
-         kQrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798016059; x=1798620859;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ADF6KxtcJyOhM4UJUZgUK38JaR2Sdyk0cxvp7UQWIP4=;
-        b=hzkjQ/d08vq+xw62u4XtywdzE4k/6VUMiYlWhAPvbtbMa5/N/T9AUsH9YbtDUq1oZZ
-         ElF/FvC8WKLv011pzX9f7Ndktq9SPPAXD8H5p20FMZGuy2WodVjNq2Kg/AjSa3gqVR3k
-         73PRSGu7Mi//A3iZU6GJDeCbvUZHNzRvQ1QPOYKqo9Jwe/olcZkfhETOrnL+HFHqDfsR
-         sviZLR7qj/JE2m6qiF7oCeNUD7VKjVJjOzIqpmQ8dJN+ZduLv0PCASxF4T8kQwmlBwOO
-         tTsW4Sh5xTXpmlgEP5fv8XyCHqvVRwQ9zGt610is3CwVtY/NSKYI0sGrL6l7gKZ/L7gV
-         OWLQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0TTZFXytfwH65KMtGycg2M3inik6cmetzd9bYUetUc5ipMAlI6JZem1M7m6QZ0etEHwxQKgKWdMk=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uGJTKgf3ZhGR2W8cDWA2+PQq9J4tjBW4ryBXiFJ/Z5Ws7NaXdAg
-	j5Pbxs3btgtW1MFJvLvihV8s0C/XlVevgSwGK/j+cmxOpl2OoF8ufRAJ
-X-Gm-Gg: AZFdTZd6Zp9fuM7sRlRIkbDLiLojJ5xu/XdiDY8rgExicl82QnAoR8Fsr9QMsSBHJeX
-	hO1jFOFhFU1L1vJUVDwfeoWs2zTlvJ5wkmREJMr1AHda5lzBLdQBTVkYIec/DI4VAdDBnhysTkn
-	HUy1zmGOaTYlim/SdcrNdE/wUlBonA1zElchdwQHCHKp8e3p7NJ8fwQuweKc18CMlvh4p1eWJia
-	dN22Pv2VfQl3u6+ZiRVtVbwngU0ecqZswSCd6vUvi++cSolj/YF/kYndXxf6Gymyotboc5hNR9Q
-	54mXgbc8CrjhIn7DtCSv/pUZEr+/AwuZveWhAWhBfVvsV6b8GiGG1J+sXTNnI2rfQvRMaXl6Oo0
-	Tpds/2oTDZPTypv3U5vhl+51i3voCpskuM34Dj+rtGwdoYsqDslKpRZCMQ7F6bCHszacfErye57
-	lvR/z6Vy10SeuwLzTYasUtaqcSu82rJ2ZBv2M/idOFWZT65tyviwrqCcrzZTak+5bz9IQWcLrUr
-	gheyyf5p1MsPcuxVtTh49HdDjaO74Csn+dfKQ5YEZEPEhvbi2u5Hc3HvSdANryOjPTP51qUJD5J
-	oFgBfRZ+zvFqnpQmrhbDFbtEcYuB2uUQZhmnKyJaQVVt8/LuyOx3AOT95cqJgYinmiI4BWZI79s
-	mcmdpvzd3u62k477RkQ3cATQ=
-X-Received: by 2002:a17:906:c142:b0:c55:854a:55a7 with SMTP id a640c23a62f3a-c59ea7d3ba5mr395064466b.10.1798016058978;
-        Wed, 23 Dec 2026 00:54:18 -0800 (PST)
-Message-ID: <a6d450f6-0195-4f12-aee7-ad332a4a0511@gmail.com>
-Date: Wed, 23 Dec 2026 09:54:17 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
+ t=1798016397; bh=ZltvwctWG9tndsUai3q2wH2B7e7srLJcQF2ZgesS6J0=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=agVf1iu5iiRWxsakpW9TYaXylcdHna2+WDRSELvikcgeJWRnshYRFt46jmruWlb1/EWL9VROvY7
+ 865xvG2STumv1dpAIz5I87A4p6BnkPFcl8DroQRJmpqIJdGfKPh+0NK8zmL1zuf0QZuIdVpTkuiFf
+ EXHW4PRBhgTEYbd58gHZHZ6Yvybb1W/p4UXP3je4QANyf8v5Qikq3VYLxLNHX/zpC8F3O/B8DqgTA
+ ferg8vN83M/wimU5mqXT3stgKkLYXx+e56kYIeOaseRy55t37Eo9e+4L13tM77pNyVN/3t7IAETl1
+ FJTBXYADc8ao2RfxfFc9SS/jUcaPjmjiR/8w==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798016397; bh=AvGG9SEKC6O0tSWMCp5hDNqRyPCtLflB9W3ANkj5QHU=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=uJbOSYBcT6rkJTg1ZYCGf0B8AFW
+ fqr4q6O7Q0dgANr6B/cB676cFg6W62xcrqvMzePprjCAYzqAg41j6dPpLtMDJqqG/CDr0jgR3cdaF
+ YsAYxb1PgFXBaT9cNd3/s75sIbnxGAFeL2AngZsCL8UB9eaevZn4AvJIvfAoU1yKkEF0gQXB/elFQ
+ 1+0CZ5Bsm8KV03iegnFpUfTKe3gdkR6jHfSZi6CduJxcjtBUUhi2I6aIEF5lkNICtUGAUpiRZbEew
+ cuaAKxJ5H/YlBhnckIDUNsHE1SGwn8Xww+8kmFdQ47XeYdgC2qvlVIZaxOQuKG00C/FRPnqzT2OVY
+ 3VYBYjA==
+X-YMail-OSG: KIuJ4IIVM1keKh3f4Xc0fp34HECNOJjdiOcHgMqyiGP060SpsUc1Ssts14G7lEm
+ aGP5qqZ9COZ53yPy73zgioy4kOkETbjpxfzqnqoC6vzB.MILPZOLyNBcTRhzUJllFIZS1YdOcv0l
+ 2ZQADOwj8WDepzjmKtUkkrG_tdEN.vgRy_YQl3X4.0D6BHP9V_iQqty8UV7uOGApxGgkb4l2w0xY
+ LItho_t115syPZbp4e3csU.DiZXjky_BzOlCecIbdTA7ev3z.uI5hWxsihKpU.oT3M4Lzj8oV6I7
+ mbVEdtnaIG376dFR4_ExsaQANk4FqKwvMtuxN4pNuAA6MZ393T25DZ7kxLCR2SyPw1tV7sOUqnMo
+ gOsjdmF5hdbRmXQRkJwaNmkM5KU4VM.7XZbAHDkuq2z6.ICs_BonJwkXsFH0POCDJhKXo6DcLequ
+ LEc4f_lp37YXacYh57HyVNTCar.5sc2Q7kNtXGX9wjl_8PpCns_dRen84ZBvECydLg_yKT.4WOqv
+ yk8AACfQQziUKigFTj97q40VeBCnOZpXUAdA5yHAYXZZYkHc2.qoS9hVXKOWLIpC2zo1DDUR3XPT
+ dScpNmnDDws3IGwyf0KwBwB4sm2vTC6CdApm2fulAo8woTP3sxZ71uwKM0fqSNvEEpYowYAOeQqZ
+ INvSpwsaod_HFMIbBBdGUFbhT7506kwfYq3jWl9OHjnMwnpTCu5wSFu96aKNtb1Aphj0tpTomUBi
+ Cls2_Kk2w3as82Hup1QpABYjuoSHmYYowUHR5XjYwrOaq3f_mVx3nJo7xiTL3z5DQUlVrdIofpob
+ Kn6O5G3jusSczjNm_Vj434zMcdwKqEv2RC1ZEOOF4pTlX.mW1N_KZ6UuOX5eEUMO3G_lahVoz_1X
+ wrwlIwEdfXFx2GbchG41m1v8nDQLJ5yLUxN4e0OXwFXWzx69gxBD.avyK1guR81jj3WUoRBeFJfx
+ bAFMO067f3hFjlsPCSvSuHgqVNLIxc_w2vntcQoEpIwcGB.Xc5RDTsIOgP1un2vigw5K4BSgu8Ey
+ xQcQu6MA.JuMnS4zsR0bqk3Fl9hwtzl599DfJ8Udi4OTdZv3bArorjIi.g_Pby0lPMqz1QUKSqE8
+ WCfkAqT_OKfhbPbOD8vaU7_eDMcEHUunVM68u3dL4zv59RspaKWQ3wdaagmKZshpV.uxfNcs1pfb
+ kmBACTH5aw8bXmcxutBgHyYebqxWKCCSLj9r.8D8PnRi34bhMj.mDow9RfYcC4FFduRsk4HeFnvh
+ UuJvFAGVduIWKr2kdjGeZdvlqX6Fyqm8kfKhC1uGhtyXIk8Yksyliao0gdan2Y42LIgWJv.HRIYE
+ ahI2efCUj_dKEcpqnyuXqhbD72ZjrnSVXU2Dfaw6CHvg1fUJdmI8rIFviNc_VPdhaBlqwflmeKsj
+ 9It9sY2wpvqRH6_xdQtVZsqUm_SnOAAvBG9glyh_G26634o93Cip.TYBX2gqajcFp_aZ9iO1c7vq
+ BpyWt.VosHWer_iCKV0fTpXm.My20u5XXYgkfn9qneNsPAF5hBH30Co8fEb27Ew4Gk2khVfHoKng
+ .BTyOOoBITIRIHgtSecL_QBERjUXlbW0xAb0k1wOSggrXrKtKttuGcHedKXfmgQIf62u7dLig4KH
+ R1U2tIYW50fW.bbkMdzvXqOI2DMEeNWZITA8kEgktZTxPvG2eeOtb5hbMi64aSC2YPFE_bM2x4Yo
+ XM3jgRcD4Lko5S1IBg8z1fcY23tTheecLSyTSbzElTls2shd_.DS5hj42k.LOJ26UTxsV4ZilalF
+ 9Qag4C8WG2OULLHU6ePcYADXYj5G5THBIS4zuXY_nWKlvgvYAWKLKvXkMU3aKcQEOtrbXht0B5X6
+ N7stbM1uRT.ud4HILS3wwj4Ptl8dKCHefJOGtrXGwQ9wp8lW.vqoVkJ6J5P4VUN_B5T0KxFAxHlT
+ 50DXFwPeWzh2ouxTzAGC3R3GaHkR.yAWPqNwOtV7YN9JiP48B8e.2ro4nsGo5hP1DvapHHHTIxzL
+ eWxuDN3WmXHtnd0VyUhnoRwQKYxtFMomkP.RGZ3.pJxwhwqMgn2QdFAygB7Rie6mSO0Hpi0XD.3B
+ wemDxdbd0qCZeKPS12Kf_Ej3dSWzupCTbR.ARGbBE1uL5ZTdQZPElo_63BBtKIyPpX_OGv1sulC4
+ wzJjjsAThTNrLj8kjW.5ar02RZu9h45qQpMguX1kIGkNH2xApVF6zag4wGWdoy0Qt4elzVOOywu7
+ XU0uQcMMrqUctBdbwDwOwbxjeAo3T1eeBcAUBBJELQdsdK_mRovLWoaPcC.9NbEg5ZHdr
+X-Sonic-MF: <jbeulich@aol.com>
+X-Sonic-ID: 611ae6fa-fd43-4db5-b483-889709fe4cd2
+Message-ID: <0429465e-c288-4a8f-9042-7c1d02cf475d@aol.com>
+Date: Wed, 23 Dec 2026 09:59:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 32/42] xen/riscv: remap interrupts to new IMSIC VS-file
-To: Jan Beulich <jbeulich@aol.com>
-Cc: Romain Caritey <Romain.Caritey@microchip.com>,
- Alistair Francis <alistair.francis@wdc.com>,
- Baptiste Le Duc <baptiste.le-duc@vates.tech>,
- Connor Davis <connojdavis@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
-References: <cover.1794562488.git.oleksii.kurochko@gmail.com>
- <cd42546d29e683f0aa0cab44f0ec5622f48075c0.1794562488.git.oleksii.kurochko@gmail.com>
- <83b0f5ab-8a74-46a0-96af-bac2232a93df@aol.com>
+Subject: Re: [XEN][PATCH v9 1/1] xen/memory: add
+ XENMEM_remove_from_physmap_batch
+To: Stefano Stabellini <sstabellini@kernel.org>,
+ Haseeb Ashraf <haseebashraf091@gmail.com>
+Cc: xen-devel@lists.xenproject.org, haseeb.ashraf@siemens.com,
+ julien@xen.org, bertrand.marquis@arm.com, michal.orzel@amd.com,
+ Volodymyr_Babchuk@epam.com, andrew.cooper3@citrix.com,
+ anthony.perard@vates.tech, roger@xenproject.org, oleksii.kurochko@gmail.com,
+ community.manager@xenproject.org, dpsmith@apertussolutions.com
+References: <20261220145229.482298-1-haseebashraf091@gmail.com>
+ <20261220145229.482298-2-haseebashraf091@gmail.com>
+ <f7e3cf58-a721-ad94-f922-d82ca4fc6cd3@kernel.org>
 Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <83b0f5ab-8a74-46a0-96af-bac2232a93df@aol.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Jan Beulich <jbeulich@aol.com>
+In-Reply-To: <f7e3cf58-a721-ad94-f922-d82ca4fc6cd3@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-33051d/1798016059-772F54E9-726B19CA/0/0
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
+X-purgate-ID: tlsNG-c1860d/1798016398-CED4087B-8A12EC76/0/0
 X-purgate-type: clean
-X-purgate-size: 1562
+X-purgate-size: 3660
 X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/22/26 4:13 PM, Jan Beulich wrote:
-> On 13.11.2026 16:48, Oleksii Kurochko wrote:
->> @@ -1101,9 +1188,17 @@ static bool imsic_vsfile_needs_move(const struct vcpu *v)
->>   void imsic_migrate_vcpu(struct vcpu *v)
->>   {
->>       ASSERT(v == current);
->> +    ASSERT(!local_irq_is_enabled());
->>   
->>       if ( !imsic_vsfile_needs_move(v) )
->>           return;
->>   
->> -    BUG_ON("unimplemented");
->> +    /*
->> +     * The move maps the new file into the guest's G-stage, which takes the
->> +     * p2m lock, and sends IPIs to the pCPU owning the old file: both need
->> +     * IRQs enabled.
->> +     */
->> +    local_irq_enable();
->> +    imsic_vsfile_move(v);
->> +    local_irq_disable();
->>   }
+On 23.12.2026 03:56, Stefano Stabellini wrote:
+> On Sun, 20 Dec 2026, Haseeb Ashraf wrote:
+>> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+>>
+>> Removing guest pages one per hypercall costs a p2m lock round trip and
+>> a TLB invalidation per page. This is expensive when Xen runs under
+>> another hypervisor, where invalidations trap, and it prevents use of
+>> range TLBI.
+>>
+>> Add XENMEM_remove_from_physmap_batch to remove several pages from a
+>> domain with one hypercall. Each entry receives the result of
+>> XENMEM_remove_from_physmap. As with XENMEM_add_to_physmap_batch,
+>> errors are reported per entry in errs[] and the operation is not
+>> transactional, so -EFAULT can follow removals that completed. Entries
+>> are staged on the stack in chunks of up to 128, and the hypercall can
+>> be preempted between chunks.
+>>
+>> On Arm, each chunk is looked up, referenced and unmapped under one p2m
+>> write lock; a missing or duplicate GFN gives -ENOENT. If the removed
+>> pages fill at least a quarter of the GFNs from the lowest to the
+>> highest removed one, or on Arm32, that range is invalidated with one
+>> call of the range helper. With FEAT_TLBIRANGE that is one stage-1
+>> invalidation and at most four range operations. The 128-entry chunk and
+>> density limits cap the range at 512 pages, below the helper's 8 GiB
+>> whole-VMID threshold. On Arm32 the helper flushes the whole VMID.
+>>
+>> In a sparser batch, and without FEAT_TLBIRANGE, where a range costs a
+>> TLBI per page including the pages that were not removed, invalidate
+>> the stage-2 entries of the removed pages one by one and the stage-1
+>> entries once, with one VTTBR switch. A batch of N pages then issues
+>> N+1 TLBIs, where N removals with one hypercall each issue 2N, so a
+>> batch never costs more than the same number of single removals. Arm32
+>> never takes this path, as its range helper flushes the whole VMID; its
+>> version of p2m_force_tlb_flush_pages_sync() only exists to build, and
+>> asserts that it is not reached.
+>>
+>> The interface includes a zero-required padding field. Architectures
+>> that do not select HAS_PHYSMAP_REMOVE_BATCH return -EOPNOTSUPP; older
+>> hypervisors return -ENOSYS. The XSM check matches single-page removal.
+>>
+>> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 > 
-> The comment explains why IRQs need enabling, but neither it nor the description
-> (afaict) make clear why that's safe to do: The caller may expect interrupts to
-> be continuously disabled.
+> I think this patch is correct from a functionality standpoint, which is
+> why I gave my Reviewed-by, and I understand Jan asked to move away from
+> dynamic memory. However, on arm64 (defconfig, -fstack-usage)
+> do_memory_op()'s frame grows from 864 to 1856 bytes, because
+> xenmem_remove_from_physmap_batch() is inlined into it, so every XENMEM
+> subop pays for it. guest_physmap_remove_page_batch() then adds another
+> 1136 bytes on top, about 2 KiB more than a single
+> XENMEM_remove_from_physmap on that path.
+> 
+> Marking xenmem_remove_from_physmap_batch() noinline brings
+> do_memory_op() back to 864, but the batch path itself then needs 3616
+> bytes (864 + 1616 + 1136), vs 1008 for a single
+> XENMEM_remove_from_physmap.
+> 
+> Of that, pages[] is 1 KiB. Jan, would you be OK with an
+> xmalloc_array() for pages[] alone, allocated before taking the p2m
+> lock, with -ENOMEM returned before anything in the chunk is removed?
+> To me a 1 KiB allocation per chunk seems a better trade-off than keeping
+> it on the stack. At least we can easily check for ENOMEM errors.
 
-I will extend the comment to:
+As long as we're not strictly enforcing the "no dynamic allocations at
+(domain) runtime" criteria, I'd be fine with that as long as you are.
+It is primarily you, after all, who strive to have no dynamic allocs.
 
-      /*
-       * The move maps the new file into the guest's G-stage, which 
-takes the
-       * p2m lock, and sends IPIs to the pCPU owning the old file: both need
--     * IRQs enabled.
-+     * IRQs enabled. That is safe, as they are disabled here only because
-+     * traps from the guest are taken so. An interrupt taken meanwhile 
-can't
-+     * change the hstatus, sepc and sstatus which @curr enters the 
-guest with,
-+     * as they are restored from its saved registers, nor deschedule 
-@curr, as
-+     * softirqs aren't processed from interrupt context.
-       */
-
-~ Oleksii
+Jan
 
