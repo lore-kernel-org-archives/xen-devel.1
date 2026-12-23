@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0973B606A31A
-	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3AC606A333
+	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 10:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=fATDMqFo
-Received: from list by lists.xenproject.org with outflank-mailman.1546396.1721371 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=iA+tYA6s
+Received: from list by lists.xenproject.org with outflank-mailman.1546400.1721380 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgJWq-0005EJ-TW; Wed, 23 Dec 2026 10:25:04 +0000
+	id 1xgJa1-0005yP-Au; Wed, 23 Dec 2026 10:28:21 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1546396.1721371; Wed, 23 Dec 2026 10:25:04 +0000
+Received: by outflank-mailman (output) from mailman id 1546400.1721380; Wed, 23 Dec 2026 10:28:21 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgJWq-0005EC-Qp; Wed, 23 Dec 2026 10:25:04 +0000
-Received: by outflank-mailman (input) for mailman id 1546396;
- Wed, 23 Dec 2026 10:25:03 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xgJa1-0005yI-7x; Wed, 23 Dec 2026 10:28:21 +0000
+Received: by outflank-mailman (input) for mailman id 1546400;
+ Wed, 23 Dec 2026 10:28:19 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xgJWo-0005E6-V1
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 10:25:03 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xgJZz-0005yB-Ev
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 10:28:19 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xgJWn-00C5dc-Q1
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 11:25:01 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xgJZx-008BU3-3G
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 11:28:17 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@aol.com>)
- id 6b2ba16c-bab6-0a2a0a5309dd-0a2a450acadc-22
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 11:25:01 +0100
-Received: from [74.6.132.40] (helo=sonic306-1.consmr.mail.bf2.yahoo.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2ba236-8faa-0a2a0a5109dd-0a2a4509a9ea-34
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 11:28:16 +0100
+Received: from [74.6.132.123] (helo=sonic314-13.consmr.mail.bf2.yahoo.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@aol.com>)
- id 6b2ba17c-f2d2-0a2a450a0019-4a068428970f-3
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 11:25:01 +0100
+ id 6b2ba23f-be1a-0a2a45090019-4a06847b8ceb-3
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 11:28:16 +0100
 Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic306.consmr.mail.bf2.yahoo.com with HTTP; Wed, 23 Dec 2026 10:25:00 +0000
-Received: by hermes--production-ir2-7c4859dc89-jbbfn (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID bc3d4fb58ae5d03b07299a8b64d58d92; 
- Wed, 23 Dec 2026 10:24:56 +0000 (UTC)
+ sonic314.consmr.mail.bf2.yahoo.com with HTTP; Wed, 23 Dec 2026 10:28:15 +0000
+Received: by hermes--production-ir2-7c4859dc89-4b66q (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID 4e833c2f8bc41a3747927f527fc7d50a; 
+ Wed, 23 Dec 2026 10:28:10 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,121 +49,100 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1798021500; bh=78Aga3uAEEw+dFXd4sY99NxmbAFjV3Z7wFoYvdAk+0Q=;
+ t=1798021695; bh=DsHcn1q++eGlAgGgcRH3mja7rrH9oIYm9wQ3fhqngoc=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=fATDMqFobFKpOMKkvNKQK0YC+O1IJi8Rh+ZIxj145RyCuuKzLadenFb0AY8h7hFjyfEUpiOkPNh
- JNUjg4POgxOkoOMXDYWvodrTEncwqK0LEt7CkVmKMTcadeU5Rc5ItF87rsDN+zkjXqW8brdq7e/gB
- mTTnTqEiqCMNEAfpfaqzwtPoudlUxLp2s1YBQxTKb2uxSl5t24SdyHLAGOQtc5gqjB9hwq72VbTtL
- 1bPH78HVvDILoO0zT09Lc8BP+cBZQhUruVYBJDAGIDZfLfNKwKnn53HwbSfH39/kgGUdWf7PLuqRs
- yiAk+hwyUwD0OS9gkHBW+Gy82zpHnQovPa1A==
+ b=iA+tYA6sX83NvZjLgZvXh2WYFaqZlbYsdK/4XUFgrJ2AGo3GD4SKilDcwrNsGeUsJnRE8kAE+Sx
+ QPr44D4koAuHqm6pt2Ohl6m6zqnobzdghuyPvBxZ9orK5JlZB4dszGGSg3tN43u+Z+3K3mTut1HCN
+ T4gm9KWmhoAyDy99g3GmAkpdx4VJkcu8e6ICaImT9kp6eiqNSc7bT4iJvAxAxOipC5dSi/IDM8Pr3
+ b627r2cPNLqRM6piRD5VKvETDabX+TetyvMJk5GE50x4heOiQTF34mFYDULsLk+HdHntDh0hCgbuj
+ wZPNv2yOQeyqWtxvOuX5FxiWV+S78hEBJN1w==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798021500; bh=0XOjzdr40652J41bwa/Z6mfmzCIlZbJZpp+MGhqt/Rp=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=bRwW38942xo/4pgC9/fM/45bLvI
- aB7QLtE6D4uq5Ul+PFv0aWGgTG87zwZvLDpFAtw/lYXjULN3tTAnlGCNJI4bQ8y8VDnzpJl7jdt1U
- aQB1/Fd8W3lTOXLu72xNteSlQbj/lGNuiuAwk5jgQkrw4OZH+1JICxOj+khJa10g9tlDZ0DyMAQDx
- eS6O4y7+sOqHltDxO+H7IeRnYyXBajbm/qi00zPqQaHI4WCqeiUltVhjTFblsBIDKKvTf351eDZ9f
- PKlT9DdMwIXi6QaS8GeFS+S6UJ3SHjWrR6jE2AYxrAzN4Ez05fXbzE8eYIeGR/6S4VogsHa2jw7Ef
- dNSc7Tg==
-X-YMail-OSG: 9ejzUg0VM1ns22LHfdtyOjmh4UfYujl1CdL_gmGtdbDBMD0i2SoIXP02A5tK0cE
- iFeyuKlNbFV4VVAL7vjkO7MLT2sZ.nXWhiucBPFz5EI_O21VuND_r4nbTZhabndkwzX2382F53Lx
- BuBc2qx.haxOEQdOdI5CgPhLJJ2fAHCGdEqlEyxk63PyEU9bs_xcllxK1eu0n.8z8If0T5gEhJFE
- Wato4UBNpwiZZdsMzL7ebcFETPFPD1IjZEiDVl_arAMt2sGct1WlNIxO_iTEB07_wtA4JgMp8YD8
- XC8oH95lIVHWws_vC0Qx1QfH2stDGG8Ft1sLjxSw.ZdmL6X4XpnxB06aQw6WqArXr360jrBLVVcN
- ij7DbJa2PTR6Nh.Uq_uLvzki7Q1xa6y5PgKJmULXJ.f9b3Os6HPTe4AKjMNVBXcVOJ4jNytlg2Uf
- nbrM6lyl1f06r2rV8nfninhD8HbzUeQZeP66ifKcCPgAncXI4OUxXtyhXbFuqVjCQbBF99whIWvF
- Cc.bNLibVaXiMnDHAO3MINRYsClkYZ5E22Gpdu8lGaPQ6fHVVxAtmIQJbQcOD9PBuu5V.tTJR0lV
- YsHQZnAxjt6L65q85.zTD4cK8lMzJ7XF0_LqnVYfEkJSytGYBqxKQhNEXbN8.71FF0W9MpoKNRQq
- cvirIZlibjc819eCTO6OgW6PYQPe8Ml2Vi9PqCUUGgFYMUcHMzlbe248gr1hZxPkEbaP9DE4SdQu
- PutMqI3lQAdkjdx5csjdptDbQ6mXZ8tAfLT_Hzlb16ayLNnf8bJs9IBySJ3xJUQite5YkamllTwy
- SU2A_Jfw.bN56qkj537JQ3Ve3CZ1YCN_1AN1SNh9UjP1ItaQmHBEiiQ15oG7VQ2TrSd_rPdTCGz1
- CDXrbYV.ItrVZ6nK8tOgoOSYBN16GJ_X0neJ3fQK.aH2ndIImxsrdaziW8RaGK1jVVuathPWAI5s
- altBkVN5j34YYgAaK6zHxpMYXP_f.oimpyV5cCyrL9IuSS.HTMOp9j.Oj6xMmwtjMv03dk4IwHWp
- vaSC4MlHRw8wTFTovIuTRWvBKCXLxkJCzpYTBmGOZUmYkCFBKAcsCC1vPFWfQ6ayKXJnVRyeRM_P
- AvCsZbSxwebiIHNrQ5oZvkj0.z5aV2YCGO87s1E1BWREhbiW2C9pBvSsz91Y_1PJfAALQ0vG3chF
- cGVVryIappJ2RteBpHDtlJfTHQJ28AiHAN.MbkuQlZ5m732MIAA.GyrhIEQo3zAp8emskoNncEGu
- O0ZRQA9363exHCZtit3yqu3hWRrs7np2kUF8ECZOliU1GDrTHRQzOMj8ldKTEvnBq4Tjec6HzSRH
- 3uuN66k8REoW.DQVDOmU5k96zRHPN67MMJx92o3.DalmbR8Z5ublNBXZn6q2umRTzT3vXtipXxNj
- gy.8pesfX.0azpsbZrxEMGBCG9J0D1QKw6dTKn3BRC2r1IOveLoYNdcH9xWLGND4a0A_8WjkXEoF
- HxzbMacqYiIPENvatMzmJ_zKvxz9znsTmjeOyPoFuTJohb_leUnhroTnrWCj2RyWb5rAnt_5uI8_
- 9d8iw7lRO0jZndDyuDSSeh0E90Ms8S0gHdsYn1pmxi17EUNznjsVfG_.tNzrAz1qbZ6Tkq2TN1oX
- HwOjhf1XLq6xPpoJKA3MwCsPdjJKFled3oLYvNdc6QsMD_ZCTqGtYQXb6b0Dpfkj0cPAuTWdJ6je
- H0AEXFaz8FTrZGlR1un9zmfvY9hWx0vQxsktuyjEJW3etvYcnT5n.1yaTi7nklM3kPbstB6DK8b9
- _Ia5ttG.DO4Pstqn8HLuyEtyiSb.cC2M9q4VphoSS8o7TSlW2E5aVVQ2YjRzPlXOlPfZxep5KWvS
- xnWzmModo4MISrTLTil1htXeB.uu8_SH6suWpHS_nLCOEs_MUGk_ip0I_3t6SN9RlPhSoHoquLcV
- sYsQSoxYlbnp5pnMI9DTuv6cJ.mXgPY596FuLMjks8OVNAoWBDMmvRnklziFfwYV6mprNWPhQS21
- RAR5pJjIcoqc4ft6YB9JLq4_k0a0_NW9iiMOfv8gth2XaoM7IUekMlCFyaQWYBH1qOtWM4cYa_kj
- MsJKUAixDGhCANQaVse4ouCrTXqpbrcfnNzDzypzlXvK7bKe3mRj1xrnRJN9MC5iFwX7asF7du3.
- zyMJv8HkfqZu6_ZtjXHWkVS5lendklKeRqTjoG4O78FsZVqEOYQzXY4EVHSDBg22zxIEwJuYGuNH
- QGq_S07vl95UNbrAID2m8fBQkUPSqhwDdBYH8dzamg09skCWelbCkqRwi4fqPzg--
+ t=1798021695; bh=/r0zb6K2RUXURNy9D7W02iufoVwX6/0fzgtUKwxdoru=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=da8caJ05aXKPjMREXqFhl4yZ+ni
+ 22dCYqFHxcJaFR5oX8jX/X84Gx4s8//ghiI+duFaiZiouuTnjniH0V6Idp8ePOyAUmnE7QUY0ycB/
+ JcsNJ8+6LYqPdtnYqKwZ3yMgBpD4F1yXiZeRIqarAmtVtdDNT/MPWYGo6kV8NR08dL2ot72SVUKi0
+ 0lAScbnzPdf87JXiELA4WeTRiuoe3chjtEtSc3YT7Un/imxMLHVqQNmo4QkU6eABpJVZe/U9xniF7
+ /Ta4vtVQ1bhw/XKtGU7d7wARhkTzgyQiwqGp6uyu2ODubOSqU25S7qhg5w8p8NaeWzmCLYwKTsul0
+ IPFDnaA==
+X-YMail-OSG: HoXmos0VM1nTapPjzjgJoyauKibCIlRSfdvonm6DsuND1qgp_0U9hNdzeemNuyC
+ oNzf66_I_3c_wW2bwZ30fArGQr2lvCxzouQv89TwAD4u.MsP.Ha_5tN0T4ZRBdVF0Zp0I9myUp9l
+ ABEMlAq1xQ_vuIZ7eGs8D_Rs3ULlYPTpEDTRjeB8.r5ZLrvFY7LGaBAYz8wIXrpkewHgKvPXggki
+ _4BsJs.c2E5dEDN_7byuIkHfOnwgmPOP5hFDRwvL_YRPWT6BPM_3snPfzb2.k.zSq9CNWJnq0eZt
+ 6krJqwUtpgE7QtfmyAF0sGJ.xXILKlpTZIcev8blC5K.Ol8eunr3R0GfXREWIz2FY8HX3mwswFf7
+ pNLO_3TrpE4KhHiabbUN17idVpHZkE_igy1UmvRXlf8_QJ5LNEMnGQtq8.iiT_W7ve10UzRSnIFr
+ VtxIdgHnzfoIyK_f8u71N8zbUFTgKGhUfBKG5YWmlRB1AheBBNUBRifbjZNruXbiSMFTw10UEwM7
+ YE8HNPr7gyzF3l.CtuhwQgmVM9pL6ludR7GTwI.femZayemOU_O6wAJnb0Hge01rQEJ7bYz2QZof
+ Lvzcu_yRvRtmJQg7BqBcFbc7Er0khR9gpakCj98VPlibFaOlIo28iMmd78jmJpCHLbx2N02ZQ7ha
+ r0s2Q.Y4NJ.of52jo5sBAMTJM_QumKNvbKQJIh1jSBbyBk7M91flqrHYkYowgGunjxm.TgLLdPqT
+ WFOUzhcibyEuZVAIXE5PFXPoKbtkYx0uifzFeA3kJ0YdDmp4RGAwy50vjZMA2B2Iq43tt6UP8MtX
+ 41Oa76lKr7gI9ZV7Xuxbvbk1WDASv31LSI_J30f42JUeO6jT9vJoUQv6Uba6sC5O7oWOCtiZtm.u
+ VF8Xcu_nUmeaxyc63D5X6jMzRfxuq2cJYaAGH2zxVm_T87oMQ6BYykq0gXQ7eJZ6H.NzcOe9FGsb
+ 5ZxkrRP_zHHtx5cjatBcw9exRnfh6VYHHg3198ZLJBRjuUZHsf_59jEperv5.zc5s5DJ8aVSNRVo
+ AYU.GoleVSwmRtXoT0FCyk8vvkXQeO6JWk0eoW_e_oq8ksaNzUoRsWY5dxIHKslECn8zYNaUOTnT
+ tpepAIRDzrx8ShKJVho8FVBj__ubZmCfDksc8Ds_D439D3BZbBlzOR4h.pxPZzReno2tXSDd_wLa
+ sQGJa9JUjqm2dtOMCD5zfp_b2WCov6iZZ0s_vQBuwUHiuMzrSCZ9Rrb_GLsFSIQdwomEXNiHuoZs
+ oASkgsngB1gRZ8IA.apk2GOt6G0naVmULAutzSPUtc39Kf1PEqiQ19ABgtMcAYxsT2e7iQ.WUSX_
+ V3u_JNl6f4fJ.5NqVBMHBKkauxfMO49a8wrAvkbMSfNvRxH.grLi7Ll42xGBYvMl1JMZlVl_kF34
+ MB3oJaHNp.615VHiAraBZAP0P0LupOzFzyzkvQzAvdHXD9niuT9PfEi3HXE444pNrMHvwKOJgJ8k
+ A0XEEJeOifDGueUdh8pMcZtV_v5IrcIZChgsYLgg3H4Rcj5BbjCBtAUG88K83dFPSeJ_9SwTc.u4
+ moXJBCA8ucFaJKFQQmF.MFHvIJkjs59YaMW43edJRyeUwkMmFvPh3oEtxFKQf40IpsQrawuK4TT0
+ 6BuDMz_JCYLI..7secNqurFabT.S29OJ9Ug8eHxumLGLz9j9oUDiqg2LHyW7MWncm5Omyynpqy8p
+ gsb4UI.cDzkqQAiePxHON4Zo7edCkrorkZughpMKPnNWmUI4iM8jPuXnxVetxH.1k1x7z5mHvL72
+ iL41X1A5DlT.ATpdtyySBTMb1.yGDHWgnx2G6ocb_.hFpCPRrFruj4brUTb6NyTnyobMFvZkDvmF
+ vXpZSf79YILBoF737DpxXp8ZSVBaO3yiBdVDSLaCkDXadXyOGYvpPuOBwPCMcXhdjZi_m_IpaW_s
+ j3xs2mCGMMPpUNrZD6fVRwdbVilpd8oN7UAF6UlWk0kraTlillndLujSdVLMX1YpCNvfpwmpHCYX
+ AEMKkyVOnbVGU46zVbyJpZE_NwpxGheu1L96.vuViEoNWUeCXAZKVsdZPW5MrahQx4R4fkUHDX4.
+ I44nJYoc3bFWEORexKaN9pGMT9zBtMbMJw478W4YaCAIEhfuu718xJArLL9mExvvxdhj1wpFQsYT
+ BphzX9m4Rdqbi_SAhlZ8UBju..iq..VQftBqSAG2ZpIp3E.C5vpeSNuoMEqDvqwziKzXkunZd2LP
+ nvuY1SlXADi81V09kLr7B1l5Nz7ezVtkfUth1.ybMLMWVKl155a9jJQ5mrw9R38cx6BU-
 X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 03c54c42-0ac0-49a1-b2c2-bf78838b9a96
-Message-ID: <b281e603-700f-48ec-927c-2bbb693cf94b@aol.com>
-Date: Wed, 23 Dec 2026 11:24:55 +0100
+X-Sonic-ID: 88bb67b8-38af-47d7-96e3-b25c55cfebd9
+Message-ID: <a16d8d6a-839e-4f00-8542-546d0936d776@aol.com>
+Date: Wed, 23 Dec 2026 11:28:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 04/30] xen/xvmalloc: Extend xvmalloc_array() to support
- 3D arrays
+Subject: Re: [PATCH v4 19/30] xen/sched: enable dom0_nodes=relaxed option for
+ ARM
 To: Hirokazu Takahashi <taka@valinux.co.jp>
-Cc: michal.orzel@amd.com, Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>, Julien Grall <julien@xen.org>,
+Cc: michal.orzel@amd.com, Stefano Stabellini <sstabellini@kernel.org>,
+ Julien Grall <julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>,
+ Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
+ Teddy Astie <teddy.astie@vates.tech>, Dario Faggioli <dfaggioli@suse.com>,
+ Juergen Gross <jgross@suse.com>, George Dunlap <gwd@xenproject.org>,
+ xen-devel@lists.xenproject.org
 References: <20261221112107.338468-1-taka@valinux.co.jp>
- <20261221112107.338468-5-taka@valinux.co.jp>
+ <20261221112107.338468-20-taka@valinux.co.jp>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <20261221112107.338468-5-taka@valinux.co.jp>
+In-Reply-To: <20261221112107.338468-20-taka@valinux.co.jp>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-4011c0/1798021501-504CFCFC-744BFC3D/0/0
+X-purgate-ID: tlsNG-bad1c0/1798021696-FCE14034-9921DCF0/0/0
 X-purgate-type: clean
-X-purgate-size: 1487
-X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 419
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 21.12.2026 12:20, Hirokazu Takahashi wrote:
-> Extend xvmalloc_array() and xvzalloc_array() to allow memory allocation
-> for 3-dimensional arrays.
-> 
-> Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
-> ---
-> Changes in v4:
-> - Extend `xvmalloc_array()` to allocate 3D arrays, and use it to
->   allocate 8-bit-per-element memory for the NUMA distance-map table.
-
-You don't use the new construct here; part of this looks to apply to a
-subsequent patch.
-
-> --- a/xen/include/xen/xvmalloc.h
-> +++ b/xen/include/xen/xvmalloc.h
-> @@ -27,6 +27,11 @@
->      unsigned long res_;                                         \
->      __builtin_umull_overflow(n1, n2, &res_) ? ULONG_MAX : res_; \
->  })
-> +#define DIM_MUL3(n1, n2, n3) ({                                         \
-> +    unsigned long res1_, res2_;                                         \
-> +    (__builtin_umull_overflow(n1, n2, &res1_) ||                        \
-> +     __builtin_umull_overflow(res1_, n3, &res2_)) ? ULONG_MAX : res2_;  \
-> +})
->  #define DIM_MUL_(n, nums...) DIM_MUL##n(nums)
->  #define DIM_MUL(n, nums...) DIM_MUL_(n, ## nums)
-Better (less open-coding and more compact)
-
-#define DIM_MUL3(n1, n2, n3) ({             \
-     unsigned long res_ = DIM_MUL2(n1, n2); \
-     DIM_MUL2(res_, n3);                    \
-})
-
-? The || you use avoids the 2nd multiplication in case the first one
-overflowed, yes, but I don't think we need to optimize for the overflow
-case.
+> --- a/xen/common/domain.c
+> +++ b/xen/common/domain.c
+> @@ -66,6 +66,9 @@ DEFINE_RCU_READ_LOCK(domlist_read_lock);
+>  static struct domain *domain_hash[DOMAIN_HASH_SIZE];
+>  struct domain *domain_list;
+>  
+> +cpumask_t __initdata dom0_cpus;
+> +bool __initdata dom0_affinity_relaxed;
+Are these variables used at all in a strictly dom0less configuration?
 
 Jan
 
