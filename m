@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F202606A31A
-	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1E1606A333
+	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ty/hy0hH
-Received: from list by lists.xenproject.org with outflank-mailman.1545925.1721053 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irnpE9Yz
+Received: from list by lists.xenproject.org with outflank-mailman.1545931.1721062 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgBnG-0006vQ-Su; Wed, 23 Dec 2026 02:09:30 +0000
+	id 1xgBsG-0008VD-Ec; Wed, 23 Dec 2026 02:14:40 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1545925.1721053; Wed, 23 Dec 2026 02:09:30 +0000
+Received: by outflank-mailman (output) from mailman id 1545931.1721062; Wed, 23 Dec 2026 02:14:40 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgBnG-0006vJ-Q3; Wed, 23 Dec 2026 02:09:30 +0000
-Received: by outflank-mailman (input) for mailman id 1545925;
- Wed, 23 Dec 2026 02:09:29 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xgBsG-0008V6-Bo; Wed, 23 Dec 2026 02:14:40 +0000
+Received: by outflank-mailman (input) for mailman id 1545931;
+ Wed, 23 Dec 2026 02:14:39 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sstabellini@kernel.org>) id 1xgBnF-0006v9-7j
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 02:09:29 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xgBsF-0008V0-B6
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 02:14:39 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xgBnE-009I1X-L3
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 03:09:28 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xgBsE-00EhTd-Kp
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 03:14:38 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b2b2d04-8faa-0a2a0a5109dd-0a2a4501d958-44
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 03:09:28 +0100
-Received: from [172.105.4.254] (helo=tor.source.kernel.org)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2b2e47-2eae-0a2a0a5409dd-0a2a450581ec-36
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 03:14:38 +0100
+Received: from [172.234.252.31] (helo=sea.source.kernel.org)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <sstabellini@kernel.org>)
- id 6b2b2d57-5bcc-0a2a45010019-ac6904fec7ea-3
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 03:09:28 +0100
+ id 6b2b2e8c-4cb1-0a2a45050019-aceafc1fedf4-3
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 03:14:38 +0100
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2C20761543;
- Wed, 23 Dec 2026 02:09:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B2C11F000D9;
- Wed, 23 Dec 2026 02:09:25 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4A04F450C1;
+ Wed, 23 Dec 2026 02:14:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425E71F000DB;
+ Wed, 23 Dec 2026 02:14:35 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,100 +49,146 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991766;
-	bh=AazEou6Tu4TPnoqM/1gTzTtN0HUMi2O+R+173SKdp9w=;
+	s=k20260515; t=1797992076;
+	bh=5L5ROIop3DGWr+yyqXxKqHLrZ5sQECqnifPHyIVk9Yk=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=Ty/hy0hHqMU7deKOyRVMLIQWTvKQcl3HM5aNiU3tJDihv3nRWmJrkFwzNr+Ld7xto
-	 kRwYc0022JzaPCY0tsq/6/0UnN4KrxX/IUyWyd5Kzksu1k/I3hGp3+ThE+7oLa4I39
-	 v+PeaCsM0sji0J5GFEW2U2DeSKrHeQoWonqLIOX8JcTSJwJs61ixKd1V2K1fi+PLFQ
-	 +bUyHKNXkqSfPXs2BSODc6vX4rhocZp92IaEafPg4+FutFKhOYT6U4Gofc4jG6pXW7
-	 OlsEZrdDPkkAzrYatBaqIl+q3v8IwS5lHhBJdNhBSeeDRVXfkNswhKNhpX1YS0bccK
-	 YelhzXVDioGxw==
-Date: Tue, 22 Dec 2026 18:09:25 -0800 (PST)
+	b=irnpE9YzZ0aBse70twZAdoqr7z0p7VXmHhHAOotqFlnXlsXqb1pXxrJldjk5OvTHR
+	 KhXrgY6n1XE9CUI9Em7hBpoGkVfgUQ8YZZUet0CD+kjtFnROrMd1zCMk5NZNKkMtRL
+	 WAzKmAkdkhY4gzCS1UhClErahGMr9M0ys8w5DVKcc/xifG73mCibH8ZUryhVFuqeEo
+	 upSR7+wf2pvoO2gIzoRA8/MifurclM5TssBUfomiRVeeg1kdAXeGzrm8r44bEeZVrs
+	 LkXlVo570qbkvdIru8EL8qllTnYeOL2CIKvFtdxt7gsbGWZ6hglgYzEPXFLuDMkJFj
+	 6S7c8PbwUaFJA==
+Date: Tue, 22 Dec 2026 18:14:34 -0800 (PST)
 From: Stefano Stabellini <sstabellini@kernel.org>
-To: Yuho Choi <oss.patchbox@gmail.com>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
 cc: Juergen Gross <jgross@suse.com>, 
     Stefano Stabellini <sstabellini@kernel.org>, 
     Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, 
     xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xen/pvcalls: end the ring grants when create_active()
- fails
-In-Reply-To: <20261212174841.1056612-2-oss.patchbox@gmail.com>
-Message-ID: <a691490b-3bd1-8a32-15db-24368f71a94a@kernel.org>
-References: <20261212174841.1056612-2-oss.patchbox@gmail.com>
+Subject: Re: [BUG] xen/pvcalls: deadlock in backend_disconnect() holding
+ socket_lock across destroy_workqueue()
+In-Reply-To: <179792717634.243262.9598188321358830915@whu.edu.cn>
+Message-ID: <2a985161-27c3-0a71-7baf-a304cfe6f596@kernel.org>
+References: <179792717634.243262.9598188321358830915@whu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-purgate-ID: tlsNG-d62444/1797991768-4D95F5FD-87E6255D/0/0
+X-purgate-ID: tlsNG-c201ff/1797992078-72CB02A1-870F327C/0/0
 X-purgate-type: clean
-X-purgate-size: 2396
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 5377
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 12 Dec 2026, Yuho Choi wrote:
-> create_active() grants the 16 data pages and the interface page to the
-> backend before it sets up the event channel. If that fails, it frees
-> only the event channel, and the callers then free the pages with all 17
-> grants still active: the refs leak, and the backend can still map the
-> pages after they are reused. End the grants as
-> pvcalls_front_destroy_active() does.
+On Tue, 22 Dec 2026, Keqin Zhang wrote:
+> Hi,
 > 
-> Fixes: cb1c7d9bbc87 ("xen/pvcalls: implement connect command")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> ---
-> An LLM helped me write this patch and the reproduction test, and run
-> the test.
+> During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+> deadlock in the Xen pvcalls backend driver when backend_disconnect()
+> tears down passive socket mappings while holding fedata->socket_lock.
 > 
-> This applies with or without my earlier patch for this file [1].
+> I am sending this as a bug report rather than a patch because simply
+> dropping fedata->socket_lock around teardown while fedata->irq is still
+> bound opens concurrent request-ring races, whereas moving
+> unbind_from_irqhandler() earlier conflicts with work items still calling
+> notify_remote_via_irq(fedata->irq).
 > 
-> Tested on xen/tip for-linus-7.4a 2b66f2cc7532, as an HVM guest under
-> QEMU's KVM Xen emulation with a local, test-only pvcalls backend. A test
-> module took all free event channels, so pvcalls_front_connect() failed
-> in create_active() with -ENOSPC. Two seconds later the backend could map
-> 17 refs it had never been given, and wrote into them. Without this patch
-> (3/3), page_poison=1 then reported "pagealloc: memory corruption" 10
-> times. With it (3/3), no new ref could be mapped and nothing was reported.
+> 1. Deadlock between backend_disconnect() and __pvcalls_back_accept()
+> --------------------------------------------------------------------
+> In drivers/xen/pvcalls-back.c:1003, backend_disconnect() acquires
+> fedata->socket_lock via down(&fedata->socket_lock) at line 1014 and
+> iterates fedata->socketpass_mappings (lines 1020-1032), calling
+> pvcalls_back_release_passive() (line 1030) while still holding
+> fedata->socket_lock:
 > 
-> [1] https://lore.kernel.org/r/20261212155943.905304-2-oss.patchbox@gmail.com
+>   backend_disconnect() (drivers/xen/pvcalls-back.c:1014, holds fedata->socket_lock)
+>   -> pvcalls_back_release_passive() (pvcalls-back.c:467)
+>   -> destroy_workqueue(mappass->wq) (pvcalls-back.c:478)
 > 
->  drivers/xen/pvcalls-front.c | 3 +++
->  1 file changed, 3 insertions(+)
+> Meanwhile, pvcalls_back_accept() (pvcalls-back.c:754) queues
+> mappass->register_work (__pvcalls_back_accept) onto mappass->wq.
+> __pvcalls_back_accept() (pvcalls-back.c:522) calls
+> pvcalls_new_active_socket() (line 567), which attempts to acquire
+> fedata->socket_lock:
 > 
-> diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
-> index 3e7aa807c317..4c2471f6cb00 100644
-> --- a/drivers/xen/pvcalls-front.c
-> +++ b/drivers/xen/pvcalls-front.c
-> @@ -455,6 +455,9 @@ static int create_active(struct sock_mapping *map, evtchn_port_t *evtchn)
->  out_error:
->  	if (*evtchn > 0)
->  		xenbus_free_evtchn(pvcalls_front_dev, *evtchn);
-> +	for (i = 0; i < (1 << PVCALLS_RING_ORDER); i++)
-> +		gnttab_end_foreign_access(map->active.ring->ref[i], NULL);
+>   __pvcalls_back_accept() (drivers/xen/pvcalls-back.c:567)
+>   -> pvcalls_new_active_socket() (pvcalls-back.c:316)
+>   -> down(&fedata->socket_lock) (pvcalls-back.c:372)
+> 
+> If __pvcalls_back_accept() is pending or running on mappass->wq when
+> backend_disconnect() calls pvcalls_back_release_passive(),
+> destroy_workqueue(mappass->wq) waits for __pvcalls_back_accept() while
+> __pvcalls_back_accept() blocks on fedata->socket_lock held by
+> backend_disconnect().
+> 
+> Note also that backend_disconnect() currently drains
+> fedata->socket_mappings (lines 1015-1018) before
+> fedata->socketpass_mappings (lines 1020-1032), so any active
+> sock_mapping created by __pvcalls_back_accept() during passive
+> teardown would be added to fedata->socket_mappings after active sockets
+> were already drained.
+> 
+> 2. Why a simple lock-drop in backend_disconnect() is unsafe
+> -----------------------------------------------------------
+> In backend_disconnect(), unbind_from_irqhandler(fedata->irq, dev) is
+> called at line 1035, after the socket teardown loops and up(&fedata->socket_lock)
+> at line 1033.
+> 
+> 1) Dropping fedata->socket_lock while fedata->irq is still active:
+>    Releasing fedata->socket_lock around pvcalls_back_release_passive() /
+>    pvcalls_back_release_active() allows the threaded IRQ handler
+>    pvcalls_back_event() (pvcalls-back.c:896) -> pvcalls_back_work()
+>    (pvcalls-back.c:868) to run concurrently and call pvcalls_back_bind()
+>    (line 667), pvcalls_back_connect() -> pvcalls_new_active_socket()
+>    (line 372), pvcalls_back_accept() (line 734), or pvcalls_back_poll()
+>    (line 782).  New entries can be inserted into socketpass_mappings or
+>    socket_mappings after backend_disconnect() finishes draining them and
+>    before kfree(fedata) (line 1039), causing leaked sockets/workqueues
+>    and use-after-free of fedata.
+> 
+> 2) Moving unbind_from_irqhandler(fedata->irq, dev) before teardown:
+>    Simply unbinding fedata->irq before draining passive sockets is also
+>    unsafe because __pvcalls_back_accept() (pvcalls-back.c:584-591) and
+>    pvcalls_pass_sk_data_ready() (pvcalls-back.c:612-624) write to
+>    fedata->ring and call notify_remote_via_irq(fedata->irq) before
+>    mappass->sock is released and mappass->wq is destroyed.
+> 
+> 3. Possible fix directions
+> --------------------------
+> 1) Quiesce incoming frontend requests first (e.g. disable_irq(fedata->irq)
+>    or mark fedata as disconnecting under socket_lock so pvcalls_back_event()
+>    stops dispatching new commands), then tear down passive sockets
+>    (releasing socket_lock around pvcalls_back_release_passive()) before
+>    active sockets (releasing socket_lock around
+>    pvcalls_back_release_active()), and finally call
+>    unbind_from_irqhandler(fedata->irq, dev) before unmapping the ring and
+>    freeing fedata.
+> 2) Ensure pvcalls_back_accept() / pvcalls_back_poll() / pvcalls_back_listen()
+>    also do not race with sockpass_mapping lookup-then-unlock against
+>    pvcalls_back_release() while the event IRQ is active.
+> 
+> I have not reproduced this on hardware; it was found by code inspection
+> against v7.4-rc4.  Maintainer guidance on the preferred teardown order
+> would be appreciated.
 
-ring->ref[] lives in the page shared with the backend, so this trusts
-backend-writable data again, which your other patch just stopped doing.
-Please use the private copy instead:
+Thanks, the deadlock is real. I suggest to do things in this order in
+backend_disconnect():
 
-  gnttab_end_foreign_access(map->active.data_refs[i], NULL);
+1. disable_irq(fedata->irq) to stop new requests. The irq stays bound,
+so notify_remote_via_irq() still works
 
-with that:
+2. Release passive sockets, dropping socket_lock around
+pvcalls_back_release_passive() like pvcalls_back_release() does
 
-Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+3. Release active sockets
 
+4. unbind_from_irqhandler(), unmap, free.
 
+Would you send a patch?
 
-> +	gnttab_end_foreign_access(map->active.ref, NULL);
->  	return ret;
->  }
->  
-> 
-> base-commit: 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9
-> -- 
-> 2.56.1
-> 
+All ring requests are handled one at a time in pvcalls_back_event(), so
+I don't see the other races you mention.
 
