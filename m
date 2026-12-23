@@ -2,44 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DBCD606A333
-	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:56:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB64606A334
+	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 02:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OHQeCVSK
-Received: from list by lists.xenproject.org with outflank-mailman.1546022.1721117 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IX9Ulj/l
+Received: from list by lists.xenproject.org with outflank-mailman.1546023.1721125 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgCWK-0008WT-Gl; Wed, 23 Dec 2026 02:56:04 +0000
+	id 1xgCWT-0000KG-N0; Wed, 23 Dec 2026 02:56:13 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1546022.1721117; Wed, 23 Dec 2026 02:56:04 +0000
+Received: by outflank-mailman (output) from mailman id 1546023.1721125; Wed, 23 Dec 2026 02:56:13 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgCWK-0008WL-Dn; Wed, 23 Dec 2026 02:56:04 +0000
-Received: by outflank-mailman (input) for mailman id 1546022;
- Wed, 23 Dec 2026 02:56:02 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xgCWT-0000K7-KR; Wed, 23 Dec 2026 02:56:13 +0000
+Received: by outflank-mailman (input) for mailman id 1546023;
+ Wed, 23 Dec 2026 02:56:13 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <2024302183046@whu.edu.cn>) id 1xgCWF-0008WE-4d
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 02:56:02 +0000
+ (envelope-from <sstabellini@kernel.org>) id 1xgCWS-0000Jy-UA
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 02:56:13 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xgCWC-00Elzy-OP
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 03:55:58 +0100
-Received: from [10.42.69.5] (helo=localhost)
+ id 1xgCWS-008hzN-BA
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 03:56:12 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <2024302183046@whu.edu.cn>)
- id 6b2b3824-8faa-0a2a0a5109dd-0a2a4505a30e-8
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 03:55:54 +0100
-Received: from [207.46.229.174] (helo=azure-sdnproxy.icoremail.net)
- by tlsNG-c201ff.mxtls.expurgate.net with ESMTP (eXpurgate 4.57.1)
- (envelope-from <2024302183046@whu.edu.cn>)
- id 6b2b3837-4cb1-0a2a45050019-cf2ee5aed9cc-1
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 03:55:52 +0100
-Received: from whu.edu.cn (unknown [10.1.14.8])
- by app1 (Coremail) with UTF8SMTP id Bg4BCgC3Zh40OCtrVtTBAA--.49593S2;
- Wed, 23 Dec 2026 10:55:48 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.95])
- by mtasvr (Coremail) with SMTP id _____wB3f18yOCtrTcIfAQ--.3910S2;
- Wed, 23 Dec 2026 10:55:47 +0800 (CST)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b2b3838-2eae-0a2a0a5409dd-0a2a450ac7b0-18
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 03:56:12 +0100
+Received: from [172.105.4.254] (helo=tor.source.kernel.org)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <sstabellini@kernel.org>)
+ id 6b2b384b-f2d2-0a2a450a0019-ac6904fedf9c-3
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 03:56:12 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 8864A612BD;
+ Wed, 23 Dec 2026 02:56:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56EDE1F000DB;
+ Wed, 23 Dec 2026 02:56:08 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -48,158 +47,102 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=dkim header.d=whu.edu.cn header.i="@whu.edu.cn" header.h="Received:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:MIME-Version"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=HtkzNRT+uSmGhS5hNd03n
-	q5auH2trle9IZaHOJbcU9s=; b=OHQeCVSKj2CMN1QSFSOJwL8rOveqhNWLq6HSp
-	AFpYfIK6/1rgHdnpQh/LPS/6Zuu1w+AF/YBZ8pI4T9xW3b2mVmexAmF8amM/rbS2
-	ie9qbBUiPdZw7+MVPWjEMRetLQRnExYcpiobm/75Vk2q7SY3zemHlWD1WtLeDzkt
-	GIiz/A=
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To:
- Stefano Stabellini <sstabellini@kernel.org>, Juergen Gross <jgross@suse.com>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
- xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] xen/pvcalls: avoid holding socket_lock across passive socket teardown
-Date: Wed, 23 Dec 2026 10:55:41 +0800
-Message-ID: <179799454115.30141.12757142602307221546@whu.edu.cn>
-In-Reply-To: <2a985161-27c3-0a71-7baf-a304cfe6f596@kernel.org>
-References: <179792717634.243262.9598188321358830915@whu.edu.cn>
- <2a985161-27c3-0a71-7baf-a304cfe6f596@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Date:From:To:cc:Subject:In-Reply-To:References"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797994570;
+	bh=s0Jnx1Opb+0pCZXggtDV62bK95vVvnwhswr169Sd9Ag=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=IX9Ulj/ldxWfu/0wy+KkIfFGbpXcoUMhYG98Xnjwwcm5UZ1w7jzEVf60kxYKP+QFf
+	 LfEs61aZkkwTTP00h7DjjEDn/FRgmU1Ojx9xWRPBZfgv+6gqCrz4CcvqkWVNQNoG+U
+	 e115BRhGjohCpq25HkxzM4NHTs/7xvXWhOvjjgCh9WU31Ir98A/BdZ5Yri1Qzxdn5I
+	 j0rRY1TVZ/zwCZmTGV21/9cS/Qcm1YdF0L3e92x3CpU0jwmGcuBuvbAvuCeAnql0/1
+	 H4Upb9EoqIyVFleWHbxPC+XbVKJTX9eEURBP1RYJzOQi+yKEBuKoQ/2ax8d7UrEXrb
+	 r7b2xt+gNemhw==
+Date: Tue, 22 Dec 2026 18:56:07 -0800 (PST)
+From: Stefano Stabellini <sstabellini@kernel.org>
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
+cc: xen-devel@lists.xenproject.org, haseeb.ashraf@siemens.com, 
+    jbeulich@aol.com, sstabellini@kernel.org, julien@xen.org, 
+    bertrand.marquis@arm.com, michal.orzel@amd.com, Volodymyr_Babchuk@epam.com, 
+    andrew.cooper3@citrix.com, anthony.perard@vates.tech, roger@xenproject.org, 
+    oleksii.kurochko@gmail.com, community.manager@xenproject.org, 
+    dpsmith@apertussolutions.com
+Subject: Re: [XEN][PATCH v9 1/1] xen/memory: add
+ XENMEM_remove_from_physmap_batch
+In-Reply-To: <20261220145229.482298-2-haseebashraf091@gmail.com>
+Message-ID: <f7e3cf58-a721-ad94-f922-d82ca4fc6cd3@kernel.org>
+References: <20261220145229.482298-1-haseebashraf091@gmail.com> <20261220145229.482298-2-haseebashraf091@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgC3Zh40OCtrVtTBAA--.49593S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGF43Wr4UJFyxtF45Kr4xXrb_yoWrGFW3pF
-	WfCF45tr4kArnavFsrAanrWFWFvw13t343G347G3sIyr4DKr48K3yjy3W0vryjyFWkXw47
-	Jan8Kryakr4qya7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcIj6xkF7I0En7xvr7
-	AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4AK6svPMxAI
-	w28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr
-	1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE
-	14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7
-	IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
-	87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0x
-	ZFpf9x07jGCJQUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYKCGsql+UVtgAAsV
-X-purgate-ID: tlsNG-c201ff/1797994554-71CA82A1-C9B6F26E/0/0
+Content-Type: text/plain; charset=US-ASCII
+X-purgate-ID: tlsNG-4011c0/1797994572-59DDFCFC-00F57E44/0/0
 X-purgate-type: clean
-X-purgate-size: 3733
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 3314
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-backend_disconnect() acquires fedata->socket_lock and invokes
-pvcalls_back_release_passive() -> destroy_workqueue(mappass->wq) while
-still holding it.  Meanwhile, an in-flight __pvcalls_back_accept() work
-item on mappass->wq calls pvcalls_new_active_socket(), which blocks on
-down(&fedata->socket_lock), deadlocking against destroy_workqueue().
+On Sun, 20 Dec 2026, Haseeb Ashraf wrote:
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> 
+> Removing guest pages one per hypercall costs a p2m lock round trip and
+> a TLB invalidation per page. This is expensive when Xen runs under
+> another hypervisor, where invalidations trap, and it prevents use of
+> range TLBI.
+> 
+> Add XENMEM_remove_from_physmap_batch to remove several pages from a
+> domain with one hypercall. Each entry receives the result of
+> XENMEM_remove_from_physmap. As with XENMEM_add_to_physmap_batch,
+> errors are reported per entry in errs[] and the operation is not
+> transactional, so -EFAULT can follow removals that completed. Entries
+> are staged on the stack in chunks of up to 128, and the hypercall can
+> be preempted between chunks.
+> 
+> On Arm, each chunk is looked up, referenced and unmapped under one p2m
+> write lock; a missing or duplicate GFN gives -ENOENT. If the removed
+> pages fill at least a quarter of the GFNs from the lowest to the
+> highest removed one, or on Arm32, that range is invalidated with one
+> call of the range helper. With FEAT_TLBIRANGE that is one stage-1
+> invalidation and at most four range operations. The 128-entry chunk and
+> density limits cap the range at 512 pages, below the helper's 8 GiB
+> whole-VMID threshold. On Arm32 the helper flushes the whole VMID.
+> 
+> In a sparser batch, and without FEAT_TLBIRANGE, where a range costs a
+> TLBI per page including the pages that were not removed, invalidate
+> the stage-2 entries of the removed pages one by one and the stage-1
+> entries once, with one VTTBR switch. A batch of N pages then issues
+> N+1 TLBIs, where N removals with one hypercall each issue 2N, so a
+> batch never costs more than the same number of single removals. Arm32
+> never takes this path, as its range helper flushes the whole VMID; its
+> version of p2m_force_tlb_flush_pages_sync() only exists to build, and
+> asserts that it is not reached.
+> 
+> The interface includes a zero-required padding field. Architectures
+> that do not select HAS_PHYSMAP_REMOVE_BATCH return -EOPNOTSUPP; older
+> hypervisors return -ENOSYS. The XSM check matches single-page removal.
+> 
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-In addition, draining active sockets before passive sockets allows an
-in-flight __pvcalls_back_accept() to add a new active socket to
-fedata->socket_mappings after active teardown has already finished.
+I think this patch is correct from a functionality standpoint, which is
+why I gave my Reviewed-by, and I understand Jan asked to move away from
+dynamic memory. However, on arm64 (defconfig, -fstack-usage)
+do_memory_op()'s frame grows from 864 to 1856 bytes, because
+xenmem_remove_from_physmap_batch() is inlined into it, so every XENMEM
+subop pays for it. guest_physmap_remove_page_batch() then adds another
+1136 bytes on top, about 2 KiB more than a single
+XENMEM_remove_from_physmap on that path.
 
-Fix both by reordering backend_disconnect() as follows:
-1. Call disable_irq(fedata->irq) first to stop new ring requests while
-   keeping the IRQ bound so in-flight work items can still call
-   notify_remote_via_irq(fedata->irq).
-2. Detach all passive sockets from fedata->socketpass_mappings under
-   fedata->socket_lock, drop fedata->socket_lock, and release them via
-   pvcalls_back_release_passive() (matching pvcalls_back_release()).
-3. Release all active sockets from fedata->socket_mappings (including
-   any newly accepted ones) after all passive workqueues have drained.
-4. Unbind the IRQ, unmap the shared ring, and free fedata.
+Marking xenmem_remove_from_physmap_batch() noinline brings
+do_memory_op() back to 864, but the batch path itself then needs 3616
+bytes (864 + 1616 + 1136), vs 1008 for a single
+XENMEM_remove_from_physmap.
 
-Compile-tested only (no Xen PVCalls environment available for runtime
-testing).
-
-Fixes: 0a85d23b8164 ("xen/pvcalls: disconnect and module_exit")
-Suggested-by: Stefano Stabellini <sstabellini@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi Stefano,
-
-Thank you for confirming the deadlock and suggesting this clean teardown
-order!  Here is the patch implementing all four steps (collecting passive
-sockets onto a local list under socket_lock and releasing them after
-dropping socket_lock, then draining active sockets).  Please let me know
-if you would like any adjustments.
-
- drivers/xen/pvcalls-back.c | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/xen/pvcalls-back.c b/drivers/xen/pvcalls-back.c
-index d97c5eca5..33d7a2a0e 100644
---- a/drivers/xen/pvcalls-back.c
-+++ b/drivers/xen/pvcalls-back.c
-@@ -1004,19 +1004,16 @@ static int backend_disconnect(struct xenbus_device *dev)
- {
- 	struct pvcalls_fedata *fedata;
- 	struct sock_mapping *map, *n;
--	struct sockpass_mapping *mappass;
-+	struct sockpass_mapping *mappass, *npass;
- 	struct radix_tree_iter iter;
-+	LIST_HEAD(pass_list);
- 	void **slot;
- 
--
- 	fedata = dev_get_drvdata(&dev->dev);
- 
--	down(&fedata->socket_lock);
--	list_for_each_entry_safe(map, n, &fedata->socket_mappings, list) {
--		list_del(&map->list);
--		pvcalls_back_release_active(dev, fedata, map);
--	}
-+	disable_irq(fedata->irq);
- 
-+	down(&fedata->socket_lock);
- 	radix_tree_for_each_slot(slot, &fedata->socketpass_mappings, &iter, 0) {
- 		mappass = radix_tree_deref_slot(slot);
- 		if (!mappass)
-@@ -1027,11 +1024,23 @@ static int backend_disconnect(struct xenbus_device *dev)
- 		} else {
- 			radix_tree_delete(&fedata->socketpass_mappings,
- 					  mappass->id);
--			pvcalls_back_release_passive(dev, fedata, mappass);
-+			list_add(&mappass->list, &pass_list);
- 		}
- 	}
- 	up(&fedata->socket_lock);
- 
-+	list_for_each_entry_safe(mappass, npass, &pass_list, list) {
-+		list_del(&mappass->list);
-+		pvcalls_back_release_passive(dev, fedata, mappass);
-+	}
-+
-+	down(&fedata->socket_lock);
-+	list_for_each_entry_safe(map, n, &fedata->socket_mappings, list) {
-+		list_del(&map->list);
-+		pvcalls_back_release_active(dev, fedata, map);
-+	}
-+	up(&fedata->socket_lock);
-+
- 	unbind_from_irqhandler(fedata->irq, dev);
- 	xenbus_unmap_ring_vfree(dev, fedata->sring);
- 
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
-
+Of that, pages[] is 1 KiB. Jan, would you be OK with an
+xmalloc_array() for pages[] alone, allocated before taking the p2m
+lock, with -ENOMEM returned before anything in the chunk is removed?
+To me a 1 KiB allocation per chunk seems a better trade-off than keeping
+it on the stack. At least we can easily check for ENOMEM errors.
 
