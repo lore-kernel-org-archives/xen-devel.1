@@ -2,43 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E869E606A31A
-	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 16:25:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F3B606A31A
+	for <xen-devel@archiver.kernel.org>; Wed, 23 Dec 2026 16:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=jhIgZE8x
-Received: from list by lists.xenproject.org with outflank-mailman.1546779.1721866 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=LWOT9wEw
+Received: from list by lists.xenproject.org with outflank-mailman.1546786.1721875 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgP9E-0004oc-6Y; Wed, 23 Dec 2026 16:25:04 +0000
+	id 1xgPBR-0005MI-Kz; Wed, 23 Dec 2026 16:27:21 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1546779.1721866; Wed, 23 Dec 2026 16:25:04 +0000
+Received: by outflank-mailman (output) from mailman id 1546786.1721875; Wed, 23 Dec 2026 16:27:21 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgP9E-0004oT-1w; Wed, 23 Dec 2026 16:25:04 +0000
-Received: by outflank-mailman (input) for mailman id 1546779;
- Wed, 23 Dec 2026 16:25:02 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xgPBR-0005MB-HL; Wed, 23 Dec 2026 16:27:21 +0000
+Received: by outflank-mailman (input) for mailman id 1546786;
+ Wed, 23 Dec 2026 16:27:21 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xgP9C-0004oN-AP
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 16:25:02 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xgPBR-0005M5-0u
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 16:27:21 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xgP9B-009BOp-Dr
- for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 17:25:01 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xgPBQ-00AlX8-Dt
+ for xen-devel@lists.xenproject.org; Wed, 23 Dec 2026 17:27:20 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jbeulich@aol.com>)
- id 6b2bf5c4-bab6-0a2a0a5309dd-0a2a45079a7c-26
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 17:25:00 +0100
-Received: from [74.6.131.41] (helo=sonic303-2.consmr.mail.bf2.yahoo.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2bf660-e002-0a2a0a5209dd-0a2a4504e980-6
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 17:27:19 +0100
+Received: from [74.6.132.123] (helo=sonic314-13.consmr.mail.bf2.yahoo.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jbeulich@aol.com>)
- id 6b2bf5db-b4ea-0a2a45070019-4a068329b6b9-3
- for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 17:25:00 +0100
+ id 6b2bf666-b57f-0a2a45040019-4a06847b8a79-3
+ for <xen-devel@lists.xenproject.org>; Wed, 23 Dec 2026 17:27:19 +0100
 Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic303.consmr.mail.bf2.yahoo.com with HTTP; Wed, 23 Dec 2026 16:24:59 +0000
-Received: by hermes--production-ir2-7c4859dc89-55s69 (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID dd4d3bcaa18d23c135c6ca624c98accd; 
- Wed, 23 Dec 2026 16:24:56 +0000 (UTC)
+ sonic314.consmr.mail.bf2.yahoo.com with HTTP; Wed, 23 Dec 2026 16:27:18 +0000
+Received: by hermes--production-ir2-7c4859dc89-2g7rg (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID aba776e31c19683f0c813104e373025e; 
+ Wed, 23 Dec 2026 16:27:12 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,76 +49,77 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1798043099; bh=cFB1qeafpx8s0As+A6BAj9s/eTLQ9VOuZHva0UL0SrI=;
+ t=1798043238; bh=bq40WJjQgY6zRefnNa6xVllOxnDuLMKTDRP0ROOeMOc=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=jhIgZE8xRSnGGgJwbhD4/gvU9P7JuS6DoOsgKLSYDLeubZUGflQMu3zfThRdxw7nAPeaaTdzHGw
- a7PIryuR27j3l+jEW+WjUTeel3Lon1rFsvPy9nUzmj4HJcAQ+grG6uVJ8Jc5GBXfUHXto5exnY07y
- NfQC+CKXrIUWBjDC5e/eR1wqKM40vrnBOcICinpyM6aGzobzhJ8ppoQyQcz05elgpnM+pZRYh3rsS
- TNA85DCVG0iTAyR0dd4U8Umj+A7SGzdo+27aM5FQ2OmRz8V5GR+07/Vfx2MV5sZz5ThFpJU/rCc3I
- Nmrwls8Ae/LkcOLTA/tKhO8Djq/Jh/DELwAA==
+ b=LWOT9wEw81aAHwwyzzcNd4dfdc/TCf1Oeuyd2sqb8CaH+JZFpiBfCM8cucLeX6Ez36BdfcWx1bw
+ D02FeOMTobm0w8e+wGAyfNTdaC8y1rqK2XSwnC70z4hlqrKxqy22Trp7zyTMg6hLEYJu/EgQ9YzPm
+ 1E46xNtKV4nK/1GXocFqeGyIJwiS2UgwcxGgP4BuL0oMHTqWwrPLGeEJscqf0pZkwYySTjhhNK3/t
+ /dH/C0SzbPijsPncsS71jdrueKOe2L0huzJ2yeVHVQ22Pf+0dB7q6CaEseZMCtNevOvhap9BfG/GT
+ VdMx6NP9xfo4eVYlJy5LtoW97Vz3rceiUASw==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798043099; bh=fCBlkHxfBXmKYA9u9WTpX6qySFDoZq9nkZXmyo5gZBm=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=RhpldkNZmBF55YzvvzJxQhj6qRi
- 0ufMfyHaJQiIZsVn3fYs3tWqQFFysDX36cL2EUSwjEgHEgN68Y+DQwGelUOnKghyJCwMIGOoif7t9
- SfKSkD7pM6sc/lvXkTwP0sBQXkh+KtHGKWEiO7nIdzU2HrvMZPIswIwEElfIQLzp52/HV+VYsA1KE
- 2zvqtaRPi5p+dxdfGuBBATNOi9RQpwSEcCZrgT3qTbZb5PYjrPGIOESQc3MiY3RYq/SwzQYSEUcGX
- RK2Lw6iGiI0cl3773IT3jujCeae0W+0nfoUevv7US9slCt7t9qvdrJhML81t/BOplrwGr0fcPul5P
- n/auvaQ==
-X-YMail-OSG: 5uciQ_QVM1mmSlTHGNaKGiudk9FCkqROJEi8NcZLQOaxE_7hWJmobWDI3FEPpgG
- 2pDNUczlhi5GwSeMU_dmUE.fquAIuu2TINnw7dZQJtxq2RMHuT7mmg0Ch_Ll2qXGKzKiDbNv60FP
- Rrg7GMsduSHrCBqwcYlMXQb3LvuAcPWpyz8U5jnqzbMf_1yeM.lnhRaDIdAnqHHM5EDa9x.d1w64
- 7lrLyBEHSBIs3JNZrpZVRK0a0hw9FdlteRKSH3Cw1d8tyRGnHoPCdnI9BNHsoLP82h.bOoshIz6I
- tLlp6DJitj03cyz0t84PH7U.3v45_wYBptzDFqaZfK9GFOe8u2xCZMBfQMfg5ivf79cLBvcBgM9k
- ZnQPF890nJBdrfJXzKO1GMX0vHt7BRfxqRhMeIDCI_NvE0pmKINsxaEPsYutp2pXRWVOc248WBgy
- lPXMAg.K5jEKBSNK4F4HF9b1zbH7hE7Ot4czsvsWgmtcbdcYkEIwXeGIhMsHZOto_gAgDMMFPTey
- YwJKZciN8ehSeUpUCYjs0sZG9LGMQiIisyqnfu1_3H1AWCMjUudK0xlDF2Y1czQHJZSdCeCSoSVT
- zbkYQx7cSYKI0IId34MsAJHRlSZPqhsBlhvelpY1P_0nfxvok8Ftkp8kTma6KH2CkgyYzN1Xl4MS
- .c2GUFOhLb57duC3NtNqDg4qegMt2ZmCEgy4k.rFQnCwsxCm2anC..kMQTkm0rst4OWIUnaA.frI
- K706iKkQept1ztcGBkVR8LtLo_O1Kl1fjQ2OH9TnxwhJ4xvO9nZ0w9GnvqBMnfMC3x61.ut8f2iy
- .PwLuqV_Pozha86ErrkdcUUJ.y6wqGcSjkMr6QI6SUhMsSdZcnVy.MkhHdAg6P0ud9zIldNn.mBh
- R4GdocOym8EeqY4RhAUL0.J_.0YXNH8eIRWQlT33qlVjQj2hVeWmyY0H.aOfHnEwulCSZZ3qHqjv
- kdRozGXRjSTCYemic3VV2aysoYlzs4KJYNIMom9jg99hxuUtfZ3H6tQBlctNgsoVM2UIOerKKMRW
- rwce5ZpgQfUHD9Y8KcDEdeIHOiCqcixavvzfA.szkKekAM3kobK1QFtQcKVgakJ5fIFaRj47Io6Q
- 4oBopzV1rvDlnOh79mPpco.vIXhdRI8YLRR30gOL1H_CSXgzzi2TaAykjtnWPUVV_ZsbF9QTLjbP
- z4Aa6N.FWAY1bcY36Nf0AD6ySDraC08.Gjg5kB19ocpkke9xBiVuHoUct97GmnWYWmxypc2Ahkzj
- 21KgG51_OtxnE5VcLtzIH51Icr6MuWQDHH1zCjGTuJvV7BQgW30QDHrTTndVyhtbt3gaFMFeZ6Xk
- 7TioGRvtO5CRpwHBaLydavBie4J.IONfcWyR5ee48PQdpSg_VFniDciP2yp6G_Htb7be3adE3z.m
- 3tZrD.i8MsA5IRHrlltqd4TnRFGAZqSu7xE_jwYz1Z5kjl2v663MToiZ2MAOJb8PUIS7cHpasMYs
- F7PsWtZl2YrkAwjTeW_lqzhRqp2vXoYn_9wEv1MHjxBkankrNRDvDe5AxN9az4YlH5Inldllke33
- peIzZwxoL._H7ryxPL3CgzIg8jvfAx9o6OxBESOedCBovpgjpsV1PjHWvkWHb4WjsXD6MELDJHz0
- _mhIxg6U4Ujx4j1iMMmy6SYaHj0YkZoyyqmBxFeI8Hipacp0kNTQvA3thDps35GpPxBOPWWdyi2k
- br1szzVHP4glUWaEuZ.26u0Bl6OWkwxLFPZp0yCrSMU5K8HidqkQx_FiirKpJ47OGEXLNBXuJXez
- fJxQwXYsA_JFIPHnzNTRUbPMKZnadsPRg6wst60FWNzyXPCgX0KWM1qQZTuP1.RsGPxN4Ba39A70
- fVexKnpLuQkDdZEmj7wWMGRWywfmUK2ioHLlY_.0vxh7b58X7bTv2XCXFSgtgRrUWNK_b5RZjEDM
- E_tziGcXS6YAinQODZyx1i0eHUnTA9q8.ioQAQ7zsHtDjp9rYsjMiOQi_MNyId6nGA_qH8xoCamP
- eDX9f0s7WPQNFvUkQOiyhixh2oQB4LVr3hWEugFZIJl8ymH4.kdTrihpqGHapiSCc9TWBaidO8_h
- uMsbbsO.Rrw.lovVtXyd_e4xe9W0lmGQt5NzSFYwCw00ptIFfzvNfahvHr2bl7Dl61_MUPeg8n2X
- T1e.SrncoIWTHzkXtJFuQ2_uODbx_TNHsmIWzy5bQIbd7Roo3SdNOIEQwxYx3BYHtGn2_2gCY9p1
- 8HDNeSGM5VdHgrMzmiYlxk0VvAC8jwRwbbg7GtlYyFhWT5sdQyu5gF0JZuQ--
+ t=1798043238; bh=fWi+ei5K173Ie/UoGNqn4ZaNZzEZXeaOLvzh63GTw7T=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=dX5o1Ze4LaDeoz7mhzNBkP/+2Jw
+ Hlmy7sxpNl1Bkk8GdDhg9Dj/Iz5lTcLJukeBsEN3SemTpbEDuNUrcRyTFJfsNNy5HhUODJmsLTS4+
+ /RYyrYtChnPhxshbEUaYgUmx7u+JDttLxlfOobaPJ2AT+i1e0dHcgQaNpq/7n3Fy4n3StQJorofYK
+ Wpf1ERHuJURhkRzPkFNYfGd+ajWZ519n7V4MJPtERK3afs6xUI7X7iE+Wf90ftD8m9xI9Aweg+1F5
+ G5zbOtHjLZX1UhdAe5axAUuu9sC6z1p5leIubcHdetzLVOra+mRjCzXZYRBOm3wBWrTligVMi6+oI
+ U2KYjRA==
+X-YMail-OSG: hzSoX2cVM1k9jyUkOOXZk6f3Ne9e2UZJKWOd0QjiPKPyqdtt0jmYewTNyfdqiA2
+ 7O_u28Y_OnmG4MrFTHBJTYXRHzVIKadbfmUcKgBl8tm.EHQ.8qiNOQPb6QTW5secuzgwJ9Kx7coY
+ qvMQQdDHX3lrYDYcVbSgcH0L9pDpBWn6oUTWpVY2DIZuxUXuXxQvuHXbygachEhCCGObdVlxNh.j
+ W7ONxeePgb2B7a0TCqhkZ9J98b2HDxwFiqjP_VmYGJWSURpe04znU4u3ocH6.HqRG5C2tq6FgUbq
+ gwtE.PfTCfFGrriu9_6dAxKvBitGuEVyI6mhdry98M1jOEd5bbJC2zvnVHqMTz1aSHcGqBOpCQW5
+ Lqd4b30Qy1pk_E_nsb._eQSVK1mEID9Z5Xg_ml2UHsgBvi5ZE0G_yg9ADuWNJqIfw8bOBiMxdeT4
+ 43zGneOUShJ3MFblRzf4E440cmQq7DV8ctrjVpvXtE_9lGyC_TXcrdLqFFaKA2f0HjuXmYTnRcXE
+ sqd2AI6ixg7xtVXHpXfuugJ2frNYxYBhpR204TUXRq5O.UHE5ujU5WJBytcWwVkYNgbbRHb6WE7S
+ UQScTj03v3ioMAl5JIOzibiZa8m_bKML_jjrLOjp2Ry2hTmq6RE8jy35QG_Oj6cOJ_Nuf1_jrBXr
+ ftuFKozYokM7GvvIf52Up9f3eYu0IBoAWd3CUPrYZzH_pyn0qa0ptHaO.vMEXFffDmvIiMlVdPEo
+ DeYXSdDPdVXv_fwp4AlK8SsW8nQYvIZ2r5CceJTa1hgcNo3ATCnmsJx33c5RdzP8vPYUrO67kSS3
+ 0gmOyodFnrfTVEeO7eN_hAzJlOHcgsapftO0a7h7Q8DLslCIGr2_g2H7kpPP9CDJg2wPlGOMOrYF
+ MBIdgVlKLfUISProV79cQ9EZXfE5yEtOcDJIvmxOgaRibjqWvMFKH8.XW3LG6jBKwY6BKCuNZc4.
+ AsbGqEE34j26FNo9w10bBCUoxdMMV0mvDygWl13enGghMPg_d5To.aOWJvfFmNq0AaqWQIVs8H12
+ 1pKtXbeekocSKp.whH8ND7zE4XXvqrY.bU_5967hMynhaX.kUrBK67gPPDYG_jYUZ8y7761V1Psq
+ .Wmx_ksWhrY5C4k50fhMbHinUxtHGPtJhgsQpTFJT_qRlSh.cEdrkqyuRK.uP9OyoPGqNvCa8LhK
+ TejCIGoy6PPtTxSYGcYb5KbQ08dUY2dNB8v8IkjOHJLOzmAvX.sEMmFWicAyTx5_Rqd9L1UFVgm8
+ FLfiYmChm6L5oooqzSexvx9cPh5BM5AnWVh3C0e9vozbTQWP8eKw6npX1XT2NS.BguwHCch2CXJH
+ DgG_0zg94vYtz2ZCiDkI4LCu4DOdsP3DhO6ijlaoDNLfsBdIE.nEyPXzz.l4sfNNG3dxOGxMXZ9o
+ S9ahAbJwg6UcBzwZGpdsMYyl6Wyd8ZNjXZ2Ub_3yzgJnxgKQtvK87NDtharIclCwZ.g2ET7tq.ZF
+ .Sud23mRqCcnruSgPvBBao8V0SD2vOr_csFvillMcRPsiSaKM1zYq3NpTGxgR2s0jP2rwlifB.CF
+ vABEPKo2dY6jtjIrsWrUpKHI86_9sT6X9ieJU7pmWdrjtEJ_eP7Me8_JGN0EcXzZIxfanFlU2dhv
+ ES.rnZCm8eXjFVAZLRw_woDKIktWgA51Hl_vDvaWOWBkkfn4RK90iggPFNxrOQUmL6.TbDLBO6.9
+ 8ausPYiG0PZUTld1WREG8vs.Wc9weF2UZC56CpOvzkU5vWj02hw1QD8MKdSbi6pAiM1.5S2X728S
+ _h3okLvdnCoSs4VnPAF2ar5frt4BWCX1qnoANBbBDa4vmvPdsMZu5se0UQ6MC.m7E0lFQRZY127f
+ LilI3c0IZjlCFD.brr9lTL.Wz3Hmt7fndXzCVIuKUUGDHq.csfIN9W2uxpP9mTSUseYxLLiL47Qg
+ 9PYufYbyT5xTjm5XfAPHVhd3r8caMXk3D_FJiCUET0LSS9S.rJCUD7l19lk3fcPKRcq5nMxtSSis
+ KIIlJ887WK0PVC7yCn3YyJ0KEtWYLnKVShMbvE8QUuHneiBv2ALQLuV4QFiehonN8TW0516dYfWy
+ 5G6C74c8hP12ymvY_gM5Y0wjdWGWoAa7L79cQ4nKq8BDOrnUsDiAVi9dGAPsTDIqEjLn_agYvfVq
+ Cq2nh_Uradq2w4soqgSUPp1rQ5Cbv0kwT4V25QFjayV8ng1vCdyrXLJGHwhDtA0FYErAyHB6ZDTm
+ Dvv3Cvnz7PgKYN6kxeGgRNS99s2jz3iHWFkkIc8G3PMxrveu8Kpb47p0ukQk-
 X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 612edf5d-a44c-4bc6-aff5-7e092b2be1c4
-Message-ID: <155815b8-eb85-4f36-b990-69ccce3981f0@aol.com>
-Date: Wed, 23 Dec 2026 17:24:54 +0100
+X-Sonic-ID: b9fe3241-13bb-4b4d-9200-2f0fdb6df198
+Message-ID: <721e0d2e-332a-4bb0-b4b5-28a9ed127222@aol.com>
+Date: Wed, 23 Dec 2026 17:27:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] x86/IO-APIC: Remove unsafe irqflags pattern in
- timer_irq_works()
+Subject: Re: [PATCH 2/2] x86/irq: Improve local_irq_restore() code generation
+ and performance
 To: Andrew Cooper <andrew.cooper3@citrix.com>
-Cc: =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
+Cc: wangyang <wangyang25@otcaix.iscas.ac.cn>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>,
  Teddy Astie <teddy.astie@vates.tech>,
  Xen-devel <xen-devel@lists.xenproject.org>
 References: <20261223151840.155226-1-andrew.cooper3@citrix.com>
- <20261223151840.155226-2-andrew.cooper3@citrix.com>
+ <20261223151840.155226-3-andrew.cooper3@citrix.com>
 Content-Language: en-US
 From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <20261223151840.155226-2-andrew.cooper3@citrix.com>
+In-Reply-To: <20261223151840.155226-3-andrew.cooper3@citrix.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-ef75cf/1798043100-350CDAE4-8CD8C3F6/0/0
+X-purgate-ID: tlsNG-ebf023/1798043239-C2AC8B50-C1F31B61/0/0
 X-purgate-type: clean
-X-purgate-size: 1529
+X-purgate-size: 1237
 X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
@@ -128,39 +129,28 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 23.12.2026 16:18, Andrew Cooper wrote:
-> timer_irq_works() uses the pattern:
+> POPF is a horribly expensive instruction, while STI is an optimised fastpath.
 > 
->     local_irq_save(flags);
->     local_irq_enable();
->     local_irq_restore(flags);
+> Switching POPF for a conditional branch and STI caused an 8% perf improvement
+> in various linux measurements.  While I don't expect the change to be that
+> dramatic in Xen, there will be an improvement.
 > 
-> where generally local_irq_restore() re-disables interrupts.
-
-As you say "generally", I conclude you don't mean the special case here. Yet
-then why "re-disables", which is the special case?
-
-> It is explicitly unsafe to enable interrupts behind the back of the caller
-> like this.  It is only safe to enable interrupts when you know for certain
-> that all outer contexts are not in a critical region.
+> This also fixes a reported bug that local_irq_restore() had no memory clobber.
+> The memory clobber was lost accidentally in commit e5fc6434d710 ("x86/irq:
+> local_irq_restore() should not blindly popf"), and replacing the asm()
+> statement with local_irq_enable() has the side effect of reintroducing it.
 > 
-> This code functions because timer_irq_works()'s single caller check_timer() is
-> called with interrupts enabled, and only has them disabled in order to
-> configure interrupt routing.
+> This does change the behaviour insofar as local_irq_restore() will now not
+> disable interrupts.  However, doing so was always a bogus and unsafe, which is
+> why it is strictly prohibited in Linux now.
 > 
-> Drop all saving/restoring, and switch to local_irq_{enable,disable}().
-> check_timer() asserts that it enters with interrupts enabled, and
-> timer_irq_works() asserts that it enters with interrupts disabled.  The one
-> case where this wasn't true was the final call to timer_irq_works() after
-> falling back to ExtINT.  Rearrange the caller so the interrupt state is
-> consistent.
-> 
-> This mirrors the Linux commit 058df195c234 ("x86/ioapic: Cleanup the
-> timer_works() irqflags mess") with which this code shares its history, but we
-> have diverged substantially in the intervening time.
-> 
-> No practical change.
-> 
+> Fixes: e5fc6434d710 ("x86/irq: local_irq_restore() should not blindly popf")
+> Reported-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 > Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
 Reviewed-by: Jan Beulich <jan@xenproject.org>
 
+Will need to remember that patch 1 needs including in the backport, as
+build-wise nothing would break without it.
+
+Jan
 
