@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9432606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4330E606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SmyvTIIp
-Received: from list by lists.xenproject.org with outflank-mailman.1548266.1722555 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EX5ZRhdl
+Received: from list by lists.xenproject.org with outflank-mailman.1548274.1722597 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglSG-0006Zl-58; Thu, 24 Dec 2026 16:14:12 +0000
+	id 1xglSU-00014q-Ci; Thu, 24 Dec 2026 16:14:26 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1548266.1722555; Thu, 24 Dec 2026 16:14:11 +0000
+Received: by outflank-mailman (output) from mailman id 1548274.1722597; Thu, 24 Dec 2026 16:14:25 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglSE-0006Td-CI; Thu, 24 Dec 2026 16:14:10 +0000
-Received: by outflank-mailman (input) for mailman id 1548266;
- Thu, 24 Dec 2026 16:14:04 +0000
+	id 1xglST-00010L-1o; Thu, 24 Dec 2026 16:14:25 +0000
+Received: by outflank-mailman (input) for mailman id 1548274;
+ Thu, 24 Dec 2026 16:14:08 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xglS7-0005I6-Nq
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:14:03 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xglSB-0005us-FS
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:14:07 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xglS7-00AOIO-3d
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:14:03 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xglSA-00AOIO-Qg
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:14:06 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44ca-2eae-0a2a0a5409dd-0a2a4504aafe-2
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:03 +0100
-Received: from [209.85.218.53] (helo=mail-ej1-f53.google.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2d44b4-2eae-0a2a0a5409dd-0a2a4503b2b8-18
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:06 +0100
+Received: from [209.85.218.44] (helo=mail-ej1-f44.google.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44ca-b57f-0a2a45040019-d155da35c101-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:03 +0100
-Received: by mail-ej1-f53.google.com with SMTP id
- a640c23a62f3a-c5690bc00e9so493526466b.3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:14:03 -0800 (PST)
+ id 6b2d44ce-b64b-0a2a45030019-d155da2cec46-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:06 +0100
+Received: by mail-ej1-f44.google.com with SMTP id
+ a640c23a62f3a-c4d28f75d62so428273766b.0
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:14:06 -0800 (PST)
 Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.14.01
+ a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.14.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 08:14:02 -0800 (PST)
+ Thu, 24 Dec 2026 08:14:05 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,43 +52,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798128842; x=1798733642; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798128846; x=1798733646; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+0Gh+qPlY4DyW3aEfVkTagaIYpT9WKHQkw8kJFY6mxE=;
-        b=SmyvTIIpl0hQHAE6BKtBobMkkpjoxonsQY3lxfr8FJAF5GyG2HGOaFd5akI9LcvKcD
-         SdDur6sU29weYSV7tjt/b4Ojb5LnL0NmrhwQXSDzCb10euLNd3oEoi04lIPgmky0lpbC
-         7K5SYSKi8MV5kTNlwN97iLBq3Cxcq5pYb7MWBc1D15U/uwiwp+VJoLtrjlrY/papHD3Y
-         YmYcf+0T80ZhWNVimbl5BAhJ+o5nxrKEjkVbZDc71SBH7OKI78FSwhjgjk+BiuM1NGCt
-         zMiUyIwAo8lYulyJV1FKz/KwYB/SbONa8AYNxEc4ee/2xcAcfEEu3ur4s/wvZeQ6Zv4e
-         8D3g==
+        bh=RFts81yVcyJYNV+Hz+LIPngHufqXcsV+5RD6QxY8ESU=;
+        b=EX5ZRhdlObOYsNPF+weHtZ7TqEYa+e/T0Hi8oB9mZBO/sUtGeqzRr354aDWxhw7oNv
+         4E9/p1kuwHsL3cFp4+UN8Bjr4RajDM5a4U1A5w7jSop7ASs4Q5TPPtU4kRYVRPr5AFzL
+         sRHB/Bf2LFNuWAOcVmkZwpnjaktezV5rgC+DujdHZt+6ih3Vj06d/qVu/akOjNtW5PQq
+         IvHn+Wl8PFthvoiEFGRQSNXiHYe7y3aVXa22hNrRefPn2CvjhFz3dB3CSueWhUnuGi6P
+         JnMLiNRzyYa/E/fIE72UAQybhtXCup3CQewS1W4iAdr6sCTjn2WVMgVmt/UCGYfZEAkz
+         8kBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798128842; x=1798733642;
+        d=1e100.net; s=20260707; t=1798128846; x=1798733646;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+0Gh+qPlY4DyW3aEfVkTagaIYpT9WKHQkw8kJFY6mxE=;
-        b=uulWVirivD2G87FPiRaWHSNzK5wctcXrUCa1c45qKbHkavYom40JhscZxrzLtOZGZC
-         2mhJQyU12ycS1bnD/pyHVq9JMMCqV1LW/pDVUtI4pwCBrQ9tEdinBsgdJ7QRZqFz+T1m
-         68+aGBssL7wxOkfVYazg/BD4fPuaOGEtAZI5KR8iRZqi9iYQNF7kDgRT1Ri3H74Ztaq3
-         kUOfZFRooYQrvQqBBOlcSKohKokIHFR0+rhvaOohgsyUW7TQzpsl1OARRSfHbGAMKbNa
-         qE6ACg5s6Fjuh39W9QiODjT0yN4xwa1pQ2vixnUAr12eJm/Yl9fvkY1EyouimgY7GGPj
-         HXVw==
-X-Gm-Message-State: AB4q+uFIqpTvBicy4pA2C6r3w97dKrJKPhCguXq/1+cZNHq/ZvCFh9v0
-	UPxGwuwyBCBk+qq6ltuT6x+enH4FewscAJBGVmvnDSVrsbYzluAqurr1Cv2Upw==
-X-Gm-Gg: AZFdTZf+wIriGBzvszFUhZKoA8rvfPdYP1csHnSBhD4Mvu4WEFnieqzAJlUGy3mUh7M
-	4weXWXplpb+qlXM9kbjuzLGevp6epir16mSK7P2LwxlkfqXR9yQ3dr91QXKuKJYIArMAbi+2bf1
-	25jLJwsB77ae+M1QulMQ8B8trGblliMPHgQTKgyk+2uM4OhAx0ewFKWrufbo1O7QVraLZNqH07m
-	JkI/J4cXs2vUEz/+cKbDmiJn5O8dDubo7tE8Iz5b37L44wwMmUusJ44dI2DS2fgZ9eDQ3AFdeS9
-	E62anDo8DAq3vO2VV472hTkAwVv9MFHqMAjI1O6VW2dk92eFQ18VifoF9k+yuT9tOGSdd3eQyo1
-	tYsS0E+QqkQ2UozYJZToXfjagfegWL2iwifjVuF9mnnrn4vySClKPRhadbLoJEISzP2DsgLy573
-	n3KG/0qKhEMB7pedZdUEgcFMh1OOx+XsVKhcg2MNBIcDgo34BJFMEdmRm+ue7lVoUEfH5TP7gIH
-	CAcP9TOUkdrlR8xNWdg4Wkzk6ZK4t0uMlYQsQTbYzjT83s2xPo31FjQLN+z4EYx96TqSKMuT3RN
-	QT+uYFE9hXW8S2whKdS9M8q2shgn+ryrZkSbOOkNEZSjnpNfxolq9F7vxZ8zpfFrP9bjF24k7bf
-	WWrpPvKF4ZPL5oA==
-X-Received: by 2002:a17:907:2d23:b0:c55:5357:607d with SMTP id a640c23a62f3a-c59ea7c03f8mr563128066b.15.1798128842393;
-        Thu, 24 Dec 2026 08:14:02 -0800 (PST)
+        bh=RFts81yVcyJYNV+Hz+LIPngHufqXcsV+5RD6QxY8ESU=;
+        b=sPAGBng9/d6hJxzwijrHUv8/80gYSBw5VtgC+ioR5Uuy4jnk+PajDpuKKzN/FE+pSK
+         SRkNSkXdJ0JiDQyStsYNCnvgn3yuM7LgwgKUUPlIj4U5GnrGe6cMefcy3rPLP0A+3jQx
+         wKXA41gN/T4zpLlJha6p9dinHL5VtrRMAADUalNpzYK7lqjXffM5UWGbWgi29IzRQfI3
+         y5/wZ56EPS9ewqZCUlQgCk9E2QTBdzMoDTh2Addq4/iS4pdiQyn0ZSaQrs69ksJASDdu
+         kB/TEsIg4btS/2nx27qO9uNE10B9En4SKs9pfW2wYnpg03d/+sMqAoAEiHxulEHcFqCr
+         1Xmg==
+X-Gm-Message-State: AB4q+uHJgd5xBgZwtbD1Wa6URGtynkv8xGu2AvLle/HQeOHP5pWsT3G7
+	86eKoeE9lcvIRI4B/43XDrATdF0sNixw6PRyigG/ek4/YAcvtPirT/vB5IcTFg==
+X-Gm-Gg: AZFdTZeAL8HiNiVdeIs9kQ75KiP3qtJTEdtVRvjfEvrCg9R/4n8eYzmK4DMEGkerU/9
+	5MAyJBQOn5mLTynHs5N0VgCOT2peb4Gu3aPzufF+WaQwIgBADq5mft1Nx+UqqGAGh//uX8dVm20
+	9VAac6GUk6Ea4bRFcGecw2ndznLPXGhh9M9LSHHGt6mIGbblMUF5XDHxSgyGNE6atuMzrPueYqr
+	8WqGqnOiyIrLaL6lBf94QFhnu7z5vZAlE6fxlUj4+mI5KXXpfEaNOYxJS5f/5KyRFVlvpltnBAP
+	Lk+KAqSvSINLbOaQ9GUKL55tYK9w65z+JhF74TYg7eYDozmO1bKABTRHl33D6ueNQyT5EOAUG46
+	yjfM3EyKR0kgJRAy3qi+x16Is/KoQOOwP141VngVpDImHGyGolbN53XVmE8ZKqMVi5elDkpU1ZJ
+	apWMHKoyPlJee1CWperB0gqEV2ctQrSHCnp+OyrDn8qfaG7pXkfFdoQlJ5QQ2eO2gqMALWMIEa/
+	GXrvVNt4OmFo557fECN5xFruwqFcUqZjhk/2xDKRI1ZPN4gXdOiGXi3LE5QrSVF5UAxhRt3obO3
+	4TcZYLfHGp6UO9q0nrePAmn5SGmPIFf4w+3/SzYgW48t53g40foj1ig6+S0wPhlm147dbmsD3/k
+	DHz2ownL7HAVczw==
+X-Received: by 2002:a17:907:d9f:b0:c4d:28ba:f221 with SMTP id a640c23a62f3a-c59ea82ef8dmr568930766b.42.1798128846183;
+        Thu, 24 Dec 2026 08:14:06 -0800 (PST)
 From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
@@ -102,18 +102,18 @@ Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
 	Julien Grall <julien@xen.org>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
 	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH v5 24/39] xen/riscv: introduce vaplic_reconfigure_target()
-Date: Thu, 24 Dec 2026 17:12:58 +0100
-Message-ID: <e7e73e67758e3eb75ab4ad6fd71512721355c278.1798106449.git.oleksii.kurochko@gmail.com>
+Subject: [PATCH v5 28/39] xen/riscv: implement APLIC-IMSIC-hart sync barrier for vCPU migration
+Date: Thu, 24 Dec 2026 17:13:02 +0100
+Message-ID: <cf3867f3aa73397384976103f5706572bf544025.1798106449.git.oleksii.kurochko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-ebf023/1798128843-C14D3B50-8EBBDC66/0/0
+X-purgate-ID: tlsNG-33051d/1798128846-CFB5087D-B2BC2261/0/0
 X-purgate-type: clean
-X-purgate-size: 9560
+X-purgate-size: 12309
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -122,221 +122,310 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a vCPU is migrated to a different pCPU, its IMSIC guest interrupt
-file changes. Any APLIC interrupt previously configured to deliver an
-MSI to the old interrupt file must be retargeted to the new one.
+When a vCPU is moved to a different guest interrupt file, MSIs that the
+APLIC has already sent towards the old file may still be in flight. They
+must land before the old file's state is saved and the switch is done,
+otherwise they would be lost.
 
-Implement vaplic_reconfigure_target() to walk the h/w interrupts routed
-to the domain and rewrite the APLIC TARGET register of every one whose
-guest-programmed target names the vCPU, building the new value with
-aplic_msi_target_gen(). Each source is rewritten under its vaplic_source
-lock, so that it can't race with a guest write of the same target
-register. Nothing calls it yet.
+To wait for them, use the APLIC's genmsi register. Writing it makes the
+APLIC itself send an MSI (an "extempore" MSI) with a given interrupt
+identity to a given hart. genmsi can only target the hart's hypervisor-
+level interrupt file, not a guest one, but the AIA spec guarantees that
+all MSIs previously sent by the same APLIC to the same hart become
+visible at the hart's IMSIC before the extempore MSI does. So once the
+extempore MSI has been delivered, no older MSI from this APLIC to the
+hart can still be in flight, whichever interrupt file it targets.
 
-This is correct only as part of step 3 of the sequence in the AIA spec's
-"Migrating a virtual hart to a different guest interrupt file". Before
-it is called, the new file must be cleared, with eidelivery set to 0,
-and recorded in the vCPU's IMSIC state, which aplic_msi_target_gen()
-takes the new target from. Once it returns, Xen must synchronize with
-the APLIC.
+genmsi's Busy bit clearing only tells that the APLIC has sent the
+extempore MSI, not that it has arrived, so the sequence described in the
+AIA spec under "Synchronizing interactions between a hart and the APLIC"
+is split in two. aplic_genmsi_barrier() does the APLIC side, while
+imsic_aplic_sync() does the hart side: it clears the pending bit of the
+reserved identity before the genmsi write and spins on it afterwards,
+which is what tells that the extempore MSI, and hence every older MSI
+from this APLIC to this hart, has really arrived. Keeping the hart side
+in imsic.c leaves the APLIC code free of the IMSIC local CSR accessors.
 
-That is also why an interrupt raised mid-retarget isn't lost. An MSI
-sent before its source's TARGET register is rewritten is latched in the
-old file's eip, the synchronization ensures it has arrived there, and
-steps 4 and 5 merge that eip into the new file. One sent after the
-rewrite lands in the new file and stays pending there until eidelivery
-is restored (step 6).
+The last interrupt identity (nr_ids) is reserved for this purpose. As
+Xen gives each APLIC source the EIID equal to its number, the sources
+from nr_ids on are left unused, so that none of them can satisfy the
+barrier early.
 
-Also assert in aplic_msi_target_gen() that the physical APLIC is in MSI
-delivery mode, which all of its callers rely on.
+Migration doesn't use the barrier at this stage, so imsic_aplic_sync()
+is marked __maybe_unused for now.
 
 Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
----
-vaplic_reconfigure_target() gets its first user in "xen/riscv: introduce
-IMSIC h/w interrupt file attaching to vcpu", and is then used by
-"xen/riscv: retarget interrupt producers to new IMSIC VS-file" too.
 ---
 Changes in v5:
- - Add the Reviewed-by: Baptiste Le Duc gave for v4 provided the last two
-   changes below were made.
- - Explain in the comment above aplic_msi_target_gen() why v->processor
-   can't be used, now that "xen/riscv: implement virtual APLIC MMIO
-   emulation" no longer refers to a vCPU migration there, and keep the
-   requirement on whoever publishes a new interrupt file in a paragraph
-   of its own.
- - Reword the comment above aplic_msi_target_gen() on what vsfile_lock
-   does and doesn't guarantee.
- - Use domain_vcpu() in vaplic_target_decode_vcpu(), which applies
-   array_index_nospec() to the guest-supplied hart index.
+ - Use imsic_eix_isel() in imsic_local_is_pending().
+ - Reword the comments on the identities usable by the barrier, on the
+   barrier targeting the hart's supervisor-level interrupt file, and on
+   the fence before the write to genmsi.
 ---
 Changes in v4:
- - Walk hw_irqs rather than used_irqs: only a h/w source has a physical
-   TARGET register to rewrite. The MSIs of a virtual source are injected
-   by Xen into whichever interrupt file the vCPU has at that moment, so
-   such a source needs no retargeting.
- - Explain in the commit message why an interrupt raised mid-retarget
-   isn't lost.
- - Word the comment above aplic_msi_target_gen() as a requirement on
-   whoever publishes a new interrupt file, as nothing calls
-   vaplic_reconfigure_target() yet.
- - Move right before "xen/riscv: introduce IMSIC h/w interrupt file
-   attaching to vcpu", its first user.
- - Don't call the zero value of target[] a reset value, as the AIA spec
-   doesn't define one, and mention that skipping EIID 0 also keeps
-   unprogrammed sources from being retargeted along with vCPU0.
+ - Order the pending bit clear before the genmsi write with
+   RISCV_FENCE(o, o).
+ - Replace the sync_id field of struct imsic_config with imsic_sync_id(),
+   as it always equals nr_ids.
+ - Limit the APLIC sources Xen uses to the identities below the reserved
+   ones, as told by the new imsic_nr_free_ids(), and turn the sync_id
+   check in imsic_irq_enable() into an ASSERT().
+ - Mark imsic_aplic_sync() __maybe_unused rather than referencing it
+   from imsic_migrate_vcpu(), which now comes after this patch.
 ---
 Changes in v3:
- - Update the commit message.
- - Replace aplic_reconfigure_target() in aplic.c with
-   vaplic_reconfigure_target() in vaplic.c: the sources to retarget are
-   chosen from the guest's view of the target registers, decoded by the
-   new vaplic_target_decode_vcpu(), instead of by matching the h/w
-   registers against the old guest file id and pCPU, which drops the
-   old_guest_file_id and old_cpu parameters. Each source is rewritten
-   under its vaplic_source lock, so it can't race with a guest write of the
-   same target register.
- - Hold vsfile_lock for reading while retargeting, as aplic_msi_target_gen()
-   requires. Lock order is the vaplic_source lock, then vsfile_lock, then
-   aplic.lock (taken by aplic_hw_write_reg()).
- - Replace the BUG_ON() on MSI delivery mode with an ASSERT() in
-   aplic_msi_target_gen(), so that none of its callers can miss it; direct
-   delivery mode isn't supported, so there's no way to get there in
-   release builds either.
- - Update the comment above aplic_msi_target_gen() about why vsfile_lock
-   has to be held.
+ - Rename from "xen/riscv: implement APLIC-hart sync barrier for vCPU
+   migration", as the barrier waits for the MSIs to reach the hart's IMSIC.
+ - Re-word the commit message, describing in it how the sequence is split
+   between aplic_genmsi_barrier() and imsic_aplic_sync().
+ - Move imsic_aplic_sync(), imsic_local_is_pending() and imsic_csr_read()
+   here from "xen/riscv: remap interrupts to new IMSIC VS-file", so that
+   both halves of the synchronization sequence are introduced together.
+ - s/aplic_hart_field/aplic_hart_index/ following the rename of the helper
+   in "xen/riscv: implement virtual APLIC MMIO emulation".
+ - Drop masking of sync_id with APLIC_TARGET_EIID, which could silently
+   chop off bits; instead add BUILD_BUG_ON() and ASSERT() to make it
+   explicit that sync_id always fits into the EIID field.
+ - Drop the redundant parentheses around the macro argument in
+   imsic_csr_read().
+ - Use unsigned int for isel in imsic_local_is_pending() and drop the
+   redundant !! as the function returns bool.
+ - Rename the unused argument of imsic_aplic_sync() to unused.
 ---
 Changes in v2:
  - New patch.
 ---
 ---
- xen/arch/riscv/aplic.c              | 14 +++++++
- xen/arch/riscv/include/asm/vaplic.h |  3 ++
- xen/arch/riscv/vaplic.c             | 60 +++++++++++++++++++++++++++++
- 3 files changed, 77 insertions(+)
+ xen/arch/riscv/aplic.c             | 51 ++++++++++++++++++++++++++++++
+ xen/arch/riscv/imsic.c             | 48 ++++++++++++++++++++++++++++
+ xen/arch/riscv/include/asm/aplic.h |  3 ++
+ xen/arch/riscv/include/asm/imsic.h | 23 ++++++++++++++
+ 4 files changed, 125 insertions(+)
 
 diff --git a/xen/arch/riscv/aplic.c b/xen/arch/riscv/aplic.c
-index ca2e1c424af8..641f98047246 100644
+index 641f98047246..c2120ab40e2d 100644
 --- a/xen/arch/riscv/aplic.c
 +++ b/xen/arch/riscv/aplic.c
-@@ -131,6 +131,13 @@ static unsigned long aplic_hart_index(unsigned int cpu)
-  * interrupt file, which is the pCPU recorded in vsfile_cpu. The caller has
-  * to hold vsfile_lock until the result is written to the h/w, so that the
-  * guest file id and that pCPU are read as a consistent pair.
-+ *
-+ * v->processor can't be used instead: during a migration it names the new
-+ * pCPU before the interrupt file is moved there. The lock doesn't keep the
-+ * result up to date, though: a value built just before a migration updates
-+ * the pair still targets the old file. The migration code therefore has to
-+ * call vaplic_reconfigure_target() once it has updated the pair, to rewrite
-+ * every source targeting the vCPU.
-  */
- uint32_t aplic_msi_target_gen(const struct vcpu *v, uint32_t base_val)
- {
-@@ -141,6 +148,13 @@ uint32_t aplic_msi_target_gen(const struct vcpu *v, uint32_t base_val)
-     ASSERT(rw_is_locked(&vimsic_state->vsfile_lock));
-     ASSERT(imsic_is_hw_vsfile(vimsic_state->vsfile_cpu));
- 
-+    /*
-+     * The callers rely on the physical APLIC being in MSI delivery mode.
-+     * Checking that here rather than in each of them means none can be
-+     * missed should direct delivery mode ever be supported.
-+     */
-+    ASSERT(aplic_msi_mode());
-+
-     hart_index = aplic_hart_index(vimsic_state->vsfile_cpu);
- 
-     base_val &= APLIC_TARGET_EIID;
-diff --git a/xen/arch/riscv/include/asm/vaplic.h b/xen/arch/riscv/include/asm/vaplic.h
-index 9a121904a346..843b78e80ad8 100644
---- a/xen/arch/riscv/include/asm/vaplic.h
-+++ b/xen/arch/riscv/include/asm/vaplic.h
-@@ -17,6 +17,7 @@
+@@ -27,7 +27,9 @@
+ #include <asm/imsic.h>
  #include <asm/intc.h>
+ #include <asm/io.h>
++#include <asm/processor.h>
+ #include <asm/riscv_encoding.h>
++#include <asm/smp.h>
  
- struct domain;
-+struct vcpu;
- 
- #define to_vaplic(d) container_of((d)->arch.vintc, struct vaplic, vintc)
- 
-@@ -50,4 +51,6 @@ struct vaplic {
- int domain_vaplic_init(struct domain *d);
- void domain_vaplic_deinit(struct domain *d);
- 
-+void vaplic_reconfigure_target(const struct vcpu *v);
-+
- #endif /* RISCV_VAPLIC_H */
-diff --git a/xen/arch/riscv/vaplic.c b/xen/arch/riscv/vaplic.c
-index 57e3853518b5..be87141d0780 100644
---- a/xen/arch/riscv/vaplic.c
-+++ b/xen/arch/riscv/vaplic.c
-@@ -250,6 +250,66 @@ static void vaplic_hw_sourcecfg_write(const struct domain *d,
-     spin_unlock_irqrestore(&src->lock, flags);
+ static struct aplic_priv aplic = {
+     .lock = SPIN_LOCK_UNLOCKED,
+@@ -198,6 +200,37 @@ void aplic_hw_write_reg(unsigned int offset, uint32_t value)
+     spin_unlock_irqrestore(&aplic.lock, flags);
  }
  
-+/* Decode the target vCPU from a TARGET snapshot (NULL if none). */
-+static struct vcpu *vaplic_target_decode_vcpu(const struct domain *d,
-+                                              uint32_t target)
++/*
++ * As needed, synchronize with all IOMMUs and APLICs to ensure that no
++ * straggler MSIs will arrive at the old interrupt file after this step.
++ */
++void aplic_genmsi_barrier(void)
 +{
-+    unsigned int hart_idx = MASK_EXTR(target, APLIC_TARGET_HART_IDX);
++    const struct imsic_config *imsic = imsic_get_config();
++    unsigned int cpu = smp_processor_id();
++    unsigned long flags;
++    uint32_t val;
 +
 +    /*
-+     * Skip a source whose EIID is 0: interrupt identity 0 is never valid at
-+     * an IMSIC, so such a source delivers nothing and needs no retargeting.
-+     * The AIA spec leaves target[] UNSPECIFIED after reset, but the vAPLIC
-+     * state is zero-initialized, so this also covers every source the guest
-+     * hasn't programmed yet, which would otherwise decode as targeting vCPU0
-+     * (hart index 0) and have its h/w TARGET register needlessly rewritten
-+     * on every vCPU0 migration.
-+     * The range check of domain_vcpu() is only a guard: the write path refuses
-+     * to record values with an out-of-range hart index.
++     * imsic_sync_id() is nr_ids, which imsic_parse_node() limits to
++     * IMSIC_MAX_ID, so it always fits into the EIID field.
 +     */
-+    if ( !(target & APLIC_TARGET_EIID) )
-+        return NULL;
++    BUILD_BUG_ON(IMSIC_MAX_ID > MASK_EXTR(~0U, APLIC_TARGET_EIID));
++    ASSERT(imsic_sync_id(imsic) <= IMSIC_MAX_ID);
 +
-+    return domain_vcpu(d, hart_idx);
++    val = MASK_INSR(aplic_hart_index(cpu), APLIC_TARGET_HART_IDX) |
++          imsic_sync_id(imsic);
++
++    spin_lock_irqsave(&aplic.lock, flags);
++
++    writel(val, &aplic.regs->genmsi);
++
++    while ( readl(&aplic.regs->genmsi) & APLIC_GENMSI_BUSY )
++        cpu_relax();
++
++    spin_unlock_irqrestore(&aplic.lock, flags);
 +}
 +
-+void vaplic_reconfigure_target(const struct vcpu *v)
-+{
-+    struct domain *d = v->domain;
-+    struct vaplic *vaplic = to_vaplic(d);
-+    struct vimsic_state *vimsic_state = v->arch.vimsic_state;
-+    unsigned int irqn;
-+
-+    bitmap_for_each ( irqn, d->arch.vintc->hw_irqs, d->arch.vintc->nr_virqs )
-+    {
-+        struct vaplic_source *src = &vaplic->regs.sources[irqn];
-+        unsigned long flags;
-+        uint32_t target;
-+
-+        /* APLIC interrupt sources start from 1, there is no source 0. */
-+        if ( !irqn )
-+            continue;
-+
-+        spin_lock_irqsave(&src->lock, flags);
-+
-+        target = read_atomic(&src->target);
-+
-+        if ( vaplic_target_decode_vcpu(d, target) == v )
-+        {
-+            /*
-+             * IRQs are already off under src->lock so no need for *_irqsave
-+             * here.
-+             */
-+            read_lock(&vimsic_state->vsfile_lock);
-+            aplic_hw_write_reg(offsetof(struct aplic_regs, target[irqn - 1]),
-+                               aplic_msi_target_gen(v, target));
-+            read_unlock(&vimsic_state->vsfile_lock);
-+        }
-+
-+        spin_unlock_irqrestore(&src->lock, flags);
-+    }
-+}
-+
- /* Number of setie[] words covering the sources of @d. */
- static unsigned int vaplic_nr_words(const struct domain *d)
+ static void __init aplic_init_hw_interrupts(void)
  {
+     unsigned int i;
+@@ -228,6 +261,7 @@ static int __init cf_check aplic_init(void)
+     uint64_t size, paddr;
+     const struct dt_device_node *imsic_node;
+     const struct dt_device_node *node = aplic_info.node;
++    const struct imsic_config *imsic;
+     int rc;
+ 
+     /* Check for associated imsic node */
+@@ -252,6 +286,23 @@ static int __init cf_check aplic_init(void)
+         panic("%s: failed to get number of interrupt sources\n",
+               node->full_name);
+ 
++    /*
++     * Xen drives the APLIC in MSI delivery mode only, mapping each source 1:1
++     * to an interrupt identity of its own IMSIC interrupt file: source i is
++     * given EIID i (see aplic_set_irq_affinity()). Hence only the sources
++     * 1..imsic_nr_free_ids() can be used: the identities above are either
++     * reserved or not implemented.
++     */
++    imsic = imsic_get_config();
++    if ( aplic_info.num_irqs > imsic_nr_free_ids(imsic) )
++    {
++        printk(XENLOG_WARNING
++               "%s: only %u of %u interrupt sources usable with %u IMSIC identities\n",
++               node->full_name, imsic_nr_free_ids(imsic), aplic_info.num_irqs,
++               imsic->nr_ids);
++        aplic_info.num_irqs = imsic_nr_free_ids(imsic);
++    }
++
+     guest_aplic_num_sources = min(GUEST_APLIC_MAX_SOURCES, aplic_info.num_irqs);
+ 
+     if ( aplic_info.num_irqs > ARRAY_SIZE(aplic.regs->sourcecfg) )
+diff --git a/xen/arch/riscv/imsic.c b/xen/arch/riscv/imsic.c
+index 7af4f3c4c953..c0db94b2e85d 100644
+--- a/xen/arch/riscv/imsic.c
++++ b/xen/arch/riscv/imsic.c
+@@ -27,6 +27,7 @@
+ #include <xen/xvmalloc.h>
+ 
+ #include <asm/aia.h>
++#include <asm/aplic.h>
+ #include <asm/imsic.h>
+ #include <asm/p2m.h>
+ #include <asm/vaplic.h>
+@@ -72,6 +73,12 @@ static unsigned int __ro_after_init guest_num_msis;
+ #define IMSIC_DISABLE_EITHRESHOLD   1
+ #define IMSIC_ENABLE_EITHRESHOLD    0
+ 
++#define imsic_csr_read(c)       \
++({                              \
++    csr_write(CSR_SISELECT, c); \
++    csr_read(CSR_SIREG);        \
++})
++
+ #define imsic_csr_write(c, v)   \
+ do {                            \
+     csr_write(CSR_SISELECT, c); \
+@@ -195,6 +202,8 @@ void imsic_irq_enable(unsigned int irq)
+      * spin_lock_irqsave() should be used instead of spin_lock().
+      */
+     ASSERT(!local_irq_is_enabled());
++    /* aplic_init() keeps the APLIC sources off the reserved identities. */
++    ASSERT(irq && irq <= imsic_nr_free_ids(&imsic_cfg));
+ 
+     spin_lock(&imsic_cfg.lock);
+     /*
+@@ -234,6 +243,14 @@ void imsic_irq_disable(unsigned int irq)
+     spin_unlock(&imsic_cfg.lock);
+ }
+ 
++static bool imsic_local_is_pending(unsigned int id)
++{
++    unsigned long isel = imsic_eix_isel(IMSIC_EIP0, id);
++    unsigned long bit = BIT(id % BITS_PER_LONG, UL);
++
++    return imsic_csr_read(isel) & bit;
++}
++
+ /* Callers aren't intended to changed imsic_cfg so return const. */
+ const struct imsic_config *imsic_get_config(void)
+ {
+@@ -614,6 +631,37 @@ static void imsic_vsfile_restore(const struct imsic_vsfile_ctx *ctx)
+     csr_write(CSR_VSISELECT, ctx->vsiselect);
+ }
+ 
++/*
++ * Ensure that all the MSIs the APLIC has already generated for the hart this
++ * runs on have really reached the hart's IMSIC.
++ *
++ * The barrier is the one described by the AIA specification in
++ * "Synchronizing interactions between a hart and the APLIC": ask the APLIC to
++ * send an MSI to the hart's supervisor-level interrupt file and wait until it
++ * shows up as pending there; earlier MSIs to the hart's guest interrupt files
++ * have then arrived too. As it says nothing about MSIs on their way to any
++ * other hart, it has to be executed by the pCPU owning the interrupt file the
++ * MSIs were being sent to.
++ */
++static void __maybe_unused imsic_aplic_sync(void *unused)
++{
++    imsic_local_eix_update(imsic_sync_id(&imsic_cfg), 1, true, false);
++
++    /*
++     * The clear above must reach the IMSIC before the extempore MSI sets the
++     * bit again, otherwise the bit stays clear and the loop below never ends.
++     * FENCE treats a CSR write as device output (O), which neither
++     * spin_lock() nor the "fence w,o" of writel() in aplic_genmsi_barrier()
++     * orders before the write to genmsi.
++     */
++    RISCV_FENCE(o, o);
++
++    aplic_genmsi_barrier();
++
++    while ( !imsic_local_is_pending(imsic_sync_id(&imsic_cfg)) )
++        cpu_relax();
++}
++
+ static void imsic_vsfile_local_clear(const struct imsic_vsfile_data *idata)
+ {
+     unsigned int i;
+diff --git a/xen/arch/riscv/include/asm/aplic.h b/xen/arch/riscv/include/asm/aplic.h
+index 6a1f19944365..bf24a3486cf9 100644
+--- a/xen/arch/riscv/include/asm/aplic.h
++++ b/xen/arch/riscv/include/asm/aplic.h
+@@ -89,6 +89,7 @@
+ #define APLIC_SETIPNUM_BE               0x2004
+ 
+ #define APLIC_GENMSI                    0x3000
++#define APLIC_GENMSI_BUSY               BIT(12, U)
+ 
+ #define APLIC_TARGET_BASE               0x3004
+ #define APLIC_TARGET_LAST               0x3ffc
+@@ -169,4 +170,6 @@ struct aplic_regs {
+ uint32_t aplic_hw_read_reg(unsigned int offset);
+ void aplic_hw_write_reg(unsigned int offset, uint32_t value);
+ 
++void aplic_genmsi_barrier(void);
++
+ #endif /* RISCV_APLIC_H */
+diff --git a/xen/arch/riscv/include/asm/imsic.h b/xen/arch/riscv/include/asm/imsic.h
+index 08d56e590f88..f02d30cfcce3 100644
+--- a/xen/arch/riscv/include/asm/imsic.h
++++ b/xen/arch/riscv/include/asm/imsic.h
+@@ -76,6 +76,29 @@ struct imsic_config {
+     spinlock_t lock;
+ };
+ 
++/*
++ * The identities of Xen's own interrupt file are allocated statically:
++ *  - the reserved ones are taken from the top down; so far that's only the
++ *    last one, nr_ids, for APLIC-to-hart synchronization;
++ *  - 1 .. imsic_nr_free_ids(), i.e. all those below the reserved ones, are
++ *    left for the APLIC sources, as Xen gives source N the EIID N
++ *    (aplic_init() drops the sources which don't fit).
++ * A new reserved identity has to be taken below the lowest one reserved so
++ * far, with imsic_nr_free_ids() lowered accordingly.
++ */
++
++/* Interrupt identity reserved for APLIC-to-hart synchronization. */
++static inline unsigned int imsic_sync_id(const struct imsic_config *cfg)
++{
++    return cfg->nr_ids;
++}
++
++/* Interrupt identities 1 .. imsic_nr_free_ids() aren't reserved. */
++static inline unsigned int imsic_nr_free_ids(const struct imsic_config *cfg)
++{
++    return imsic_sync_id(cfg) - 1;
++}
++
+ struct vimsic_state {
+     /* IMSIC VS-file */
+     rwlock_t vsfile_lock;
 -- 
 2.56.1
 
