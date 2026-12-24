@@ -2,48 +2,55 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8782D606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 04:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09693606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 06:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=EG1HDNCq
-Received: from list by lists.xenproject.org with outflank-mailman.1547433.1722191 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fyEd40NQ;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fyEd40NQ
+Received: from list by lists.xenproject.org with outflank-mailman.1547536.1722198 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgaNa-0003TP-DW; Thu, 24 Dec 2026 04:24:38 +0000
+	id 1xgcT2-0005Iz-BA; Thu, 24 Dec 2026 06:38:24 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1547433.1722191; Thu, 24 Dec 2026 04:24:38 +0000
+Received: by outflank-mailman (output) from mailman id 1547536.1722198; Thu, 24 Dec 2026 06:38:24 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgaNa-0003TC-8Y; Thu, 24 Dec 2026 04:24:38 +0000
-Received: by outflank-mailman (input) for mailman id 1547433;
- Thu, 24 Dec 2026 04:24:37 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xgcT2-0005Ir-88; Thu, 24 Dec 2026 06:38:24 +0000
+Received: by outflank-mailman (input) for mailman id 1547536;
+ Thu, 24 Dec 2026 06:38:22 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <chunjie.zhu@citrix.com>) id 1xgaNY-0003T6-Vo
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 04:24:37 +0000
+ (envelope-from <jgross@suse.com>) id 1xgcT0-0005Ii-ID
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 06:38:22 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xgaNY-008DkV-7V
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 05:24:36 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xgcSz-00Ao4R-RA
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 07:38:21 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <chunjie.zhu@citrix.com>)
- id 6b2c9e00-2eae-0a2a0a5409dd-0a2a450ad99a-44
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 05:24:36 +0100
-Received: from [40.93.194.9]
- (helo=SN4PR0501CU005.outbound.protection.outlook.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <chunjie.zhu@citrix.com>)
- id 6b2c9e82-f2d2-0a2a450a0019-285dc20940f3-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 05:24:35 +0100
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6) by BL1PR03MB6166.namprd03.prod.outlook.com
- (2603:10b6:208:31e::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 04:24:32 +0000
-Received: from LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902]) by LVXPR03MB989161.namprd03.prod.outlook.com
- ([fe80::f728:f8a9:4e0c:d902%6]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 04:24:32 +0000
+ (envelope-from <jgross@suse.com>)
+ id 6b2cbdbc-e002-0a2a0a5209dd-0a2a450ccfaa-48
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 07:38:21 +0100
+Received: from [195.135.223.130] (helo=smtp-out1.suse.de)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jgross@suse.com>)
+ id 6b2cbddd-f479-0a2a450c0019-c387df828604-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 07:38:21 +0100
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
+ [IPv6:2a07:de40:b281:104:10:150:64:97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id AFF9D21CF1;
+ Thu, 24 Dec 2026 06:38:20 +0000 (UTC)
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 200E6133F6;
+ Thu, 24 Dec 2026 06:38:20 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id vqEhA9y9LGvaWwAAD6G6ig
+ (envelope-from <jgross@suse.com>); Thu, 24 Dec 2026 06:38:20 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,141 +59,208 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rgxohr5O+cr1LLKkt4FP1kgM5ocxGlp02C+FpHhovYGyFXqaWwqmPa4gYfL4+j2nWYK03s1eM2Pkj4cb05WajJejpid76eGPZ/7SQUX/CF9UdCVIqpa6w5XQpUhOW2FpvzHk9R8/KGXaaKg/aYsRB8CEGcA4YnqdPvZnVmCXH+3Rtnx+kg8Vy3H4rxVN+YPTvcBWxWwYcsSTBb+r+LdlwqD0LXIBx471rbfaG8XqxjanVmKrvnB91tVh7o55tUSvtTTCEf3xR47MH7BFY/9o53gugSQ5aTqf0w+y9k3KIvhku5AIjO/bbLp/K8DhMzeLeCXBuYZ8oIl9Z4dhTVsilw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=94zvgymJnKdv0Mg5P5qVn86ppdPGq2WGMruyHbt6cA0=;
- b=jpD42c6hZUKXvMPht6PHFaGkju/JPiopnK0r/D3XnwizvfmOoFRH5B2EN5+epmlj0bE4JP5LtFlkKBP4HKrDwO5WYsG7QXOmTCfFe9kvqRYqHYgfBmv7RCD7yN+Z6XZQSbGpgFZuw48OM0k1fy5CJlAKzwk6Gw/PgEyQfAKskPL1S/xSivH6fjj6bI4LkYedO8wfu7O5k9+tlktkuF2klC2v6/czbDdoIxmxWfMGL3Y5S4xL0U6GNcpxND3ofxojTZ0ZrtIuPTa/Lz/ja4VMpUDFfsnaod5yaPHb91rJKXwHGmHuye4iq0V2k4SfLNjATaBl7Ao03WEc3tyLrlnfZg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=94zvgymJnKdv0Mg5P5qVn86ppdPGq2WGMruyHbt6cA0=;
- b=EG1HDNCq+S6MA4J5XvBCRmhqJRxJ7/ZiOd6Nxk/Gg2qW4Kcn0oA+l8eBSRzCncNgfDQT9ECcyP3AP4U+OGbxzbWjSyq8WqRnOqpoiizksoii3C12vBX2h9qQv+0eMJBrIFO2f/zbdFfjHHR1xQBDL54ZbGx9lrxhg4f1mC0Xj64=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-From: chunjie.zhu@citrix.com
-To: jgross@suse.com
-Cc: andrew+netdev@lunn.ch,
-	chunjie.zhu@citrix.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	jbeulich@aol.com,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	paul@xen.org,
-	sstabellini@kernel.org,
-	wei.liu@kernel.org,
-	xen-devel@lists.xenproject.org
-Subject: Re: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu and Paul Durrant to CREDITS
-Date: Thu, 24 Dec 2026 12:24:22 +0800
-Message-Id: <20261224042422.143180-1-chunjie.zhu@citrix.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
-References: <20261223020640.119272-1-chunjie.zhu@citrix.com> <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com> <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI2P293CA0010.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:45::20) To LVXPR03MB989161.namprd03.prod.outlook.com
- (2603:10b6:408:37e::6)
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Autocrypt"; dkim=pass header.s=susede1 header.d=suse.com header.i="@suse.com" header.h="From:Date:Message-ID:To:Cc:MIME-Version:Content-Type:In-Reply-To:References:Autocrypt"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1798094300; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=pEWT0eBFRtiB+UwKKjM/FcGNIyB6tzhzKa1QmmokTPo=;
+	b=fyEd40NQxYGoXYrBx2GYpi9L1ugOx54AQqGvMw5AGjJGh8vzRqYfn35/M0VEZbjSSBy/eI
+	jvLydoK4sJwT9vFCqgmwsbqRHQcfYp4QWlt3339Ip6h4UZsV6rapegsmCymYXUdL6bU24c
+	U1UJhtlIKPFf+ey9onsu7N9On9YWLRc=
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.com header.s=susede1 header.b=fyEd40NQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1798094300; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=pEWT0eBFRtiB+UwKKjM/FcGNIyB6tzhzKa1QmmokTPo=;
+	b=fyEd40NQxYGoXYrBx2GYpi9L1ugOx54AQqGvMw5AGjJGh8vzRqYfn35/M0VEZbjSSBy/eI
+	jvLydoK4sJwT9vFCqgmwsbqRHQcfYp4QWlt3339Ip6h4UZsV6rapegsmCymYXUdL6bU24c
+	U1UJhtlIKPFf+ey9onsu7N9On9YWLRc=
+Message-ID: <d41d6839-6d01-4c89-8745-28a79fe20f27@suse.com>
+Date: Thu, 24 Dec 2026 07:38:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LVXPR03MB989161:EE_|BL1PR03MB6166:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0ae0a2c5-e7fe-4480-01f7-08df6175cebd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|366016|23010399003|376014|22082099003|18002099003|261026121527099003|261022075727099003|10067099003|261022105027099003|261026140227099003|261028144727099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Atu3m9A8Q0c4Ldldn3sNmN715dt/+94LdsvjxoEDdrhURWMMX0U7+ySbyIzN/jexxUrvv4y3SFDJN89kv49vr6IMcscCetQyN/1bYHN/TTpgFWdfov/uqcZet2aHlH6BXZr52OMCW18GdiB+I5OcbjFFq9tFzHH2SUf5BMBPtRfKtPMBLxVAHBKwZoXtGlrIrVaR57ycRcqMTRaY1qyrrThjcTx1qCJOWl9YUQ/DmWXxF2/EH8Hk6LxwpwwOHanPYasNfXXQe6KuiQdwOjvzSXj4FbJX91J/vDheKne/GS60FDX7Xequ5J0nigm55AVUSmF/YLQ7t3nwWsRrJVXExPHaINdYIERwNRRxnjbIGdLtxOaCOX+GE2VMc/x/bQUB+pQtrvQP+5SuYY2QfsHOBrCXPemWLXgJ1yoktaac0ZOHXIkEg5mhyk3E3ryHy9U+OqkjC3QnwHAmgrAu06nb6CHFzR7bBxRsGwfSNfVb1c4FleZlHexFLrxvPIRreCGOBFiO8JdDjsGIsT+zUeq4+8xuuV52iZedNXIWmIQGqE847zhh8vxvEh94PPtipFiLQ0Kw9vS6RC6keYyrxRC32FO88xI8PrXDHSpGjg5Qhleqq8G/dJ3ciTfLOjYRKbaE0OhamPQpAdiCajWIRjeXaT3QJI6McGCjNL6BZBOTh9M=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVXPR03MB989161.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(366016)(23010399003)(376014)(22082099003)(18002099003)(261026121527099003)(261022075727099003)(10067099003)(261022105027099003)(261026140227099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?f+73XOUxYBPyjnX61o3baLFGwQaDbL3y7ssabLoC/VIy0gOnkTqhanOT1iPx?=
- =?us-ascii?Q?91SvvkbsNSOus4ErSF3ahMK8u44YHAFQ+/mJcqpJ0KslvAMKwBrudu/77nIK?=
- =?us-ascii?Q?uaCRmtCXEUTC/qsSp5Oem2Ip9Ca05LdkSunImgrbZxCjojpr9dPTYgyWe0GH?=
- =?us-ascii?Q?EKeMmdVcqEfXKG/I89PDHEEGgurWu5GSKA4jCaDs3DkABqXK4gcYKgER67ep?=
- =?us-ascii?Q?M/MltLMxPfpbqoBrKuov/eJD1fkt2hxEVk498FtepQeUQoeLokr9JNzQZT89?=
- =?us-ascii?Q?pJ+/Kx+1irMjyqu7xAouPtu3gunYH2e88Cu6LU8CS6VXMzrGqjX43LR2W52f?=
- =?us-ascii?Q?1WQyWY3hPVCW46FHYei8xAVYpUgCwMcw0OVMj6kdEQcXX1gpbmifl30GJo9p?=
- =?us-ascii?Q?C+0oAUnH2vuIEU+D5X/+0Uwc2epyjkGIKUR5IdWVWUuCG+b9KIwHTjHT6ZVX?=
- =?us-ascii?Q?LESpDtPWOS0lSr8JijMigwGUztkYGuHCzHLMtDpSXUmSMmVGszghHK5xLe6P?=
- =?us-ascii?Q?cVH6i4K44z2f0gwJw3ZIfnNNLjqOFBAFRB/3BnmwK1lB+UgdRyyoyarvNt3O?=
- =?us-ascii?Q?5wDDdxzjkYBKMGW5qNaaJQDjDpr0X4kZw6s99bYsYpjZxLb7aJP+AtmjgeNv?=
- =?us-ascii?Q?U6556PW+d8Y00hIZsSRs3YZ2ocxR0E9b8o3VoN+xOSN7fFPsovXQBv/TpQcQ?=
- =?us-ascii?Q?ZCF3yFQ/mG45FI7/vFQm3ocqMtw5KWS4x0TYL5AFyU6hpxLHQTekiXO+/aWi?=
- =?us-ascii?Q?2xqMTZTMhjDAVTWJoyo7vXKq8bUhNm5wtn36LjQLfhpvrXnx6fuUTDTnnIXy?=
- =?us-ascii?Q?Njja3fCjsZScOzAIu6x/Pg3iCw4LWTdxThYYCNGvCNR07i3P4YevPMsRjoq5?=
- =?us-ascii?Q?k23zpHTfIsyCrXbTkkdaU9/STAXCwbVuMRqme4jvjasI8ptXw/ao2r/lx7FF?=
- =?us-ascii?Q?aNT15/H6T7BXFlICTZ1dbYoIomyNfkcF40scLnck7IFXjV0eVVJxjn1zQ0DQ?=
- =?us-ascii?Q?kQV0x4yweSCAKfP1VbHQoaAqWoUcH5o6pW+Kl0jiERrRe4UAX4nfeWK4eObv?=
- =?us-ascii?Q?gcfA0l63DhJyZV572aAwjW9bQ+95eMYV6wRvQiqhbbRTCA2cqnCGDpyVDmP6?=
- =?us-ascii?Q?QTMQ6HYtnc3pdvcZ4Dx7MaUDxEuCs0mN1lUIIfcKzG/R+KGaLoyRlaqr07Uu?=
- =?us-ascii?Q?/9cjnxokl84AFGWQTDkXE96EdLx4GafwAdvcBidC7UiHaYO0FptZxQtdVsLu?=
- =?us-ascii?Q?+Nj+vsnBUIJnME2HiNTrKdU0YwrM1QFUfFMFOiVe1ww+wQPfcEgN3h+eT7rx?=
- =?us-ascii?Q?Sa1SKnht38TPiI542g3oAV1DAxn6A23y0A8+wkT6DuPj01uZFTrBSLCIosqF?=
- =?us-ascii?Q?9h3IMRcfxtfCRECS7UQ82XFxO/tzrdR31vc/TkRwNOjpNgy+SZzXTwAfE5WX?=
- =?us-ascii?Q?CS2TgT7glBJnFMvAXVBigdPRqN1cBq65cDlSI/YGrPoHNFdJDrkfisSN9sFP?=
- =?us-ascii?Q?S7zv2AUROLr3GHYcypRYdO2LmjOjlj0D5Cp187MIryP8oHcI7WbX2K43u5iq?=
- =?us-ascii?Q?D7kc0C4NojPW3QPPot87KAlAVH4PNCtOKN94Bx/jKQIqewztAYIfOqyIcYMd?=
- =?us-ascii?Q?i48vQuWwqL7z0qUUnUUb03TKnvExLG2w7/UdlynjatFmn2PKL6LQBdQ4Tcz+?=
- =?us-ascii?Q?1xFpnvEAlxsW09N5lpK82bJ3f32ijhU2ZT1dA26+Wo445dMeCjpi1+GQKj6D?=
- =?us-ascii?Q?JjY2Dx53sQ=3D=3D?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0ae0a2c5-e7fe-4480-01f7-08df6175cebd
-X-MS-Exchange-CrossTenant-AuthSource: LVXPR03MB989161.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 04:24:32.0754
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: x9eIfxtwlHe76pddZGpj19jKT5f/zCZCHK+mzxbuo1KI8nkk0FPTrk1fec5nm+U00E62dgQTf7rfR9FfKbs4Kw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR03MB6166
-X-purgate-ID: tlsNG-4011c0/1798086276-5A3DCCFC-0DC23ED7/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu
+ and Paul Durrant to CREDITS
+To: chunjie.zhu@citrix.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ jbeulich@aol.com, kuba@kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, pabeni@redhat.com, paul@xen.org,
+ sstabellini@kernel.org, wei.liu@kernel.org, xen-devel@lists.xenproject.org
+References: <20261223020640.119272-1-chunjie.zhu@citrix.com>
+ <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
+ <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
+ <20261224042422.143180-1-chunjie.zhu@citrix.com>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261224042422.143180-1-chunjie.zhu@citrix.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------C6zwPOPJnhFzPO67XjS2Nxxo"
+X-Rspamd-Queue-Id: AFF9D21CF1
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.61 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SIGNED_PGP(-2.00)[];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MIME_BASE64_TEXT_BOGUS(1.00)[];
+	NEURAL_HAM_LONG(-0.61)[-0.609];
+	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
+	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_BASE64_TEXT(0.10)[];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
+	RCPT_COUNT_TWELVE(0.00)[13];
+	FREEMAIL_ENVRCPT(0.00)[aol.com];
+	FREEMAIL_CC(0.00)[lunn.ch,davemloft.net,kernel.org,aol.com,vger.kernel.org,redhat.com,xen.org,lists.xenproject.org];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_DN_NONE(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[netdev];
+	DKIM_TRACE(0.00)[suse.com:+];
+	HAS_ATTACHMENT(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Spam-Level: 
+X-Spam-Score: -12.61
+X-purgate-ID: tlsNG-d25034/1798094301-51B35A5B-E938F019/35/110847
 X-purgate-type: clean
-X-purgate-size: 1054
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-purgate-size: 5407
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chunjie Zhu <chunjie.zhu@citrix.com>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------C6zwPOPJnhFzPO67XjS2Nxxo
+Content-Type: multipart/mixed; boundary="------------NlvvMwxCKSnx4YxLzgkUG9X0";
+ protected-headers="v1"; hp="clear"
+Message-ID: <d41d6839-6d01-4c89-8745-28a79fe20f27@suse.com>
+Date: Thu, 24 Dec 2026 07:38:19 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RESEND] Re: [PATCH net] MAINTAINERS: xen-netback: move Wei Liu
+ and Paul Durrant to CREDITS
+To: chunjie.zhu@citrix.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ jbeulich@aol.com, kuba@kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, pabeni@redhat.com, paul@xen.org,
+ sstabellini@kernel.org, wei.liu@kernel.org, xen-devel@lists.xenproject.org
+References: <20261223020640.119272-1-chunjie.zhu@citrix.com>
+ <f6a93d88-59f9-4cc1-b188-9a209a1bcc92@aol.com>
+ <73655b31-46ef-4492-aad0-11302e3c30d8@suse.com>
+ <20261224042422.143180-1-chunjie.zhu@citrix.com>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261224042422.143180-1-chunjie.zhu@citrix.com>
 
-On 23.12.26 19:57, Juergen Gross wrote:
-> On 23.12.26 17:57, Jan Beulich wrote:
->> ... marking the driver orphan is imo a no-go. It's a crucial component
->> for Xen. A new maintainer needs to be found if the two present ones
->> can't fill that role anymore.
-> I agree.
->
-> As I have reviewed quite some patches for xen-netback and done several
-> fixes, I'd be fine to act as a maintainer.
+--------------NlvvMwxCKSnx4YxLzgkUG9X0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-Thanks Jan, fair point, and thanks Juergen for stepping up.
+T24gMjQuMTIuMjYgMDU6MjQsIGNodW5qaWUuemh1QGNpdHJpeC5jb20gd3JvdGU6DQo+IEZy
+b206IENodW5qaWUgWmh1IDxjaHVuamllLnpodUBjaXRyaXguY29tPg0KPiANCj4gT24gMjMu
+MTIuMjYgMTk6NTcsIEp1ZXJnZW4gR3Jvc3Mgd3JvdGU6DQo+PiBPbiAyMy4xMi4yNiAxNzo1
+NywgSmFuIEJldWxpY2ggd3JvdGU6DQo+Pj4gLi4uIG1hcmtpbmcgdGhlIGRyaXZlciBvcnBo
+YW4gaXMgaW1vIGEgbm8tZ28uIEl0J3MgYSBjcnVjaWFsIGNvbXBvbmVudA0KPj4+IGZvciBY
+ZW4uIEEgbmV3IG1haW50YWluZXIgbmVlZHMgdG8gYmUgZm91bmQgaWYgdGhlIHR3byBwcmVz
+ZW50IG9uZXMNCj4+PiBjYW4ndCBmaWxsIHRoYXQgcm9sZSBhbnltb3JlLg0KPj4gSSBhZ3Jl
+ZS4NCj4+DQo+PiBBcyBJIGhhdmUgcmV2aWV3ZWQgcXVpdGUgc29tZSBwYXRjaGVzIGZvciB4
+ZW4tbmV0YmFjayBhbmQgZG9uZSBzZXZlcmFsDQo+PiBmaXhlcywgSSdkIGJlIGZpbmUgdG8g
+YWN0IGFzIGEgbWFpbnRhaW5lci4NCj4gDQo+IFRoYW5rcyBKYW4sIGZhaXIgcG9pbnQsIGFu
+ZCB0aGFua3MgSnVlcmdlbiBmb3Igc3RlcHBpbmcgdXAuDQo+IA0KPiBJIHdvdWxkIGFsc28g
+bGlrZSB0byBoZWxwIGFzIGEgY28tbWFpbnRhaW5lci4gSSB3b3JrIG9uIFhlbiBmdWxsIHRp
+bWUNCj4gYXQgWGVuU2VydmVyLCB3aGVyZSB4ZW4tbmV0YmFjayBjYXJyaWVzIGFsbCBndWVz
+dCBuZXR3b3JrIHRyYWZmaWMsIHNvDQo+IEkgZGVhbCB3aXRoIG5ldGJhY2sgaXNzdWVzIGZy
+b20gcHJvZHVjdGlvbiBhbmQgdGVzdCByZWd1bGFybHkuIEkgaGF2ZQ0KPiBhbHNvIGJlZW4g
+cmV2aWV3aW5nIHRoZSByZWNlbnQgbmV0YmFjayBwYXRjaGVzIG9uIHRoZSBsaXN0IGFuZCB3
+aWxsDQo+IGtlZXAgZG9pbmcgc28uDQo+IA0KPiBJZiB0aGlzIGlzIGZpbmUgd2l0aCBldmVy
+eW9uZSwgSSB3aWxsIHNlbmQgYSB2MiB0aGF0IGxpc3RzIEp1ZXJnZW4gYW5kDQo+IG1lIGFz
+IG1haW50YWluZXJzLCBrZWVwcyBTOiBTdXBwb3J0ZWQsIGFuZCBzdGlsbCBtb3ZlcyBXZWkg
+YW5kIFBhdWwgdG8NCj4gQ1JFRElUUy4gSWYgeW91IHdvdWxkIHJhdGhlciBzdGFydCB3aXRo
+IG1lIGFzIFI6IGZpcnN0LCB0aGF0IHdvcmtzIGZvcg0KPiBtZSB0b28uDQpJIHRoaW5rIGFk
+ZGluZyB5b3Ugd2l0aCAiUjoiIGlzIHRoZSB3YXkgdG8gZ28gcmlnaHQgbm93Lg0KDQoNCkp1
+ZXJnZW4NCg==
 
-I would also like to help as a co-maintainer. I work on Xen full time
-at XenServer, where xen-netback carries all guest network traffic, so
-I deal with netback issues from production and test regularly. I have
-also been reviewing the recent netback patches on the list and will
-keep doing so.
+--------------NlvvMwxCKSnx4YxLzgkUG9X0--
 
-If this is fine with everyone, I will send a v2 that lists Juergen and
-me as maintainers, keeps S: Supported, and still moves Wei and Paul to
-CREDITS. If you would rather start with me as R: first, that works for
-me too.
+--------------C6zwPOPJnhFzPO67XjS2Nxxo
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-Thanks,
-Chunjie
+-----BEGIN PGP SIGNATURE-----
+
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmssvdsFAwAAAAAACgkQsN6d1ii/Ey//
+1wf8Cv4X1ofHm0TYtzNTMtXPyRAzEg7cl0FmCyPWcOL6U8NULzY4te4KSARuHFQ64xMaHulrdesR
+sEfb94ZWajVP1/+m0lStgpJjuUHW0wZa0hbctyI2clGerfykUqctML5NZ3hJe8VWdgVZOPc38Zvs
+qNFznc4cmz0fJIY66WFetB8LuINvlBJAcMy2VBwbf+Kq96KkCoQ0uoOAwdDwXaw0rf99ukYhvHdw
+smYY+cZ93wGSh2JtS933yUHbyweJIvK5qdAAfqe8qUENgYCTaPhcZEOJmjJtBLrKU3HCKhpKvqOU
+yNsPT59Ofb+bzXvc2VHq+iBkNLt3l9oe+umvb3qDeQ==
+=tpD5
+-----END PGP SIGNATURE-----
+
+--------------C6zwPOPJnhFzPO67XjS2Nxxo--
 
