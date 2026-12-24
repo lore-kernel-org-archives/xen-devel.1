@@ -2,46 +2,39 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4AC606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 12:26:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cagpnog5
-Received: from list by lists.xenproject.org with outflank-mailman.1547927.1722308 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51ADA606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 12:54:12 +0000 (UTC)
+Received: from list by lists.xenproject.org with outflank-mailman.1547973.1722322 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xghtE-00004v-3J; Thu, 24 Dec 2026 12:25:48 +0000
+	id 1xgiKU-0004gC-DC; Thu, 24 Dec 2026 12:53:58 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1547927.1722308; Thu, 24 Dec 2026 12:25:48 +0000
+Received: by outflank-mailman (output) from mailman id 1547973.1722322; Thu, 24 Dec 2026 12:53:58 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xghtD-0008WU-Vh; Thu, 24 Dec 2026 12:25:47 +0000
-Received: by outflank-mailman (input) for mailman id 1547927;
- Thu, 24 Dec 2026 12:25:46 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xgiKU-0004g4-80; Thu, 24 Dec 2026 12:53:58 +0000
+Received: by outflank-mailman (input) for mailman id 1547973;
+ Thu, 24 Dec 2026 12:53:57 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xghtC-0008WO-9d
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 12:25:46 +0000
+ (envelope-from <wangyang25@otcaix.iscas.ac.cn>) id 1xgiKT-0004do-2r
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 12:53:57 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xghtB-001aQm-6Z
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 13:25:45 +0100
-Received: from [10.42.69.2] (helo=localhost)
+ id 1xgiKS-00FYD1-03
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 13:53:56 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d0efb-bab6-0a2a0a5309dd-0a2a4502e340-38
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 13:25:45 +0100
-Received: from [209.85.208.44] (helo=mail-ed1-f44.google.com)
- by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d0f49-4900-0a2a45020019-d155d02cd487-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 13:25:45 +0100
-Received: by mail-ed1-f44.google.com with SMTP id
- 4fb4d7f45d1cf-6c930481f2cso3766458a12.0
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 04:25:45 -0800 (PST)
-Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
- by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a5f3168sm428958166b.35.2026.12.24.04.25.43
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 04:25:44 -0800 (PST)
+ (envelope-from <wangyang25@otcaix.iscas.ac.cn>)
+ id 6b2d15c3-bab6-0a2a0a5309dd-0a2a450ae5b6-8
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 13:53:54 +0100
+Received: from [159.226.251.21] (helo=cstnet.cn)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <wangyang25@otcaix.iscas.ac.cn>)
+ id 6b2d15df-f2d2-0a2a450a0019-9fe2fb15a00a-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 13:53:53 +0100
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+ by APP-01 (Coremail) with SMTP id qwCowABHDe3dFS1rhtW2AA--.22855S3;
+ Thu, 24 Dec 2026 20:53:49 +0800 (CST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,112 +43,95 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798115145; x=1798719945; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JpBPMgq5JRWntvmECpRsVV48BmYj9yLyT/ZWI/eQNZo=;
-        b=Cagpnog5JKIX2bXuh1UtnW9U61JnfcVLEnojexbXps4hEVLVclbmA4uiU4xyPkgxjh
-         102aqkKfBhoT290NUWHiHdBRlutMEtbZ6XjAoEOY1JYMFG/dHmF5cI7HXMehWxmSj3hV
-         km7v0Ze/weokZIiZxDhJzRsXneu/30OV29mu8EuQZECT+p6yDABLNs9VS+46zg3iwtDH
-         UaRFP7Ah4OakVVKP/nDMgxEsz/3ZGymjJidjjXd9wDu8ZJ2L69d8FEWYm5A1F5z5CGyM
-         o+cZX8qYKD8UNH44AuSq5lggsolQMuijOOrp2zT24uMFma28ZtBjFoOjLdQoPO4kEuVd
-         /q5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798115145; x=1798719945;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JpBPMgq5JRWntvmECpRsVV48BmYj9yLyT/ZWI/eQNZo=;
-        b=EPEkWFs4EIRvPcfzK/iOXyfCUlkFlK8NWLfd+/GFDaVsKCryLAESA8Un5Z1LUq9sl1
-         AlMF4fVi9yQywsnH0RUdCXEIuOMupgSMBCGGWNSSoRf2wYnEMPa1Lv4CqzrtfUGzbAvi
-         fagvuNVrpqIBECKQba0G6+bzMdUbRCZZWf7DcpD8TM2LtKmDN6OBBICnSFl0W8UhB5Rv
-         DV11ENXj92NGR1FNSmk6EgSzhIMowr4wdeaCn2cyeGRH1M9Ofk7uKD9X04Zn79964McO
-         ahVv4k2uMUUAiOJUtCxiPLZdIVfS7eFhuDHJoGgBJ8rIda59OScTr1XoBGt33NwhKo4Y
-         UDbg==
-X-Gm-Message-State: AB4q+uHDqXsxWW6PsmJfYpf+D9WRbP2GA4nFB+pccft5gjTqar3K9rag
-	fePB/mwyQ1+n5Wklzxdw4kTRcutk/Yu+kekzX7erU0znsQq4cBVJny9bskUT5Q==
-X-Gm-Gg: AZFdTZdVHbaA5Y24amMxwbcWplok02eqi4cCjn7GIFVlvi0zsjj8u7uPn/neuD4VBA1
-	lI+X988MPkigcQ9yqMT70ABdL9k7G+i9udO6h6cxhs19aYixqO3V8h39wTxtKiensH3PdCUHOrl
-	WC6IzvIxJQB5vcBLHq3/nvJ6MtWDEqQRhMM5SIGw57oysx+UtBBHvPwnFY04SzaDkN0Br2P90Ca
-	msXIDcRtDhWLMHQ8J6w464dvQI9cQ9u0OAxt2kAB52hr82WbVGLPhZK6h9IoSu/RMMw/zkdxo5q
-	2TFItMxbeRqf7p7TDQ8b3FBVgem5u1wJzqeZ3r8gHh81mZzKB19TJC3RbXD/NC8Udp1X+nkB7ru
-	4l4/Y8/wZrjV/2LKfVkUSQH72hTsnMUCmrC+cI9Z1c5IJBs0jSooU3mZv8+RQ/Ie768xfF/z6Rg
-	DVfZe3783Cv8daUcdb2hrOcXOJyCR32LE61icvFijeue+SEWSH2T4Y1k27Gd/lC99cILZkupWWv
-	87feEbNZ1bdAY7PzlKBFjCYEaGweGn/OkDuTNuwdlmjykt2Hdkpf1LRk5FsUyUYpMZjIA2iKWif
-	RoeDgYjAiUwNJjeN8t3bw/iU+rht220uqDTBkQu4ubJqqC55ggL1T/Y5dTOcDFModfu5J12mcbs
-	g5ZHGe/tW6WM77Q==
-X-Received: by 2002:a17:907:1a98:b0:c1c:4a80:30c4 with SMTP id a640c23a62f3a-c59ea7f882fmr561284566b.11.1798115144445;
-        Thu, 24 Dec 2026 04:25:44 -0800 (PST)
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-To: xen-devel@lists.xenproject.org
-Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
-	Alistair Francis <alistair.francis@wdc.com>,
-	Baptiste Le Duc <baptiste.le-duc@vates.tech>,
-	Connor Davis <connojdavis@gmail.com>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	Anthony PERARD <anthony.perard@vates.tech>,
-	Michal Orzel <michal.orzel@amd.com>,
-	Jan Beulich <jan@xenproject.org>,
-	Julien Grall <julien@xen.org>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH] xen/riscv: use guest_mode() in do_trap()
-Date: Thu, 24 Dec 2026 13:25:41 +0100
-Message-ID: <20261224122541.61687-1-oleksii.kurochko@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Authentication-Results: eu.smtp.expurgate.cloud; none
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To:
+ xen-devel@lists.xenproject.org, Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: Alistair Francis <alistair.francis@wdc.com>,
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+ Connor Davis <connojdavis@gmail.com>
+Subject: [PATCH v2 2/2] xen/riscv: mask old operand in _generic_cmpxchg()
+Date: Thu, 24 Dec 2026 20:53:49 +0800
+Message-ID: <179811682945.3178053.12648363667145181585@otcaix.iscas.ac.cn>
+In-Reply-To: <44c60576-aa5e-4c82-87eb-39629b059257@gmail.com>
+References: <44c60576-aa5e-4c82-87eb-39629b059257@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-720697/1798115145-F178D6C6-38C5F4E6/0/0
+X-CM-TRANSID:qwCowABHDe3dFS1rhtW2AA--.22855S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFWxZryxKw43Cr48tw1kKrg_yoW8ZrWDpa
+	ykGw1UtrW8Ar1Ika9xK3W2gw1UWasxCryavry8ury8ZFyDXFWUXas0934jvr1UAFZ2vF1j
+	yFW5ur13uF4DJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Jrv_JF4l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE
+	c7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62
+	kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2
+	z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4
+	kS14v26r126r1DMxkIecxEwVAFwVW5JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
+	bVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
+	AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
+	42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
+	IF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnI
+	WIevJa73UjIFyTuYvjxUIzVbUUUUU
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+X-purgate-ID: tlsNG-4011c0/1798116834-52CDBCFC-5155B035/0/0
 X-purgate-type: clean
-X-purgate-size: 1232
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+X-purgate-size: 2036
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use guest_mode() to find out whether a trap was taken from the guest,
-instead of open-coding the check of hstatus.SPV: since commit
-2fe07c88cda9 ("xen/riscv: implement guest_mode()") it does exactly that
-check.
+_generic_cmpxchg() zero-masks the loaded value ret with GENMASK(...)
+before comparing it with old using bne. On RV64, when cmpxchg() is
+called on a signed 32-bit object (including via atomic_cmpxchg()) with a
+negative expected value such as -1, cmpxchg() sign-extends old when
+converting it to unsigned long before calling __cmpxchg().
 
-Include asm/regs.h, which provides guest_mode(), rather than relying on
-getting it indirectly.
+As a result, the masked 32-bit ret has upper 32 bits cleared while old
+has upper 32 bits set, so bne always branches to the exit without
+storing new. Because ret cast back to int32_t still equals old, the
+caller sees an apparent success while memory remains unchanged.
 
-No functional change.
+Mask the [old_] operand with mask so both operands of bne are
+zero-extended to the width of *ptr. For 64-bit operands mask is all ones
+and folds away; for zero expected values the "rJ" constraint continues
+to apply.
 
-Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Fixes: 51dabd6312ce ("xen/riscv: introduce cmpxchg.h")
+Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 ---
- xen/arch/riscv/traps.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Build-tested xen/ tiny64_defconfig with riscv64-linux-gnu-gcc 13.3.0
+(XEN_TARGET_ARCH=3Driscv64). Verified with the standalone cmpxchg.h
+harness under qemu-riscv64 across -O1/-O2/-Os/-O3: int32_t -1 and
+INT32_MIN cases change from failing (silent no-store) to passing, and
+all 8/16/32/64-bit signed and unsigned tests pass (0 failures).
 
-diff --git a/xen/arch/riscv/traps.c b/xen/arch/riscv/traps.c
-index dd53454f23f4..309bdbefea51 100644
---- a/xen/arch/riscv/traps.c
-+++ b/xen/arch/riscv/traps.c
-@@ -16,6 +16,7 @@
- #include <asm/cpufeature.h>
- #include <asm/intc.h>
- #include <asm/processor.h>
-+#include <asm/regs.h>
- #include <asm/riscv_encoding.h>
- #include <asm/traps.h>
- #include <asm/vsbi.h>
-@@ -195,7 +196,7 @@ void do_trap(struct cpu_user_regs *cpu_regs)
- {
-     register_t pc = cpu_regs->sepc;
-     unsigned long cause = csr_read(CSR_SCAUSE);
--    bool from_guest = cpu_regs->hstatus & HSTATUS_SPV;
-+    bool from_guest = guest_mode(cpu_regs);
- 
-     /*
-      * A synchronous trap taken in Xen context may come from a probing access
--- 
-2.56.1
+ xen/arch/riscv/include/asm/cmpxchg.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/xen/arch/riscv/include/asm/cmpxchg.h b/xen/arch/riscv/include/as=
+m/cmpxchg.h
+index e4b4cad..bd277af 100644
+--- a/xen/arch/riscv/include/asm/cmpxchg.h
++++ b/xen/arch/riscv/include/asm/cmpxchg.h
+@@ -116,7 +116,7 @@ static always_inline unsigned long __xchg(volatile void *=
+ptr,
+         "   bnez %[rc], 0b\n" \
+         "1:\n" \
+         : [ret] "=3D&r" (ret), [rc] "=3D&r" (rc), [ptr_] "+A" (*ptr) \
+-        : [old_] "rJ" (old), [new_] "rJ" (new), [mask] "r" (mask)  \
++        : [old_] "rJ" ((old) & mask), [new_] "rJ" (new), [mask] "r" (mask)  \
+         : "memory" ); \
+     ret; \
+  })
+--=20
+2.43.0
 
 
