@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD1B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34AC606A31F
 	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rr2yTaUM
-Received: from list by lists.xenproject.org with outflank-mailman.1548245.1722475 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GFxGS7TG
+Received: from list by lists.xenproject.org with outflank-mailman.1548237.1722441 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglS0-0003v4-2c; Thu, 24 Dec 2026 16:13:56 +0000
+	id 1xglRu-0002oa-Qj; Thu, 24 Dec 2026 16:13:50 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1548245.1722475; Thu, 24 Dec 2026 16:13:55 +0000
+Received: by outflank-mailman (output) from mailman id 1548237.1722441; Thu, 24 Dec 2026 16:13:50 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglRz-0003u0-JV; Thu, 24 Dec 2026 16:13:55 +0000
-Received: by outflank-mailman (input) for mailman id 1548245;
- Thu, 24 Dec 2026 16:13:53 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xglRu-0002mx-Gu; Thu, 24 Dec 2026 16:13:50 +0000
+Received: by outflank-mailman (input) for mailman id 1548237;
+ Thu, 24 Dec 2026 16:13:49 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xglRx-0003M8-5H
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:13:53 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xglRt-0002Ud-CC
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:13:49 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xglRw-00EYON-I4
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:13:52 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xglRs-00BzID-PC
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:13:48 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44b5-bab6-0a2a0a5309dd-0a2a450bc3b4-20
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:52 +0100
+ id 6b2d448c-2eae-0a2a0a5409dd-0a2a4506cfe2-38
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:48 +0100
 Received: from [209.85.218.42] (helo=mail-ej1-f42.google.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44c0-c87a-0a2a450b0019-d155da2aad30-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:52 +0100
+ id 6b2d44bc-3eaf-0a2a45060019-d155da2ab81e-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:48 +0100
 Received: by mail-ej1-f42.google.com with SMTP id
- a640c23a62f3a-c525b413cceso493957766b.1
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:13:52 -0800 (PST)
+ a640c23a62f3a-c5235be7be9so365971866b.2
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:13:48 -0800 (PST)
 Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.13.50
+ a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.13.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 08:13:51 -0800 (PST)
+ Thu, 24 Dec 2026 08:13:47 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,43 +52,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798128832; x=1798733632; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798128828; x=1798733628; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qZtH0Yv4/5MAGqK+AYz7h1Kh/yKL4Pt3FftvCkIxMdc=;
-        b=Rr2yTaUMOXTBXq54MooTTARL/5l8ZolhVkpOyMFrobnWMeN+c8Z5w1DpOf9dfWXHW0
-         GaDQGmeAypmFHQitAEk/JSzfk/8tuvgrL1088ksm7NJ/ZECiQuVDx6wC+5e4S9r72HJ1
-         w5Qd1GHXb5bpUH7KeKf6pK/uiSlHZN3En6IgeCxe1XnHGCGDWrXrF5NY5Zgrsqm+2Hk+
-         /PSrGrzqdgVf6bilkKxC++Xs4kMY+W7Bc05jQyeHvEjJDQQQ5dasysJ/VSbgt5LGUnPQ
-         u72POBrmc1jFz/OlaKBu/s62nE37ganDHpQczRpck0LIL8ygMF6htOd5xscauL+ddAOh
-         8DZQ==
+        bh=yoydTqwdfKsQh0Vjh2Oz5edZDnkjmOD3B9CoHGazM9U=;
+        b=GFxGS7TG548985zznq7jjf+8sD6A0ky0cRdOiJYFvXkQ9oCWWNw91bBxGmGukaiDcH
+         HpU+yakxqmteklY4DEjzCCK9F4V5Bh/6G3GdwdMzum2QnMeZhKbhV890DDdiUoFQiI9N
+         3cPOX1LzvY3KQ6s55V24e2BZmRJP0aeHvZhqlflHXkit+JhoM3Ze2BzSLmzt37dPtZFY
+         1IlGDUc+NxQRfEx2wYghWVq0/LTpkbSEkSUovrgqpkHm4J9FeihbhUgemha2sTpq4Hak
+         0KxmhO+5JdIWe+RbnABM+kgpjxx6VcIax9mx5PYoTlOVieesZ8Ti86t3yh/1MIDEDudM
+         lENQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798128832; x=1798733632;
+        d=1e100.net; s=20260707; t=1798128828; x=1798733628;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qZtH0Yv4/5MAGqK+AYz7h1Kh/yKL4Pt3FftvCkIxMdc=;
-        b=YrahjTJb/F+UZSSSMaHEizzCUYDirDg3bsdHxC+u18fUpUu7wlGrU6kQi3MpKpIvwq
-         nfIujdt+MULcbxZVF+tVSFvs9nE0uLovorhVUbfLISF0ZgPPy7H53ondPCjhqDQS2uzu
-         FKA2H8l6mRRaxOBRHSneEoxyyfoSMDBcIE+N+MIF3QXC1fFoUKuZZa5JjAgEzYwNpW0d
-         pmV+qsLf3k37DXn9N0gqhqP4mVwea5TKWujpIh364bzcIaEnoWN5tbSD+sxwY6R5ZvqX
-         qHw8ptt01q8fO/sdmfoQ7/wv++/5x0iqsRAy/VjR39CyYG2S8NkPefNVOyXUblhieuFq
-         JvRg==
-X-Gm-Message-State: AB4q+uGMAJMxsfZ3ph03EHLWP9W96VeOsgl1qPcnn0JrG18tOBB9mp0I
-	71NIX2G4PG9ArH59Cku3r3zMoUuvvKIT5doltcMOvV7ylXc3nOB/ie3u00R+9A==
-X-Gm-Gg: AZFdTZeM3d8GaN4J9glFvGuSDwuy8QpyvQrqKOZaTOCiN+OWRdHxqQfPR5yTdjB7w0U
-	rx8GH2koqF1CyF62OpisRmM0kRy+Wte6JBi6ftVR015g6e8CvvSa5i19+A3aN3t4o9p7y0XKKRS
-	8uWD7BimjIJnkHEvrni2dvufIh8ox8+cZRkzvWj0WhhhnDHyr7KnkraRzYpm0qxbCpn21B6D0Ho
-	ycWo+c3aLkRmPwSAWYuRCynVbnrEufeTMtmJlKXVlqvYd86yFYHiC8pVn52AobCXuSwVSXO20D1
-	9lCJA5UxPLnegT2nRuIMRSto16nSy9aoKnvZNAR5N4VfBlWFRsDfE7TFVYCKj6WbTbQmGz3NrZl
-	9rzhWtkY5x8WDTnffN76ER0Zzf4v3SEln8fKn6BlhZiXSRnzwyFO1Si7yqMR8fKTJKJ6Yl+JzXI
-	T0qWez/AeL29eSWvRktMeizJxFHlG34MPoQ2aOBStbukty4/00F3stCYBTGddMAgVULeKHkn8Nu
-	O/FMSHwyfxJi9sIm4kYQraDXY0EUmwycRSPhUK/Kou+lhUXhxh5J9Qo70ivaNhBprZWPXuw2zLO
-	l5QL9pHrdsHd6AO+q02KTC3w6aGj1uUSiL81rxu1UjQoygDY1/Vqrh3GuwrrCuzD+pzujcn/Xg9
-	xRJWGjAFow7Ggeg==
-X-Received: by 2002:a17:906:4fca:b0:c55:8b99:e60b with SMTP id a640c23a62f3a-c59ea92bb2bmr601256266b.48.1798128831904;
-        Thu, 24 Dec 2026 08:13:51 -0800 (PST)
+        bh=yoydTqwdfKsQh0Vjh2Oz5edZDnkjmOD3B9CoHGazM9U=;
+        b=AJEFeu1Q68sggAjRAyqElC/vtpq4hoUZ61JQm7fwiEhuOeDpO7cRP45i0SQTYD3XaP
+         r0jQVCtmn4Ibl7ivv3Y1OdNu7ea9kGwG2V+AxgR+03e3pHTCj9eXNK3KtGqJyZ7LBg9n
+         Br3LG4IIJawkXjWQ2OFZsDIPuUUmpf/Ca+0h66S/BBU03mWN4BrUplB6xsCgRxoRMF42
+         uUubzSxRNn97m/FCdaZXxxIxs+vmjnsEe4pKU3F6PfqQmuM6seb71WIV/klzvCaRRbm+
+         1jOdB19KqN3ExThaIx30AmOglqxDwwTsbCAo7Y5JU/OtntzpV2EXDhUs2TufPtZ+g7ON
+         9Nxg==
+X-Gm-Message-State: AB4q+uFdbeNOBDnLiLjuc5THeZXfAtyYOmhYMqNDdwNIN3UkXjH5WMi2
+	vaiZp2EKCH/ZvmL/7K0W6kn/VlfuATZLJ58lO3jOcAZ8TupDDUCQlFP1OmWgsg==
+X-Gm-Gg: AZFdTZf5qeWXMto9fo8zaB2fK+j26xGrBEo45kqC5XDiHsh9EB6uNnywEupQETqOqAx
+	pFd/voM0u6dAVKs8TKHrbAP4n2wuRwk/cI1ErTPqjK7swZDQ34ci7pea/v4+goefId6/+htc2tV
+	CJVhNF8BoueGBrV/lSZVOEKCc7cU3Cj/eWngpxxYrq6zy6KZGN2t83Aeup4cyvkSF70mwIZaSGd
+	kT36jQxFveVtvqR/rpGYCwfxtw9g32cHBzF3/vFLCa7qG7O0eEPVOUvY7IWoqHZdzmvfpJJBbDW
+	mW/1fp/9M2uiLsL39a1NQc3EfnH7kKU7mtEKxnjCDiWSYczx3AAf0oF5knglikN0p4z/Sx9wAXp
+	1zHxR1OkEagDFIL6aIqiTX/mcdaRuGNRpy6FLreQB5sfvQ6nyr22FE7EM9sF+UUrWZBqBow5zcZ
+	AxKDUAt6cl0rW+qT+0FedwgC70C+/csKL/lDGDZIy250lFgaYi9BNwPuLcn4inH6SldxWcqtZZw
+	uLOEJWG4pn85e6GpUjGvPn4xZ0h0TJAef9qQQgtm6MiJFjCdFteqi+568Cj4O7NPRf+zBWQQqla
+	Nom9oOglCPmuyS8LO15k/olrOOkz39XhILenh+b0Z53TJbr7wo+T7IlMX00qjSFDG0IeY/so0zs
+	4tKB8+TbIAid8j9g4sbsNgJfgpMg6Yxnzi98=
+X-Received: by 2002:a17:907:608a:b0:c56:b19:435b with SMTP id a640c23a62f3a-c59ea947585mr642295166b.46.1798128828297;
+        Thu, 24 Dec 2026 08:13:48 -0800 (PST)
 From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
@@ -101,19 +101,20 @@ Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
 	Jan Beulich <jan@xenproject.org>,
 	Julien Grall <julien@xen.org>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH v5 13/39] xen/riscv: implement trap redirection to a guest
-Date: Thu, 24 Dec 2026 17:12:47 +0100
-Message-ID: <7554d953c51acf24b405678f4d38f401cf8c06f5.1798106449.git.oleksii.kurochko@gmail.com>
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Jan Beulich <jbeulich@suse.com>
+Subject: [PATCH v5 09/39] xen/riscv: save and restore vsiselect on vCPU context switch
+Date: Thu, 24 Dec 2026 17:12:43 +0100
+Message-ID: <9dbac7261b65a2d38b97f32d58fbfcd55461f870.1798106449.git.oleksii.kurochko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-42698a/1798128832-F776564D-D0B60FE2/0/0
+X-purgate-ID: tlsNG-16d1c6/1798128828-87354099-9AD82037/0/0
 X-purgate-type: clean
-X-purgate-size: 5816
+X-purgate-size: 4631
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -122,148 +123,123 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two kinds of traps can't or shouldn't be handled by the hypervisor and
-have to be reflected to the guest's own S-mode trap handler instead:
-- Traps Xen takes on the guest's behalf, such as those taken by the
-  hlv/hlvx sequences Xen uses to access guest memory.
-- Access faults handle_guest_page_fault() injects for a guest-page
-  fault that can never become an emulated access.
+vsiselect isn't saved/restored, yet the guest writes it directly
+(VS-mode accesses to siselect go to vsiselect). After a context switch a
+vCPU therefore sees the selector left by the previous vCPU on that hart:
+a guest writing siselect, getting descheduled, then accessing sireg hits
+a register it never selected, and it can observe another guest's
+selector value.
 
-Implement trap_redirect(), until now a BUG_ON() placeholder, for that
-purpose. It makes the trap appear to the guest as if it had been taken
-directly in VS-mode: the trap information is transferred to the guest's
-virtual supervisor CSRs and the vCPU is resumed at its exception vector in
-supervisor mode, following the trap entry rules of the RISC-V privileged
-specification.
+When Smstateen is implemented, access to vsiselect and vsireg is gated by
+hstateen0.CSRIND (bit 60, SMSTATEEN0_SVSLCT in Xen's headers), and
+v->arch.hstateen0 holds the bits vcpu_csr_init() ended up with. A clear
+bit there covers the two cases in which the CSR has to be skipped:
 
-The implementation is based on kvm_riscv_vcpu_trap_redirect() from Linux,
-with a few deviations:
- - The function reads and writes physical VS-mode CSRs, so it is only
-   meaningful for the currently running vCPU. Instead of taking a
-   struct vcpu argument, it always operates on current.
- - The MODE field of vstvec is masked off explicitly when computing the
-   exception target PC (exceptions always vector to BASE), rather than
-   relying on the hardwired zero bit of sepc to drop it on VM entry.
- - Assertions document the preconditions: the trap must have been taken
-   from virtualized mode (hstatus.SPV set), and only synchronous
-   exceptions may be redirected - interrupts must be injected via hvip
-   instead, so that the hardware performs VS-mode trap entry itself,
-   respecting vsstatus.SIE and vectored vstvec dispatch.
+ - Xen didn't hand the guest access to it, so the guest can't have changed
+   the CSR and there is no state to preserve;
+ - M-mode denied the state altogether. Smstateen makes a bit which is zero
+   in mstateen0 read-only zero in hstateen0, and a zero bit in mstateen0
+   traps accesses from every privilege mode less privileged than M-mode,
+   HS-mode included, so Xen couldn't even read the CSR to save it.
 
-STVEC_MODE_DIRECT and STVEC_MODE_VECTORED are unused for now and are
-added only for completeness alongside STVEC_MODE_MASK.
+Without Smstateen no bit controls access to the CSR, so it is saved and
+restored whenever Ssaia is available.
 
 Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Acked-by: Jan Beulich <jbeulich@suse.com>
 ---
 Changes in v5:
- - Use guest_mode(), which staging now implements, instead of
-   open-coding the check of hstatus.SPV.
+ - Nothing changed. Only rebase.
 ---
 Changes in v4:
- - Add extra tab to definition of STVEC_MODE_MASK.
+ - Reword the commit message.
  - Add Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>.
+ - Add Acked-by: Jan Beulich <jbeulich@suse.com>.
 ---
 Changes in v3:
+ - Rename from "xen/riscv: save and restore AIA state on vCPU context
+   switch", as only vsiselect is switched now.
+ - Save and restore only vsiselect: drop hviprio1 and hviprio2.
+ - Rename vcpu_has_aia_state() to vcpu_can_access_vsiselect() and drop
+   its hstateen0 bit argument.
+ - Move switching vsie to uint64_t and csr_{read,write}64() to "xen/riscv:
+   implement vCPU context switching".
  - Update the commit message.
- - Drop STVEC_BASE_MASK for now and use ~STVEC_MODE_MASK instead.
 ---
 Changes in v2:
- - Add new defines STVEC_*. The STVEC_MODE_DIRECT/_VECTORED values are
-   currently unused and were included because riscv encoding header is a
-   spec mirror full of unused encodings.
- - Use STVEC_BASE_MASK instead of open-coding it.
- - Rename riscv_vcpu_trap_redirect() to trap_redirect(): unlike its KVM
-   counterpart the function takes no vCPU argument, it implicitly operates
-   on current, so "vcpu" in the name describes nothing.
+ - New patch.
 ---
- xen/arch/riscv/include/asm/riscv_encoding.h |  5 ++
- xen/arch/riscv/traps.c                      | 51 ++++++++++++++++++++-
- 2 files changed, 55 insertions(+), 1 deletion(-)
+---
+ xen/arch/riscv/domain.c             | 28 ++++++++++++++++++++++++++++
+ xen/arch/riscv/include/asm/domain.h |  1 +
+ 2 files changed, 29 insertions(+)
 
-diff --git a/xen/arch/riscv/include/asm/riscv_encoding.h b/xen/arch/riscv/include/asm/riscv_encoding.h
-index 0475a01b983b..09afb1db65c7 100644
---- a/xen/arch/riscv/include/asm/riscv_encoding.h
-+++ b/xen/arch/riscv/include/asm/riscv_encoding.h
-@@ -107,6 +107,11 @@
- #define SIP_SSIP			MIP_SSIP
- #define SIP_STIP			MIP_STIP
- 
-+/* stvec/vstvec: MODE is bits [1:0], BASE is bits [XLEN-1:2] */
-+#define STVEC_MODE_MASK			_UL(0x3)
-+#define STVEC_MODE_DIRECT		_UL(0x0)
-+#define STVEC_MODE_VECTORED		_UL(0x1)
-+
- #define PRV_U				_UL(0)
- #define PRV_S				_UL(1)
- #define PRV_M				_UL(3)
-diff --git a/xen/arch/riscv/traps.c b/xen/arch/riscv/traps.c
-index 1af5c4fea2b5..85de95673498 100644
---- a/xen/arch/riscv/traps.c
-+++ b/xen/arch/riscv/traps.c
-@@ -17,6 +17,7 @@
- #include <asm/extable.h>
- #include <asm/intc.h>
- #include <asm/processor.h>
-+#include <asm/regs.h>
- #include <asm/riscv_encoding.h>
- #include <asm/traps.h>
- #include <asm/vsbi.h>
-@@ -310,5 +311,53 @@ enum mc_disposition arch_do_multicall_call(struct mc_state *state)
- 
- void trap_redirect(const struct trap_info *trap)
- {
--    BUG_ON("unimplemented");
-+    struct cpu_user_regs *regs = vcpu_guest_cpu_user_regs(current);
-+    unsigned long vsstatus = csr_read(CSR_VSSTATUS);
-+
-+    /*
-+     * Redirecting a trap makes sense only if the trap was taken from
-+     * virtualized mode, i.e. sret is going to return to VS-mode.
-+     */
-+    ASSERT(guest_mode(regs));
-+
-+    /*
-+     * Only synchronous exceptions can be redirected. Interrupts must be
-+     * injected via hvip instead, so that the hardware itself performs
-+     * VS-mode trap entry, respecting vsstatus.SIE and the vectored
-+     * dispatch (BASE + 4 * cause) if vstvec is configured so.
-+     */
-+    ASSERT(!(trap->scause & CAUSE_IRQ_FLAG));
-+
-+    /* Change Guest SSTATUS.SPP bit */
-+    vsstatus &= ~SSTATUS_SPP;
-+    if ( regs->sstatus & SSTATUS_SPP )
-+        vsstatus |= SSTATUS_SPP;
-+
-+    /* Change Guest SSTATUS.SPIE bit */
-+    vsstatus &= ~SSTATUS_SPIE;
-+    if ( vsstatus & SSTATUS_SIE )
-+        vsstatus |= SSTATUS_SPIE;
-+
-+    /* Clear Guest SSTATUS.SIE bit */
-+    vsstatus &= ~SSTATUS_SIE;
-+
-+    /* Update Guest SSTATUS */
-+    csr_write(CSR_VSSTATUS, vsstatus);
-+
-+    /* Update Guest SCAUSE, STVAL, and SEPC */
-+    csr_write(CSR_VSCAUSE, trap->scause);
-+    csr_write(CSR_VSTVAL, trap->stval);
-+    csr_write(CSR_VSEPC, trap->sepc);
-+
-+    /*
-+     * Set Guest PC to Guest exception vector.
-+     *
-+     * vstvec's MODE field is not part of the address. Exceptions always
-+     * target BASE regardless of MODE, so mask it off explicitly instead of
-+     * relying on the hardwired zero bit of sepc to drop it.
-+     */
-+    regs->sepc = csr_read(CSR_VSTVEC) & ~STVEC_MODE_MASK;
-+
-+    /* Set Guest privilege mode to supervisor */
-+    regs->sstatus |= SSTATUS_SPP;
+diff --git a/xen/arch/riscv/domain.c b/xen/arch/riscv/domain.c
+index defab7ba695d..53fbeb064a5f 100644
+--- a/xen/arch/riscv/domain.c
++++ b/xen/arch/riscv/domain.c
+@@ -329,6 +329,28 @@ int arch_domain_create(struct domain *d,
+     return rc;
  }
+ 
++/*
++ * vsiselect is a per-hart CSR, but a guest changes it on its own: when V=1,
++ * VS-mode accesses to siselect are really accesses to vsiselect. Hence it is
++ * part of the vCPU context.
++ *
++ * When Smstateen is implemented, hstateen0.CSRIND (SMSTATEEN0_SVSLCT) gates
++ * that access, and a bit staying clear in v->arch.hstateen0 (see
++ * vcpu_csr_init()) means either that the guest was never given access to the
++ * CSR, and so can't have changed it, or that M-mode denied the state
++ * altogether, in which case the CSR can't be accessed from HS-mode either.
++ */
++static bool vcpu_can_access_vsiselect(const struct vcpu *v)
++{
++    if ( !riscv_isa_extension_available(NULL, RISCV_ISA_EXT_ssaia) )
++        return false;
++
++    if ( !riscv_isa_extension_available(NULL, RISCV_ISA_EXT_smstateen) )
++        return true;
++
++    return v->arch.hstateen0 & SMSTATEEN0_SVSLCT;
++}
++
+ static void csrs_ctxt_switch_from(struct vcpu *p)
+ {
+     /*
+@@ -354,6 +376,9 @@ static void csrs_ctxt_switch_from(struct vcpu *p)
+     p->arch.vscause = csr_read(CSR_VSCAUSE);
+     p->arch.vstval = csr_read(CSR_VSTVAL);
+     p->arch.vsepc = csr_read(CSR_VSEPC);
++
++    if ( vcpu_can_access_vsiselect(p) )
++        p->arch.vsiselect = csr_read(CSR_VSISELECT);
+ }
+ 
+ static void csrs_ctxt_switch_to(struct vcpu *n)
+@@ -378,6 +403,9 @@ static void csrs_ctxt_switch_to(struct vcpu *n)
+     csr_write(CSR_VSCAUSE, n->arch.vscause);
+     csr_write(CSR_VSTVAL, n->arch.vstval);
+     csr_write(CSR_VSEPC, n->arch.vsepc);
++
++    if ( vcpu_can_access_vsiselect(n) )
++        csr_write(CSR_VSISELECT, n->arch.vsiselect);
+ }
+ 
+ static void ctxt_switch_from(struct vcpu *p)
+diff --git a/xen/arch/riscv/include/asm/domain.h b/xen/arch/riscv/include/asm/domain.h
+index 32a9a874bed2..0454614e230b 100644
+--- a/xen/arch/riscv/include/asm/domain.h
++++ b/xen/arch/riscv/include/asm/domain.h
+@@ -76,6 +76,7 @@ struct arch_vcpu {
+     register_t vscause;
+     register_t vsepc;
+     uint64_t   vsie;
++    register_t vsiselect;
+     register_t vsscratch;
+     register_t vsstatus;
+     register_t vstval;
 -- 
 2.56.1
 
