@@ -2,39 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC24606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 12:54:16 +0000 (UTC)
-Received: from list by lists.xenproject.org with outflank-mailman.1547972.1722316 (Exim 4.92)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41149606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUBGuiY9
+Received: from list by lists.xenproject.org with outflank-mailman.1548229.1722370 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgiKU-0004e7-4G; Thu, 24 Dec 2026 12:53:58 +0000
+	id 1xglRn-0001C7-G9; Thu, 24 Dec 2026 16:13:43 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1547972.1722316; Thu, 24 Dec 2026 12:53:58 +0000
+Received: by outflank-mailman (output) from mailman id 1548229.1722370; Thu, 24 Dec 2026 16:13:43 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgiKU-0004e0-1d; Thu, 24 Dec 2026 12:53:58 +0000
-Received: by outflank-mailman (input) for mailman id 1547972;
- Thu, 24 Dec 2026 12:53:56 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xglRn-0001Ai-A9; Thu, 24 Dec 2026 16:13:43 +0000
+Received: by outflank-mailman (input) for mailman id 1548229;
+ Thu, 24 Dec 2026 16:13:41 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <wangyang25@otcaix.iscas.ac.cn>) id 1xgiKS-0004dp-SU
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 12:53:56 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xglRl-0001A0-JO
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:13:41 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xgiKS-00A0MB-9a
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 13:53:56 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xglRk-00Fwv8-Mg
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:13:40 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <wangyang25@otcaix.iscas.ac.cn>)
- id 6b2d15d6-e002-0a2a0a5209dd-0a2a4507b1e8-4
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 13:53:54 +0100
-Received: from [159.226.251.21] (helo=cstnet.cn)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <wangyang25@otcaix.iscas.ac.cn>)
- id 6b2d15df-b4ea-0a2a45070019-9fe2fb15ced2-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 13:53:53 +0100
-Received: from [127.0.1.1] (unknown [124.16.137.194])
- by APP-01 (Coremail) with SMTP id qwCowABHDe3dFS1rhtW2AA--.22855S2;
- Thu, 24 Dec 2026 20:53:49 +0800 (CST)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b2d449b-e002-0a2a0a5209dd-0a2a4504c51a-28
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:40 +0100
+Received: from [209.85.218.52] (helo=mail-ej1-f52.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b2d44b4-b57f-0a2a45040019-d155da34c13c-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:40 +0100
+Received: by mail-ej1-f52.google.com with SMTP id
+ a640c23a62f3a-c5690bc00e9so493476666b.3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:13:40 -0800 (PST)
+Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.13.39
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 08:13:39 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -43,122 +50,150 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; none
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To:
- xen-devel@lists.xenproject.org, Oleksii Kurochko <oleksii.kurochko@gmail.com>
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- Baptiste Le Duc <baptiste.le-duc@vates.tech>,
- Connor Davis <connojdavis@gmail.com>
-Subject: [PATCH v2 1/2] xen/riscv: mask sub-word values and use unsigned long
- in emulated xchg/cmpxchg
-Date: Thu, 24 Dec 2026 20:53:49 +0800
-Message-ID: <179811682939.3178053.13623813341259266559@otcaix.iscas.ac.cn>
-In-Reply-To: <44c60576-aa5e-4c82-87eb-39629b059257@gmail.com>
-References: <44c60576-aa5e-4c82-87eb-39629b059257@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798128820; x=1798733620; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D7Emt72ebaQWQQ214ZMar1IoQlGtV6RlILozz0kkdL0=;
+        b=aUBGuiY9DylhyU/275jiP6VYWcs7KzVRgJ+99KNJHb4NzUb7kawyY+W644T5F1N4MI
+         /1eAuJJm9IJxpCdlMv2wdeBtwuwFvPqepNluUFbj2ZKROcmlwCsO85vYFAbnCi5Tx6DX
+         HQclk1TYztOgEN7T1WHS8H/VRWl1YmzckPOT66nDTXE4QnbH5IdEeKJF1iDacx3uzolr
+         X59Pb2hmrzLUS0Q6BwWr781nbSJ8nP5aPLiifFAJYG7IBpN+seMagS4RSJOErmbpy2BQ
+         yOD1gAXwqmO6kUhh60wAgZuRfLppwPP95p4Vl4C8/wf+8pfeHfqKFfsusGJQT/YWPavm
+         M6lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798128820; x=1798733620;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D7Emt72ebaQWQQ214ZMar1IoQlGtV6RlILozz0kkdL0=;
+        b=CokyeZ1YoCMJ2ApAAfG+kHBhyngaFgdh4k5LCbXJID0eaGfEn+32QKk2rAe/3YpGf0
+         fO9414pCdbG/TImgByEzFmccAYPkHlhw0/V3r8oCv5PisHiDilZYImnOSFYeOZe0E0ax
+         yqCZXB0lSYkuXfyUABFlFRZQmMiyfARl4iRXnJURoKFO1VxEIlve+1E58EaqZ6O8RV29
+         DWop9yZyya367bTuA+veM5oTLA9EIh6jahbh0YMWPmAZnruXBfZdCnTpM+MXruIdjLJg
+         zztkJKHoutk5TMd4TbxWARHQbBewOT7gXb6tEI/vQfpy5vvVoDjUyBw1yRbmH70n1LaV
+         VcCQ==
+X-Gm-Message-State: AB4q+uFxUGMdP25Nt9iDpzJHyExWRR86MX7dNil3EsERiPvKtQ8LXFgq
+	5Bligchh7mheHJtXYfWoxjKc9Ia8az4dj/UM95dtkwc8Y+2UZYvngftT+dbXeg==
+X-Gm-Gg: AZFdTZdchdBNTeQwe9YWlMp3k1X0Op8IethtqXAuDdvYf5DP65EFPNmDOEoHraNqnLD
+	e4rhYV6fyfEBCdqKYFz5SxMKHSstmQue/amz6JKrxRR6dk/IGOmuhs9f9wqGxvZzIlS5iDoRekN
+	nD99eiRbE49vySzQ8fDtjAHWFPaIuaHQ5/hkIqcHb2+lMvyIMbMlH06r9+rCFcc48ldi5Fzdi41
+	abvp50h7K5RinpEruX5PqHw4kxzBRQyngOLXLWi1KxTadVDSSRweNomDLCtt9PsjiSN1+RPcMlL
+	pjmSpJ64SAuWr07IlAgR+QqrywowOEaRzSPZpCjrmDBvLsKXip04djqsTcwLleqjPDgi0U2BG12
+	7izUtMUdRgmYtjPMZhmQzJFMN9LyAHmdFZv13zjFplLDRVxTBGW+a1Iyy9v30ZsKbCu6GB3RtBH
+	ck2P1GrTzjN8GEtD5hsB7cBdDWOAh+nT14L9AngmOGQQuFZ0iaaEWq0lR6InNEcxeSeszYonBkO
+	rl3zEB7UMhDqwPspd078oGJzUcjAzrzMvmYtSiKdaBv0rKDit/ghqLLnsjwWaPeXzy56JR+862J
+	HjQKNWqjrHP9EDccakLjt1vYdxuDLqg3eTF1MjyVu4Zyz5Ji0pM5WwQTspB2bHX7oLMt4Tu4pRx
+	w8E1iZBPmS/pwFQ==
+X-Received: by 2002:a17:907:608d:b0:c26:1648:a062 with SMTP id a640c23a62f3a-c59ea80eb73mr638973066b.29.1798128820124;
+        Thu, 24 Dec 2026 08:13:40 -0800 (PST)
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
+	Alistair Francis <alistair.francis@wdc.com>,
+	Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+	Connor Davis <connojdavis@gmail.com>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Jan Beulich <jan@xenproject.org>,
+	Julien Grall <julien@xen.org>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Subject: [PATCH v5 01/39] xen/riscv: don't advertise IDC structures in the vAPLIC DT node
+Date: Thu, 24 Dec 2026 17:12:35 +0100
+Message-ID: <cf3ceb7499c6a4ae9c606d3aa60d30a327c7c55b.1798106449.git.oleksii.kurochko@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1798106449.git.oleksii.kurochko@gmail.com>
+References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID:qwCowABHDe3dFS1rhtW2AA--.22855S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCr13AF1UWw4DAF4kCryxGrg_yoW5uF4Dpr
-	Z2gw1DKrWDA3409FW2vwnxXryrJ3sxK3sayFW2kryFva1YyF15WF9rC3s0yr4UJFZ2vF4U
-	AFWfArn5urs8Ja7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY
-	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xr1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJr
-	UvcSsGvfC2KfnxnUUI43ZEXa7IUYebkUUUUUU==
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
-X-purgate-ID: tlsNG-ef75cf/1798116834-342F4AE4-E24DCBEB/0/0
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-ebf023/1798128820-C2AC8B50-B2253A1D/0/0
 X-purgate-type: clean
-X-purgate-size: 3470
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+X-purgate-size: 2945
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When xchg() or cmpxchg() is called on a signed 8-bit or 16-bit object
-with a negative value (e.g. (int8_t)-1), converting the value to
-unsigned long before calling __xchg() or __cmpxchg() sign-extends it.
+vaplic_make_domu_dt_node() sizes the reg property of the guest's APLIC
+node as APLIC_SIZE(d->max_vcpus), i.e. with an IDC structure per vCPU.
+IDC structures are used only in direct delivery mode, which vAPLIC in't
+planned to be supported: it is to emulate MSI delivery mode only, so the
+interrupt domain of a guest holds none, and the region the guest is told
+about is larger than the one there is.
 
-In emulate_xchg_1_2() and emulate_cmpxchg_1_2(), shifting new or old
-left by new_val_bit without masking to mask leaves 1-bits outside the
-target byte or halfword:
-- emulate_xchg_1_2() ORs those bits into adjacent bytes of the
-  containing 32-bit word.
-- emulate_cmpxchg_1_2() compares the masked old_val against the unmasked
-  old_, so bne is taken and nothing is stored; however, the returned
-  old_val cast back to the type of *ptr still equals old, causing the
-  caller to believe the exchange succeeded while memory is unchanged.
+Advertise APLIC_SIZE(0), the domain control region alone, and rename
+the parameter of APLIC_SIZE() to nr_idcs, as it is the number of IDC
+structures rather than of CPUs. Drop the BUILD_BUG_ON() checking that
+the size fits in a cell, as APLIC_SIZE(0) is a constant.
 
-Mask shifted new and old operands with mask, and use unsigned long for
-new_, old_, old_val, and scratch in emulate_cmpxchg_1_2() (and new_ in
-emulate_xchg_1_2()) so that the 64-bit bne comparison does not mismatch
-when bit 31 is set (such as uint8_t >=3D 0x80 at byte offset 3 or
-uint16_t >=3D 0x8000 at offset 2) due to RV64 32-bit sign extension.
-
-Fixes: 51dabd6312ce ("xen/riscv: introduce cmpxchg.h")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Fixes: 3ecc6da8d633 ("xen/riscv: create APLIC DT node for guest domains")
+Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 ---
-Changes in v2:
-- Dropped source line numbers from the commit message, explained where
-  sign extension occurs and the silent false-success failure mode, and
-  added the Fixes tag.
-- Split the _generic_cmpxchg() fix into patch 2/2.
-- Dropped the (unsigned int) cast and switched new_, old_, old_val, and
-  scratch in emulate_cmpxchg_1_2() (and new_ in emulate_xchg_1_2()) to
-  unsigned long to avoid the RV64 bit-31 sign-extension regression.
-- Build-tested xen/ tiny64_defconfig with riscv64-linux-gnu-gcc 13.3.0
-  (XEN_TARGET_ARCH=3Driscv64) and verified a standalone harness including
-  cmpxchg.h across -O1/-O2/-Os/-O3 under qemu-riscv64 (all 8-bit and
-  16-bit signed/unsigned offsets including uint8_t 0x80/0xff at offset 3
-  and uint16_t 0x8000/0xffff at offset 2 pass; 17 subword failures -> 0).
+Logically this patch depends on this series, as vAPLIC is only fully
+introduced here, and it is only here that it becomes clear that vAPLIC
+doesn't support direct mode. Considering the parts it touches, though,
+it could probably be taken separately, faster than the vAPLIC
+emulation code gets merged.
+---
+Changes in v5:
+ - New patch.
+---
+---
+ xen/arch/riscv/include/asm/aplic.h | 4 ++--
+ xen/arch/riscv/vaplic.c            | 6 +-----
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
- xen/arch/riscv/include/asm/cmpxchg.h | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/xen/arch/riscv/include/asm/cmpxchg.h b/xen/arch/riscv/include/as=
-m/cmpxchg.h
-index 12268d0..e4b4cad 100644
---- a/xen/arch/riscv/include/asm/cmpxchg.h
-+++ b/xen/arch/riscv/include/asm/cmpxchg.h
-@@ -41,7 +41,7 @@
-         ((unsigned long)(ptr) & alignment_mask) * BITS_PER_BYTE; \
-     unsigned long mask =3D \
-         GENMASK(((sizeof(*(ptr))) * BITS_PER_BYTE) - 1, 0) << new_val_bit; \
--    unsigned int new_ =3D (new) << new_val_bit; \
-+    unsigned long new_ =3D ((new) << new_val_bit) & mask; \
-     unsigned int old; \
-     unsigned int scratch; \
-     \
-@@ -145,10 +145,10 @@ static always_inline unsigned long __xchg(volatile void=
- *ptr,
-         ((unsigned long)(ptr) & alignment_mask) * BITS_PER_BYTE; \
-     unsigned long mask =3D \
-         GENMASK(((sizeof(*(ptr))) * BITS_PER_BYTE) - 1, 0) << new_val_bit; \
--    unsigned int old_ =3D (old) << new_val_bit; \
--    unsigned int new_ =3D (new) << new_val_bit; \
--    unsigned int old_val; \
--    unsigned int scratch; \
-+    unsigned long old_ =3D ((old) << new_val_bit) & mask; \
-+    unsigned long new_ =3D ((new) << new_val_bit) & mask; \
-+    unsigned long old_val; \
-+    unsigned long scratch; \
-     \
-     aligned_ptr =3D (uint32_t *)((unsigned long)ptr & ~alignment_mask); \
-     \
---=20
-2.43.0
+diff --git a/xen/arch/riscv/include/asm/aplic.h b/xen/arch/riscv/include/asm/aplic.h
+index 9b89c36cfe50..d7aa2bf89277 100644
+--- a/xen/arch/riscv/include/asm/aplic.h
++++ b/xen/arch/riscv/include/asm/aplic.h
+@@ -94,8 +94,8 @@
+ #define APLIC_MIN_SIZE                  0x4000
+ #define APLIC_SIZE_ALIGN(x)             ROUNDUP(x, APLIC_MIN_SIZE)
+ 
+-#define APLIC_SIZE(nr_cpus) \
+-    (APLIC_MIN_SIZE + APLIC_SIZE_ALIGN(APLIC_IDC_SIZE * (nr_cpus)))
++#define APLIC_SIZE(nr_idcs) \
++    (APLIC_MIN_SIZE + APLIC_SIZE_ALIGN(APLIC_IDC_SIZE * (nr_idcs)))
+ 
+ #define APLIC_xMSICFGADDR_PPN_SHIFT IMSIC_MMIO_PAGE_SHIFT
+ 
+diff --git a/xen/arch/riscv/vaplic.c b/xen/arch/riscv/vaplic.c
+index 6fbdc07805fd..317093a1f7f8 100644
+--- a/xen/arch/riscv/vaplic.c
++++ b/xen/arch/riscv/vaplic.c
+@@ -29,21 +29,17 @@ unsigned int __ro_after_init guest_aplic_num_sources;
+ 
+ static int __init cf_check vaplic_make_domu_dt_node(struct kernel_info *kinfo)
+ {
+-    struct domain *d = kinfo->bd.d;
+     int res;
+     void *fdt = kinfo->fdt;
+     unsigned int msi_parent_phandle;
+     char vaplic_name[32];
+-    unsigned int aplic_size = APLIC_SIZE(d->max_vcpus);
+     const __be32 reg[] = {
+         cpu_to_be32(GUEST_APLIC_S_BASE >> 32),
+         cpu_to_be32(GUEST_APLIC_S_BASE),
+         cpu_to_be32(0),
+-        cpu_to_be32(aplic_size),
++        cpu_to_be32(APLIC_SIZE(0)),
+     };
+ 
+-    BUILD_BUG_ON(APLIC_SIZE(MAX_VIRT_CPUS) > UINT_MAX);
+-
+     res = snprintf(vaplic_name, ARRAY_SIZE(vaplic_name), "/soc/aplic@%lx",
+                    GUEST_APLIC_S_BASE);
+     if ( res >= sizeof(vaplic_name) )
+-- 
+2.56.1
 
 
