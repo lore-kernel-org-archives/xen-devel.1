@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8620A606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0734606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oibNuc7F
-Received: from list by lists.xenproject.org with outflank-mailman.1548260.1722523 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJ+TQfcU
+Received: from list by lists.xenproject.org with outflank-mailman.1548263.1722538 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglS8-0005Mi-IS; Thu, 24 Dec 2026 16:14:04 +0000
+	id 1xglSB-0005pG-G4; Thu, 24 Dec 2026 16:14:07 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1548260.1722523; Thu, 24 Dec 2026 16:14:04 +0000
+Received: by outflank-mailman (output) from mailman id 1548263.1722538; Thu, 24 Dec 2026 16:14:06 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglS7-0005KY-Pg; Thu, 24 Dec 2026 16:14:03 +0000
-Received: by outflank-mailman (input) for mailman id 1548260;
- Thu, 24 Dec 2026 16:14:00 +0000
+	id 1xglSA-0005j7-5s; Thu, 24 Dec 2026 16:14:06 +0000
+Received: by outflank-mailman (input) for mailman id 1548263;
+ Thu, 24 Dec 2026 16:14:02 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xglS3-0004Zl-Q8
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:13:59 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xglS5-0004tN-ND
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:14:01 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xglS3-00EDuG-5a
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:13:59 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xglS5-00EDuG-3T
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:14:01 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d449e-8faa-0a2a0a5109dd-0a2a450ae9b4-28
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:59 +0100
-Received: from [209.85.218.46] (helo=mail-ej1-f46.google.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2d44b8-8faa-0a2a0a5109dd-0a2a4502872e-20
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:01 +0100
+Received: from [209.85.218.48] (helo=mail-ej1-f48.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44c7-f2d2-0a2a450a0019-d155da2eb827-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:59 +0100
-Received: by mail-ej1-f46.google.com with SMTP id
- a640c23a62f3a-c5235be7be9so365983866b.2
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:13:59 -0800 (PST)
+ id 6b2d44c8-4900-0a2a45020019-d155da30a444-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:01 +0100
+Received: by mail-ej1-f48.google.com with SMTP id
+ a640c23a62f3a-c56c8410f28so569494166b.0
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:14:01 -0800 (PST)
 Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.13.57
+ a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.13.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 08:13:58 -0800 (PST)
+ Thu, 24 Dec 2026 08:14:00 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,43 +52,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798128839; x=1798733639; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798128840; x=1798733640; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dtJwbBYJezI+0qI/cFfCcYIErUM2MV+X189FKdug2j4=;
-        b=oibNuc7Fykae/OFUEQOtxDN+JRsDZuX8CVL9MQpeNRG4vCQcyrwskWftPCKqtEHDoi
-         DUr/JKduCAH+REcTqv/59IWCUTx1Y4heXfoivLWQXkTn/FBhYyvd2D8WCrAl96t1DDXC
-         XDffqXnSqzy/WnHutUv2/nLvAjVcoDl45iG+swx38eJdwHW8IScyPoLwUi4rGo6Md0Xz
-         YWQ/lWomfMwqeFI/TIHb1v6kPs1zQNO2B5P2yjl5nNlZmXcXCc63wKLQeWv+JSyNqhIB
-         WTz16KAjTMFehobqxHBQ9Q3SePKnhFyt7rMEp9qmeJA/oGkTA6crD46EQXzUaG+7gw6n
-         nEDg==
+        bh=NajCfvmXeYLgt9HAZ0NacJcS5aAeV8SglH64zozOH1g=;
+        b=hJ+TQfcUHmoTfhGYq2av7UdlfoNhWUf6Fi+5HUYkBjuj3xxOSyzu/nPxaJ7c7oelt+
+         m4RVxIKe598MTMcGXTG5sSUCDCiJOkiIdm+5tRpIe2u+C81bD2KyS15ler3WZYFelozO
+         fAK3ZePgzwRLPcWAWkOzJ6NseCWEBW7dmI1KzNR1OR//pvOXRPvUhNc1jHqT7sl/jDRe
+         cCr6ez7qkbrt/x/ma0tg5ZEzDpzgqXX8FdPvOv0onf8ioGAac2G9KLEwZyCnypjt03S/
+         sSOk0uPkPiCOHcY0m2lDWsCk6oGCbeVcNO1AtmSg5PzkxmlYlaAcoO4PRMJqAYwC1Y1V
+         Qm0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798128839; x=1798733639;
+        d=1e100.net; s=20260707; t=1798128840; x=1798733640;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dtJwbBYJezI+0qI/cFfCcYIErUM2MV+X189FKdug2j4=;
-        b=xqOp7jmp9+2caUnfNdX6JgiajFNjNY20JLoo6zXNHF8E7oWm8UoTwP23GcqnB9Rbwt
-         3oLLWs6OvHn1VTm3LK+oF6se+iwUdF3aABH/RzVbPgA7YtU8uQeqeFbNqW/H3uyMGl3U
-         i97soH3e1GmvobWIcv0m+J+Qi8HlHawdUdotxobXs3u1HaGiRKkpMGkYR2baWz29OtdV
-         AGVRSNKVsseMqFHvMoBOJMi48lI52YIfEP1J5Sl7rGJONW60Ab1sB3x9Tmo2PJENsMU9
-         ZyKJkt2/zpymGR6uBDnUErz+Kj5589A1LgRQGawgx9crYIxqH5HsZ3y0xXnwxvLvlyGJ
-         X+2g==
-X-Gm-Message-State: AB4q+uFqUVAelh7keVv1b/PWACss9UhCsDFTe/t9oSiXp1iHQsODBYr0
-	hHpYbeRh9RI8pOpNwrzEvcfHOlVZnrpmcPzDjkojFPGsPOW5N0sWtsci4RHWdQ==
-X-Gm-Gg: AZFdTZdfyErnFJLLSoq4FvCRSl9WKa0GCAi9MS5hIcVQwGvn/47eVtu51MtYSsWGb11
-	8/krejIuWrgoHCm3n3uR9f5AXbIu1SEDdO7cxY6cFCU+fSGHlPrwYsslc4PyYQS/aIenOBxjJfh
-	yQy3GDt+lwowEIEU8NC4kSBAh1cxK7uOa3R3iB8zhh+7Tc11KJNKR9LOxiEaIEhTPxOZqC5GCDE
-	vJPXDhD34S0AZ1ApLZEgRXsPRnwRnfzSSR28NpTjgfX3vHrzvyknpH4lBYoLI04uzniQCq04OOu
-	FL2rn9a9naqeRsnpnVVeoocCc/dplsJYLBq4jKN/L/gkvn0e/n95DVrAFgGe9ud37+wKpTpN0mO
-	Gvo+LWf5fK3EePhPKUHOTWjTTIa6wTA7RcD+21AJ0lUZqHWp1YRh1S18MQZmgaXX0WZfF4J/+xZ
-	UMCZN7DQ5ON3iVTrsQATauXTQhYn/jUJYUzIw/q4HUpa4zsryiQN81Iw5FkK8aWU6KGa3dSH9ot
-	Wl1BFC9bVrPJydyBrDSnIuJbfzaOTqdSeJrQhvsgD622B0d23R5BC859Wxqvzs8RYXJhHBo3jSB
-	8KhfykiZt+CXKELM/VGXxruG9nD9HtcvMoAwjg/7dyL3lmiljJIks20HLNk85eQc5KkQFXGPMtD
-	rmIbdVCKxnHs8FeNOezT+r/gZ9bFWjV5600c=
-X-Received: by 2002:a17:907:2d25:b0:c55:822b:18ca with SMTP id a640c23a62f3a-c59ea812db3mr629053766b.18.1798128838427;
-        Thu, 24 Dec 2026 08:13:58 -0800 (PST)
+        bh=NajCfvmXeYLgt9HAZ0NacJcS5aAeV8SglH64zozOH1g=;
+        b=wz9xjTL1nbq2le9iN6XJ9At8OqdmDQgLn/5cWIvKGd58yu9SP3CZTU63bkIabIp1qc
+         qI+cRV2381sHOeOXIEV+mYpR9Yn94ydXTsB6yrCIhqSDFbnZeNmPclcMhRDYrK7P0j8r
+         SfwOWlLEpagkIdPZH/xatTUU4fO38g0cVcPZ2+/xzFKZhGl7vWUQ7laBCNg3bdnJqOUa
+         vXH3GWXhVx7qnvUAh8Du3zkRySRY7XpCMD3uNVi4iVWU4WHpddQrb5o5CmRL5lspuGU1
+         cvjn897lpFw80JO77R2AmYE4Tj+/gZZB8pPQ8bzwuduvT0vG0nfkFswWEqJvH8zCOSkW
+         q1dg==
+X-Gm-Message-State: AB4q+uFkcnGbmHTG6ODNCr4knZKYwvw6eY0Xx9l9bZDDcJ1LXRC2SRxe
+	2Uvq1zYmBtkbCkhtAX90+DlcVxvmU9eTGEgFl0f6SnhKhZUGBVaI6rgTkj2X6Q==
+X-Gm-Gg: AZFdTZdjatJXSlVti4vo1By3H9e9hzc+KUYNmg0BEikbpfi7H8fNPTxlrKspczr+iXL
+	z8TPGhkzKYK6J7LnxbcwXXVZ1KS+opP6dUQNeZzN9fjryrUfn6V1EUKm3VecllkKWLoCgvqPuNz
+	7LS1wXfj/i+bTfOTb7vnfq98eFek8uzCcJtV6AXcwNFJl1Bhz/kG/WMKTe4oJY/k4rr+pqpG6FP
+	+mfXLc6qfDhgsAejLdLXDuNYXCwuiUXyggfvQUNeobyux6rG8GOTV0Vf7a832KM5S3Z9M957ohi
+	DaIMxWfh8M28Gljwm9KbReXZWbEswWP93ASP1v0UVySLCgsmCjWgYWDnXwjCleDCfQXAUN2FxKS
+	0MzY0DyrUIO/8hxqlJ9b8/6olynCrxD84LzV0xodtvAgj4UaQW3yVYHVK3hR2LXf66HiCl1LV71
+	eBALlAFIRdBUeeKsiQI7Z2f7aM16Twg6nwz1z/TuZkB5FIubBJoMz+Kn4sCPOJo6Yl86fmdQNJW
+	oAmEefEkCcZKyR3HHE4htRhxLtGnMwtfVU/Vc161pdgVcd5mzaR+9UgDRfcgg0fSrfZY/8nf7wv
+	exnFHrCeIH47Ztw1FZO6E/DOosXxbfuoCnFajO3qVbOBHxChhzd/yeApII437ZdQzCK/zzoyPVt
+	bdCYg4YZtAP1b3A==
+X-Received: by 2002:a17:907:9d1a:b0:c52:75aa:9bc0 with SMTP id a640c23a62f3a-c59ea7f83cbmr651532666b.11.1798128840468;
+        Thu, 24 Dec 2026 08:14:00 -0800 (PST)
 From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
@@ -101,19 +101,20 @@ Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
 	Jan Beulich <jan@xenproject.org>,
 	Julien Grall <julien@xen.org>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH v5 20/39] xen/riscv: set the guest's XLEN explicitly in hstatus.VSXL
-Date: Thu, 24 Dec 2026 17:12:54 +0100
-Message-ID: <90e68f1bedaead0aad79648c76c22b75f67604bb.1798106449.git.oleksii.kurochko@gmail.com>
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Jan Beulich <jbeulich@suse.com>
+Subject: [PATCH v5 22/39] xen/riscv: add basic VGEIN management for AIA guests
+Date: Thu, 24 Dec 2026 17:12:56 +0100
+Message-ID: <fba2255a6c7f5a0722a15bc9bead66b7a829cd00.1798106449.git.oleksii.kurochko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-4011c0/1798128839-508CDCFC-183C7CEC/0/0
+X-purgate-ID: tlsNG-720697/1798128841-FA12B6C6-2718FE38/0/0
 X-purgate-type: clean
-X-purgate-size: 11362
+X-purgate-size: 7980
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -122,310 +123,258 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The reset value of hstatus.VSXL isn't architecturally defined, so it
-has to be programmed explicitly from the domain's type instead of
-relying on whatever the hardware happens to leave there.
+It was decided to add support for IMSIC from the start instead of having APLIC
+operate in direct delivery mode, as it requires a trap-and-emulation approach,
+which is not optimal from a performance standpoint.
 
-This matters beyond the guest's own view of itself: decoding of a
-trapped instruction depends on the effective XLEN of the guest, as the
-encodings which exist for XLEN=64 only must not be recognized for a
-32-bit one.
+AIA provides a hardware-accelerated mechanism for delivering external
+interrupts to domains via "guest interrupt files" located in IMSIC.
+A single physical hart can implement multiple such files (up to GEILEN),
+allowing several virtual harts to receive interrupts directly from hardware.
 
-The field is WARL: an implementation is permitted to make it read-only
-with a value that always keeps VSXLEN == HSXLEN. Probe at boot which
-encodings can really be set, from init_csr_masks() along with the other
-H-level CSRs, and refuse to construct a domain whose width the hardware
-cannot provide, rather than silently running it at the wrong XLEN.
+Introduce per-CPU tracking of guest interrupt file identifiers (VGEIN)
+for systems implementing AIA specification. Each CPU maintains
+a bitmap describing which guest interrupt files are currently in use.
 
-The field occupies bits 33:32 and hence doesn't exist when HSXLEN=32,
-where VSXLEN is always 32 and HSTATUS_VSXL isn't even defined. Hence
-the split on CONFIG_RISCV_32, even though RV32 isn't buildable yet.
+Implement helpers to initialize the bitmap based on the number of available
+guest interrupt files (GEILEN), assign a VGEIN to a vCPU, and release it
+when no longer needed.
 
-vCPU0 is created before kernel_probe() reads the guest kernel header,
-from which set_domain_type() derives the domain's type, and hence the
-guest's XLEN, so the field can't be set when the vCPU is created:
-vcpu_csr_init() leaves it zero. vcpu_set_vsxl() is to fill it in from
-continue_new_vcpu() instead, on the vCPU's first entry, which every
-vCPU goes through whichever way its domain is built.
-continue_new_vcpu() isn't implemented yet, so for now it only
-references vcpu_set_vsxl() to keep the compiler from complaining about
-it being unused.
-
-By then the domain is built and about to run, so it is too late to
-reject a width the hardware cannot provide. construct_domain()
-therefore checks it up front, before any of the domain's images are
-loaded.
-
-domain_vsxl() only maps a domain type onto the encoding, and
-hstatus_vsxl_settable() tells whether the hardware accepts it. The
-switch() in domain_vsxl() deliberately has no default case, so that
-adding a 128-bit domain type fails to build until the mapping is
-updated. Should it nevertheless be left without a mapping, it returns
-the reserved encoding, named XLEN_FIELD_RESERVED, which
-hstatus_vsxl_settable() never accepts.
-
-While at it drop HSTATUS_VSXL_SHIFT, which has no users and isn't
-expected to gain any.
+vgein_release() takes the pCPU the VGEIN belongs to explicitly rather
+than relying on v->processor, as the two may differ: a vCPU moved to
+another pCPU has to release the VGEIN of the pCPU it leaves, while
+v->processor already names the new one. As the bitmap of a pCPU may thus
+be changed from another pCPU, it is protected by a lock.
 
 Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Acked-by: Jan Beulich <jbeulich@suse.com>
+Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+---
+vgein_assign() gets its first user in "xen/riscv: introduce IMSIC h/w
+interrupt file attaching to vcpu", and vgein_release() one taking the
+VGEIN of another pCPU in "xen/riscv: save and clear the old IMSIC
+VS-file on vCPU migration".
 ---
 Changes in v5:
- - Call init_hstatus_vsxl_settable_mask() from init_csr_masks() instead
-   of start_xen(), and make it static.
- - Reword the comment on the missing default case in domain_vsxl() and
-   the one above vcpu_set_vsxl().
-
+ - Nothing changed. Only rebase.
+---
 Changes in v4:
- - Move ahead of "xen/riscv: implement continue_new_vcpu()", so that
-   hstatus is never loaded with the reserved VSXL encoding of 0.
- - Move the explanation of the missing default case into the switch() of
-   domain_vsxl(), saying it is -Wswitch which fails the build.
- - Introduce XLEN_FIELD_RESERVED for the value domain_vsxl() returns
-   when it can't map the domain's type.
- - Name kernel_probe() in the comment in vcpu_csr_init() and in the
-   commit message, as "probe" could be taken for the probing of the
-   settable hstatus.VSXL values.
+ - Include <xen/sched.h> here, as this is where v gets dereferenced.
+ - Move ahead of the patches using vgein_assign() and vgein_release(),
+   introducing them here instead of replacing stubs, and explain in the
+   commit message why vgein_release() takes the pCPU and the bitmap is
+   protected by a lock.
 ---
 Changes in v3:
- - Derive the width from the domain's type instead of hardcoding
-   HSTATUS_VSXL_64, now that the preceding patches make d->type correct.
- - Probe at boot which VSXL encodings the hardware really accepts, and
-   refuse in construct_domain() a domain whose width it cannot provide
-   instead of silently running the guest at the wrong XLEN.
- - Move the write out of vcpu_csr_init(), which runs before the domain's
-   type is known, into vcpu_set_vsxl() called from continue_new_vcpu().
-   As a consequence the patch is moved after the one implementing
-   continue_new_vcpu().
- - Handle RV32, where the field doesn't exist at all and VSXLEN is
-   always 32.
- - Use XLEN_FIELD_{32,64} introduced earlier in the series instead of
-   adding HSTATUS_VSXL_{32,64}: it is the same encoding, and unlike the
-   latter it isn't hidden behind #if __riscv_xlen == 64, which the RV32
-   paths need.
- - Drop HSTATUS_VSXL_SHIFT, which has no users.
- - Rework the commit message accordingly.
+ - Add Acked-by: Jan Beulich <jbeulich@suse.com>.
+ - Add Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>.
 ---
 Changes in v2:
- - New patch.
+ - make vgein_init() pCPU agnostic as it is working with CSR which could be
+   read only on local pCPU itself.
+ - Move introduction of vgein_ctrl->owners[] to separate patch.
+ - Add ASSERT() and re-init vgein->bmp with 0.
+ - Update the commit message (drop the last sentence as ->hstatus isn't
+   filled anymore in in vgein_*() functions).
+ - Introduce vgein_deinit().
 ---
 ---
- xen/arch/riscv/domain-build.c               |   8 ++
- xen/arch/riscv/domain.c                     | 125 ++++++++++++++++++++
- xen/arch/riscv/include/asm/domain.h         |   3 +
- xen/arch/riscv/include/asm/riscv_encoding.h |   2 +-
- 4 files changed, 137 insertions(+), 1 deletion(-)
+ xen/arch/riscv/aia.c             | 147 +++++++++++++++++++++++++++++++
+ xen/arch/riscv/include/asm/aia.h |   5 ++
+ 2 files changed, 152 insertions(+)
 
-diff --git a/xen/arch/riscv/domain-build.c b/xen/arch/riscv/domain-build.c
-index 4c8e505df0a0..42c2de93eff4 100644
---- a/xen/arch/riscv/domain-build.c
-+++ b/xen/arch/riscv/domain-build.c
-@@ -14,9 +14,17 @@ int __init construct_domain(struct domain *d, struct kernel_info *kinfo)
- {
-     struct vcpu *v = d->vcpu[0];
-     struct cpu_user_regs *regs = vcpu_guest_cpu_user_regs(v);
-+    unsigned int vsxl = domain_vsxl(d);
+diff --git a/xen/arch/riscv/aia.c b/xen/arch/riscv/aia.c
+index e31c9c2d24b6..b330da918154 100644
+--- a/xen/arch/riscv/aia.c
++++ b/xen/arch/riscv/aia.c
+@@ -1,11 +1,31 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
  
-     BUG_ON(v->is_initialised);
++#include <xen/bitops.h>
++#include <xen/cpu.h>
+ #include <xen/errno.h>
+ #include <xen/init.h>
++#include <xen/sched.h>
+ #include <xen/sections.h>
++#include <xen/spinlock.h>
+ #include <xen/types.h>
  
-+    /* Refuse the domain before any of its images are loaded. */
-+    if ( !hstatus_vsxl_settable(vsxl) )
-+    {
-+        printk(XENLOG_ERR "%pd: hstatus.VSXL cannot be set to %u\n", d, vsxl);
++#include <asm/aia.h>
+ #include <asm/cpufeature.h>
++#include <asm/csr.h>
++#include <asm/current.h>
++
++struct vgein_ctrl {
++    /* The least-significant bits are implemented first, apart from bit 0 */
++    unsigned long bmp;
++    spinlock_t lock;
++    unsigned int geilen;
++};
++
++/*
++ * VGEIN control structure for each physical CPU to track which VS (guest)
++ * interrupt file IDs are in use.
++ */
++static DEFINE_PER_CPU(struct vgein_ctrl, vgein);
+ 
+ static bool __ro_after_init _aia_usable;
+ 
+@@ -14,10 +34,137 @@ bool aia_usable(void)
+     return _aia_usable;
+ }
+ 
++/* HGEIE is a per-hart CSR, so this has to run on the CPU being initialized. */
++static int vgein_init(void)
++{
++    struct vgein_ctrl *vgein = &this_cpu(vgein);
++
++    spin_lock_init(&vgein->lock);
++
++    csr_write(CSR_HGEIE, ~0UL);
++    vgein->geilen = flsl(csr_read(CSR_HGEIE) >> 1);
++    csr_write(CSR_HGEIE, 0);
++
++    vgein->bmp = 0;
++
++    if ( !vgein->geilen )
 +        return -EOPNOTSUPP;
-+    }
 +
-     /*
-      * At the moment *_load() don't return value and will just panic()
-      * inside.
-diff --git a/xen/arch/riscv/domain.c b/xen/arch/riscv/domain.c
-index 4a17360c8ab8..c06fcef10cb0 100644
---- a/xen/arch/riscv/domain.c
-+++ b/xen/arch/riscv/domain.c
-@@ -50,6 +50,121 @@ static struct csr_masks __ro_after_init csr_masks;
- #define HENVCFG_VALID_MASK 0xe0000003000000ffUL
- #define HSTATEEN0_VALID_MASK 0xde00000000000007UL
- 
-+/*
-+ * Return the hstatus.VSXL value encoding the guest's XLEN. Whether the
-+ * hardware can actually provide that width is a separate question, answered
-+ * by hstatus_vsxl_settable().
-+ */
-+unsigned int domain_vsxl(const struct domain *d)
++    return 0;
++}
++
++static void vgein_deinit(void)
 +{
-+    switch ( d->type )
++    csr_write(CSR_HGEIE, 0);
++}
++
++static int cf_check cpu_callback(struct notifier_block *nfb,
++                                 unsigned long action, void *hcpu)
++{
++    unsigned int cpu = (unsigned long)hcpu;
++    int rc = 0;
++
++    switch ( action )
 +    {
-+    case DOMAIN_32BIT:
-+        return XLEN_FIELD_32;
++    case CPU_STARTING:
++        rc = vgein_init();
++        if ( rc )
++            printk(XENLOG_ERR "AIA: failed to init vgein for CPU%u: %d\n",
++                   cpu, rc);
++        break;
 +
-+    case DOMAIN_64BIT:
-+        return XLEN_FIELD_64;
-+
-+    /*
-+     * No default case, so that -Wswitch fails the build if a new
-+     * domain_type (e.g. a 128-bit one) is added without updating
-+     * this mapping.
-+     */
++    case CPU_DYING:
++        vgein_deinit();
++        break;
 +    }
 +
-+    ASSERT_UNREACHABLE();
-+
-+    /* Never accepted by hstatus_vsxl_settable(). */
-+    return XLEN_FIELD_RESERVED;
++    return notifier_from_errno(rc);
 +}
 +
-+#ifdef CONFIG_RISCV_32
++static struct notifier_block cpu_nfb = {
++    .notifier_call = cpu_callback,
++};
 +
-+/*
-+ * hstatus.VSXL occupies bits 33:32 and hence does not exist when HSXLEN=32.
-+ * VSXLEN is then always 32, so there is nothing to probe and no width other
-+ * than 32 to accept.
-+ */
-+static void __init init_hstatus_vsxl_settable_mask(void)
-+{
-+}
+ void __init aia_init(void)
+ {
++    int rc;
 +
-+bool hstatus_vsxl_settable(unsigned int vsxl)
-+{
-+    return vsxl == XLEN_FIELD_32;
-+}
-+
-+static void vcpu_set_vsxl(struct vcpu *v)
-+{
-+    ASSERT(is_32bit_domain(v->domain));
-+}
-+
-+#else /* CONFIG_RISCV_64 */
-+
-+/*
-+ * Bitmap of the hstatus.VSXL values this hardware accepts, indexed by field
-+ * value. Not one of csr_masks: those are bit masks ANDed into a CSR write,
-+ * this is a set of legal values of a single WARL field.
-+ */
-+static unsigned int __ro_after_init hstatus_vsxl_settable_mask;
-+
-+/*
-+ * hstatus.VSXL is WARL and, in particular, an implementation is permitted to
-+ * make it read-only with a value that always keeps VSXLEN == HSXLEN. Probe
-+ * once which values can really be set, so that a domain whose width the
-+ * hardware cannot provide is refused rather than silently run at the wrong
-+ * XLEN.
-+ *
-+ * Every encoding the field can hold is probed, XLEN_FIELD_128 included, so
-+ * that a guest width added later needs no change here.
-+ *
-+ * Like the CSR masks below this assumes all harts behave the same way.
-+ */
-+static void __init init_hstatus_vsxl_settable_mask(void)
-+{
-+    register_t hstatus = csr_read(CSR_HSTATUS);
-+
-+    /* Encoding 0 is reserved, hence starting at the narrowest width. */
-+    for ( unsigned int vsxl = XLEN_FIELD_32; vsxl <= XLEN_FIELD_128; vsxl++ )
+     if ( !riscv_isa_extension_available(NULL, RISCV_ISA_EXT_ssaia) )
 +    {
-+        register_t test = (hstatus & ~HSTATUS_VSXL) |
-+                          MASK_INSR(vsxl, HSTATUS_VSXL);
-+
-+        csr_write(CSR_HSTATUS, test);
-+
-+        if ( MASK_EXTR(csr_read(CSR_HSTATUS), HSTATUS_VSXL) == vsxl )
-+            hstatus_vsxl_settable_mask |= BIT(vsxl, U);
++        dprintk(XENLOG_WARNING, "SSAIA isn't present in riscv,isa\n");
++        return;
 +    }
 +
-+    csr_write(CSR_HSTATUS, hstatus);
++    if ( (rc = vgein_init()) )
++    {
++        dprintk(XENLOG_ERR, "vgein_init() failed: %d\n", rc);
+         return;
++    }
+ 
+     _aia_usable = true;
++
++    register_cpu_notifier(&cpu_nfb);
 +}
 +
-+/*
-+ * Whether the hardware really accepts the given hstatus.VSXL value, i.e.
-+ * whether a guest of that XLEN can be run at all.
-+ */
-+bool hstatus_vsxl_settable(unsigned int vsxl)
++unsigned int vgein_assign(struct vcpu *v)
 +{
-+    return hstatus_vsxl_settable_mask & BIT(vsxl, U);
-+}
++    unsigned int vgein_id;
++    struct vgein_ctrl *vgein = &per_cpu(vgein, v->processor);
++    unsigned long *bmp = &vgein->bmp;
++    unsigned long flags;
 +
-+/*
-+ * Set the guest's XLEN in the saved hstatus.VSXL. The value was checked
-+ * to be supported, so the WARL field keeps it once hstatus is loaded.
-+ */
-+static void vcpu_set_vsxl(struct vcpu *v)
-+{
-+    struct cpu_user_regs *regs = vcpu_guest_cpu_user_regs(v);
-+    unsigned int vsxl = domain_vsxl(v->domain);
++    if ( !vgein->geilen )
++        return 0;
 +
-+    ASSERT(hstatus_vsxl_settable(vsxl));
-+
-+    regs->hstatus = (regs->hstatus & ~HSTATUS_VSXL) |
-+                    MASK_INSR(vsxl, HSTATUS_VSXL);
-+}
-+
-+#endif /* CONFIG_RISCV_32 */
-+
- void __init init_csr_masks(void)
- {
-     /*
-@@ -84,12 +199,19 @@ void __init init_csr_masks(void)
- 
- #undef INIT_CSR_MASK
- #undef INIT_RO_ONE_MASK
-+
-+    init_hstatus_vsxl_settable_mask();
- }
- 
- static void vcpu_csr_init(struct vcpu *v)
- {
-     v->arch.hedeleg = HEDELEG_DEFAULT & csr_masks.hedeleg;
- 
++    spin_lock_irqsave(&vgein->lock, flags);
 +    /*
-+     * hstatus.VSXL is left zero here: vCPU0 is created before
-+     * kernel_probe() reads the guest kernel header, so the domain's type,
-+     * and hence the guest's XLEN, is not known yet.
++     * The vgein_id shouldn't be zero, as it will indicate that no guest
++     * external interrupt source is selected for VS-level external interrupts
++     * according to RISC-V privileged spec:
++     *   Hypervisor Status Register (hstatus) in RISC-V privileged spec:
++     *
++     *   The VGEIN (Virtual Guest External Interrupt Number) field selects
++     *   a guest external interrupt source for VS-level external interrupts.
++     *   VGEIN is a WLRL field that must be able to hold values between zero
++     *   and the maximum guest external interrupt number (known as GEILEN),
++     *   inclusive.
++     *   When VGEIN=0, no guest external interrupt source is selected for
++     *   VS-level external interrupts.
++     *
++     * So start to search from bit number 1.
 +     */
-     vcpu_guest_cpu_user_regs(v)->hstatus = HSTATUS_SPV | HSTATUS_SPVP;
- 
-     v->arch.hideleg = HIDELEG_DEFAULT & csr_masks.hideleg;
-@@ -133,6 +255,9 @@ static void vcpu_csr_init(struct vcpu *v)
- 
- static void continue_new_vcpu(struct vcpu *prev)
- {
-+    /* Avoid an unused-function error until this function is implemented. */
-+    (void)vcpu_set_vsxl;
++    vgein_id = find_next_zero_bit(bmp, vgein->geilen + 1, 1);
 +
-     BUG_ON("unimplemented\n");
++    if ( vgein_id > vgein->geilen )
++        vgein_id = 0;
++    else
++        __set_bit(vgein_id, bmp);
++
++    spin_unlock_irqrestore(&vgein->lock, flags);
++
++#ifdef VGEIN_DEBUG
++    gprintk(XENLOG_DEBUG, "%s: %pv: vgein_id(%u), xen_cpu%u_bmp=%#lx\n",
++            __func__, v, vgein_id, v->processor, *bmp);
++#endif
++
++    return vgein_id;
++}
++
++void vgein_release(struct vcpu *v, unsigned int vgein_id, unsigned int cpu)
++{
++    unsigned long flags;
++    struct vgein_ctrl *vgein = &per_cpu(vgein, cpu);
++
++    if ( !vgein_id )
++        return;
++
++    spin_lock_irqsave(&vgein->lock, flags);
++    if ( !__test_and_clear_bit(vgein_id, &vgein->bmp) )
++        ASSERT_UNREACHABLE();
++    spin_unlock_irqrestore(&vgein->lock, flags);
++
++#ifdef VGEIN_DEBUG
++    gprintk(XENLOG_DEBUG, "%s: %pv: vgein_id(%u), xen_cpu%u_bmp=%#lx\n",
++            __func__, v, vgein_id, cpu, vgein->bmp);
++#endif
  }
+diff --git a/xen/arch/riscv/include/asm/aia.h b/xen/arch/riscv/include/asm/aia.h
+index aaa4bf91fc75..8e4eb2f6b14e 100644
+--- a/xen/arch/riscv/include/asm/aia.h
++++ b/xen/arch/riscv/include/asm/aia.h
+@@ -3,8 +3,13 @@
+ #ifndef RISCV_AIA_H
+ #define RISCV_AIA_H
  
-diff --git a/xen/arch/riscv/include/asm/domain.h b/xen/arch/riscv/include/asm/domain.h
-index 0454614e230b..fa89dc81eb57 100644
---- a/xen/arch/riscv/include/asm/domain.h
-+++ b/xen/arch/riscv/include/asm/domain.h
-@@ -147,6 +147,9 @@ int vcpu_unset_interrupt(struct vcpu *v, unsigned int irq);
- void vcpu_sync_interrupts(struct vcpu *curr);
- void vcpu_flush_interrupts(struct vcpu *curr);
- 
-+bool hstatus_vsxl_settable(unsigned int vsxl);
-+unsigned int domain_vsxl(const struct domain *d);
++struct vcpu;
 +
- #endif /* RISCV_DOMAIN_H */
+ bool aia_usable(void);
  
- /*
-diff --git a/xen/arch/riscv/include/asm/riscv_encoding.h b/xen/arch/riscv/include/asm/riscv_encoding.h
-index 05892e6308c6..9ad53e55c977 100644
---- a/xen/arch/riscv/include/asm/riscv_encoding.h
-+++ b/xen/arch/riscv/include/asm/riscv_encoding.h
-@@ -69,13 +69,13 @@
-  * Width encoded by the MXL, SXL, UXL and VSXL fields, all of which share one
-  * encoding. 0 is reserved.
-  */
-+#define XLEN_FIELD_RESERVED		_UL(0)
- #define XLEN_FIELD_32			_UL(1)
- #define XLEN_FIELD_64			_UL(2)
- #define XLEN_FIELD_128			_UL(3)
+ void aia_init(void);
  
- #if __riscv_xlen == 64
- #define HSTATUS_VSXL			_UL(0x300000000)
--#define HSTATUS_VSXL_SHIFT		32
- #endif
- #define HSTATUS_VTSR			_UL(0x00400000)
- #define HSTATUS_VTW			_UL(0x00200000)
++unsigned int vgein_assign(struct vcpu *v);
++void vgein_release(struct vcpu *v, unsigned int vgein_id, unsigned int cpu);
++
+ #endif /* RISCV_AIA_H */
 -- 
 2.56.1
 
