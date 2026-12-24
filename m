@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1AB606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 17:47:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1892D606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 19:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=google header.b=pGKDLqnQ
-Received: from list by lists.xenproject.org with outflank-mailman.1548558.1722736 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=epam.com header.i=@epam.com header.a=rsa-sha256 header.s=selector1 header.b=Ods9rjxs
+Received: from list by lists.xenproject.org with outflank-mailman.1548676.1722743 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgmuQ-0006Gk-WD; Thu, 24 Dec 2026 17:47:23 +0000
+	id 1xgoVM-0005XJ-2g; Thu, 24 Dec 2026 19:29:36 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1548558.1722736; Thu, 24 Dec 2026 17:47:22 +0000
+Received: by outflank-mailman (output) from mailman id 1548676.1722743; Thu, 24 Dec 2026 19:29:36 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xgmuQ-0006Gd-T0; Thu, 24 Dec 2026 17:47:22 +0000
-Received: by outflank-mailman (input) for mailman id 1548558;
- Thu, 24 Dec 2026 17:47:21 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xgoVM-0005XC-05; Thu, 24 Dec 2026 19:29:36 +0000
+Received: by outflank-mailman (input) for mailman id 1548676;
+ Thu, 24 Dec 2026 19:29:34 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <andrew.cooper3@citrix.com>) id 1xgmuO-0006GX-Ra
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:47:21 +0000
+ (envelope-from <Mykola_Kvach@epam.com>) id 1xgoVK-0005X6-Os
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 19:29:34 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xgmuN-005ifu-RS
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 18:47:19 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xgoVK-00Dx5m-3a
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 20:29:34 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <andrew.cooper3@citrix.com>)
- id 6b2d5a1f-bab6-0a2a0a5309dd-0a2a450ca7be-32
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 18:47:19 +0100
-Received: from [209.85.128.53] (helo=mail-wm1-f53.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <andrew.cooper3@citrix.com>)
- id 6b2d5aa7-f479-0a2a450c0019-d1558035e0a1-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 18:47:19 +0100
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bdc862b885so29038475e9.2
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 09:47:19 -0800 (PST)
-Received: from localhost.localdomain ([84.64.189.253])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2f95dcsm460697755e9.7.2026.12.24.09.47.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 09:47:18 -0800 (PST)
+ (envelope-from <Mykola_Kvach@epam.com>)
+ id 6b2d720c-bab6-0a2a0a5309dd-0a2a4507a122-40
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 20:29:34 +0100
+Received: from [40.107.130.114]
+ (helo=MRWPR03CU001.outbound.protection.outlook.com)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <Mykola_Kvach@epam.com>)
+ id 6b2d729d-b4ea-0a2a45070019-286b82723387-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 20:29:34 +0100
+Received: from DU2PR03MB10163.eurprd03.prod.outlook.com (2603:10a6:10:49d::10)
+ by DB9PR03MB7484.eurprd03.prod.outlook.com with HTTP via P2P;
+ Thu, 24 Dec 2026 19:29:30 +0000
+Received: from DU2PR03MB10163.eurprd03.prod.outlook.com
+ ([fe80::a0a:1c5c:7a65:5d5f]) by DU2PR03MB10163.eurprd03.prod.outlook.com
+ ([fe80::a0a:1c5c:7a65:5d5f%3]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
+ 19:29:30 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,182 +50,155 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=citrix.com header.i="@citrix.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=citrix.com; s=google; t=1798134439; x=1798739239; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RDHz2BbRyLcyqi1kImZGTflYLwhefg8bf/DqvTcWsEw=;
-        b=pGKDLqnQomVMZPwydZXYfeMdxJZVHfnAKQopnivtnMU8q/GWWS8aQ7ia6i9MdLY8OR
-         GIc/H4GRJhnHGAsp5j6PhBWopcscsso9p/cPMt3iuMfN6PZ0UUD6b79XH2x5Ti2tK1M+
-         H8RhBtjP+T6SAGaq/6H1yltkka4utkWf3Vw2g=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798134439; x=1798739239;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RDHz2BbRyLcyqi1kImZGTflYLwhefg8bf/DqvTcWsEw=;
-        b=S7unSDxBwGBHFoCjnOLEYCy8ac375Cx8QAtwdhA6fT9QjsBtisp+HKG3HVdmVUXt7l
-         W9LkCoQv4y2/M0UOOSuCE4rh/SHo7tg+ivgCZfMveJ84vyyu/nZSpFWrCfuHmf2I1jG6
-         3Tb+Q/X9xaFyftD4LFfx71qHcWy+XRpW0/5+ASAqJFd1yfMPXv6XbRFl/V0pbzKZxlZV
-         c+UKfTq3u0E1moOCeHM5oSCZBk29vSQavZ1l82O5bFo48UP3cwq/GIiFB5tky5Augn9W
-         KJ2OBJ6oK/+QeW6CVyh5+kz2co4sYoAgFldxP4HFof5OzQX4kRzgjMMS6twoYluOXTsG
-         OLCw==
-X-Gm-Message-State: AB4q+uGvoRoJXZGzKzBE7+3kOld4gvrSU0u4GCKvHG1JwjSsXjN4iyFi
-	5reY6A5eD0dAxVPj5KwUaJZvIIWxhEOq9JemGPbF37kQgnhU6xZVKhEaQDzsLVpUR2z0cJjstjC
-	PoNkE
-X-Gm-Gg: AZFdTZf1qXWcyb1aPhZ/3B1ZLO+5zWeVuFeUBy/rip8xF35rrlQEUGo7HwjeTriQXyN
-	2X1hMGGsKYBMhA3LfNCGqXG+Riqs1+mYHklxEk593Retynp9PK09mHcDe9YX9qjnmpH3MapE2YL
-	co+4Rd7JFg7hdHVLqopbSL392gIr8kvK+jBDbWqlIDj0GABM3/DhUo0G981kwqEV9s0gsmzLRKg
-	se02CCltJUifFyd1Ua7135vNe/f48lnzWo5rG8EsbdNrdx3fVHYFptngg5qFryEUYcrjf0MGDFA
-	DOb96b8SuJZciDzlnbO4gXBmL7FWCZhsny3WMWLPItQkL49IiwucjjueqowgCj1SCeAs2matQlB
-	fTIhMgG4JKI0FXcZmSoQ1oK7cNQNcLeUwTewk+JFP9+bImggWTUpCLV76bl+MbdgWAonpygkya7
-	vVgcyIzt5apVnc7DnfZzxDnWiUBm88VYn/z0sA2KExwQGnAp1bCyNIY8tNdJdS9HzSXsHeSgz0x
-	k348tZYZa4GFvY8HsWgXN/jo7qFee4lrOIuAGAZ47PyKa+OBWjgxfP6TfdB9B1EFBihdmFFedi0
-	fbQFWHUtjzy6pDM42YNPe0ONDsbpTBRJfRkkWtwoIULRTTdlu7IC+KnkinmUNyrXfxaxNHC1qQu
-	Egf4piGIBRaC6qA==
-X-Received: by 2002:a05:600c:a00e:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdcf8be546mr170996515e9.28.1798134438744;
-        Thu, 24 Dec 2026 09:47:18 -0800 (PST)
-From: Andrew Cooper <andrew.cooper3@citrix.com>
-To: Xen-devel <xen-devel@lists.xenproject.org>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
-	Teddy Astie <teddy.astie@vates.tech>,
-	Jan Beulich <jan@xenproject.org>,
-	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>
-Subject: [PATCH v2] x86/fpu: Correct FTW initial state
-Date: Thu, 24 Dec 2026 17:47:16 +0000
-Message-Id: <20261224174716.296830-1-andrew.cooper3@citrix.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <1797511959.8631fc262581453bbf619ec5b2062170.1a2840fd317000b29b@vates.tech>
-References: <1797511959.8631fc262581453bbf619ec5b2062170.1a2840fd317000b29b@vates.tech>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=epam.com header.i="@epam.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=whrL9GABivRfbThaNpb6Em3FDz9sG9Cyvk263hIRyYKGSUMdBzSYAfFLy34YRI6kYG5u8eK7W0NccMTSWJENFt1h5A0VGy84r1h/szK8DSzJuGfKyVeizsJ8eP2hhps8qoxO1QgPkSEZ4ma1oNXey64BHDHA0yvP3NRd0PvFqpVAu4lx0p56EhqmJyDWbRlgk2VpFY4wx65Y++ITnl+uZzZ5/T7BlMnfA7pnxe1bhFoYnKCkLgOKeEzW4WY9fSpH22oNMJi+UnbNH4je+Y3vrnZSbymuLIQOPgjQJMNDfdRXED0pFlZJYDOzQ9X7dyt4uzWKrb8pv42mcMeuENd0rw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=X23cbG8tRIPehkXLVQCb/OGOSSK7bN1fc7ae3VjjY0c=;
+ b=aAdo4XPeLq8oK+FQiMTv16bx0q/12tvaOyQYh4tojBXCSE0zHEmHNTyN8NWUSHM4k9G2Mi47kBrXFxUrid/rgDe+aefIMb/EYnTY7MepcGCJ6SCe52Z14eMGGCC+SytMgOhDOq3g7gnNNPrgVs5cCDJ5WX5ulVDRgBdiCwBpH0RfJ2qy/5y7zlG4ZwvtRf//X8hlhzj/vX1dPy6oUuDMjIbLhEcjBMhJj+98Uf43Ps0AbQU0IXUuHsx3MWLAa8llbowtwl0NeKKPOeI2jzgfUoEN6vUM1mxpzzGM+D9+pkAs+3z7MLdnLowwc0BiYDy11LMH3ZFfE4ZoY81Fj2bdFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=epam.com; dmarc=pass action=none header.from=epam.com;
+ dkim=pass header.d=epam.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=epam.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=X23cbG8tRIPehkXLVQCb/OGOSSK7bN1fc7ae3VjjY0c=;
+ b=Ods9rjxsPOI3CFXFR0fm+ettp3uSuppiHGvUYE4FceJFEej88MseccmKLzH5o+1FtQZHoCyFHSy78AhtG8a6LVlmCK6anvi9mpeCIXY5i6OfAR9vFuU0pAVt19MqalkHpGxzH1kUAiI+HbSRbzvEY7UT/ScFn7lFuT+xWKRmI+qmhnf6c5P0q5o2DMgDB9FRuEpskUlGeXriFkEj+AQFVavJnv1L8l4ft9yCmjDOSauJQp/+RUYhbJI2H3JZNq3MIm/l1z2LrcaTmlp+NsdpheNUsqkb9yqGgbwtcFmzd1Q3JY0u+EK/OBXZEXg9jWa/ho9DChPEle7ULoVfG0zA2g==
+From: Mykola Kvach <Mykola_Kvach@epam.com>
+To: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+CC: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
+	<julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>, "michal.orzel
+ | Guest" <michal.orzel@amd.com>, Volodymyr Babchuk
+	<Volodymyr_Babchuk@epam.com>, "ayan.kumar.halder | Guest"
+	<ayan.kumar.halder@amd.com>, "Daniel P. Smith"
+	<dpsmith@apertussolutions.com>, Jan Beulich <jan@xenproject.org>
+Subject: [PATCH v2] xen/arm: Run self-tests only at boot
+Thread-Topic: [PATCH v2] xen/arm: Run self-tests only at boot
+Thread-Index: AQHdk90YnJ3sIsjmN0GGf1qVb1vUtQ==
+Date: Thu, 24 Dec 2026 19:29:30 +0000
+Message-ID: <20261224192855.133871-1-mykola_kvach@epam.com>
+Accept-Language: en-US, uk-UA
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=epam.com;
+x-ms-traffictypediagnostic: DU2PR03MB10163:EE_|DB9PR03MB7484:EE_
+x-ms-publictraffictype: Email
+client-request-id: 76701b12-766a-4363-84a0-bba8c45016f7
+request-id: e9a94d54-cd05-436b-652a-08df61f43b27
+x-ms-office365-filtering-correlation-id: e9a94d54-cd05-436b-652a-08df61f43b27
+x-ld-processed: b41b72d0-4e9f-4c26-8a69-f949f367c91d,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|261223233116899003|366016|23010399003|376014|18002099003|10067099003|38070700021|261021123027099003|261022075727099003|261009223027099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261102123227099003|56012099006|11063799006;
+x-microsoft-antispam-message-info:
+ tq1yhE7KnEjnuytoXjSzucjF1fXWw6WH4sgW+YvEXQvy16JYo8aycvXTRLbDSbmM4lzwCHXM/GUNqHa3Oy+VgJpQWY9X2fLa8//kCXuU7K61SHENW2qNqR5ALz7EkDYU3wO57Wjcn8fZYsp/AO+M7X6MEKZkx3rVrzL09M5tmlA4RbjKOiSAaVQ5BXFHbzHmS2PpScFGFsvYra4komZ9FqTy6zxdn8uO2tmyHJRCAj04NFPWQO2C1m9uornTZ0tO3xyJXtmYfJmZ5PDW5MBPvnCm5jxz8iAskcPln2ep+wgcOGFMVcLgSw5XuuB8fR691pdiRYVFToCu5C1QqiFgm+WkP/aMVDVyK+am1QkhBT901jfeaKH1P6S6LLCRzIXCJ8Z0V4GSD1RWbsbbis//FZ67/8+Xc7y5vQLkwjxZ378YZxzDOKVf8cr5YYHNIOdpnwvD56AWTyKiclbRhEF66OBkdN4jCOHlifZTr6f1+nI0APxtP0syqM2Gs7GtqHySL7qHBSa4Y8Dtsqa0uFpoJ5QZeJc28dCjIjoYNvAlBrgtxNeZ2intoGKLSG9aVT3HtFR9Yjvv++Fzr86wBIrRkFSGedpnBIlMAYaNKfNqTWTfZgHg7NN80ktwUwAwAUXkXBnrTjI6Dxu7KvkBmptZlXAN5IYyf7MWYUlIMnb8I4lN46kM96rK7/O1vj3ioa12Ns62Cmy7P+zbmrhOTRYMn01V8oFJGPKF6wtEauVihtM=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(261223233116899003)(366016)(23010399003)(376014)(18002099003)(10067099003)(38070700021)(261021123027099003)(261022075727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?NTh2alJYVm5nZ2dveTVZQmNDb0h4ak9WNCthSWROckcySmQydURyRjd0Sk4y?=
+ =?utf-8?B?OS9QWmdzRjdERWtza2xEbnNLWi9nSEZ5NG11NVBEcGM0WnA3WjFiM1dIVFRv?=
+ =?utf-8?B?NnVDbjdaQ3RvOGtNWFJCN0tOWlNTejNvNjFFamo1TjFybmJlUGUzVm53R2pR?=
+ =?utf-8?B?d2h0TjI1VGFFYjdHcWlpbTV0N3lGNmpIdW9jN0RvaVpZSkp2V1cvQ0JVZ3Mw?=
+ =?utf-8?B?cVV6ejl6SG5WblQ3aTVsaDlHYWY3QlNGdXBFdTBTbEYxaUROK09JSE92aTA2?=
+ =?utf-8?B?MGF0WFJBR3ZmTVFZMDFmK0VJRS9VTE13RTVoUmhwSTFKa0FkRWthTkVOMXdQ?=
+ =?utf-8?B?Tzg3RzNseHg5bFUwYzluVDBZS2hMb2VWM1RwK1pxUDFzQmovTzdvS0lmbS9Z?=
+ =?utf-8?B?c2tOdDNkYVQwRjFJL3FvN3dOYlQzMTUxenFmK01GNmVLVUJsWG1IaEt3Lzd1?=
+ =?utf-8?B?ZmNDamVoUHZWUFBzT0ZhNGRuK0hSaVZXNytWSnZhUTNPWHpLamZic1MveDhS?=
+ =?utf-8?B?eGRqU1VrMGlnSnFHK2NRMHpBdTNBNmZra0hoVVhVT2ZiL1hkY1MybXhHbWM2?=
+ =?utf-8?B?MHdXY1dob01RTklhWlQ4V1ZrQXpXNHcwRWJEdVdjMHNlYThLTmZCN2N3WWRa?=
+ =?utf-8?B?emVvZElPUktwSlErRVRRMjFKVVYzSkQxK09mN2MxcExSSFkzUUx5cU9LZkZU?=
+ =?utf-8?B?SzI4T2tEZzhMT1ZOOUxJYXpKU2RJNmF6TkNacDh4QlVhaUZGakZpSGdmVVlq?=
+ =?utf-8?B?OVJLR3NFVmFSWUY3YTF3TERVUTc4eXZqb2dFdWVJcHJ2ZTNpR3hHZmozZG53?=
+ =?utf-8?B?c3p6TTZKYkxKSElVdUZEWlZHc0M2MzVndTNNdUppVk4rWUtES1kwQlZUNUxr?=
+ =?utf-8?B?ZGJHUjltMkF4YzVCVTNWUzVGL3FQbi80cTBneUJhUE9Zbno5Z016WnJtVlhx?=
+ =?utf-8?B?ZnRycE92YXd0RUc1ZW10Qkk3VnBESHp2aE9rVnFwMmhDUG9YWGJSZGo4TVZ0?=
+ =?utf-8?B?WGg5eFBVdjlNWEdJTE5oLzlTbjc3R1dVT2psaXMxcFJtbHhkVFJtdGdkT2NW?=
+ =?utf-8?B?L0RBTHZxTnIvL1IyVGtFajhyMm4yQ2hMOTd0bThBSm4rOFMyQXlUZ2RJNFRq?=
+ =?utf-8?B?S090VVlObElxL2tvclNFU3UwdVlJL2xHeUtXemI4dVZsNXpJMmsxV0dVOVVX?=
+ =?utf-8?B?ZkhLNC9XeWdRWDhqRElXdHdvZDZPOW9ZSmlpeENNZktSYlY0dEltMThpSG1V?=
+ =?utf-8?B?OXBQYTU4dWN3SzRmbmRCbXU3SnVycUxhdHJRdE5BdDBScHRZTXZhKzBzVWdn?=
+ =?utf-8?B?dnp1cXphSlViZ0d2ckRKWG43WjZrT3c5TFpaUzNKK3AxZzJuZ3RCZ3RaSlRZ?=
+ =?utf-8?B?dkphcmhRVzMyUFQwRFlXRUp5L1lzcTR2TEl4OEllNm5yZTBLTjZOUjY2YzN2?=
+ =?utf-8?B?NnFHTElMMXZXN2JNLzRuMjZ4ay91eVZxWEpKSHQxTTgrN0drWmovZHErcXhH?=
+ =?utf-8?B?QUk0Q1hyZnYxejNzU2lnSTNSQllEbmVWZys0dWhSSkZhWnJhem1Jb0VtUTFI?=
+ =?utf-8?B?N0FxcldFS2ZtbHFidmxWbzU0NDNnWjIzUXIzZHRKM2daQzB5V2pSRlNSaHNZ?=
+ =?utf-8?B?d0lIWml2YXNPK0FkOU90OWV2WFNnMHkvbmN5d1lkY09GYjVjaUFpMzZibHA3?=
+ =?utf-8?B?R0ZMOVE1YTVtNDRKb1ZVcU93cVc4cnA2VUZpbWlXUHRJdFkrTWRjYTZEeVFZ?=
+ =?utf-8?B?ZlVyNWFGdlR5elZoVEFFRkpaR1EybnA1ZGV0YlIwZEh5dTBycjY4Qk92QWtV?=
+ =?utf-8?B?LzZkWUhwdVNmL3dRbDdjTEZZdlRGeGFJN1pTY05wanlzSWpCUlNOSHJ1OTN3?=
+ =?utf-8?B?SHJuczZOK2tDNTBMQmpPcFg1VGdDMFBueVVnc1hMbjc4R0g1NVBzeGcyWHlD?=
+ =?utf-8?B?czdVRGpCQmRTSWFnSkF1YXFYNHlyMDdod3pxcTk5UnVOeVNmeUxqNlN4YnFV?=
+ =?utf-8?B?bVhzQmgvOUtzYWRhTkxwekJCcVdCOTNEeVgyNGpWQzIycVJzQk9JY3JZRHJY?=
+ =?utf-8?B?NXFjL21IYmEyR0pGWWkwcHNZRUpaZmNQdGRjaFM2eUJHOWs5REFIOHhmMTdt?=
+ =?utf-8?B?ZEF1UitqMU5GNlgwWGo2dXpOMllWTHQ2bGo2cTJYTjV3VUtyT3NkTmNmeXAy?=
+ =?utf-8?B?VGM4ZDY4STIxSERHb3AzTWErQTBnQkRRc2VaMklQZnRZWkR1NDNiR2JGZC90?=
+ =?utf-8?B?eE90RVhmWm41c09aa2FGakJTZkdBdkN5Wkt0dFA2VU9YV0VPODJWTEFTb3hs?=
+ =?utf-8?Q?zaCk1rA7URDG81Lk2z?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-d25034/1798134439-006CEA5B-B0C04568/0/0
+X-OriginatorOrg: epam.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR03MB10163.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e9a94d54-cd05-436b-652a-08df61f43b27
+X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 19:29:30.2041
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: b41b72d0-4e9f-4c26-8a69-f949f367c91d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 82Zxfxm6J6sWFSkb42fkn4Ou+N6pYisiS+QTXw60I9i2hNLTNZ/EAY8ME95Yo6WhGPA2L33kRhDxv+FrtoNQqg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR03MB7484
+X-purgate-ID: tlsNG-ef75cf/1798140574-A50CDAE4-7E61981D/0/0
 X-purgate-type: clean
-X-purgate-size: 4565
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-purgate-size: 2752
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Architecturally FTW's reset value is 0xffff (all empty), but this is
-represented as 0x00 in the FXSAVE abridged format.  i.e. the FXSAVE_FTW_RESET
-constant is wrong.
-
-Therefore, while the intent behind commit 639de2aafa43 ("x86/fpu: Initialise
-FTW in xstate_alloc_save_area()") was good, it actually created the difference
-in behaviour that it sought to remove.
-
-Delete FXSAVE_FTW_RESET.  Xen should not be putting a nonzero (i.e. FTW not
-fully empty) value into fpu_sse.ftw.
-
-vcpu_reset_fpu() is called in most cases and clobbers the optimisation which
-xstate_alloc_save_area() attempts to arrange, but the reasoning applies to it
-too.  Make it match xstate_alloc_save_area(), which also removes the final
-user of FCW_RESET.
-
-In xstate_alloc_save_area(), adjust the comment to clarify the INIT
-optimisation.  FCW and MXCSR are only written because Xen might be using
-FXSAVE rather than XSAVE for context switching.  Fix a typo in the adjacent
-paragraph while here.
-
-Fixes: 49a068471d77 ("x86/fpu: Rework fpu_setup_fpu() uses to split it in two")
-Fixes: 639de2aafa43 ("x86/fpu: Initialise FTW in xstate_alloc_save_area()")
-Reported-by: Teddy Astie <teddy.astie@vates.tech>
-Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
----
-CC: Jan Beulich <jan@xenproject.org>
-CC: Roger Pau Monné <roger@xenproject.org>
-CC: Teddy Astie <teddy.astie@vates.tech>
----
- xen/arch/x86/i387.c               | 11 +++++------
- xen/arch/x86/include/asm/xstate.h |  7 +++++--
- xen/arch/x86/xstate.c             | 10 +++++-----
- 3 files changed, 15 insertions(+), 13 deletions(-)
-
-diff --git a/xen/arch/x86/i387.c b/xen/arch/x86/i387.c
-index c6796bc97b70..c12c52ef8cb3 100644
---- a/xen/arch/x86/i387.c
-+++ b/xen/arch/x86/i387.c
-@@ -213,15 +213,14 @@ void vcpu_reset_fpu(struct vcpu *v)
- {
-     struct xsave_struct *xsave_area = VCPU_MAP_XSAVE_AREA(v);
- 
-+    /* See xstate_alloc_save_area() for choice of "reset" values. */
-     *xsave_area = (struct xsave_struct) {
--        .xsave_hdr.xstate_bv = X86_XCR0_X87,
-+        .fpu_sse = {
-+            .fcw = FCW_DEFAULT,
-+            .mxcsr = MXCSR_DEFAULT,
-+        },
-     };
- 
--    /* Old gcc doesn't permit these to be part of the initializer. */
--    xsave_area->fpu_sse.mxcsr = MXCSR_DEFAULT;
--    xsave_area->fpu_sse.fcw = FCW_RESET;
--    xsave_area->fpu_sse.ftw = FXSAVE_FTW_RESET;
--
-     VCPU_UNMAP_XSAVE_AREA(v, xsave_area);
- }
- 
-diff --git a/xen/arch/x86/include/asm/xstate.h b/xen/arch/x86/include/asm/xstate.h
-index dc0cd46f92dd..2282576f558e 100644
---- a/xen/arch/x86/include/asm/xstate.h
-+++ b/xen/arch/x86/include/asm/xstate.h
-@@ -13,8 +13,6 @@
- #include <asm/x86-defns.h>
- 
- #define FCW_DEFAULT               0x037f
--#define FCW_RESET                 0x0040
--#define FXSAVE_FTW_RESET          0xFF /* Abridged Tag Word format */
- #define MXCSR_DEFAULT             0x1f80
- 
- extern uint32_t mxcsr_mask;
-@@ -55,6 +53,11 @@ struct __attribute__((aligned (64))) xsave_struct
-         struct {
-             uint16_t fcw;
-             uint16_t fsw;
-+
-+            /*
-+             * The FXSAVE format differs from earlier formats and stores the
-+             * Tag Word as a single byte, known as the abridged format.
-+             */
-             uint8_t ftw;
-             uint8_t rsvd1;
-             uint16_t fop;
-diff --git a/xen/arch/x86/xstate.c b/xen/arch/x86/xstate.c
-index 2a34fbd2e880..c35a4cb0455b 100644
---- a/xen/arch/x86/xstate.c
-+++ b/xen/arch/x86/xstate.c
-@@ -544,15 +544,15 @@ int xstate_alloc_save_area(struct vcpu *v)
-      * co-processor, FCW's #RESET state is different to what F(N)INIT and
-      * XSTATE consider the "initial configuration".
-      *
--     * Guests won't care about the difference; all software tends to executes
-+     * Guests won't care about the difference; all software tends to execute
-      * FNINIT very early during setup.
-      *
--     * Use XSTATE's idea of initial configuration.  This allows XSTATE_BV to
--     * remain clear and for CPUs to use the INIT optimisation where
--     * applicable.
-+     * Use XSTATE's idea of initial configuration.  I.e. all zeroes except for
-+     * FCW and MXCSR.  On systems using XSAVE rather than FXSAVE for context
-+     * switching, XSTATE_BV being zero allows the INIT optimisation to be used
-+     * for x87 and SSE state.
-      */
-     save_area->fpu_sse.fcw = FCW_DEFAULT;
--    save_area->fpu_sse.ftw = FXSAVE_FTW_RESET;
-     save_area->fpu_sse.mxcsr = MXCSR_DEFAULT;
- 
-     v->arch.xsave_area = save_area;
--- 
-2.39.5
-
+WGVuIGNhbGxzIHN0YXJ0X3NlY29uZGFyeSgpIGF0IGJvb3QgYW5kIHdoZW4gQ1BVIGhvdHBsdWcg
+YnJpbmdzIGEgQ1BVDQpiYWNrIG9ubGluZS4gWGVuIGFsc28gdGFrZXMgc2Vjb25kYXJ5IENQVXMg
+b2ZmbGluZSBkdXJpbmcgc3VzcGVuZCBhbmQNCmNhbGxzIHN0YXJ0X3NlY29uZGFyeSgpIGFnYWlu
+IHRvIGJyaW5nIHRoZW0gYmFjayBvbiByZXN1bWUuDQoNCldpdGggQ09ORklHX0JPT1RfU0VMRlRF
+U1Q9eSwgc3RhcnRfc2Vjb25kYXJ5KCkgYWx3YXlzIGNhbGxzDQpkb19pbml0X2Jvb3R0ZXN0cygp
+LiBYZW4gZnJlZXMgdGhlIHRlc3QgdGFibGUgaW4gLmluaXQuZGF0YSBhbmQgdGhlDQp0ZXN0IGNv
+ZGUgaW4gLmluaXQudGV4dCBhZnRlciBib290LiBSZWFkaW5nIHRoZSB0YWJsZSBsYXRlciBjYW4g
+Y3Jhc2gNClhlbiBldmVuIHdpdGhvdXQgJ2dpYy10ZXN0JyBvbiB0aGUgY29tbWFuZCBsaW5lLiBY
+ZW4gcmVhZHMgdGhlIHRhYmxlDQpiZWZvcmUgdGhlIEdJQyB0ZXN0IGNhbiBjaGVjayB0aGlzIG9w
+dGlvbi4NCg0KUnVuIHRoZSBzZWxmLXRlc3RzIG9uIHNlY29uZGFyeSBDUFVzIG9ubHkgd2hpbGUg
+WGVuIGlzIGJvb3RpbmcuDQpUaGUgb25seSBvdGhlciBjYWxsZXIsIHN0YXJ0X3hlbigpLCBpcyBh
+bHJlYWR5IF9faW5pdC4gTWFyaw0KZG9faW5pdF9ib290dGVzdHMoKSBhcyBfX2luaXQgc28gWGVu
+IGNhbiBmcmVlIGl0IHdpdGggdGhlIHRlc3RzLg0KDQpGaXhlczogMjRiZDE5MGNkOTk0ICgieGVu
+L2FybTogZ2ljOiBBZGQgR0lDIFNHSSBib290L3NlbGYgdGVzdHMgaW4gWGVuIikNClNpZ25lZC1v
+ZmYtYnk6IE15a29sYSBLdmFjaCA8bXlrb2xhX2t2YWNoQGVwYW0uY29tPg0KLS0tDQpDaGFuZ2Vz
+IGluIHYyOg0KLSBNYXJrIGRvX2luaXRfYm9vdHRlc3RzKCkgYXMgX19pbml0IChKYW4pLg0KDQog
+eGVuL2FyY2gvYXJtL3NldHVwLmMgICB8IDIgKy0NCiB4ZW4vYXJjaC9hcm0vc21wYm9vdC5jIHwg
+NCArKystDQogMiBmaWxlcyBjaGFuZ2VkLCA0IGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0p
+DQoNCmRpZmYgLS1naXQgYS94ZW4vYXJjaC9hcm0vc2V0dXAuYyBiL3hlbi9hcmNoL2FybS9zZXR1
+cC5jDQppbmRleCAzMjhmNTFiNzc0ZjYuLjQyY2RkMjhhZTJkMiAxMDA2NDQNCi0tLSBhL3hlbi9h
+cmNoL2FybS9zZXR1cC5jDQorKysgYi94ZW4vYXJjaC9hcm0vc2V0dXAuYw0KQEAgLTg5LDcgKzg5
+LDcgQEAgc3RhdGljIHZvaWQgX19pbml0IGluaXRfaWRsZV9kb21haW4odm9pZCkNCiBleHRlcm4g
+Y29uc3QgaW5pdGNhbGxfdCBfX2luaXRjYWxsX2Jvb3RfdGVzdF9zdGFydFtdLA0KICAgICBfX2lu
+aXRjYWxsX2Jvb3RfdGVzdF9lbmRbXTsNCiANCi12b2lkIGRvX2luaXRfYm9vdHRlc3RzKHZvaWQp
+DQordm9pZCBfX2luaXQgZG9faW5pdF9ib290dGVzdHModm9pZCkNCiB7DQogICAgIGNvbnN0IGlu
+aXRjYWxsX3QgKmNhbGw7DQogDQpkaWZmIC0tZ2l0IGEveGVuL2FyY2gvYXJtL3NtcGJvb3QuYyBi
+L3hlbi9hcmNoL2FybS9zbXBib290LmMNCmluZGV4IDkzZTMyNDVhZTRjNC4uN2RhOGVmYmQwMjIx
+IDEwMDY0NA0KLS0tIGEveGVuL2FyY2gvYXJtL3NtcGJvb3QuYw0KKysrIGIveGVuL2FyY2gvYXJt
+L3NtcGJvb3QuYw0KQEAgLTQ3Nyw3ICs0NzcsOSBAQCB2b2lkIGFzbWxpbmthZ2Ugbm9yZXR1cm4g
+c3RhcnRfc2Vjb25kYXJ5KHZvaWQpDQogDQogICAgIHByaW50ayhYRU5MT0dfREVCVUcgIkNQVSAl
+dSBib290ZWQuXG4iLCBzbXBfcHJvY2Vzc29yX2lkKCkpOw0KIA0KLSAgICBkb19pbml0X2Jvb3R0
+ZXN0cygpOw0KKyAgICAvKiBYZW4gZnJlZXMgdGhlIHNlbGYtdGVzdHMgYW5kIHRoZWlyIHRhYmxl
+IGFmdGVyIGJvb3QuICovDQorICAgIGlmICggc3lzdGVtX3N0YXRlIDwgU1lTX1NUQVRFX2FjdGl2
+ZSApDQorICAgICAgICBkb19pbml0X2Jvb3R0ZXN0cygpOw0KIA0KICAgICBzdGFydHVwX2NwdV9p
+ZGxlX2xvb3AoKTsNCiB9DQoNCmJhc2UtY29tbWl0OiBhOThjNzY2ODkxZmQ0N2Q1MTM1NzBiOGJj
+ZThmZDQwY2JlYjFmYTQw
 
