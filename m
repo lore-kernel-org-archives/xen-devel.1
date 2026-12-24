@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A247606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54942606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmV+YIN8
-Received: from list by lists.xenproject.org with outflank-mailman.1548273.1722585 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+c15uHu
+Received: from list by lists.xenproject.org with outflank-mailman.1548281.1722613 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglSQ-0008Te-RT; Thu, 24 Dec 2026 16:14:22 +0000
+	id 1xglSX-0001pj-Nl; Thu, 24 Dec 2026 16:14:29 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1548273.1722585; Thu, 24 Dec 2026 16:14:22 +0000
+Received: by outflank-mailman (output) from mailman id 1548281.1722613; Thu, 24 Dec 2026 16:14:29 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglSO-0008NL-Fd; Thu, 24 Dec 2026 16:14:20 +0000
-Received: by outflank-mailman (input) for mailman id 1548273;
- Thu, 24 Dec 2026 16:14:08 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xglSW-0001jR-Gw; Thu, 24 Dec 2026 16:14:28 +0000
+Received: by outflank-mailman (input) for mailman id 1548281;
+ Thu, 24 Dec 2026 16:14:10 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xglSB-0005r4-5A
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:14:07 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xglSD-0006H7-9l
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:14:09 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xglSA-00AOIO-EH
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:14:06 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xglSC-00EYSn-LG
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:14:08 +0100
+Received: from [10.42.69.11] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44b4-2eae-0a2a0a5409dd-0a2a4503b2b8-16
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:06 +0100
-Received: from [209.85.218.43] (helo=mail-ej1-f43.google.com)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2d44b5-bab6-0a2a0a5309dd-0a2a450bc3b4-42
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:08 +0100
+Received: from [209.85.218.42] (helo=mail-ej1-f42.google.com)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44cc-b64b-0a2a45030019-d155da2bd40e-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:04 +0100
-Received: by mail-ej1-f43.google.com with SMTP id
- a640c23a62f3a-c56ac34384bso469183966b.0
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:14:04 -0800 (PST)
+ id 6b2d44d0-c87a-0a2a450b0019-d155da2abda3-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:08 +0100
+Received: by mail-ej1-f42.google.com with SMTP id
+ a640c23a62f3a-c59a1620ef2so477643666b.1
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:14:08 -0800 (PST)
 Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.14.03
+ a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.14.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 08:14:04 -0800 (PST)
+ Thu, 24 Dec 2026 08:14:07 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,43 +52,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798128844; x=1798733644; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798128848; x=1798733648; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qj700TLvTfG/mEEnYnvyi3LsqPfM3QDJ7EieANc6fbE=;
-        b=BmV+YIN8qcfREOvLdh2aWICzTDiD36kquXg9TB+W69rjcuwMCSLrg1QEA8itzJHu3+
-         tfoZZ/umV/7Q9EXFzuJEiVtbm1USI0GkcohFS/Jdq3XO/+Fb+w9lqvulScW4B4QP+UGa
-         kvFd2RXjJVneKOtqNnbLI4Szd0cDpy9estzVsS/JCktEfTCqicqQJTZymyezirylYAhK
-         mtvuAgJPLeNEQZK1AQ+Ys0lKNgftS4wutkEuok1sdfSOP8+viPPJ+HaBCPW5Lz9bKsT2
-         TEL5lzXbcg+a6u7eLdsOkl7aD0whcJU/tP9VMPzzQ+6pusxuB4PdTscoIYz/7yoz6vFi
-         dp/w==
+        bh=IePo17K+5k0no2Pk7sGPoS2HzKq01PT4S1kaF0rZ3Yc=;
+        b=Z+c15uHubEKKmVpxDMp9KbAAV8IjYUa7eWK438eWA+9/h/OlfLo/r6tphON3Ap7gqv
+         DnORKm2sXAyJDpeqU5yZisE/997H6ku3tMLmBDy1syB06DCEDSjrlxN/nT8oZrJtMBCT
+         d292j42r2B9If8wnzZ/40ADOsFF1r+ARUSeBOZmLbwNxB2rKhct1niy2xpm+hbXXiNct
+         h1N7tqZmTFKuL9LuUg8l4yhNo0FseZ+UwcuESZ6d1l3U5VJrip5zP4se9lFE5HJNqNFx
+         85U1TWJTwzTWsPO4jOR1zZIeVA1THqzDFURHQpv13IdPGeQqLNnOn4ehLibWHvHs8nek
+         PJDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798128844; x=1798733644;
+        d=1e100.net; s=20260707; t=1798128848; x=1798733648;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qj700TLvTfG/mEEnYnvyi3LsqPfM3QDJ7EieANc6fbE=;
-        b=q+SDq9z3OIFiN7rBQjKNX7tEGICOZGYthSlnBUoW+dzGZNSpDzYnidBeWF9DbrfqHI
-         llPP7FxYDmLcjQS6jxATgforjNBbUT7j7rllcPcUn3xbodB8syoAT+wnLs4cLwDn5aX1
-         zpNaj5nQnDgYIzEuLKnPtM1qko2fZmuKj+81zN5ckX8DpddMPfSMUSFC2NP1K3gK95p/
-         GdIukaNzbTKSYqCau5FK7CJUtn4OuIauuJMnORLocIJVmw6zCaFwgz1lJQprotTYPH5q
-         ujaHcuLbjf0DNLCKhzq6SrBmNxc2a6YpWbPk6ZOnc50FS0AyIo+vwoxP1r3JgOP4pdBF
-         Nvtg==
-X-Gm-Message-State: AB4q+uF8xmJMllNYSg0qbin/mo/F+AWQsF2g4I5+5N4Q+Ja+EBQticIP
-	CS/xFOXlKIL0BEtbmGV/6BXKOzEnTOR42hoHDimrW8H6INkP8W9tKOdUUPaLBg==
-X-Gm-Gg: AZFdTZcEPy3ytrufp1OOpHxkfdlOTHpUs/gT4CaBE/aDdpRVazmZsakp5aeJfXiTHq+
-	PSameEey6zKzvgSu1MLvLGCJkISAuvHxdMe/gfCKNfNj7Gv+bB/u9vRbBLw442NCHE3CKnNZ9EK
-	N0jfXxixejHxAn1nyB/W3HaqDmc8caZJwIVgXkxqXGf3Ik6nu4ZsfFDSTwCFP0/ISjToGrUK4Qp
-	PHuz+AQxI+Zys1nk4ljJLCefHlpHysXmmGXJOkR1uIhl2EbhiN6Pa7XNvNvy9Zne4wGBFzZPNjq
-	ib6m2WKDbORwjMf3crorbglzZMM/X+C6mpmcRqn4Zgm/Id17a8V2FeidGxl2KeVgs+sNk2lWDSF
-	Rg83E1ilckplNcMN+mUmZVfii70XJWH1jQS95jLQub82cSQDYdd193hBYhJOE7sdIux82/LNozB
-	TTkKPHGhJTHiDbf0ZP7HSor4hq21rMwM9znglBYaCUsWutNYOMHPel29bTfncqpP1aPjXtjEsxi
-	r2f6n/vWbx890sVgV+IsViFrYFmCsiLoaBfHKYxQNu8nS4mkgPUiswHjt6b3t+c7BodkrfetHxN
-	MQqmvdkT7nGJtXACFnDNRMKUvLI9HXetEwLHRH4681CMxD/Oik0HGm0J14Hu5B8U2OLOWBPFVaF
-	k5fKsT38xVMla0Q==
-X-Received: by 2002:a17:907:9605:b0:c55:a2bc:f868 with SMTP id a640c23a62f3a-c59ea960077mr571362966b.48.1798128844371;
-        Thu, 24 Dec 2026 08:14:04 -0800 (PST)
+        bh=IePo17K+5k0no2Pk7sGPoS2HzKq01PT4S1kaF0rZ3Yc=;
+        b=LQiIS4D8JDm7Iq5WsoXY3UdAVVzR65t+lE7CgT7q0vVKo2/v5KyLoibW5C+cD8cIec
+         7Q4aU3ELjQiNsDBGQVZMiiFNqP2hOXhBeFw1IzsNEU2qrkrDUpnVNQa88jLlkN4UUICv
+         RjiMPIqi4Bw9mWEyWUlUK8gtdqSpS3XRYDXVaIxgyulbWI9GxWBXJpL2pKFBpiSKTHC3
+         4ySjMQDPUbW1MjGlv8Ih5n0KJVuNLdZXk29tcZTM9UuanPvoMhA+aemWFZwpsauO6BPf
+         GI1ZvVJzmOFbRMUXbJrq/D7uYqCosiAjU5uv4HjoPOWNF6Y2R3tauBaz+DHjjCgqkRlY
+         1XPQ==
+X-Gm-Message-State: AB4q+uFZIQvv0LGbgLYXHujnM3jllDVPWGLfyPRiRQoomn+esD5yacag
+	mKPiEPIwOLL5MlBsMKuNmevTNGfe8+ZyMMAN4mKUDYoYXd/pOcGk+BU9aGnc8Q==
+X-Gm-Gg: AZFdTZcFpDR137u5xS+fYuC7W8XDVBvqk+PBBb10FHNa9DECSagWsxk+JCE9+btFik6
+	Go8RnzZTHWo37R3JEryeDpDlDcXXFoDy7y5yW/dSmug0S/URxCn5wlRFfG7MLB+aqti8YdgTh0+
+	KpsY4Wb+u8Zs35oCMHbA3+O3Vzlk9JSiSOdcELYXnHfmltggT130h79Wt/8qa5iI+G76Y/qxuFl
+	DPj5xvyjgJwQ0JSuMHqagR9Bvd/ULh38Ly1XaOa9MXQkK2kwVNWTDq5v5MRzcmiKLky+h79tfVZ
+	qAIrVxpzyLsDcr/cybywuQ/vWn4bMyhBM88EzkM1g+EBXm5imQRi8K2eTCr2Z+SiuL6ArqZkZp7
+	FRcKuNF2Zp3SQSep0n853xmp/ivJd3ctegBoI/B8Iuv5L7r81FAJWxA12HTKeMqfwc92qKnHW6u
+	0iD16ujOKomdyNElY0/1iaciiSzUkRzndpvgLyX2tDEwgsh859zyOzcaQyunZP+PLRp86VK0kfR
+	ROUcoz5yfCYO5Z7bN+68LNm7nSwAd+FqCmUHOE2DVpxopWO5yOeRKOC0TUZe5YCCbGR8H+SRTVV
+	Wf8fG9pG1U5ppQwz89W7A7i8T2HpMCXQ5ITppRWuxG/ADCvyC5IcBuZQWdFtaXKmwRFpP7BMmIb
+	qQo8Ci8z5fcYtHw==
+X-Received: by 2002:a17:907:3e07:b0:c59:9fd6:4c7b with SMTP id a640c23a62f3a-c59ea8258c2mr606408666b.42.1798128847980;
+        Thu, 24 Dec 2026 08:14:07 -0800 (PST)
 From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
@@ -102,347 +102,310 @@ Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
 	Julien Grall <julien@xen.org>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
 	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH v5 26/39] xen/riscv: wake up a descheduled vCPU on a guest external interrupt
-Date: Thu, 24 Dec 2026 17:13:00 +0100
-Message-ID: <f8643ea2838953e65637221014ea8ba204be809c.1798106449.git.oleksii.kurochko@gmail.com>
+Subject: [PATCH v5 30/39] xen/riscv: retarget interrupt producers to new IMSIC VS-file
+Date: Thu, 24 Dec 2026 17:13:04 +0100
+Message-ID: <6ad663e8412333a387986106dbee76f8020126fe.1798106449.git.oleksii.kurochko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-33051d/1798128844-3275A87D-B8C1F4AE/0/0
+X-purgate-ID: tlsNG-42698a/1798128848-6691264D-C65E266F/0/0
 X-purgate-type: clean
-X-purgate-size: 12694
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 12229
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While a vCPU is running, MSIs written to its h/w IMSIC guest interrupt
-file are delivered straight to VS-mode. Once the vCPU is descheduled
-nobody observes that file anymore, so a guest blocked on such an
-interrupt would stay blocked until some unrelated event happens to
-schedule it again.
+Implement the first steps of migrating a vCPU to a different guest
+interrupt file: take a new one on the vCPU's new pCPU with
+imsic_vsfile_acquire(), which brings it to a clean state, maps it into
+the guest's G-stage in place of the old one and records it in the
+vCPU's IMSIC state. Then, if any interrupts at an APLIC are forwarded by
+MSIs to the old interrupt file, reconfigure the APLIC to send them to
+the new interrupt file.
 
-Let Xen observe the file in that window: on deschedule set the vCPU's
-bit in HGEIE, which turns an interrupt pending in its VS-file into an
-HS-level SGEI, and clear the bit again on schedule-in. HGEIP only
-reports an interrupt file number, so to find the vCPU to kick, keep a
-per-pCPU owners[] array indexed by file number and updated in
-vgein_assign()/vgein_release() together with the VGEIN bitmap. The SGEI
-handler clears the HGEIE bits it has seen before kicking their owners,
-so that the interrupt doesn't keep firing until the vCPU is switched in.
+Should no new file be taken, clear hstatus.VGEIN: the domain is
+crashed, but the vCPU may still enter the guest, as nothing processes
+softirqs on its way back to the guest yet, and the id of the old file
+would name a file of the new pCPU's IMSIC.
 
-This is enough for a descheduled vCPU never to miss a wake-up. An
-interrupt a VS-file signals (pending, enabled and above the threshold,
-with eidelivery on) always shows up in HGEIP, but it reaches VS-mode
-only while hstatus.VGEIN selects that file, and raises an SGEI only
-while the file's HGEIE bit is set. Once the vCPU is descheduled,
-hstatus.VGEIN no longer selects its file, so HGEIE is Xen's only way to
-notice the interrupt. And as HGEIP reflects the current state of the
-file rather than being latched, an interrupt which became pending before
-the HGEIE bit got set still raises the SGEI as soon as it is.
+Synchronize with the APLIC to ensure that no straggler MSIs will arrive
+at the old interrupt file by running imsic_aplic_sync() on the pCPU
+which owns that file, through the new imsic_call_on_cpu(): unlike the
+new file, the old one belongs to another pCPU, which an IPI has to be
+sent to.
 
-SGEIs are enabled once per pCPU, in vgein_init() next to the
-initialisation of HGEIE, as the enable is the same whichever vCPU runs.
+The move maps the new file into the guest's G-stage, which takes the
+p2m lock, and sends IPIs to the pCPU owning the old file, both of which
+need IRQs enabled, while imsic_migrate_vcpu() is called with them
+disabled. So do it in the new imsic_vsfile_move() and have
+imsic_migrate_vcpu() enable IRQs around it, only when there is
+something to move, which takes them to be disabled on entry, as an
+ASSERT() checks. Enabling them is safe, as they are disabled there only
+because traps from the guest are taken so. An interrupt taken meanwhile
+can't change the hstatus, sepc and sstatus which the vCPU enters the
+guest with, as they are restored from its saved registers, nor
+deschedule the vCPU, as softirqs aren't processed from interrupt
+context.
 
-Nothing frees the VGEIN slot of a vCPU going away, nor drops its
-owners[] entry, as there is no vCPU teardown path to hook it into yet.
+Only a h/w file of another pCPU is moved: imsic_vsfile_needs_move()
+keeps imsic_vsfile_move() from being reached for any other, as an
+ASSERT() there checks.
+
+Keep the BUG_ON("unimplemented") placeholder at the end of
+imsic_vsfile_move() to guard against silent incorrect behaviour or
+unexpected panics in guest VMs until the move is fully implemented.
 
 Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 ---
+Once check_for_pcpu_work() processes pending softirqs after
+vintc_enter_guest(), as done by "xen/riscv: drain pending softirqs
+before returning to a guest" [1], a vCPU whose domain was crashed there
+is descheduled instead of entering the guest.
+
+[1] https://gitlab.com/xen-project/people/olkur/xen/-/commit/28f52451b8cc5f95b013aa2fb183885b0281c408
+---
 Changes in v5:
- - Move the check that the vCPU's file belongs to the pCPU, done under
-   the read side of vsfile_lock in imsic_ctxt_switch_{from,to}(), to
-   "xen/riscv: hook IMSIC VS-file migration into guest entry": nothing
-   moves a file before it, so a vCPU can't be switched in on a pCPU its
-   file doesn't belong to.
- - Comment on hgei_interrupt() masking the files in HGEIE.
- - Drop v->arch.hie, whose value never changes, and enable SGEIs once
-   per pCPU in vgein_init() instead, clearing the bit again in
-   vgein_deinit(). This leaves csrs_ctxt_switch_{from,to}() unchanged.
+ - Clear hstatus.VGEIN when no new file could be taken, so that a vCPU
+   of the crashed domain entering the guest doesn't reach a file of the
+   new pCPU's IMSIC.
+ - Say in the comment above imsic_migrate_vcpu() that it is called with
+   IRQs disabled.
+ - Rename from "xen/riscv: remap interrupts to new IMSIC VS-file", as
+   suggested by Baptiste Le Duc: the patch retargets the interrupt
+   producers, while the interrupt state is moved by later patches.
+ - Follow the renaming of the parameter of imsic_migrate_vcpu() to curr.
+ - Say in the commit message why enabling IRQs in imsic_migrate_vcpu() is
+   safe.
 ---
 Changes in v4:
- - Explain in the commit message why arming HGEIE is enough for a
-   descheduled vCPU never to miss a wake-up.
- - Drop the ASSERT() on bit 0 of the HGEIP/HGEIE mask in
-   hgei_interrupt(): the bit is read-only zero, and owners[0] is never
-   set anyway.
- - Check in vgein_release() that the file is released by its owner.
- - Reword the comment in imsic_ctxt_switch_from(): HGEIP reports the
-   interrupt whether the vCPU runs or not, it's hstatus.VGEIN no longer
-   selecting the file and the HGEIE bit which make the difference.
- - Fold in "xen/riscv: add IMSIC vCPU context switch handlers", whose
-   handlers had nothing to do on their own:
-   imsic_ctxt_switch_{from,to}() and their hook-up now come with their
-   first use. Unlike there, imsic_ctxt_switch_from() doesn't record the
-   pCPU: imsic_update_state() records it together with the file.
- - Touch HGEIE only on the pCPU owning the vCPU's file, under the read
-   side of vsfile_lock.
- - Move right after "xen/riscv: introduce IMSIC h/w interrupt file
-   attaching to vcpu", so that a descheduled vCPU can be woken up as soon
-   as it has a h/w guest interrupt file. The handling of HGEIE on a vCPU
-   migration moves to "xen/riscv: save and clear the old IMSIC VS-file
-   on vCPU migration".
- - Add cf_check to the declarations of imsic_ctxt_switch_{from,to}().
- - Explain in csrs_ctxt_switch_{from,to}() why hie isn't saved and why
-   vsie is written after it.
+ - Fold in "xen/riscv: prepare new IMSIC VS-file": with
+   imsic_vsfile_acquire() already introduced by "xen/riscv: introduce
+   IMSIC h/w interrupt file attaching to vcpu", taking and zeroing out
+   the new file is a single call.
+ - Move imsic_vsfile_acquire(), imsic_update_state(), the stubs of
+   imsic_map_guest_file() and vgein_release() and the IOMMU TODO out of
+   this patch, as they come with the attach now.
+ - Move the file in the new imsic_vsfile_move(), which
+   imsic_migrate_vcpu() runs with IRQs enabled, as imsic_migrate_vcpu()
+   is now called with them disabled, by the vCPU itself on its way back
+   to the guest.
+ - Introduce imsic_call_on_cpu() here rather than in "xen/riscv:
+   introduce IMSIC h/w interrupt file attaching to vcpu", as the old
+   file is the first one to belong to another pCPU.
+ - Don't panic() for a vCPU without a h/w file:
+   imsic_vsfile_needs_move() keeps such a vCPU from being moved at all,
+   so just ASSERT() it.
+ - Update the commit message accordingly.
 ---
 Changes in v3:
- - Drop the unrelated cpu_callback() change.
- - Read HGEIP and HGEIE in separate statements (MISRA C Rule 13.2).
- - Check that guest interrupt file ID 0 isn't reported once, ahead of
-   the loop in hgei_interrupt(), instead of on every iteration.
- - Drop the VGEIN_DEBUG print from hgei_interrupt().
- - Explain in imsic_ctxt_switch_from() why setting the HGEIE bit last
-   doesn't lose an interrupt.
- - Initialise hie with BIT(IRQ_S_GEXT, UL) and explain why SGEIs are
-   enabled.
- - Arm HGEIE of the new interrupt file on v->processor, as the
-   new_vsfile_cpu local variable is gone from imsic_migrate_vcpu().
- - Describe in the commit message why HGEIE is armed for a vCPU which
-   is migrated while it isn't running.
- - Correct the commit message: vgein_release() is called on vCPU
-   migration.
+ - Update the commit message.
+ - Move imsic_aplic_sync() and imsic_local_is_pending() to "xen/riscv:
+   implement APLIC-IMSIC-hart sync barrier for vCPU migration" and only
+   call the helper here.
+ - compare old_vsfile_cpu against CPU_NONE instead of NR_CPUS.
+ - Call vaplic_reconfigure_target() instead of aplic_reconfigure_target().
+ - Update the comment at the start of the migration: at that point the new
+   IMSIC VS-file is only being prepared, the interrupt producers are moved
+   to it later.
+ - Factor taking a h/w guest interrupt file (assign, zero out, map into
+   G-stage and record in the per-vCPU IMSIC state) out of
+   imsic_migrate_vcpu() into imsic_vsfile_acquire(), introduced here
+   instead of in "xen/riscv: introduce IMSIC h/w interrupt file attaching
+   to vcpu".
+ - Crash the domain instead of BUG_ON()ing when no h/w guest interrupt
+   file is free, and report which file could not be mapped.
+ - Introduce the vgein_release() stub here, together with its first
+   user: release the h/w guest interrupt file taken by
+   imsic_vsfile_acquire() if mapping it into the guest fails. Drop the
+   stray "\n" from its BUG_ON().
+ - Clarify the comment ahead of imsic_vsfile_acquire() on why setting
+   hstatus.VGEIN is left to the caller.
+ - Implement imsic_update_state() here instead of leaving it a stub until
+   "xen/riscv: introduce IMSIC h/w interrupt file attaching to vcpu": all
+   it needs, vsfile_lock and CPU_NONE, is available already. The s/w
+   IMSIC VS-file is recorded with vsfile_cpu == CPU_NONE rather than
+   NR_CPUS.
+ - Make imsic_update_state() static and drop its declaration from
+   asm/imsic.h: imsic_vsfile_acquire() is its only user.
 ---
 Changes in v2:
  - New patch.
 ---
 ---
- xen/arch/riscv/aia.c               | 46 +++++++++++++++++++++++++++++-
- xen/arch/riscv/imsic.c             | 44 ++++++++++++++++++++++++++++
- xen/arch/riscv/include/asm/aia.h   |  2 ++
- xen/arch/riscv/include/asm/imsic.h |  3 ++
- xen/arch/riscv/traps.c             |  5 ++++
- xen/arch/riscv/vaplic.c            |  6 ++++
- 6 files changed, 105 insertions(+), 1 deletion(-)
+ xen/arch/riscv/imsic.c | 115 ++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 107 insertions(+), 8 deletions(-)
 
-diff --git a/xen/arch/riscv/aia.c b/xen/arch/riscv/aia.c
-index b330da918154..8f073066ccec 100644
---- a/xen/arch/riscv/aia.c
-+++ b/xen/arch/riscv/aia.c
-@@ -18,6 +18,13 @@ struct vgein_ctrl {
-     /* The least-significant bits are implemented first, apart from bit 0 */
-     unsigned long bmp;
-     spinlock_t lock;
-+    /*
-+     * Guest interrupt file IDs run from 1 to geilen inclusive (0 means that
-+     * no guest external interrupt source is selected), and geilen can never
-+     * exceed BITS_PER_LONG - 1, so indexing this array by the ID directly
-+     * always fits.
-+     */
-+    struct vcpu *owners[BITS_PER_LONG];
-     unsigned int geilen;
- };
- 
-@@ -34,7 +41,10 @@ bool aia_usable(void)
-     return _aia_usable;
- }
- 
--/* HGEIE is a per-hart CSR, so this has to run on the CPU being initialized. */
-+/*
-+ * HGEIE and hie are per-hart CSRs, so this has to run on the CPU being
-+ * initialized.
-+ */
- static int vgein_init(void)
- {
-     struct vgein_ctrl *vgein = &this_cpu(vgein);
-@@ -50,11 +60,18 @@ static int vgein_init(void)
-     if ( !vgein->geilen )
-         return -EOPNOTSUPP;
- 
-+    /*
-+     * Enable SGEIs, so that a guest interrupt file marked in HGEIE while
-+     * its vCPU is descheduled can raise an interrupt to Xen.
-+     */
-+    csr_set(CSR_HIE, BIT(IRQ_S_GEXT, UL));
-+
-     return 0;
- }
- 
- static void vgein_deinit(void)
- {
-+    csr_clear(CSR_HIE, BIT(IRQ_S_GEXT, UL));
-     csr_write(CSR_HGEIE, 0);
- }
- 
-@@ -138,7 +155,10 @@ unsigned int vgein_assign(struct vcpu *v)
-     if ( vgein_id > vgein->geilen )
-         vgein_id = 0;
-     else
-+    {
-         __set_bit(vgein_id, bmp);
-+        vgein->owners[vgein_id] = v;
-+    }
- 
-     spin_unlock_irqrestore(&vgein->lock, flags);
- 
-@@ -161,6 +181,8 @@ void vgein_release(struct vcpu *v, unsigned int vgein_id, unsigned int cpu)
-     spin_lock_irqsave(&vgein->lock, flags);
-     if ( !__test_and_clear_bit(vgein_id, &vgein->bmp) )
-         ASSERT_UNREACHABLE();
-+    ASSERT(vgein->owners[vgein_id] == v);
-+    vgein->owners[vgein_id] = NULL;
-     spin_unlock_irqrestore(&vgein->lock, flags);
- 
- #ifdef VGEIN_DEBUG
-@@ -168,3 +190,25 @@ void vgein_release(struct vcpu *v, unsigned int vgein_id, unsigned int cpu)
-             __func__, v, vgein_id, cpu, vgein->bmp);
- #endif
- }
-+
-+void hgei_interrupt(void)
-+{
-+    unsigned long hgei_mask, flags;
-+    struct vgein_ctrl *vgein = &this_cpu(vgein);
-+
-+    hgei_mask = csr_read(CSR_HGEIP);
-+    hgei_mask &= csr_read(CSR_HGEIE);
-+
-+    /* Stop observing the files which raised the SGEI. */
-+    csr_clear(CSR_HGEIE, hgei_mask);
-+
-+    spin_lock_irqsave(&vgein->lock, flags);
-+
-+    for_each_set_bit ( guest_file_id, hgei_mask )
-+    {
-+        if ( vgein->owners[guest_file_id] )
-+            vcpu_kick(vgein->owners[guest_file_id]);
-+    }
-+
-+    spin_unlock_irqrestore(&vgein->lock, flags);
-+}
 diff --git a/xen/arch/riscv/imsic.c b/xen/arch/riscv/imsic.c
-index 0b27a63b39c3..b77a306e3b0b 100644
+index 56c31533eab6..02e8773175ab 100644
 --- a/xen/arch/riscv/imsic.c
 +++ b/xen/arch/riscv/imsic.c
-@@ -20,6 +20,7 @@
- #include <xen/init.h>
- #include <xen/libfdt/libfdt.h>
- #include <xen/macros.h>
-+#include <xen/rwlock.h>
- #include <xen/sched.h>
- #include <xen/smp.h>
- #include <xen/spinlock.h>
-@@ -428,6 +429,49 @@ static int __init imsic_parse_node(const struct dt_device_node *node,
-     return 0;
+@@ -591,7 +591,9 @@ int cf_check vcpu_imsic_init(struct vcpu *v)
+ 
+ /*
+  * Arguments of the imsic_vsfile_local_*() helpers, which work on a guest
+- * interrupt file of the pCPU they run on.
++ * interrupt file of the pCPU they run on. Those run on another pCPU go
++ * through imsic_call_on_cpu(), which passes a single pointer, hence the
++ * arguments are bundled.
+  */
+ struct imsic_vsfile_data {
+     /* Guest interrupt file to work on, i.e. the hstatus.VGEIN selecting it. */
+@@ -631,6 +633,33 @@ static void imsic_vsfile_restore(const struct imsic_vsfile_ctx *ctx)
+     csr_write(CSR_VSISELECT, ctx->vsiselect);
  }
  
-+void cf_check imsic_ctxt_switch_from(struct vcpu *p)
++/*
++ * Execute func() on the pCPU which owns the IMSIC interrupt file func() is
++ * going to work with.
++ *
++ * An IMSIC VS-file is reachable only through hstatus.VGEIN of the hart the
++ * file belongs to, and a guest interrupt file index is meaningless on any
++ * other hart, so such work always has to be done by that very hart.
++ *
++ * The local case runs with IRQs disabled to provide func() with the same
++ * environment it is given when it is called from the function call IPI
++ * handler.
++ */
++static void imsic_call_on_cpu(unsigned int cpu, void (*func)(void *),
++                              struct imsic_vsfile_data *data)
 +{
-+    unsigned int guest_file_id = vcpu_guest_file_id(p);
++    if ( cpu == smp_processor_id() )
++    {
++        unsigned long flags;
 +
-+    /*
-+     * A vCPU using the s/w IMSIC VS-file (guest_file_id == 0) has no h/w
-+     * VS-file bound to a physical CPU, so there is nothing to observe.
-+     */
-+    if ( !guest_file_id )
-+        return;
-+
-+    /*
-+     * Start to observe the VS-file from HS-mode. HGEIP reports a
-+     * pending-and-enabled interrupt of the VS-file whether the vCPU runs or
-+     * not, but once it is switched out hstatus.VGEIN no longer selects the
-+     * file, so the interrupt isn't delivered to VS-mode. Setting the file's
-+     * bit in HGEIE turns it into an SGEI instead, which lets Xen wake the
-+     * vCPU up.
-+     *
-+     * An MSI is recorded in the VS-file's eip[] array until the guest claims
-+     * it, and HGEIP isn't latched but reflects whether the file currently
-+     * has a pending-and-enabled interrupt. Hence an interrupt which arrived
-+     * before this point raises an SGEI as soon as the bit is set in HGEIE;
-+     * nothing is lost in between.
-+     */
-+    csr_set(CSR_HGEIE, BIT(guest_file_id, UL));
-+}
-+
-+void cf_check imsic_ctxt_switch_to(struct vcpu *n)
-+{
-+    unsigned int guest_file_id = vcpu_guest_file_id(n);
-+
-+    /* A s/w VS-file is never observed through HGEIP. */
-+    if ( !guest_file_id )
-+        return;
-+
-+    /*
-+     * The vCPU is about to run, so hstatus.VGEIN delivers the VS-file's
-+     * interrupts to it directly and there is nothing left for Xen to observe.
-+     */
-+    csr_clear(CSR_HGEIE, BIT(guest_file_id, UL));
++        local_irq_save(flags);
++        func(data);
++        local_irq_restore(flags);
++    }
++    else
++        on_selected_cpus(cpumask_of(cpu), func, data, 1);
 +}
 +
  /*
-  * Map the physical IMSIC guest interrupt file (G-file) assigned to vCPU
-  * into the domain's stage-2 guest-physical address space.
-diff --git a/xen/arch/riscv/include/asm/aia.h b/xen/arch/riscv/include/asm/aia.h
-index 8e4eb2f6b14e..6a05bdd8c236 100644
---- a/xen/arch/riscv/include/asm/aia.h
-+++ b/xen/arch/riscv/include/asm/aia.h
-@@ -12,4 +12,6 @@ void aia_init(void);
- unsigned int vgein_assign(struct vcpu *v);
- void vgein_release(struct vcpu *v, unsigned int vgein_id, unsigned int cpu);
+  * Ensure that all the MSIs the APLIC has already generated for the hart this
+  * runs on have really reached the hart's IMSIC.
+@@ -643,7 +672,7 @@ static void imsic_vsfile_restore(const struct imsic_vsfile_ctx *ctx)
+  * other hart, it has to be executed by the pCPU owning the interrupt file the
+  * MSIs were being sent to.
+  */
+-static void __maybe_unused imsic_aplic_sync(void *unused)
++static void cf_check imsic_aplic_sync(void *unused)
+ {
+     imsic_local_eix_update(imsic_sync_id(&imsic_cfg), 1, true, false);
  
-+void hgei_interrupt(void);
+@@ -1125,7 +1154,8 @@ void imsic_vsfile_attach(struct vcpu *v)
+  * imsic_migrate_vcpu(). A vCPU without a h/w file has none to move.
+  *
+  * No lock is needed: vsfile_cpu of a running vCPU is changed only by the vCPU
+- * itself, when it acquires a file in imsic_vsfile_attach().
++ * itself, when it acquires a file in imsic_vsfile_attach() or
++ * imsic_migrate_vcpu().
+  *
+  * TODO: a s/w file, once supported, has to be moved too.
+  */
+@@ -1138,20 +1168,89 @@ static bool imsic_vsfile_needs_move(const struct vcpu *curr)
+     return imsic_is_hw_vsfile(cpu) && cpu != smp_processor_id();
+ }
+ 
++/*
++ * Move the h/w guest interrupt file of @v to the pCPU @v runs on, following
++ * "Migrating a virtual hart to a different guest interrupt file" in the AIA
++ * spec. Only called by imsic_migrate_vcpu(), see the requirements there.
++ */
++static void imsic_vsfile_move(struct vcpu *v)
++{
++    struct imsic_vsfile_data vsfile_data = {
++        .nr_eix = imsic_cfg.nr_eix,
++    };
++    struct vimsic_state *imsic_state = v->arch.vimsic_state;
++    unsigned long flags;
++    unsigned int old_vsfile_id;
++    unsigned int old_vsfile_cpu;
 +
- #endif /* RISCV_AIA_H */
-diff --git a/xen/arch/riscv/include/asm/imsic.h b/xen/arch/riscv/include/asm/imsic.h
-index c1d83b045895..08d56e590f88 100644
---- a/xen/arch/riscv/include/asm/imsic.h
-+++ b/xen/arch/riscv/include/asm/imsic.h
-@@ -115,6 +115,9 @@ unsigned int vcpu_guest_file_id(const struct vcpu *v);
- 
- int vimsic_make_domu_dt_node(struct kernel_info *kinfo, unsigned int *phandle);
- 
-+void cf_check imsic_ctxt_switch_from(struct vcpu *p);
-+void cf_check imsic_ctxt_switch_to(struct vcpu *n);
++    ASSERT(local_irq_is_enabled());
++    ASSERT(imsic_vsfile_needs_move(v));
 +
- int imsic_map_guest_file(struct vcpu *v, unsigned int vsfile_id);
- 
- void imsic_vsfile_attach(struct vcpu *v);
-diff --git a/xen/arch/riscv/traps.c b/xen/arch/riscv/traps.c
-index 26467182de5f..3123e32adf8f 100644
---- a/xen/arch/riscv/traps.c
-+++ b/xen/arch/riscv/traps.c
-@@ -12,6 +12,7 @@
- #include <xen/sched.h>
- #include <xen/softirq.h>
- 
-+#include <asm/aia.h>
- #include <asm/cpufeature.h>
- #include <asm/emulate.h>
- #include <asm/extable.h>
-@@ -274,6 +275,10 @@ void do_trap(struct cpu_user_regs *cpu_regs)
-                 timer_interrupt();
-                 break;
- 
-+            case IRQ_S_GEXT:
-+                hgei_interrupt();
-+                break;
++    read_lock_irqsave(&imsic_state->vsfile_lock, flags);
++    old_vsfile_id = imsic_state->guest_file_id;
++    old_vsfile_cpu = imsic_state->vsfile_cpu;
++    read_unlock_irqrestore(&imsic_state->vsfile_lock, flags);
 +
-             default:
-                 intr_handled = false;
-                 break;
-diff --git a/xen/arch/riscv/vaplic.c b/xen/arch/riscv/vaplic.c
-index 912c8ac4c763..e55c49480f47 100644
---- a/xen/arch/riscv/vaplic.c
-+++ b/xen/arch/riscv/vaplic.c
-@@ -678,6 +678,12 @@ static const struct mmio_handler_ops vaplic_mmio_ops = {
- static const struct vintc_ops vintc_ops = {
-     .vcpu_init = vcpu_imsic_init,
-     .vcpu_deinit = vcpu_imsic_deinit,
 +    /*
-+     * MSI delivery is the only supported mode, so the vAPLIC state to save
-+     * and restore is always the IMSIC one.
++     * At this point, all interrupt producers are still using the old IMSIC
++     * VS-file. Allocate and clear the new one before redirecting anything
++     * to it.
 +     */
-+    .ctxt_switch_from = imsic_ctxt_switch_from,
-+    .ctxt_switch_to = imsic_ctxt_switch_to,
- };
++
++    /* Zero-out, map and start to use the new IMSIC VS-file */
++    vsfile_data.hgei = imsic_vsfile_acquire(v);
++    if ( !vsfile_data.hgei )
++    {
++        imsic_vsfile_set_vgein(v, 0);
++        return;
++    }
++
++    /*
++     * If any interrupts at an APLIC are forwarded by MSIs to the old interrupt
++     * file, reconfigure the APLIC to send them to the new interrupt file.
++     */
++    vaplic_reconfigure_target(v);
++
++    /*
++     * Synchronizing interactions between a hart and the APLIC.
++     *
++     * The MSIs to be flushed are the ones still on their way to the old
++     * interrupt file, so the barrier has to be done by the pCPU which owns
++     * that file.
++     */
++    imsic_call_on_cpu(old_vsfile_cpu, imsic_aplic_sync, NULL);
++
++    /*
++     * At this point, all interrupt producers have been moved
++     * to the new IMSIC VS-file.
++     */
++
++    BUG_ON("unimplemented");
++}
++
+ /*
+  * Make the h/w guest interrupt file of @curr belong to the pCPU @curr runs on.
+  *
+- * Has to be called by @curr itself (see the ASSERT() below), right before it
+- * enters the guest. The scheduler moves a vCPU to another pCPU only while
+- * the vCPU is descheduled. While @curr is current, it can neither run
+- * elsewhere nor be moved, which makes it the right moment to move its file.
++ * Has to be called by @curr itself, right before it enters the guest, hence
++ * with IRQs disabled (see the ASSERT()s below). The scheduler moves a vCPU
++ * to another pCPU only while the vCPU is descheduled. While @curr is current,
++ * it can neither run elsewhere nor be moved, which makes it the right
++ * moment to move its file.
+  */
+ void imsic_migrate_vcpu(struct vcpu *curr)
+ {
+     ASSERT(curr == current);
++    ASSERT(!local_irq_is_enabled());
  
- int domain_vaplic_init(struct domain *d)
+     if ( !imsic_vsfile_needs_move(curr) )
+         return;
+ 
+-    BUG_ON("unimplemented");
++    /*
++     * The move maps the new file into the guest's G-stage, which takes the
++     * p2m lock, and sends IPIs to the pCPU owning the old file: both need
++     * IRQs enabled.
++     */
++    local_irq_enable();
++    imsic_vsfile_move(curr);
++    local_irq_disable();
+ }
 -- 
 2.56.1
 
