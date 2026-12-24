@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1D8606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:15:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EED606A320
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Om20vZGj
-Received: from list by lists.xenproject.org with outflank-mailman.1548300.1722688 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hil3VSe6
+Received: from list by lists.xenproject.org with outflank-mailman.1548296.1722672 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglSq-0005ZT-9e; Thu, 24 Dec 2026 16:14:48 +0000
+	id 1xglSl-0004hy-Tu; Thu, 24 Dec 2026 16:14:43 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1548300.1722688; Thu, 24 Dec 2026 16:14:47 +0000
+Received: by outflank-mailman (output) from mailman id 1548296.1722672; Thu, 24 Dec 2026 16:14:43 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglSo-0005UF-UC; Thu, 24 Dec 2026 16:14:46 +0000
-Received: by outflank-mailman (input) for mailman id 1548300;
- Thu, 24 Dec 2026 16:14:18 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xglSj-0004ZP-TQ; Thu, 24 Dec 2026 16:14:41 +0000
+Received: by outflank-mailman (input) for mailman id 1548296;
+ Thu, 24 Dec 2026 16:14:16 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xglSL-0007iH-88
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:14:17 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xglSJ-0007O3-FP
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:14:15 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xglSK-00EDuG-KC
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:14:16 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xglSI-00AOIO-M9
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:14:14 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44c9-8faa-0a2a0a5109dd-0a2a4506b24a-16
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:16 +0100
-Received: from [209.85.208.43] (helo=mail-ed1-f43.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2d44ca-2eae-0a2a0a5409dd-0a2a4504aafe-18
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:14 +0100
+Received: from [209.85.218.42] (helo=mail-ej1-f42.google.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44d8-3eaf-0a2a45060019-d155d02bd19c-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:16 +0100
-Received: by mail-ed1-f43.google.com with SMTP id
- 4fb4d7f45d1cf-6cf0c1da5adso3411030a12.3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:14:16 -0800 (PST)
+ id 6b2d44d6-b57f-0a2a45040019-d155da2ad893-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:14 +0100
+Received: by mail-ej1-f42.google.com with SMTP id
+ a640c23a62f3a-c59b602888cso457673966b.2
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:14:14 -0800 (PST)
 Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.14.15
+ a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.14.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 08:14:15 -0800 (PST)
+ Thu, 24 Dec 2026 08:14:13 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,43 +52,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798128856; x=1798733656; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798128854; x=1798733654; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/nCCBdpmryd+0bDCJ+SRn0D3J64p0EteVZKkETqSiok=;
-        b=Om20vZGjY+hKHYx2zCK5IcXhJQAG2XtZHgEaFK3iv8+UK5W6eW/r+8xeTnfPxKQPeW
-         ntZT75p6KfFNatpEYwezpJQO0xGASDMPDys13yYBZu/Dw8hZOdzNK7U6XGgplpeUO31w
-         vZRBrp2ghwuda+R+5O9zS2xgADsgvyllDHwBgofkXRHmFOVPwkQC0Qk/2/6HTqwYDlCN
-         BLCVifff+YuLIL79AtkTxcmQelAhPEupIw5S8nACiEYJJ08n4rK4LjT78AzH034cZQ2/
-         W44X9VcKW/cgCXVDnTAWXhFwfzNax1vBEyE5RgpwctfzvtJaMDTOXX0BuW2A8JbmNCMx
-         Durg==
+        bh=sW/RbKUMz3Nd6qxB5wsUtCvk2XQXbO2PWU22wHeL5sc=;
+        b=hil3VSe63hOyLcuWeI7DDtC/rT+caiwYPy/OermzWNm6JaKRnjkk1/MOXvLaerFVR2
+         XU1JHM+XomPsmHMS1MfOHBByPTMWwELIQsjTsfe1tZizCtsaRmEWSae3swdfBxLEwrpO
+         Tn2J6RG4wF7DgLn0hq/pgE0QlIjOJ7RSZ3Ypx5dBK2ypTd8jKBuPOkmlpnHlxX0QYdRM
+         tcDwPvSoQON388nAXGadVCpQHW5wwcNtnafu+rl883q9qY+XbedohxpXtctxsKL+oOPQ
+         KnrZh9yMZeHXTe1RzzdqxZtYcAbSR8vbC72W02oL36HP4XEcj5c+YPpEivBrPcGhYwWM
+         KXSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798128856; x=1798733656;
+        d=1e100.net; s=20260707; t=1798128854; x=1798733654;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/nCCBdpmryd+0bDCJ+SRn0D3J64p0EteVZKkETqSiok=;
-        b=kjP5QXHB1AjwhTP670cB49w9U5GQ7A1Ip0//16QrAzQndU0XMkOhcm5s0nY5qlVT/U
-         C2YWSV+YtrpJMsfs3LQW0OmZoSN7kuK9dvqXWPhw6CWlYJXLxb+kR6wfkErcBlfKm5lR
-         40h+iKo7Gp94Za+5+NlgPbvwFwWjxwmMYgWow8F1heFgNHfaJALH6PLWvzcc7tptPSvV
-         dgMqjGpWsOMb/wSzAHrKPQ72/SIVjVTzbDv1wqwpUEqb26myRFHX9t66FfUxL46JpiDh
-         O2HT5lqjePb/ni+gtWPrk5S6uxMky5gbvaxTj423on0ScEyv7qz5B+pLPb4sjTqusLn9
-         RTNw==
-X-Gm-Message-State: AB4q+uGfkJQGNzl4LBJZfFuq0Xn1WS+G+836jlJlLYCgLODWZ6JJMmde
-	fq8nPjG26HqznvA/K5z/Ymi+rFRxwI7aiqjt9lxZdZ+ahSOt2ZXomfc1itHBVQ==
-X-Gm-Gg: AZFdTZf0acTV269FqUiCqeHNTccqholieVxO6CHuj2YNwdd1hbxSGYHSFxWTjqkIdUf
-	WSoYsCd+J9A2nvUNa+++1IV+DhX2E3QcNZFAiRj7AufPiHHWC3Is3TyaRO8Ou8U83NN2CErlkk2
-	X7c2fSbisFTgFA4WkJP8L9sEG6NhQmYZvM81Xt/8po98Bcpu7m91JsUJy3TfLDmsgN/l2h18X2g
-	Ph2fGw2a30znAp9cQD1NS5VzFZ1RebxZU3P9TZrCd3FB7j7C9bpUUagTzf7dQ9t5DbQl3BWZpK8
-	DhM73tQ9BfcF1xdN7L5S4lRl+8ZjOyROntz6ahpT9LjP82pKH43R1OhMGAwZvlPY0YkXNimyCjb
-	V908dCknZa3gQ6z8oZ5wl7J4sY9fzqPnFsYU9WXQa0tkIIRSi/hakdzhC4p1BFILe9J/XtzTsnT
-	Fj70cqiSB69vvXEAshV4X5l4EfebRJcqr4ArD8F2ml0RLPNRG/gv8r09B2BD729X75WS63PEfao
-	c0lMVY9jKWlZ70s8s5/tlSSw+5lbmVfQrD2PDhUa/aAUiPB500ii5t87KMKx4PP0HxrhKaZfpKU
-	1FIcjv9yKMSL4APFl7SLvM9JTYpHT89KI+rnISydJ3lr7iKK0TUQhGKtacyGdjgIopQaeLFaOlX
-	aLrIcsVkUWtsrIkOtBxsn7dpcFkbaGsKlOPs=
-X-Received: by 2002:a17:907:3da3:b0:c52:750d:881c with SMTP id a640c23a62f3a-c59ea945d0dmr572484566b.42.1798128855833;
-        Thu, 24 Dec 2026 08:14:15 -0800 (PST)
+        bh=sW/RbKUMz3Nd6qxB5wsUtCvk2XQXbO2PWU22wHeL5sc=;
+        b=2RnMhADagy3kP816cnlvwTMtprlj+0roywBjky6qA7uEz3rY8L/nSK2HtdhTGqZKcz
+         SxjvXhhVcHFb+XcZ3gNPCAXRx/9TQQbm5GIkvlqe6xLRmHyAP+ohVUBYAJrcpA5II+OA
+         4gGSUklX1Xz4OsjleqYnjS+mlz81iBEZGhZsKTYzXdGrkX2Z4y+BBA1rPB86vFLUVISY
+         ZgO2ZdnRmndJhP1mVFhYTo7QKSEzSmW39EPzcBcc9gT9ZQLqrDFpQpR7ansMxjka0A/I
+         TKctJ+wZBzI0sWZjsEjuo8AMVgbmUJ7eVOyayM5+E58Wr+as8ZbJNJVojWScF6rQbdKd
+         9uaw==
+X-Gm-Message-State: AB4q+uEFSNtuXbTsxA1jGJ2awmLRIjjaLlpd702wkq01ISaLLHxaXqKR
+	Ug/3pmeIrVD3krLKWG4YFiWK9Qzrk7WXe7gCGK1yDeMAR6E+yB63lEet1N5ndw==
+X-Gm-Gg: AZFdTZce4C8CN97HAhwHLGhE3DgbAJ9XUwdwcPqvQg5miKZwHV77l6lEupIINYNhuu+
+	iYw322RkSXqnp7UNCYzFV34CWXP3jGTFHJ10f20M7AB4eDahUwcqRRizA34TR7kQcaB1YHDSlY9
+	deXNnHiEUcUz9m+XI0EUM7skjOqcdGjkj3AmMc3ZgqQLwqugIDIKN2k0E67cZupHZ+g1A1pbHca
+	MLR0etyF1WgarPaC6Gu7qq+8vDbHPvLNKMRvplPRvaOxMmIU0y0/cpnP777mENFkSWETrzkqmrG
+	hp3NbVTOIyyr/YpD4tNEpP3af7BLDLLTX/ZxS0yeOFG2mbxpuKH5TMDCP0R5okkarT37eJ1DYxq
+	fZspmE12CQIn0RPNnYSJ7xy/oXnyS0plgwoqtiBgicVf0SXcBOUN6Sbg46ZdHVn76+47p5jsmnz
+	47sxtGKWzLwEFYv2gNBorSkgvmva3ZeheopCFLSQ4awowuHsd6GQ36IMrvfCYSnv+rDZMtC+/Li
+	Aw+k145Clg6JshApOvR2UNcZ2QZAavTT9sDUv9x2LaYJOicf08tabz4OTxGKeoHi8c5LG5tbGwu
+	SZBM5H28hN/YV+Ph+nLSZZrArOx9DA8nsTPVOJtC7Ef3dX/bk1YfdLEHhpxqTyIJiToxEx7SOiO
+	YXElzCjs0H87Xmg==
+X-Received: by 2002:a17:907:3f17:b0:c56:beaf:13d7 with SMTP id a640c23a62f3a-c59ea8254c2mr606201066b.29.1798128853784;
+        Thu, 24 Dec 2026 08:14:13 -0800 (PST)
 From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
@@ -102,18 +102,18 @@ Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
 	Julien Grall <julien@xen.org>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
 	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH v5 38/39] xen/riscv: emulate the pending bits and MSIs of virtual vAPLIC sources
-Date: Thu, 24 Dec 2026 17:13:12 +0100
-Message-ID: <506ff89516c243449348bdf831ba1d90c2f4170f.1798106449.git.oleksii.kurochko@gmail.com>
+Subject: [PATCH v5 36/39] xen/riscv: emulate vAPLIC sourcecfg[], setie[] and domaincfg.IE
+Date: Thu, 24 Dec 2026 17:13:10 +0100
+Message-ID: <3e1e3ec3982558a1cd4cd4dfa396f2f94dd8c0ef.1798106449.git.oleksii.kurochko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-16d1c6/1798128856-84F46099-B2E03898/0/0
+X-purgate-ID: tlsNG-ebf023/1798128854-C3CC7B50-5162F8B4/0/0
 X-purgate-type: clean
-X-purgate-size: 19823
+X-purgate-size: 29591
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -122,28 +122,50 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A virtual source, one which is reserved for a domain but which no h/w
-IRQ is routed to, is the interrupt line of a device emulated by Xen. It
-has nothing in the physical APLIC, so vAPLIC has to keep the state of
-its registers and send its MSIs itself. Its sourcecfg[], enable bit and
-target[] are emulated already, but its pending bit has so far read as
-zero and ignored writes, and nothing has sent its MSIs.
+So far, vAPLIC has kept no state of an interrupt source but its
+target[]. The guest's domaincfg.IE could be set, but not cleared, as
+nothing could honour IE = 0: the h/w forwards the MSIs of a h/w source
+straight to the guest's interrupt file, whatever the guest's IE is.
 
-So, following the AIA spec for MSI delivery mode, keep the pending bits
-of the virtual sources in a new regs.ip[], and the level of their lines,
-on which their rectified input values depend, in a new
-vaplic_source.level, and send their MSIs from a new
-vaplic_forward_msis(). The pending bits of the h/w sources aren't
-copied, as the h/w changes them by itself.
+So keep the guest's view of sourcecfg[] and of the enable bits of both
+kinds of source, following the AIA spec for MSI delivery mode. Reads of
+them no longer access the h/w: the guest's view of sourcecfg[] starts
+inactive, as does the h/w register of a h/w source, which
+intc_route_irq_to_guest() leaves inactive, and every write which may
+change a h/w register keeps the guest's view in step with it.
 
-Nothing changes vaplic_source.level yet: that is left as a TODO for the
-emulators of devices with an interrupt line.
+With the enable bits kept in regs.ie[], the guest's domaincfg.IE can be
+honoured for the h/w sources. The h/w domaincfg.IE can't be used for
+that, as it is shared with the sources of Xen and of other domains, so
+while the guest's IE is 0, the h/w enable bits of its h/w sources are
+kept clear, and they are restored from regs.ie[] once IE is set again.
+What becomes pending meanwhile stays pending in the h/w, which forwards
+it once the enable bit is restored. At its reset value of 0, IE needs
+those bits to be clear, and they are, as a h/w source starts inactive.
+So let a write clear IE.
+
+The pending bits and target[] of a virtual source aren't emulated here,
+and neither is sending its MSIs: what they need from the registers
+emulated here is left as TODOs.
+
+Factor vaplic_bitmap_word() out of generate_auth_mask(), renamed to
+vaplic_hw_sources(), to get the word of the virtual sources as well.
 
 Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 ---
 Changes in v5:
  - Follow the shorter wording of the comment above vaplic_is_hw_source()
    in "xen/riscv: implement virtual APLIC MMIO emulation".
+ - Don't reword the comment above regoffset_to_word_idx() any more:
+   "xen/riscv: implement virtual APLIC MMIO emulation" no longer refers
+   to the hw_irqs bitmap there.
+ - Rewrite the h/w target[] register of a h/w source in
+   vaplic_sourcecfg_write() when the source is activated, in place of
+   vaplic_hw_sourcecfg_write(), which "xen/riscv: implement virtual APLIC
+   MMIO emulation" now adds for the write of sourcecfg[] it passes
+   through to the h/w.
+ - IRQS_PER_WORD and vaplic_nr_words() are now introduced by "xen/riscv:
+   implement virtual APLIC MMIO emulation".
  - Use setclr_word_idx(), now introduced by "xen/riscv: implement
    virtual APLIC MMIO emulation".
 ---
@@ -151,361 +173,433 @@ Changes in v4:
  - New patch.
 ---
 ---
- xen/arch/riscv/include/asm/vaplic.h |  16 ++
- xen/arch/riscv/vaplic.c             | 314 +++++++++++++++++++++++-----
- 2 files changed, 273 insertions(+), 57 deletions(-)
+ xen/arch/riscv/include/asm/vaplic.h |  28 +-
+ xen/arch/riscv/vaplic.c             | 490 +++++++++++++++++++++-------
+ 2 files changed, 406 insertions(+), 112 deletions(-)
 
 diff --git a/xen/arch/riscv/include/asm/vaplic.h b/xen/arch/riscv/include/asm/vaplic.h
-index e2e4611f69c2..f2c768e84b11 100644
+index 360ad3021751..e2e4611f69c2 100644
 --- a/xen/arch/riscv/include/asm/vaplic.h
 +++ b/xen/arch/riscv/include/asm/vaplic.h
-@@ -39,6 +39,15 @@ struct vaplic_source {
-      *    guest changes.
-      */
-     uint32_t sourcecfg;
+@@ -23,11 +23,22 @@ struct vcpu;
+ 
+ /* State of one vAPLIC interrupt source. */
+ struct vaplic_source {
+-    /* Protects target together with the h/w target register of the source. */
++    /*
++     * Protects target and sourcecfg, together with the corresponding h/w
++     * registers of a h/w source.
++     */
+     spinlock_t lock;
+ 
+     /* Guest's view of the APLIC target register. */
+     uint32_t target;
 +
 +    /*
-+     * Level of the line of a virtual source, protected by vaplic->lock.
-+     *
-+     * TODO: nothing drives it yet. The emulator of a device with an interrupt
-+     * line will have to, and to call vaplic_forward_msis() for a source a
-+     * change of the level makes pending.
++     * sourcecfg register as the guest sees it:
++     *  - for a virtual source, this is the only place it is kept;
++     *  - for a h/w source, it is a copy of the h/w register, which only the
++     *    guest changes.
 +     */
-+    bool level;
++    uint32_t sourcecfg;
  };
  
  struct vaplic_regs {
-@@ -56,6 +65,13 @@ struct vaplic_regs {
-      */
-     uint32_t *ie;
+@@ -36,6 +47,15 @@ struct vaplic_regs {
+     /* Register to generate an extempore MSI. */
+     uint32_t genmsi;
  
 +    /*
-+     * Interrupt-pending bits of the virtual sources, a word per 32 sources.
-+     * Those of the h/w sources change in the h/w by themselves, so they are
-+     * read from the h/w instead.
++     * Interrupt-enable bits as the guest sees them, a word per 32 sources:
++     *  - for a virtual source, this is the only place its bit is kept;
++     *  - for a h/w source, it is a copy of the h/w bit, which only the guest
++     *    changes. While domaincfg.IE is 0, the h/w bit is kept clear and the
++     *    guest's view is kept here only.
 +     */
-+    uint32_t *ip;
++    uint32_t *ie;
 +
      /*
       * Indexed by source number. The array holds d->arch.vintc->nr_virqs
       * elements; sources[0] is unused as APLIC interrupt sources start from 1.
+@@ -47,7 +67,11 @@ struct vaplic {
+     struct vintc vintc;
+     struct vaplic_regs regs;
+ 
+-    /* Protects access to the vAPLIC registers. */
++    /*
++     * Protects access to the vAPLIC registers. A vaplic_source.lock, where
++     * needed too, is taken first, to avoid an ABBA deadlock (see
++     * vaplic_sourcecfg_write()).
++     */
+     spinlock_t lock;
+ 
+     paddr_t regs_start;
 diff --git a/xen/arch/riscv/vaplic.c b/xen/arch/riscv/vaplic.c
-index 4065f6a324b0..e9986cd95537 100644
+index 9bff3a942bc9..e48bc910ffb8 100644
 --- a/xen/arch/riscv/vaplic.c
 +++ b/xen/arch/riscv/vaplic.c
-@@ -31,17 +31,14 @@ unsigned int __ro_after_init guest_aplic_num_sources;
+@@ -31,8 +31,17 @@ unsigned int __ro_after_init guest_aplic_num_sources;
  
  /*
   * Only sources with a h/w IRQ routed to the domain (see vintc.hw_irqs) are
-- * backed by the h/w. Of the registers of virtual sources, only sourcecfg[],
-- * target[] and the enable bits are emulated yet: the others read as zero and
-- * ignore writes, like those of sources not assigned to the domain.
-+ * backed by the h/w. All the registers of virtual sources are emulated.
-  *
-  * A write passed through to the h/w can thus affect only the h/w sources of
-- * the domain: a write to setip[], clrip[], setie[] or clrie[] is masked
-+ * the domain: a write to setip[], in_clrip[], setie[] or clrie[] is masked
-  * with them, which leaves the bits of the other sources at 0, i.e. untouched,
-- * and {set,clr}ipnum, setipnum_le and sourcecfg[] name a source checked to
-- * be one of them. route_irq_to_guest() never assigns a source to more than
-- * one domain, or to both a domain and Xen, and as virq == pirq, no
-- * translation is needed either.
-+ * and sourcecfg[] names a source checked to be one of them.
-+ * route_irq_to_guest() never assigns a source to more than one domain, or to
-+ * both a domain and Xen, and as virq == pirq, no translation is needed either.
+- * backed by the h/w. Virtual sources aren't emulated yet: they read as zero
+- * and ignore writes, like sources not assigned to the domain.
++ * backed by the h/w. Of the registers of virtual sources, only sourcecfg[]
++ * and the enable bits are emulated yet: the others read as zero and ignore
++ * writes, like those of sources not assigned to the domain.
++ *
++ * A write passed through to the h/w can thus affect only the h/w sources of
++ * the domain: a write to setip[], clrip[], setie[] or clrie[] is masked
++ * with them, which leaves the bits of the other sources at 0, i.e. untouched,
++ * and {set,clr}ipnum, setipnum_le and sourcecfg[] name a source checked to
++ * be one of them. route_irq_to_guest() never assigns a source to more than
++ * one domain, or to both a domain and Xen, and as virq == pirq, no
++ * translation is needed either.
   */
  static bool vaplic_is_hw_source(const struct domain *d, unsigned int irqn)
  {
-@@ -114,6 +111,37 @@ static bool vaplic_source_is_active(const struct domain *d, unsigned int irqn)
-            APLIC_SOURCECFG_SM_INACTIVE;
+@@ -43,6 +52,16 @@ static bool vaplic_is_hw_source(const struct domain *d, unsigned int irqn)
+                     vintc->hw_irqs);
  }
  
-+/* Whether virtual source @src is level-sensitive. */
-+static bool vaplic_is_level(const struct vaplic_source *src)
++/* Whether source @irqn is assigned to @d, be it a h/w or a virtual one. */
++static bool vaplic_is_assigned(const struct domain *d, unsigned int irqn)
 +{
-+    unsigned int sm = MASK_EXTR(src->sourcecfg, APLIC_SOURCECFG_SM);
++    const struct vintc *vintc = d->arch.vintc;
 +
-+    return (sm == APLIC_SOURCECFG_SM_LEVEL_HIGH) ||
-+           (sm == APLIC_SOURCECFG_SM_LEVEL_LOW);
-+}
-+
-+/*
-+ * The rectified input value of virtual source @src: the level of its line,
-+ * inverted for an Edge0 or Level0 source, and zero for an inactive or
-+ * Detached one.
-+ */
-+static bool vaplic_rectified_input(const struct vaplic_source *src)
-+{
-+    switch ( MASK_EXTR(src->sourcecfg, APLIC_SOURCECFG_SM) )
-+    {
-+    case APLIC_SOURCECFG_SM_EDGE_RISE:
-+    case APLIC_SOURCECFG_SM_LEVEL_HIGH:
-+        return src->level;
-+
-+    case APLIC_SOURCECFG_SM_EDGE_FALL:
-+    case APLIC_SOURCECFG_SM_LEVEL_LOW:
-+        return !src->level;
-+
-+    default:
-+        return false;
-+    }
++    return (irqn < vintc->nr_virqs) &&
++           test_bit(array_index_nospec(irqn, vintc->nr_virqs),
++                    vintc->used_irqs);
 +}
 +
  /*
-  * Emulate a read of the shadowed target[@irqn], as the h/w register holds
-  * Xen's translated value and the guest shouldn't read it.
-@@ -451,36 +479,102 @@ static void vaplic_sourcecfg_write(const struct domain *d, unsigned int irqn,
-         value = APLIC_SOURCECFG_SM_INACTIVE;
- 
-     /*
--     * The enable bit of an inactive source is read-only zero, and stays zero
--     * when the source becomes active again, so making the source inactive
--     * clears it: the h/w does so for a h/w source, and the guest's view has
--     * to follow. vaplic->lock keeps a concurrent write to an enable register
--     * from setting the bit meanwhile: such a write sees either the source
--     * still active, and then its bit is cleared here afterwards, or the
--     * source inactive, and then it doesn't set the bit. IRQs are already off
--     * under src->lock.
-+     * vaplic->lock keeps a concurrent write to an enable or pending register
-+     * from setting a bit of the source while it is made inactive: such a
-+     * write sees either the source still active, and then its bit is cleared
-+     * below afterwards, or the source inactive, and then it doesn't set the
-+     * bit. IRQs are already off under src->lock.
-      */
-     spin_lock(&vaplic->lock);
- 
-     write_atomic(&src->sourcecfg, value);
- 
-+    /*
-+     * According to the AIA spec:
-+     *   Whenever interrupt source i is inactive in an interrupt domain, the
-+     *   corresponding interrupt-pending and interrupt-enable bits within the
-+     *   domain are read-only zeros, [...]. If source i is changed from
-+     *   inactive to an active mode, the interrupt source's pending and
-+     *   enable bits remain zeros, unless set automatically [...].
-+     *
-+     * So making the source inactive clears them. For a h/w source, the h/w
-+     * clears its own bits and regs.ie[] follows; regs.ip[] holds none of
-+     * them.
-+     */
-     if ( !vaplic_source_is_active(d, irqn) )
-+    {
-         write_atomic(&vaplic->regs.ie[irqn / IRQS_PER_WORD],
-                      vaplic->regs.ie[irqn / IRQS_PER_WORD] &
-                      ~BIT(irqn % IRQS_PER_WORD, U));
-+        vaplic->regs.ip[irqn / IRQS_PER_WORD] &= ~BIT(irqn % IRQS_PER_WORD, U);
-+    }
-+    /*
-+     * The pending bit of a level-sensitive source is cleared whenever its
-+     * rectified input value is low, which the new source mode may make it.
-+     * The AIA spec permits a write to sourcecfg[] not to set the pending bit
-+     * when the value is high under the new source mode, so it is left alone
-+     * then. The h/w takes care of all that for a h/w source.
-+     */
-+    else if ( !vaplic_is_hw_source(d, irqn) && vaplic_is_level(src) &&
-+              !vaplic_rectified_input(src) )
-+        vaplic->regs.ip[irqn / IRQS_PER_WORD] &= ~BIT(irqn % IRQS_PER_WORD, U);
- 
-     spin_unlock(&vaplic->lock);
- 
-+    /* No MSI to send: the write can only clear the enable and pending bits. */
-+
-+    spin_unlock_irqrestore(&src->lock, flags);
-+}
-+
-+/*
-+ * Forward by MSI the pending and enabled virtual sources among @srcs, word
-+ * @word_idx in the setip[] layout.
-+ */
-+static void vaplic_forward_msis(const struct domain *d, unsigned int word_idx,
-+                                uint32_t srcs)
-+{
-+    struct vaplic *vaplic = to_vaplic(d);
-+    uint32_t ready;
-+
-+    ASSERT(spin_is_locked(&vaplic->lock));
-+
-     /*
--     * TODO: when the pending bit of a virtual source is emulated:
--     *  - making the source inactive has to clear it too;
--     *  - a write which leaves the source active may change its rectified
--     *    input value, which may set its pending bit (or, for a
--     *    level-sensitive source, clear it). If domaincfg.IE is 1, a source
--     *    which is then pending and enabled has to get its MSI sent.
-+     * According to the AIA spec:
-+     *   An MSI is sent for a specific source only when the source's
-+     *   corresponding pending and enable bits are both one and the IE field
-+     *   of register domaincfg is also one.
-      */
-+    if ( !(vaplic->regs.domaincfg & APLIC_DOMAINCFG_IE) )
-+        return;
- 
--    spin_unlock_irqrestore(&src->lock, flags);
-+    /* The h/w forwards the MSIs of the h/w sources by itself. */
-+    ready = srcs & vaplic_virtual_sources(d, word_idx) &
-+            vaplic->regs.ie[word_idx] & vaplic->regs.ip[word_idx];
-+
-+    for_each_set_bit ( bit, ready )
-+    {
-+        const struct vaplic_source *src =
-+            &vaplic->regs.sources[word_idx * IRQS_PER_WORD + bit];
-+        /*
-+         * src->lock can't be taken under vaplic->lock (see the lock order in
-+         * struct vaplic), so target is read without it, but only once, so
-+         * that the hart index and the EIID come from the same value. An MSI
-+         * racing with a write to target[] may reach the old target, which the
-+         * AIA spec allows an APLIC too.
-+         */
-+        uint32_t target = read_atomic(&src->target);
-+        const struct vcpu *v = vaplic_target_decode_vcpu(d, target);
-+
-+        if ( v )
-+            vcpu_imsic_inject(v, MASK_EXTR(target, APLIC_TARGET_EIID));
-+    }
-+
-+    /*
-+     * According to the AIA spec:
-+     *   If and when an MSI is sent, the source's interrupt pending bit is
-+     *   cleared.
-+     */
-+    vaplic->regs.ip[word_idx] &= ~ready;
+  * Convert a byte offset within a register group to a 32-bit index, either:
+  * - the index of a register in a SETIP/CLRIP/SETIE/CLRIE group, each one
+@@ -73,27 +92,26 @@ static inline unsigned int setclr_word_idx(unsigned int offset)
  }
  
- /* Emulate a read of setie[@word_idx]. */
-@@ -531,11 +625,8 @@ static void vaplic_setie_write(const struct domain *d, unsigned int word_idx,
-         aplic_hw_write_reg(offsetof(struct aplic_regs, setie[word_idx]),
-                            value & hw_srcs);
- 
--    /*
--     * TODO: when the pending bits of a virtual source are emulated, if
--     * domaincfg.IE is 1, a source this write has enabled which is pending
--     * has to get its MSI sent.
--     */
-+    /* A pending virtual source this write has enabled gets its MSI now. */
-+    vaplic_forward_msis(d, word_idx, value & ~hw_srcs);
- 
-     spin_unlock_irqrestore(&vaplic->lock, flags);
- }
-@@ -597,15 +688,20 @@ static void vaplic_domaincfg_write(const struct domain *d, uint32_t value)
-     spin_lock_irqsave(&vaplic->lock, flags);
- 
-     old = vaplic->regs.domaincfg;
-+
-+    /* vaplic_forward_msis() below has to see the new IE. */
-     vaplic->regs.domaincfg = domaincfg;
- 
--    /* Only a change of IE has anything to do with the h/w. */
-+    /* Only a change of IE needs more than storing the new value. */
-     if ( (old ^ domaincfg) & APLIC_DOMAINCFG_IE )
-     {
-         for ( i = 0; i < vaplic_nr_words(d); i++ )
-         {
-             uint32_t hw_srcs = vaplic_hw_sources(d, i);
- 
-+            /* The pending and enabled virtual sources get their MSIs now. */
-+            vaplic_forward_msis(d, i, ~0U);
-+
-             if ( !hw_srcs )
-                 continue;
- 
-@@ -618,11 +714,127 @@ static void vaplic_domaincfg_write(const struct domain *d, uint32_t value)
-         }
-     }
- 
-+    spin_unlock_irqrestore(&vaplic->lock, flags);
-+}
-+
-+/*
-+ * The bits of @srcs, virtual sources in setip[@word_idx], whose pending bits
-+ * a write to setip[] can set.
-+ */
-+static uint32_t vaplic_pendable_sources(const struct domain *d,
-+                                        unsigned int word_idx, uint32_t srcs)
-+{
+ /*
+- * vAPLIC keeps no shadow copy of sourcecfg[], and a guest's writes to it go
+- * straight to the h/w register, so it is the h/w register which tells whether
+- * a source is active.
++ * Whether source @irqn of @d is active, as the guest's view of its
++ * sourcecfg[] says. For a h/w source, that is what the h/w register reads.
+  */
+-static bool vaplic_source_is_active(unsigned int irqn)
++static bool vaplic_source_is_active(const struct domain *d, unsigned int irqn)
+ {
 +    const struct vaplic *vaplic = to_vaplic(d);
-+    uint32_t pendable = 0;
+     uint32_t sourcecfg;
+ 
+     ASSERT(irqn);
+ 
+-    sourcecfg = aplic_hw_read_reg(APLIC_SOURCECFG_BASE +
+-                                  (irqn - 1) * sizeof(uint32_t));
++    sourcecfg = read_atomic(&vaplic->regs.sources[irqn].sourcecfg);
+ 
+     /*
+-     * A source is inactive if it is delegated to a child domain (D = 1), in
+-     * which case the low bits hold the Child Index rather than SM, or if it
+-     * isn't delegated and SM is Inactive.
++     * vAPLIC is a leaf domain: a write with D set zeroes the register (see
++     * vaplic_sourcecfg_write()).
+      */
+-    return !(sourcecfg & APLIC_SOURCECFG_D) &&
+-           (MASK_EXTR(sourcecfg, APLIC_SOURCECFG_SM) !=
+-            APLIC_SOURCECFG_SM_INACTIVE);
++    ASSERT(!(sourcecfg & APLIC_SOURCECFG_D));
 +
-+    ASSERT(spin_is_locked(&vaplic->lock));
-+
-+    for_each_set_bit ( bit, srcs )
-+    {
-+        unsigned int irqn = word_idx * IRQS_PER_WORD + bit;
-+        const struct vaplic_source *src = &vaplic->regs.sources[irqn];
-+
-+        /*
-+         * The pending bit of an inactive source is read-only zero. For a
-+         * level-sensitive one in MSI delivery mode, according to the AIA spec:
-+         *   The pending bit may also be set by a relevant write to a setip or
-+         *   setipnum register when the rectified input value is high, but not
-+         *   when the rectified input value is low.
-+         */
-+        if ( vaplic_source_is_active(d, irqn) &&
-+             (!vaplic_is_level(src) || vaplic_rectified_input(src)) )
-+            pendable |= BIT(bit, U);
-+    }
-+
-+    return pendable;
++    return MASK_EXTR(sourcecfg, APLIC_SOURCECFG_SM) !=
++           APLIC_SOURCECFG_SM_INACTIVE;
+ }
+ 
+ /*
+@@ -121,7 +139,7 @@ static uint32_t vaplic_target_read(const struct domain *d, unsigned int irqn)
+     spin_lock_irqsave(&src->lock, flags);
+ 
+     /* target[i] is read-only zero while source i is inactive. */
+-    if ( vaplic_source_is_active(irqn) )
++    if ( vaplic_source_is_active(d, irqn) )
+         val = src->target;
+ 
+     spin_unlock_irqrestore(&src->lock, flags);
+@@ -193,7 +211,7 @@ static void vaplic_target_write(const struct domain *d, unsigned int irqn,
+     irqn = array_index_nospec(irqn, d->arch.vintc->nr_virqs);
+ 
+     /* target[i] is read-only zero while source i is inactive. */
+-    if ( !vaplic_source_is_active(irqn) )
++    if ( !vaplic_source_is_active(d, irqn) )
+         return;
+ 
+     target_vcpu = domain_vcpu(d, MASK_EXTR(value, APLIC_TARGET_HART_IDX));
+@@ -224,33 +242,6 @@ static void vaplic_target_write(const struct domain *d, unsigned int irqn,
+     spin_unlock_irqrestore(&src->lock, flags);
+ }
+ 
+-/* Write @value to the h/w sourcecfg[@irqn] of h/w source @irqn of @d. */
+-static void vaplic_hw_sourcecfg_write(const struct domain *d,
+-                                      unsigned int irqn, uint32_t value)
+-{
+-    struct vaplic *vaplic = to_vaplic(d);
+-    struct vaplic_source *src;
+-    unsigned long flags;
+-
+-    irqn = array_index_nospec(irqn, d->arch.vintc->nr_virqs);
+-    src = &vaplic->regs.sources[irqn];
+-
+-    /* Keeps a write to target[] from racing with the rewrite below. */
+-    spin_lock_irqsave(&src->lock, flags);
+-
+-    aplic_hw_write_reg(offsetof(struct aplic_regs, sourcecfg[irqn - 1]),
+-                       value);
+-
+-    /*
+-     * Activating a source leaves target[i] stale/UNSPECIFIED: it may still
+-     * name an interrupt file the guest doesn't own, so rewrite it.
+-     */
+-    if ( vaplic_source_is_active(irqn) )
+-        vaplic_hw_target_write(d, irqn, src->target);
+-
+-    spin_unlock_irqrestore(&src->lock, flags);
+-}
+-
+ /* Decode the target vCPU from a TARGET snapshot (NULL if none). */
+ static struct vcpu *vaplic_target_decode_vcpu(const struct domain *d,
+                                               uint32_t target)
+@@ -317,7 +308,9 @@ static unsigned int vaplic_nr_words(const struct domain *d)
+     return DIV_ROUND_UP(d->arch.vintc->nr_virqs, IRQS_PER_WORD);
+ }
+ 
+-static uint32_t generate_auth_mask(const struct domain *d,
++/* Word @word_idx, in the setie[] layout, of @bitmap of @d's sources. */
++static uint32_t vaplic_bitmap_word(const struct domain *d,
++                                   const unsigned long *bitmap,
+                                    unsigned int word_idx)
+ {
+     unsigned int nr_words = vaplic_nr_words(d);
+@@ -332,8 +325,305 @@ static uint32_t generate_auth_mask(const struct domain *d,
+ 
+     first_bit = array_index_nospec(word_idx, nr_words) * IRQS_PER_WORD;
+ 
+-    return d->arch.vintc->hw_irqs[first_bit / BITS_PER_LONG] >>
+-           (first_bit % BITS_PER_LONG);
++    return bitmap[first_bit / BITS_PER_LONG] >> (first_bit % BITS_PER_LONG);
 +}
 +
-+/*
-+ * Emulate a read of setip[@word_idx] (@setip) or of in_clrip[@word_idx]: the
-+ * pending bits or the rectified input values of the sources.
-+ */
-+static uint32_t vaplic_ip_read(const struct domain *d, unsigned int word_idx,
-+                               bool setip)
++/* The h/w sources of @d in word @word_idx, in the setie[] layout. */
++static uint32_t vaplic_hw_sources(const struct domain *d,
++                                  unsigned int word_idx)
++{
++    return vaplic_bitmap_word(d, d->arch.vintc->hw_irqs, word_idx);
++}
++
++/* The virtual sources of @d in word @word_idx, in the setie[] layout. */
++static uint32_t vaplic_virtual_sources(const struct domain *d,
++                                       unsigned int word_idx)
++{
++    return vaplic_bitmap_word(d, d->arch.vintc->used_irqs, word_idx) &
++           ~vaplic_bitmap_word(d, d->arch.vintc->hw_irqs, word_idx);
++}
++
++/* The bits of @mask, a subset of setie[@word_idx], of the active sources. */
++static uint32_t vaplic_active_sources(const struct domain *d,
++                                      unsigned int word_idx, uint32_t mask)
++{
++    uint32_t active = 0;
++
++    for_each_set_bit ( bit, mask )
++        if ( vaplic_source_is_active(d, word_idx * IRQS_PER_WORD + bit) )
++            active |= BIT(bit, U);
++
++    return active;
++}
++
++/* Emulate a read of sourcecfg[@irqn]. */
++static uint32_t vaplic_sourcecfg_read(const struct domain *d,
++                                      unsigned int irqn)
 +{
 +    struct vaplic *vaplic = to_vaplic(d);
-+    uint32_t hw_srcs = vaplic_hw_sources(d, word_idx);
-+    uint32_t virt_srcs = vaplic_virtual_sources(d, word_idx);
++    struct vaplic_source *src;
 +    unsigned long flags;
-+    uint32_t val = 0;
++    uint32_t val;
 +
-+    if ( !hw_srcs && !virt_srcs )
++    /*
++     * A source not assigned to @d appears not to be implemented, and
++     * sourcecfg[] of such a source is read-only zero.
++     */
++    if ( !vaplic_is_assigned(d, irqn) )
 +        return 0;
 +
-+    word_idx = array_index_nospec(word_idx, vaplic_nr_words(d));
++    irqn = array_index_nospec(irqn, d->arch.vintc->nr_virqs);
++    src = &vaplic->regs.sources[irqn];
 +
-     /*
--     * TODO: when the pending bits of a virtual source are forwarded by MSI,
--     * setting IE has to get the MSI of each pending and enabled virtual
--     * source sent.
-+     * vaplic->lock makes the read atomic as a whole, against a write to
-+     * setip[] or in_clrip[] which changes both kinds of bits.
-      */
-+    spin_lock_irqsave(&vaplic->lock, flags);
-+
-+    if ( hw_srcs )
-+        val = aplic_hw_read_reg(setip ? offsetof(struct aplic_regs,
-+                                                 setip[word_idx])
-+                                      : offsetof(struct aplic_regs,
-+                                                 in_clrip[word_idx])) &
-+              hw_srcs;
-+
-+    if ( setip )
-+        val |= vaplic->regs.ip[word_idx] & virt_srcs;
-+    else
-+    {
-+        for_each_set_bit ( bit, virt_srcs )
-+        {
-+            const struct vaplic_source *src =
-+                &vaplic->regs.sources[word_idx * IRQS_PER_WORD + bit];
-+
-+            if ( vaplic_rectified_input(src) )
-+                val |= BIT(bit, U);
-+        }
-+    }
-+
-+    spin_unlock_irqrestore(&vaplic->lock, flags);
++    /*
++     * src->lock makes the read atomic as a whole, against a write to
++     * sourcecfg[] which changes the h/w register, this copy and the enable
++     * and pending bits.
++     */
++    spin_lock_irqsave(&src->lock, flags);
++    val = src->sourcecfg;
++    spin_unlock_irqrestore(&src->lock, flags);
 +
 +    return val;
 +}
 +
-+/*
-+ * Emulate a write of @value to setip[@word_idx] (@setip) or to
-+ * in_clrip[@word_idx].
-+ */
-+static void vaplic_ip_write(const struct domain *d, unsigned int word_idx,
-+                            uint32_t value, bool setip)
++/* Emulate a write of @value to sourcecfg[@irqn]. */
++static void vaplic_sourcecfg_write(const struct domain *d, unsigned int irqn,
++                                   uint32_t value)
++{
++    struct vaplic *vaplic = to_vaplic(d);
++    unsigned int offset = offsetof(struct aplic_regs, sourcecfg[irqn - 1]);
++    struct vaplic_source *src;
++    unsigned long flags;
++
++    if ( !vaplic_is_assigned(d, irqn) )
++        return;
++
++    /*
++     * vAPLIC is a leaf domain: it has no child domain a source could be
++     * delegated to. With D = 1, the low bits of the value would hold a
++     * Child Index rather than SM, and for a leaf domain the AIA spec makes
++     * such a write set the entire register to zero instead.
++     */
++    if ( value & APLIC_SOURCECFG_D )
++    {
++        gdprintk(XENLOG_DEBUG, "sourcecfg[%u] write with D set, zeroing it\n",
++                 irqn);
++
++        value = 0;
++    }
++
++    /*
++     * SM is the only field left, the other bits are reserved and read as
++     * zero, so ignore what a guest writes to them.
++     */
++    value &= APLIC_SOURCECFG_SM;
++
++    irqn = array_index_nospec(irqn, d->arch.vintc->nr_virqs);
++    src = &vaplic->regs.sources[irqn];
++
++    spin_lock_irqsave(&src->lock, flags);
++
++    /*
++     * SM is WARL. For a h/w source, it is the h/w which substitutes a legal
++     * value for an illegal one, so the guest's view is read back from the
++     * h/w register. For a virtual source, it is vAPLIC which has to: the
++     * reserved values 0x2 and 0x3 are taken as Inactive, and any other value
++     * is a legal one and is kept as written.
++     */
++    if ( vaplic_is_hw_source(d, irqn) )
++    {
++        aplic_hw_write_reg(offset, value);
++        value = aplic_hw_read_reg(offset);
++
++        /*
++         * Activating a source leaves target[i] stale/UNSPECIFIED: it may still
++         * name an interrupt file the guest doesn't own, so rewrite it.
++         */
++        if ( MASK_EXTR(value, APLIC_SOURCECFG_SM) !=
++             APLIC_SOURCECFG_SM_INACTIVE )
++            vaplic_hw_target_write(d, irqn, src->target);
++    }
++    else if ( value == 0x2 || value == 0x3 )
++        value = APLIC_SOURCECFG_SM_INACTIVE;
++
++    /*
++     * The enable bit of an inactive source is read-only zero, and stays zero
++     * when the source becomes active again, so making the source inactive
++     * clears it: the h/w does so for a h/w source, and the guest's view has
++     * to follow. vaplic->lock keeps a concurrent write to an enable register
++     * from setting the bit meanwhile: such a write sees either the source
++     * still active, and then its bit is cleared here afterwards, or the
++     * source inactive, and then it doesn't set the bit. IRQs are already off
++     * under src->lock.
++     */
++    spin_lock(&vaplic->lock);
++
++    write_atomic(&src->sourcecfg, value);
++
++    if ( !vaplic_source_is_active(d, irqn) )
++        write_atomic(&vaplic->regs.ie[irqn / IRQS_PER_WORD],
++                     vaplic->regs.ie[irqn / IRQS_PER_WORD] &
++                     ~BIT(irqn % IRQS_PER_WORD, U));
++
++    spin_unlock(&vaplic->lock);
++
++    /*
++     * TODO: when the pending bit and target[] of a virtual source are
++     * emulated:
++     *  - making the source inactive has to clear the pending bit too, and
++     *    target[] has to read as zero while the source is inactive;
++     *  - a write which leaves the source active may change its rectified
++     *    input value, which may set its pending bit (or, for a
++     *    level-sensitive source, clear it). If domaincfg.IE is 1, a source
++     *    which is then pending and enabled has to get its MSI sent.
++     */
++
++    spin_unlock_irqrestore(&src->lock, flags);
++}
++
++/* Emulate a read of setie[@word_idx]. */
++static uint32_t vaplic_setie_read(const struct domain *d,
++                                  unsigned int word_idx)
++{
++    const struct vaplic *vaplic = to_vaplic(d);
++    uint32_t srcs = vaplic_hw_sources(d, word_idx) |
++                    vaplic_virtual_sources(d, word_idx);
++
++    if ( !srcs )
++        return 0;
++
++    word_idx = array_index_nospec(word_idx, vaplic_nr_words(d));
++
++    /*
++     * A word of regs.ie[] is updated in one go, so a read sees either all of
++     * a write to setie[] or none of it, as with a single register in the h/w.
++     */
++    return read_atomic(&vaplic->regs.ie[word_idx]) & srcs;
++}
++
++/* Emulate a write of @value to setie[@word_idx]. */
++static void vaplic_setie_write(const struct domain *d, unsigned int word_idx,
++                               uint32_t value)
++{
++    struct vaplic *vaplic = to_vaplic(d);
++    uint32_t hw_srcs = vaplic_hw_sources(d, word_idx);
++    unsigned long flags;
++
++    value &= hw_srcs | vaplic_virtual_sources(d, word_idx);
++    if ( !value )
++        return;
++
++    word_idx = array_index_nospec(word_idx, vaplic_nr_words(d));
++
++    spin_lock_irqsave(&vaplic->lock, flags);
++
++    /* The enable bit of an inactive source is read-only zero. */
++    value = vaplic_active_sources(d, word_idx, value);
++
++    /* Ahead of the h/w, so a guest which gets the MSI reads the bit set. */
++    write_atomic(&vaplic->regs.ie[word_idx],
++                 vaplic->regs.ie[word_idx] | value);
++
++    /* While domaincfg.IE is 0, the h/w bits are kept clear. */
++    if ( (value & hw_srcs) && (vaplic->regs.domaincfg & APLIC_DOMAINCFG_IE) )
++        aplic_hw_write_reg(offsetof(struct aplic_regs, setie[word_idx]),
++                           value & hw_srcs);
++
++    /*
++     * TODO: when the pending bits of a virtual source are emulated, if
++     * domaincfg.IE is 1, a source this write has enabled which is pending
++     * has to get its MSI sent.
++     */
++
++    spin_unlock_irqrestore(&vaplic->lock, flags);
++}
++
++/* Emulate a write of @value to clrie[@word_idx]. */
++static void vaplic_clrie_write(const struct domain *d, unsigned int word_idx,
++                               uint32_t value)
 +{
 +    struct vaplic *vaplic = to_vaplic(d);
 +    uint32_t hw_srcs = vaplic_hw_sources(d, word_idx);
@@ -520,119 +614,275 @@ index 4065f6a324b0..e9986cd95537 100644
 +
 +    spin_lock_irqsave(&vaplic->lock, flags);
 +
-+    if ( value & hw_srcs )
-+        aplic_hw_write_reg(setip ? offsetof(struct aplic_regs, setip[word_idx])
-+                                 : offsetof(struct aplic_regs,
-+                                            in_clrip[word_idx]),
++    /* While domaincfg.IE is 0, the h/w bits are clear already. */
++    if ( (value & hw_srcs) && (vaplic->regs.domaincfg & APLIC_DOMAINCFG_IE) )
++        aplic_hw_write_reg(offsetof(struct aplic_regs, clrie[word_idx]),
 +                           value & hw_srcs);
 +
-+    if ( setip )
-+    {
-+        vaplic->regs.ip[word_idx] |=
-+            vaplic_pendable_sources(d, word_idx, value & virt_srcs);
++    write_atomic(&vaplic->regs.ie[word_idx],
++                 vaplic->regs.ie[word_idx] & ~value);
 +
-+        /* An enabled source this write has made pending gets its MSI now. */
-+        vaplic_forward_msis(d, word_idx, value & virt_srcs);
++    spin_unlock_irqrestore(&vaplic->lock, flags);
++}
++
++static uint32_t vaplic_domaincfg_read(const struct domain *d)
++{
++    struct vaplic *vaplic = to_vaplic(d);
++    unsigned long flags;
++    uint32_t val;
++
++    /*
++     * vaplic->lock makes the read atomic as a whole, against a write to
++     * domaincfg which changes IE and the h/w enable bits of the h/w sources.
++     */
++    spin_lock_irqsave(&vaplic->lock, flags);
++    val = vaplic->regs.domaincfg;
++    spin_unlock_irqrestore(&vaplic->lock, flags);
++
++    return val;
++}
++
++static void vaplic_domaincfg_write(const struct domain *d, uint32_t value)
++{
++    struct vaplic *vaplic = to_vaplic(d);
++    uint32_t domaincfg = APLIC_DOMAINCFG_RO | APLIC_DOMAINCFG_DM |
++                         (value & APLIC_DOMAINCFG_WMASK);
++    unsigned long flags;
++    unsigned int i;
++    uint32_t old;
++
++    spin_lock_irqsave(&vaplic->lock, flags);
++
++    old = vaplic->regs.domaincfg;
++    vaplic->regs.domaincfg = domaincfg;
++
++    /* Only a change of IE has anything to do with the h/w. */
++    if ( (old ^ domaincfg) & APLIC_DOMAINCFG_IE )
++    {
++        for ( i = 0; i < vaplic_nr_words(d); i++ )
++        {
++            uint32_t hw_srcs = vaplic_hw_sources(d, i);
++
++            if ( !hw_srcs )
++                continue;
++
++            if ( domaincfg & APLIC_DOMAINCFG_IE )
++                aplic_hw_write_reg(offsetof(struct aplic_regs, setie[i]),
++                                   vaplic->regs.ie[i] & hw_srcs);
++            else
++                aplic_hw_write_reg(offsetof(struct aplic_regs, clrie[i]),
++                                   hw_srcs);
++        }
 +    }
-+    else
-+        vaplic->regs.ip[word_idx] &= ~(value & virt_srcs);
- 
-     spin_unlock_irqrestore(&vaplic->lock, flags);
++
++    /*
++     * TODO: when the pending bits of a virtual source are forwarded by MSI,
++     * setting IE has to get the MSI of each pending and enabled virtual
++     * source sent.
++     */
++
++    spin_unlock_irqrestore(&vaplic->lock, flags);
  }
-@@ -701,7 +913,6 @@ static bool vaplic_emulate_load(const struct vcpu *curr, paddr_t addr,
+ 
+ static uint32_t vaplic_genmsi_read(const struct domain *d)
+@@ -410,30 +700,35 @@ static bool vaplic_emulate_load(const struct vcpu *curr, paddr_t addr,
      const struct domain *currd = curr->domain;
      const struct vaplic *vaplic = to_vaplic(currd);
      const unsigned int offset = addr - vaplic->regs_start;
--    uint32_t hw_srcs;
+-    uint32_t auth_mask;
++    uint32_t hw_srcs;
      unsigned int i;
  
      switch ( offset )
-@@ -720,9 +931,9 @@ static bool vaplic_emulate_load(const struct vcpu *curr, paddr_t addr,
-     case APLIC_SETIP_BASE ... APLIC_SETIP_LAST:
-     case APLIC_CLRIP_BASE ... APLIC_CLRIP_LAST:
-         i = setclr_word_idx(offset);
--        hw_srcs = vaplic_hw_sources(currd, i);
-+        *out = vaplic_ip_read(currd, i, offset <= APLIC_SETIP_LAST);
- 
--        break;
-+        return true;
- 
-     case APLIC_SETIE_BASE ... APLIC_SETIE_LAST:
-         i = setclr_word_idx(offset);
-@@ -784,10 +995,6 @@ static bool vaplic_emulate_load(const struct vcpu *curr, paddr_t addr,
+     {
+     case APLIC_DOMAINCFG:
+-        *out = vaplic->regs.domaincfg;
++        *out = vaplic_domaincfg_read(currd);
  
          return true;
-     }
--
--    *out = hw_srcs ? aplic_hw_read_reg(offset) & hw_srcs : 0;
--
--    return true;
- }
  
- static bool vaplic_emulate_store(const struct vcpu *curr, paddr_t addr,
-@@ -837,24 +1044,20 @@ static bool vaplic_emulate_store(const struct vcpu *curr, paddr_t addr,
+     case APLIC_SOURCECFG_BASE ... APLIC_SOURCECFG_LAST:
+         i = regoffset_to_word_idx(offset - APLIC_DOMAINCFG);
+-        *out = vaplic_is_hw_source(currd, i) ? aplic_hw_read_reg(offset) : 0;
++        *out = vaplic_sourcecfg_read(currd, i);
+ 
+         return true;
  
      case APLIC_SETIP_BASE ... APLIC_SETIP_LAST:
      case APLIC_CLRIP_BASE ... APLIC_CLRIP_LAST:
--    {
--        unsigned int word_idx = setclr_word_idx(offset);
--
--        value &= vaplic_hw_sources(currd, word_idx);
-+        vaplic_ip_write(currd, setclr_word_idx(offset), value,
-+                        offset <= APLIC_SETIP_LAST);
+-    case APLIC_SETIE_BASE ... APLIC_SETIE_LAST:
+         i = setclr_word_idx(offset);
+-        auth_mask = generate_auth_mask(currd, i);
++        hw_srcs = vaplic_hw_sources(currd, i);
  
--        if ( !value )
--            return true;
--
--        break;
--    }
+         break;
+ 
++    case APLIC_SETIE_BASE ... APLIC_SETIE_LAST:
++        i = setclr_word_idx(offset);
++        *out = vaplic_setie_read(currd, i);
++
 +        return true;
++
+     case APLIC_SETIPNUM:
+     case APLIC_CLRIPNUM:
+     case APLIC_SETIENUM:
+@@ -489,7 +784,7 @@ static bool vaplic_emulate_load(const struct vcpu *curr, paddr_t addr,
+         return true;
+     }
+ 
+-    *out = auth_mask ? aplic_hw_read_reg(offset) & auth_mask : 0;
++    *out = hw_srcs ? aplic_hw_read_reg(offset) & hw_srcs : 0;
+ 
+     return true;
+ }
+@@ -500,72 +795,51 @@ static bool vaplic_emulate_store(const struct vcpu *curr, paddr_t addr,
+     const struct domain *currd = curr->domain;
+     struct vaplic *vaplic = to_vaplic(currd);
+     unsigned int offset = addr - vaplic->regs_start;
+-    unsigned int i;
+ 
+     switch ( offset )
+     {
+     case APLIC_DOMAINCFG:
+-        /*
+-         * TODO: domaincfg.IE isn't honoured: the h/w forwards the MSIs of the
+-         * h/w sources whatever its value is. Linux as a guest sets IE before
+-         * it enables any source and never clears it, so a write may set IE,
+-         * but not clear it.
+-         */
+-        vaplic->regs.domaincfg |= value & APLIC_DOMAINCFG_WMASK;
++        vaplic_domaincfg_write(currd, value);
+ 
+         return true;
+ 
+     case APLIC_SOURCECFG_BASE ... APLIC_SOURCECFG_LAST:
+-        /*
+-         * vAPLIC is a leaf domain: it has no child domain a source could be
+-         * delegated to. With D = 1, the low bits of the value would hold a
+-         * Child Index rather than SM, and for a leaf domain the AIA spec
+-         * makes such a write set the entire register to zero instead.
+-         */
+-        if ( value & APLIC_SOURCECFG_D )
+-        {
+-            gdprintk(XENLOG_DEBUG,
+-                     "sourcecfg write with D set at offset %#x, zeroing it\n",
+-                     offset);
++        vaplic_sourcecfg_write(currd,
++                               regoffset_to_word_idx(offset - APLIC_DOMAINCFG),
++                               value);
+ 
+-            value = 0;
+-        }
++        return true;
+ 
+-        /*
+-         * SM is the only field left, the other bits are reserved and read as
+-         * zero, so ignore what a guest writes to them.
+-         */
+-        value &= APLIC_SOURCECFG_SM;
++    case APLIC_SETIE_BASE ... APLIC_SETIE_LAST:
++        vaplic_setie_write(currd, setclr_word_idx(offset), value);
+ 
+-        /*
+-         * SM is WARL, so the reserved values 0x2 and 0x3 need no handling
+-         * here: vAPLIC keeps no shadow copy of sourcecfg[], the value is
+-         * written straight to the h/w register and is read back from it, so
+-         * it is the h/w which substitutes a legal value for an illegal one.
+-         *
+-         * TODO: when vAPLIC starts to shadow sourcecfg[], the WARL behaviour
+-         * will have to be emulated here instead, e.g.:
+-         *   if ( value == 0x2 || value == 0x3 )
+-         *       value = APLIC_SOURCECFG_SM_INACTIVE;
+-         */
++        return true;
+ 
+-        i = regoffset_to_word_idx(offset - APLIC_DOMAINCFG);
+-        /* Only a h/w source is emulated so far; otherwise, ignore the write. */
+-        if ( !vaplic_is_hw_source(currd, i) )
++    case APLIC_CLRIE_BASE ... APLIC_CLRIE_LAST:
++        vaplic_clrie_write(currd, setclr_word_idx(offset), value);
++
++        return true;
++
++    case APLIC_SETIENUM:
++    case APLIC_CLRIENUM:
++        if ( !vaplic_is_assigned(currd, value) )
+             return true;
+ 
+-        vaplic_hw_sourcecfg_write(currd, i, value);
++        if ( offset == APLIC_SETIENUM )
++            vaplic_setie_write(currd, value / IRQS_PER_WORD,
++                               BIT(value % IRQS_PER_WORD, U));
++        else
++            vaplic_clrie_write(currd, value / IRQS_PER_WORD,
++                               BIT(value % IRQS_PER_WORD, U));
+ 
+         return true;
+ 
+     case APLIC_SETIP_BASE ... APLIC_SETIP_LAST:
+     case APLIC_CLRIP_BASE ... APLIC_CLRIP_LAST:
+-    case APLIC_SETIE_BASE ... APLIC_SETIE_LAST:
+-    case APLIC_CLRIE_BASE ... APLIC_CLRIE_LAST:
+     {
+         unsigned int word_idx = setclr_word_idx(offset);
+ 
+-        value &= generate_auth_mask(currd, word_idx);
++        value &= vaplic_hw_sources(currd, word_idx);
+ 
+         if ( !value )
+             return true;
+@@ -575,8 +849,6 @@ static bool vaplic_emulate_store(const struct vcpu *curr, paddr_t addr,
  
      case APLIC_SETIPNUM:
      case APLIC_CLRIPNUM:
+-    case APLIC_SETIENUM:
+-    case APLIC_CLRIENUM:
      case APLIC_SETIPNUM_LE:
--        if ( !value || !vaplic_is_hw_source(currd, value) )
--            return true;
-+        if ( vaplic_is_assigned(currd, value) )
-+            vaplic_ip_write(currd, value / IRQS_PER_WORD,
-+                            BIT(value % IRQS_PER_WORD, U),
-+                            offset != APLIC_CLRIPNUM);
- 
--        break;
-+        return true;
- 
-     /* Not implemented by vAPLIC, see vaplic_emulate_load(). */
-     case APLIC_MMSICFGADDR:
-@@ -884,11 +1087,6 @@ static bool vaplic_emulate_store(const struct vcpu *curr, paddr_t addr,
- 
+         if ( !value || !vaplic_is_hw_source(currd, value) )
+             return true;
+@@ -612,18 +884,7 @@ static bool vaplic_emulate_store(const struct vcpu *curr, paddr_t addr,
          return true;
      }
--
--    /* Passed through to the h/w, see vaplic_is_hw_source(). */
--    aplic_hw_write_reg(offset, value);
--
--    return true;
- }
  
- static int __init cf_check vaplic_make_domu_dt_node(struct kernel_info *kinfo)
-@@ -1064,7 +1262,8 @@ int domain_vaplic_init(struct domain *d)
+-    /*
+-     * What is left is passed through to the h/w, which can affect only the
+-     * h/w sources of currd:
+-     *  - setip, clrip, setie and clrie are write-1-to-set/clear, and the
+-     *    value was masked with currd's h/w sources above, so the bits of
+-     *    the other sources are written as 0, which leaves them untouched;
+-     *  - {set,clr}i{p,e}num, setipnum_le and sourcecfg[] name one source,
+-     *    which was checked above to be a h/w source of currd.
+-     * route_irq_to_guest() never assigns a source to more than one domain,
+-     * or to both a domain and Xen, and as virq == pirq, no translation is
+-     * needed either.
+-     */
++    /* Passed through to the h/w, see vaplic_is_hw_source(). */
+     aplic_hw_write_reg(offset, value);
+ 
+     return true;
+@@ -801,6 +1062,14 @@ int domain_vaplic_init(struct domain *d)
+     for ( i = 0; i < d->arch.vintc->nr_virqs; i++ )
          spin_lock_init(&vaplic->regs.sources[i].lock);
  
-     vaplic->regs.ie = xvzalloc_array(uint32_t, vaplic_nr_words(d));
--    if ( !vaplic->regs.ie )
-+    vaplic->regs.ip = xvzalloc_array(uint32_t, vaplic_nr_words(d));
-+    if ( !vaplic->regs.ie || !vaplic->regs.ip )
-     {
-         domain_vaplic_deinit(d);
++    vaplic->regs.ie = xvzalloc_array(uint32_t, vaplic_nr_words(d));
++    if ( !vaplic->regs.ie )
++    {
++        domain_vaplic_deinit(d);
++
++        return -ENOMEM;
++    }
++
+     spin_lock_init(&vaplic->lock);
  
-@@ -1101,6 +1300,7 @@ void domain_vaplic_deinit(struct domain *d)
+     vaplic->regs_start = GUEST_APLIC_S_BASE;
+@@ -831,6 +1100,7 @@ void domain_vaplic_deinit(struct domain *d)
  
      vaplic = to_vaplic(d);
      d->arch.vintc = NULL;
-+    xvfree(vaplic->regs.ip);
-     xvfree(vaplic->regs.ie);
++    xvfree(vaplic->regs.ie);
      xvfree(vaplic->regs.sources);
      xvfree(vaplic);
+ }
 -- 
 2.56.1
 
