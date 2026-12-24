@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 106C8606A31A
-	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74C6606A31A
+	for <xen-devel@archiver.kernel.org>; Thu, 24 Dec 2026 16:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPzFUwLA
-Received: from list by lists.xenproject.org with outflank-mailman.1548254.1722510 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HCmGZneI
+Received: from list by lists.xenproject.org with outflank-mailman.1548265.1722545 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglS5-0004pw-Rk; Thu, 24 Dec 2026 16:14:01 +0000
+	id 1xglSD-00064M-EI; Thu, 24 Dec 2026 16:14:09 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1548254.1722510; Thu, 24 Dec 2026 16:14:01 +0000
+Received: by outflank-mailman (output) from mailman id 1548265.1722545; Thu, 24 Dec 2026 16:14:08 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xglS4-0004k5-Mm; Thu, 24 Dec 2026 16:14:00 +0000
-Received: by outflank-mailman (input) for mailman id 1548254;
- Thu, 24 Dec 2026 16:13:58 +0000
+	id 1xglSB-00060F-Od; Thu, 24 Dec 2026 16:14:07 +0000
+Received: by outflank-mailman (input) for mailman id 1548265;
+ Thu, 24 Dec 2026 16:14:03 +0000
 Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xglS1-0004GY-QW
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:13:57 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xglS6-00055G-PT
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 16:14:02 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xglS1-00Fx0Z-7H
- for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:13:57 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xglS6-00EYON-5A
+ for xen-devel@lists.xenproject.org; Thu, 24 Dec 2026 17:14:02 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d447d-e002-0a2a0a5209dd-0a2a45018556-38
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:57 +0100
-Received: from [209.85.218.46] (helo=mail-ej1-f46.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2d44bf-bab6-0a2a0a5309dd-0a2a4507ca64-14
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:02 +0100
+Received: from [209.85.218.54] (helo=mail-ej1-f54.google.com)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2d44c5-5bcc-0a2a45010019-d155da2edca8-3
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:13:57 +0100
-Received: by mail-ej1-f46.google.com with SMTP id
- a640c23a62f3a-c598f0c533fso421268266b.0
- for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:13:57 -0800 (PST)
+ id 6b2d44ca-b4ea-0a2a45070019-d155da36c463-3
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 17:14:02 +0100
+Received: by mail-ej1-f54.google.com with SMTP id
+ a640c23a62f3a-c566b9e2899so474139966b.0
+ for <xen-devel@lists.xenproject.org>; Thu, 24 Dec 2026 08:14:02 -0800 (PST)
 Received: from fedora (user-109-243-65-71.play-internet.pl. [109.243.65.71])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.13.55
+ a640c23a62f3a-c599a6386e5sm443633666b.66.2026.12.24.08.14.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 08:13:56 -0800 (PST)
+ Thu, 24 Dec 2026 08:14:01 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,43 +52,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798128837; x=1798733637; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798128842; x=1798733642; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iLPkNy6mMo9SvEKA1ForNXN9Y0mexycsU6o93/jb+BI=;
-        b=aPzFUwLAWI4cDF1Cl7TRwd41zKoXxnBHNun8L4R2aUYnir3J88eFBqmJ6Pf7eJDyOT
-         Emj8RJjvozegPnsT1iqo4EME4URtR9+mt28PL08mOoGA4EHe6WfbEHf9DECLKbbzU2ek
-         QLAtKyml7/I40wIQr18sMwatInm68TJONQ/yJD0noi1tVVMXCA5qiiJdZa47bQ2Tf8Pl
-         qaahHkhBLnLZJHWQ2ZviJRXxkIkXf3+Xbuh3O4FqKIb46Xbee4v8vNIpArN0Q1BlDX/j
-         FiMTJ5FCazJ4nhHEu6XOhEPegw0x6NtgHzaRrys+mbXGh5D4Jflj34I48apZnVFCtWZs
-         WxDw==
+        bh=abp5FtHVMt3+fCdHHxYAVKdxo20fhxD9dBbm/4sI8Js=;
+        b=HCmGZneIY2bLdRiSij+4SFixfFSu0AIiOxQWi5ZjREJG0u5af/fGxBc5kP2bC70iwr
+         uwu2jK0ogybE6lSXZ30BGj2guMnzP64e1QVNfTtORklQhgjrJPRaUMONLyuALhACENRB
+         oLslHN9eRBTabsgE8Ler8DVXCRRGEMVgKEwyIN5VfJVufd1Nh8C7IULnSULyLR67mIjj
+         H/geIb1j7OAA0rl9f/MFchwWsS5Ae1IoJKMngskjCDDRBXSRp9CVuLJ6U1ArRJrk4+br
+         mf3wxIgK7LuYq62HJ4PKZBMLy8mruA1tjFM6dSJFetkIHMRCzz/ts9KYDHgoXiwqdURs
+         F4TA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798128837; x=1798733637;
+        d=1e100.net; s=20260707; t=1798128842; x=1798733642;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iLPkNy6mMo9SvEKA1ForNXN9Y0mexycsU6o93/jb+BI=;
-        b=LOt0sDIXFJEqU43Skz7Uk0CoCkDO7ZWyTe6w/UaSBzCU173SuFnK5r4p+b2pnrRtfu
-         FhCcJWSQjTV1uoT45jJPy3SXw1vb5qHNRM+4UifNA/1SxWnCaWr+Qy12woNYVOL23Vi8
-         fOWk9OQDI7BMq50TlO6gM9EGcWXZVgyLLlrjfhw4Ing6a2x2NRkou6qYLp8Wd9J1zzFU
-         VEplR5J1455Z+kZzDt6i/xgej1IXYJT6TVJZVCj4lXyzKeGlzV9Qz+HWBsdLLjhibEaG
-         mURd53R8wtKynWb5bJ7A9tZKJAviB/1GNGHxfJGk341EL47bxGfPWf+OOzhzkSUqxfXX
-         W/+A==
-X-Gm-Message-State: AB4q+uGcGrjDW67+onKRqKyfWyZxkxy7tniqbdm6ABJyOaspjbAGitHB
-	PlHy5qlBV5Po0p0R1QKNUO+cG8+Zw16QAawanB37rLJCRROBfrNJ5r8+1LKNCQ==
-X-Gm-Gg: AZFdTZdPVSGW6GzA7Lawt149rUlFPm1HrpsSMRx8DVlxKESpa1G257N4z9bVkkVfmev
-	lDAMj6YaqB+Ywdg98mX/ma4bgf60PwavOKLOfLqioK1mvz5nJvMZDPgdx0eeucobqJX+iH+NOSW
-	g0ZeIo8vMhcfN/TPuHcZ3326aBCwST/Z1anTjYb+qMDhhYYGA0nshMIELiEXkkUKgZAU6nT6tTv
-	Gj4bYfR/L0h4fKxs41Rn7tRjuLWUeCtfUUOv+b9U3vFWJzM9r7Ls1CZm9ppflfEk15O3hBgUz1U
-	9nBhBv7BnR/Y3N/NSkFrzPRGy1hDHBIVKtsOyTL7+/TK6b3IvshKBFLXmFJpm4/SZhRXDeasCNk
-	tH7yTWKxj7WJK0+8J6xPOg6sCHye5v5/BEmYjbYpPx0DBRCLtxFpxcXgkNvStWoueZIO3PXakou
-	D07p46Unqt4QtmqJLq6X57mgVlGuaMRn5D3cEMVTXOWttilq788nbijSIHK3iH1xWUbINs7t1Vv
-	3DCnM/mFTtMjWgbC8xrNU2YDThHcE8Ou9dyKUUhxcT6zuOoASA4wnOWB+6H6HBI+iFBsOI5syse
-	5yPmUOClFSrwcRJQG+hqs2HEmZyXvWO1Pvl5Tcuuo0esVurozTpNQrNZiubKB2m+HzaLaM+eLJF
-	iL6XaCRAQF6O2Ig==
-X-Received: by 2002:a17:907:d310:b0:c52:7613:9b3e with SMTP id a640c23a62f3a-c59ea810e6dmr587979866b.18.1798128836556;
-        Thu, 24 Dec 2026 08:13:56 -0800 (PST)
+        bh=abp5FtHVMt3+fCdHHxYAVKdxo20fhxD9dBbm/4sI8Js=;
+        b=EIJzyaksOMi6C+Im0T6h5LpiQejg3VAhZaRSfYKZ1NDmQYYuy7zzBDGp7Q9XTn+VUb
+         43ZsVu7u1W9Vj+mIG64YO7x9HG8eA+ioJgKPp6ibNkAvPsMz1WPmfiDDG3qd38CZLMOc
+         BAXwvArigZDWkG888j1jz9vlKAmqgVytdd6vr6x5JJmkYQIpliFHM3ctt2YI67IPBPXQ
+         5HdaqN5ZMFHSpOWy4dmXo0/JXjRbELky0PjBC8As4TS/wKMFrbjFXSA1B1MuIqJ+sUfD
+         QcvB5SlT64QyhQznGMQZ0cPlWYinRUj9NujRX4Qnn9MvzGBd5AxvxqYOQzUJo9e7SPxR
+         1RXw==
+X-Gm-Message-State: AB4q+uEyRFuHZdoqgVLuCXzIjbx4AIRWRWkIbR5caPzXP9zP/1Vf4Oon
+	sa7JByGnbwdCODYRjEiZc+8oX9hhXltBy523HoqoZt6ntolvZ/eX6jlenjPQMA==
+X-Gm-Gg: AZFdTZcZoKiP7MCxZE6IPmT8m52FLHOvmXvbbAEoCgbzke+YwbGc8hjPqG0h+HYAX25
+	JHOQiZoteec+EV79R/59Yv0Cz0LpUdeGWx/2bKPbvGv4QZx2ghM2cF/LOsBPhEv9SDcW80UnONk
+	UzSH2mcPhotmozDTWwJ+Ln7YTHKANm9WAWFntN0GeM3ciGsY7bIHOCEviTB7DyaYV31vm+GF5Ts
+	dOC/yI6pbEVRovRZKA6VQbA9iwIn/SiBsy9spNKsRPAwt1QLRQqiB31HSB/UgJX6XEjfsVLM+bv
+	s3rcHzhCUTbyDQhEGO3ZVDFMjUiNDK7FOKvX1FORSx77DMN97aMe8hMnfcShdgLLPthdrvHw8RD
+	DaxG2jZ/Q7guktlTDWu7qRqTtzC/XlDTxu2gt7r121icR3sMNpSx8/AnK9z0290HvXVxPnhnNuC
+	9d6TICqGlpwagR5uzA/kiT2pJKR6FZA0f/pGTWMZbt1IuKoWZddbRPWYfsZ0TU0gvyDA4qHKXXb
+	6gVV8IRRI9ZKvKnYKNx6xJMZLI28smWvhGSaSfKQDeimgvMxBHY70QN4rBQpw+GOOfcUBohH6nt
+	JCf+oMwAtO9nEvCQDe7KFLLIxarEkChW9DRWq1lfJs6loO4FEtl5sMf7kbafvLqzrNoIP4wqrnE
+	mnak/LIcLocKdx0KM4MRjGhZFd1K/GHmiR0Y=
+X-Received: by 2002:a17:907:3f0a:b0:c54:db09:c7c6 with SMTP id a640c23a62f3a-c59ea804358mr623239366b.9.1798128841456;
+        Thu, 24 Dec 2026 08:14:01 -0800 (PST)
 From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
@@ -101,19 +101,20 @@ Cc: Oleksii Kurochko <oleksii.kurochko@gmail.com>,
 	Jan Beulich <jan@xenproject.org>,
 	Julien Grall <julien@xen.org>,
 	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger.pau@amd.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Subject: [PATCH v5 18/39] xen/riscv: add guest load emulation for trapped MMIO accesses
-Date: Thu, 24 Dec 2026 17:12:52 +0100
-Message-ID: <3f50ecf7cef09f02f9f751ba13f6aaa61d50b819.1798106449.git.oleksii.kurochko@gmail.com>
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Jan Beulich <jbeulich@suse.com>
+Subject: [PATCH v5 23/39] xen/riscv: map IMSIC interrupt file for vCPUs
+Date: Thu, 24 Dec 2026 17:12:57 +0100
+Message-ID: <800e924bc2b460b1909c2506c9ca2c7671da207f.1798106449.git.oleksii.kurochko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-d62444/1798128837-BD8E95FD-05A5C1A1/0/0
+X-purgate-ID: tlsNG-ef75cf/1798128842-362C4AE4-6DE41480/0/0
 X-purgate-type: clean
-X-purgate-size: 6620
+X-purgate-size: 6238
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -122,164 +123,151 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement emulate_load() on top of the decoding interface introduced by
-the previous patch: fetch the trapped instruction, decode it, dispatch
-the access to a registered MMIO handler via do_mmio(), write the result
-back into the destination register and step over the instruction.
-
-Xen dispatches MMIO synchronously to an in-hypervisor handler, so unlike
-KVM RISC-V there is no userspace exit/return step and no equivalent of
-the kvm_io_bus_read() / KVM_EXIT_MMIO / kvm_riscv_vcpu_mmio_return()
-split; the result is consumed in place.
-
-Sign and zero extension are done here rather than in the handlers: a
-shift pair drops whatever lies above the access width in the value read
-and, for a signed load, sign-extends it, so a handler need only report
-the value it read.
-
-At the moment vINTC is the only backend registered with the MMIO
-dispatch, so in practice this only covers vINTC traps. An access which
-is misaligned or which the device rejects gets an access fault injected
-into the guest, as h/w would raise one. An access which no handler
-claims currently crashes the domain; injecting an access fault for it
-too is left for later.
+A guest running in VS-mode expects its own IMSIC S-file at offset 0 of its
+guest-physical IMSIC block. Physically, the guest-file (G-file) assigned to
+this vCPU lives at a hart-relative offset given by guest_file_id (assigned
+via the vGEIN allocator). Therefore, imsic_map_guest_file() uses stage-2
+translation to redirect the guest's fixed per-vCPU GPA page (offset 0) to
+the specific physical guest-file page.
 
 Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Acked-by: Jan Beulich <jbeulich@suse.com>
+Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+---
+imsic_map_guest_file() gets its user in "xen/riscv: introduce IMSIC h/w
+interrupt file attaching to vcpu".
 ---
 Changes in v5:
- - Don't add the Reviewed-by: Baptiste Le Duc and the Acked-by: Jan
-   Beulich gave for v4: the access fault injected on -EIO is new.
- - As suggested by Baptiste Le Duc, inject an access fault into the guest
-   when the device rejects the access (-EIO), as h/w does.
- - Reword the comment on a load into x0.
- - Use insn_fetch(), the new name of insn_fetch_faulted(), which now
-   returns true once the instruction has been obtained.
- - Obtain the guest's XLEN once, give up if it is unknown, and pass it to
-   insn_fetch() as well as to decode_ldst_insn().
- - Update the commit message for the access fault now injected on -EIO.
+ - Nothing changed. Only rebase.
 ---
 Changes in v4:
- - Drop the bits above the access width from the value read for an
-   unsigned load too, so that a handler need not clear them itself.
- - Update the commit message accordingly.
+ - Move ahead of the patch using imsic_map_guest_file(), introducing it
+   here instead of replacing a stub.
 ---
 Changes in v3:
- - Shorten the comment above "if ( di.reg )" by dropping redundant part.
- - s/sizeof(unsigned long)/sizeof(info.data) in emulate_load().
- - Zero-initialize di, as decode_ldst_insn() expects it to start out zeroed.
- - Adjust to guest_gpr() taking the decoded instruction rather than a bare
-   register number.
+ - Add Acked-by: Jan Beulich <jbeulich@suse.com>
+ - Use dprintk() instead of printk() for the IMSIC_DEBUG message in
+   imsic_map_guest_file().
+ - Add Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
 ---
 Changes in v2:
- - Move the emulation code to the new arch/riscv/emulate.c, leaving traps.c
-   with trap dispatch only.
- - Split the patch up: struct decoded_insn and the decoding helpers are
-   introduced by "xen/riscv: introduce the interface for trapped instruction
-   decoding" and filled in by "xen/riscv: implement trapped instruction
-   decoding", so only emulate_load() itself is left here.
- - do_mmio() is no longer defined alongside emulate_load(); it now lives in
-   mmio.c, next to the dispatch it drives.
- - Don't write the result of a load into x0. SET_RD() wrote rd
-   unconditionally, so a load into x0 clobbered regs->zero and broke the
-   invariant that it reads as zero when x0 is a source operand elsewhere.
- - Recognize the XLEN=64-only encodings by the guest's effective XLEN
-   (guest_xlen()) rather than by Xen's own (CONFIG_RISCV_32). Besides those
-   encodings simply being reserved on RV32, the compressed ones are ambiguous
-   there: C.LD and C.FLW share the encoding 0x6000 (mask 0xe003), and likewise
-   C.SD/C.FSW, C.LDSP/C.FLWSP and C.SDSP/C.FSWSP.
- - Take the faulting address from struct guest_fault, filled in by
-   resolve_faulting_gpa(), rather than from get_faulting_gpa().
- - Drop the description of a fault taken while re-reading the trapped
-   instruction: that code is now in the patch implementing
-   fetch_trapped_insn(), where a G-stage fault is reported to the guest as
-   CAUSE_FETCH_ACCESS instead of hitting a BUG_ON().
- - Update the commit message accordingly.
+ - Use GUEST_IMSIC_S_BASE instead of imsic_cfg.base_addr as the base of the
+   guest address to map to, and change the type of gaddr to paddr_t as it
+   holds a guest physical address.
+ - Rename guest_stride to guest_offset: it is an offset of the VS-file inside
+   the pCPU's IMSIC block, not a stride.
+ - Use PRIpaddr for physical addresses and %u for unsigned values in the
+   debug/error messages.
+ - Switch the mapping failure message from printk() to dprintk(XENLOG_ERR, ...).
+ - Update the comment above imsic_map_guest_file(): vCPUs aren't pinned, they
+   run on the pCPU chosen by the scheduler, and mention that on migration a
+   VS-file is acquired on the new pCPU and mapped at the same GFN, so the
+   stale mapping is replaced rather than explicitly torn down.
 ---
 ---
- xen/arch/riscv/emulate.c | 55 +++++++++++++++++++++++++++++++++++-----
- 1 file changed, 48 insertions(+), 7 deletions(-)
+ xen/arch/riscv/imsic.c             | 70 ++++++++++++++++++++++++++++++
+ xen/arch/riscv/include/asm/imsic.h |  2 +
+ 2 files changed, 72 insertions(+)
 
-diff --git a/xen/arch/riscv/emulate.c b/xen/arch/riscv/emulate.c
-index b284acfc38c7..937a32a292bd 100644
---- a/xen/arch/riscv/emulate.c
-+++ b/xen/arch/riscv/emulate.c
-@@ -14,6 +14,7 @@
- #include <asm/current.h>
- #include <asm/emulate.h>
- #include <asm/guest_access.h>
-+#include <asm/mmio.h>
- #include <asm/processor.h>
- #include <asm/regs.h>
- #include <asm/riscv_encoding.h>
-@@ -422,14 +423,47 @@ static bool decode_ldst_insn(struct decoded_insn *di, unsigned int xlen)
+diff --git a/xen/arch/riscv/imsic.c b/xen/arch/riscv/imsic.c
+index 2289d2ec1a20..48f6c794573f 100644
+--- a/xen/arch/riscv/imsic.c
++++ b/xen/arch/riscv/imsic.c
+@@ -26,6 +26,7 @@
+ #include <xen/xvmalloc.h>
  
- static int emulate_load(const struct guest_fault *gf)
- {
--    /* Transient, until the helpers gain their users. */
--    (void)advance_pc;
--    (void)guest_xlen;
--    (void)guest_gpr;
--    (void)insn_fetch;
--    (void)decode_ldst_insn;
-+    struct cpu_user_regs *regs = gf->regs;
-+    mmio_info_t info = { .is_write = false };
-+    struct decoded_insn di = {};
-+    unsigned int xlen = guest_xlen(regs);
-+    unsigned int shift;
-+    int rc;
+ #include <asm/imsic.h>
++#include <asm/p2m.h>
  
--    return -EOPNOTSUPP;
-+    /* The guest's XLEN couldn't be determined (see guest_xlen()). */
-+    if ( !xlen )
-+        return -EOPNOTSUPP;
-+
-+    /* A fault taken re-reading the instruction is redirected to the guest. */
-+    if ( !insn_fetch(gf, xlen, &di) )
-+        return 0;
-+
-+    if ( !decode_ldst_insn(&di, xlen) || di.is_write )
-+        return -EOPNOTSUPP;
-+
-+    shift = BITS_PER_BYTE * (sizeof(info.data) - di.len);
-+
-+#ifdef EMULATE_LOAD_DEBUG
-+    gdprintk(XENLOG_DEBUG, "pc=%#lx, addr=%#"PRIpaddr", len=%u, shift=%u\n",
-+             regs->sepc, gf->gpa, di.len, shift);
-+#endif
-+
-+    rc = do_mmio(&info, gf->gpa, di.len);
-+    if ( rc )
-+        return rc;
-+
-+    /*
-+     * Per the ISA, x0 always holds zero: a load into it still takes place,
-+     * but its result is discarded, and regs->zero has to stay 0.
-+     */
-+    if ( di.reg )
-+        *guest_gpr(regs, &di) = di.is_unsigned
-+                                ? (info.data << shift) >> shift
-+                                : (long)(info.data << shift) >> shift;
-+
-+    advance_pc(regs, di.insn_len);
-+
-+    return 0;
+ /*
+  * Limits of the riscv,imsics DT properties, bounded by the width of the
+@@ -375,6 +376,75 @@ static int __init imsic_parse_node(const struct dt_device_node *node,
+     return 0;
  }
  
- static int emulate_store(const struct guest_fault *gf)
-@@ -535,6 +569,13 @@ void handle_guest_page_fault(struct cpu_user_regs *regs, unsigned long cause)
-         break;
-     }
- 
-+    /* The device rejected the access: inject an access fault, as h/w does. */
-+    if ( rc == -EIO )
-+    {
-+        inject_access_fault(&gf);
-+        return;
-+    }
++/*
++ * Map the physical IMSIC guest interrupt file (G-file) assigned to vCPU
++ * into the domain's stage-2 guest-physical address space.
++ *
++ * In the machine's physical address space (SPA), each hart's IMSIC
++ * supervisor-level file (S-file) is located at offset 0 of its address
++ * block, followed contiguously by GEILEN guest files at offsets of
++ * 1, 2, ..., N pages.
++ *
++ * Because a guest OS running in VS-mode expects its own supervisor-level
++ * interrupt file to be at offset 0 of its guest-physical IMSIC block, the
++ * hypervisor must use stage-2 address translation to map the vCPU's
++ * guest-physical "supervisor" page (GPA offset 0) to the specific
++ * physical guest file page (SPA offset guest_file_id) on the physical hart.
++ *
++ * A vCPU runs on the pCPU the scheduler picked for it (v->processor), and
++ * the guest file it is given (guest_file_id, from the vGEIN allocator)
++ * belongs to that very pCPU's IMSIC. A guest_file_id of 0 indicates that no
++ * hardware guest file is selected (matching the architectural behavior where
++ * vGEIN = 0 in the hstatus CSR selects no guest external interrupt source),
++ * requiring the VS-file to be emulated in software.
++ *
++ * Consequently the mapping installed here is only valid as long as the vCPU
++ * stays on that pCPU. When it migrates, a VS-file is acquired on the new
++ * pCPU and mapped at the very same GFN, so the stale mapping needs no
++ * explicit tear-down: it is simply replaced.
++ *
++ * The base guest-physical address advertised to the guest in the device
++ * tree matches offset 0 of the vCPU's virtual IMSIC block. Stage-2
++ * translation ensures that guest supervisor accesses to this page are
++ * transparently routed to the real hardware VS-file granted to it on
++ * the pCPU it currently runs on.
++ */
++int imsic_map_guest_file(struct vcpu *v, unsigned int vsfile_id)
++{
++    struct domain *d = v->domain;
++    unsigned int cpu = v->processor;
++    paddr_t gaddr = GUEST_IMSIC_S_BASE + (IMSIC_MMIO_PAGE_SZ * v->vcpu_id);
++    paddr_t paddr, guest_offset;
++    int res;
 +
-  out:
-     if ( rc )
-         domain_crash(current->domain,
++    /* Nothing to map in the case of sw interrupt file. */
++    if ( !vsfile_id )
++        return 0;
++
++    guest_offset = vsfile_id * IMSIC_MMIO_PAGE_SZ;
++
++    paddr = imsic_cfg.msi[cpu].base_addr + imsic_cfg.msi[cpu].offset +
++            guest_offset;
++
++#ifdef IMSIC_DEBUG
++    dprintk(XENLOG_DEBUG,
++            "%s: %pv: ga(%#"PRIpaddr") -> pa(%#"PRIpaddr"), cpu(%u), "
++            "guest_file_id(%u) base_addr(%#"PRIpaddr") offset(%#lx)\n",
++            __func__, v, gaddr, paddr, cpu, vsfile_id,
++            imsic_cfg.msi[cpu].base_addr, imsic_cfg.msi[cpu].offset);
++#endif
++
++    res = map_regions_p2mt(d, gaddr_to_gfn(gaddr),
++                           PFN_DOWN(IMSIC_MMIO_PAGE_SZ), maddr_to_mfn(paddr),
++                           arch_dt_passthrough_p2m_type());
++    if ( res )
++        dprintk(XENLOG_ERR,
++                "%s: Failed to map %#"PRIpaddr" to the guest at %#"PRIpaddr"\n",
++                __func__, paddr, gaddr);
++
++    return res;
++}
++
+ int cf_check vcpu_imsic_init(struct vcpu *v)
+ {
+     struct vimsic_state *imsic_state;
+diff --git a/xen/arch/riscv/include/asm/imsic.h b/xen/arch/riscv/include/asm/imsic.h
+index b01756614d51..d619a5bb1280 100644
+--- a/xen/arch/riscv/include/asm/imsic.h
++++ b/xen/arch/riscv/include/asm/imsic.h
+@@ -101,4 +101,6 @@ unsigned int vcpu_guest_file_id(const struct vcpu *v);
+ 
+ int vimsic_make_domu_dt_node(struct kernel_info *kinfo, unsigned int *phandle);
+ 
++int imsic_map_guest_file(struct vcpu *v, unsigned int vsfile_id);
++
+ #endif /* RISCV_IMSIC_H */
 -- 
 2.56.1
 
