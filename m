@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D0CD606A31A
-	for <xen-devel@archiver.kernel.org>; Fri, 25 Dec 2026 13:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA99606A31F
+	for <xen-devel@archiver.kernel.org>; Fri, 25 Dec 2026 13:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZv+dyQM
-Received: from list by lists.xenproject.org with outflank-mailman.1549802.1722941 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJFsm8Qv
+Received: from list by lists.xenproject.org with outflank-mailman.1549817.1722952 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xh5b0-0002hr-D1; Fri, 25 Dec 2026 13:44:34 +0000
+	id 1xh5fl-0003V3-SP; Fri, 25 Dec 2026 13:49:29 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1549802.1722941; Fri, 25 Dec 2026 13:44:34 +0000
+Received: by outflank-mailman (output) from mailman id 1549817.1722952; Fri, 25 Dec 2026 13:49:29 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xh5b0-0002hk-AH; Fri, 25 Dec 2026 13:44:34 +0000
-Received: by outflank-mailman (input) for mailman id 1549802;
- Fri, 25 Dec 2026 13:44:32 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xh5fl-0003Uu-Oq; Fri, 25 Dec 2026 13:49:29 +0000
+Received: by outflank-mailman (input) for mailman id 1549817;
+ Fri, 25 Dec 2026 13:49:29 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xh5ay-0002he-Ka
- for xen-devel@lists.xenproject.org; Fri, 25 Dec 2026 13:44:32 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xh5fl-0003Uo-9f
+ for xen-devel@lists.xenproject.org; Fri, 25 Dec 2026 13:49:29 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xh5ay-00EN0B-1a
- for xen-devel@lists.xenproject.org; Fri, 25 Dec 2026 14:44:32 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xh5fk-00Fwz2-Mw
+ for xen-devel@lists.xenproject.org; Fri, 25 Dec 2026 14:49:28 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2e72e8-e002-0a2a0a5209dd-0a2a4503e358-38
- for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 14:44:32 +0100
-Received: from [209.85.218.51] (helo=mail-ej1-f51.google.com)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b2e73a6-8faa-0a2a0a5109dd-0a2a4506989c-40
+ for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 14:49:28 +0100
+Received: from [209.85.218.48] (helo=mail-ej1-f48.google.com)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b2e733f-b64b-0a2a45030019-d155da33dd29-3
- for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 14:44:32 +0100
-Received: by mail-ej1-f51.google.com with SMTP id
- a640c23a62f3a-c598afac7ebso465392666b.1
- for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 05:44:31 -0800 (PST)
+ id 6b2e7468-3eaf-0a2a45060019-d155da30edb7-3
+ for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 14:49:28 +0100
+Received: by mail-ej1-f48.google.com with SMTP id
+ a640c23a62f3a-c55995a9ca3so400385966b.1
+ for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 05:49:28 -0800 (PST)
 Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
  [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a5f292csm542632466b.31.2026.12.25.05.44.30
+ a640c23a62f3a-c599a5ca64dsm521815866b.15.2026.12.25.05.49.27
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 25 Dec 2026 05:44:31 -0800 (PST)
+ Fri, 25 Dec 2026 05:49:27 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,66 +52,67 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798206271; x=1798811071; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798206568; x=1798811368; darn=lists.xenproject.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tVIA1mB7O7poNS9+o+Vyj1yt4sRgQIk9EFNtgwAYOp8=;
-        b=hZv+dyQMWqBU8qWyq9e7oqfZlKctmr2i70OEtC8bGYNm2boXZGUiUgFGkh+vacXj6t
-         CazP1NIGJSDVA4Yc1BsoAZxMt6hl0gzxmAeuLFnk+BXtzpH9AsZKWJUYGsnx78AByV07
-         Cw+1OS3yrxGzbwQLijtSZT/3uBj0AnXI1/hjRBZ2O6azW7UetA6slXKfRenGWKTluKw5
-         xrm1ahyJ1R1FkYJRu4PRVBuZPuyUt6WK+w3fmvAjiOXpPOczN8qpKzM/w65Ou97FZSws
-         FzDRbggKC2kq7i30iUafuWsZo1T4dDKH0J/E3VLvxCiZAL6AqXToIhaTLGhoXb+d5YPW
-         VGlg==
+        bh=IMYPOhm8n4pePovD4rjTYKfvxMU0B+I3FQZgnzvReLg=;
+        b=jJFsm8QvZZYlLzmws5Fl2SBbB1hhkgSXE900VDUVKkYZdv9YlmycojNL/uED6jhUHW
+         IudBcEZ4isXETJ9MC3+S0jbUOfRRowah50sG+7BK03gOrHJvUfPlhz+DXVdHKkeX6oqT
+         HiElCAkiMjGCXhM+06STDoBSOc0vhQ1zacdBr3xBkfvz/6WII1zmcPtEIAK3yAMsW/ya
+         2NorZzhYOx0DbvAuD00jtn+c/7Bb9JJ9dNfoziGFWkP/iYHHSe1aN50EM1yes0HS1mrE
+         s2/ruz8uDSJj/qs1hcblrap8PzbKr+RKBOhcyjAhRS0mBn8l2cq7vpPKU//VjLYnaKES
+         1r5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798206271; x=1798811071;
+        d=1e100.net; s=20260707; t=1798206568; x=1798811368;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tVIA1mB7O7poNS9+o+Vyj1yt4sRgQIk9EFNtgwAYOp8=;
-        b=PJZmv3LRWb/RgI9+G3aLYzNdj7KLAr8cBAOP8nN0yR0q7jYCdcAhKrA0/LySMGBbRj
-         iVJhcJQ9sT3wkSWX2uuo/5ciW+hr1/8jKorq5ZYn8IZg5o+4b6Gw4BiMYEPmKEQ0cZlI
-         SolmlSAF/SyMjAnDv27NcI1MUAitDCkeef4aS0kk9OvlJXZIzfOgHchAY35ZGNRXOTEe
-         oUGmAloCt/LW7N7NG7XT/5olkCoYESjoBp9o55iirLl+vZNeWqzRiXvZWC1c4gtUxU9K
-         SVls0c3cyh8+FaiDKtcEay6f4qJ724/KEptB6mJsAHQ2SDAUXMwGku6yruY3GdJn/n/p
-         CGPw==
-X-Forwarded-Encrypted: i=1; AL+hErHpQi2NhbfaydcPIhyLlIne4fHiW0CLko81jm0Ev9nuk4p1Q3U7huDSo2Rf4tHRA+2eC7G+C5nPOYs=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uGobNOENXzmZJFRp49JyaELkT5vYH5UO1IcgjplW4pMjEWf2LuZ
-	htRmq2b1NHzrcj3NQ0MhPWOKGBbiNh1czOPId2IEqfsbNYMLfYMPB6Zp2xrlsw==
-X-Gm-Gg: AZFdTZdxUfpD5sZwHWzCp6fXigyABO1f0hEXhKpd8046uVh680PCftX1pjrspcXwpnp
-	nGyhA8eAePZeY4qSq/GXeSmw02pnI6WFHnB9YiCLweCXbUCaeHFShk2YMAg6kmt5FbmzdPGoWlC
-	ar+0yblLEbszJKkk5s/J62qgjeVRKdNkZmYMlnsD2yM4k8FHL0sPVV/WWuheX/72LY2hsrKJFku
-	QoEZEOdNLAl643oi6i+GPEODwIWObQ33emPXPDlCML2VX71NtEsRnp0GoQfZCVOb+aseNErZoTO
-	2wA3eBK5GYuYfBgzaymGTp5yWbGGaMwFaNgXlIbfofnPtLr/8OCHghpgxrLhD1pn9/Y0X/RTSgv
-	Q2Mru2YxWHsXNZEE4K6IzsiMCHBfJ2YyT7RXU9Go5iyD4+pW32eangHNsgMuc76FLxQS0I44air
-	g5qcTsWYB4oq9TGZH7Mthzcq3HH/W8sK5gE9jJX8GVXfCleACPh7yRgwsfdjgCnhDfBDpA53iHl
-	qGKcHJShF/p5U5WbolQEd1pPBTaybYJWF2wBfHKErrOb2aKwExVe0G3NSjP9rh/4bwzLgIPOC2U
-	BVe41xcfH1vXHxsMQVjH/2DHYnh7MYqoO1cDI5ZZOyLR4Eq0UdnUpyXPmT0SiikpcVqlE+t3iVi
-	y8L1FV3VJqB9PB2X/zyc8fCk=
-X-Received: by 2002:a17:907:72d0:b0:c59:9ce4:d701 with SMTP id a640c23a62f3a-c59ea961098mr595355066b.49.1798206271353;
-        Fri, 25 Dec 2026 05:44:31 -0800 (PST)
-Message-ID: <cd6ce46f-cf6d-4360-a33c-3913a255885c@gmail.com>
-Date: Fri, 25 Dec 2026 14:44:30 +0100
+        bh=IMYPOhm8n4pePovD4rjTYKfvxMU0B+I3FQZgnzvReLg=;
+        b=ZObdhPYCTJjdWiARCMcUXsoKjE6+EyOJitrD2JgVSMZpaSMNEzduRxFoujDaw1AY8A
+         /oNb0EKa3duUWSNrMPMKTPCaRE26iv1ycpHkT7LXis1Hunf4VaZpWTKelvzApE5iH8UO
+         8YXb070+7/xGrsTCgmqiFDbd44FySGGw0DqR8npkYvBsgmN4Iw2Zkg+gsLweyRS8Vr4b
+         w9GNZMGkKL6KF8dmoAaVHYhDGm5Fv3zjn43VedcA27X8siVUjjWuT9Tp+fBpCEsXNhrT
+         V6edG7CTtwOKFTCEuPcb8xOU/bKIQVSQTw8RbG6bayT9zi3YR9NUnjufKG5Votj0/5ZO
+         MxvQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnRzR5B9pfnL4sHCCDpuOcRn3ExlQM3tClTfQ3Qxri3q53rLuR5gp+C9bhsvyUYeZN0SDRUuqHgYA=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uG3NJYyK4VpGHv5beI2O/KpuQijUgte2V7qZfyWgZIUPyxHh4GS
+	eU/bGmOVoIv+8yNTmiMzicPF3sqZKQN7cyFbla03Ia0PHP1BR69amDFiU70Vpg==
+X-Gm-Gg: AZFdTZdfgkHoBt0cG1brir0hnwtuhTufe/BhkjonNNCdrOceG62iVJRKMaIXus57Z9H
+	ibNGG7EXagwgTjfCbxiUowwdkCkp64iWGUFMpAvzHHWoxs0U8I2WpiNOPQpLMOaobjitm94pgqk
+	so47Svy64NvevOBAQsXQNM28QAnGynuZ37M2V3FCNqqEd7pEABeKb/Kj0+Q2zLbPNK9hnrdyjb4
+	Lg5gI4VrZrPHRBs+BQ7tfuULulp9HzVE+V3UwQ2oTQRdcbjil48G38fCMfySTs6mbv5qvFZcr7M
+	pPidSe5Xp7YVED+iVUGrTvPBGayou1XRWkYbIQIW47pO3FmrcCGV8ukYLmdTtNFQS4Pu/GGj/ZS
+	J85FI4eIm0u2qlueNRzEbwP4tMQiWDJnvFC3G0ZTXNZAItk2SMQ0IekODqX+9H4p/z48X7ubjox
+	Tvahq4TW8KQoZBKi1BT4ks8SPRcoO7xgZvbDwsjQZBRNaNHlS1/t9wIqGQ17wiuByLWE/mg6Gew
+	fm0W9UBM8sJ1jM35Rhh9DVnxjTULvGRan+KwT0vjFGCEt24QN3nT67yk9BbvSQ3msjA6PxzhS91
+	t8T4ErkzD6l3Gqt4IIEHrDTOjhA286qMDDQBacZChDYcx/WMrG/eQFv/ay/orqMLB3ANBRhtLy4
+	njKhDLTJEW+pDN07N6dy9n8U=
+X-Received: by 2002:a17:907:940f:b0:c58:f229:4522 with SMTP id a640c23a62f3a-c59ea81d0e7mr744761166b.35.1798206567937;
+        Fri, 25 Dec 2026 05:49:27 -0800 (PST)
+Message-ID: <9a8a7268-6bc8-424b-b096-6afe296b27f3@gmail.com>
+Date: Fri, 25 Dec 2026 14:49:26 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] xen/riscv: mask old value in _generic_cmpxchg()
+Subject: Re: [PATCH v2 1/2] xen/riscv: mask sub-word values in emulated
+ xchg/cmpxchg
 To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>, xen-devel@lists.xenproject.org
 Cc: Alistair Francis <alistair.francis@wdc.com>,
  Baptiste Le Duc <baptiste.le-duc@vates.tech>,
  Connor Davis <connojdavis@gmail.com>
 References: <179818170345.483489.16704613739660927601@otcaix.iscas.ac.cn>
- <179818170345.483489.16038455864914506336@otcaix.iscas.ac.cn>
+ <179818170345.483489.14463512214059737833@otcaix.iscas.ac.cn>
 Content-Language: en-US
 From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <179818170345.483489.16038455864914506336@otcaix.iscas.ac.cn>
+In-Reply-To: <179818170345.483489.14463512214059737833@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-33051d/1798206272-31D4787D-5E1DA9FC/0/0
+X-purgate-ID: tlsNG-16d1c6/1798206568-FCD47099-61D413BB/0/0
 X-purgate-type: clean
-X-purgate-size: 1073
+X-purgate-size: 2068
 X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
@@ -123,28 +124,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 12/25/26 7:55 AM, Yang Wang wrote:
-> In cmpxchg(), a negative signed 32-bit `old` value (e.g. (int32_t)-1,
-> also reachable through atomic_cmpxchg() which operates on `int`) is
-> sign-extended when converted to unsigned long before __cmpxchg() is
-> called.
+> In xchg() and cmpxchg(), signed 8-bit and 16-bit values are converted to
+> unsigned long before __xchg() and __cmpxchg() are called, sign-extending
+> negative inputs (e.g. (int8_t)-1) across the upper bits.
 > 
-> On RV64, _generic_cmpxchg() zero-masks `ret` with `mask`
-> (`GENMASK(31, 0)`) inside the LR/SC loop, but passes the unmasked `old`
-> directly to `bne %[ret], %z[old_], 1f`. Because the upper 32 bits of
-> `ret` are zero while those of `old_` are all ones, the comparison always
-> fails, nothing is stored, and the returned `ret` equals `old` after the
-> cast to `*ptr`'s type, silently fooling the caller into thinking the
-> exchange succeeded.
+> emulate_xchg_1_2() and emulate_cmpxchg_1_2() shift `new` and `old` left
+> by `new_val_bit` without masking them with `mask`:
 > 
-> Mask `old` with `mask` when passing `[old_]` to the inline assembly so
-> both operands of `bne` are consistently zero-extended.
+> - In emulate_xchg_1_2() and emulate_cmpxchg_1_2(), unmasked upper 1-bits
+>    in `new_` corrupt adjacent bytes in the containing 32-bit word via
+>    `or %[scratch], %[scratch], %z[new_]`.
+> - In emulate_cmpxchg_1_2(), `old_val` is masked with `mask` while `old_`
+>    retains the upper sign-extension bits, so `bne %[old_val], %z[old_], 1f`
+>    is taken and nothing is stored. Because emulate_cmpxchg_1_2() still
+>    returns `old_val` (which equals `old` after casting back to the type
+>    of `*ptr`), the caller observes an apparent success while memory is
+>    left unchanged.
+> 
+> Mask `new_` and `old_` with `mask` and use `unsigned long` for the
+> shifted/masked temporaries (`new_`, `old_`, `old`, `old_val`, `scratch`)
+> so that both operands of `bne` remain zero-extended on RV64 (avoiding
+> 32-bit `sllw` sign-extension when bit 31 is set, such as uint8_t >= 0x80
+> at offset 3 or uint16_t >= 0x8000 at offset 2).
+
+Nit: the current code doesn't use sllw there, so the parenthesis reads
+as if it described an existing bug. Maybe something like:
+
+   Mask `new_` and `old_` with `mask`, and use unsigned long for them
+   and for the other locals of the two macros (`old`, `old_val`,
+   `scratch`): bne compares full 64-bit registers and `old_val` is
+   zero-extended by `mask`, whereas a 32-bit `old_` may be held
+   sign-extended on RV64 (e.g. when computed with sllw), which would
+   make the comparison fail whenever bit 31 is set, i.e. for a uint8_t
+   >= 0x80 at offset 3 or a uint16_t >= 0x8000 at offset 2.
+
 > 
 > Fixes: 51dabd6312ce ("xen/riscv: introduce cmpxchg.h")
 > Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-> ---
-LGTM:
-
-Reviewed-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-
-~ Oleksii
 
