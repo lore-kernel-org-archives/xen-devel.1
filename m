@@ -2,41 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DCB606A31A
-	for <xen-devel@archiver.kernel.org>; Sun, 27 Dec 2026 13:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530AC606A31A
+	for <xen-devel@archiver.kernel.org>; Sun, 27 Dec 2026 15:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=karunya.edu.in header.i=@karunya.edu.in header.a=rsa-sha256 header.s=google header.b=UKbiNEhn
-Received: from list by lists.xenproject.org with outflank-mailman.1550049.1723137 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UjlqfbWU
+Received: from list by lists.xenproject.org with outflank-mailman.1551361.1723153 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xhnxb-0002Kj-Mz; Sun, 27 Dec 2026 13:06:51 +0000
+	id 1xhq6e-0004mh-9T; Sun, 27 Dec 2026 15:24:20 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1550049.1723137; Sun, 27 Dec 2026 13:06:51 +0000
+Received: by outflank-mailman (output) from mailman id 1551361.1723153; Sun, 27 Dec 2026 15:24:20 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xhnxb-0002Kb-JH; Sun, 27 Dec 2026 13:06:51 +0000
-Received: by outflank-mailman (input) for mailman id 1550049;
- Fri, 25 Dec 2026 17:09:41 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xhq6e-0004ma-4w; Sun, 27 Dec 2026 15:24:20 +0000
+Received: by outflank-mailman (input) for mailman id 1551361;
+ Sun, 27 Dec 2026 15:24:18 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jayeshv@karunya.edu.in>) id 1xh8nV-00053s-EF
- for xen-devel@lists.xenproject.org; Fri, 25 Dec 2026 17:09:41 +0000
+ (envelope-from <gabi.qs.mail@gmail.com>) id 1xhq6c-0004mB-7C
+ for xen-devel@lists.xenproject.org; Sun, 27 Dec 2026 15:24:18 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xh8nU-0010Se-MY
- for xen-devel@lists.xenproject.org; Fri, 25 Dec 2026 18:09:40 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xhq6Z-009gIq-RR
+ for xen-devel@lists.xenproject.org; Sun, 27 Dec 2026 16:24:15 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jayeshv@karunya.edu.in>)
- id 6b2ea2f3-2eae-0a2a0a5409dd-0a2a4504de92-42
- for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 18:09:40 +0100
-Received: from [209.85.210.54] (helo=mail-ot1-f54.google.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jayeshv@karunya.edu.in>)
- id 6b2ea353-b57f-0a2a45040019-d155d236e8f2-3
- for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 18:09:40 +0100
-Received: by mail-ot1-f54.google.com with SMTP id
- 46e09a7af769-86667bee4d4so2091183a34.2
- for <xen-devel@lists.xenproject.org>; Fri, 25 Dec 2026 09:09:40 -0800 (PST)
+ (envelope-from <gabi.qs.mail@gmail.com>)
+ id 6b312d3c-02d0-0a2a0a5309dd-0a2a450c8178-16
+ for <xen-devel@lists.xenproject.org>; Sun, 27 Dec 2026 16:24:15 +0100
+Received: from [209.85.221.53] (helo=mail-wr1-f53.google.com)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <gabi.qs.mail@gmail.com>)
+ id 6b312d9f-f479-0a2a450c0019-d155dd35cc3c-3
+ for <xen-devel@lists.xenproject.org>; Sun, 27 Dec 2026 16:24:15 +0100
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4f154008758so1658804f8f.0
+ for <xen-devel@lists.xenproject.org>; Sun, 27 Dec 2026 07:24:15 -0800 (PST)
+Received: from laptop-fedora.tail006fee.ts.net ([91.117.19.152])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4efd74898d5sm47640583f8f.25.2026.12.27.07.24.13
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 27 Dec 2026 07:24:14 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -45,192 +50,228 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=karunya.edu.in header.i="@karunya.edu.in" header.h="Content-Type:Cc:To:Subject:Message-ID:Date:From:MIME-Version"
-ARC-Seal: i=1; a=rsa-sha256; t=1798218579; cv=none;
-        d=google.com; s=arc-20260327;
-        b=P+gL73DJ2ASPfoz/6F7GjQWFTB1EyP/a7YDfAGS2r+dqYL9g5RKZ2/MhsAmo8v3vXx
-         oHEv83jMJsvdMQJghzUULldYfEtEfmycNM4y2HHlrGm4CoVEi9MrskGb6ejf21m2a+I7
-         zL1n40iFe5aKxQ8fHnTIMd0bPKJN9bp+1jBrj7u6bR7xisUjcIJBKVMI5yjFpx/iSiB/
-         qvbc6DzVpsTZPB+I4wYrrNiUGJ1uRliiPxTEi5Zr1OFNpUGUTKs5J9BrPDEvGnJqWpGX
-         DauuXCZr1RWCV669WogGblEah/moSQV5sL5MnAQRyr2PBdS4ML1KiBfnojmj7nZVyE8M
-         IEPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=5ABN1gHd0zGtIqNzsV9KSSO/l6Y8GDcNEoLBiSEXUcM=;
-        fh=r1zvbekKjPd6doWufh4O7h9WzyOTH97Dpv1xL4K6cB0=;
-        b=BXLwTSMw6rU8earZiBp/nQdKmmsRSveEWdkOrRkTZcLBx/YeLxTI+3padfFnvOXdXo
-         HPSXlCRvMc0IAn4SDYDQ6pipT3hHHiKdpxRmioVpLiOmXJt660N/qzInxr6uy4xryWXv
-         uATH/DtC+ZyTQtI3iDGAm0qqiGfgI8L6IRcRBhr7n7oONru7R2Hr8kE4KAFQIwyUmVxP
-         pN7aQAzrACDUvLRkmz20r1V3uJxNN4Iy1arjqKW6IW6szkUljNwFgPI293Hn8pOV/oZT
-         GC1xnxx4rbzXd55yMQ17bfh2GBZIKYgzCTg65V/kS/2hCHDkPWA27YqmazONHCop2PpP
-         mS7A==;
-        darn=lists.xenproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=karunya.edu.in; s=google; t=1798218579; x=1798823379; darn=lists.xenproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ABN1gHd0zGtIqNzsV9KSSO/l6Y8GDcNEoLBiSEXUcM=;
-        b=UKbiNEhnXxy8plIPqp51NLYg8XESEtSFhaCHdoMXFjVA4WO21VnVfD4DBwAMpv/AtC
-         XdHop5hZYR2FtbC0opdnn/PxbDpb/4ty3L7kUlIu6uPnCJJ6brmzocx9EV9A7udVMP6W
-         QkLsdps5dO4uaWQEKJPhvWFuNLPL0ftm0jdQU=
+        d=gmail.com; s=20260707; t=1798385055; x=1798989855; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FTAc2e7Z97QvP1Rpzty7YIF7N9/bmG2aXus2amOWd3s=;
+        b=UjlqfbWUZmTgyAdt2vBvwClrMS6+viOaN+4N6ISfp4C3a2ED3+4w/8VMyz/Xl+ohID
+         0eX2XBtfJe0qdFsaaIGR9aLxfXYdvSG9jALoDv8uTOhuSvaRzY1ZCfdg3PwkQJNLSZRD
+         3Irvd6b9rIE8ufCq64nXtd/lSB65dGSvhMe5fJyVUdwDfansvmobAL/lX6wblPZYhN16
+         b9gvRP063QTgFqa+9rx1Fw1s3D0pps6Iv4vStta7Vx7GAHRBbLF74hhT+4LFWzqNhYM2
+         DfpHVBjVVwRqnggz0x6VrV8bVmmjPrt2T470MxXKqvoLx8nAkF30Q8P1/uUdle1CiAJO
+         GHrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798218579; x=1798823379;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5ABN1gHd0zGtIqNzsV9KSSO/l6Y8GDcNEoLBiSEXUcM=;
-        b=hor0dQOQSt1lsV8hLN6eh4PrDK7AbKJ2jGMz99uCBH273OQ68ZVyD9et++Xz+s0wgQ
-         PDEVIorMGotdclG1+iuiti0H0nE9FdFBH19d5dxBElkDqf+cAlZahcj7ttIALHGLDqOM
-         4pnU0kWSMSXVtt7ZSneALn0QnkaqcDapPozMeg7Pluz6WYBLkUabJOfrQu/ISwZnTGcA
-         1ktb0OV6t3403WtdmBYp5FKesHpasfkB1/Png5zn02g0X0IHcM1koLZBRAyZOB2dz/aO
-         hK/8reEqa3P/AtGiaAHo/i8Zscwc+a7KqgbKQpSbcxrOnrXMMFvGWzAzglpx6sZQnlkg
-         /8XQ==
-X-Gm-Message-State: AB4q+uGElu3/qajHwdGNO19x5VvooDAcDiQRbiJNhvLHpBkv/DrzUzDV
-	KgiQ3BComahZMv497BNgDow+MWb2gHMjqln5rVO31gGVXuR9GWXM0GNR6fD0wcymZhRsTp5HXu0
-	YJs8cNPifziDz/svSwXqmyezt19u7szNvt/HDTNFFl7L+UmYNYG+mv/dBwXE=
-X-Gm-Gg: AZFdTZd3zJZzBMX8NPMoGVS7h7FfFn0re4FDdFnvutAvF/P23I9rfbZCF4eTzV5YcR8
-	Y/nDORlEX9Ym1D37QvYzvNX/yjVCXArWsb4ZO4ursHO8et93mpbrg2kZIxHfibBXlXw5sBpTV9m
-	dQmg9iaDqTB2UzF2UBayfj3Nk5FoO9E189UZORJgejyT0KDYiGUbBDzGLdrVuH9B1XSkTn4a+Tm
-	cPL5zfcRPYPnxuFi/sKg1b6n8P5PdHYbjLPC7SkYOC5o79fWFvWX3Woy3OLOfjR/82nArCphRht
-	HzKFIj28NyK+k9ELbqD/cDt14WCQzROlEaBmp/vUoTHUFbSRAQaEYsi9NCwfzd1C/KQU1j2/DRT
-	c4o56xLcvMiXHjquy1ST5GMAXSryOL9koeZ4bMQJFQIEXgUejL9EMrxKKK9KFlcZazxdtC7ixX6
-	8Izp76ZV06EFgeBA==
-X-Received: by 2002:a05:6808:1b12:b0:4b9:e65b:8c2c with SMTP id
- 5614622812f47-5899dcc8e39mr11614519b6e.26.1798218578286; Fri, 25 Dec 2026
- 09:09:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798385055; x=1798989855;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FTAc2e7Z97QvP1Rpzty7YIF7N9/bmG2aXus2amOWd3s=;
+        b=IODerDUGTOjFm+jidcIfyuVDreYTcBNfF8K8AharQz7YksgrskEZyPbd/TTS4bBDc4
+         fadFy1/biEtwl7MGzLEqQfEX9gpgpeqEuocg1WVY5U4r1VeL/9dKi7eBzlqi8qpn76fu
+         qo8v+fgVBxaRDkELK8E5cgiGM/EwWVUIpu7LsatkTNQ0VrWiXJY/+o5LSKbgQ8jkFa0i
+         5huEeMz4oDu1NIHrgdL6IKANmsTUpYFaJeHlhRTEg0ZX95+GnB6AOKt9MXRXyArtfMqL
+         R0qroNl8CkK+2pUVWQSYKoMmDARl76eHtiraF8CZDPa/zX8Nso+EfiNftqNx5wlkAAHg
+         v3OA==
+X-Gm-Message-State: AB4q+uHYrDx652m8394GbWsEVHU9MydT7q02ZVTy75N+7xfabjV17k2g
+	gqs01gqgVK1LH7vVjpOm58bHczLNHJBvqiTwGkkxMAxbOVf/31g0Sfm4qUE4B6q5
+X-Gm-Gg: AZFdTZdi3i6KxLfwDZ7V4SqM8gvDWYx/Wf6OMAYkPCBZeB4jHbEdODYXr3PWD4EtonL
+	kP+90py43l6RjN9QzxeyGJN8Z1Zc/YTBKNRu++m6op8SvWJD+TvipT8uqGm1vntxIr/4HEexcZ7
+	43L/+9uXIYhxvM/KxiNW3wMn1hW7jGYjxwQDTg+jZbSNPvrf6aQZjCAv+wfphY2jyaIek959gCJ
+	Dm/qllIvIACz4CXg8dlXL4Lt+NCEpfe4CQeIfY0J+VjoDsa4ima5qybbMyv5nEgmkjDfDvHCxk3
+	2db5cyKVlJB89pUa/l1EA2mn+orDsJD/GcM7CIO8OuOu2G4m5+Kc0wWWcBD16nbfDwlaEAnM8vw
+	2pqF8TqKif/qIHuEIaer2NpdZ1ltQ3WhIepYLDwMEMzTo7+riimddDKuOf2EaZpBSx4KHGbkoXa
+	FOnqmr5a4yrPmCWHfJVWKi2v7GZL4E/H/nMPbPXjzfNQ9dpPRdJNFaKoyCuUMvTWmWvBZw/EP/U
+	UPZfodUJl9EK0Fyh4Vk6wMLLt174kfYN0rea3G0lLIypMuCt+b11MeazwwDouupsx/XSfeqInDq
+	unNiWpH1WKdmRDH4Rzphe6LLZfB2DIvOTFhJFLGkM9IGEexc8s5f3JwdEN1a4uZgDZTCz23ikXG
+	Tr1o=
+X-Received: by 2002:a05:6000:144e:b0:4ef:f042:381b with SMTP id ffacd0b85a97d-4f00e1d8527mr23861017f8f.51.1798385055005;
+        Sun, 27 Dec 2026 07:24:15 -0800 (PST)
+From: =?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>
+To: xen-devel@lists.xenproject.org
+Cc: Mykola Kvach <mykola_kvach@epam.com>,
+	=?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Julien Grall <julien@xen.org>,
+	Bertrand Marquis <bertrand.marquis@arm.com>,
+	Michal Orzel <michal.orzel@amd.com>,
+	Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
+Subject: [PATCH] xen/arm: vgic: write virtual affinity with vgic lock taken
+Date: Sun, 27 Dec 2026 16:23:44 +0100
+Message-ID: <20261227152344.68990-1-gabi.qs.mail@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: JAYESH V URK24CO2018 <jayeshv@karunya.edu.in>
-Date: Fri, 25 Dec 2026 22:39:27 +0530
-X-Gm-Features: Aa3M54oXYDSgrN8bdPaAknM3rllbiJsNyxt3xFQcA3dJ07i35piSqGk1579Z7XM
-Message-ID: <CAN2dBo31KDQrwi8rFfQQg7TxjKeposTAjD8pNi0Hvr9MX4nsAA@mail.gmail.com>
-Subject: [PATCH] x86/passthrough: validate PCI device and INTx bounds in pt_irq_{create,destroy}_bind
-To: xen-devel@lists.xenproject.org
-Cc: jan@xenproject.org, roger.pau@amd.com
-Content-Type: multipart/alternative; boundary="000000000000966d0e06637863a2"
-X-purgate-ID: tlsNG-ebf023/1798218580-51ED6B50-7B0310C3/0/0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate-ID: tlsNG-d25034/1798385055-016C6A5B-503C87E7/0/0
 X-purgate-type: clean
-X-purgate-size: 5877
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 6653
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000966d0e06637863a2
-Content-Type: text/plain; charset="UTF-8"
+If an interrupt is still in an LR while vgic_migrate_irq() is being
+executed, vgic_migrate_irq() will set GIC_IRQ_GUEST_MIGRATING and
+release old->arch.vgic.lock before the caller updates
+rank->vcpu[offset].
 
-pt_irq_create_bind() and pt_irq_destroy_bind() previously accepted
-device >= 32 or intx >= 4 on PT_IRQ_TYPE_PCI / PT_IRQ_TYPE_MSI_TRANSLATE
-binds when hvm_irq_dpci is set. While hvm_pci_intx_gsi() and
-hvm_pci_intx_link() mask their outputs, __hvm_pci_intx_{assert,deassert}()
-only guard the pci_intx.i bitmap access with an ASSERT, leaving release
-builds exposed to out-of-bounds bit operations.
+If gic_update_one_lr() ran in between, it would observe the old
+target vCPU, program the physical affinity accordingly and clear
+GIC_IRQ_GUEST_MIGRATING before the new target is published, which
+would lead to a stale state of the physical affinity.
 
-Reject out-of-range device/intx values with -EINVAL before allocating or
-indexing state on both bind and unbind paths.
+Move the rank->vcpu[offset] update inside vgic_migrate_irq() before
+releasing the vgic lock to avoid this race. Change its signature
+to take the domain, the old and new vCPU IDs and a pointer to
+rank->vcpu[offset] instead of the vCPUs, and drop the bool return value
+as the callers no longer need it.
 
-Signed-off-by: jayesh v <jayeshv@karunya.edu.in>
+This is not a security issue. The race needs a guest with a physical
+IRQ assigned, and its only effect is that the interrupt stays on the
+pCPU where the guest's own old vCPU was running, and only until the
+scheduler next migrates the new vCPU to another pCPU. Even if it were,
+Arm non-PCI device passthrough is not security supported.
+
+Fixes: 378384399ed6 ("arm: read/write rank->vcpu atomically")
+Signed-off-by: Gabriel Quintáns Souto <gabi.qs.mail@gmail.com>
 ---
- xen/drivers/passthrough/x86/hvm.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ xen/arch/arm/include/asm/vgic.h |  4 +++-
+ xen/arch/arm/vgic-v2.c          |  8 ++------
+ xen/arch/arm/vgic-v3.c          |  6 ++----
+ xen/arch/arm/vgic.c             | 20 ++++++++++++++------
+ 4 files changed, 21 insertions(+), 17 deletions(-)
 
-diff --git a/xen/drivers/passthrough/x86/hvm.c
-b/xen/drivers/passthrough/x86/hvm.c
-index 21a04f4d4b..bc0f2a0efd 100644
---- a/xen/drivers/passthrough/x86/hvm.c
-+++ b/xen/drivers/passthrough/x86/hvm.c
-@@ -436,6 +436,13 @@ int pt_irq_create_bind(
-         {
-             unsigned int link;
-
-+            if ( pt_irq_bind->u.pci.device >= 32 ||
-+                 pt_irq_bind->u.pci.intx >= 4 )
-+            {
-+                write_unlock(&d->event_lock);
-+                return -EINVAL;
-+            }
+diff --git a/xen/arch/arm/include/asm/vgic.h b/xen/arch/arm/include/asm/vgic.h
+index 85e10ae..4eca237 100644
+--- a/xen/arch/arm/include/asm/vgic.h
++++ b/xen/arch/arm/include/asm/vgic.h
+@@ -340,7 +340,9 @@ int vgic_v3_init(struct domain *d, unsigned int *mmio_count);
+ extern bool vgic_to_sgi(struct vcpu *v, register_t sgir,
+                         enum gic_sgi_mode irqmode, int virq,
+                         const struct sgi_target *target);
+-extern bool vgic_migrate_irq(struct vcpu *old, struct vcpu *new, unsigned int irq);
++extern void vgic_migrate_irq(struct domain *d, unsigned int old_target,
++                             unsigned int new_target, unsigned int irq,
++                             uint8_t *virt_affinity);
+ extern void vgic_check_inflight_irqs_pending(struct vcpu *v,
+                                              unsigned int rank, uint32_t r);
+ 
+diff --git a/xen/arch/arm/vgic-v2.c b/xen/arch/arm/vgic-v2.c
+index 6b5d290..845a3fd 100644
+--- a/xen/arch/arm/vgic-v2.c
++++ b/xen/arch/arm/vgic-v2.c
+@@ -152,12 +152,8 @@ static void vgic_store_itargetsr(struct domain *d, struct vgic_irq_rank *rank,
+ 
+         /* Only migrate the vIRQ if the target vCPU has changed */
+         if ( new_target != old_target )
+-        {
+-            if ( vgic_migrate_irq(d->vcpu[old_target],
+-                             d->vcpu[new_target],
+-                             virq) )
+-                write_atomic(&rank->vcpu[offset], new_target);
+-        }
++            vgic_migrate_irq(d, old_target, new_target, virq,
++                             &rank->vcpu[offset]);
+     }
+ }
+ 
+diff --git a/xen/arch/arm/vgic-v3.c b/xen/arch/arm/vgic-v3.c
+index 96b81c3..8cebdf0 100644
+--- a/xen/arch/arm/vgic-v3.c
++++ b/xen/arch/arm/vgic-v3.c
+@@ -142,10 +142,8 @@ static void vgic_store_irouter(struct domain *d, struct vgic_irq_rank *rank,
+ 
+     /* Only migrate the IRQ if the target vCPU has changed */
+     if ( new_vcpu != old_vcpu )
+-    {
+-        if ( vgic_migrate_irq(old_vcpu, new_vcpu, virq) )
+-            write_atomic(&rank->vcpu[offset], new_vcpu->vcpu_id);
+-    }
++        vgic_migrate_irq(d, old_vcpu->vcpu_id, new_vcpu->vcpu_id, virq,
++                         &rank->vcpu[offset]);
+ }
+ 
+ static int __vgic_v3_rdistr_rd_mmio_read(struct vcpu *v, mmio_info_t *info,
+diff --git a/xen/arch/arm/vgic.c b/xen/arch/arm/vgic.c
+index d3ea82a..5eeddd7 100644
+--- a/xen/arch/arm/vgic.c
++++ b/xen/arch/arm/vgic.c
+@@ -463,10 +463,14 @@ static int vgic_get_virq_priority(struct vcpu *v, unsigned int virq)
+     return ACCESS_ONCE(rank->priority[virq & INTERRUPT_RANK_MASK]);
+ }
+ 
+-bool vgic_migrate_irq(struct vcpu *old, struct vcpu *new, unsigned int irq)
++void vgic_migrate_irq(struct domain *d, unsigned int old_target,
++                      unsigned int new_target, unsigned int irq,
++                      uint8_t *virt_affinity)
+ {
+     unsigned long flags;
+     struct pending_irq *p;
++    struct vcpu *new = d->vcpu[new_target];
++    struct vcpu *old = d->vcpu[old_target];
+ 
+     /* This will never be called for an LPI, as we don't migrate them. */
+     ASSERT(!is_lpi(irq));
+@@ -478,8 +482,9 @@ bool vgic_migrate_irq(struct vcpu *old, struct vcpu *new, unsigned int irq)
+     /* nothing to do for virtual interrupts */
+     if ( p->desc == NULL )
+     {
++        write_atomic(virt_affinity, new_target);
+         spin_unlock_irqrestore(&old->arch.vgic.lock, flags);
+-        return true;
++        return;
+     }
+ 
+     /* migration already in progress, no need to do anything */
+@@ -487,7 +492,7 @@ bool vgic_migrate_irq(struct vcpu *old, struct vcpu *new, unsigned int irq)
+     {
+         gprintk(XENLOG_WARNING, "irq %u migration failed: requested while in progress\n", irq);
+         spin_unlock_irqrestore(&old->arch.vgic.lock, flags);
+-        return false;
++        return;
+     }
+ 
+     perfc_incr(vgic_irq_migrates);
+@@ -495,25 +500,28 @@ bool vgic_migrate_irq(struct vcpu *old, struct vcpu *new, unsigned int irq)
+     if ( list_empty(&p->inflight) )
+     {
+         irq_set_affinity(p->desc, cpumask_of(new->processor));
++        write_atomic(virt_affinity, new_target);
+         spin_unlock_irqrestore(&old->arch.vgic.lock, flags);
+-        return true;
++        return;
+     }
+     /* If the IRQ is still lr_pending, re-inject it to the new vcpu */
+     if ( !list_empty(&p->lr_queue) )
+     {
+         vgic_remove_irq_from_queues(old, p);
+         irq_set_affinity(p->desc, cpumask_of(new->processor));
++        write_atomic(virt_affinity, new_target);
+         spin_unlock_irqrestore(&old->arch.vgic.lock, flags);
+         vgic_inject_irq(new->domain, new, irq, true);
+-        return true;
++        return;
+     }
+     /* if the IRQ is in a GICH_LR register, set GIC_IRQ_GUEST_MIGRATING
+      * and wait for the EOI */
+     if ( !list_empty(&p->inflight) )
+         set_bit(GIC_IRQ_GUEST_MIGRATING, &p->status);
+ 
++    write_atomic(virt_affinity, new_target);
 +
-             digl = xmalloc(struct dev_intx_gsi_link);
-             girq = xmalloc(struct hvm_girq_dpci_mapping);
+     spin_unlock_irqrestore(&old->arch.vgic.lock, flags);
+-    return true;
+ }
+ 
+ void arch_move_irqs(struct vcpu *v)
+-- 
+2.56.1
 
-@@ -644,11 +651,19 @@ int pt_irq_destroy_bind(
-         unsigned int bus = pt_irq_bind->u.pci.bus;
-         unsigned int device = pt_irq_bind->u.pci.device;
-         unsigned int intx = pt_irq_bind->u.pci.intx;
--        unsigned int guest_gsi = hvm_pci_intx_gsi(device, intx);
--        unsigned int link = hvm_pci_intx_link(device, intx);
-+        unsigned int guest_gsi, link;
-         struct hvm_girq_dpci_mapping *girq;
-         struct dev_intx_gsi_link *digl, *tmp;
-
-+        if ( device >= 32 || intx >= 4 )
-+        {
-+            write_unlock(&d->event_lock);
-+            return -EINVAL;
-+        }
-+
-+        guest_gsi = hvm_pci_intx_gsi(device, intx);
-+        link = hvm_pci_intx_link(device, intx);
-+
-         list_for_each_entry ( girq, &hvm_irq_dpci->girq[guest_gsi], list )
-         {
-             if ( girq->bus         == bus &&
---
-2.43.0
-
---000000000000966d0e06637863a2
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">pt_irq_create_bind() and pt_irq_destroy_bind() previously =
-accepted<br>device &gt;=3D 32 or intx &gt;=3D 4 on PT_IRQ_TYPE_PCI / PT_IRQ=
-_TYPE_MSI_TRANSLATE<br>binds when hvm_irq_dpci is set. While hvm_pci_intx_g=
-si() and<br>hvm_pci_intx_link() mask their outputs, __hvm_pci_intx_{assert,=
-deassert}()<br>only guard the pci_intx.i bitmap access with an ASSERT, leav=
-ing release<br>builds exposed to out-of-bounds bit operations.<br><br>Rejec=
-t out-of-range device/intx values with -EINVAL before allocating or<br>inde=
-xing state on both bind and unbind paths.<br><br>Signed-off-by: jayesh v &l=
-t;<a href=3D"mailto:jayeshv@karunya.edu.in">jayeshv@karunya.edu.in</a>&gt;<=
-br>---<br>=C2=A0xen/drivers/passthrough/x86/hvm.c | 19 +++++++++++++++++--<=
-br>=C2=A01 file changed, 17 insertions(+), 2 deletions(-)<br><br>diff --git=
- a/xen/drivers/passthrough/x86/hvm.c b/xen/drivers/passthrough/x86/hvm.c<br=
->index 21a04f4d4b..bc0f2a0efd 100644<br>--- a/xen/drivers/passthrough/x86/h=
-vm.c<br>+++ b/xen/drivers/passthrough/x86/hvm.c<br>@@ -436,6 +436,13 @@ int=
- pt_irq_create_bind(<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>=C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int link;<br><br>+ =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if ( pt_irq_bind-&gt;u.pci.device &gt;=3D=
- 32 ||<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 pt_irq_=
-bind-&gt;u.pci.intx &gt;=3D 4 )<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0{<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0write_unlo=
-ck(&amp;d-&gt;event_lock);<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0return -EINVAL;<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
-}<br>+<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0digl =3D xmalloc(=
-struct dev_intx_gsi_link);<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0girq =3D xmalloc(struct hvm_girq_dpci_mapping);<br><br>@@ -644,11 +651,1=
-9 @@ int pt_irq_destroy_bind(<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned=
- int bus =3D pt_irq_bind-&gt;u.pci.bus;<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0unsigned int device =3D pt_irq_bind-&gt;u.pci.device;<br>=C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0unsigned int intx =3D pt_irq_bind-&gt;u.pci.intx;<br>- =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int guest_gsi =3D hvm_pci_intx_gsi(devi=
-ce, intx);<br>- =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int link =3D hvm_pci_in=
-tx_link(device, intx);<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int guest_g=
-si, link;<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct hvm_girq_dpci_mapping=
- *girq;<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct dev_intx_gsi_link *digl=
-, *tmp;<br><br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0if ( device &gt;=3D 32 || intx =
-&gt;=3D 4 )<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0write_unlock(&amp;d-&gt;event_lock);<br>+ =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0return -EINVAL;<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0=
-}<br>+<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0guest_gsi =3D hvm_pci_intx_gsi(devic=
-e, intx);<br>+ =C2=A0 =C2=A0 =C2=A0 =C2=A0link =3D hvm_pci_intx_link(device=
-, intx);<br>+<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0list_for_each_entry ( gi=
-rq, &amp;hvm_irq_dpci-&gt;girq[guest_gsi], list )<br>=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0{<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if ( girq=
--&gt;bus =C2=A0 =C2=A0 =C2=A0 =C2=A0 =3D=3D bus &amp;&amp;<br>--<br>2.43.0<=
-/div>
-
---000000000000966d0e06637863a2--
 
