@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB18606A31F
-	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 02:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1F6606A31F
+	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 02:56:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugkvfP9o
-Received: from list by lists.xenproject.org with outflank-mailman.1551505.1723233 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cdSJM4iz
+Received: from list by lists.xenproject.org with outflank-mailman.1551503.1723224 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xi0uH-0006Uv-4r; Mon, 28 Dec 2026 02:56:17 +0000
+	id 1xi0uC-0006CY-UF; Mon, 28 Dec 2026 02:56:12 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1551505.1723233; Mon, 28 Dec 2026 02:56:17 +0000
+Received: by outflank-mailman (output) from mailman id 1551503.1723224; Mon, 28 Dec 2026 02:56:12 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xi0uH-0006Uk-1G; Mon, 28 Dec 2026 02:56:17 +0000
-Received: by outflank-mailman (input) for mailman id 1551505;
- Mon, 28 Dec 2026 02:56:16 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xi0uC-0006CQ-RK; Mon, 28 Dec 2026 02:56:12 +0000
+Received: by outflank-mailman (input) for mailman id 1551503;
+ Mon, 28 Dec 2026 02:56:12 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <deepakdas.linux@gmail.com>) id 1xi0uG-0006Te-C4
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 02:56:16 +0000
+ (envelope-from <deepakdas.linux@gmail.com>) id 1xi0uC-0006Bh-5G
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 02:56:12 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xi0uF-000x73-PF
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 03:56:15 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xi0uB-006zG3-IU
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 03:56:11 +0100
+Received: from [10.42.69.7] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <deepakdas.linux@gmail.com>)
- id 6b31cfb3-2eae-0a2a0a5409dd-0a2a4506a7f4-10
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 03:56:15 +0100
-Received: from [209.85.210.180] (helo=mail-pf1-f180.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b31cf87-e002-0a2a0a5209dd-0a2a4507ec78-30
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 03:56:11 +0100
+Received: from [209.85.215.169] (helo=mail-pg1-f169.google.com)
+ by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <deepakdas.linux@gmail.com>)
- id 6b31cfce-3eaf-0a2a45060019-d155d2b4ede3-3
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 03:56:15 +0100
-Received: by mail-pf1-f180.google.com with SMTP id
- d2e1a72fcca58-8e8253e8cc1so1966494b3a.1
- for <xen-devel@lists.xenproject.org>; Sun, 27 Dec 2026 18:56:15 -0800 (PST)
+ id 6b31cfca-b4ea-0a2a45070019-d155d7a9d194-3
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 03:56:11 +0100
+Received: by mail-pg1-f169.google.com with SMTP id
+ 41be03b00d2f7-ce15b24ec2fso1873454a12.3
+ for <xen-devel@lists.xenproject.org>; Sun, 27 Dec 2026 18:56:10 -0800 (PST)
 Received: from DESKTOP-BPHFR38.localdomain ([49.36.144.165])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9afd23eb2sm43826642a91.1.2026.12.27.18.56.09
+ 98e67ed59e1d1-3b9afd23eb2sm43826642a91.1.2026.12.27.18.56.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 18:56:12 -0800 (PST)
+ Sun, 27 Dec 2026 18:56:09 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,43 +52,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798426573; x=1799031373; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798426569; x=1799031369; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+ja1QySzr7e0eQo8Dxk5SzrqK7mFQGtaI6ixbaYhC2g=;
-        b=ugkvfP9oEVvVoHcYJvZmH6xLKpx3QvgF/nJkmHwUldhgm8lWGT/8RFAGjguGIsz67o
-         LMnVEtWqaskjIZhyhr3iID6qo4oCuNrztELCvItlUzBZLkDO/+nG8Jcfl1e5U0R0gDxP
-         l5hHVJZGChWNT1tr1UbD227YVbXOgke1OghANdn+EzrSE8Vo91NUpHaKK8C2fG/iuav9
-         wh898B6x2FIBP1CZBLDqWQ+XBJL/vhqQKwfm2BLZf4lcjepyGPnxhj49rHP5MTf95doC
-         Q1I1wNQe1yJtD6PbT6ankw9gpFjI4ZLgIl6i5BJ8QmyNpfD01ZFkYxEDRk65o6psbbF2
-         WV3w==
+        bh=yYIFOR06+r1Fd+6zSdFwejCMHxJGjnz8JcOKFYqnQDg=;
+        b=cdSJM4iz2BssqKpNK984UCR4ZTwF1vfyz/ndJwBoX4167DFgsR6PBBsG9ONHRuodfw
+         k8ItRrtkdC+C9Wd6LxiWOE+kk3e+xVyAc+hXRHw35265FE/oxLZIXFVI6gi3/troG7YY
+         MtOtTYCDozleGXnXxilPwuuE7aREfQbkiFY0Oa9okNQ9gE+2X0laP/hQp25ccHf2q4/I
+         4I+nTFLB5Y3LrOhAaM7Tab5GAgLRsjWtRsggjNR3+JeS5H73v7EYq5/jWc5tJaWk+w5W
+         Qm1SKPKJ7bJkGM2KN/6MLKPZ/Ca8f1Fmv+TVm/uLIZd+oa+XYtJUhlQqCiiCI7h8bRng
+         7uVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798426573; x=1799031373;
+        d=1e100.net; s=20260707; t=1798426569; x=1799031369;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ja1QySzr7e0eQo8Dxk5SzrqK7mFQGtaI6ixbaYhC2g=;
-        b=0Gw1VlN/74CVMchZJ4gmfzvpYHfBOT+XZi61hx5h96D3T3FcPwOUcj+0M+4xqWZVtb
-         1CDMULrfVHy45bt2PBqkyfrzXbHu7zJWKBIXM2VEfWah/t5riw5wONIaC1AkZeN8ZfvT
-         bwAjiJ7fy+9oI21LEhMjyCtvAMRPq+GVgh0mIZFYHOXr2fnMQ1ngzLFGSiP7JRa+EGht
-         GCc+APeRzPgUK+Nka+AvBsy6i/PxVooIHKA2Gd1MmO60bLNBQHDbfycaf8vlkaVRcNPl
-         KvkQW7KZsqc63TcbGVdO7+uNYOGud3QNnX0VPwTpDdoxWr6iEfcljTli4YU88Gg4YRap
-         PSHg==
-X-Gm-Message-State: AB4q+uGiWAGqO9wm3ml6lO9vb5bwxoGSPIWve/b5p2D4qBZ5EMR/sFsW
-	TWphT8h1fK8m/HMFZUgB9typCkYIu+hMR++7vYUWeHWuZswDDM/iAKTExgVDjg==
-X-Gm-Gg: AZFdTZd9DNtVpRDw/mz9CpMj8M9MIGKG1/c7J50yDaFayFFR93rlkJhZkgsyKAmwZBR
-	hzI06q5IMTVwBtmS4w15apa0ozFOgrcikFoDA+RAncwJ9rj3X6A43I9Ty+zHYex4rMpoiqsjhdP
-	kEcNEubPSf2Dql+xaUa6SkqozpbxNG5MJ52pNEJVC0Dwb58sHzuI+/5KOTS5b8Zu4q9ajOwBN0G
-	Suu+FiaWdyuDEAfR0iF2a0yRGUbZTGCnQO4m9yTmsu/ihtJoebddb0tse9gtBYVLb2bfQ/Mr/fr
-	z4ndiA1YEARJqIz9f9id8phYLrVoFAIE9mzR11bPSkAvW5IYOUdcdHfEB/Kdo7B2NkugWC/LAjX
-	WkcE/25EAibUPYKYGQcEAn6rkrMj29aGsHNxJcadzl1bzX3tw8umi7t+P/v+rijb69VT82xuH5q
-	DF9uMeacw2JMryQpAiBOFfCg4AxNyH/4MScpfIqF66IhF4K/nHToF0STVKCGAXq+yOoqssyJdZ6
-	oxPMpCpmG7/VRK6u5BSJzsGS13y9b1vf9uHEjr/LxGG0RbaKqO8t3pQmt50pORF02L706TkKttP
-	PrnofX+pLm+HlEOpWHwA17l1XeMMBkrANq5qkKGSrKr1UhgyTIxa7u/mvx7pmaTouB0VAgYde/I
-	BjBFG62/KU+W6QAx7Toz0Cls7r/1TaWKduw==
-X-Received: by 2002:a17:90b:2703:b0:3bb:a05c:1195 with SMTP id 98e67ed59e1d1-3bbbb7ca402mr13591991a91.35.1798426573465;
-        Sun, 27 Dec 2026 18:56:13 -0800 (PST)
+        bh=yYIFOR06+r1Fd+6zSdFwejCMHxJGjnz8JcOKFYqnQDg=;
+        b=M0a2Pz7WTwzWqCEsqACAuXumX3CveJUr0SxBYFQWCgRvAtDVIUAhhq9GIYnvjcxPrO
+         xmZeo5KWUXG9iw7NhWHM0zAw7z7fszVEt/QO9SzQtOV4q5j4m/xpm/M/gG2PdWquWM/p
+         UIemgcz6ah3OrrNDpp+I5pB8GOWsmGA3rutAk49gb3UufBB8DIsTC8DZmGu0SdjnqGvl
+         /L9KxTQYsZJjq6b/s2jq7+fNCp9LUGA+qsKUtQFMjI2wGwRjTkrTS+Q6tRfwpRoYAqdM
+         eYk0awIlWC6kO9KQVTgAJkx2vtp/p47ZQ0PmIbGDBgp6832m1J3td3GZTSD4raZkhRUr
+         FCBQ==
+X-Gm-Message-State: AB4q+uGf0TsPS1Ta6ipSYXxQSD3N3h2fSAN0hVAlUV+em4hoMDeCgXpK
+	oaSrJasAFaZxtI3rfbQrfOd1ApxFONjlVcVtjQIFKwaVxkmhYZNuXgtZGWwBm9YN
+X-Gm-Gg: AZFdTZdgpglMVyhwsK9auFmM7vmgOcZvX1CLhXQIgCTaV5pKmySTd7EOnGbbelS5gpt
+	jSz2GQRTnrfNkOfDpzv5XHrvvpmy9iqGnL/KIFm4U9xuqTRhe7/9ZdBLOnFdVwnjI3G0blZOkBc
+	v7gmAP2ohIrLA0R0fOFIFEIUvnZAeVwypWKG9ZeTl6NuHupXZUpn9Hi8YHRXu1JMSKvBrXak9xG
+	fjxKzzmIqkoV7mE8b7rTdXctM7lBdjERC+3+M9/pVCkyyRTOZIQRMuCrIxHln6EeQOc0mX3dnQJ
+	SpFAKfkUiv4baGJVwHrM2LVeU1PgBAqVuwhyOB+WHi3YthPqnuanXmHK8ZP7Yv/AbMeXhjkDHrv
+	QPb7Mu7HD4LupYsKUtuqkXKA0np6bIakD0QM/RINUuL4tuWZ76dYdIpB33tF5KxoDU3WwTqhb9p
+	f3djMHE9e8Peq8P2NSr4Z0UKp6ty6r69dwbbaaEcd8YLU6bCuwBxSdz1KKPbQhvXdz4mdQ1b+my
+	PYI+YbgF+Mbv9PRXIwOUng6e7stLcy0ntAZAphph/Qq+dNHMXlQ6W4GmjQ2WEe0Prj/gRIcSv8w
+	eViWKRg7JmEn/b23eFWuMN7Bg6PbCWPTPwxSgMJup2bjL8e/7IWStn1RnwhxX8Z9ZG4RyMinWUq
+	8+MldZqNinRDSOStLAszLTyRXu7EVD4QiDg==
+X-Received: by 2002:a17:90b:6c8:b0:3b5:c68f:3325 with SMTP id 98e67ed59e1d1-3bbbbbc88a4mr14550473a91.61.1798426569357;
+        Sun, 27 Dec 2026 18:56:09 -0800 (PST)
 From: Deepak Das <deepakdas.linux@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: Stefano Stabellini <sstabellini@kernel.org>,
@@ -100,18 +100,18 @@ Cc: Stefano Stabellini <sstabellini@kernel.org>,
 	Daisuke Nishimura <nishimura@valinux.co.jp>,
 	=?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
 	Deepak Das <deepakdas.linux@gmail.com>
-Subject: [PATCH v2 4/6] xen/arm: Do not let vPMU domains count events in Xen
-Date: Mon, 28 Dec 2026 02:55:39 +0000
-Message-ID: <20261228025541.348597-5-deepakdas.linux@gmail.com>
+Subject: [PATCH v2 3/6] xen/arm: Forward the PMU overflow interrupt to vPMU domains
+Date: Mon, 28 Dec 2026 02:55:38 +0000
+Message-ID: <20261228025541.348597-4-deepakdas.linux@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228025541.348597-1-deepakdas.linux@gmail.com>
 References: <20261228025541.348597-1-deepakdas.linux@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-16d1c6/1798426575-FFF5E099-3D6DBBD4/0/0
+X-purgate-ID: tlsNG-ef75cf/1798426571-362C4AE4-F6A36CDD/0/0
 X-purgate-type: clean
-X-purgate-size: 5323
+X-purgate-size: 9772
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -120,173 +120,329 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The guest programs PMEVTYPER<n>_EL0 and PMCCFILTR_EL0 directly, so it
-can set the NSH bit and count events while Xen runs, which leaks
-information about Xen and, through it, about other domains. Before
-FEAT_PMUv3p1 there is no MDCR_EL2.HPMD to prevent this.
+The PMU overflow interrupt is a PPI, which the vGIC cannot route to a
+guest, so a vPMU guest cannot use sampling.
 
-Clear PMCR_EL0.E when entering Xen from a vPMU guest and set it back
-when returning to the guest. The guest's PMCR value is kept in the vPMU
-state, which is now also used for context switch.
+Handle the PPI in Xen and inject GUEST_PMU_PPI into the running vCPU as
+a hardware-mapped virtual PPI, linked to the PPI when the vCPU is
+created. Xen only drops the priority of the PPI, which stays active
+until the guest's EOI deactivates it through the HW bit of the LR.
+Nothing needs to be masked, and Xen is not entered when the guest
+completes the interrupt.
 
-Clearing PMCR_EL0.E also lowers the overflow interrupt. While an
-overflow is pending and the PPI is not active, leave PMCR_EL0.E set on
-entry until the PPI has been taken, so that the overflow is not lost.
+The vGIC moves the active state of the PPI with the vCPU. vpmu_save()
+runs before gic_save_state(), so the PMU has lowered the interrupt by
+the time the PPI is deactivated on the old pCPU. A PPI taken while no
+vPMU vCPU runs is deactivated on the next exit from a guest, unless the
+running vCPU's virtual PPI is waiting for its EOI by then.
+
+The PPI is taken from the first PMU node found in the host device tree.
+The new vGIC has no hardware-mapped PPIs, so there the vPMU gets no
+interrupt.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Deepak Das <deepakdas.linux@gmail.com>
 ---
 Changes in v2:
-- Context only.
+- Link the virtual PPI when the vCPU is created.
+- Do not deactivate a stray PPI while the running vCPU's virtual PPI
+  waits for its EOI.
 
- xen/arch/arm/include/asm/vpmu.h |  2 ++
- xen/arch/arm/traps.c            |  4 +++
- xen/arch/arm/vpmu.c             | 61 +++++++++++++++++++++++++++++++--
- 3 files changed, 64 insertions(+), 3 deletions(-)
+ xen/arch/arm/domain.c           |   3 +
+ xen/arch/arm/include/asm/vpmu.h |   3 +
+ xen/arch/arm/setup.c            |   2 +
+ xen/arch/arm/smpboot.c          |   2 +
+ xen/arch/arm/traps.c            |   3 +
+ xen/arch/arm/vpmu.c             | 150 +++++++++++++++++++++++++++++++-
+ xen/include/public/arch-arm.h   |   1 +
+ 7 files changed, 163 insertions(+), 1 deletion(-)
 
-diff --git a/xen/arch/arm/include/asm/vpmu.h b/xen/arch/arm/include/asm/vpmu.h
-index b133875c31..aa7ca4b831 100644
---- a/xen/arch/arm/include/asm/vpmu.h
-+++ b/xen/arch/arm/include/asm/vpmu.h
-@@ -8,6 +8,8 @@ void vpmu_init(void);
- void vpmu_init_percpu(void);
- int vcpu_vpmu_init(struct vcpu *v);
- void vcpu_vpmu_free(struct vcpu *v);
-+void vpmu_enter_hypervisor(struct vcpu *v);
-+void vpmu_leave_hypervisor(struct vcpu *v);
- void vpmu_save(struct vcpu *v);
- void vpmu_restore(struct vcpu *v);
- void vpmu_update_irq(struct vcpu *v);
-diff --git a/xen/arch/arm/traps.c b/xen/arch/arm/traps.c
-index 2c5d44c021..bab1339aae 100644
---- a/xen/arch/arm/traps.c
-+++ b/xen/arch/arm/traps.c
-@@ -1996,6 +1996,8 @@ void asmlinkage enter_hypervisor_from_guest_preirq(void)
- {
-     struct vcpu *v = current;
- 
-+    vpmu_enter_hypervisor(v);
-+
-     /* If the guest has disabled the workaround, bring it back on. */
-     if ( needs_ssbd_flip(v) )
-         arm_smccc_1_1_smc(ARM_SMCCC_ARCH_WORKAROUND_2_FID, 1);
-@@ -2344,6 +2346,8 @@ void asmlinkage leave_hypervisor_to_guest(void)
-      */
-     if ( needs_ssbd_flip(current) )
-         arm_smccc_1_1_smc(ARM_SMCCC_ARCH_WORKAROUND_2_FID, 0);
-+
-+    vpmu_leave_hypervisor(current);
- }
- 
- /*
-diff --git a/xen/arch/arm/vpmu.c b/xen/arch/arm/vpmu.c
-index b3098107d2..1b380f335b 100644
---- a/xen/arch/arm/vpmu.c
-+++ b/xen/arch/arm/vpmu.c
-@@ -37,6 +37,13 @@ static unsigned int __ro_after_init pmu_irq;
- static DEFINE_PER_CPU(struct irqaction, pmu_irqaction);
- /* The PMU PPI was taken while no vPMU vCPU ran. */
- static DEFINE_PER_CPU(bool, pmu_stray_active);
-+/* PMCR.E was left set on entry, so that the pending PPI can be taken. */
-+static DEFINE_PER_CPU(bool, pmu_e_deferred);
-+
-+static bool pmu_overflow(void)
-+{
-+    return READ_SYSREG(PMOVSSET_EL0) & READ_SYSREG(PMINTENSET_EL1);
-+}
- 
- static void pmu_irq_set_active(bool active)
- {
-@@ -48,6 +55,16 @@ static void pmu_irq_set_active(bool active)
-     spin_unlock_irqrestore(&desc->lock, flags);
- }
- 
-+static void vpmu_stop_counting(const struct vpmu *pmu)
-+{
-+    if ( !this_cpu(pmu_e_deferred) )
-+        return;
-+
-+    WRITE_SYSREG(pmu->pmcr & ~PMCR_E, PMCR_EL0);
-+    isb();
-+    this_cpu(pmu_e_deferred) = false;
-+}
-+
- /*
-  * The PPI uses the guest irq type, so Xen only drops its priority and it
-  * stays active. The vIRQ is injected with the HW bit set: the guest's EOI
-@@ -63,6 +80,8 @@ static void vpmu_interrupt(int irq, void *dev_id)
-         return;
+diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
+index cceb5e1e45..b5666dac9e 100644
+--- a/xen/arch/arm/domain.c
++++ b/xen/arch/arm/domain.c
+@@ -744,6 +744,9 @@ int arch_domain_create(struct domain *d,
+             BUG();
      }
  
-+    vpmu_stop_counting(v->arch.vpmu);
++    if ( is_vpmu_domain(d) && !vgic_reserve_virq(d, GUEST_PMU_PPI) )
++        BUG();
 +
-     vgic_inject_hw_ppi(v, GUEST_PMU_PPI);
+     /*
+      * Virtual UART is only used by linux early printk and decompress code.
+      * Only use it for the hardware domain because the linux kernel may not
+diff --git a/xen/arch/arm/include/asm/vpmu.h b/xen/arch/arm/include/asm/vpmu.h
+index 63c2d93342..b133875c31 100644
+--- a/xen/arch/arm/include/asm/vpmu.h
++++ b/xen/arch/arm/include/asm/vpmu.h
+@@ -4,9 +4,12 @@
+ 
+ struct vcpu;
+ 
++void vpmu_init(void);
++void vpmu_init_percpu(void);
+ int vcpu_vpmu_init(struct vcpu *v);
+ void vcpu_vpmu_free(struct vcpu *v);
+ void vpmu_save(struct vcpu *v);
+ void vpmu_restore(struct vcpu *v);
++void vpmu_update_irq(struct vcpu *v);
+ 
+ #endif /* ASM__ARM__VPMU_H */
+diff --git a/xen/arch/arm/setup.c b/xen/arch/arm/setup.c
+index 328f51b774..21a96bca19 100644
+--- a/xen/arch/arm/setup.c
++++ b/xen/arch/arm/setup.c
+@@ -52,6 +52,7 @@
+ #include <asm/setup.h>
+ #include <xsm/xsm.h>
+ #include <asm/acpi.h>
++#include <asm/vpmu.h>
+ 
+ /*
+  * Sanitized version of cpuinfo containing only features available on all
+@@ -403,6 +404,7 @@ void asmlinkage __init noreturn start_xen(unsigned long fdt_paddr)
+ 
+     init_maintenance_interrupt();
+     init_timer_interrupt();
++    vpmu_init();
+ 
+     timer_init();
+ 
+diff --git a/xen/arch/arm/smpboot.c b/xen/arch/arm/smpboot.c
+index 93e3245ae4..6011c8c77f 100644
+--- a/xen/arch/arm/smpboot.c
++++ b/xen/arch/arm/smpboot.c
+@@ -33,6 +33,7 @@
+ #include <asm/acpi.h>
+ #include <asm/tee/tee.h>
+ #include <asm/setup.h>
++#include <asm/vpmu.h>
+ 
+ /* Override macros from asm/page.h to make them work with mfn_t */
+ #undef virt_to_mfn
+@@ -468,6 +469,7 @@ void asmlinkage noreturn start_secondary(void)
+      */
+     init_maintenance_interrupt();
+     init_timer_interrupt();
++    vpmu_init_percpu();
+     init_tee_secondary();
+ 
+     local_abort_enable();
+diff --git a/xen/arch/arm/traps.c b/xen/arch/arm/traps.c
+index 2c34c6f9db..2c5d44c021 100644
+--- a/xen/arch/arm/traps.c
++++ b/xen/arch/arm/traps.c
+@@ -42,6 +42,7 @@
+ #include <asm/smccc.h>
+ #include <asm/traps.h>
+ #include <asm/vgic.h>
++#include <asm/vpmu.h>
+ #include <asm/vtimer.h>
+ 
+ /*
+@@ -2031,6 +2032,8 @@ void asmlinkage enter_hypervisor_from_guest(void)
+ #endif
+ 
+     vgic_sync_from_lrs(v);
++
++    vpmu_update_irq(v);
  }
  
-@@ -188,17 +207,51 @@ void vcpu_vpmu_free(struct vcpu *v)
-     XFREE(v->arch.vpmu);
- }
+ void asmlinkage do_trap_guest_sync(struct cpu_user_regs *regs)
+diff --git a/xen/arch/arm/vpmu.c b/xen/arch/arm/vpmu.c
+index 455fe92aa7..b3098107d2 100644
+--- a/xen/arch/arm/vpmu.c
++++ b/xen/arch/arm/vpmu.c
+@@ -1,13 +1,21 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
  
--void vpmu_save(struct vcpu *v)
-+void vpmu_enter_hypervisor(struct vcpu *v)
- {
-     struct vpmu *pmu = v->arch.vpmu;
--    unsigned int i, n;
++#include <xen/acpi.h>
++#include <xen/cpu.h>
++#include <xen/device_tree.h>
+ #include <xen/errno.h>
++#include <xen/irq.h>
+ #include <xen/macros.h>
++#include <xen/notifier.h>
++#include <xen/percpu.h>
+ #include <xen/sched.h>
+ #include <xen/xmalloc.h>
  
-     if ( !pmu )
-         return;
+ #include <asm/cpregs.h>
+ #include <asm/cpufeature.h>
++#include <asm/gic.h>
+ #include <asm/sysregs.h>
++#include <asm/vgic.h>
+ #include <asm/vpmu.h>
  
-     pmu->pmcr = READ_SYSREG(PMCR_EL0);
-+    if ( !(pmu->pmcr & PMCR_E) )
-+        return;
+ #define PMU_ALL_COUNTERS    0xffffffffU
+@@ -25,14 +33,154 @@ struct vpmu {
+     register_t evcntr[31];
+ };
+ 
++static unsigned int __ro_after_init pmu_irq;
++static DEFINE_PER_CPU(struct irqaction, pmu_irqaction);
++/* The PMU PPI was taken while no vPMU vCPU ran. */
++static DEFINE_PER_CPU(bool, pmu_stray_active);
 +
-+    /*
-+     * Clearing PMCR.E would lower the PPI before Xen takes it. While an
-+     * overflow is pending, leave it set until vpmu_interrupt() has run.
-+     */
-+    if ( pmu_irq && !vgic_hw_ppi_is_active(v, GUEST_PMU_PPI) &&
-+         pmu_overflow() )
++static void pmu_irq_set_active(bool active)
++{
++    struct irq_desc *desc = irq_to_desc(pmu_irq);
++    unsigned long flags;
++
++    spin_lock_irqsave(&desc->lock, flags);
++    gic_hw_ops->set_active_state(desc, active);
++    spin_unlock_irqrestore(&desc->lock, flags);
++}
++
++/*
++ * The PPI uses the guest irq type, so Xen only drops its priority and it
++ * stays active. The vIRQ is injected with the HW bit set: the guest's EOI
++ * deactivates the PPI, which can then fire again.
++ */
++static void vpmu_interrupt(int irq, void *dev_id)
++{
++    struct vcpu *v = current;
++
++    if ( !v->arch.vpmu )
 +    {
-+        this_cpu(pmu_e_deferred) = true;
++        this_cpu(pmu_stray_active) = true;
 +        return;
 +    }
 +
-     WRITE_SYSREG(pmu->pmcr & ~PMCR_E, PMCR_EL0);
-     isb();
++    vgic_inject_hw_ppi(v, GUEST_PMU_PPI);
 +}
 +
-+void vpmu_leave_hypervisor(struct vcpu *v)
++/* Called on exit from a guest, after the LRs have been synced. */
++void vpmu_update_irq(struct vcpu *v)
 +{
-+    const struct vpmu *pmu = v->arch.vpmu;
-+
-+    this_cpu(pmu_e_deferred) = false;
-+
-+    if ( pmu && (pmu->pmcr & PMCR_E) )
-+        WRITE_SYSREG(pmu->pmcr, PMCR_EL0);
++    /*
++     * A stray PPI has had its priority dropped by now. Leave it active if
++     * this vCPU's virtual PPI is waiting for its EOI.
++     */
++    if ( unlikely(this_cpu(pmu_stray_active)) )
++    {
++        if ( !v->arch.vpmu || !vgic_hw_ppi_is_active(v, GUEST_PMU_PPI) )
++            pmu_irq_set_active(false);
++        this_cpu(pmu_stray_active) = false;
++    }
 +}
 +
-+void vpmu_save(struct vcpu *v)
++void vpmu_init_percpu(void)
 +{
-+    struct vpmu *pmu = v->arch.vpmu;
-+    unsigned int i, n;
++    struct irqaction *action = &this_cpu(pmu_irqaction);
 +
-+    if ( !pmu )
++    if ( !pmu_irq )
 +        return;
 +
-+    vpmu_stop_counting(pmu);
-     pmu->pmselr = READ_SYSREG(PMSELR_EL0);
-     pmu->pmcnten = READ_SYSREG(PMCNTENSET_EL0);
-     pmu->pminten = READ_SYSREG(PMINTENSET_EL1);
-@@ -253,6 +306,8 @@ void vpmu_restore(struct vcpu *v)
-     WRITE_SYSREG(pmu->pminten, PMINTENSET_EL1);
-     WRITE_SYSREG(pmu->pmcnten, PMCNTENSET_EL0);
-     isb();
--    WRITE_SYSREG(pmu->pmcr, PMCR_EL0);
++    action->name = "vpmu";
++    action->handler = vpmu_interrupt;
++    action->dev_id = NULL;
++    action->free_on_release = 0;
++    if ( setup_irq(pmu_irq, 0, action) )
++    {
++        printk(XENLOG_WARNING "CPU%u: Unable to set up PMU IRQ%u\n",
++               smp_processor_id(), pmu_irq);
++        return;
++    }
 +
-+    /* The exit to the guest sets PMCR.E. */
-+    WRITE_SYSREG(pmu->pmcr & ~PMCR_E, PMCR_EL0);
-     isb();
++    vgic_init_hw_ppi(irq_to_desc(pmu_irq));
++}
++
++void __init vpmu_init(void)
++{
++    static const struct dt_device_match pmu_matches[] __initconst =
++    {
++        DT_MATCH_COMPATIBLE("arm,armv8-pmuv3"),
++        DT_MATCH_COMPATIBLE("arm,cortex-a35-pmu"),
++        DT_MATCH_COMPATIBLE("arm,cortex-a53-pmu"),
++        DT_MATCH_COMPATIBLE("arm,cortex-a55-pmu"),
++        DT_MATCH_COMPATIBLE("arm,cortex-a57-pmu"),
++        DT_MATCH_COMPATIBLE("arm,cortex-a72-pmu"),
++        DT_MATCH_COMPATIBLE("arm,cortex-a73-pmu"),
++        DT_MATCH_COMPATIBLE("arm,cortex-a76-pmu"),
++        DT_MATCH_COMPATIBLE("arm,cortex-a78-pmu"),
++        DT_MATCH_COMPATIBLE("arm,neoverse-n1-pmu"),
++        { /* sentinel */ },
++    };
++    const struct dt_device_node *node;
++    int irq;
++
++    if ( !cpu_has_pmu || !acpi_disabled )
++        return;
++
++    /* The new vGIC has no hardware-mapped PPIs. */
++    if ( IS_ENABLED(CONFIG_NEW_VGIC) )
++    {
++        printk(XENLOG_WARNING "vPMU: no PMU interrupt with the new vGIC\n");
++        return;
++    }
++
++    node = dt_find_matching_node(NULL, pmu_matches);
++    if ( !node )
++        return;
++
++    irq = platform_get_irq(node, 0);
++    if ( irq < NR_GIC_SGI || irq >= NR_GIC_LOCAL_IRQS )
++    {
++        printk(XENLOG_WARNING "vPMU: %s does not use a PPI\n",
++               dt_node_full_name(node));
++        return;
++    }
++
++    pmu_irq = irq;
++    vpmu_init_percpu();
++}
++
++static int cpu_vpmu_callback(struct notifier_block *nfb, unsigned long action,
++                             void *hcpu)
++{
++    if ( action == CPU_DYING && pmu_irq )
++        release_irq(pmu_irq, NULL);
++
++    return NOTIFY_DONE;
++}
++
++static struct notifier_block cpu_vpmu_nfb = {
++    .notifier_call = cpu_vpmu_callback,
++};
++
++static int __init cpu_vpmu_notifier_init(void)
++{
++    register_cpu_notifier(&cpu_vpmu_nfb);
++
++    return 0;
++}
++__initcall(cpu_vpmu_notifier_init);
++
+ int vcpu_vpmu_init(struct vcpu *v)
+ {
+     if ( !is_vpmu_domain(v->domain) )
+         return 0;
+ 
+     v->arch.vpmu = xzalloc(struct vpmu);
++    if ( !v->arch.vpmu )
++        return -ENOMEM;
++
++    if ( pmu_irq )
++        vgic_map_hw_ppi(v, GUEST_PMU_PPI, pmu_irq);
+ 
+-    return v->arch.vpmu ? 0 : -ENOMEM;
++    return 0;
  }
+ 
+ void vcpu_vpmu_free(struct vcpu *v)
+diff --git a/xen/include/public/arch-arm.h b/xen/include/public/arch-arm.h
+index 61f96d80cb..ffa550db8f 100644
+--- a/xen/include/public/arch-arm.h
++++ b/xen/include/public/arch-arm.h
+@@ -508,6 +508,7 @@ typedef uint64_t xen_callback_t;
+ 
+ /* Interrupts */
+ 
++#define GUEST_PMU_PPI           23
+ #define GUEST_TIMER_VIRT_PPI    27
+ #define GUEST_TIMER_PHYS_S_PPI  29
+ #define GUEST_TIMER_PHYS_NS_PPI 30
 -- 
 2.43.0
 
