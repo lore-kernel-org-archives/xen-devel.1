@@ -2,43 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA42606A31F
-	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 13:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A110606A31F
+	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:05:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=p88PrYQ2
-Received: from list by lists.xenproject.org with outflank-mailman.1551737.1723519 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=T1zQupaE
+Received: from list by lists.xenproject.org with outflank-mailman.1551745.1723528 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiAem-0001tF-5X; Mon, 28 Dec 2026 13:20:56 +0000
+	id 1xiBL3-0007U2-4b; Mon, 28 Dec 2026 14:04:37 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1551737.1723519; Mon, 28 Dec 2026 13:20:56 +0000
+Received: by outflank-mailman (output) from mailman id 1551745.1723528; Mon, 28 Dec 2026 14:04:37 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiAem-0001t8-0u; Mon, 28 Dec 2026 13:20:56 +0000
-Received: by outflank-mailman (input) for mailman id 1551737;
- Mon, 28 Dec 2026 13:20:55 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xiAel-0001t2-Du
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 13:20:55 +0000
+	id 1xiBL3-0007Tv-0q; Mon, 28 Dec 2026 14:04:37 +0000
+Received: by outflank-mailman (input) for mailman id 1551745;
+ Mon, 28 Dec 2026 14:04:35 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2bcf7817d0005ffa@swg.vates.tech>)
+ id 1xiBL1-0007Tp-AP
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 14:04:35 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xiAei-002Bc4-Qf
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 14:20:52 +0100
-Received: from [10.42.69.10] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b326214-02d0-0a2a0a5309dd-0a2a450ad962-22
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 14:20:52 +0100
-Received: from [74.6.135.123] (helo=sonic310-13.consmr.mail.bf2.yahoo.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b326233-f2d2-0a2a450a0019-4a06877b90bd-3
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 14:20:52 +0100
-Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic310.consmr.mail.bf2.yahoo.com with HTTP; Mon, 28 Dec 2026 13:20:51 +0000
-Received: by hermes--production-ir2-7c4859dc89-622bg (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID e73a9e350e53d6b302fda1fb2c631041; 
- Mon, 28 Dec 2026 13:20:47 +0000 (UTC)
+ id 1xiBL0-007GKf-2c
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 15:04:34 +0100
+Received: from [10.42.69.9] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2bcf7817d0005ffa@swg.vates.tech>)
+ id 6b326c50-e002-0a2a0a5209dd-0a2a4509903a-30
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 15:04:34 +0100
+Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2bcf7817d0005ffa@swg.vates.tech>)
+ id 6b326c6e-be1a-0a2a45090019-b9ff1c12904f-3
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 15:04:32 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a2bcf7817d0005ffa.007 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 28 Dec 2026 14:04:26 +0000
+Received: from [192.168.1.72] (areims-651-1-80-194.w90-18.abo.wanadoo.fr
+ [90.18.187.194]) (Authenticated sender: baptiste.le-duc)
+ by mail2.vates.fr (Postfix) with ESMTPSA id F13C8920046;
+ Mon, 28 Dec 2026 14:04:25 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,119 +53,100 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1798464051; bh=hfQGaMaNXrDMg9AXxBTJic9dNkRU1uz6nNnHqYdzmqI=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=p88PrYQ2McV8sRPVx1fxaeDyPNYQ2K4bQ++plrd6jKF8oJWjWLP5ajkQ6PSfmUc1LPbh3fyVh7g
- dSvqq+Mrd1DD0/GIFe/F+2FIJNDiTo1FIlLSnjZaF+WyGmhr4vU8RFx6f6cmrGo5LhSs1x5Kg5qrN
- jiGRXxVq9hTIjIreyukAULvPuQ9DosRgzYMKKDXlsaHyDeIjrXRZKo/cqKGwP+uIwbPhVfTqRLhqa
- eLpOkrhu98R2o6ON8u27av3ts8XyctXMH35qRV3PEXhlS9DmTTcbvEGnoFjomXDVn+qKh5sv4Nb3A
- rHnFFgNmlm11g8itgezA2jP3UTgKy0XuPBvA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798464051; bh=nA7iJ9/suwpkKilZFOUEOJyOdLTfO5BBz4K87/7zNmc=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=Xdqx9+t7XwofnLPiB9Wv6IPvAtf
- 6YFd0eEmdBlsvJ2rJLPKcK0P4O2e3scyuBTWl9yXIcTVHuq5/WZYgRAJzbsAhYF/TWeEzSG7Dd9Qx
- BKpT62PpzEcfGa9Cjr4T7jsFtuMff6QaheiUoWLBEqPW5/d9NbAfEvkYRMKRtV1Tn5UbDGcof0wIz
- md+FCHxZb2W8841Ax60Bb1bvI+2ZfOlY1O/lbjoQTtGSctZ1ELuJy5gktvGW2WbY0CYnVs8TeGwwX
- 8nzm8ml8/C5CHK6mGtROTw94PWEWW3yAYUHua9dxKXeW4qeFMSzAKIuuI1jDR7uHoQB34nN0mw9q4
- 31crxxw==
-X-YMail-OSG: shLFG4wVM1nVihu.XC.Er._jsCqJtUy0XPKRKMOpCK9H.yvWCSmmhz2rjy.smaA
- yzn_qj2sDLHQ5o4qLIPjHybRDj9NFMlbczS_SYiMCgfsBRLpRWb5Tbh8Kf0f95Oan7Gif3jBruhm
- 4FBeo2401PNyHK1Am74zycPXbpa15j3ZPmRvftzbVB1bTINWoNxV5x3pCvYTTJVs75ySjIFqgrCz
- 8BcTmTBo.iUYsthWBDCsAg61HVWK_T6H3Itp_nyhOcrJA7_FJ8pe8Ma3BZEJ2jUl_odb5CA1KR1o
- XDiDixv5kDrhKRdkY3iuEd35IG1wmAxIH6.tHFS6q1lZe9rDBEwNQp8ux.JEVsX_kh1KTBk4op4v
- Q2dvw5nNd_aYuzrRA7fKNkFHCRVXz.5oq3gboYdRj6FDmUxK71Qxxt2n2snMo0.hMjlE6Gdfl7ZN
- 7bPKClROay8WgBD44OmDVYYCb5peWXQq4jg48NQu1L1VFivnMOI9INbv0IGyA95V.KXqL8F5S1Pl
- B0E0vgHWQ_a70y3URKpatO0Y.5wioK2pPRsJg34veQhRJ0xdQleQjyXZYxTxGfIBxG16kkB.nzyU
- 1JnOpbIHRJ8_xjf24_fEjRaEZKGJ3f0bs4nT9QlJ17H0Tx3seFPaiHfNEzVVy1X53oXTRmvWsuAS
- NMWJwMW3uwYwuw51iU6vjrP377ESIIZP.w6BqAyabtaaxD2fK6CrxbLlhNnq04plr7HcbZ6c2K2E
- lbqmMZeDGIoMg4I9ZfRwGHKVeqcQgR5jyj8yCxz71n87H3zt3CLrfRxW0k5X79CZQO5IHrUABjfD
- kdkhOfU5CRxNv4SMxyl.vVlqstMTv.rg23Dajejrupt2NrvlFOgi1JXTpmG6QTLXI2_5DZ3lRPpE
- DTScz9NJyLFOxiloi4ILVEA1xyal_cQSKBxW7cStC_qgPZhV0hYulU0i3aoy.6vMAD72V93zEufW
- .z4M_ZmK0DCXuBWbX3aYF2BvHLtrNe1MZEXiEEFgSgaf_5t8.kM_lIfW_7rDxaXwoZW0q_BvHR0f
- 1mwLjPy4PNOjwUWzB3yxTz5Nu58BYXKdV5L7gk5cc46toLmXwxIQ06tJs9L966XDuPbyWOQGU1Yd
- 3dDv1R50CCqzfqIPIippAq_DOd7UD9v5KZuRMXHKtMNIdhvUbJu9wwJZyIET.MWp2I2LV5TyaV9v
- yLLmrEzkd2iowsOuzwSXNkDoHGTn9hvGBaXRtfaph7cVCKZ7QSgaD9ELDTfR9cMdbJF_C3lRT3pZ
- z5vHiP3ECgyeL8MVWK6K9zVpa4vTOr3cYh6Edw.7bXJY.PUnUYpK_snO3kBkvqOwQUesXK5edZNl
- ZpqC6aeF6gywggXUHdGRi9IUK59ehL_FNTEsvCo8AIK4AW.aZGte1CzSW2h7FTOQHDhgCqomjn.5
- opPAdNiC_r08IuoV7.TOPBKp0rKFfw4108oq_r2ej7Dq.0sb57u2srCRTDf5EYJ4ypuhc9PmBNab
- gjZp5CgDTDyxJ295H.3oqGjfvpVi4k60Acx__LPq.m..PjoOJ.29bTrWmc42A7703dcduQKs5bK8
- VoPqjv8GrktEPbQxkNSO5pFPLcafKAP14DqCgKOXfjlCVONMu_m.gNd4EZHXtUPW4b_gB1H1pNwE
- wBaxjQVMKDJS_7ToyrJo.UMRWajWpS92LbT7QaJVH9zlDbNsdpAktzjEzF8N2lWoB5Vq7yXf3vlT
- UscDWXOLJ4PurA39oKzhih2GUbWcf28vhrAL8i9xLAuaExjyufT6Pr0rZMXKcLSGll4DEn89FWoc
- lpdgwKYHDbMLrPIB_xdaJBIUqcbPVkG.PmQA9KFQHzNHS3Acbr1fg6CeegtXDSamDd9zgIyRogv7
- sP64oGlushlxOx7vCgliDoxRIaDX6xm0I5PPIl47Nu8Zg2p4V5ZpZyswbD308GLQ5_gKnNWVlK5o
- QQTQ4i1Z_5HfyK0VZoQY.cT8tsHKxmPUudr8L.tOPO.Sjlk9ddrzWJmY03LA6qApO4PndvY.78xD
- TL3jdZCIJw2QQmJ.XJLCzZ_6qb6FBMdS2Aet3n1kPg1mA0YKELqANzm3XIpW36o9MNQGFsaZ7j_S
- dIZLpUM4oaOuU_oXqq_TCBiW011_D2Td8l9Gz9_fseaKANOnUVR4WqH2DvNU.46hSHV3vcsaIAjd
- psrKyZE0E2_M3vHZzqNTmP78vB5v7_luNBnJbtnS21kZHbsdG8dhrZ64D64m4kbigiglmOfDkXQY
- phs3LgPc.KZW1EECrDeFjEnygLdGzMU3RC9l3GK04ux8ppw8kB_PgLMaPar4-
-X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 81c2ddc2-90f4-456b-b5a1-69138fff19a0
-Message-ID: <e1371a25-1332-47b0-9bef-bb980405c732@aol.com>
-Date: Mon, 28 Dec 2026 14:20:45 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=+BnUy835TrrZEayxQNVG8/vSeeG/3VMOdHPeQPboDoQ=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
+ b=T1zQupaE5I3dyIksmuZBm71slvE47qZ3VbLdEJGkZBqAzSdHPA3WoNQHNDvBhsF2bI4TazASZ
+ NmHYqvbZi6cmGpQri4oWEaVWQfnGPfcj5h3G79a9uFeLkTeKQiwMRlJ4Tcb2w8ReAO6lJmNl3N6
+ rjjZtRXxL9aqbtwsMB1B7Gw0PgVfUNvN9R10TZ/f+EiXefInkxLeaZh3+8wlzExIn6YAZSul+FS
+ ZOqBpLH0p61Tmzjvi1VdM4cwXG8YYunUyQa8Akg2QIw0EJdwikn5sXmJrISoiSNUpDcxoJBFs91
+ QARN4rcXXTppOXps+GAnF6CsTXdYyfAh+lmw0AwOB6tw==
+X-Zone-Loop: 7085f4034b5a0f668223c210cdfd1fecc726cfacb589
+x-campaign-type: default
+x-transaction-id: d22118a3-a706-444f-8bd2-831ac9a7ba4d
+x-swg-uid: 01-6e7e8ac9-9515-473c-88c2-125e7e17a3ab
+X-Mailer: Sweego
+Message-ID:
+ <1798466666.8631fc262581453bbf619ec5b2062170.1a2bcf7817d0005ffa@vates.tech>
+x-swg-bid: 1798466666.8631fc262581453bbf619ec5b2062170.1a2bcf7817d0005ffa
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/cpuid: Fix XSAVES to depend on XSAVEC
-To: Andrew Cooper <andrew.cooper3@citrix.com>
-Cc: roger.pau@amd.com, roger@xenproject.org, teddy.astie@vates.tech,
- xen-devel@lists.xenproject.org, chunjie.zhu@citrix.com
-References: <20261226163709.304285-1-andrew.cooper3@citrix.com>
- <20261228041659.11027-1-chunjie.zhu@citrix.com>
- <ca29d551-3a39-46db-9fc7-a07174e343ed@citrix.com>
- <fedb36ec-c584-4474-bb97-6f987eae0080@aol.com>
- <4250f210-0554-4e93-855f-b135795397a7@citrix.com>
-Content-Language: en-US
-From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <4250f210-0554-4e93-855f-b135795397a7@citrix.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-4011c0/1798464052-526DECFC-E7BA670F/0/0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 01/39] xen/riscv: don't advertise IDC structures in
+ the vAPLIC DT node
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Cc: xen-devel@lists.xenproject.org, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
+ Connor Davis <connojdavis@gmail.com>, 
+ Andrew Cooper <andrew.cooper3@citrix.com>, 
+ Anthony PERARD <anthony.perard@vates.tech>, 
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>, 
+ Julien Grall <julien@xen.org>, 
+ =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
+ Stefano Stabellini <sstabellini@kernel.org>
+In-Reply-To: <cf3ceb7499c6a4ae9c606d3aa60d30a327c7c55b.1798106449.git.oleksii.kurochko@gmail.com>
+References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
+ <cf3ceb7499c6a4ae9c606d3aa60d30a327c7c55b.1798106449.git.oleksii.kurochko@gmail.com>
+Date: Mon, 28 Dec 2026 15:04:19 +0100
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798466660; l=1822;
+ i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
+ bh=sOsUvYzEqc4LG5k8Ph899sTTIB34na88RwSUOlaE/kY=;
+ b=0vGWYoyeJMV9PZOURrhu/6OHLznHeTAYAxCTpM9VeUxTfBgl3jlplPbQQdzOc9t3IzuktcEw0
+ Saykm+aE2ucCkfLvlGm4iBtMYlS7jyX8TydhEczyMgHtkKg9WCKNEiZ
+X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
+ pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1798466666188
+X-purgate-ID: tlsNG-bad1c0/1798466673-3BED6034-80B42901/0/0
 X-purgate-type: clean
-X-purgate-size: 1731
-X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-purgate-size: 1822
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 28.12.2026 13:58, Andrew Cooper wrote:
-> On 28/12/2026 12:43 pm, Jan Beulich wrote:
->> On 28.12.2026 13:29, Andrew Cooper wrote:
->>> On 28/12/2026 4:16 am, chunjie.zhu@citrix.com wrote:
->>>> On 26.12.2026 16:37, Andrew Cooper wrote:
->>>>> XSAVEC indicates support for the compressed xsave format, and supervisor
->>>>> states do not exist in the uncompressed format.
->>>> Is there an architectural requirement that XSAVES implies XSAVEC?
->>>> I couldn't find an explicit statement to that effect in the SDM.
->>> See the top comment of this dictionary in gen-cpuid.py.  Most of what is
->>> expressed here comes from unwritten rules.
->> Which suggests that ...
->>
->>> These dependencies are present to give guests a coherent view, and to
->>> simplify Xen's logic.  e.g. in this case it means we can check
->>> cp->xstate.xsavec instead of "|| xsaves" in some places.
->> ... this reasoning may want be at least in the commit message?
+> vaplic_make_domu_dt_node() sizes the reg property of the guest's APLIC
+> node as APLIC_SIZE(d->max_vcpus), i.e. with an IDC structure per vCPU.
+> IDC structures are used only in direct delivery mode, which vAPLIC in't
+> planned to be supported: it is to emulate MSI delivery mode only, so the
+Typo: which vAPLIC isn't planned to support.
+
+> interrupt domain of a guest holds none, and the region the guest is told
+> about is larger than the one there is.
 > 
-> No - it's simply restating the reason why we have gen-cpuid in the first
-> place,
+> Advertise APLIC_SIZE(0), the domain control region alone, and rename
+> the parameter of APLIC_SIZE() to nr_idcs, as it is the number of IDC
+> structures rather than of CPUs. Drop the BUILD_BUG_ON() checking that
+> the size fits in a cell, as APLIC_SIZE(0) is a constant.
+> 
+> Fixes: 3ecc6da8d633 ("xen/riscv: create APLIC DT node for guest domains")
+> Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Nit: overall reword suggestion:
 
-gen-cpuid.py exists for far more reasons. Even the table in question has
-its primary reason to record true (i.e. not assumed) dependencies.
+    vaplic_make_domu_dt_node() sizes the reg property of the guest's APLIC
+    node as APLIC_SIZE(d->max_vcpus), i.e. with one IDC structure per vCPU.
+    IDC structures are used only in direct delivery mode, whereas vAPLIC
+    emulates only MSI delivery mode and isn't planned to support direct mode.
+    The guest's interrupt domain therefore has no IDC structures, and the
+    region advertised to the guest is larger than the one actually emulated.
 
-> and restating the big comment which already exists.
-That big comment is generic, and whether a dependency is a true one,
-invented, or guessed is specific to any instance thereof. We don't want
-overly noisy comments in the file, but don't you agree that recording
-(in commit messages) would be a good idea for cases where we guessed or,
-like here, where we artificially made a connection where none
-necessarily exists? Else we have nothing to reconstruct later why a
-certain dependency is there, when it isn't an objective one.
+    Advertise only the domain control region, i.e. APLIC_SIZE(0). Rename the
+    parameter of APLIC_SIZE() to nr_idcs, as it counts IDC structures, not
+    vCPUs. Drop the BUILD_BUG_ON() checking that the size fits in a cell, as
+    APLIC_SIZE(0) is a small constant which always does.
 
-Jan
+Except that, it lgtm. Thanks!
+Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+
+-- 
+Baptiste Le Duc <baptiste.le-duc@vates.tech>
 
