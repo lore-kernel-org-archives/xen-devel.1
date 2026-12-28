@@ -2,48 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43EC606A31F
-	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 11:15:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5D2606A682
+	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 12:30:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=sJuhLMJT
-Received: from list by lists.xenproject.org with outflank-mailman.1551693.1723449 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=BXGlwFhl
+Received: from list by lists.xenproject.org with outflank-mailman.1551715.1723481 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xi8hN-0008A1-IP; Mon, 28 Dec 2026 11:15:29 +0000
+	id 1xi9rW-0001Pq-W0; Mon, 28 Dec 2026 12:30:02 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1551693.1723449; Mon, 28 Dec 2026 11:15:29 +0000
+Received: by outflank-mailman (output) from mailman id 1551715.1723481; Mon, 28 Dec 2026 12:30:02 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xi8hN-00089u-FE; Mon, 28 Dec 2026 11:15:29 +0000
-Received: by outflank-mailman (input) for mailman id 1551693;
- Mon, 28 Dec 2026 11:15:29 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xi9rW-0001PF-Sl; Mon, 28 Dec 2026 12:30:02 +0000
+Received: by outflank-mailman (input) for mailman id 1551715;
+ Mon, 28 Dec 2026 12:30:01 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <andrew.cooper@citrix.com>) id 1xi8hM-00089o-Si
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 11:15:29 +0000
+ (envelope-from <andrew.cooper@citrix.com>) id 1xi9rV-00011v-E1
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 12:30:01 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xi8hM-005v9D-54
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 12:15:28 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xi9rU-002k0r-HU
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 13:30:00 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <andrew.cooper@citrix.com>)
- id 6b3244c6-8faa-0a2a0a5109dd-0a2a4501ea4a-30
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 12:15:28 +0100
-Received: from [52.101.48.66]
- (helo=MW6PR02CU001.outbound.protection.outlook.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b32563c-e002-0a2a0a5209dd-0a2a4505de56-38
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 13:30:00 +0100
+Received: from [40.107.201.63]
+ (helo=CH4PR04CU002.outbound.protection.outlook.com)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <andrew.cooper@citrix.com>)
- id 6b3244ce-5bcc-0a2a45010019-346530429639-3
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 12:15:27 +0100
+ id 6b325647-6ecc-0a2a45050019-286bc93f5162-3
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 13:30:00 +0100
 Received: from CH8PR03MB8275.namprd03.prod.outlook.com (2603:10b6:610:2b9::7)
- by DSWPR03MB989166.namprd03.prod.outlook.com (2603:10b6:8:361::17)
+ by SA1PR03MB989316.namprd03.prod.outlook.com (2603:10b6:806:4f6::5)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Mon, 28 Dec
- 2026 11:15:24 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 12:29:56 +0000
 Received: from CH8PR03MB8275.namprd03.prod.outlook.com
  ([fe80::a70d:dc32:bba8:ce37]) by CH8PR03MB8275.namprd03.prod.outlook.com
  ([fe80::a70d:dc32:bba8:ce37%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 11:15:24 +0000
+ 12:29:56 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -54,34 +54,32 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=citrix.com header.i="@citrix.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=S62SoiL0q5uLQ0gGlG7s5czdlNNvjTyMSlm+und4iAV17b4RSOVdHR/hkDhYWyF9Dm4y/EGp1wO9PhC0HsscACZ/yy4/9c88yobPQ7AkjyNlPD40QnGcN/gCFBycKRQZuIUQsiXlRaBKYu6RNMX409y1jyt/ZFbRXiR8Od0ClMETuP17pjsESM5GPwdm+VJqXFjKa6bdsR4ekc9Jb2Nj50NiaHBMnNEBkPQUw67zhuB6AqKqmeGWY8HDbBljAzp203gvPbsqT/1U51Qzq12b2m3Igh9O+LWAApA7FlS6qfjc05F86NwkNIbI21YJ4TDGO+HSz+1LqYYFDrOPdpIoTQ==
+ b=N9DlLyy2xwmzn4ThFHW7kUl+pUhXc5v6Rh3bbx7L2ej8kFDck62fCaVMVjLXZpJqm65JizJEkoOqWanEGx4pMhcmp+XSyIFlVGUvQ2E2/ji9lo2BmppslBGhPIhmkuTvAKaiEfblL9IXPrgF+BU83xPHJQEOGMPhYgjWje/eAUHVOtnOe1fnIU1kKHpQaQ7jOsSqeZBRE/xKuOYWfP6fBNXjoKxLq0vKIEMFo/QS8CdvERfpDGQR9Q1tfo74LSiUu88vxLnvl0W45k5UNjrlOvPr6qNGtkirYX0wjSUFe6YnIVx0KEDXt80uKI10VNyzLxqrPqZe8p3vvnGIoqZOUw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Trh5/i1wMi63zX5oTEsbtf51D6veFh7nyG+LfNelwMY=;
- b=zSglt5zb0SRggXex/PceDS3nxu2IhOe4r4BL8h4JZhbYGr50GRatOJ5hYVdiZ3jm/KRmwljWqLVf9bQA6TBY3NFWbER9px4jyhNH9f6zRojnisKnc2CCRzTvVOuVduQa0QnjM/V3JHcUVP37DcD9JNp5Hpr75F9j9k8xdIQLVgLMy2w/0QLWynr9pQxOMZU7tvntELryEivhdIPm6CptpJDeUCFk0WqdHDv50eHT9AMnt4qwAwS7lzA7KX4Iu0EdcJdWi4wJK0PgweXql3KhGJouFpQj4Ac1EgO0AVLkPBhYvkxoCLVk0H0ijRQDKFCKsZTCaa2Z8/2bVo1mj1IwOQ==
+ bh=/Uwgu2QmyIaR6QoyXNt6aDS7mHKbVuj+HIX2Wox7KZE=;
+ b=GkqfbYTinRulkAThlVFc4FHHgssvIDXb6NDWc7ReTlq5t0LTkMce0u9x5LC/ofF1ZZZjiTKt2tkRAFxvED8u9nNN1+v9Ire8FQIoN7ObQwZXQM1vXKWJnyvcBYhyYGqFltdoJmxXMGMcBF5ud3rR9I2FeMajcBgCM+tB6ZQEj9iRFYIKXq1o4hVibUmZMP+L20XgwUEQ7oQKM7tlmIsoWVSaRTbxopA2F30pBu0NMmC5Ejq3RbjXzKnZEK4ggT2P67kUEXmPDdyYHZeoKMzOgwUV3fBTrO3Oa9giapRu2PmskDIiIDeEzVrfA7xPd0rPuovJSX9SVmcOXGXJLbOZuQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
  dkim=pass header.d=citrix.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Trh5/i1wMi63zX5oTEsbtf51D6veFh7nyG+LfNelwMY=;
- b=sJuhLMJTvWZNo2SJS7zXORsjqrLIZ5H+1SPfBupXv0IFdYB5nLRz+MlZG9DItKKV1Kz7Iyk/Buz77OOKDyuI4Twk3fub9q9CgFRAH21P6vNN3gkuXVsbPxDxz0KIdtBrfzuuC5qM5u0oeCX/xy3+W/gGiou4qCyzgA1yEmt/khY=
+ bh=/Uwgu2QmyIaR6QoyXNt6aDS7mHKbVuj+HIX2Wox7KZE=;
+ b=BXGlwFhls3J+PN66FVUwqPLkOD0Oah4oh39+kN2CCm3Ejg7O/3JwK0FGYZ5siuIfz+XC9XzBRe2AjDBF5d2S0OuipYNPQRAwTOwkLb1VvlNhNFgO8MqYyELsKMj3ruJ+Tx8brwTIJqo6Z83zl17DvLdFLfJ1ZyqoTfNEjABFAZI=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=citrix.com;
-Message-ID: <aa9b3b9a-4297-49aa-acea-97d4dd5573b7@citrix.com>
-Date: Mon, 28 Dec 2026 11:15:20 +0000
+Message-ID: <ca29d551-3a39-46db-9fc7-a07174e343ed@citrix.com>
+Date: Mon, 28 Dec 2026 12:29:52 +0000
 User-Agent: Mozilla Thunderbird
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- =?UTF-8?Q?Marek_Marczykowski-G=C3=B3recki?=
- <marmarek@invisiblethingslab.com>,
- Daniel Smith <dpsmith@apertussolutions.com>
-Subject: Re: [PATCH] efi: Ignore authenticated-write attributes of the
- SecureBoot variable
-To: Corentin Oparowski <corentin.oparowski@vates.tech>,
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>, jan@xenproject.org,
+ roger.pau@amd.com, roger@xenproject.org, teddy.astie@vates.tech,
  xen-devel@lists.xenproject.org
-References: <1798451227.8631fc262581453bbf619ec5b2062170.1a2bc0becce0005ffa@vates.tech>
+Subject: Re: [PATCH] x86/cpuid: Fix XSAVES to depend on XSAVEC
+To: chunjie.zhu@citrix.com
+References: <20261226163709.304285-1-andrew.cooper3@citrix.com>
+ <20261228041659.11027-1-chunjie.zhu@citrix.com>
 Content-Language: en-GB
 From: Andrew Cooper <andrew.cooper3@citrix.com>
 Autocrypt: addr=andrew.cooper3@citrix.com; keydata=
@@ -127,153 +125,120 @@ Autocrypt: addr=andrew.cooper3@citrix.com; keydata=
  B8WrhBLXDiYlyJT6zOV2yZFuW47VrLsjYnHwn27hmxTC/7tvG3euCklmkn9Sl9IAKFu29RSo
  d5bD8kMSCYsTqtTfT6W4A3qHGvIDta3ptLYpIAOD2sY3GYq2nf3Bbzx81wZK14JdDDHUX2Rs
  6+ahAA==
-In-Reply-To: <1798451227.8631fc262581453bbf619ec5b2062170.1a2bc0becce0005ffa@vates.tech>
+In-Reply-To: <20261228041659.11027-1-chunjie.zhu@citrix.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: LO4P123CA0021.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:151::8) To CH8PR03MB8275.namprd03.prod.outlook.com
+X-ClientProxiedBy: LO4P265CA0154.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c7::11) To CH8PR03MB8275.namprd03.prod.outlook.com
  (2603:10b6:610:2b9::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH8PR03MB8275:EE_|DSWPR03MB989166:EE_
-X-MS-Office365-Filtering-Correlation-Id: b45df8c2-8c51-418d-fb8a-08df64d3de70
+X-MS-TrafficTypeDiagnostic: CH8PR03MB8275:EE_|SA1PR03MB989316:EE_
+X-MS-Office365-Filtering-Correlation-Id: 05c3e353-5280-4145-615f-08df64de47ee
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|261223233116899003|18002099003|22082099003|10067099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|5023799004|11063799006|56012099006;
+	BCL:0;ARA:13230040|376014|261223233116899003|366016|23010399003|1800799024|11063799006|56012099006|4143699003|6133799003|18002099003|22082099003|261028144727099003|261026140227099003|261022075727099003|261021121427099003|261022115727099003|261022105027099003|261102123227099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	PM8WHl69gpEGD/ep6VShX02coPHEXoq2PwWJKlvHHhIuCzCUp3rWyIAlApGJbGTPTL8LzG3KE1267XpyWsn81YaxS1uypBSG5Wa7PR25bu72pvmFglH63K9h/IvNdidPyuOP0wawbrn/AGmxucEKtGSnRdnXrnXK4WHDhothMoheZvMd32h9O+gzncFr/00HTGIXxrc141xX8Ogrm6aeuesgwEr01ort6Cx1M0saVJZ16maq7TtnLlrXqMlOZRkNaQeafqatBA4OxiAT3NW//dRdiR6FqEgMLdGzwQ5i6YySD9ZZuvyM0hs5BnDVMRbJArUCmK0TD+aSZbzb1xBS3nWirviJXMQvhFCPwzJH6IFRnIv5Vo0M/y0XXhB6tney2c8Ci0B3/8jRJ8M9IPq+LuFhslwXidw4z884Yehghj4P7m0mo01TxSwQosQLxmy8CoX4y9e5MtpHWNo8qBvbPSXJvai2rE6i5lOIp86Sm0MRJuGr+QOqNzleVsB9+w4CI2BoLedIjSLIkPIwapek9DUV4UjUHFNmoFHRN3HvdV2Sl2hidkrcZjiLNoh47rpYSSxKxcpRL1nSx63OEP3XtJXHjP3530SQBoLhyPdm3+H0sN0dlr27bXM9dk0FsNOBLHrub6slIqyU7NDomPOGwTuEFkm9GCfd3Wmo7DU0mFE=
+	e3RrnGMTKlWbl3PNsGKeGdn47kD29yAfwDbSQfenOqdLBpxADfbRsbXEP4kjI+jJCbkpc24sDaSVviwe6lxdBAj9xrO2mJacu5mjAkgA5IkyyQAL6IVOeCGjVCIPcGb4yqpZ/m8oA9vmrix85bs98r6pEHuhTzX21EMH1vbE4ht6wK3UJ+SNt4CTtnMgn6fYqE6Q+4/tx5xItIGqasQvdDW6uZZrt40a52EV0giSVF3UT/NFnhLx5rV6lAMdi1SY0U4jPX+ddHrwbL8ZnWDn2CDhFIxTTylA/WUHc70UXH1Z++dpGlzc7d56YZ3b4pxftRoPd6hdznoiVXX/rPtKRqjLS8uRb4dZreYm0bkHM94Xq9Mh48BUzY1xJMa4WY9qRBc/tXjelHBgPjFyB2AHtKbGjagsphPWzQdD+1Ls9xkJac7u6oWtWlqGE4AzTowl7Ys2+B+gD9gtklUm44rL7uCortwQ6mq5DjvZ78FD8RMWsXO2eKUEY4Vzb4KnOvXyWABELPbiW5Obmakl2TkElcm+kLFYVn8UfxS4vQGA4YziL67LfGitxbd1QV7P/wG8llZd0aVTGrfs+GHgFlWBJ/XgLgo1IHudZVeUFjfL8CKhvrtoTI4c/oNQ2eAk/dzvb7OofvrY+GDZPSh2RZ5rNd/60S0sVivJ4qH2iMSNi74=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR03MB8275.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR03MB8275.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022115727099003)(261022105027099003)(261102123227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UVBqNW9ZVFRoaTk4Szd4OXYwOTlkcnhWTFJhWnAvUWU5dXpDMW1YanI0ZnpX?=
- =?utf-8?B?STFBdkRrTlFwc2pnb1B4UWQ3R1JRRVZDTG1hR1p1WkFhbytZc0liZ09QODUx?=
- =?utf-8?B?U0xSVVJrcFdNVzJ3OEg2ak9xU0NjeU5NS0x1K3BCL1RlYlZ3TUh2YXZFOWVN?=
- =?utf-8?B?dkc4SkdYNnhrSWwrRmZ2czhpWjRYc01KTUdaT01qYU9pTVIwTFp3QUxIYTFW?=
- =?utf-8?B?Vk9PQk1sN1FjMWNpWlppMmZVYXdkdmRONHVJUnRPWG5zd1BBWkg0eGhLcWtG?=
- =?utf-8?B?NUJGTldJbG02RUZ1a0JOUU4rOWQwRllBWUJvUFdNcjBneTlBZWRxS0JYelRW?=
- =?utf-8?B?TzlrazA2Rld1N0VsTUxhTWVYUFYzaEp0bTNvQ2V1U3NYVEQwU1FPU3ZlbnYx?=
- =?utf-8?B?ZEo3c2o5aUpOZEtrQ2UyK05HQ2pWcWZTYWhlcy9mR1E5S3Byek5CZmc3dXNk?=
- =?utf-8?B?NWlkNVdZdjFZT0RheE9pL0VRaFFUTE1ZM29BNDlYcjQvcEQ5QVZKRnhaQ3F2?=
- =?utf-8?B?QlkweFFaV2VXQTUvVGVzWnRzZjJlQkhpOEdMUW9jRFBNMnVDbGJzMmN6UllO?=
- =?utf-8?B?SmRZMEFxREZpZENKQkNmdWVCd3l6NEdoN2FlZnZsY2xsRWg2UUsxM1JNWnVj?=
- =?utf-8?B?QlZaSlRFMUExd2w3bjJ2VXBYazlxZFVtY2ZWaHhTQVRlYlF0M2ZMcTB2NGRL?=
- =?utf-8?B?ek13dWdZSmJDL0Q0WTdzR0xlSkd4UmF6bjdvVlRBenFiRXdydFlFQzI1aThy?=
- =?utf-8?B?ZFl6ckFqa092UERMLzlEMUtaRlhHd0J1aDY2U3RZb0VWRHJuNmVGOGpkL1ll?=
- =?utf-8?B?MzlMeEhNNm5aNHR2UEQxRWpLZzFQMlpTWDBkMlU3SklVenFNSXpzbXBjK1FJ?=
- =?utf-8?B?TldERzJUYktmK3RxQTNQTnFKVDZUZTF4eWtFRmhONndqR1dsMjlqSVRUM211?=
- =?utf-8?B?TG9OUVhjVmZSclEyb0hYNEhFNUxBWHZObytvbWlvaVNVY3pSMG5nZ0lKcUU3?=
- =?utf-8?B?U0xKTXFOY0xpaTFkSWlTdUFJZGw1ZUsxdVhHcEpEWk1mSVFBZjMybU5VK2ZD?=
- =?utf-8?B?TU5lUDRNbnMyb1RrUVZDb2ttQWs0UzM1elVpUkJycHViVlpyWkUyUTVQUTNq?=
- =?utf-8?B?Nnh2M3dWMEQ1K1lzY1BBaVAxL3hEUCtlcEs3MUw2VFVGSkd4WDZtQkpGSVFx?=
- =?utf-8?B?WFN5by9TVzBPbUF4dnBoT0NlcmVYYy9IeEsvTVVTZHArc00wMDZ2SHF6bCt0?=
- =?utf-8?B?NFcwMmFIL0RWTkJXQUtrQ2hDNE5aSjlTeDN6SlMvWk1MSDhoSWNzNjBzYzI1?=
- =?utf-8?B?SGl1aTBsM0ZCRGV2a0JiOGNCbTVNcXF6QWFUOVYwZFJzdStmc2ZIK3lhcFJK?=
- =?utf-8?B?RzNmZEc2c0xnR1hlUFF5M1NaZFMwM3cwcHBGRkh0NVVTWUxBRTBDdmVsVmVs?=
- =?utf-8?B?aE1VY3hqTFdXZmFUVERHSWtuQW5zenZWMDZvQkVlVzBHZlBpeXNvM1ExSVBy?=
- =?utf-8?B?WXY1c0VsdHJEL1JGN2RuUkRQbCtabUJqcHNwR1E4TnZKNGVwc1pScVRsT2NB?=
- =?utf-8?B?R1JKZXowMGtqY0trcWNSNXZTL1NLanlMYXJteUkvNmltem1pRFdCdnhCa3Vp?=
- =?utf-8?B?MXlua1hvR21nSzlFT2RIdlFJdmkxemRDMGw1WmIreFlzbFpjc2M0eVFaeVVl?=
- =?utf-8?B?T2VrTVlOdEdLSUtmTUI3YW1nSy82N0NaVVlnYkF4MnA1cjYybDM2SFhUY1Ju?=
- =?utf-8?B?end5Vk4yRHJaQzlFNlUxVTNmWHNrNWhudXRRay8xalpCZU40TmtWUmRtSklh?=
- =?utf-8?B?cHZjVGVjaWMrSzRIOEw3UXRsaWhjYjRFWEtqaUtWeWVEVlh3QTJld3ovd3NZ?=
- =?utf-8?B?eHh6Z2xKeGxOVnROcnRvck52cUxBOEpBSDM4WTNrZCt3Nnl4WVk5U1dqcTVs?=
- =?utf-8?B?M2NGVHFEVG5laVlDK2FWczhHTm5iaHZSZC9BbUl5dGlCRVdDZ0tFbitEODNT?=
- =?utf-8?B?WWVZZllzdnduYWNNUitIdy8xT2NuNUVidzViL0FQRlNsd3FCblpBdFJzY3FV?=
- =?utf-8?B?K09Tdmw0Zk9hZHVSTmpZNjhYbGlmc3oyODVlV01IVU9icjAyczFQbldKaU1q?=
- =?utf-8?B?MG54NWVMMUNHVzBPK1BOVU42ckordUxPS1Zza05OUE15Znh1SXUwcW9ETjJ0?=
- =?utf-8?B?N281RWc2ZnlxRmllRythemxRS1M1b1RHQVRMNUhkdEVDM2w0Y040RzV0eTZq?=
- =?utf-8?B?KzhHUk9ldWFoYm1qemV4UDNOUEsybzhWTSs2VEZVbEU1anBMSmdObnJjdS9l?=
- =?utf-8?B?bm9tK1NNMEhMNGVDUFZhUUNtNitCb1dhRHdQSnZFaDJHZXEyTTNPZz09?=
+	=?utf-8?B?Vk44VnhwNGdIelJ5Qi9kVDBHZzJ2b0FNQllHVDRMdzlJb2kxRFhjNTluUFJ4?=
+ =?utf-8?B?S21vblZCZGM1dk5GalNJdytqZGJBMERmOWhZR3hBRmZKSEpzM1VocklDc3F3?=
+ =?utf-8?B?eHRGblVtQ2JWTHhtRDhFMFhvUkltbUhVclRsbUhsSytVaEk1Ly9YK001UmN2?=
+ =?utf-8?B?QzZ6Zjdha2NxRHFMcDZjVFgxVjFwc0Q1bUJibXBLY1lLR3FrRjRSemwyR2Qx?=
+ =?utf-8?B?eld0Vy8ySWhVWll5TW41dUZsN1N4WXZQNVZEVEpTMGpja0tIVUM4ekNoaUZP?=
+ =?utf-8?B?MkJTby9nd1krYnBOKzQ4WmtLMHVNZVVMQ29zTWVCbWlwYmpSaXllRTJRNXhQ?=
+ =?utf-8?B?RXo1QWQrcVYveEZOSGpQTjlJcUNnTEVZN205MEdrYjRlcnMwNzlGMlJENklX?=
+ =?utf-8?B?MUdmMjhDditSUEY5ODE0M2Vqc2dHZ0I3VFhQMDVuMkpNVGlGb2x6L0Yxb3VW?=
+ =?utf-8?B?RWx0MHpJVVZ3amtNZTE3VlhWMlR3aytHSDNPOUx2d3NmQzZXalZZTVcyZVFn?=
+ =?utf-8?B?dDdqd1pmRTlTZzFOMFRLU3VNTlhxeHBMazlya3JteDMzR25URVRlWDBRamUy?=
+ =?utf-8?B?WFNmcXJtQWRGVDhqaEd4YVBXYlptRytJNXpxalpuYUJ4ME1nUXlVbE9YV3JD?=
+ =?utf-8?B?MzQvYmNOemh1RkFZWTVJOHdnR1BUSXVLb0syNW9QRU1idzg3YWpkVEt5UGQ0?=
+ =?utf-8?B?ekdNM2MyellobDFpV01IVHRKRTA1czQ4Z2ZYQlZBRjQ2RlAwU0duakg5ekIr?=
+ =?utf-8?B?YWs1S2NWeTk0SWFPVzVUbkR5WFkxS1c2ODBSOEJtTis0czlaT2NVQzk4cUxh?=
+ =?utf-8?B?WjYwemdBYzhaWlh5K3R5NTFmejZuYkhCalZiaWxCYng4N2pjWHp4dE1jek1S?=
+ =?utf-8?B?TmorZWRreTBYTHBBM0tWQS9QUDdLdlQvL3VtMDhMU3ZVemRjQnN4YmZpV3Q3?=
+ =?utf-8?B?UHRkaGdoV0ptZHhpSnJiS3loVENmZnJlaUpoNkxSRnBoNTBJSlJGaEt3NStF?=
+ =?utf-8?B?bER5SllWQndUSlVyaDJLQi8wYnVwS1N4L3VWYWRZcDRIdERPK2x0Q2NSOUd6?=
+ =?utf-8?B?SDRGRUNtdW84QVN4dTBKTUhpdW9lbUg0ajBGTGdNS0VWQXF0RTVvYitGNm1V?=
+ =?utf-8?B?RHJTV09ZM1ZMRng2SklCQ284dkhmNVZNUkdBb2g5NXRYU0VkV0FPTFFQQzNP?=
+ =?utf-8?B?cU9KVi9ZR2YrUzRQK0lXb0ExVWhtQytFSktTMmNBTnZOL0MvR3lhZDc2T3FB?=
+ =?utf-8?B?Mzdha2p4Ni9PS295M0t2Q2pBUXExSG4zTkVCVWtGMEcxQ3NZN09wQmRaZFR1?=
+ =?utf-8?B?dEZmUHNsUnozdUpwc0hSZlBVdjJOOTJnc3oybmloZmlIdi9Vc2ZuNjRwSUk5?=
+ =?utf-8?B?cG0yNTIrL1ZtcVZ0Q2xzRFJRZlViRFIzc1A2dkNKN1MwKzdtd0hRZG1sVUhJ?=
+ =?utf-8?B?eWk5U2xYaXRHYmhxczNnM0pDcEJGbFJRWk1MMmFMU3R4ZWVoY0JseHFNL3lt?=
+ =?utf-8?B?cnEwdGtjNHppMDM1TTlNOWtqOHVZM0NoSmlKREFmMGljT3NhUStYTzdjdmZr?=
+ =?utf-8?B?REZidFZma0YzN0lHVmt4aW9OOEpucEczd2xhS3RXSzV5N3FSOEJzR0ZQeTBN?=
+ =?utf-8?B?eXBVM0JxNXZIM3Y1VXZ4bmV0VVdPWEF0ZjJtU2dBNUxGcVEzbzFHOG5salFo?=
+ =?utf-8?B?a1hMN0ZEVVpaZ215Sk41ZW5MeWRYSGg5NVpBQ2FLYTVHbVVBbXVPb1lMaEM0?=
+ =?utf-8?B?ZlZuM2FJaWo0eXJ4Q2xMWlVEWk5aZzA1eTR1SWhTWS9EZzIyWFA5d0NXcENQ?=
+ =?utf-8?B?WEhQMHAwM2NYdGpsNmpQQWQ2M014SUhxZWhYRnJNSXJOSjNqdER0RTJjN3Zj?=
+ =?utf-8?B?MWQzN3plOWJhUHEzSTYvdWJlb09HbC9QYS9ualFSMmp0YU5hbGtFUXJ5a3F3?=
+ =?utf-8?B?NkFSNEVYL0FIdmZKOENuZnV6RXBVYy9VbEdRWHk3MUNPeG9wakdDUTFuMC82?=
+ =?utf-8?B?WEFQNEdCNW9HSlRtczBSWmdrY1hxeTdSYkFvaklIa3k0QkhkcHV1d1ZnVnFX?=
+ =?utf-8?B?OVlBbXBWVjc4YUNkWWg4VEZlanBtcXJtVVRDQlFRRzdMZ294c0ZnQ0Q5eXhT?=
+ =?utf-8?B?M0luV1ZySnlxRm40Ky9uRXNTY0l3eDV1YXJuem8zNVNzUDlqNFlOb3E3QnJ2?=
+ =?utf-8?B?dS9icTR3MkVzQ2ZCK3VmKzc1eDg4SW85K2lhOGpXQ2JlTkwyK1dXSjdoV013?=
+ =?utf-8?B?TTBwVFNSVk13Z2tYN3R0bHo4Y2wrL2ZKYUhPaW45Um1rMHlOei8xbWF1ZmJk?=
+ =?utf-8?B?eURRNkxVSlFZUmJzMm9jdkpEdEErL3l2NFoyZWl0MXRwSnFvQmtWN0FYL2p2?=
+ =?utf-8?Q?RM7yAN9Wq6vXxKMQ=3D?=
 X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b45df8c2-8c51-418d-fb8a-08df64d3de70
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05c3e353-5280-4145-615f-08df64de47ee
 X-MS-Exchange-CrossTenant-AuthSource: CH8PR03MB8275.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:15:24.3563
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 12:29:56.2974
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jlFdO75Qh1zhM54GZe6OjmR9etyO6gh9aStFSieag8G+wXCwsprMvenVVgdGxHx8265TpakbACtsIW4Z9+JxV2M5y9oqMeWBj3oh1Gfr+g8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR03MB989166
-X-purgate-ID: tlsNG-d62444/1798456528-BE0D55FD-A2B5D89A/0/0
+X-MS-Exchange-CrossTenant-UserPrincipalName: utqDkwWl3mIehQCgADff6FsGf/Rz5FBeFz3E3p/MQ+0SOxm4yyHiKQQ9TT+sMBMoXTsRWxF2gNS6EnqylP9brsLCYVVbQN5ytvwNd9aIgoU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR03MB989316
+X-purgate-ID: tlsNG-c201ff/1798461000-0A1580FD-2E78FADF/0/0
 X-purgate-type: clean
-X-purgate-size: 3265
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-purgate-size: 1672
+X-Spam-Status: No, score=-8.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 28/12/2026 9:46 am, Corentin Oparowski wrote:
-> The Secure Boot state is given by the value of the SecureBoot variable, but
-> init_secure_boot_mode() only trusts a value of 0 (disabled) if the
-> attributes are exactly BOOTSERVICE_ACCESS | RUNTIME_ACCESS, as listed in
-> the UEFI specification.  Otherwise it assumes Secure Boot is enabled.
->
-> Some old firmware additionally sets EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS
-> on SecureBoot, so Xen wrongly assumes that Secure Boot is enabled.  Tested
-> on a Dell Latitude E6430 (attributes 0x16, size 1, value 0 with Secure Boot
-> disabled in the firmware setup); other old firmware may be affected too.
->
-> The authenticated-write attributes only control who can write a variable:
-> they make it harder to forge, not easier, and say nothing about the Secure
-> Boot state.  Mask them before the check.  This covers both the
-> counter-based attribute seen here, which UEFI 2.7 (section 8.2) deprecates,
-> and its time-based replacement, which has not been seen on SecureBoot but
-> is equally harmless.
->
-> Any other unexpected attribute still results in Secure Boot being assumed
-> enabled.  This includes NON_VOLATILE, as the firmware recreates SecureBoot
-> on each boot and a persistent variable could have been planted.  A value of
-> 1 is still always treated as enabled.
->
-> Fixes: cb41b4ce14a9 ("efi: Add a function to check if Secure Boot mode is enabled")
-> Signed-off-by: Corentin Oparowski <corentin.oparowski@vates.tech>
-> ---
->  xen/common/efi/boot.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/xen/common/efi/boot.c b/xen/common/efi/boot.c
-> index 345dcc0bd4..13e985e3d5 100644
-> --- a/xen/common/efi/boot.c
-> +++ b/xen/common/efi/boot.c
-> @@ -976,6 +976,15 @@ static void __init init_secure_boot_mode(void)
->  
->      status = efi_rs->GetVariable(str_SecureBoot, &gv_uuid, &attr, &size, &data);
->  
-> +    /*
-> +     * Some old firmware (e.g. Dell Latitude E6430, 2012) also set the
-> +     * AUTHENTICATED_WRITE_ACCESS attribute on SecureBoot (deprecated,
-> +     * see UEFI 2.7 section 8.2): it only restricts writes, so ignore
-> +     * authenticated-write bits.
-> +     */
-> +    attr &= ~(EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS |
-> +              EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS);
-> +
->      if ( status == EFI_NOT_FOUND ||
->           (status == EFI_SUCCESS &&
->            attr == (EFI_VARIABLE_BOOTSERVICE_ACCESS |
+On 28/12/2026 4:16 am, chunjie.zhu@citrix.com wrote:
+> On 26.12.2026 16:37, Andrew Cooper wrote:
+>> XSAVEC indicates support for the compressed xsave format, and supervisor
+>> states do not exist in the uncompressed format.
+> Is there an architectural requirement that XSAVES implies XSAVEC?
+> I couldn't find an explicit statement to that effect in the SDM.
 
-You must CC the relevant maintainers.  See the MAINTAINERS file.
+See the top comment of this dictionary in gen-cpuid.py.  Most of what is
+expressed here comes from unwritten rules.
 
-Linux doesn't do any attribute checks, and I can't find anything in the
-spec which makes such a requirement.  Indeed, the spec states that
-APPEND_WRITE is the only attribute which will never be returned in
-GetVariables()'s Attributes bitmap, meaning that all 3 of the
-AUTHENTICATED_* states might be.
+These dependencies are present to give guests a coherent view, and to
+simplify Xen's logic.  e.g. in this case it means we can check
+cp->xstate.xsavec instead of "|| xsaves" in some places.
 
-EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS needs a /* Depreciated, removed
-in v2.8 */ comment adding to it's definition.
+> I noticed that check_new_xstate() already warns if CPUID.0xD.1:EBX
+> reports a non-zero compacted size when cpu_has_xsavec is false.
 
-Linux does check the SetupMode variable (which, confusingly, covers both
-Setup Mode and Audit Mode).  In this mode, variables can be written
-without authentication.  SecureBoot mode should be considered off, and
-must not be suggested otherwise to the rest of the system.
+XSAVES and XRSTORS strictly use the compressed format.  XRSTORS will
+fault on any image which is not compressed.  Therefore, supervisor
+states do not exist in the uncompressed format.
+
+Details about the compressed format are only exposed in CPUID based on
+XSAVEC.  See SDM Table 21-35, which describes the XSAVEC CPUID bit as
+"If 1, supports XSAVEC and the compacted form of XRSTOR."
+
+In practice, all hardware with either has both.  However AMD have an
+erratum whereby XSAVES is buggy in some cases, so we ignore XSAVES in
+that case.  Under virt, it is common to advertise XSAVEC without XSAVES
+(which we even did in Xen to fix HyperV).  In fact, we managed to get
+Intel to retroactively clarify the spec when it came to
+CPUID.0xd[ecx=1].ebx (the dynamic compressed size) in systems which had
+XSAVEC but not XSAVES.
 
 ~Andrew
 
