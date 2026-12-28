@@ -2,49 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10EF606A31F
-	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 15:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65828606A31F
+	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 15:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=c3WxJoeu
-Received: from list by lists.xenproject.org with outflank-mailman.1551765.1723560 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cUF0F4Ac
+Received: from list by lists.xenproject.org with outflank-mailman.1551769.1723569 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiCQW-0000Lb-3M; Mon, 28 Dec 2026 15:14:20 +0000
+	id 1xiCWg-0002A1-O9; Mon, 28 Dec 2026 15:20:42 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1551765.1723560; Mon, 28 Dec 2026 15:14:20 +0000
+Received: by outflank-mailman (output) from mailman id 1551769.1723569; Mon, 28 Dec 2026 15:20:42 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiCQW-0000LU-09; Mon, 28 Dec 2026 15:14:20 +0000
-Received: by outflank-mailman (input) for mailman id 1551765;
- Mon, 28 Dec 2026 15:14:18 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2bd375f4c000eb57@swg.vates.tech>)
- id 1xiCQU-0000LO-Ls
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 15:14:18 +0000
+	id 1xiCWg-00029t-K4; Mon, 28 Dec 2026 15:20:42 +0000
+Received: by outflank-mailman (input) for mailman id 1551769;
+ Mon, 28 Dec 2026 15:20:41 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xiCWe-00029n-Uq
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 15:20:41 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xiCQT-006Ryd-HS
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 16:14:17 +0100
-Received: from [10.42.69.11] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2bd375f4c000eb57@swg.vates.tech>)
- id 6b327caf-02d0-0a2a0a5309dd-0a2a450ba3ac-24
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 16:14:17 +0100
-Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2bd375f4c000eb57@swg.vates.tech>)
- id 6b327cc9-c87a-0a2a450b0019-b9ff1c12b165-3
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 16:14:17 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a2bd375f4c000eb57.007 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 28 Dec 2026 15:14:12 +0000
-Received: from [192.168.1.72] (areims-651-1-80-194.w90-18.abo.wanadoo.fr
- [90.18.187.194]) (Authenticated sender: baptiste.le-duc)
- by mail2.vates.fr (Postfix) with ESMTPSA id 9B2E0920043;
- Mon, 28 Dec 2026 15:14:11 +0000 (UTC)
+ id 1xiCWd-007i1T-RW
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 16:20:39 +0100
+Received: from [10.42.69.8] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b327e33-2eae-0a2a0a5409dd-0a2a4508df66-48
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 16:20:39 +0100
+Received: from [209.85.221.52] (helo=mail-wr1-f52.google.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b327e47-f659-0a2a45080019-d155dd34ac04-3
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 16:20:39 +0100
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-4eff3b8cf92so3057705f8f.0
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 07:20:39 -0800 (PST)
+Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
+ [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ef8425c812sm53167188f8f.24.2026.12.28.07.20.38
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 28 Dec 2026 07:20:38 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,152 +50,111 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=2dSjFGKSf8v54Wixjm7d0ZWUrvXKXt99j4nmOngHKC8=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
- b=c3WxJoeue+AUMixzhM8QKnYmBVfKOwhivcQbLqrU6qwez4UBh+h2ZCIHmmEyab9fAuif5d2+5
- 4J31tTlYz1xxpFPIcFt9S/D7u8eXSs5E3JTSbl7bbGgB0748k/IhsUWfqYzO3uHEvcsLas85EJZ
- hZoapRfnRGferRsbafFZ5w/SrR2fcyLuk0IfxetL+06y91tM+kBEOaRsrE88hI5dAyj1dBdtoOV
- dhMsvNoq2B4d4D1hva8kfd8nMolD637hNEmuNCjFpLDpwMNMfHWFPaw1xyqmHmKXEitZe5rXnfd
- OUK6xM4KNLswQMuYAlNtd7bSLNHfzLQFur3GpCCwGTZQ==
-X-Zone-Loop: c02c28a470e9c95ab6c809bb42634752d5dc6660314c
-x-campaign-type: default
-x-transaction-id: 572ca1df-4e25-46a5-a2c3-862ebcf25ee8
-x-swg-uid: 01-3cc29954-f16d-4836-9c2f-3013dc3d2542
-X-Mailer: Sweego
-Message-ID:
- <1798470852.8631fc262581453bbf619ec5b2062170.1a2bd375f4c000eb57@vates.tech>
-x-swg-bid: 1798470852.8631fc262581453bbf619ec5b2062170.1a2bd375f4c000eb57
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798471239; x=1799076039; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E8DWM1jqTJfGKQ73dqt/9zAYJ+Addbk40clQ+nME9gc=;
+        b=cUF0F4AcgsyGFz20yDjR9VD7jwTPut/awLH/gLvwJqu/QzqXbChXlGB7gm+MFAn65i
+         uzDqQf23mJDO0nFzvj5L0tESj3uwe3lUew4RUiW9hMFimIfitW3fv8hYYJNK+romdo1d
+         cevyY2kOJhEndHRU4/OmMVZfQpBYwtgAGCV3bdmyy8NroeUCNwCmAiYPKFJZn06MJqcc
+         BKwRVK6ZXqISfkhdFjhdQgVOPj9sO0z91FwWYdK2tmwjl1CWc66rYa7VZsjmXGkM633W
+         qWRo/caRwFEk1p2eGh0flNXi81e65T5rRw0Zs83hQY9OtwF4LabEs4OPLbS8EShFd1n9
+         HG2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798471239; x=1799076039;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E8DWM1jqTJfGKQ73dqt/9zAYJ+Addbk40clQ+nME9gc=;
+        b=x47UzqQRDnEqEks/sUf9FLFmo/xssvlzLLMMh5zWvkrULofIxbfPUbhk026G6CfyZ8
+         N10R5WAtLxpIvF3LKKM9nNjxs7h46u2+AFaLpkWT3/Elnt49JGILbhhQHwk+JpdPjmN+
+         Ps5ccJRKCKp8W/vB17jNUMEmqjx8jltA6i8YOiXhIiu5AFJHloBjOZSGS+gZzg+yctPu
+         Ppe6gHk5ChRQhj7AK+CGrBx95KFqVgGL0Q/Ub6wv0G+tcl2dxu3HYS6hfj0X5+Dki4eJ
+         irnfh6ZBhR0M2QKN8wmhDae/pJWQ06dDAkDOqDR09GVnDdhJg8t+8vVb+OyDQWDpniRV
+         xu/w==
+X-Forwarded-Encrypted: i=1; AL+hErGDtpROjjYT01TBZDa1/Nr0F1o6mI65w9SBjMeArDwfdx7lSAtSwSGjBSmhE9LwR0sZedb6o7TEfLo=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uFk1+GipkQZ/irCIWNl6umm1GZI5Fu5NydZuxjt22z7porfbxeQ
+	1H8qmDSME0rb9OR9Tyn58zLmzE71nz8/9Pn/Tov51q+Dps4PCogIdYFd
+X-Gm-Gg: AZFdTZdlAs38prL9Rg6XD2qV46LHFVEdMUt+IgzuB8rfYaPx9yRD2B6UQWiETSdrIvf
+	3ZVgwINjYpuIhoUgD45t2q0xVFUPuK/KqcXudFPHnbAGFBhv1NLkeoDgSd4AUxa/UO0J42p16JW
+	KhmUl7uCLrxyp41mTZ31Z7Kp08yF25Wd9cs221v1u+9SMh608qgeNBUnkBkz2Wm8X73eJC/75ck
+	1WGz8E9dEzP+Pwqm6BtW1xxBYGeUKG4ixGcMlKxSLVxzm4lD776Jv8b+LMwpav2lAqFZc62z9DT
+	wKKbyEwwUnnnUf36LM/9pvtSvMKUyYcNigkOYNONrJkEKnF7gJgV6n1qSBIjwQkhZqfQ49ItWcT
+	56cx/gW89EWWBZbwgh+N6M4ZA+Z60PkbJb6q8GUosHjGtY7xcXM7fVmoIsDKG40wBbHS9sPtudy
+	B7PcxGE1UCGz9Hes0Ag8QkJPAv6yay2A3DoME461sWittOjGHlCXIyjH1lDOyIXkLFf1pbECDhe
+	Z+WX5t18i96HRTUBf2ICzgsNlc/T5qP0C++eA/WKSCX6QqV5pySrvCVTnGTjh3z82nBYspGsvet
+	s6Vw3Gdcb4KsiMFMn/JtctqqCltjTfLs+h58OboFep1+uqyWBuCvd4AQiSUhVaopRluhyWvNRr6
+	kyEhegil9/3Axi5SvIsX5wizthl4lRUKz9+1+q8/O3mnSkw==
+X-Received: by 2002:a05:6000:2085:b0:4f1:5b83:6e34 with SMTP id ffacd0b85a97d-4f15b83710emr13724527f8f.4.1798471239065;
+        Mon, 28 Dec 2026 07:20:39 -0800 (PST)
+Message-ID: <16d5aacd-7156-4143-8f65-1dada7fbe299@gmail.com>
+Date: Mon, 28 Dec 2026 16:20:38 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH for-4.22] update CHANGELOG.md for
+ VCPUOP_register_{vcpu_time,runstate}_phys_area
+To: Jan Beulich <jbeulich@aol.com>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+References: <0aa894bc-2411-40e2-ab5b-0858e2bc79ff.ref@aol.com>
+ <0aa894bc-2411-40e2-ab5b-0858e2bc79ff@aol.com>
+Content-Language: en-US
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+In-Reply-To: <0aa894bc-2411-40e2-ab5b-0858e2bc79ff@aol.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 03/39] xen/riscv: distinguish h/w and virtual vINTC
- sources
-From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-Cc: xen-devel@lists.xenproject.org, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
- Connor Davis <connojdavis@gmail.com>, 
- Andrew Cooper <andrew.cooper3@citrix.com>, 
- Anthony PERARD <anthony.perard@vates.tech>, 
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>, 
- Julien Grall <julien@xen.org>, 
- =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
- Stefano Stabellini <sstabellini@kernel.org>
-In-Reply-To: <7cb527e958f95108e9b46e84027bc104126cfb6d.1798106449.git.oleksii.kurochko@gmail.com>
-References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
- <7cb527e958f95108e9b46e84027bc104126cfb6d.1798106449.git.oleksii.kurochko@gmail.com>
-Date: Mon, 28 Dec 2026 16:14:03 +0100
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798470846; l=4230;
- i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
- bh=eAdCAQlQI8YjxVEsaw5TERxZ4Y/6iLTU7TYjNOyrMeA=;
- b=7NpKoIyFzQ7YEtc+7be9LyiD+SWGLL/XGHQaKly45y4Hb58Ksy3EGNR/qtL7HBz8Q/cN6Q9lP
- tXKt3x2IQvTDAS0OiRPuKwlb0w05iL3BiO1EWgNcmZeoGrsFJZqoXZM
-X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
- pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1798470851841
-X-purgate-ID: tlsNG-42698a/1798470857-7396664D-4669C254/0/0
+X-purgate-ID: tlsNG-c1860d/1798471239-D674387B-78561D65/0/0
 X-purgate-type: clean
-X-purgate-size: 4230
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 1382
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> [ ... 6 lines skipped ... ]
->   - map_irq_to_domain() accepts -EEXIST from vintc_reserve_virq() and
->     goes on calling route_irq_to_guest(). That is expected for an IRQ
->     shared between h/w sources, but would be wrong for a vIRQ reserved for
->     a virtual source, as the h/w IRQ would then get routed to it.
 
-Very small nit, and my own wording from v4 (sorry): "as a h/w IRQ would
-then get routed to it" reads better, as no specific h/w IRQ has been
-mentioned before.
 
-> [ ... 49 lines skipped ... ]
-> diff --git a/xen/arch/riscv/device.c b/xen/arch/riscv/device.c
-> index fc41c075c7..902ca11e4c 100644
-> --- a/xen/arch/riscv/device.c
-> +++ b/xen/arch/riscv/device.c
-> @@ -24,15 +24,22 @@ int __overlay_init map_irq_to_domain(struct domain *d, unsigned int irq,
->      if ( need_mapping )
->      {
->          /*
-> -         * -EEXIST merely means that the IRQ has already been reserved, which
-> -         * legitimately happens when the IRQ is shared between devices. Any
-> -         * other failure has to be fatal: the IRQ would otherwise be routed to
-> -         * the domain without domain_vintc_deinit() ever releasing it again.
-> +         * An IRQ shared between devices is mapped once per device: for the
-> +         * first of them, vintc_reserve_virq() reserved the vIRQ and
-> +         * route_irq_to_guest() connected it to the IRQ, so for the next ones
-> +         * -EEXIST on a h/w source is expected and harmless. A vIRQ reserved
-> +         * for a virtual source, whose line an emulator in Xen drives, mustn't
-> +         * be taken over by a h/w IRQ, though. Any other failure has to be
-> +         * fatal too: the IRQ would otherwise be routed to the domain without
-> +         * domain_vintc_deinit() ever releasing it again.
->           */
->          res = vintc_reserve_virq(d, irq);
-> -        if ( res && (res != -EEXIST) )
-> +        if ( res == -EEXIST && test_bit(irq, d->arch.vintc->hw_irqs) )
-> +            res = 0;
-> +        if ( res )
->          {
-> -            printk(XENLOG_ERR "Unable to reserve vIRQ %u for %pd\n", irq, d);
-> +            printk(XENLOG_ERR "Unable to reserve vIRQ %u for %pd: %d\n",
-> +                   irq, d, res);
->              return res;
+On 12/28/26 1:37 PM, Jan Beulich wrote:
+> Record the behavioral change from XSA-552 here as well.
+> 
+> Take the opportunity and also update the original release's URL.
+> 
+> Amends: a00279bc19a8 ("xen: restrict registration of guest physical areas to the current vCPU")
+> Signed-off-by: Jan Beulich <jan@xenproject.org>
+> ---
+> I have respective patches also queued for 4.21 and 4.20; I won't
+> post them separately unless explicitly asked to.
 
-Shouldn't vintc_reserve_virq() do this check itself? Having the caller look
-into hw_irqs and turn an error back into 0 reads a bit odd.
+No need to post them separately, from my point of view.
 
-It already has both bitmaps at hand, so it could return -EEXIST only for a
-real conflict, i.e. when the vIRQ is already reserved for a virtual source:
+> 
+> --- a/CHANGELOG.md
+> +++ b/CHANGELOG.md
+> @@ -4,7 +4,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+>   
+>   The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+>   
+> -## [4.22.0](https://xenbits.xenproject.org/gitweb/?p=xen.git;a=shortlog;h=staging) - 2026-07-30
+> +## [4.22.2](https://xenbits.xenproject.org/gitweb/?p=xen.git;a=shortlog;h=RELEASE-4.22.2)
+> +
+> +### Changed
+> + - VCPUOP_register_{vcpu_time,runstate}_phys_area is no longer allowed against
+> +   remote vCPUs.
+> +
+> +## [4.22.0](https://xenbits.xenproject.org/gitweb/?p=xen.git;a=shortlog;h=RELEASE-4.22.0) - 2026-07-30
+>   
+>   ### Changed
+>    - Users of XEN_DOMCTL_createdomain/xc_domain_create() must now pass DOMID_ANY
 
-    if ( test_and_set_bit(virq, d->arch.vintc->used_irqs) &&
-         !test_bit(virq, d->arch.vintc->hw_irqs) )
-        return -EEXIST;
+LGTM:
 
-    return 0;
+Acked-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 
-The caller would then only need a plain "if ( res )", and the
-explanation about shared IRQs could move next to the check. It would
-also simplify the comment above vintc_reserve_virq(), which currently
-has to say that -EEXIST "legitimately happens when an IRQ is shared
-between devices" but is a failure for a virtual source. With the check
-moved, -EEXIST would always be a failure.
-
-> [ ... 2 lines skipped ... ]
-> diff --git a/xen/arch/riscv/include/asm/intc.h b/xen/arch/riscv/include/asm/intc.h
-> index 9093173357..7a31c6a298 100644
-> --- a/xen/arch/riscv/include/asm/intc.h
-> +++ b/xen/arch/riscv/include/asm/intc.h
-> @@ -69,6 +69,8 @@ struct vintc_ops {
->  struct vintc {
->      unsigned int nr_virqs;
->      unsigned long *used_irqs;
-> +    /* Sources of used_irqs a h/w IRQ is routed to; the rest are virtual. */
-> +    unsigned long *hw_irqs;
->      /* Callbacks invoked during domain construction only. */
->      const struct vintc_init_ops *init_ops;
->      /* Runtime callbacks used for the lifetime of the guest. */
-> @@ -82,7 +84,8 @@ void register_intc_ops(const struct intc_hw_init_ops *init_ops);
->  void intc_init(void);
->  
->  void intc_route_irq_to_xen(struct irq_desc *desc, unsigned int priority);
-> -int intc_route_irq_to_guest(struct irq_desc *desc, unsigned int priority);
-> +int intc_route_irq_to_guest(const struct domain *d, unsigned int virq,
-
-Nit: this sets a bit in d's hw_irqs, so d isn't logically const.
-
--- 
-Baptiste Le Duc <baptiste.le-duc@vates.tech>
+~ Oleksii
 
