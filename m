@@ -2,46 +2,48 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C7E606A31F
-	for <xen-devel@archiver.kernel.org>; Sun, 27 Dec 2026 23:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8C2606A31F
+	for <xen-devel@archiver.kernel.org>; Mon, 28 Dec 2026 00:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=STwkQxxq
-Received: from list by lists.xenproject.org with outflank-mailman.1551471.1723170 (Exim 4.92)
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=Gl2YfSdO
+Received: from list by lists.xenproject.org with outflank-mailman.1551481.1723179 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xhxfd-0002YS-4W; Sun, 27 Dec 2026 23:28:57 +0000
+	id 1xhym0-0004iL-PH; Mon, 28 Dec 2026 00:39:36 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1551471.1723170; Sun, 27 Dec 2026 23:28:57 +0000
+Received: by outflank-mailman (output) from mailman id 1551481.1723179; Mon, 28 Dec 2026 00:39:36 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xhxfd-0002YK-1W; Sun, 27 Dec 2026 23:28:57 +0000
-Received: by outflank-mailman (input) for mailman id 1551471;
- Sun, 27 Dec 2026 23:28:55 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xhym0-0004iE-MH; Mon, 28 Dec 2026 00:39:36 +0000
+Received: by outflank-mailman (input) for mailman id 1551481;
+ Mon, 28 Dec 2026 00:39:34 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <ukleinek@baylibre.com>) id 1xhxfb-0002XS-AL
- for xen-devel@lists.xenproject.org; Sun, 27 Dec 2026 23:28:55 +0000
+ (envelope-from <takakura@valinux.co.jp>) id 1xhylx-0004i7-Kc
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 00:39:34 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xhxfZ-004V6P-ST
- for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 00:28:54 +0100
-Received: from [10.42.69.12] (helo=localhost)
+ id 1xhylv-005Y1I-Vx
+ for xen-devel@lists.xenproject.org; Mon, 28 Dec 2026 01:39:31 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <ukleinek@baylibre.com>)
- id 6b319ea0-8faa-0a2a0a5109dd-0a2a450cbb76-46
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 00:28:53 +0100
-Received: from [209.85.221.53] (helo=mail-wr1-f53.google.com)
- by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <ukleinek@baylibre.com>)
- id 6b319f35-f479-0a2a450c0019-d155dd35b41f-3
- for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 00:28:53 +0100
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4f10ba7c9beso3581003f8f.0
- for <xen-devel@lists.xenproject.org>; Sun, 27 Dec 2026 15:28:53 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2f95dcsm679831845e9.7.2026.12.27.15.28.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 15:28:51 -0800 (PST)
+ (envelope-from <takakura@valinux.co.jp>)
+ id 6b31af31-02d0-0a2a0a5309dd-0a2a45098ac0-44
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 01:39:30 +0100
+Received: from [52.101.125.91]
+ (helo=TYVP286CU001.outbound.protection.outlook.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <takakura@valinux.co.jp>)
+ id 6b31afbf-be1a-0a2a45090019-34657d5bf150-3
+ for <xen-devel@lists.xenproject.org>; Mon, 28 Dec 2026 01:39:29 +0100
+Received: from TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:403:511::19) by OSOP286MB7866.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:478::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 00:39:25 +0000
+Received: from TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::5f8d:a6bf:3b84:5a82]) by TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::5f8d:a6bf:3b84:5a82%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 00:39:25 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,130 +52,157 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=baylibre.com header.i="@baylibre.com" header.h="In-Reply-To:Content-Disposition:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798414132; x=1799018932; darn=lists.xenproject.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
-        b=STwkQxxqm965TGdBxl2B7SM9g9Aix1F2CHCBa43qfVPZ+RAP/IeYhXLvNtziWk2y3r
-         04Kqz1ikOdzmdPH7h0/rXkxkcUTZAhA5vgFE+pPEh5OCQrpj9snbPXVkkDKsWbec6nQ7
-         JRZ/CGhGMf3gPzxXWYtN9lELrG+gh19a2qCtUOAk63gZKYUwJ9ZEnFzb/FH46fPoymXz
-         1fwcgitdtFhOMCoEM598E3m0cjqBsHyAp5LYzGqJEHs5OZ5XokNY7fRboAN5Qt1nTBbG
-         tTxvunh/OpztASSANJIbqTkbBooB+/7VK2DI9bGMwHvxN1+5pvUOB7xsZ4gobDuqvIc7
-         UVUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798414132; x=1799018932;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
-        b=t+aMNdvxqRbkYL+gQZv5Ktu3prLGU/KVHHFGZiZUPrNCtnukCx0DtxVJHxj+hmb73x
-         v9D0gwPqk++0Mig93q3OTV9z8n14/JC4X9RthvMMLHe/274Vmo9kTyor2/xFaBWeVomR
-         Frlh/MIoF8v8/sqr2YUSVE2KykhdNtpqsdPBf9fMLK4q4XCaLRjTBtoxDkutXgKpyV7G
-         GUkSm/PxfPpYjv807uFSYCOoDMUW0H5Q+kUoQiDc1b2TZVR6jiR+JGACMMP00Khwkflp
-         myNOD39AFXJSUVWgu/ewGRud5yGFIO+8ks7AA2dv8xhxihT44dRbZLkbew6UkvWlDBM5
-         dAkA==
-X-Forwarded-Encrypted: i=1; AL+hErFKuBNsoSShlq6goEkds/RyXCfCcTFZzWlr8Cp/ZkAddhaEG35Jl6V9Uv8CbSGEUGz/oRdeREWY6Gk=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uFIVSeVAgFCduQwSihIG6PS7swiTnORN7e1oneyz7ukZC8nW5iK
-	pXSZhwzb1PyzuNWUGrdNB+PnfS5/qk22qmqqNVOhsFuknNW0QuCDXG7zhpa6umWlcvo=
-X-Gm-Gg: AZFdTZe3lWWktXZW/W4GBMkGFoHYWl2DZSUvMq8hLhx/7k6laUshIJvRTzc/IXky4md
-	zwfCGakGVaEOEmSL2KlMbW3pu+i3vHmneiKDJPAFk/zZ10RtffNuV6KLSTkgD5f3fDGPIAiTlhM
-	Hhmqqr6t85r+9Ku8v78Qz2tM/55JElw77XNXEWqmLRvwzHbwXAbvq9A1r6OBDYh/y3Lvwlevegs
-	4GCb1t88l+vYZINQaQoSbD/anCqD/kUUvC7MZMwbosmwBzepcLTDpV4o4jxd3vp2MgjFgtKOxfV
-	a8h+1IoeoP5wbb2jkjrP4piPzZGSN3k+9ReLDHpUhRjxLubEgGz3u7eJcMXVFIbEbYn33n04UPV
-	IXU4aCxrQ+eym854oVN/AMZaSc8FI5DoigoiA7Gy5zLhfHHWVTosVPFOFAQlbRLWP0HWiJKbUjd
-	A3SflHcXH1XsCiCpcxnThQndQk+DQgwq7XoWyI3gG8KaVOT0BQ2TqoOmQkaM4A0SQwXuMYerJTy
-	jIuZ82Skyuk7hRYv0MQvAsl78bJ8PwXk+mEFDkEuuX6+/w7Ls+h6vX+4Ok1b9iJHvuZdDWNVJz1
-	vMmOpEDEVaa0ZGa2fSojKkI8Tp6f2iOVw9iKnIXA72JNRF+M8Ome+nRo
-X-Received: by 2002:a05:600c:3110:b0:4bd:c0fe:61e4 with SMTP id 5b1f17b1804b1-4bdcf8c940cmr321719065e9.17.1798414132459;
-        Sun, 27 Dec 2026 15:28:52 -0800 (PST)
-Date: Mon, 28 Dec 2026 00:28:48 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org, brgl@kernel.org, 
-	vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, 
-	iweiny@kernel.org, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
-	xuanzhuo@linux.alibaba.com, jgross@suse.com, sstabellini@kernel.org, 
-	oleksandr_tyshchenko@epam.com, baohua@kernel.org, xiaqinxin@huawei.com, 
-	m.szyprowski@samsung.com, robin.murphy@arm.com, driver-core@lists.linux.dev, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, xen-devel@lists.xenproject.org, 
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-Message-ID: <azGentFhSLAJfC2u@monoceros>
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-Id:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KDAPz7gr36KPHcS52yQ7DfDZ+fopMfEf0GneLVbHKm3f1redXFk2CejhpYGyE9MHEldMHcH5vwYVwMU0Xy5XarGzqAVT+hs3ILpkuboR5c9YZiPZjPy5k8m1lg3o0b2q2IQqXbwzEXixv3yclTl2GVm5ZcyulPK6ii0QEwjaW+GTXphmw2TQp4JLtkDBueWR1HoHIebAhYfyIBAkRzRJ1KkHror+D9CJ+GXYAjkwCQoRracKZVKHcQ3RvHP10MMC6Ylz3w6yEhMurnry530Ad54xNeBOlGz08+VYg8mcGL+RWkpqAHuEJ6+jlOsXK4NG/VegeB5/qL1+dgeqrzNrwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FhCyWAUsnEplF9QYv2S5bOo5Qw2MnxNnqOM56mYu32k=;
+ b=x9CNcFH17SMdQwalm/TCga3igwtbHww6eMQmSsmEQxpTLhKShnzjm1ydKoXphDYCwM89gZamb99ZeuEApA/NLIOIwVnjxrGyuOQgraf8qA1EJZFAKFk5k1pXF/9GHtSp3dS2xPe01rYTrDSCKVPP2xjbFKwCpy87MlKtEu1zZEzv3VhV6x52MzQ94/Cx2qGoUq722z2C4mUAAtEDC7BL3jl55e7YnWKX3BeXBdwDF9+Gi3EG5djY96p59IOX7CsdQG1yOk4NDJuMIJBknLL4IvJF8yyUXmzn/5zJSm0ZRR8/O/7gfFvAKj7CFpSurJFpDXJycFmWTrR7rt1YQXsBPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FhCyWAUsnEplF9QYv2S5bOo5Qw2MnxNnqOM56mYu32k=;
+ b=Gl2YfSdOUtVb6Xk01N9XZcwM3gYrDBlK2NYvQqek/evvZgu49mZiL7c9PqZUNPP6O7QLSpbNNGZfk63Py4Hk9Hz/7q0bJkgcoW9HXrYoJFWxmS3CkxTKmssjqmMXWDxz5OOkEcDPHx/cG/5sel2MqR+ijDHRIAzgD5xd/9i95H0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+From: Ryo Takakura <takakura@valinux.co.jp>
+To: xen-devel@lists.xenproject.org
+Cc: roger.pau@amd.com,
+	ross.lagerwall@citrix.com,
+	Ryo Takakura <takakura@valinux.co.jp>
+Subject: [PATCH] xen/livepatch: Reject duplicate old_addr within a payload
+Date: Mon, 28 Dec 2026 09:39:09 +0900
+Message-Id: <20261228003909.16873-1-takakura@valinux.co.jp>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: OSTPR01CA0068.jpnprd01.prod.outlook.com
+ (2603:1096:604:21a::13) To TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:403:511::19)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j26xmhfaemxtynzb"
-Content-Disposition: inline
-In-Reply-To: <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
-X-purgate-ID: tlsNG-d25034/1798414133-51B35A5B-EF9E5D1F/0/0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY5P286MB319683:EE_|OSOP286MB7866:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3545f5e7-d4c7-4f5a-f944-08df647b05c0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|261223233116899003|376014|1800799024|56012099006|3023799007|18002099003|261102123227099003|261028144727099003|261009223027099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	FiKAjVK61u1J9nUHFtY6dK2hO0N3qCOqRolOUUezNHSBkbJL0wgAwr3n0al8EoLRoVokIAZt8jjJhZ5ErMHHy5Q8XxK88kVdu7BsPEX/vL1Tor8gTa7XIskvESY3eFBtgu09lyGlJYOw+Eoi9m84Y0DUC8SlSj11ojxEzDMzqPgFIkQNJMZDD8Etsw52Fp7JQH7ZJ8UZF8ODJW1tQoPlJSWny3LF9BeuPsqz8q8D2vulV5odgNaKtY+7wGJh6Akj4bMinsLp5Guk7Kl7EQh2aQABS49Lf5faYyWaBOK5T0hnVXBCVhZAFyZn8ib+qDIXs+qEGn42oaaiMvzpC4FmohQQfzSoL2mL9AgCE5Sm3u1jhPsKKK057fzTsyFlGSVjWpLN/ntFtkHT+D9OYDcb5IEIMdwnFUiBnw4Z1waFjYxbLIYZLREblne24enHsZbD2YvOOKMhnSg5lVfr/yd4QOxe9u+FJ4i2xkPpMx2JipmGagXpNHJA36gK5LkKAep3aJl+jSMuBgB80gA+Z1g+ab/7rgSKcB/iaqVSzu0g5JQcf11DIA3FoeUI0m5GkFY/MWvqdM6k1vWJXU/QL78KhbF5lMdXPBUv+QtdsXS6GY3pxOD9ky3IHhSzo0/oWFjAvdKiJAE7Uv3GdLmiwQq2Q9H8ZHnMZWy3BDswDSh6ksY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(261223233116899003)(376014)(1800799024)(56012099006)(3023799007)(18002099003)(261102123227099003)(261028144727099003)(261009223027099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?A1nXnWGUK2Rn8K/ChcbKo4jL/EeOdXCcVU3MkQamODRWMuh+MJhbu8xmEK7b?=
+ =?us-ascii?Q?FjrOWwO8K7erLame5PhSNcdWsFz/iPFylB1weKhzSuqS4uF2JoYM5F9eo9bx?=
+ =?us-ascii?Q?VX7C9qqZ+Eg61383GZk66B3gw3OLUrauEYdeFP5ztXQhHcyEMQwswXtNeeXl?=
+ =?us-ascii?Q?+x7oMtihfNEHcA+h/bqeXMarBpAwnEgbEbsH3aGvxXJ+JjdsfcilugpFwpQy?=
+ =?us-ascii?Q?G6Y6z1kqKW049GBKmPDaPugheofg+XD9uBW7e8qkA3LOWv/zb2gFU2UQabN7?=
+ =?us-ascii?Q?dilANpxecebGP72n6p+nntbcLoT/m0+OnOXa2Ln4yNhWwXj+pG0bCIrU8hAo?=
+ =?us-ascii?Q?kRlV26u5WGYApbxpZr/BPWK9wmHyYoNNCsqhTc8jWmuDpXyWTzMFutgINAqz?=
+ =?us-ascii?Q?EXJ67VxUdr8ZD+PEY53ny+k4ByBQXWlcemunc8a9ZTeBDVjExF4W5o7zSTqx?=
+ =?us-ascii?Q?KWl/ghBrJGaeYhW8dQm9REIExRAg+tHHKH9HVnvtoKcsbXjoCjhhbd+jEeSs?=
+ =?us-ascii?Q?wBN/ZQmiAZHTg0V4V2ecs8GtIrarTNjOpiw7jRtcgGSFguc3G+/EjNKQfo39?=
+ =?us-ascii?Q?dA/2JtdICDf9vcDuniz/oCmbwB1ys6lUok7pUQzfLSeGLgN+MFVx6U2jxEZy?=
+ =?us-ascii?Q?KSXE1/7bCxYcgMCSCdvNuy3qUbcTppWgqigN8MKFZVOJGwkHmCvIPiFuMDvD?=
+ =?us-ascii?Q?mQRBSTMAxt0uJFoGqY8+0kU1HNABEoPzmJA53ONWlR0zW6x9Ti5v4jluWmPi?=
+ =?us-ascii?Q?foCdtBijcHa0ET8ETANv7gd/7oXIjY0UZAjlpa2lekbzKBf4liesjUwdD39H?=
+ =?us-ascii?Q?Sv3tr2vfVppnV5aC8sTNV7xQPrt3USN4BQ1JPloqxCaeOBbROBjqTQ53K9w1?=
+ =?us-ascii?Q?hmJA64yn6I9a9fo97kdzNksLnm8WsW4ntKWXq6jqSGZGtrg5yXgrt+0aUAlg?=
+ =?us-ascii?Q?9aLey2Hg8JZJbZU5k5S1M0RQ4jsJQFLqjtH9Wfd7uvDWFn0q/YHT4GQFyHkG?=
+ =?us-ascii?Q?RA8DCbroDJGT3g70ab/109AeEInyRbNtol+/iq+EEKVdXGnZ93R5vXjRGkxV?=
+ =?us-ascii?Q?+3RlQ3QeHwby73JbT2maTckYZ0TvezgMC7JF+gPMDDvSZfP5aTSeZxtAqNMB?=
+ =?us-ascii?Q?liKJ0d/SFDd9kzASaO5pB+aIkmD+byTJMeF1koZXPBvRbb5E/4j+HP4mJY1A?=
+ =?us-ascii?Q?aTZF+FmobsyLcaG8HKftfLYpe/4ug/YsPXp7vaPoMMkwoKO1DHSm/jRFTTLw?=
+ =?us-ascii?Q?EMKRHYYg5L8pTU6wD/ciuiPMlj3RZyc5MVvuxMXg4ByBUwoikYLYr8A6RqIA?=
+ =?us-ascii?Q?9c2H1Pca4qJGRWmMZ5MghW3DRJK02CIadlMdpfCjNQ9Qi2FAE8r5gWCkLO+V?=
+ =?us-ascii?Q?Qnon2KF2znc4Xge6bpqCDfV7tbL1ZKDyL+1TkS1vderutyw2ARB0Abt842VB?=
+ =?us-ascii?Q?2PKd2jI3UXQrz0j3RCzSuek2nRAFmanwrDXN8zW+1faHROyOucSGVRwuq/6M?=
+ =?us-ascii?Q?jmdh+flASC2xoHk5aeN13FHMMZSU9qmUhcBB6WEOpiWAiZvXXNK9Hl/I1LK+?=
+ =?us-ascii?Q?rjjDkTVC6aqcsl1lGuefBnFCwn4JTygP/Kgvm73ixPQRzj5HoWkiqjEYQroH?=
+ =?us-ascii?Q?WcrB05XkFJy0GwHQNuSgzMhtlT8OsSR4c6mCuu/fhnKo2ZGnbT9yjuqjCBxd?=
+ =?us-ascii?Q?HtOhE1uUJzB2X2WnVrQLvKRltOxVINWpVWOy/4xoLlBIP6HHo26it2rdLNM0?=
+ =?us-ascii?Q?6eErbHeg9g=3D=3D?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3545f5e7-d4c7-4f5a-f944-08df647b05c0
+X-MS-Exchange-CrossTenant-AuthSource: TY5P286MB319683.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 00:39:25.0729
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: e37ZKSo2v4qwKoXXzRACSOwxChN/yCFtZN5YW1jtsWOVbIbKFoPDEmmTcEUhWtem6aRmxKhMwxVENQIL/YV6IA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOP286MB7866
+X-purgate-ID: tlsNG-bad1c0/1798418370-FC610034-B7831D67/0/0
 X-purgate-type: clean
-X-purgate-size: 2014
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 1961
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+If a payload contains multiple livepatch_funcs with old_addr
+pointing to the same function, the pointed function will be
+livepatched with # of those livepatch_funcs. And since the
+instructions at old_addr are saved when livepatching, subsequent
+livepatches will be saving the jump instruction installed by
+the previous livepatch.
 
---j26xmhfaemxtynzb
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-MIME-Version: 1.0
+If we try to revert these nestingly installed patches, the old_addr
+will be left with the jump instruction to the function which was
+installed right before the #th livepatch_func. And if user tries to
+unload this payload, it will make the jump instruction pointing to
+an unmapped area.
 
-Hello Danilo,
+Make sure livepatch rejects loading a payload that contains
+livepatch_funcs pointing to the same old_addr.
 
-On Sun, Dec 27, 2026 at 11:26:24PM +0100, Danilo Krummrich wrote:
-> On Mon Dec 21, 2026 at 12:15 AM CET, Danilo Krummrich wrote:
-> >   driver core: fix allow_driver_override in the workaround comment
-> >   docs: driver-model: document driver_override restrictions
-> >   nvdimm: ramdax: Allow untainted use of driver_override
-> >   gpio: aggregator: Allow untainted use of driver_override
-> >   bus: simple-pm-bus: Allow untainted use of driver_override
-> >   vdpa: Allow untainted use of driver_override
-> >   xen/pciback: Allow untainted use of driver_override
-> >   dma-mapping: benchmark: Allow untainted use of driver_override
-> >   driver core: Add device_driver_override_excludes()
-> >   spi: Fix driver matching for devices created via new_device
->=20
-> I'd like to include this in a -fixes PR to Linus before -rc1, please let =
-me know
-> if there are any concerns.
+Signed-off-by: Ryo Takakura <takakura@valinux.co.jp>
+---
+ xen/common/livepatch.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-I didn't review the individual drivers in detail, but on a quick glance
-they all seem reasonable. I wonder how you found those.
+diff --git a/xen/common/livepatch.c b/xen/common/livepatch.c
+index 38d0cf8635..b1b22624e4 100644
+--- a/xen/common/livepatch.c
++++ b/xen/common/livepatch.c
+@@ -685,7 +685,7 @@ static int prepare_payload(struct payload *payload,
+ {
+     const struct livepatch_elf_sec *sec;
+     const struct payload *data;
+-    unsigned int i;
++    unsigned int i, j;
+     struct livepatch_func *funcs;
+     struct livepatch_func *f;
+     struct virtual_region *region;
+@@ -728,6 +728,16 @@ static int prepare_payload(struct payload *payload,
+             if ( rc )
+                 return rc;
+ 
++            for ( j = 0; j < i; j++ )
++            {
++                if ( f->old_addr == funcs[j].old_addr )
++                {
++                    printk(XENLOG_ERR LIVEPATCH "%s: The payload contains duplicating address\n",
++                           elf->name);
++                    return -EINVAL;
++                }
++            }
++
+             rc = arch_livepatch_verify_func(f);
+             if ( rc )
+                 return rc;
+-- 
+2.34.1
 
-Acked-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-
-Thanks for cleaning up behind me
-Uwe
-
---j26xmhfaemxtynzb
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxnywACgkQj4D7WH0S
-/k4f1ggAoC9dnuiuePZB2XhwQBFNFsKm/FaQX7PZkLSunESW9i2PY9o4wKRg0CPS
-nv374b3YqjFUiUyfm2G6BGi+C7z7cYwBg+/LrEIE1LS4xPUx3zeXA1Xq81X54zr+
-nvcL4VWl4RickU9PF1RtCbPfKnNSElJBVw/PM2wYZ6rwQyoDhG0Lv27LtFbWDV3e
-kBe/80426VymlyLkYPY7VpCY1blBeDfUxAgPMk5eN9f6L/WCRBjR+wRVvsJraYeG
-ls2sS9Oic2BVgylzcuoTMYp5bItLKARYAN8+2ZTF9HnNTUyNTF7rYiqrB6bcSG6x
-8gq3PmT8eacfRWSbFDWRbMh9MK2g8w==
-=GZ3Q
------END PGP SIGNATURE-----
-
---j26xmhfaemxtynzb--
 
