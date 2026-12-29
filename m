@@ -2,48 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA22D606A68E
-	for <xen-devel@archiver.kernel.org>; Tue, 29 Dec 2026 13:55:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F37606A335
+	for <xen-devel@archiver.kernel.org>; Tue, 29 Dec 2026 14:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=K3eeMDwO
-Received: from list by lists.xenproject.org with outflank-mailman.1552147.1723827 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=FwMXrvAT
+Received: from list by lists.xenproject.org with outflank-mailman.1552164.1723837 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiXf5-0007Pl-OJ; Tue, 29 Dec 2026 13:54:47 +0000
+	id 1xiYKN-0004co-Ps; Tue, 29 Dec 2026 14:37:27 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1552147.1723827; Tue, 29 Dec 2026 13:54:47 +0000
+Received: by outflank-mailman (output) from mailman id 1552164.1723837; Tue, 29 Dec 2026 14:37:27 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiXf5-0007Pe-LU; Tue, 29 Dec 2026 13:54:47 +0000
-Received: by outflank-mailman (input) for mailman id 1552147;
- Tue, 29 Dec 2026 13:54:46 +0000
+	id 1xiYKN-0004ch-M0; Tue, 29 Dec 2026 14:37:27 +0000
+Received: by outflank-mailman (input) for mailman id 1552164;
+ Tue, 29 Dec 2026 14:37:26 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xiXf4-0007PY-35
- for xen-devel@lists.xenproject.org; Tue, 29 Dec 2026 13:54:46 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xiYKM-0004cb-Bb
+ for xen-devel@lists.xenproject.org; Tue, 29 Dec 2026 14:37:26 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xiXf3-009x00-4N
- for xen-devel@lists.xenproject.org; Tue, 29 Dec 2026 14:54:45 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xiYKL-00A39L-2H
+ for xen-devel@lists.xenproject.org; Tue, 29 Dec 2026 15:37:25 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b33bb94-8faa-0a2a0a5109dd-0a2a4504c00c-10
- for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 14:54:44 +0100
-Received: from [52.101.228.137]
- (helo=OS0P286CU011.outbound.protection.outlook.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b33bba0-b57f-0a2a45040019-3465e4894336-3
- for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 14:54:42 +0100
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
- by OS3P286MB1711.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:1bd::10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
- 2026 13:54:36 +0000
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 13:54:36 +0000
+ (envelope-from <jbeulich@aol.com>)
+ id 6b33c59f-8faa-0a2a0a5109dd-0a2a4509ea86-10
+ for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 15:37:24 +0100
+Received: from [74.6.130.40] (helo=sonic308-1.consmr.mail.bf2.yahoo.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b33c5a3-be1a-0a2a45090019-4a068228a3f5-3
+ for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 15:37:24 +0100
+Received: from sonic.gate.mail.ne1.yahoo.com by
+ sonic308.consmr.mail.bf2.yahoo.com with HTTP; Tue, 29 Dec 2026 14:37:01 +0000
+Received: by hermes--production-ir2-7c4859dc89-7fxqz (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID deba48e361e9a60216f0abfc7fec7799; 
+ Tue, 29 Dec 2026 14:36:59 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,149 +47,109 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=THLJfDKVDSYKiPl7+I4StpRMho4SRqsE0hxK6RW+cCT5SwySAWYl+LfYv0qtIfGo1fSDbZA7WzVeJsqLpyCxsh7A7jUg3IRYD/EDhZFNRM/yK8ZxMuMQAx03h1tWKAY2FiXq2XiA7uq2c21fiCwGHie6dQa2pJ529LGEBUpDdzr44Fs5qw4xjhu1SxejtLLuzSAuCOxpff9mCf/oLvA/ZoQGjh7xhzft8x44x6cw4AaMOEmlLBCoy2dZx2181x4JfkNHrXNTBQw206Tyzf/r9GdbMaGuVo1novFoegrjq2+WMgF7TOSbEnS93Pl/TwzBmG5u4sp58QMwgPFchDDawg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=v3wEjYq2lgMI3nRcJM71P7TCEi29uv+H36BRmwVzng8=;
- b=uB4zLeiZ7NptWw6iApkMglk7KILuia3SRRJO1kiclGyYsoO8hC4nCqpfLZU86xNk7SbFFTKqy9Gu5mTS+l0yjYHac+7Ak37e8/2OOpB71IVUKf1dD1MMuFh/XPmbKfqkXMWCI5i5dJfDE1x2M/oJkVh/VFmGSgEsrbo/maGrqmOFyDDhZKD44tjkCi7L7o6f0p6MV7McP34ayxPgzf47jBDsbrO06zU7+piqYLrRIa0/z33g15AnC0hMkODuf2Fcwj80gvQ1K5mWNa1qbV41JJ5EFmU7f3IJks837vfwq7I9X3OX5EHviBcpn8A6GJemGzmeSZ4dgodxA4mmFuTJLg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v3wEjYq2lgMI3nRcJM71P7TCEi29uv+H36BRmwVzng8=;
- b=K3eeMDwOSSFQo78Tk8/6XS9XWgn0kZPRA//eTPclMXhwWo8S7+SN3tErKDfiDxbsq1WscVBw9NFBk+DAqAHq1Fru2h8fygZZgvq5lB0P/2ivVnCNVkuovwbGXOZfRebs9ww0N8VNw6HGMA2NGs7Be1Y9IUOQ2ettLnWUT1EEMx8=
-From: Hirokazu Takahashi <taka@valinux.co.jp>
-To: Stefano Stabellini <sstabellini@kernel.org>
-CC: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
-	"michal.orzel@amd.com" <michal.orzel@amd.com>, "jbeulich@suse.com"
-	<jbeulich@suse.com>, Julien Grall <julien@xen.org>, Bertrand Marquis
-	<bertrand.marquis@arm.com>, Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>
-Subject: RE: [PATCH v4 20/30] xen/arm: Export Dom0 vCPU-to-NUMA node mapping
- to Device Tree
-Thread-Topic: [PATCH v4 20/30] xen/arm: Export Dom0 vCPU-to-NUMA node mapping
- to Device Tree
-Thread-Index: AQHdkT2IXvHYzx/MPk67XmCjvnZbcbdpyiSAgApIVMA=
-Date: Tue, 29 Dec 2026 13:54:35 +0000
-Message-ID:
- <OS9P286MB72225EA21AF824FFC2BB7B878221A@OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM>
-References: <20261221112107.338468-1-taka@valinux.co.jp>
- <20261221112107.338468-21-taka@valinux.co.jp>
- <b5bd2824-f70f-ab6e-ecda-0fc362823b41@kernel.org>
-In-Reply-To: <b5bd2824-f70f-ab6e-ecda-0fc362823b41@kernel.org>
-Accept-Language: ja-JP, en-US
-Content-Language: ja-JP
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OS9P286MB7222:EE_|OS3P286MB1711:EE_
-x-ms-office365-filtering-correlation-id: 990fd3fa-8d79-4a8d-b139-08df65b34626
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|18002099003|22082099003|38070700021|10067099003|261021121427099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|4143699003|56012099006;
-x-microsoft-antispam-message-info:
- 1qqP4hPj+H/IIhTHa2D8Yt92b3PNCSLkmT2LBg026RUlW6Dmb+zo9xFgn1kbM0Jxa1faggy8ompW2/hjIS5u0WH3SOynIVTSiMXqapN0Aigcml0dZFlpiHDZfOvopMA34MMUWGhUPls8AA+XYY/yI69bUnxIfjaYyL/miAImwVLZ/K/IIzBza1juhOmYYjFrwfG75WdDBf0P+pGDV+tMwA8Iamj50Kjk17XM9bjI98oKFyoL6U8EeaiPfjzBugNPYdMFTCJsbeaYnvmazy9bSBUKk7+d5B8eDbF88Ue+ruAP3S345cuabV+8n7md0nCUB2Uh7pGRwt5Xk7B4wQ8eC4iIsOBFZ03xAah28eOEHd/W7aIWp2e9d2OwolSCfw03KFUloccNzfRO8jZKUJGNBwnPjMFp7Oc6gdnfBF2jpQ/AIuCMiBu8PWhpD54B2z+qQLycjDoXvZM7JAHckHYls0smIUfm3FVOyqLTab90D3W7mEQn04vq1/BSzPCR4PWuBga7dXMRW+DK3WV7kM/DJtZ/J6Doh0mMLt0cAdtfK9w0r0SmRiv+P0CE2LM1cRy73HDch/8EmaW6Hd8N8jsGFb2AsfZYOI2FqSmcfKWZ1/XXUzLqZX46bViYAWERDRWsS2JIKpQJvy3viaz5AcndibBtrYOYfRMq2FuHtJDl6NncbFwTjnjHb2F8unYte71+5DEmSKEa3FCHiGQ4Q1HkCiiSreoWa3vP2tDjN97xPTw=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?twJlidAnZ377LgO03nxN24vyhkryT4Bxi3lqwDqVCXWv9kpTvSL/5oNUSOjy?=
- =?us-ascii?Q?E2uSBj2OCkD5q9HJ7ILxmQ7dge3XN8JZ0xszKXRUi9AQPDfC0OisyB9d9l4j?=
- =?us-ascii?Q?Rn43GvF7QNnlgwVLCST0uJ3CZCTaPR8f6c6H4pqP0JovYQm4g+agj1ddXIMT?=
- =?us-ascii?Q?koxctZ7Jz7Uudb+GkHYi1S0Pmi2YwBhx73sSmM3ClWdAPaqZ/zWTFXfUq6ya?=
- =?us-ascii?Q?wlB5WLnHi8HAwomCWRaupLf1r6zyrzNvjiFH3HcvHAEq9sVPuwUe4kBcBWLp?=
- =?us-ascii?Q?Z45oRShVIq1yMIMY5/jvGzgHMSJ9CB38j+T9Tb2tBWoY9UgESU6fX6ODHz2I?=
- =?us-ascii?Q?j+DibDMnUHMypFgUwxcYbRkaD+W9v6yZIfnvBSNpu7GV+5OIWgtRHNLxQpMY?=
- =?us-ascii?Q?aIbuMTP36eqFbT5MK2cYxChbLudhREvXs+dv+v7IuFRJDWW4uWMWW6MViyaW?=
- =?us-ascii?Q?uAizIvSJQhHeqFfJc+jQO3G95v1Uz6bmPD8G7Zy6ybp+QBbfPVHThp9yhxuQ?=
- =?us-ascii?Q?4t+6N/+uWTApAMPfjyv5R/zGMLqjF8IHC1B7NliFhUn342D/1T/OOngPnZH7?=
- =?us-ascii?Q?GqtjKYpXphJ+JfZHUkQs8AnFsPJ16YnFefsfFLU0Jv0R5GeUkuw9bpzbMdyj?=
- =?us-ascii?Q?VPrPhkar1b+ONBUQ5ZJ5X90h3JQk6hmm4kFQFSDsjAJ8ThKWAzGSwF8K7fS/?=
- =?us-ascii?Q?noIX2xbhzd7F9qic5ZZO0WfAwPfpupttx6IYuLsZCeoxgj1+PnDUTj5XVrr6?=
- =?us-ascii?Q?r/QwpWoB021gQqcHcklPs08gd5vdRVzQD4k13MGbyDoLTlb0IyH1UkrKnxAv?=
- =?us-ascii?Q?U7vdO3mu/neGFiGV6whgKc1BK9kZVVop0qyoP5ZKx92X0HJn7kOXN8ZudV99?=
- =?us-ascii?Q?RPB2dBrgVTjvEoGdERhB7Y7UXupZKa/lihJDwm79/niYqCXe0Gu29wJ0wNoJ?=
- =?us-ascii?Q?2FvCYwFV0Zxf5VvhK5equqRtDq4DT1KeQf1xPQaVvBQlWA8JF5YD9OOyZOd4?=
- =?us-ascii?Q?GcDF2EGo/NGxil1urWM4zufHTWxZFcCr8R5p55tujWaSt7x7SIeRqEc6nJL1?=
- =?us-ascii?Q?gN+5ekPafG++tXb9VCM5eUW9u7U6CKFcMb+CWUeQwfX3EJMgM/3ZjGRybCZd?=
- =?us-ascii?Q?OH3aWc59pOYkft5hUyy4/Yb9FpwObfZ6FhgKukAl7ml5CMmb0cMDJyfSY3+P?=
- =?us-ascii?Q?IaglD4gPZ38WQTpAWXi7uza3k4VZbd5DnzxywiyGfyWGYJOBHNzO8h8nKGRS?=
- =?us-ascii?Q?HLTElzD8nles3J9OaQ115PWeGTcnas1mi71qdsSBmsVG1yId0W3eBwhfBaN2?=
- =?us-ascii?Q?Fjwa/jAcGIWvcmPgsysho3WXA1GL9CuygvlpvQRO2DBGEKjDE130C8zjOyFQ?=
- =?us-ascii?Q?Iq5d8+QhRPG+vxpsBTEtRVo3j551oR/ynNX+La/WbmG6kul5aeueAbGt9MZa?=
- =?us-ascii?Q?4FoQ7TxQltJrXTNJo5NwDMOB0fcLr6eFuduL2g2a+vflTAuoQlArtU3I7o5C?=
- =?us-ascii?Q?ed94Ze8It6PUNqds39uA1Iu+EN9gOp4CbPZxoea2tdaRLCNFdi9O8xbhP834?=
- =?us-ascii?Q?ZIXuVifE+5KrpHXZaUpAvDzpC01flOLZMk5ni7okuxjC5qdBICYNLrTMrwxr?=
- =?us-ascii?Q?KxsVnGt5ALC/FgidqamBwCNBULlyNu34NNHY13JkoY0mdfKnk0/K8CaL4tLG?=
- =?us-ascii?Q?axcz2fJTyNVzmQ3scnTR1dAX2uUee8n0WVa++viI0tkucM1T?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
+ t=1798555021; bh=wr+EtdHLOgtK7lEbeo/4FaTILwkBUwPH+voMEld/Cmk=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=FwMXrvATN1Rmn8+cV/oQW4KcgvlVkgu+pxN7xAzgsqi3blo6PWPwwxbJ+agZ+Uc62lQCX+m08v5
+ R0BlHjewZj+tGCVw0/uTdbOLStOpDVSg0s/nUbFzsZeNt1W+x8K+810aW9UGjR3FitHk1YO+A6cQm
+ OS8Rx3eU+sg2aGFKMjvuJpToKEyGND64BGDpN1rlsgNYGrn7V1kiBlk0W0//1fw138P0FoTnaeXEH
+ T8WTIzhUJ/esx/Sp+JHhZ/O56lEgvacFLCnGVJ9SPDiNWjhNKpRWfgUJKbilRLxGQ+EvIIn5yLbP2
+ 9QusBR+fb7GsGZWw0Ya+qZh0OyQeiGHR5sdQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798555021; bh=i5txwUTob6KbPR7gGqnlQY0HVtssovC5bWoX8FdiUcy=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=f2hP3cTaewbTmAWzxNuTGZOCpUK
+ VpOYRBYUJ2QcwbZOBskYdWnicK3TQnLsc7Jb/oWakIeqJ+kThKmZFKw+EcH547xNXBhzMUahDWAGD
+ y7JzLRo4kVA0U5u9hn7Dm3XQ6YMLpv1+w3q9PMdOpEr411G5udVajp+/RBoc3QPe2gIBNW6DC13Wz
+ JufAwf8/zDFZNN6O+LG2PbJ+rFcJRe0lZOKpkhl7Xy+Y5V8vQ8UuCWKNpS8hqKgbeKx/RPNSJkDRA
+ AqjzZAmUFObGaf7Wzr46BvEjbYGXP/ms27gIc51xqdGMw5fKUk0GnSre4U/wToXjrSADcvMR+1T4q
+ PL1J99A==
+X-YMail-OSG: T0LEaZwVM1mKa5FVxSwwiz0fu.c_v87w0y0BbDRdtv5nXvCJ4RIopJWhNYr3lcX
+ aYAyXoKIWKTe0s8BqAOJR32AEsMVrLNMZraunxjDFAUvzMMYoSqq5Tih61R8ZuyT5mAxy908Ut4L
+ F9kj7086xVrqtU8r1K2fpRb6_s_U9qa13jr1cX6OaINS8k8VO8f5vETRkGDbIQkuPkSVyw5GA_fO
+ 0YpGxm7YKz8x7ioW2ARcHE8gchkRILMrSHCZAkO0ouwpmkWYDFt.NDqGQ48flsE4g2kB7RmX4jGb
+ SMsOfvdI0bjP6lvEGf19tQ_3CZRnzajy9s_xeHyMahwix9Po7d4D0b6X3Gfkzf89uoL6I0AqcgwV
+ WskRLI.MKiSyC1pWG1rZ55tPq8c5TFVWSFS4uF52uEcV2_Z6ZCecei1tsEV2eGYZ73psoioDCjFi
+ 2mt0c8rHhPF6jpx4i_S88zL9rxQrNc1cY2YAyGGgGDcO8Rr3sW2OqZVV3B7kfsvxYj9lBcIJlMIi
+ nvSn.CHTAGsRkM0QngKrQCGRehhtDRwq56BGyunClAuiw5Rn.ZM5dbDJyxDuJvRMH0NvcYA6nz5q
+ Ey0Rpon2MkH08JR6HJmu75MqOmpsBgXF37nReqgfuM6Zvlm5QQaKwvAX_b53dG3625K_1.XMY_L3
+ 9UjFtnRz4tkcpEo5QYep3KJuq_12HJOX2w9BlUXOBBWRjENRBxAOgdOoxPIeKQTee9aa.7WShnVh
+ YvUm.UbEwL4NCNM274nFTpOtg1urAJd0GG.bo80cs9HZ2VCXcah62x3_BX5dDZT4sM6NVTUnzpjN
+ hVgjzqoUeI7_OP.w9BMLq1UYKkNA1Ko9FUVKqDOmvFxHBt5NxSAtQiYiHOYMys5AI5RmhQql5kM5
+ gaDPHQMPruTC6D.w8G4E3hfh8IIOTUM615kToglsFlwPhW99wVuc0hxHcZOAGrqOCan3uauzQC40
+ RXgGixR6EKlyHLpUfZTKLz2fVZIJHc0nt9U9VI0UEHZjU38HyTc9HWbCv44cH8b5b2KaRmZh9oSe
+ JilzPCRM6UmCS7b7KxuD14R2BIh0568H6ZvU5803xFSl8PgjTRURCmeHMAxgnwTvm1L2A9lcSsMr
+ 8sZHFQr9l3dbF0mFw5VL7WXyNHZXoR_GQNkPehN8fGohp4wjZQSj42BI2_JHfA9ILv0eGJzD4inp
+ MbB_A8iji07sQDq.BAkbQUQR71VaGF46FEllrvkMDgQluUTusFJjD1N92BwQxeV2.P28R_CwJisK
+ jccinyezd5m4RzyAPS6hzr2vW7vkEwt62STYCxJOMdom7gBLGBQCxV25NcUSyGETOxxeqXivwPBj
+ hQschxZhF_xn77XCKsHf4z5SQzHVZ6A5korU3SldeD8a2C10hAb9r2ubzd_G1BjxYvfKcU8he2bV
+ TmIjvZtU9xvt7nqOhMDT_pVltK9BbCAmUr.GCN27Ivv.RCN4.LqRwIJy_bchxOMPBqmVdV0CDnWN
+ JD35kCL7WvbUr2Vt9wfypFyevvpKxvrXzhXq7lfLwxTLuno6c0Ar8mtwLLOSos8Q3XJlz4Vd3J6u
+ BVX8YhsiN9GbVPXJMlxjhD5wHZnS6_lpcGHkrRwFveSKcN.BFh6mLAnyGhF6qsiNfALvBDAUFohO
+ dyzzd9eyQwc9r99.wkEND1kYRsPjmmjhnW010tlYy9gNWBthck1ZL9K9DtqcJN66UiPtb4hZInWF
+ z9RQPZbKGhNXNaI8g3owCXTqwci46MnQpL8onqqsPdoRp8MnD5dOIM1XLN8iYWLL8AsPWp3bBHlJ
+ xpT65BU6u0MrX8YI.BAJEt3DNydgBu1pbYojfzb6oBw6VfDxrPLsRGgSDVJ3X.EPqho_2Jf6gyVj
+ f78Jgm2QN1mj5h8G0aNMSOiZXx19rptT6DBj0qHl51Rk37BfZNyxv.bcm0_LqAjAzxi2iiLQ7yF.
+ A53n5Rq9mKKjLK9Fbhmgg4Vzcq3jTK8u_VuXi0qKq_RfEdKxowI5g52SYhmo7ZQLj3_TdrVo4F2_
+ Q.m_59zuZXdwnlsVxVCrf1EUhLArtjPPqmJnfdnF4Y4d1RMH5IlAovZIfuBZm9khmzNJf1ZNW1il
+ Mo9vHczcGguesmpEV0HA1V5NQ7NjF4relAmw7tUNnrZsU8IMTaGyTS0jZtVphYSRmaFU1fJQL5uy
+ 9p69_oFPikAYlluOa.VZzm0hJREjEWRxfj.RXxXsOUygL3efPL43bkBDlqOolM.ynFv25zWN3LNs
+ LMT7VrUjWUz.MntI2fkMtCMCzeVoidz.9yPQyMlzr1d9T5Qjm4qWPZLWU24Q-
+X-Sonic-MF: <jbeulich@aol.com>
+X-Sonic-ID: c69f13d3-72ed-485a-9de9-c5fdd86e82fe
+Message-ID: <7ab97bd2-5430-4366-9990-51678ee3f849@aol.com>
+Date: Tue, 29 Dec 2026 15:36:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 990fd3fa-8d79-4a8d-b139-08df65b34626
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 13:54:36.0259
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: mhuvnls0g+08NL4U2Ce4CwEB7LrpzBIHxJOsdpQO3MnDvDtAW6IOFWweQ79o+HaLa85HTnJdgXrb8DVfY9t6NA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3P286MB1711
-X-purgate-ID: tlsNG-ebf023/1798552483-50EDEB50-362DCCFF/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 12/30] xen/arm: acpi: Parse CPU NUMA node information
+ from MADT and SRAT
+To: Hirokazu Takahashi <taka@valinux.co.jp>
+Cc: michal.orzel@amd.com, jbeulich@suse.com,
+ Stefano Stabellini <sstabellini@kernel.org>, Julien Grall <julien@xen.org>,
+ Bertrand Marquis <bertrand.marquis@arm.com>,
+ Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
+ xen-devel@lists.xenproject.org
+References: <20261221112107.338468-1-taka@valinux.co.jp>
+ <20261221112107.338468-13-taka@valinux.co.jp>
+Content-Language: en-US
+From: Jan Beulich <jbeulich@aol.com>
+In-Reply-To: <20261221112107.338468-13-taka@valinux.co.jp>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
+X-purgate-ID: tlsNG-bad1c0/1798555044-3A2C4034-4F150695/0/0
 X-purgate-type: clean
-X-purgate-size: 1316
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 812
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Setefano,
+On 21.12.2026 12:20, Hirokazu Takahashi wrote:
+> During Xen boot, extract the NUMA node assignment for each CPU
+> using the ACPI MADT GICC and SRAT GICC Affinity structures.
+> 
+> Signed-off-by: Hirokazu Takahashi <taka@valinux.co.jp>
+> ---
+> Changes in v4:
+> - Support passing NUMA information to Xen when booting via ACPI as well.
+> 
+>  xen/arch/arm/acpi/boot.c        | 60 +++++++++++++++++++++++++++++++++
+>  xen/drivers/acpi/Makefile       |  2 ++
+>  xen/drivers/acpi/cpu-acpiid.c   | 36 ++++++++++++++++++++
+>  xen/drivers/acpi/cpu-topology.c | 15 +--------
+>  xen/include/xen/acpi.h          | 17 ++++++++--
+>  5 files changed, 114 insertions(+), 16 deletions(-)
+>  create mode 100644 xen/drivers/acpi/cpu-acpiid.c
+For the non-Arm parts:
+Acked-by: Jan Beulich <jan@xenproject.org>
 
-> > --- a/xen/arch/arm/domain_build.c
-> > +++ b/xen/arch/arm/domain_build.c
-> > @@ -1433,6 +1433,15 @@ int __init make_cpus_node(const struct domain *d=
-,
-> struct kernel_info *kinfo)
-> >                  return res;
-> >          }
-> >
-> > +        if ( IS_ENABLED(CONFIG_NUMA) )
->=20
-> make_cpus_node() also builds the /cpus node of dom0less domUs, so they
-> get a numa-node-id too. For them map_vcpu_to_node() makes it up (vCPU i
-> -> node i, as node_affinity is all nodes), while all their memory is on
-> node 0. So I think it should be:
->=20
->   if ( IS_ENABLED(CONFIG_NUMA) && !d->auto_node_affinity )
->=20
-> Also with dom0_vcpus_pin, vCPU i runs on pCPU i, but map_vcpu_to_node()
-> ignores it. With pinning, we should use the node of the pinned pCPU.
-
-I think I will generate the numa-node-id property only for dom0 when CPU
-pinning is not requested, because when pinning is requested, the pCPU to
-which each vCPU will be pinned is not yet determined when this function
-is called.
-
-> > +        {
-> > +            nodeid_t target_node =3D map_vcpu_to_node(d, cpu);
-> > +
-> > +            res =3D fdt_property_u32(fdt, "numa-node-id", target_node)=
-;
-> > +            if ( res )
-> > +                return res;
-> > +        }
-
-Thank you,
-Hirokazu Takahashi.
+Jan
 
