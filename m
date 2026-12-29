@@ -2,43 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E01606A31F
-	for <xen-devel@archiver.kernel.org>; Tue, 29 Dec 2026 15:43:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB0C606A31F
+	for <xen-devel@archiver.kernel.org>; Tue, 29 Dec 2026 17:02:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=tNGs1vA2
-Received: from list by lists.xenproject.org with outflank-mailman.1552200.1723880 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsD3qkKh
+Received: from list by lists.xenproject.org with outflank-mailman.1552221.1723891 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiZM8-000243-7z; Tue, 29 Dec 2026 15:43:20 +0000
+	id 1xiaaT-0006uN-RL; Tue, 29 Dec 2026 17:02:13 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1552200.1723880; Tue, 29 Dec 2026 15:43:20 +0000
+Received: by outflank-mailman (output) from mailman id 1552221.1723891; Tue, 29 Dec 2026 17:02:13 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiZM8-00023w-5N; Tue, 29 Dec 2026 15:43:20 +0000
-Received: by outflank-mailman (input) for mailman id 1552200;
- Tue, 29 Dec 2026 15:43:18 +0000
+	id 1xiaaT-0006uC-LO; Tue, 29 Dec 2026 17:02:13 +0000
+Received: by outflank-mailman (input) for mailman id 1552221;
+ Tue, 29 Dec 2026 17:02:13 +0000
 Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xiZM6-00023p-Qf
- for xen-devel@lists.xenproject.org; Tue, 29 Dec 2026 15:43:18 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xiaaT-0006u6-5P
+ for xen-devel@lists.xenproject.org; Tue, 29 Dec 2026 17:02:13 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xiZM5-00EzB7-2X
- for xen-devel@lists.xenproject.org; Tue, 29 Dec 2026 16:43:17 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xiaaR-00ALna-Px
+ for xen-devel@lists.xenproject.org; Tue, 29 Dec 2026 18:02:11 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b33d4ff-02d0-0a2a0a5309dd-0a2a4501830e-42
- for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 16:43:16 +0100
-Received: from [74.6.128.32] (helo=sonic304-9.consmr.mail.bf2.yahoo.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b33d513-5bcc-0a2a45010019-4a068020b3b1-3
- for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 16:43:16 +0100
-Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic304.consmr.mail.bf2.yahoo.com with HTTP; Tue, 29 Dec 2026 15:43:15 +0000
-Received: by hermes--production-ir2-7c4859dc89-55s69 (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID f881437440133d2407369f706884f742; 
- Tue, 29 Dec 2026 15:43:14 +0000 (UTC)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b33e774-2eae-0a2a0a5409dd-0a2a45028bf4-36
+ for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 18:02:11 +0100
+Received: from [209.85.128.52] (helo=mail-wm1-f52.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b33e793-4900-0a2a45020019-d1558034dc4d-3
+ for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 18:02:11 +0100
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bce42696e3so58544105e9.0
+ for <xen-devel@lists.xenproject.org>; Tue, 29 Dec 2026 09:02:11 -0800 (PST)
+Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
+ [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb4d445bdsm811903605e9.4.2026.12.29.09.02.09
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 29 Dec 2026 09:02:10 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,98 +50,323 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1798558995; bh=jzHbTQGo6NHO/JZcmDUg/MWYMzXmHajuWbutLx/XfXY=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=tNGs1vA2R8iJhOgGNvp/ooWRqxJoPVTiTk/jFkDcozauWd24plFmEx+mcJFID5kxnq4YJD893cC
- Bn8RO+Vyfe9crpSvRxS/2VeB+emYPMdWrymMtwYl1SqATftpWCO+5mMPLgT99OwK5J6EhLa7BpvBV
- 5R5HRImbM+XDU8uIKkv0Ikpmrcp2fYp7SboPef1mDt29Ys4YtgnPnEczcuunyCd/+hXn8xgd7xsRG
- 5R+DAuVINQbk9q1q7HogSSTrYwm80VglDB62lzlg0pk82Yhsxr+LuO0S8GP5VafF9PNkwdgtVZ8TD
- Jle59+6H8Oh4IiOQpty2PXlcJUnv4L6u77+Q==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798558995; bh=4AHouKQI+z2ontzjaO3+iQGN9SCunXUUV4Mh4zVWAPQ=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=m59+nXfXLBpHexXwOnAB8ieqw7S
- 6ric1pBLOFgdgoZqeuXqpAuHGvmHaMrf9qudkVNVypB96VCdDcNzF+elgmAc59IjyF8WwG4GZcFv5
- NbWGcBmvEKjz+JWppoxUSNfuhipCC8OGdixEfTQ94WQ3M7VOU2XMGgk4nljEn8J0+PNBnrQSGXJyT
- /CbzOaR+vAV9dYtzHCdcjFuxzonXirMG94YCn9nk9YXu3dVJ9mw2JXjZMNtzIdpIXZ/92FTnTYEhm
- dTGkC+HyEi40zzL3cNEY46SswVY7tKDZd+6ioTAp56rHGE2IdzYuNBJB1wVpYr9qhie0dbjQvWo7z
- 43gEEWg==
-X-YMail-OSG: LwR4Q0oVM1k8oEQ2Xa9z72ClDymyiMRFouFa5LMDzm3pur_C9D2hwkXpOeWRUFn
- lJofa97hFD_tS5uhISvP4Vgdra7_fQ3oeCEj3SbDycq7Sc6hBaGBbkCYe6XoikcpJ98uctiYKlr6
- bRo93T0Y2sdXDQHGCYq82XTh3wr.EFdaiNV5j7ZTogJ9A4oEpkR_RgViSGoHCsWeXM1KH8I6bLx0
- TRNpqGVQ8HIOfaDLBE5ZvkyKq3YC8qvB6mtbsP76BUHpeIQN0evrP1r3kB.P1VDyqTuSDvid7Hbv
- DlUvm1xxw3QUWIDckIT4EBIu6wJIpeGlzMdeid3Bc4bAG0H_pqL3IuqZik.fDeu8oVXrTki2Cp5E
- xtOho2aRNUmcBvWuIZGZEJ6dGHcV4skczNb6LT8I6WPf6FmCzEul.g8d3Lo_iRl9UHX2w_7iaVVr
- FisRgnxl8_4DHNxeSJiXDf1AOyYzzY3rZqKYgoY_WW7JwAI4jSauBD1vxUs03rxDC3U0fpyjWyYi
- HFVJcunKqs558ZItp8JkbHcZy0hibXJQxUeWW3OLVnc0tOWMx6IKTaJHv11OL1E4EKnaquc5S7R.
- Nu0wvC5xwzRsr1Y_BuktEZbcsKJbJyRHp4hsr8Ctk0Lz7YL2G5.gEgGKo_URZCgey3XWpe9wp4nY
- A0Rlv9VzdTFkCfk2yimDtkgynyiIPn.P_VJ2H4jfsZtPPhjIFukB.UEgMCh2PkaKCK1.3fcd4keB
- 3UE7jJ0K_9JgZUVjgx8dw7N01uiddZU.VnyteilgAEt9B6AOHS1tbRlIAg6azdbMK7fKmuyq44io
- TkDqrNzZ5OjG7gVv0ygOMUKw9q_cMSDRYAQWFGilSrmsfVeY32r9vbFvN3kJYmfTm_gbFV15eern
- Me0oS3mRusc5zTS_JRYNlNLGjuS.2AfT_POhbWiI7O_2OwlW676RBvXOTVAYQc8SBcH3KDMZ7GHX
- jLMdXMvpSeS1ngZuAYIIZOzGZUjaaDi.hgBu_ENWoEwmkflG7kPW4Qh8ZubSj7N04lsmo6VlvHDv
- YQrNg6.Hh4RFkEA7v_OVfWt8HYNCx5QRsw8JQavc6Ir36F5nap3b8PtuUFqgz34Qzwq8y7UIrs.W
- UmAfqR6g1wCoAWR393RSzikKkbnk8eBTsBmhMHIBAgpeS3GgyvSYOqmQdw1DDJz2bhsUGO_wrL9H
- 7QVWiRVagc3sRYoQvEUSJ2CcDrT6JwXcsrreHzyyxK5AoJjsVls8fXkRvYxETSPe_8dEzZxEPjG_
- GF4zUIvivqx6nUvOiKdlg6ZLzJyH4JAfZUr4ilKkJCTIzEdNQPAGQtSojsWaDx5TR1H.CkhpH6bU
- pSkJVTbPAGtRLWVTplXxMYlDanYgXPk._J8GhbjveyU8Bovy4Te9_IN5AvautNJSKRQzOrKTT_Sg
- VFDrjRZENCAQR9zBk4fQrfoRvsT55BS5VdKGrhWSowy0NUyG2n0qXHM.YMXVlCv1FfCSqZy5WUJb
- hzYgJBXnLckffynwclSP2rV0F2vrdo6OlHCX1iM8YMLTYS1XlHQofZodW5ErHyL1IJahMgJHh7SH
- aLpiM9HaX6eCyirp03oCPvMVWHXIZrW73gBq3hegjv9IblHw3f.oO9NRBl5QKIPp0FfYGrFlU09W
- IAK2tl9EvrUKlM7TQ2oAPKCd72nFlIcMQhNkMvnN0mFSHRlMNnMk7KtyDpphM8WFvbY2rKCEPyMI
- Lm29pr3EfHT8WPRyqoUQdMXqeKzL7_wSnuoGGU7MjIbiZ0qrQvv5ipAOIwpZgdfi4jCm_NY0s7VN
- _qJJUVaDB_EcZ6q_hs0P6Tqm3UvllPIeLcksCBPT2y81tyy0bPQ5iSKInVUsDWxBZhOg0wcYpM0E
- b94ZdsJFPoArk.tjTOZVQyU3tLq7w_II4nG4.wJjVSnqN42MyBfDNg5LlDzqZITdQ82VwbIz0tFm
- SAggamP3aeCmrgCWbdjgSGMpd7WwgGNePAVNMDS0KnhZKyvs2Z1IxxQL3khpxvzk4SPuYqF3LjX8
- JojAasuMRHH0FtXH3NOELj7iFEu_YyVDX4ctsWBATnDsTVRkthIrewfP5tDo9zfpjVABgQI89ehy
- WTXn9c.xdF0CG1Z3_K1.v6NbAEpqZJvx77JBPTWywI6i6pEfJU792cjm2Q3qKquma1B63waJ6cVA
- fCCpz.PI629cOMhPs1hQRtiJDmeQ2KLBa3XI1zVsv0McsEOAt4CUCE.CtLIqQYWbIIk9D6WN7Hg2
- E6iKf5eQ7Gl8lXicrsh9TackYPcP1t_yg6hCGsaOxBqPUvO4mNkjFYwGCc.cIpQ--
-X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 6016bbd7-7666-4831-aba0-0b3930b378e5
-Message-ID: <f3a5754c-2aee-430e-a9f9-269baabe4d77@aol.com>
-Date: Tue, 29 Dec 2026 16:43:12 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798563731; x=1799168531; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iJnEVT/f7X1bGMCzlIs6J/rrffWZN3YYUfo3JBrKcVA=;
+        b=gsD3qkKhlamGBejadyn6Z6ek/nJvOFd+lzlp064chSlU9PKtu4rvSh/QEEAczlNfIH
+         STLTv+4+jIwDNVUUxZQd73DTUqAXerYSz4GYwi+E3oLF1hRoZTEej4rQLUD4x/K5Dvw+
+         PdQrpVYtepaY5dHMzMezC0AgVsW77Q5xXZdcdccaA9zC/TbrbtOzlnYmOUqSEufWXLL3
+         OHa7wzSQ42QFsXD4lLOblkf/W/aA1X8BGJRBIypYgZxj97YINf1adJT1spY5SUloJA9S
+         1d+iVwEnrzHsTSOmScsABFw9/XqiCbtIOxpM2iTpRjvfR51UakB2S89rEI9r85Jbccwq
+         ruQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798563731; x=1799168531;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iJnEVT/f7X1bGMCzlIs6J/rrffWZN3YYUfo3JBrKcVA=;
+        b=xl/I2uvlsIiR8FdP1oN5VZiGObH5BRgT2OlGN+BwNJTTvEli7BsemSXVL1DKPg7qYA
+         7bEK4i0hoX1w7NCmA90T/Wqxff2VIeHDidPQ4FxcDOnwKuJGcT8QcVpgYu+e3REezJRY
+         w453Nt2kcvmINvwuAbJwE34moe54SRtYB3CBdaTByleAby0mZgvOqaMne3CrDWu1gjbo
+         QRwNS6+e6OM7tBA1yJJ3RfQMAs2hG7lC6T8R13XX6rEV4nw4kY9L5h5+u0UC8UGtFOzx
+         b8it+1bWQsYzW1JGyR2Hqx7xwJvvAsPznKvFa2mGSLGSwklKfyj4W2LxXEy/dTUccaej
+         EX3Q==
+X-Forwarded-Encrypted: i=1; AL+hErEYiDl6x1B9QFLAHmQL6EGDmK+wRkwD6N19pkSQ6ESJ1eWCeQtVuWPSCxOMZYELFZv+uvGyH2tlrME=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uHAH8Bye/U6BBBkujQsb4piwnjEKNI8K6Tc5aiCJFCReovY9+Oc
+	Lvo0O6IiNN6GNjarV7AKb/O3gQ8uIdUKtgYtxshqW0HMAb4RtRurAKzi
+X-Gm-Gg: AZFdTZczYG0wr7EziHgbiwC8M9CSG3KPWLHSm/5i5rwFLBAWYAbBVxTrL0X3oCl1RDz
+	ACO+uJYECEltVXwQcAhS3v/I+pCV+uq1gRJnvPQeVfRHfZs6aG8hLjVovkTsDS1iiBa3qxu9d15
+	2YoarZ3VEMKNuLs1vQjz7jVmbCetMtPJ2k7DiDB7Qx4i2ezz6KIUJosnbxQ6LUx+3e76vcSKcdq
+	4TiBAksEhMoFfWrW3MK9ytc07QQsMe2wus55vS5CJfkTadmrxkWe61ieAhejyaKcEkH7BU3CLnA
+	qdYZycP+oBJEGAkFzAo95DfZrFmdpDRvcqQzx1GKfuxAoBropN+cZbfPxpdmOmW6D8lqCMDLYA4
+	oRM5lC1j8duWNnahD+t1VelYXVNJP3uJCwZdatY3D/u/zGUhWwt0bcAAaAiuf1TJ86pPL7jIOFs
+	2KCMJ8HsN5nRZTtlra82JK9IYxbb4ghZx5zILPvOLaiP+2sp5Y3QVG5njRKb9rz2k9M5p1uGN/W
+	CN7F8Og3wrnUQBEx23l+UGjbuyVBzMRz0p9RSvBH5OSc0h31yFmZ15TEBOl7q/+Q3Q9G1CAutzA
+	KPCckwigfGJY6PNQeHtnE88GF9xISn/OZ3Hb/VEs83IzYcByAZTetLEF6tmMdpqRx01+hWmYfge
+	uWAIJ0R5rytML76olCMZROQ0=
+X-Received: by 2002:a05:600c:4ed2:b0:4bd:acdd:b37e with SMTP id 5b1f17b1804b1-4bdcf8c6ademr368329595e9.35.1798563730690;
+        Tue, 29 Dec 2026 09:02:10 -0800 (PST)
+Message-ID: <a9a5732c-0cc9-4089-b7d2-b068c01575e3@gmail.com>
+Date: Tue, 29 Dec 2026 18:02:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] x86/vvmx: offer RDRAND, RDSEED exiting to L1
-To: chunjie.zhu@citrix.com
-Cc: teddy.astie@vates.tech, andrew.cooper3@citrix.com, jbeulich@suse.com,
- roger@xenproject.org, xen-devel@lists.xenproject.org
-References: <20261210032118.465950-1-chunjie.zhu@citrix.com>
+Subject: Re: [XTF][PATCH v2 8/8] MAINTAINERS: add a MAINTAINERS file
+To: Baptiste Le Duc <baptiste.le-duc@vates.tech>,
+ xen-devel@lists.xenproject.org
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>,
+ Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>, Stefano Stabellini <sstabellini@kernel.org>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Connor Davis <connojdavis@gmail.com>
+References: <1798454137.8631fc262581453bbf619ec5b2062170.1a2bc3851060005ffa@vates.tech>
+ <1798454466.8631fc262581453bbf619ec5b2062170.1a2bc3d574e0005ffa@vates.tech>
 Content-Language: en-US
-From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <20261210032118.465950-1-chunjie.zhu@citrix.com>
-Content-Type: text/plain; charset=UTF-8
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+In-Reply-To: <1798454466.8631fc262581453bbf619ec5b2062170.1a2bc3d574e0005ffa@vates.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-d62444/1798558996-4F3425FD-A56BE166/0/0
+X-purgate-ID: tlsNG-720697/1798563731-F1F896C6-665689A8/0/0
 X-purgate-type: clean
-X-purgate-size: 711
-X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 9629
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10.12.2026 04:21, chunjie.zhu@citrix.com wrote:
-> From: Chunjie Zhu <chunjie.zhu@citrix.com>
-> 
-> Hyper-V as an L1 guest fails to launch if CPUID reports a feature whose
-> matching secondary VM-execution control is missing from
-> IA32_VMX_PROCBASED_CTLS2.
-> 
-> Offer the RDRAND and RDSEED exiting controls (limited by host support via
-> gen_vmx_msr()), and reflect the resulting exits to L1 when L1 enables them.
-> 
-> The controls are nested-virt capabilities, not native features, so they are
-> not filtered by the guest's CPUID policy.
-> 
-> Signed-off-by: Chunjie Zhu <chunjie.zhu@citrix.com>
-> Reviewed-by: Teddy Astie <teddy.astie@vates.tech>
-Acked-by: Jan Beulich <jan@xenproject.org>
+Hello Baptiste,
 
+On 12/28/26 11:40 AM, Baptiste Le Duc wrote:
+> Andrew Cooper maintains the whole tree, which has so far been x86 only. Now
+> that XTF gains RISC-V support, reviews of the RISC-V specific files should
+> not all fall only on him.
+> 
+> Introduce a MAINTAINERS file, derived from Xen's with the guidelines and
+> the check-in policy simplified to suit XTF, to document who looks after
+> what. Keep Andrew as the maintainer of the whole tree, and add myself as a
+> co-maintainer of the RISC-V specific files and as a reviewer of the CI.
+> 
+> Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+> ---
+> Oleksii, would you like to be listed as a reviewer (R:) of the RISC-V
+> entry?
+
+Yes, please add me:
+   R:	Oleksii Kurochko <oleksii.kurochko@gmail.com>
+
+> ---
+> Changes in v2:
+> - Replace the GitHub CODEOWNERS file, which only works for owners with
+>    write access to the repository, with a MAINTAINERS file. This also
+>    matches what Xen does.
+> - Drop Hiago's Reviewed-by because of the above changes.
+> ---
+>   MAINTAINERS | 146 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Considering that adding of MAINAINERS and how it should look requires 
+Andrew's opinion please apply my comments with caution.
+
+>   1 file changed, 146 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> new file mode 100644
+> index 0000000..e82fcde
+> --- /dev/null
+> +++ b/MAINTAINERS
+> @@ -0,0 +1,146 @@
+> +
+> +	List of maintainers and how to submit changes
+> +	=============================================
+> +
+> +This file is derived from Xen's MAINTAINERS file, with the guidelines and
+> +check-in policy simplified to suit XTF.
+> +
+> +Please try to follow the guidelines below.  This will make things
+> +easier on the maintainers.  Not all of these guidelines matter for every
+
+Nit: I didn't check but it seems like word 'easier' could be put on the 
+previous line and so it will look a little bit nicer for my taste, at least.
+
+> +trivial patch so apply some common sense.
+> +
+> +1.	Always _test_ your changes, however small, by running the affected
+> +	tests under Xen.
+> +
+> +2.	Make sure your changes compile correctly in multiple
+> +	configurations. For example, x86 and RISC-V, with both GCC and
+> +	Clang.
+
+Considering that support of new architecture could be added probably it 
+is too much to update this line each time or control to not miss this 
+update so maybe it is better not to mention architecture at all?
+
+> +
+> +3.	Make your changes available to the relevant maintainers in the
+> +	list, either as a patch or as a GitHub pull request against
+> +	https://github.com/andyhhp/xtf. Be prepared to get your changes
+> +	sent back with seemingly silly requests about formatting and
+> +	variable names.  These aren't as silly as they seem. One job the
+> +	maintainers do is to keep things looking the same. See CODING_STYLE.
+> +
+
+"in the list" is ambiguous here. Could it name the list and the
+subject prefix explicitly, e.g. "as a patch to
+xen-devel@lists.xenproject.org with an [XTF] subject prefix"?
+
+> +	PLEASE remember that submissions must be made under the terms
+> +	of the "Developer's Certificate of Origin" (DCO) and should include
+> +	a Signed-off-by: line.
+
+it: XTF has no copy of the DCO text, so the reference has nothing to 
+point to. Maybe link to the DCO section of Xen's CONTRIBUTING file, or 
+to https://developercertificate.org/.
+
+> +
+> +4.	Make sure you have the right to send any changes you make. If you
+> +	do changes at work you may find your employer owns the patch
+> +	not you.
+> +
+> +5.	Happy hacking.
+> +
+> +
+> +Descriptions of section entries:
+> +
+> +	M: Maintainer: FullName <address@domain>
+> +	   Maintainers should be CCed on patches.  At least one of them
+> +	   needs to approve changes to the covered files.
+> +	R: Designated reviewer: FullName <address@domain>
+> +	   Reviewers should be CCed on patches.  However, they do not
+> +	   have a formal governance role, and are listed here
+> +	   simply because of their own request.
+> +	S: Status, one of the following:
+> +	   Supported:	Someone is actually paid to look after this.
+> +	   Maintained:	Someone actually looks after it.
+> +	   Odd Fixes:	It has a maintainer but they don't have time to do
+> +			much other than throw the odd patch in.
+> +	   Orphan:	No current maintainer [but maybe you could take the
+> +			role as you write your new code].
+> +	F: Files and directories with wildcard patterns.
+> +	   A trailing slash includes all files and subdirectory files.
+> +	   F:	arch/x86/	all files in and below arch/x86
+> +	   F:	arch/x86/*	all files in arch/x86, but not below
+> +	   One pattern per line.  Multiple F: lines acceptable.
+> +
+> +
+> +	Check-in policy
+> +	===============
+> +
+> +In order for a patch to be checked in, in general, several conditions
+> +must be met:
+> +
+> +1. In order to get a change to a given file committed, it must have
+> +   the approval of at least one maintainer of that file.
+> +
+> +   A patch of course needs Acks from the maintainers of each file that
+> +   it changes; so a patch which changes arch/riscv/setup.c and
+> +   common/setup.c would require an Ack from each of the two sets of
+> +   maintainers.
+
+RISC-V specific details in the common file I think isn't a good idea. 
+the part after ';' will be useless if we will have just a maintainer 
+script which could be mentioned here. (also, see my comment below about 
+this script)
+
+> +
+> +   See below for rules on nested maintainership.
+> +
+> +2. Each change must have appropriate approval from someone other than
+> +   the person who wrote it.  This can be either:
+> +
+> +  a. An Acked-by from a maintainer of the code being touched (a
+> +     co-maintainer if available, or a more general level maintainer if
+> +     not available; see the section on nested maintainership)
+> +
+> +  b. A Reviewed-by by anyone of suitable stature in the community
+
+Is it R-by really enough? Above it is mentioned that " However, they do 
+not have a formal governance role, and are listed here simply because of 
+their own request." so sounds like it even Reviwer doesn't have enough 
+power to approve changes.
+
+> +
+> +3. Sufficient time must have been given for anyone to respond.  This
+> +   depends in large part upon the urgency and nature of the patch.
+> +   For a straightforward uncontroversial patch, a day or two may be
+> +   sufficient; for a controversial patch, a week or two may be better.
+> +
+> +4. There must be no "open" objections.
+> +
+> +In a case where one person submits a patch and a maintainer gives an
+> +Ack, the Ack stands in for both the approval requirement (#1) and the
+> +Acked-by-non-submitter requirement (#2).
+> +
+> +In a case where a maintainer themselves submits a patch, the
+> +Signed-off-by meets the approval requirement (#1); so a Review
+> +from anyone in the community suffices for requirement #2.
+> +
+> +       The meaning of nesting
+> +       ======================
+> +
+> +Some maintainership areas are "nested": for example, there is an entry
+> +for arch/riscv, and there is a section at the end called "THE REST"
+> +which covers the whole tree.  The meaning of nesting is that:
+> +
+> +1. Under normal circumstances, the Ack of the most specific maintainer
+> +is both necessary and sufficient to get a change to a given file
+> +committed.  So a change to arch/riscv/setup.c requires the Ack of a
+> +RISCV maintainer for that part of the patch.
+
+Do we really want to have such detailed explanation and again RISC-V 
+specific one?
+
+> +
+> +2. In unusual circumstances, a more general maintainer's Ack can stand
+> +in for or even overrule a specific maintainer's Ack.  Unusual
+> +circumstances might include:
+> + - The patch is fixing a high-priority issue causing immediate pain,
+> + and the more specific maintainer is not available.
+> + - The more specific maintainer has not responded either to the
+> + original patch, nor to "pings", within a reasonable amount of time.
+> + - The more general maintainer wants to overrule the more specific
+> + maintainer on some issue. (This should be exceptional.)
+> +
+> +
+> +Maintainers List (try to look for most precise areas first)
+> +
+> +		-----------------------------------
+> +
+> +Continuous Integration (CI)
+> +M:	Andrew Cooper <andrew.cooper3@citrix.com>
+> +R:	Baptiste Le Duc <baptiste.le-duc@vates.tech>
+> +S:	Maintained
+> +F:	.github/
+
+Nit: .pre-commit-config.yaml is CI configuration as well.
+
+> +
+> +RISCV
+> +M:	Andrew Cooper <andrew.cooper3@citrix.com>
+> +M:	Baptiste Le Duc <baptiste.le-duc@vates.tech>
+> +S:	Supported
+> +F:	arch/riscv/
+> +F:	build/riscv/
+> +F:	config/default-riscv.cfg.in
+> +F:	tests/stubriscv/
+> +
+> +THE REST
+> +M:	Andrew Cooper <andrew.cooper3@citrix.com>
+> +S:	Maintained
+> +F:	*
+> +F:	*/
+> 
+
+Probably, i is also needed to introduce something like Xen has then in 
+scripts/get_maintainer.pl. Xen's one can't be re-used but with these two 
+lines added to THE REST:
+
+      L:	xen-devel@lists.xenproject.org
+      V:	xen-maintainers-1
+
+it works from the XTF tree, e.g. for patch 4 it gives Andrew,
+you and xen-devel. The L: line (and its description, dropped from
+the "Descriptions of section entries") would also document where
+XTF patches go.
+
+But it could be weird to use Xen's scripts/get_maintainer.pl script so 
+maybe better to introduce a separate. Could be done separately and not 
+inside this patch, I think, if it is necessary at all.
+
+~ Oleksii
 
