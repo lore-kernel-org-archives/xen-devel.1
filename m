@@ -2,47 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D042606A31F
-	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 20:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF708606A31F
+	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 21:01:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=bldwqT0a
-Received: from list by lists.xenproject.org with outflank-mailman.1552893.1724397 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=nB9AxUX8
+Received: from list by lists.xenproject.org with outflank-mailman.1552905.1724407 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xj0bi-0000DO-Qz; Wed, 30 Dec 2026 20:49:14 +0000
+	id 1xj0nG-0003Ap-Pj; Wed, 30 Dec 2026 21:01:10 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1552893.1724397; Wed, 30 Dec 2026 20:49:14 +0000
+Received: by outflank-mailman (output) from mailman id 1552905.1724407; Wed, 30 Dec 2026 21:01:10 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xj0bi-0000DH-OC; Wed, 30 Dec 2026 20:49:14 +0000
-Received: by outflank-mailman (input) for mailman id 1552893;
- Wed, 30 Dec 2026 20:49:13 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xj0nG-0003Ai-N5; Wed, 30 Dec 2026 21:01:10 +0000
+Received: by outflank-mailman (input) for mailman id 1552905;
+ Wed, 30 Dec 2026 21:01:09 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <kavi@edera.dev>) id 1xj0bg-0000D4-RU
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 20:49:12 +0000
+ (envelope-from <kavi@edera.dev>) id 1xj0nE-0003AJ-Sa
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 21:01:08 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xj0bf-00DL8b-E6
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 21:49:11 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xj0nD-00CEy1-UX
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 22:01:07 +0100
+Received: from [10.42.69.3] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <kavi@edera.dev>)
- id 6b356dc5-8faa-0a2a0a5109dd-0a2a450bb05c-42
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 21:49:11 +0100
-Received: from [209.85.219.44] (helo=mail-qv1-f44.google.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b357111-02d0-0a2a0a5309dd-0a2a450384de-6
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 22:01:07 +0100
+Received: from [209.85.160.172] (helo=mail-qt1-f172.google.com)
+ by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <kavi@edera.dev>)
- id 6b356e46-c87a-0a2a450b0019-d155db2cf1d4-3
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 21:49:11 +0100
-Received: by mail-qv1-f44.google.com with SMTP id
- 6a1803df08f44-9265d3719feso61324806d6.3
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 12:49:10 -0800 (PST)
+ id 6b357112-b64b-0a2a45030019-d155a0ace4d6-3
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 22:01:07 +0100
+Received: by mail-qt1-f172.google.com with SMTP id
+ d75a77b69052e-56081eabcefso65064941cf.0
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 13:01:07 -0800 (PST)
 Received: from Mac.mynetworksettings.com
  ([2600:4040:2e8e:1200:1186:5e5a:69b5:2d93])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-9248314a9basm270394986d6.21.2026.12.30.12.49.08
+ af79cd13be357-951df522d83sm2638140985a.18.2026.12.30.13.01.05
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 30 Dec 2026 12:49:09 -0800 (PST)
+ Wed, 30 Dec 2026 13:01:05 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,66 +53,60 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=edera.dev header.i="@edera.dev" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=edera.dev; s=google; t=1798663750; x=1799268550; darn=lists.xenproject.org;
+        d=edera.dev; s=google; t=1798664466; x=1799269266; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fIc7WodUzBYtNxhHspJn3xYcv0dfIOLVIPI4zoBGNh0=;
-        b=bldwqT0aVAyK65G7oxGJ2BIEr/ABPQ87wGFndwxE1UdYdDNIvRql0a+R7+PFp4Q1A7
-         Zhssg1xmuBjPVIos4C8Nc+HsJt1KBkGd1leIxdILW34x1d5Wi72v13WvwCbfsgGBPIN/
-         GajpBCrysOwoHf6lw51rrh75PGwObQoN7anM861UT25tiboB0vAPR2Mq/oNS0AkB+De6
-         QW1y9PTob7CcGwB7bU651AjA6tnGbjHDUWmWOxfhHLTa/fivxI/oEAvOHIUOKGTjGkBb
-         BX/Hj7SW5R4izOuWX/Jlm8SnofbYyE6v9CtYqZ91AZLiafVrVgyglcypx8OU8SLgopZR
-         VfAA==
+        bh=WaBTSnj1psp8hJvjXd/OfPWqTYQ2pUy+ufL2znxl+Bo=;
+        b=nB9AxUX8qXCRG/dkhNDNqadQ1eKnaQNrqP5EZeDmNBKU1kEHdxfpEitvVOx6NhS8b3
+         QtCCQYU5PjFNDyp12I1APu1ZxlL3fH28boQl/sKOnpPT4OlXYDbCmQm939dQtm/ltCXg
+         hDQfTkjBw6R37+TjGavxnKBvqMVjSHKrUh7sY3h9+ZGxAdedpSE/X1ILrS3a4kFL2q+u
+         f2GnstMBEjq+qxNur+99toAyiwXtxYLgCIHCSsd5wXmNZXiUZe25MAefbDo7eKQhw7ab
+         XiM/+Cb5pDYO30Ki9kXhpGko/JQLVtgh+QK+fbFCrgfwEqjE/9A7ogsvHP46PUc061Yd
+         hf8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798663750; x=1799268550;
+        d=1e100.net; s=20260707; t=1798664466; x=1799269266;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fIc7WodUzBYtNxhHspJn3xYcv0dfIOLVIPI4zoBGNh0=;
-        b=RkUjMMOgKmItxYDUI8Vh9wsqj14WLRJnzxJ16Vy+/OF4kvm6ELxzt5GVDUs2wEt4uA
-         brlcws83Jc/GGzAkCBYktJn4YVNHzMhWnNKECZ1Mr1vwkUEK/0wOocyomNMosQ6Q+wq1
-         H4FsbCq1gZPb35DtNmPWU7SsrzhDOdUZC1+bVTssjhNRjJKW/25doEvxHFAoQ5Z7tGXU
-         ZmOKsT7biX/sCNH7NFCdqQmQcwlGd4RFFwJljUI3J1Nj2jfPiK7SvXSoodKxOunIZcm9
-         4AesX7e/H9C+bCdyuDjf4T3Nv40TRucuRnqXC3QxQev6Kn/Y/UilJMsJyQbrOLGv6qAO
-         DjIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGgwzi0LfC2hpiTyREi+LIOrXyLX+H1BtdLV8of/WhKwKuWJc6W/uRuFf1WttKIEIPvZ5aId2mqKi4=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uEfwxxfMl0f9Lp8qx705CWZsoqlL5zopZHtzr5TtpXewJWSaahu
-	JL6OWcbmdUMXOxGeP5A/kzQ7V1XCzCiet7XtRajRjguDLskpcrDvym0g+fpbtqwPvRM=
-X-Gm-Gg: AZFdTZfpWrJobbLlwmka5B/r8qKS83h5bY+16w2MAiKLaLz5dSwNW6tn62Q9c4cnlQw
-	O8mN66vZ4wjIxA7Lzf18QzZKWwE+cXQ6WjxlzZfGNjuHkfKGKdIHn3Zqn+KEz7upWGBhfeD2CAB
-	kmOL/kQ6a1oX0pOp732+BF2yM00Wn79qx6yX8LBE9LR39OYZEaTJe8CPAHmypKmcgQa3fT+VYAT
-	FF7B9EZcdOvjFx5Wfaijqx1uV1E4PL95fAdcwiExoNGQ2k2FSfpD0Wpczi+kglYO8OUeVa/68pN
-	qVGueE8uy7Qx0+tIMXmEs/0y3qvOmf6fQmW3ryrPkUYLH+Y9f8dZlMaQnSIbEdYbpLKywdmIID4
-	Z3rph21tCuD1CmV2YTBBlCxz19vLvGWbEURmbro1MCqblFT/pAl9rRaUm27zH4OndVkDRIGbFZy
-	jcKVs0CfEnjlPpN7JNpYDigq9FQoF2YJXIRwg3h6SFrkHkUCQmswmH+rOb/zE9iEUsuWSMwRWKi
-	9c2axeDQAJx2ZiFXREyWEO7ncQKA4uV2APwXh9y93KxVd+tGZoTYOLRAnkDft1H6TqwHuEypvZc
-	aXAxtLgOb0lBcDCseTzctFb9KoZ2Sle4hpD2Qcw8PtprQs2qgPZZCLQzFgEsLS54jtCo1KrEKnc
-	kKzQCymIP2uWP
-X-Received: by 2002:a0c:f40f:0:b0:926:550e:7ce8 with SMTP id 6a1803df08f44-926550e7de1mr425191266d6.38.1798663749469;
-        Wed, 30 Dec 2026 12:49:09 -0800 (PST)
+        bh=WaBTSnj1psp8hJvjXd/OfPWqTYQ2pUy+ufL2znxl+Bo=;
+        b=kc3w/61A5d3DQ5C5tZiI9MBu6MwGUzjs3dS1mK5dENGWiaHPD3gCyMOFCxyTt6srnq
+         TcNQUD66BmvVRF3YkRSvnORvTn0SdwH69wHKXXHEt4vKBJxRAcDsRwWO10jj5BW5UF05
+         /HUjtJFJX4NGwmyzlzOKOexhLbL8JpPqeEQF1/tZqP/uw3JqRX7twAzURD25HjefVRCj
+         EQ7/gBtUyqyRAQs2ybOzcfUyHS+JRvCWo0HLzQdl1zSPQe8djshLqi7bQyrD+HHW7ejt
+         Hay6N82ZIBHIOuOpOXfKZ7c/YdptabqAfeC67UYfe/9p0GVlcy0YLiNXC8ylJOn3zIZK
+         OhgQ==
+X-Forwarded-Encrypted: i=1; AL+hErE7KifHmeBL2PjzjoyohBhoXfsPAmebOETmkqonZcnHEK8IBKeYMKqf5qSRxZ1qyS0pjyYgRWp/QaI=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uG1JlMAmIz3fc5kpPCaN3AJ6nAUg21w98uuDojAZ0Aqjh7Emfqs
+	Bhx2JwzkSyeHg5LVeDPHHmZ3t9xyvp+/tqbQWtGcMEgwJa6PQft8jgZJbErjyp7vjeo=
+X-Gm-Gg: AZFdTZeLVBXIH/y5Bw/E3KBIdWKMGLa+wkuPjAhQIL2DCuj7bHCn0AuFlyJTZKJDTnV
+	Dvqu2LaDfAd1JTz9CnIUDltcdKiD7BSI2YZUAuo/q2wDDoxlijS03BoePKL6SZk6cwKrX114xmS
+	dkaLE2xmQspjrBwpiy1o1B2YTWSQ5nq50ZtWhITV8/4NuttPqwK2ippbuGX2m5PxLszraryvhK2
+	8RQ9jgUIq1+q5aW2R2EKyhTdQ0OeA2t66gLPZS0qpFn2Df3tfvLzGzOHT0KVJODwLTnqh6x/ch7
+	xjohVYBB/XX8Xpy8ESCWDi1YqsM7ZkjUU0FtOo5hWtiwqPPuqxqr0pEtZW/pAXXcFHrPgEgrSex
+	b2rLeggtG18yKMlnCb/invHsp02cLRQBC/oCUMKcXcJ416YyPA0ekewam1NyYr2BLIBbwNglJPX
+	rN9/bwmgawRb6MQ5B3TTXKdwmyrXohDwQrpCpJPyhgzNQlVuiBJcvW+s5D8kW0Isvt/qto6+sDZ
+	Y/G8aFmcHMw3UG2SeJiQkt+3LYmJJrmPGMjne19vwZdK9ZlnvF+dhS2DwLV7017F47CBRSko/1A
+	RgK4mmsKUoBBMcnGOHcq5rutrMm+Va/XggNTsCeQpRtp7sL9tihAN0KEK5WRDBdVAo1pziVx1qW
+	+B36IeenDhlBf
+X-Received: by 2002:a05:620a:a78f:b0:954:bfab:f24e with SMTP id af79cd13be357-9562d93af8fmr3874213385a.40.1798664465944;
+        Wed, 30 Dec 2026 13:01:05 -0800 (PST)
 From: Kavitha Daula <kavi@edera.dev>
 To: Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	x86@kernel.org,
+	Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
 	xen-devel@lists.xenproject.org,
 	linux-kernel@vger.kernel.org,
-	Kavitha Daula <kavi@edera.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH] x86/xen: clear the user pgd pointer when freeing it
-Date: Wed, 30 Dec 2026 15:49:03 -0500
-Message-ID: <20261230204903.50697-1-kavi@edera.dev>
+	Kavitha Daula <kavi@edera.dev>
+Subject: [PATCH] xen/gntdev: initialize the writeable flag of a copy batch
+Date: Wed, 30 Dec 2026 16:01:01 -0500
+Message-ID: <20261230210101.51389-1-kavi@edera.dev>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-42698a/1798663751-6750864D-01431A0E/0/0
+X-purgate-ID: tlsNG-33051d/1798664467-32B5887D-85216BD9/0/0
 X-purgate-type: clean
-X-purgate-size: 2230
+X-purgate-size: 1774
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -121,66 +115,51 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For a 64-bit PV guest, xen_pgd_alloc() stores the address of the user pgd
-in page->private of the kernel pgd's page. xen_pgd_free() frees the user
-pgd, but leaves the pointer in place.
+gntdev_ioctl_grant_copy() resets nr_ops and nr_pages of the batch it uses,
+but not writeable, and a newly allocated batch isn't zeroed. If
+gntdev_put_pages() is called before gntdev_grant_copy_seg() has set the
+flag, e.g. because the first segment is rejected, it reads the flag
+uninitialized:
 
-page->private shares its slot with ptdesc->ptl. Since the commit below,
-pagetable_dtor() is also called for the pgd, and it frees ptdesc->ptl if
-the page table locks are allocated separately. This is the case when
-spinlock_t is larger than a long, e.g. with DEBUG_SPINLOCK or PREEMPT_RT.
-The user pgd, which was already freed, is then passed to
-kmem_cache_free(). With PROVE_LOCKING enabled, a PV dom0 crashes during
-boot:
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  RIP: e030:kmem_cache_free+0x9f/0x430
+  UBSAN: invalid-load in drivers/xen/gntdev.c:833:66
+  load of value 107 is not a valid value for type '_Bool'
   Call Trace:
    <TASK>
-   pgd_free+0x111/0x170
-   __mmdrop+0x57/0x160
-   dma_resv_lockdep+0x2b9/0x390
-   do_one_initcall+0x41/0x220
-   kernel_init_freeable+0x22d/0x440
+   dump_stack_lvl+0x64/0x80
+   __ubsan_handle_load_invalid_value+0xde/0x110
+   gntdev_ioctl.cold+0x10/0x29
+   __x64_sys_ioctl+0x80/0xd0
 
-Clear page->private after freeing the user pgd.
+This is harmless otherwise, as no pages are pinned at that point.
 
-Fixes: d95936a2267c ("mm: introduce ctor/dtor at PGD level")
-Cc: stable@vger.kernel.org
+Reset writeable together with the counters.
+
+Fixes: d6bbc2ff68fd ("xen/gntdev.c: Convert get_user_pages*() to pin_user_pages*()")
 Signed-off-by: Kavitha Daula <kavi@edera.dev>
 ---
 
 Notes:
-    Tested on f69035c81d74 with PROVE_LOCKING, as a PV dom0 under Edera's Xen
-    4.22 tree (in QEMU). Without this patch, dom0 crashes during boot. When
-    booted with slab_debug=F, it warns that the object is not in a slab page
-    instead. With this patch, dom0 boots and runs 2000 short-lived processes
-    without warnings, with and without slab_debug=F. PREEMPT_RT was not
-    tested.
+    Tested on f69035c81d74 with UBSAN_BOOL, as a PV dom0 under Edera's Xen
+    4.22 tree (in QEMU), by passing a segment without any grant reference to
+    IOCTL_GNTDEV_GRANT_COPY. Booted with slab_debug=P, so that new batches
+    contain poison, UBSAN reports the load without this patch and stays
+    silent with it. The ioctl returns -EINVAL in both cases.
 
- arch/x86/xen/mmu_pv.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/xen/gntdev.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/x86/xen/mmu_pv.c b/arch/x86/xen/mmu_pv.c
-index 377c3c0d9..6263af162 100644
---- a/arch/x86/xen/mmu_pv.c
-+++ b/arch/x86/xen/mmu_pv.c
-@@ -1493,8 +1493,14 @@ static void xen_pgd_free(struct mm_struct *mm, pgd_t *pgd)
- {
- 	pgd_t *user_pgd = xen_get_user_pgd(pgd);
+diff --git a/drivers/xen/gntdev.c b/drivers/xen/gntdev.c
+index 385ba47d0..c1bbcc2e8 100644
+--- a/drivers/xen/gntdev.c
++++ b/drivers/xen/gntdev.c
+@@ -985,6 +985,7 @@ static long gntdev_ioctl_grant_copy(struct gntdev_priv *priv, void __user *u)
  
--	if (user_pgd)
-+	if (user_pgd) {
- 		free_page((unsigned long)user_pgd);
-+		/*
-+		 * page->private shares its slot with ptdesc->ptl, which
-+		 * pagetable_dtor() frees if it is set.
-+		 */
-+		set_page_private(virt_to_page(pgd), 0);
-+	}
- }
+ 	batch->nr_ops = 0;
+ 	batch->nr_pages = 0;
++	batch->writeable = false;
  
- /*
+ 	for (i = 0; i < copy.count; i++) {
+ 		struct gntdev_grant_copy_segment seg;
 
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
