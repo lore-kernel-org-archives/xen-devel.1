@@ -2,49 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E2F606A689
-	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 14:34:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF5E606A31F
+	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 14:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=Fa4I1xD5
-Received: from list by lists.xenproject.org with outflank-mailman.1552656.1724160 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=a8VPVWIY
+Received: from list by lists.xenproject.org with outflank-mailman.1552661.1724168 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiukx-00044h-D5; Wed, 30 Dec 2026 14:34:23 +0000
+	id 1xiune-0004YF-Pd; Wed, 30 Dec 2026 14:37:10 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1552656.1724160; Wed, 30 Dec 2026 14:34:23 +0000
+Received: by outflank-mailman (output) from mailman id 1552661.1724168; Wed, 30 Dec 2026 14:37:10 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiukx-00044a-AR; Wed, 30 Dec 2026 14:34:23 +0000
-Received: by outflank-mailman (input) for mailman id 1552656;
- Wed, 30 Dec 2026 14:34:22 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
- by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2c75f89210008dff@swg.vates.tech>)
- id 1xiukw-00044U-Fh
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 14:34:22 +0000
+	id 1xiune-0004Y8-Mp; Wed, 30 Dec 2026 14:37:10 +0000
+Received: by outflank-mailman (input) for mailman id 1552661;
+ Wed, 30 Dec 2026 14:37:09 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
+ by lists.xenproject.org with esmtp (Exim 4.92)
+ (envelope-from <jbeulich@aol.com>) id 1xiund-0004Y2-9Z
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 14:37:09 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xiukv-007PIO-Sa
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 15:34:21 +0100
-Received: from [10.42.69.7] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2c75f89210008dff@swg.vates.tech>)
- id 6b351661-8faa-0a2a0a5109dd-0a2a45078f26-12
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 15:34:21 +0100
-Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2c75f89210008dff@swg.vates.tech>)
- id 6b35166d-b4ea-0a2a45070019-b9ff1c129d77-3
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 15:34:21 +0100
-Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a2c75f89210008dff.007 for <xen-devel@lists.xenproject.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Wed, 30 Dec 2026 14:34:16 +0000
-Received: from [192.168.1.37] (lfbn-lyo-1-344-32.w2-7.abo.wanadoo.fr
- [2.7.177.32]) (Authenticated sender: baptiste.le-duc)
- by mail2.vates.fr (Postfix) with ESMTPSA id E7A7992003E;
- Wed, 30 Dec 2026 14:34:15 +0000 (UTC)
+ id 1xiunc-0089pe-IE
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 15:37:08 +0100
+Received: from [10.42.69.1] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b3516fe-2eae-0a2a0a5409dd-0a2a4501b970-44
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 15:37:07 +0100
+Received: from [74.6.131.123] (helo=sonic311-13.consmr.mail.bf2.yahoo.com)
+ by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b351713-5bcc-0a2a45010019-4a06837b910d-3
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 15:37:07 +0100
+Received: from sonic.gate.mail.ne1.yahoo.com by
+ sonic311.consmr.mail.bf2.yahoo.com with HTTP; Wed, 30 Dec 2026 14:37:06 +0000
+Received: by hermes--production-ir2-7c4859dc89-622bg (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID d32dfb17814f56b61f6fb6f931229bc0; 
+ Wed, 30 Dec 2026 14:37:04 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,147 +47,113 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=4TBj2yjieuSZo3CG4Fwz63kHJEk3Y6f44KsLRe43yVo=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
- b=Fa4I1xD538MxYke22ZH4gTFLG/Z6uNKYk3ALWf+mDBJFdCLF+trk3GBgpjTPbWTwRM7V9YbJu
- mDQdP6BiLSSkpVHj1zrbjTYK90ZIGTWuTX7Rv8SUT5VbsTTTulkRVrHBbLiG6uKTwHLfbbHRGVo
- 1WiSoiTN5AHHhgQZ7lw9ln9QiqIlto47vLSJX4Nt4pmNt0XL+DmsqG+qcdScc2HG9Q85ONF0iPP
- 1HxULa7RfQLjK4VbJXOjTt8DlQSm19yzSJKI/SdwYcsDsx3cA7i87OqhvmEHhKHjk2xB+XzXJaN
- /NRRVZid5Y98dtPvhvoi69soCaZm8ERNNlEDAYZI9MCQ==
-X-Zone-Loop: 0c9b6d7f7d6d35a8b42b97dd8b82c3810d9c39d9f4dc
-x-campaign-type: default
-x-transaction-id: 2462f34f-4fd1-4ec9-b7ae-be7f7dcea583
-x-swg-uid: 01-cee44257-0e5f-46cd-81fe-3cb70b644350
-X-Mailer: Sweego
-Message-ID:
- <1798641256.8631fc262581453bbf619ec5b2062170.1a2c75f89210008dff@vates.tech>
-x-swg-bid: 1798641256.8631fc262581453bbf619ec5b2062170.1a2c75f89210008dff
-Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
-x-campaign-id: default
-x-client-id: 8631fc262581453bbf619ec5b2062170
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
+ t=1798641426; bh=y5aW/qrZWzYAUqVwM7onpQj3qPC6YBy9kEB1SWbdzQo=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=a8VPVWIYgn7RA5luXY5PX4SGCenLDECn+UVnHOtjocy0jHliAcB8urJplDpeCY2mOCSZnbIDen8
+ uBmn7AWzwlOkBRlQydCkx+dtQzk0X3fjgMYvhFMVMr1nVZvf+SjjMW/8571Hc0ZhB6K1tlrWsDbSu
+ +4Nt0D5yltCQNsm23tcucQbadVupaKFYalmJs38FGF+OkW0qzCPWispIgtY4Q7zbyuKzV1f1VOvYk
+ OhaBhMbyYg9zQCBpXYjgBhMl7zRJHpDM+CiCpM6RmFudipZrjuqGUO1Kup1jrFSjmzD2PT9PsDOKE
+ tpbKrz5LvjbqPtCwvZvo9FvkW85MmwIYsoMA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798641426; bh=Ub93dxMtCN1iJPro4Wu82Tig8b1n78Oh8BVLPx/fIZM=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=UqguSC/Wxm87V9QeGLGf1IFEuZ3
+ eVU5EOlgcMfBIV99PRFHh/Ijc4HLbhSO3vs9Jw2ySiaUY4AOu9wu0uzognRyGw61OSuKPtujJ/wVa
+ gNRQvTcDKKybkls0KvgINuhxl47H8ykFmUUI+9IqtvxkUxwZU6Mbn5BYY6DfhNVsmfNGtXUhrGsEP
+ 9nT5Xk0n3dAxstwHX1nHNDeBX9YQ+Vu2WCWSLPxDxU7j1L9mNnooO8wnbKTj+QGnc2IfHbYISeLqz
+ kILoO9gMdwJz0EotTMj56lC1TGZdZLZ7fWmzhXPnTwJ02dqE6Q5pUhi+TYRzETBYFn6FsBqvbgFgt
+ 38+t0iQ==
+X-YMail-OSG: N2PCYwsVM1mjMtbTgChPBlH4v.qq0gH9k.xeTT1EuCHj3LNv62bfT4NcDPC4QLf
+ Bj1odfV6vvWVegkYLEQglROr3Z1wK2V2CpQB5O8Tt2vD4yzEXGO9ikSh5zldO_q5wcFGr_0DKtfH
+ UaGzgEwInaTdPqFYZoICXle9619mG_XwqWVQRfAkGgE34DU9kxfXNsHmQgplmuZN0KJA3CRe0dOo
+ cbPz0Nx2aW7EYrzQpfan9II3zhUuhOl4t9MhE5Bfq3mJIYkBjXtrGDgcXgBZ0mkKk_tP6Ppg6g4_
+ waRF5PSGRgWpgj_5ofbIV7mi_NjOeruwUSI8T621bIrVBXMJMJHSDrBIuVCATFyyAkrfyHnpFBQm
+ iRPaV9WnaO19nGXPAlAFGkOq9D2Zzvr4NY9wXL7nhAhaDMA2qPxmcuAcl1lLUJ4BHucU9GUrOFAC
+ cbfSZyGcK._gbQb_WZkMxtKQgirDC3qZZodBwlKI1dY4UdmlJzPTSirYnhV.QYDgw2ZmBtB17j4c
+ MqFtrGCa6ND6cbhoNK9_sEVxBYHklMG3T0CJGma5WGsTHItqJqjsAzdrSGXUnUZcaZ66ts_UNlgZ
+ AipykN4PbFzCeZs0sKyNy3WKYu6EyafSOeN.uCSawl48Nmg4If2rIzWW0NhJLQ5OgFKsOaf509eD
+ 2qS_w7pju_9OguCeKm508rvPaBtSnkfQkjAGC4DvV3NEdUjShcmJTXPLL0qX92gFh6Nh5Y8CMCHE
+ 0CnIEo4mbfA4w4HCOxduD47pdXRqsDg2T8UQb07.d2WWLJhpbX2wxxrtKbrUF4x5LUSsHvVuDqrd
+ n2ghB_LoMg9BUZ653P5RkTIm10ymMvX4SgGu0vg2O9lpU6.ZQKXzs_NyPtXmZrHHXCoBuwRWdk0L
+ mHcwDUsa7dH8ULXQj__jeVGes5HoFkAVaoQW80cLQ4SwD2k.o3AR1EifwARpQUjmq.1BzXLReJa7
+ QnUlP.DzTPFvGSiNDp64FXAZzE0On38so5Q3AiaXoYvaARkpeGXbMY8LImzLCgq0IWyhfQM5_fjz
+ P8Sif_.lrfhxpkoexi4pSikjSDmvywpg9FH8y_ogpX6glpgo5PxC4N4ee0JzGaWgySbvVI38UVQK
+ cMUjQCc8C_WvX1OJ7qFOqDmZzqQbyE2SbB.6xyRXSn9AiI9yGMjVUnceY0H6EqSxboBM_F8PkgwV
+ OmSwZ1tNxKhgY7vRjgvGEPfW69UaTuLdtUeYSR_Xt0.VZBOws3TTHxQSeeWp2macKDWzlr5wvNUF
+ LjMR5CaCWNLesYDMMTpoFsgpVNtnbF_6fwAn6HfkhArdtKtnT2UUgFgxPjRO8a.pBnkkLsCsKiET
+ tLLqagC52KhvKyxosb4u9KbVTp6XQ6QUmks6PbTthEAOO6_rUfzUHf7llMIIm_XxaNrKfSKQbaEQ
+ wV738IctSav99HGktF5vTugVocAKo97Q5B4NtfqLD4u7TkHHgr6AFBuvJf5Eara3kqktREHz79RG
+ .Wxvt7K2IsbDc0N7c8Fbt36_pe_wAkqKkHPRLsPNsLoy0nyhOjFE9vRsqWhNYDNkSW_D2jtBeFl6
+ dczSYSR5_0WV4a4Jw0IejLwUGLHlhid9g4KrIr0En5SqZ7bo3S4wR1dFYPXlnAZlBzekD.8Dy1jC
+ Fyw5tqCebL4F.B8bFf5mtGlRHFdZ4QqqwWZpNMzimAGLDL2d5p4yyiJyHrtSnqX4wh2slwPe.47Q
+ xzanSzUvB9ypSb31SvZmHgvQqAJJ.3Zj5skXv5HjpjtaPmFubaT7XiKa2So6zz9QItprKvdeZ2vA
+ c6dQsz1lke2Bi.14sYwWZgUSNv_z6XVAUfloh8t_0BZvdn3Hxr1C5GSl0Gj6IH_7asYsfMBpa3yq
+ 6ijBvf3fgXbGlRV4bD86qcIlOhhTx_mE8CbyND3PPgpO3aUwQPZscoMNzfZo99VXUkS4Fk7QOPGi
+ RF4mhWRsyrQfv1VvTLkKTYoEnn9P5IEQU6xaCOgJATN4DTp6MKAY64Pz1yvc1r0vroeH5ykH44ll
+ u9Fs5.6zLN3M_cckq7MJA2_YS9J1nxICfmXaTfqZH.uaaOaYch9h1nJiOiTdsuWUG8Y1HRQDwnC7
+ vG3Rd6DD0FzSVgSdy94MMJ_uqLWSWyclHDhdlQl3lpS8EhAssqps_8V.Bv.hUnY_BGuotlIIlEBj
+ BtdviVtVO0lWsJKWb6nJ97xGjb0MNMqFEQSsgbBXge2NaxKz9fhgz2tkTEtWWmhMD_MhPczC4Idz
+ pGDdrHrqisws4g6Lg6nGVOpEiIy9Z9mCuwWh__sAUwfCFvHL3p6uZeX36eQ--
+X-Sonic-MF: <jbeulich@aol.com>
+X-Sonic-ID: a2c99596-be1b-4065-a7ea-7c4fe4440de4
+Message-ID: <e71a3877-a80f-4ed5-b20e-d14575dde17f@aol.com>
+Date: Wed, 30 Dec 2026 15:37:03 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 04/39] xen/riscv: implement virtual APLIC MMIO
- emulation
-From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen/public: Correct the SPDX license identifier in
+ arch-riscv.h
 To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-Cc: Baptiste Le Duc <baptiste.le-duc@vates.tech>, 
- xen-devel@lists.xenproject.org, Alistair Francis <alistair.francis@wdc.com>, 
- Connor Davis <connojdavis@gmail.com>, 
- Andrew Cooper <andrew.cooper3@citrix.com>, 
- Anthony PERARD <anthony.perard@vates.tech>, 
- Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>, 
- Julien Grall <julien@xen.org>, 
- =?utf-8?q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>, 
- Stefano Stabellini <sstabellini@kernel.org>, 
- Romain Caritey <Romain.Caritey@microchip.com>
-In-Reply-To: <7b5e25e1-02f9-41a2-886d-74e6b67a2170@gmail.com>
-References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
- <bac944d6ad9a6d545b6f01f64c8238e5381691e5.1798106449.git.oleksii.kurochko@gmail.com>
- <1798558415.8631fc262581453bbf619ec5b2062170.1a2c26f7851000ce5a@vates.tech>
- <7b5e25e1-02f9-41a2-886d-74e6b67a2170@gmail.com>
-Date: Wed, 30 Dec 2026 15:34:10 +0100
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798641250; l=3521;
- i=baptiste.le-duc@vates.tech; s=20260810; h=from:subject:message-id;
- bh=kFuqkPzUelWRXe/RiTnQ2cqli2nB5H3/FjWquCm0G+I=;
- b=6Rqt78Qvs7nhz8+DMslH6LDDXL9PFAy4hQsxIjfftHN/pHAi50Xfwge8u39kDgPCnxn40x/Q5
- 4a+g59nviCyDRy9Wb+fv4TzuOhAPgukAusTzRqXMIIAk24rhWuH7W1t
-X-Developer-Key: i=baptiste.le-duc@vates.tech; a=ed25519;
- pk=N+BbdvMXRzrCuX/ieh4RWodiAKcLNvI+KjflcZ0oXCo=
-X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1798641256166
-X-purgate-ID: tlsNG-ef75cf/1798641261-A56C2AE4-AD5FC0E7/0/0
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
+ =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org,
+ TOKITA Hiroshi <tokita.hiroshi@gmail.com>
+References: <20261230123234.236155-1-tokita.hiroshi@gmail.com>
+ <7ce633fc-9818-409d-8827-0ba7d78e2acd@aol.com>
+ <6f3618a9-963e-4524-99cb-b64e97b2b92b@gmail.com>
+Content-Language: en-US
+From: Jan Beulich <jbeulich@aol.com>
+In-Reply-To: <6f3618a9-963e-4524-99cb-b64e97b2b92b@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
+X-purgate-ID: tlsNG-d62444/1798641427-4D95F5FD-274A657F/0/0
 X-purgate-type: clean
-X-purgate-size: 3521
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+X-purgate-size: 957
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-30 11:33 +0100, Oleksii Kurochko wrote:
-> [ ... 6 lines skipped ... ]
-> > Just for my understanding, when you said "the ones a h/w IRQ is routed
-> > to", you are talking about the domain, right? The sentence confuses me,
-> > as it could also be interpreted as the h/w IRQ being routed to the h/w
-> > sources of a domain, which is nonsense.
+On 30.12.2026 15:31, Oleksii Kurochko wrote:
+> On 12/30/26 3:27 PM, Jan Beulich wrote:
+>> On 30.12.2026 13:32, TOKITA Hiroshi wrote:
+>>> arch-riscv.h was introduced with a GPL-2.0-or-later SPDX identifier.
+>>> This conflicts with the MIT license specified in CONTRIBUTING for
+>>> Xen public headers and caused uncertainty about whether Zephyr could
+>>> reuse the header.
+>>>
+>>> The original author confirmed that the header should be licensed
+>>> under MIT. Update the SPDX identifier accordingly.
+>>>
+>>> Signed-off-by: TOKITA Hiroshi <tokita.hiroshi@gmail.com>
+>>> ---
+>>>   xen/include/public/arch-riscv.h | 2 +-
+>>>   1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> xen/include/public/arch-ppc.h looks to have the same issue, btw.
+>>
 > 
-> Both, in a way: route_irq_to_guest(d, virq, irq) passes the physical IRQ
-> through to the domain and connects it to source virq of the domain's
-> vAPLIC, with virq == irq. A source of the domain (a vIRQ) and the
-> physical IRQ are thus different things which happen to share a number,
-> and a source may also have no physical IRQ at all (a virtual source,
-> whose line an emulator in Xen drives).
+> Likely it was copied from RISC-V.
 > 
-> I'll reword it to make that explicit:
-> 
->    Only the h/w (passed-through) sources of a domain are emulated: those a
->    physical IRQ passed through to the domain is connected to (see
->    vintc->hw_irqs). As a vIRQ has the number of its physical IRQ, the
->    accesses to their registers are passed through to the registers of the
->    same sources in the physical APLIC.
-> 
-> Is it clear now?
-Yes it is! IIUC, it would mean that a virtual source could doesn't have
-physical IRQ number at all (which seem logic though). Is my
-architectural understanding correct ?
+> Do you want me to send a patch to fix that or you will do that by yourself?
+To adjust this, we first need to contact the original author.
 
-             h/w source
-
-  HW         device
-               |
-               v
-             physical APLIC         (no physical IRQ)
-               |
-  -------------|---------------------------------------
-               | pIRQ n             virtual source
-               |
-  Xen          v                    emulator in Xen
-             route_irq_to_guest()     |
-               |                      |
-               v                      v
-             vAPLIC source n        vAPLIC source m
-               |                      |
-  -------------|----------------------|----------------
-               | vIRQ n (== pIRQ n)   | vIRQ m
-  Guest        v                      v
-             driver                 driver
-
-> [ ... 71 lines skipped ... ]
-> The ASSERT() above checks only that the lock of the source is held, not
-> that IRQs are off: spin_lock() would leave them on, and spin_is_locked()
-> doesn't even tell that this CPU is the holder.
-> 
->      /* IRQs are already off under the caller's lock of the source. */
->      ASSERT(!local_irq_is_enabled());
->      read_lock(&vimsic_state->vsfile_lock);
-> 
-> read_lock() rather than read_lock_irqsave() is fine here only because
-> IRQs are off: vsfile_lock is taken with IRQs off elsewhere (e.g.
-> imsic_ctxt_switch_{from,to}()), and a lock has to be taken either always
-> with IRQs off or always with them on. The comment says why they are off
-> here, and the ASSERT() checks it, so that a caller taking the lock of 
-> the source without disabling IRQs gets caught.
-> 
-> So this ASSERT() is only needed to catch the case if this statement will 
-> be changed. I am okay to drop it generally as this function is static 
-> and is called from the place which guarantees IRQs are off.
-> 
-> I will drop ASSERT() and keep only the comment.
-> 
-> Are you okay with that?
->
-Ah I see, I was mixing up the two locks. I'd be okay to keep the
-ASSERT() as it makes the precondition more clear but maybe name the lock
-explicitly in it, e.g.:
-
-/* IRQs are already off: callers use spin_lock_irqsave() on the source. */
-
--- 
-Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Jan
 
