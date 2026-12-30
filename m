@@ -2,47 +2,47 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7634606A696
-	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 20:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7247F606A6A0
+	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 20:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=W3EpVmhB
-Received: from list by lists.xenproject.org with outflank-mailman.1552859.1724353 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=JZf4vxmy
+Received: from list by lists.xenproject.org with outflank-mailman.1552858.1724349 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xizvW-0000dT-Ri; Wed, 30 Dec 2026 20:05:38 +0000
+	id 1xizvW-0000bN-L3; Wed, 30 Dec 2026 20:05:38 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1552859.1724353; Wed, 30 Dec 2026 20:05:38 +0000
+Received: by outflank-mailman (output) from mailman id 1552858.1724349; Wed, 30 Dec 2026 20:05:38 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xizvW-0000dC-NB; Wed, 30 Dec 2026 20:05:38 +0000
-Received: by outflank-mailman (input) for mailman id 1552859;
+	id 1xizvW-0000bG-HV; Wed, 30 Dec 2026 20:05:38 +0000
+Received: by outflank-mailman (input) for mailman id 1552858;
  Wed, 30 Dec 2026 20:05:37 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <kavi@edera.dev>) id 1xizvV-0000az-HI
+ (envelope-from <kavi@edera.dev>) id 1xizvV-0000ax-HH
  for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 20:05:37 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xizvU-00AN2M-QJ
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 21:05:36 +0100
-Received: from [10.42.69.7] (helo=localhost)
+ id 1xizvT-00DNM0-LL
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 21:05:35 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <kavi@edera.dev>)
- id 6b356402-02d0-0a2a0a5309dd-0a2a4507a3f8-6
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 21:05:36 +0100
-Received: from [209.85.219.44] (helo=mail-qv1-f44.google.com)
- by tlsNG-ef75cf.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b3563f5-e002-0a2a0a5209dd-0a2a45088e2e-24
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 21:05:35 +0100
+Received: from [209.85.219.54] (helo=mail-qv1-f54.google.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <kavi@edera.dev>)
- id 6b35640f-b4ea-0a2a45070019-d155db2cc5e0-3
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 21:05:36 +0100
-Received: by mail-qv1-f44.google.com with SMTP id
- 6a1803df08f44-9264d351a2eso75573096d6.1
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 12:05:36 -0800 (PST)
+ id 6b35640e-f659-0a2a45080019-d155db36d429-3
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 21:05:35 +0100
+Received: by mail-qv1-f54.google.com with SMTP id
+ 6a1803df08f44-91f0274f88cso97065686d6.0
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 12:05:35 -0800 (PST)
 Received: from Mac.mynetworksettings.com
  ([2600:4040:2e8e:1200:1186:5e5a:69b5:2d93])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92495da04ecsm243146816d6.26.2026.12.30.12.05.34
+ 6a1803df08f44-92495da04ecsm243146816d6.26.2026.12.30.12.05.33
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 30 Dec 2026 12:05:34 -0800 (PST)
+ Wed, 30 Dec 2026 12:05:33 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -51,117 +51,78 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=edera.dev header.i="@edera.dev" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=google header.d=edera.dev header.i="@edera.dev" header.h="Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=edera.dev; s=google; t=1798661135; x=1799265935; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uzhs9NOnQKwlDjwkhkK0hbwBxOI6p8tharVwwbdN9ac=;
-        b=W3EpVmhB+UMhzlcLI7he41omPnLZacHiDqyfv0QTASDaoqoxn2u+YtvmmScLlg4Udg
-         r1JwWb3lmREorBvhBchdPE94ovkNjJnpIKTvskfofSMpH3q2wn16BoLuSMBY7A6Cv7So
-         zbC5V5CVx61Ro8+5oNf1O+uxNyL8O4L8mUCF0RlkXmucs/bodSzC2iHXZi/3B8fqMtgg
-         b5bfM1YrADtqMpflikgTePG+3fU8gsAeUeQi1591FrRBBYJyOIG04MaE1ktXsQ9kwrXZ
-         7x2Llsuk/MR9WWFMhBmsv4lih0P1BoGhmhcUp/37x8gR38wOlHoUOasxTo711yNnThw7
-         jadQ==
+        d=edera.dev; s=google; t=1798661134; x=1799265934; darn=lists.xenproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yv9NYtgXeAmarH9lPvcsK532+r9LShAcX1uoBgGtSPU=;
+        b=JZf4vxmy+7OE52iVkyLbs35ydQi6aLGgrBU2dTq0+IylGd5OZdvpp8zktTs5RZslK6
+         6of+MHRANOUZQy1zlkoGAruToYi5TGU5ywHkUQpDn2VA7QnSjZw3YrziPJP/t6O4TuX6
+         2jOXY2/cUBTWzZvJIfSi1efnjMeBfx32iDVXw8ZvvfJyLd0t/AFWfKNlJ6qYQRuDVIpx
+         6mlSQEg4Wfn5zOQe6CYZCJFRQ9vG4yzgUTu/tx3DdBoGYootT8QSZA4iaETU+0LN8875
+         5B7NMefTVXCRnBmuxDJc2Imjbvte4a2P5/uu3PguiPZSPc6kFr9q8jJ/eEvptuQRUvG5
+         885g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798661135; x=1799265935;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uzhs9NOnQKwlDjwkhkK0hbwBxOI6p8tharVwwbdN9ac=;
-        b=AsgQTvRuNqMZnAbYhfLYlOKZMwFUNSMobHDzempo19d45GIIxH7OaG4WO+C8Xebovd
-         RWMxp5M+Dtne1wX7G+aDhrWXvvkwEZQyTzU9uaCQKDK64M0EGxVbH1xHTAng5jNzhJAd
-         ix2wtb0178801vjZR/AB7orcn7z3WvLM4nBfHjpZXDhMWuurP0yTMfsl+qmjYWthDk6y
-         LLstGPxIKF1TwKksn3nNOsoAfwsUwyIP0aoxnfIZA2MEayeLnc1Fwn6t7gPyMDzgj058
-         6qZBdEjKJrqFlfGonae1ku8K8IXFbeLVhSG8p+upsRyq6oevYFYZr3DgNNgUEHTnqVfx
-         YShQ==
-X-Gm-Message-State: AB4q+uEw6Fs7UNjHrhl/E4bXQZNcZZvo6n9CCHej7h4AUf2RFA7MX3jy
-	NlUtoyTCpLNb07qb0CAcECZ3Nyq/Qdk9mvCZd7LEe5Tf96msBQO5YimWObb/x9lfjtDJr3efq2z
-	ErYxS+wfpTw==
-X-Gm-Gg: AZFdTZdyL34uoX0y4Ctj0zgCpe/8xjWiq/yyhrwN2J987KJ6P9yf/XL2ZcJ6qPdqw9R
-	dWb9z9NbOBSJBTF+lhzmJYANqLmn0D5YMRCfW7jhzh702qtB7GNwX8U/NQsgSkR/VvC8oDZiNHy
-	Kt0z8H4RY4bK1gJ924/Fz3LGZDx1Bw46p/Au5NciGUMNQJqDhB/ZaKN8txiQYyUefGRu3LuwQIs
-	GsSe3ig8xLmDqrwBYkX1ZkX6kv0Ac13e//bECAvAV62vWu/wP9Pras5N+qmfDopDA4QdkCr0RHO
-	URpzdbFLfHeszTiAWrVqwblf/b8ONWVL9J599Tt8g7V6gcQZVOhfksKS9+CfeJ5C23Omr9s9kdG
-	bgRq6YbpxjvIJI30vPqsgI5YPgY19M1Do/6avImWA/HVg3uFrnfm9VIpDW2IuE2/VxY+UA/aEWW
-	cqLLk0qScYd1/rTRk3om6pANBMt9N8Tiu2sVi+5fmz3K4tEgHxm02jbQCBTrduJcf1grrVaRt7k
-	vb5kc8Ewpq7HbizC5F5YRL6V11RZ2pkUGwSpWM7ImgJ9vpYYURXtNvTTL2QkBqbIgJ8Fz4THX7I
-	DzoJbTbsyqr9A9ZVOphTOUk2STy1BXGHIbmmc7XM490r02ebdwsvZx1ID6S2Gh5vXSYEuUbmDnM
-	h+nmYr/deVVqN
-X-Received: by 2002:a05:6214:87cc:20b0:926:60e8:fcf with SMTP id 6a1803df08f44-92660e81049mr222966576d6.47.1798661135032;
-        Wed, 30 Dec 2026 12:05:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798661134; x=1799265934;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yv9NYtgXeAmarH9lPvcsK532+r9LShAcX1uoBgGtSPU=;
+        b=yruz0sDx6miEZ+KBVXeHWbVF8sDTQ8kmWpFVOl6dOxEYuKmUbILqBjS+MfiJPE4b+k
+         FOWSjbbOW3s/JTnBBiPIGJ1VniBN4nowmAFrBHEe7xWExAyfGBvPy9Np9zEtVLS1+7AX
+         +Z1Baxpzo/kc9mbN64247Ryc6cVQ+42CihFMMS8Oxqk9mvH3C61KTfS5FNvswOWb82aM
+         omEpiWlNONOft7/tGBtOFtUasYFsoCYRzmFD2ymy2CPI3I4gBJ89u7QqR3jjzcEIcozP
+         g2VQCGkn08ZG12VCw/pRMdw3w+vNe/qAGGMikTOp71g9Y1k2C6s42QP5KRE0nTOTLz+/
+         6WaA==
+X-Gm-Message-State: AB4q+uGIxAylmGbeM+MS0o419K9UCuKZxbSoOY0D844rttXjoVnwNZoN
+	hs7+t97nsUXoAkX9Ymeof9fw+ean9+mpcVsgib6wKQjS4/Oh2Z6ywnNqW4fo7Zdm/bqVKwvR+ED
+	VwHhnxlvM9w==
+X-Gm-Gg: AZFdTZd3T+xVwXfE6kyTl81LsEMHHgTbWfwTxQsXtND3wdRlZnSTvOE4CRSPS8YiahA
+	0oRy954lOzFurXp/GCNvBhZ9LG6ua0JGJRpogV05Pumga5FmDmQxTYrYX0v9/kkj6YcH0kJIjNK
+	1zEXLqsApmrcRTwjmmtwEjnqQfTFezW5Wvdv4O+XokaQPBuQOAOXkPz9xsHd/5+P8538nr45y0Q
+	/N+H8uTMzQBY/to8xd9QnieQW10hXrnwFZlJ9BvqF2ZX6B65EDRRpW4HeOG/iB0Rja1fvJJ6ZSe
+	ndyhLRVP74bPmwurAf8zgWBxfpmALtMAgEtIWettBTkrgj6y+bcaa3RlDkZp+IO8You3Qc0W/z9
+	nkWLJKD/23GydWUkJwUzSBy8nFn86shHtojkW6g7pHgZL76U5MOeFZq61qPVYBIdLgEpb56omhR
+	buwqlQPN3vOvpCiQWSKLy+i66UKQazOPVgAWNvX0TzlWCJWQBkqgVTUScD2RWE3ox9ui+7mAZRd
+	debL0KzsF8AdbwzcgFPFdnmIApnx2sM9LeafPfJcy9OYw7ws5pTVonv5WyAEHoFCANxI4FJ1bR4
+	A/SZQkcOYso8+ltl1bjAxJSehjN2of8PFgQGViPZbDjVAghbdEm4JXFo/p7tWDlnre5um7GMO0j
+	6/pjz2oyWU8Yn//E2FbK/re2gli9gLS2c1g==
+X-Received: by 2002:a05:6214:d02:b0:926:5e7d:3784 with SMTP id 6a1803df08f44-9265e7d38e5mr342766956d6.41.1798661133733;
+        Wed, 30 Dec 2026 12:05:33 -0800 (PST)
 From: Kavitha Daula <kavi@edera.dev>
 To: xen-devel@lists.xenproject.org
 Cc: jgross@suse.com,
 	anthony.perard@vates.tech,
 	Kavitha Daula <kavi@edera.dev>
-Subject: [PATCH 2/2] tools/9pfsd: don't skip entries when listing a directory
-Date: Wed, 30 Dec 2026 15:05:32 -0500
-Message-ID: <20261230200532.44296-3-kavi@edera.dev>
+Subject: [PATCH 0/2] tools/9pfsd: fix directory listing
+Date: Wed, 30 Dec 2026 15:05:30 -0500
+Message-ID: <20261230200532.44296-1-kavi@edera.dev>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261230200532.44296-1-kavi@edera.dev>
-References: <20261230200532.44296-1-kavi@edera.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-ef75cf/1798661136-37CD7AE4-58575BB3/0/0
+X-purgate-ID: tlsNG-c1860d/1798661135-D614687B-5C7A46D6/0/0
 X-purgate-type: clean
-X-purgate-size: 1750
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-purgate-size: 469
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the next directory entry doesn't fit into the response, p9_read()
-seeks to d_off, so that the entry is returned by the next read. But d_off
-is the position after the entry, so the entry is never returned.
+Listing a directory on a xen-9pfsd share always fails with EIO on a Linux
+guest. Patch 1 fixes that. With it, files can still be missing when the
+listing doesn't fit into one response, which patch 2 fixes.
 
-Get the position before reading the entry, and seek back to that.
+Kavitha Daula (2):
+  tools/9pfsd: fix the format of directory entries
+  tools/9pfsd: don't skip entries when listing a directory
 
-Fixes: 78398afae10b ("tools/xen-9pfsd: add 9pfs read request support")
-Signed-off-by: Kavitha Daula <kavi@edera.dev>
----
+ tools/9pfsd/io.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Notes:
-    Tested the same way as patch 1, listing a directory of 1000 files with an
-    msize of 4096, 8192, 16384 and 65536. Without this patch, 3 to 44 files are
-    missing. With it, all of them are listed, and none is listed twice.
-
- tools/9pfsd/io.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/tools/9pfsd/io.c b/tools/9pfsd/io.c
-index 4d77ea328e5..4d2f4d4cffb 100644
---- a/tools/9pfsd/io.c
-+++ b/tools/9pfsd/io.c
-@@ -1304,12 +1304,14 @@ static void p9_read(struct ring *ring, struct p9_header *hdr)
-         struct dirent *dirent;
-         struct stat st;
-         struct p9_stat p9s;
-+        long pos;
- 
-         if ( off == 0 )
-             rewinddir(fidp->data);
- 
-         while ( len != 0 )
-         {
-+            pos = telldir(fidp->data);
-             errno = 0;
-             dirent = readdir(fidp->data);
-             if ( !dirent )
-@@ -1323,7 +1325,7 @@ static void p9_read(struct ring *ring, struct p9_header *hdr)
-             fill_p9_stat(device, &p9s, &st, dirent->d_name);
-             if ( p9s.size + sizeof(p9s.size) > len )
-             {
--                seekdir(fidp->data, dirent->d_off);
-+                seekdir(fidp->data, pos);
-                 break;
-             }
-             fill_buffer_at(&buf, "s", &p9s);
 -- 
 2.50.1 (Apple Git-155)
 
