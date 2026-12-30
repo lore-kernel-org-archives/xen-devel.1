@@ -2,48 +2,43 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4111606A31F
-	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 06:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F011E606A31F
+	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 07:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=ZaG6CpYE
-Received: from list by lists.xenproject.org with outflank-mailman.1552471.1724025 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=rqPBN3wj
+Received: from list by lists.xenproject.org with outflank-mailman.1552479.1724034 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xinUW-0004y8-IP; Wed, 30 Dec 2026 06:48:56 +0000
+	id 1xinxv-0000tY-PE; Wed, 30 Dec 2026 07:19:19 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1552471.1724025; Wed, 30 Dec 2026 06:48:56 +0000
+Received: by outflank-mailman (output) from mailman id 1552479.1724034; Wed, 30 Dec 2026 07:19:19 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xinUW-0004y1-Fk; Wed, 30 Dec 2026 06:48:56 +0000
-Received: by outflank-mailman (input) for mailman id 1552471;
- Wed, 30 Dec 2026 06:48:55 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xinxv-0000tR-M4; Wed, 30 Dec 2026 07:19:19 +0000
+Received: by outflank-mailman (input) for mailman id 1552479;
+ Wed, 30 Dec 2026 07:19:17 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <taka@valinux.co.jp>) id 1xinUU-0004wO-3I
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 06:48:55 +0000
+ (envelope-from <jbeulich@aol.com>) id 1xinxt-0000tL-IW
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 07:19:17 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xinUT-006N5H-4w
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 07:48:53 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xinxs-00BpVb-NB
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 08:19:16 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b34a92d-e002-0a2a0a5209dd-0a2a4506d04a-26
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 07:48:52 +0100
-Received: from [52.101.229.124]
- (helo=TY3P286CU002.outbound.protection.outlook.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <taka@valinux.co.jp>)
- id 6b34a951-3eaf-0a2a45060019-3465e57ccb67-3
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 07:48:52 +0100
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:458::18)
- by TY3P286MB2802.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:250::10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
- 2026 06:48:47 +0000
-Received: from OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6]) by OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
- ([fe80::c8c9:25cd:8d13:96d6%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 06:48:47 +0000
+ (envelope-from <jbeulich@aol.com>)
+ id 6b34b054-8faa-0a2a0a5109dd-0a2a4504994e-44
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 08:19:16 +0100
+Received: from [74.6.135.40] (helo=sonic302-1.consmr.mail.bf2.yahoo.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <jbeulich@aol.com>)
+ id 6b34b073-b57f-0a2a45040019-4a068728938d-3
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 08:19:15 +0100
+Received: from sonic.gate.mail.ne1.yahoo.com by
+ sonic302.consmr.mail.bf2.yahoo.com with HTTP; Wed, 30 Dec 2026 07:19:14 +0000
+Received: by hermes--production-ir2-7c4859dc89-526xz (Yahoo Inc. Hermes SMTP
+ Server) with ESMTPA ID b1c7f2623a87149c4c942532aa2c504d; 
+ Wed, 30 Dec 2026 07:19:09 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,154 +47,213 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=valinux.co.jp header.i="@valinux.co.jp" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ees1wWDbvh78DacnMHK+je89lF0nAYlmU3WBoivmVusG2pnRyx8wOqJGVKJgfanObtr1r4XAxz3sdd1G3uDzinHEXpNvRn9oEqvDJpKy7+8pLCnlee/qiAhJIONn0C4+9fcNHhIN+qgzYKyiZHjY522a/PdCNddxtH6E9suZJlo3b5pc054D5ORektzJmDTCseQLCXjWztcG9Xy/ol6qe45UekMYq88hMjtDUnx4BXE5/SykoSnvc/D0z4pM9EEIBcgA1TSHSUCWnsYYWXEOgIervADe14AeTWTemJWyfGw781qeA8DBjuwNc8giQGn4wH9N1buKv+9tcmZzab5T1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XXoRY+n2oDvQaYP6Qoj+UBe+pD25T6dgRfF2LYHqG8c=;
- b=A+0gT5OBNWU4N7NVUDoQ7N8dXpr9s8OA5jyq7MFn1d8W4lce8p7RzJCA1AQDeuqEvMRGdjQfv/OFKoj4Trs4fHpDNJTFkWKhowU9zascRjJX+gjOTh57ANn/zB5DFh/l/XLJqkMlnJrPkbYoKtpHe1/cK0Z9KMgybJsY+uMmhb/cJdW3CoyeM2nGHKTdBBHpWTdos/LLKSXQBe03DIynHBbqFt9qdY+eZUfIsf1sPHnduoyD2qofH4KEF558MjUsxQXgAjqaks1ijDnxxNBbBGe4aaASeLnOcoqr0hM1K0BxE7Zngm3x+ZIf3+fL0TqI+yqSAzuNDSjotKjhbHp4fQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XXoRY+n2oDvQaYP6Qoj+UBe+pD25T6dgRfF2LYHqG8c=;
- b=ZaG6CpYEtFXtKM+XhjBT9JxNQ2xZy6OW+dZcn6vvyt9I1gpWbgpRlhB4K7DShPKSSjo3asLnj+N/gsU4pUHM5ch0VoybNZzvtwPI/lHZDTnlUgL/c8OLR6UwVJax83d75Z6jQqh47XRB5DgKdbhYuJQSIB6avpMQFas+fWEjl9g=
-From: Hirokazu Takahashi <taka@valinux.co.jp>
-To: Stefano Stabellini <sstabellini@kernel.org>
-CC: "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>,
-	"michal.orzel@amd.com" <michal.orzel@amd.com>, "jbeulich@suse.com"
-	<jbeulich@suse.com>, Anthony PERARD <anthony.perard@vates.tech>, Juergen
- Gross <jgross@suse.com>
-Subject: RE: [PATCH v4 30/30] tools/libxl: Create 'distance-map' node in DomU
- Device Tree
-Thread-Topic: [PATCH v4 30/30] tools/libxl: Create 'distance-map' node in DomU
- Device Tree
-Thread-Index: AQHdkT2V34k4qQm8/0OkVnM9v1KQhLdp0LyAgAteNsA=
-Date: Wed, 30 Dec 2026 06:48:47 +0000
-Message-ID:
- <OS9P286MB7222359AE987DAB474111C228220A@OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM>
-References: <20261221112107.338468-1-taka@valinux.co.jp>
- <20261221112107.338468-31-taka@valinux.co.jp>
- <98d7c665-02d3-00f9-3f5c-bbefd613aa78@kernel.org>
-In-Reply-To: <98d7c665-02d3-00f9-3f5c-bbefd613aa78@kernel.org>
-Accept-Language: ja-JP, en-US
-Content-Language: ja-JP
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OS9P286MB7222:EE_|TY3P286MB2802:EE_
-x-ms-office365-filtering-correlation-id: 44255010-c3df-4dbf-291c-08df6640f4a4
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|261223233116899003|1800799024|366016|23010399003|4143699003|56012099006|38070700021|18002099003|22082099003|261028144727099003|261026121527099003|261022105027099003|261026140227099003|10067099003;
-x-microsoft-antispam-message-info:
- PGAw4eAwFXHPlwK5yrBbAG67rkK7dSgud/WJ9s0ha/dhwE4QaQH9fhGhffa+Um5pbw+WkiN3RHl2LssIE0bwZrrmmRkwWiFLwU7fXJoCPOIdYeenaFh5zcH9ObE64h+0Vx53hmBcxjfermeWxJvJ3z/uqmGvx0k1LAD+4idZGMOT77bzKfeepMFMP8/wb0TyHNt7foxy/uy+Mo4NwXVPqBtebkn3iutBC0pR6wVblktd2iJNkCkewYUqWDMuw/rMtucRZA+O4gBHgQsoLB+siTFlXFlrwTROgc5xn7Q167Sp1t0i93rJ2MdXY1s9nNhb9TWFzeh3HXzdhJa7wJ8+i2uPNnds5OsZulYtbmpBmtO9Es0JO3Y6YVf/NOqYJ7aIxXuVt9MvPR5mfzjT1pHKjK2Rl4TxNKfVJIh77F2PipoXtUwT4VrrswctJ9mhVpS7tFwAMlw5MZoqh6faLn7FDaAIsThNiEAWqa6kIhQ91fAax1CZmg9Si05+DYeF1wnpZC7V18AWT5UGn3GKljJ1PLkUFK1lEoq50pI/5ri9nDIoaMMrRJluzDAIBKMbBvPouMEWeY0jWZkDEYL/d4H15dryFcPZ9f6Lj1Km1j71NWmfLchpGARUf/u4ey7i9/U+66pl+86n63SzEMm9xrcPk1UVqJRG+hBWC8EUZ191LAqKMARGP/YlabqxWgjHqZPb4WIp/aey+SPVv+9JhjR5yVkwcCuRLWg48U30+Pjdyco=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(1800799024)(366016)(23010399003)(4143699003)(56012099006)(38070700021)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?kFaz/wwrotOmKnF5/nQs3G+XWGP2PxpVSenbnQUpRbl7Z44VdatTJh60yfOG?=
- =?us-ascii?Q?Lo09ffBZvuI7LbBe8+AxxA1MoB/uH98pvQCR0eiXacv5ZN9mv6/FGOnIjQWE?=
- =?us-ascii?Q?uqNS57eLLrYTivQEPlcimPCCTXsCGZaN1AIA7YAtxZPMWAWlB/TG1/bKf4LK?=
- =?us-ascii?Q?OxUGefKj3LqDreLq7M2Jbeq8O9XgLtvCVSS3Fwu0FtrbZjGOWxub9b7g22lO?=
- =?us-ascii?Q?rX/eO63cwR4GHCqg1nlXATj0TnDoYnFm5P/Z602Nr5EpXW4WVx+xhtrDu2qG?=
- =?us-ascii?Q?EUwBVjwM9ZxX9MdOQGlXae1bLZfGyVEUZMTbOOkcu174BhusP0aiDYIJPUSD?=
- =?us-ascii?Q?ry0rKC/GTbcTBETgIo+RxAlhbjxcAykDvWaV1rz1JTuV48p4DtUUijm0QpnT?=
- =?us-ascii?Q?ySSDhB85MnuhqPVNs1CV3CftlIwfFGLbcmqXzUhJ4c1Odpmp6Q68SqpPcjie?=
- =?us-ascii?Q?6pX2njePQoiJGkXAX3LPtvXIf3+/gCuknoKAJnbbPLfcZT6RPMwK5vQPtfW+?=
- =?us-ascii?Q?46gOzlB0q06s7f0SeQv+gidgDuQnZD8nU/fyPVxfISaRMEeWhKCs7qv6kDjE?=
- =?us-ascii?Q?L/XgVERgK4SdHaUfG6sEzBX2eK1lhukwIe/WHSonpNE8y3UueEdxsyKHQmPL?=
- =?us-ascii?Q?iVrMXEYECkqxSnvnQ97gauG0Rl1UqXCIP1VKagw3OawLMAcVIsI5uI+DTu2V?=
- =?us-ascii?Q?tzeRPZu9B8Ur6s9mY+3SywyxwBTcSNpB6H7RK2imEOrkEXop8DFUyuu1JIDg?=
- =?us-ascii?Q?1uiOTDd5BarSXDKpiQV1K65/9L2RaijzBrRZC4KXOt1SPrpxqIvf8j+9TILs?=
- =?us-ascii?Q?qLGjaLz96Jw4PzUZ7sBhyDaTp1vpcQ+nOAMN/LqsnhjdknINfP1oyxE+Xy6n?=
- =?us-ascii?Q?5CLNwiG+DFtQ2btkbXR1A4CO1EQxYJ2x1vwX/y/gGBchsby6P9KOkDRiGV0y?=
- =?us-ascii?Q?a8SBlcbkvAMbGFVgKXl9P7tJ97f1jxpRQeGFDvPYvJAYVgpuQoIFLmSl2WTD?=
- =?us-ascii?Q?yVt4zgo+lzZe6858T0a9FGZcBgJZpd7oP5h9sqIACNVd6SkXzEvJH1UVHDRS?=
- =?us-ascii?Q?F0VfVZptf8Rf6c8gQliYW/RfJco2iHYp4IOEMfu1AGFGm6gJJHAm8Zp6ZazS?=
- =?us-ascii?Q?6IU8oaPeqcEoV8vjl0MYDhaJVA7VFSlWZj0MAsUgR3ztyHunORJHryRMBCLQ?=
- =?us-ascii?Q?CFPJLABjP1GfcaQhVjW2l/j5sK2qPrOUDHLtftPuvqYs17OumEsviihF6C+/?=
- =?us-ascii?Q?hh/i2WGImOWVP2IDvncAeb+USHAswATtyHs1M7HWOuqX1P5esH2s8BQvQTmc?=
- =?us-ascii?Q?9HMldJ64s7yaIot+LmgWn122t1n1DK8sTyOcd+JAXxmE4HxsDbGELMCWe91+?=
- =?us-ascii?Q?8XkJAjZ3fOvBiKaVAjErYvBHhtZvXnWDxmjCdd17zuDZtY/yMAH4fGU2DHQ0?=
- =?us-ascii?Q?lBsAuBxZ7B/Moo78QGWSI8NnmAJXcavkeQxZhtfTDyYkUVAwB96dYcb53qd0?=
- =?us-ascii?Q?LMzwPbY6cG5bHeezLhfpT7qgJ7N7yTdQeWiBGdfEIkFXZlWbxvpB8G3HBNNm?=
- =?us-ascii?Q?Y1+spw0UrNvVTQeC+JYFihbk5n5LlmfL+1LUPhex70UAIE4Smxo8Zj+4BBQX?=
- =?us-ascii?Q?5cWtBKo3ZIVa9nOuAg8rulXOyan7VH0pOhJJS2IC3MEAQguoeaunqJ+1KJBW?=
- =?us-ascii?Q?XHbXXEP3iLXxU+qB9UhzsMm+7Hc1reMgr6f8l6hJOnlTa/K9?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
+ t=1798615154; bh=+tFZAtlYv8zUWKJN41gPLpsVJntIWiu4K3DAwb5PvKY=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=rqPBN3wjj8+XNAXN623UouwduIxwdLEKgTN1jotQ3ECIAe5vJbkcXyPemOM2a5jJd7L1NsVytTG
+ JToC5V7y+T+TuDpb5DxH1M9sjFIyhVRPgh72uIl2ETKAx151s+GVnl57p1BqXr09qCcT8g0muIXnZ
+ 6KS3WVJ7JyQDXKMIEynIv4yIYu0KA4stCI46taWK/LjizAbtz6Pox2y/BGm3ULoS97kFZeKTiquPo
+ avFoLKytaWQNtIzRM5eFaas69DcQ9+NeD6r+icEkFbZafJi6wKsjNjaSoEMcwcm8X1Xx9677xAjWJ
+ d6gXOSk3tO7Tx/ZRskivq5WC/cEUjgFr3TAQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798615154; bh=4n8EoXyq8RQZKOFgntHlqIe0f4Tjjo9T6D3lPkFBeZc=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=rYysMq9H7Nj0bwEjpsHNlqewtm/
+ Jcqy5pDH8gX4ldAddWj42TDhPGKit0JgiY8jBqB987zBsTbuENRoUCoF4APEVLAO2i4p+deASwQ6i
+ l03DyxeTdh3LiPgE6owFHtWgobbEgr7sRD8E1/KbDDnIOr+7Pkg3kUhROwwuy1ZIHnCrZVL69FW9B
+ R74+yK/9TdEhQXWI1vVpB4i/JN0MO7Cq+zyNfVRW2w/gAj6uXzP3haZhzBbBtgdjrqdzqKfQcGinC
+ NJVDRv+ITd1DIkrbDbfpYNDrnxZuI03e0b7SXvREDjJjDRo3KRCwH8evbNSMoWjIEZ0gXtet1JZr2
+ DrVX8fA==
+X-YMail-OSG: v7z9FN8VM1mjC7Nsrp2TsufGZCAP7IZ8dYOAgz5F.YBDYvtNEO4cA1YDLH5Yrb3
+ PPG8zHSQFpwktmqm4A6MB3y3SvWPzNs7.gZc3b73nNMi5B.rWOcLNDtlmfvrXd78Kxg8oSS5MILx
+ eS.xblgcp1u5n0nuURSJzPcbgmiDGt.W5.0Y0xOyWPoQQTw_uYfHeO1owvgo6.y6VXKSjlB.6brQ
+ e6v4DZeWo1_0_kzmJpFkVkJ9FTjISuxBkE17bEfmhOJVgXx39pMqpPkAJt37CbibtweWz_BI6aYQ
+ _yQWudIpLTyTiFGyBtMfesYijiDg9itO.iytNlMAc76HdDnKxHzsug8tDWhqo0Ya_ZEfCx0HlHMV
+ Si9HtnqJAgvU7XfdmUy43_L.F5q.200xXHKWADf.IOM9S1MZutVOLg5dfGBFZo5I3.zfCZ562FJN
+ RDNp47cYKOtWngP.X97tlZXq61mrNcGcG8pqhEA2VC2PVrwFIImjKk_txH6UidHhg1r7CQyqB3tI
+ WDt92XvxglZg_bRt132mjL.rJS0IY2_s49l74LkdFBNSGTSvDFgJgZoJAK1ENmQfJuxo2rrlf6RW
+ NwlL17ydXZkBFaRihNkANaKoFgq5x0YXLmQlBwKthg0V7h3cYKHgEbCM4J.ZFfQuqQD.Xd57xknZ
+ kuLLqgDVYX1ys.v2FL1TCoyBU5lDjw.v2M9OxlWWAkXuUdHJgQ5DQlgT_RJd.BIYaENvOHb6v21Z
+ Mw7kc.luFiAFNFY07At43TJmcE7R_VXbwf5nTF1QOSlwcRF4d5SgRuRV0_8ZI2vOwihh6VpYd6A6
+ 7qmXS6nwO6c0wJd.PLoX9ux.UazzLNjdFb4tybpPhbz5GPvMYW.ObVHD6oWleZ7_q64lgJezAEPB
+ I47ZoN9VV2lrxqyFzncLLNReznqNuH_5TJLSbMrHrkTE5T9Lrfq30fqxG3T7cmncOcvCzDhm938_
+ pTQSdxjCDAQr2UUKIh92yF5mLs20Bf927lZee9YRTRy4prVousObOw1CVlsnsKUODf_rdAPwoGG3
+ ILaSssYQIapM6HetHN5U4W4Ym_3PaWNs.pa6tSWUB_o.5s5pibehYZfP8WL3RxEw99swJc0ZNuQA
+ LISRLUsBf1w2pz2gWPOCroOjOtehWcwZfVHU9OFXPMVrTrOWJx8PL0qysE.kKcgEwjlHpK.A0dME
+ c_HdxBYyTgCg9fwTmGi81uxWHPy.G2gTB_v2kETwsphWiv1atscxgbhhIrmIRTYNFYyZxWkpPyXY
+ yNEsdIkoTteaK1LmETUUpmD8j.UvahJSIdYw4ngi5IloANeDBSEs5pTbYnzyT5NPXxz3IKE6Sruz
+ xqxg8PgwHv_1lVThKB2kNtYfp8Zzt5PnieTNERtLrmp6BYzzgYgJQdKuZ6LAI1ZOPnceDsPrrb1l
+ 4iMXMD9Qv8whVHk8ndGSAZ3j3VnOhC6Kc7Dhld2un5MNpj.gyVRkOmIYrFrmVTZ6y5dxRvR_y.ut
+ xoRtCW.YGVBJqxk_xzBHKX0cFRicNHcCFq9IDrFVJuio3Ai8VbhoKD4_fiVZOifBSwoOaAtyBOc6
+ kFvTgos0zRZXx2Ahqv0vyWE_Riv6R_bnDaUyG.1Y53fnOQy7X2hhzLw3x1kgwpkxUycnvg0Xsy0O
+ 5UpdIXnwAazS8DZG0i86SC0n24Vb8f0T0MK5f5SA0OjuruVtvHci4tOMRSJHlRA97m_.zQbVmFno
+ s5NJrnbg.b_gFycp.6EQOWRCX_Vm_p5h.hd1zdjEa2otkwLPF7utvuz7jgtyQwlML8TGFXd7smKh
+ LBRNNPrzdf7vnhkxIEkcAwgmpFykDch3BSRsUDS9s37NrIkea33nLy_NFcdg1jez7ON2f0pCqsYG
+ 7ApoVL3v9cmADzO8otTVROIMZZRQ7DiBQUGmwFyBdCmNEsQD2GgjBZYRwpA25SCcujIpOSgwRSFI
+ k7LPEIN8goc9Bn0HJ6t3puIoCjCzlYpHWjJUdg9Z2.qSCyQYC5frk9bjltnMwZYSWrWKOTxgxVBF
+ 1xwWSIzD7mthKZNrRkKuTgvjOa4WicIOEH8z_xhzBaT1QzT0p905c4PSDeYq1vALVK9SiPFzKkpQ
+ No4r5l4liR_zAhyszxqLNx.ZVIWEpKf68sICmXinTftw1VUUCHnXa0wtzxfErUTS9jzL_ciXQNkO
+ Jt7rwwxm5mU1rYFv2IWMcc49KwLul10x._DJvFx0OEQgfYmLs8dBgVVTxbBsSbTozPCQkmMokJu7
+ lnkuoHSEy2sVC81b6R37NcMEdXFUFrYbThLw9xWY8Q8PEgoZNLqKEg_3meMCxes1GaQ--
+X-Sonic-MF: <jbeulich@aol.com>
+X-Sonic-ID: b65b866b-b353-4d7c-8106-a6c181e6b701
+Message-ID: <bae4fa07-ad8c-4f25-bb1c-94aeb5a2922b@aol.com>
+Date: Wed, 30 Dec 2026 08:19:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OS9P286MB7222.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 44255010-c3df-4dbf-291c-08df6640f4a4
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 06:48:47.8077
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: cSRIVZSNyAwtWhUp0+Q/f7d1ZL6aYDjjDvLcMOJQ6fmT8zifAj48N9NnAp77ZgSu4xfto3ODqk2zuG1MHoU/Kw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY3P286MB2802
-X-purgate-ID: tlsNG-16d1c6/1798613332-FFD5F099-391FAF87/0/0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 14/14] XSM: avoid fragile assumptions in
+ xsm_fixup_ops()
+To: "Daniel P. Smith" <dpsmith@apertussolutions.com>
+Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
+ "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
+References: <ef09b072-c935-459e-bf8b-81c96ff9cc46@suse.com>
+ <0511f8a7-7790-44c3-addd-67a969f4f5c1@suse.com>
+ <42d5c24d-eb8c-4834-948a-17314834634b@apertussolutions.com>
+Content-Language: en-US
+From: Jan Beulich <jbeulich@aol.com>
+In-Reply-To: <42d5c24d-eb8c-4834-948a-17314834634b@apertussolutions.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
+X-purgate-ID: tlsNG-ebf023/1798615156-50EDEB50-C00867D2/0/0
 X-purgate-type: clean
-X-purgate-size: 1473
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+X-purgate-size: 6573
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stefano,
+On 29.12.2026 19:53, Daniel P. Smith wrote:
+> On 8/17/26 4:58 AM, Jan Beulich wrote:
+>> Using the recently introduced hook machinery, the assumptions made can be
+>> avoided, at the expense of a significant code size increase.
+>>
+>> Signed-off-by: Jan Beulich <jbeulich@suse.com>
+>> ---
+>> RFC: Of course the significantly increased code size isn't nice. Yet then
+>>       it's all .init.text bloat only.
+>>
+>> RFC: The asm() is somewhat like RELOC_HIDE(), with an offset of 0. It
+>>       didn't feel quite right to use that macro here, though.
+>>
+>> The generated code I've looked at (both for x86 and Arm64) it is clear
+>> that a similar weakness in codegen exists for the recurring accesses to
+>> _{s,e}text[] by is_kernel_text(): A register variable each would shrink
+>> code size significantly, yet that doesn't appear to happen at -O1. Yet
+>> open-coding isn't an option, imo.
+> 
+> To be pedantic, there is a small increase in .rodata from this commit.
+> 
+> With `CONFIG_XSM=y`, `.rodata` grows by 624 bytes from this commit, in this case gcc 14.2.0 and binutils 2.44 was used. The before is patch 13 and after is with this patch, patch 14.
+> 
+> | Build                                  | Before | After  | Increase |
+> | -------------------------------------- | ------ | ------ | -------- |
+> | `x86_64_defconfig`, `CONFIG_XSM` unset | 516408 | 516408 | 0        |
+> | `x86_64_defconfig`, `CONFIG_XSM=y`     | 540888 | 541512 | 624      |
+> 
+> 
+> The `BUG` frame table accounts for 608 of those 624 bytes:
+> 
+> |                                      | Before | After | Increase |
+> | ------------------------------------ | ------ | ----- | -------- |
+> | `.bug_frames.2` span in `xen-syms`   | 8720   | 9328  | 608      |
+> | `.bug_frames.2` in `xen/xsm/dummy.o` | 8      | 616   | 608      |
 
-> > +static int make_numa_distance_map(libxl__gc *gc, void *fdt,
-> > +                                  const libxl_domain_build_info
-> *b_info)
-> > +{
-> > +    int i, j;
-> > +    uint32_t *matrix;
-> > +    int nr_nodes =3D b_info->num_vnuma_nodes;
-> > +    int idx =3D 0;
-> > +    int res;
-> > +
-> > +    if (nr_nodes =3D=3D 0) return 0;
-> > +
-> > +    res =3D fdt_begin_node(fdt, "distance-map");
-> > +    if (res) return res;
-> > +
-> > +    res =3D fdt_property_string(fdt, "compatible", "numa-distance-map-=
-v1");
-> > +    if (res) return res;
-> > +
-> > +    matrix =3D libxl__malloc(gc, sizeof(*matrix) * nr_nodes * nr_nodes=
- * 3);
-> > +
-> > +    for (i =3D 0; i < nr_nodes; i++) {
-> > +        for (j =3D 0; j < nr_nodes; j++) {
-> > +            matrix[idx++] =3D cpu_to_fdt32(i);
-> > +            matrix[idx++] =3D cpu_to_fdt32(j);
-> > +            matrix[idx++] =3D cpu_to_fdt32(b_info->vnuma_nodes[i].dist=
-ances[j]);
->=20
-> If the config has no "vdistances=3D", xl leaves every distance at 0 and
-> libxl accepts it. The guest then gets a distance-map of zeros, which
-> Linux rejects, and it turns NUMA off entirely.
->=20
-> Please check the distances first and leave out the distance-map if they
-> are invalid, so the guest falls back to its defaults.
+Naturally, with there now being a BUG_ON() per hook.
 
-Okay, I'll add a check for b_info->vnuma_nodes[i].distances[] first and
-skip generating distance-map if they are invalid.
+>> --- a/xen/include/xsm/xsm.h
+>> +++ b/xen/include/xsm/xsm.h
+>> @@ -51,15 +51,6 @@ typedef enum xsm_default xsm_default_t;
+>>   #define XSM_MMU_MACHPHYS_UPDATE  8
+>>   #endif /* CONFIG_X86 */
+>>   -/*
+>> - * !!! WARNING !!!
+>> - *
+>> - * For simplicity, xsm_fixup_ops() expects that this structure is made
+>> - * exclusively of function pointers to non-init functions.  Think carefully
+>> - * before deviating from the pattern.
+>> - *
+>> - * !!! WARNING !!!
+>> - */
+> 
+> IMHO I don't think this should just be dropped. I don't think the dramatic warning is necessary but a simple doc comment that a new field requires a corresponding entry in hooks.h. Future contributors shouldn't have to divine the macro system just to add a new hook.
 
-Thank you,
-Hirokazu Takahashi.
+It is being dropped here. Are you suggesting you'd like to see it
+dropped independent of the rest of this change? If so, I'm afraid I
+don't agree. There is a fair risk if this isn't properly followed
+(in the current way things work).
+
+>> --- a/xen/xsm/dummy.c
+>> +++ b/xen/xsm/dummy.c
+>> @@ -28,29 +28,35 @@ static const struct xsm_ops __initconst_
+>>     void __init xsm_fixup_ops(struct xsm_ops *ops)
+>>   {
+>> +    const struct xsm_ops *dops = &dummy_ops;
+>> +
+>>       /*
+>> -     * We make some simplifying assumptions about struct xsm_ops; that it is
+>> -     * made exclusively of function pointers to non-init text.
+>> -     *
+>> -     * This allows us to walk over struct xsm_ops as if it were an array of
+>> -     * unsigned longs.
+>> +     * To limit the size of generated code (by avoiding the compiler using
+>> +     * dummy_ops directly for every access), hide the relationship between
+>> +     * dops and dummy_ops.
+>>        */
+>> -    unsigned long *dst = _p(ops);
+>> -    const unsigned long *src = _p(&dummy_ops);
+>> +    asm ( "" : "+r" (dops) );
+>>   -    for ( ; dst < (unsigned long *)(ops + 1); src++, dst++ )
+>> -    {
+>> -        /*
+>> -         * If you encounter this BUG(), then you've most likely added a new
+>> -         * XSM hook but failed to provide the default implementation in
+>> -         * dummy_ops.
+>> -         *
+>> -         * If not, then perhaps a function pointer to an init function, or
+>> -         * something which isn't a function pointer at all.
+>> -         */
+>> -        BUG_ON(!is_kernel_text(*src));
+>> +    /*
+>> +     * If you encounter the BUG() below, then you've most likely added a
+>> +     * new XSM hook but failed to provide the default implementation in
+>> +     * dummy_ops.
+>> +     *
+>> +     * If not, then perhaps a function pointer to an init function, or
+>> +     * (less likely) something which isn't a function pointer at all.
+>> +     */
+>> +#define XSM_HOOK0(rtype, name)                    \
+>> +    do {                                          \
+>> +        typeof(xsm_ ## name) *dummy = dops->name; \
+>> +        BUG_ON(!is_kernel_text(dummy));           \
+> 
+> I don't recall if it was mentioned before, was there any consideration that when this is hit, it will report ./include/xsm/hooks.h and not xsm/dummy.c?
+
+I don't think this was mentioned, first and foremost because I don't think
+I had any comments on the patch at all. But yes, that's a natural
+consequence from how macros work, and I can't see a neat way of having
+xsm_dummy.c reported instead. In fact, that might be unhelpful, as then ...
+
+>> +        if ( !ops->name )                         \
+>> +            ops->name = dummy;                    \
+>> +    } while ( false );
+>> +#define XSM_HOOK1(rtype, name, ...) XSM_HOOK0(rtype, name)
+>> +#define XSM_HOOK2(rtype, name, ...) XSM_HOOK0(rtype, name)
+>> +#define XSM_HOOK3(rtype, name, ...) XSM_HOOK0(rtype, name)
+>> +#define XSM_HOOK4(rtype, name, ...) XSM_HOOK0(rtype, name)
+>> +#define XSM_HOOK5(rtype, name, ...) XSM_HOOK0(rtype, name)
+>>   -        if ( !*dst )
+>> -            *dst = *src;
+>> -    }
+>> +#include <xsm/hooks.h>
+... it would be uniformly this line appearing in the log, leaving unclear
+which of the hooks triggered the issue. I think context is going to be
+sufficiently clear (in the presented form) from the address being reported
+as inside xsm_fixup_ops().
+
+Jan
 
