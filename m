@@ -2,43 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F011E606A31F
-	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 07:19:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AC3606A31F
+	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 10:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=rqPBN3wj
-Received: from list by lists.xenproject.org with outflank-mailman.1552479.1724034 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NAKp4FTs
+Received: from list by lists.xenproject.org with outflank-mailman.1552539.1724043 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xinxv-0000tY-PE; Wed, 30 Dec 2026 07:19:19 +0000
+	id 1xir0C-0001oV-DS; Wed, 30 Dec 2026 10:33:52 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1552479.1724034; Wed, 30 Dec 2026 07:19:19 +0000
+Received: by outflank-mailman (output) from mailman id 1552539.1724043; Wed, 30 Dec 2026 10:33:52 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xinxv-0000tR-M4; Wed, 30 Dec 2026 07:19:19 +0000
-Received: by outflank-mailman (input) for mailman id 1552479;
- Wed, 30 Dec 2026 07:19:17 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xir0C-0001oO-AQ; Wed, 30 Dec 2026 10:33:52 +0000
+Received: by outflank-mailman (input) for mailman id 1552539;
+ Wed, 30 Dec 2026 10:33:50 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xinxt-0000tL-IW
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 07:19:17 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xir0A-0001oI-K5
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 10:33:50 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xinxs-00BpVb-NB
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 08:19:16 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xir09-006tBq-Sg
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 11:33:49 +0100
+Received: from [10.42.69.8] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b34b054-8faa-0a2a0a5109dd-0a2a4504994e-44
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 08:19:16 +0100
-Received: from [74.6.135.40] (helo=sonic302-1.consmr.mail.bf2.yahoo.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b34b073-b57f-0a2a45040019-4a068728938d-3
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 08:19:15 +0100
-Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic302.consmr.mail.bf2.yahoo.com with HTTP; Wed, 30 Dec 2026 07:19:14 +0000
-Received: by hermes--production-ir2-7c4859dc89-526xz (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID b1c7f2623a87149c4c942532aa2c504d; 
- Wed, 30 Dec 2026 07:19:09 +0000 (UTC)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b34de01-02d0-0a2a0a5309dd-0a2a4508c794-22
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 11:33:49 +0100
+Received: from [209.85.218.50] (helo=mail-ej1-f50.google.com)
+ by tlsNG-c1860d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b34de0d-f659-0a2a45080019-d155da32c190-3
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 11:33:49 +0100
+Received: by mail-ej1-f50.google.com with SMTP id
+ a640c23a62f3a-c5690bc00e9so1199044166b.3
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 02:33:49 -0800 (PST)
+Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
+ [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c599a5cb4bcsm970879966b.25.2026.12.30.02.33.47
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 30 Dec 2026 02:33:48 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,213 +50,263 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1798615154; bh=+tFZAtlYv8zUWKJN41gPLpsVJntIWiu4K3DAwb5PvKY=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=rqPBN3wjj8+XNAXN623UouwduIxwdLEKgTN1jotQ3ECIAe5vJbkcXyPemOM2a5jJd7L1NsVytTG
- JToC5V7y+T+TuDpb5DxH1M9sjFIyhVRPgh72uIl2ETKAx151s+GVnl57p1BqXr09qCcT8g0muIXnZ
- 6KS3WVJ7JyQDXKMIEynIv4yIYu0KA4stCI46taWK/LjizAbtz6Pox2y/BGm3ULoS97kFZeKTiquPo
- avFoLKytaWQNtIzRM5eFaas69DcQ9+NeD6r+icEkFbZafJi6wKsjNjaSoEMcwcm8X1Xx9677xAjWJ
- d6gXOSk3tO7Tx/ZRskivq5WC/cEUjgFr3TAQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798615154; bh=4n8EoXyq8RQZKOFgntHlqIe0f4Tjjo9T6D3lPkFBeZc=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=rYysMq9H7Nj0bwEjpsHNlqewtm/
- Jcqy5pDH8gX4ldAddWj42TDhPGKit0JgiY8jBqB987zBsTbuENRoUCoF4APEVLAO2i4p+deASwQ6i
- l03DyxeTdh3LiPgE6owFHtWgobbEgr7sRD8E1/KbDDnIOr+7Pkg3kUhROwwuy1ZIHnCrZVL69FW9B
- R74+yK/9TdEhQXWI1vVpB4i/JN0MO7Cq+zyNfVRW2w/gAj6uXzP3haZhzBbBtgdjrqdzqKfQcGinC
- NJVDRv+ITd1DIkrbDbfpYNDrnxZuI03e0b7SXvREDjJjDRo3KRCwH8evbNSMoWjIEZ0gXtet1JZr2
- DrVX8fA==
-X-YMail-OSG: v7z9FN8VM1mjC7Nsrp2TsufGZCAP7IZ8dYOAgz5F.YBDYvtNEO4cA1YDLH5Yrb3
- PPG8zHSQFpwktmqm4A6MB3y3SvWPzNs7.gZc3b73nNMi5B.rWOcLNDtlmfvrXd78Kxg8oSS5MILx
- eS.xblgcp1u5n0nuURSJzPcbgmiDGt.W5.0Y0xOyWPoQQTw_uYfHeO1owvgo6.y6VXKSjlB.6brQ
- e6v4DZeWo1_0_kzmJpFkVkJ9FTjISuxBkE17bEfmhOJVgXx39pMqpPkAJt37CbibtweWz_BI6aYQ
- _yQWudIpLTyTiFGyBtMfesYijiDg9itO.iytNlMAc76HdDnKxHzsug8tDWhqo0Ya_ZEfCx0HlHMV
- Si9HtnqJAgvU7XfdmUy43_L.F5q.200xXHKWADf.IOM9S1MZutVOLg5dfGBFZo5I3.zfCZ562FJN
- RDNp47cYKOtWngP.X97tlZXq61mrNcGcG8pqhEA2VC2PVrwFIImjKk_txH6UidHhg1r7CQyqB3tI
- WDt92XvxglZg_bRt132mjL.rJS0IY2_s49l74LkdFBNSGTSvDFgJgZoJAK1ENmQfJuxo2rrlf6RW
- NwlL17ydXZkBFaRihNkANaKoFgq5x0YXLmQlBwKthg0V7h3cYKHgEbCM4J.ZFfQuqQD.Xd57xknZ
- kuLLqgDVYX1ys.v2FL1TCoyBU5lDjw.v2M9OxlWWAkXuUdHJgQ5DQlgT_RJd.BIYaENvOHb6v21Z
- Mw7kc.luFiAFNFY07At43TJmcE7R_VXbwf5nTF1QOSlwcRF4d5SgRuRV0_8ZI2vOwihh6VpYd6A6
- 7qmXS6nwO6c0wJd.PLoX9ux.UazzLNjdFb4tybpPhbz5GPvMYW.ObVHD6oWleZ7_q64lgJezAEPB
- I47ZoN9VV2lrxqyFzncLLNReznqNuH_5TJLSbMrHrkTE5T9Lrfq30fqxG3T7cmncOcvCzDhm938_
- pTQSdxjCDAQr2UUKIh92yF5mLs20Bf927lZee9YRTRy4prVousObOw1CVlsnsKUODf_rdAPwoGG3
- ILaSssYQIapM6HetHN5U4W4Ym_3PaWNs.pa6tSWUB_o.5s5pibehYZfP8WL3RxEw99swJc0ZNuQA
- LISRLUsBf1w2pz2gWPOCroOjOtehWcwZfVHU9OFXPMVrTrOWJx8PL0qysE.kKcgEwjlHpK.A0dME
- c_HdxBYyTgCg9fwTmGi81uxWHPy.G2gTB_v2kETwsphWiv1atscxgbhhIrmIRTYNFYyZxWkpPyXY
- yNEsdIkoTteaK1LmETUUpmD8j.UvahJSIdYw4ngi5IloANeDBSEs5pTbYnzyT5NPXxz3IKE6Sruz
- xqxg8PgwHv_1lVThKB2kNtYfp8Zzt5PnieTNERtLrmp6BYzzgYgJQdKuZ6LAI1ZOPnceDsPrrb1l
- 4iMXMD9Qv8whVHk8ndGSAZ3j3VnOhC6Kc7Dhld2un5MNpj.gyVRkOmIYrFrmVTZ6y5dxRvR_y.ut
- xoRtCW.YGVBJqxk_xzBHKX0cFRicNHcCFq9IDrFVJuio3Ai8VbhoKD4_fiVZOifBSwoOaAtyBOc6
- kFvTgos0zRZXx2Ahqv0vyWE_Riv6R_bnDaUyG.1Y53fnOQy7X2hhzLw3x1kgwpkxUycnvg0Xsy0O
- 5UpdIXnwAazS8DZG0i86SC0n24Vb8f0T0MK5f5SA0OjuruVtvHci4tOMRSJHlRA97m_.zQbVmFno
- s5NJrnbg.b_gFycp.6EQOWRCX_Vm_p5h.hd1zdjEa2otkwLPF7utvuz7jgtyQwlML8TGFXd7smKh
- LBRNNPrzdf7vnhkxIEkcAwgmpFykDch3BSRsUDS9s37NrIkea33nLy_NFcdg1jez7ON2f0pCqsYG
- 7ApoVL3v9cmADzO8otTVROIMZZRQ7DiBQUGmwFyBdCmNEsQD2GgjBZYRwpA25SCcujIpOSgwRSFI
- k7LPEIN8goc9Bn0HJ6t3puIoCjCzlYpHWjJUdg9Z2.qSCyQYC5frk9bjltnMwZYSWrWKOTxgxVBF
- 1xwWSIzD7mthKZNrRkKuTgvjOa4WicIOEH8z_xhzBaT1QzT0p905c4PSDeYq1vALVK9SiPFzKkpQ
- No4r5l4liR_zAhyszxqLNx.ZVIWEpKf68sICmXinTftw1VUUCHnXa0wtzxfErUTS9jzL_ciXQNkO
- Jt7rwwxm5mU1rYFv2IWMcc49KwLul10x._DJvFx0OEQgfYmLs8dBgVVTxbBsSbTozPCQkmMokJu7
- lnkuoHSEy2sVC81b6R37NcMEdXFUFrYbThLw9xWY8Q8PEgoZNLqKEg_3meMCxes1GaQ--
-X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: b65b866b-b353-4d7c-8106-a6c181e6b701
-Message-ID: <bae4fa07-ad8c-4f25-bb1c-94aeb5a2922b@aol.com>
-Date: Wed, 30 Dec 2026 08:19:08 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798626829; x=1799231629; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GUwcPyJuMUkaMjkQMnlkQV78bT2nQhbbp7QZTGra9A8=;
+        b=NAKp4FTsy50I8A7dU6ltKpXLfGF2GlInhaMZwuq1Oa/gIYZGqSj5K5MEyFiOGUeTDC
+         h3WL4d2kdDltgzSpsJeG7j2nX7/Z8GhgiFwHC3JODjRkJOWaJaWAhF3fh1eVO6yyJAOq
+         BI1HetOW3SC6kwBDmWeVOhS4O6KrgzykWTjlBB4LJedoed+iPR72L+8jX+sfBVm7T6Da
+         bpsVhiVh0+66fKTtOIsDvc6nbCeZHWQ4vyOyDcOrEaP0+GBygbKRkLqi1IEhWVfhPTrN
+         dMw26WQob85euWSHwO7Mft3YizIUuBAA4jIfC+NBnitODjVUImI1lJBuXXvPHuE2Qxlm
+         2zzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798626829; x=1799231629;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GUwcPyJuMUkaMjkQMnlkQV78bT2nQhbbp7QZTGra9A8=;
+        b=cnlQMhu4n+5aJk55qgHhtraop/bmQexR2K0ZNjqmEpWAV8wGnqbwim/fSHD+njPlIu
+         nI2s3YtIkHqnM7SY6SClZpBkvbSAW4N2xyJsDnwHNMbqV2IcM6bHWyoWIp7hI51P7aTz
+         KuJJ2aR71QRLw8RyF63euH7fg3Wq4E8rA4/s6Lo/3CQrs6tbJrhrglM8WlBuaA+Zw7EJ
+         yrvVpRQDOydkOqmCyTJBZRsuZ4aASW5WidOY+Y4B2TVjOD2w0m/fWhZmI0lEJg4Y5thF
+         Xt2EpgNwqOC2nQgT1msrD6DLhTMtq9T5F+jYDPudqsfbK4IM7BCRSY4poX4xIe6v9N0x
+         uYgg==
+X-Gm-Message-State: AB4q+uHprAivphQ6UItR4tEJB6AVFMz6NNUekDWkylWa/G7mXWbe5upn
+	+hPhCw2VtKCkAVKDip2CH2H98cjb6caS4JcOx76pfPnXdPvicY4pukIV
+X-Gm-Gg: AZFdTZdpG36N4uR4Y9Qk8Z4HT/6/4JKZOc9X80BacdYg+acs9KtZJ1qehZ4gRoHMhiP
+	ZVgX38CctDb+WMN3afON3x9FyphN9W+VEBAFXrWehLfvOrJ3y2YEPH6uSD64p/L3xGKnxuZ+cXQ
+	icss2aE65ieFACVtRU8iAnSvZbnlN7KzbRMHQiWfbidbEXE9/DSI6ke+xMY03qz9cy/kcyS4ikH
+	fW5z0Ycu2H3jZv0CGK7Yl+L39SjqflH8JaSZTOUZrbAudB0KkwV/hVUoU6qH6sK5MUQ98oQeDjx
+	xWOm/dPVDFScv2GTLtjOIEvLfjsYmer4rm2DIA3EM4HmWpT3+GI9+PVT41m3WypZZNiCUXcMZnl
+	LxnfxlWlu2kLFSIloKr8QK5rGef+p5Yl6cUAYlTGsmenTvAphQ/ooHBatIVkbrEzYVK5Bp1AA/a
+	xEh7r5S5P/abwfTOyz3vEOrHyxbnyjtbvSgnKdJrrbsZ9kRsHEd7VaJI5g0Ohv49jWshewvUpAw
+	EStJ9YUlvvnrHiMjmzMHrRknSYu+fInu0VJuUGbN6hv10F1+FAAwD3BVO4BCzfzjqCk650G0H1c
+	yEN3jjlmfWE2brbl7yftoIWRQJaAj3h+sOSXamds+gJnxqQdFq41oECdAgSsCKoqxYXkmN77MQM
+	ABq5hcyoZc701i2w+o7/KFJHXL4E//TJolPKjSccYpfeoTw==
+X-Received: by 2002:a17:907:a30c:b0:c55:47e4:6869 with SMTP id a640c23a62f3a-c59ea7c0489mr1475015766b.16.1798626829115;
+        Wed, 30 Dec 2026 02:33:49 -0800 (PST)
+Message-ID: <7b5e25e1-02f9-41a2-886d-74e6b67a2170@gmail.com>
+Date: Wed, 30 Dec 2026 11:33:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 14/14] XSM: avoid fragile assumptions in
- xsm_fixup_ops()
-To: "Daniel P. Smith" <dpsmith@apertussolutions.com>
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-References: <ef09b072-c935-459e-bf8b-81c96ff9cc46@suse.com>
- <0511f8a7-7790-44c3-addd-67a969f4f5c1@suse.com>
- <42d5c24d-eb8c-4834-948a-17314834634b@apertussolutions.com>
+Subject: Re: [PATCH v5 04/39] xen/riscv: implement virtual APLIC MMIO
+ emulation
+To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+Cc: xen-devel@lists.xenproject.org,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Connor Davis <connojdavis@gmail.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Anthony PERARD <anthony.perard@vates.tech>,
+ Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>,
+ Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
+ <roger.pau@amd.com>, Stefano Stabellini <sstabellini@kernel.org>,
+ Romain Caritey <Romain.Caritey@microchip.com>
+References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
+ <bac944d6ad9a6d545b6f01f64c8238e5381691e5.1798106449.git.oleksii.kurochko@gmail.com>
+ <1798558415.8631fc262581453bbf619ec5b2062170.1a2c26f7851000ce5a@vates.tech>
 Content-Language: en-US
-From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <42d5c24d-eb8c-4834-948a-17314834634b@apertussolutions.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-ebf023/1798615156-50EDEB50-C00867D2/0/0
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+In-Reply-To: <1798558415.8631fc262581453bbf619ec5b2062170.1a2c26f7851000ce5a@vates.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-purgate-ID: tlsNG-c1860d/1798626829-CC77387B-301C5708/0/0
 X-purgate-type: clean
-X-purgate-size: 6573
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-purgate-size: 7571
+X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29.12.2026 19:53, Daniel P. Smith wrote:
-> On 8/17/26 4:58 AM, Jan Beulich wrote:
->> Using the recently introduced hook machinery, the assumptions made can be
->> avoided, at the expense of a significant code size increase.
->>
->> Signed-off-by: Jan Beulich <jbeulich@suse.com>
->> ---
->> RFC: Of course the significantly increased code size isn't nice. Yet then
->>       it's all .init.text bloat only.
->>
->> RFC: The asm() is somewhat like RELOC_HIDE(), with an offset of 0. It
->>       didn't feel quite right to use that macro here, though.
->>
->> The generated code I've looked at (both for x86 and Arm64) it is clear
->> that a similar weakness in codegen exists for the recurring accesses to
->> _{s,e}text[] by is_kernel_text(): A register variable each would shrink
->> code size significantly, yet that doesn't appear to happen at -O1. Yet
->> open-coding isn't an option, imo.
-> 
-> To be pedantic, there is a small increase in .rodata from this commit.
-> 
-> With `CONFIG_XSM=y`, `.rodata` grows by 624 bytes from this commit, in this case gcc 14.2.0 and binutils 2.44 was used. The before is patch 13 and after is with this patch, patch 14.
-> 
-> | Build                                  | Before | After  | Increase |
-> | -------------------------------------- | ------ | ------ | -------- |
-> | `x86_64_defconfig`, `CONFIG_XSM` unset | 516408 | 516408 | 0        |
-> | `x86_64_defconfig`, `CONFIG_XSM=y`     | 540888 | 541512 | 624      |
-> 
-> 
-> The `BUG` frame table accounts for 608 of those 624 bytes:
-> 
-> |                                      | Before | After | Increase |
-> | ------------------------------------ | ------ | ----- | -------- |
-> | `.bug_frames.2` span in `xen-syms`   | 8720   | 9328  | 608      |
-> | `.bug_frames.2` in `xen/xsm/dummy.o` | 8      | 616   | 608      |
 
-Naturally, with there now being a BUG_ON() per hook.
 
->> --- a/xen/include/xsm/xsm.h
->> +++ b/xen/include/xsm/xsm.h
->> @@ -51,15 +51,6 @@ typedef enum xsm_default xsm_default_t;
->>   #define XSM_MMU_MACHPHYS_UPDATE  8
->>   #endif /* CONFIG_X86 */
->>   -/*
->> - * !!! WARNING !!!
->> - *
->> - * For simplicity, xsm_fixup_ops() expects that this structure is made
->> - * exclusively of function pointers to non-init functions.  Think carefully
->> - * before deviating from the pattern.
->> - *
->> - * !!! WARNING !!!
->> - */
+On 12/29/26 4:33 PM, Baptiste Le Duc wrote:
+>> [ ... 5 lines skipped ... ]
+>> Only the h/w (passed-through) sources of a domain, the ones a h/w IRQ is
+>> routed to (see vintc->hw_irqs), are emulated, by passing the accesses to
 > 
-> IMHO I don't think this should just be dropped. I don't think the dramatic warning is necessary but a simple doc comment that a new field requires a corresponding entry in hooks.h. Future contributors shouldn't have to divine the macro system just to add a new hook.
+> Just for my understanding, when you said "the ones a h/w IRQ is routed
+> to", you are talking about the domain, right? The sentence confuses me,
+> as it could also be interpreted as the h/w IRQ being routed to the h/w
+> sources of a domain, which is nonsense.
 
-It is being dropped here. Are you suggesting you'd like to see it
-dropped independent of the rest of this change? If so, I'm afraid I
-don't agree. There is a fair risk if this isn't properly followed
-(in the current way things work).
+Both, in a way: route_irq_to_guest(d, virq, irq) passes the physical IRQ
+through to the domain and connects it to source virq of the domain's
+vAPLIC, with virq == irq. A source of the domain (a vIRQ) and the
+physical IRQ are thus different things which happen to share a number,
+and a source may also have no physical IRQ at all (a virtual source,
+whose line an emulator in Xen drives).
 
->> --- a/xen/xsm/dummy.c
->> +++ b/xen/xsm/dummy.c
->> @@ -28,29 +28,35 @@ static const struct xsm_ops __initconst_
->>     void __init xsm_fixup_ops(struct xsm_ops *ops)
->>   {
->> +    const struct xsm_ops *dops = &dummy_ops;
+I'll reword it to make that explicit:
+
+   Only the h/w (passed-through) sources of a domain are emulated: those a
+   physical IRQ passed through to the domain is connected to (see
+   vintc->hw_irqs). As a vIRQ has the number of its physical IRQ, the
+   accesses to their registers are passed through to the registers of the
+   same sources in the physical APLIC.
+
+Is it clear now?
+
+> 
+>> [ ... 7 lines skipped ... ]
+>>   - target registers are shadowed per source, so that a guest reads back
+>>     what it wrote, or zero while the source is inactive, as target[i] is
+>>     then read-only zero. Of a value written, only Hart Index and EIID are
+>>     kept: Guest Index is read-only zero, as a guest's harts don't
+>>     implement the H extension, and bit 11 is reserved. The h/w register
+>>     instead gets the hart index and guest interrupt file of the pCPU the
+>>     target vCPU's interrupt file lives on, as the APLIC uses these fields
+>>     directly to compute the MSI address. As long as the target vCPU has
+>>     no h/w guest interrupt file, only the shadow copy is updated;
+> This is stale now we use EEID 0: with no h/w guest interrupt file, the h/w
+> target[] is written too, with the dummy target. The rewrite of target[]
+> when a write to sourcecfg[] activates a source would be worth mentioning
+> as well.
+
+You're right it is stale now. I will reword in the following way:
+
+    directly to compute the MSI address. As long as the target vCPU has
+    no h/w guest interrupt file, the h/w register gets a dummy target
+    with EIID 0, which the IMSIC ignores, rather than keeping a value
+    which may name an interrupt file the guest doesn't own. For the same
+    reason, a write to sourcecfg[] which activates a source rewrites the
+    h/w target[], as activating a source leaves it UNSPECIFIED;
+
+
+
+>> [ ... 254 lines skipped ... ]
+>> +uint32_t aplic_hw_read_reg(unsigned int offset)
+>> +{
+>> +    unsigned long flags;
+>> +    uint32_t val;
 >> +
->>       /*
->> -     * We make some simplifying assumptions about struct xsm_ops; that it is
->> -     * made exclusively of function pointers to non-init text.
->> -     *
->> -     * This allows us to walk over struct xsm_ops as if it were an array of
->> -     * unsigned longs.
->> +     * To limit the size of generated code (by avoiding the compiler using
->> +     * dummy_ops directly for every access), hide the relationship between
->> +     * dops and dummy_ops.
->>        */
->> -    unsigned long *dst = _p(ops);
->> -    const unsigned long *src = _p(&dummy_ops);
->> +    asm ( "" : "+r" (dops) );
->>   -    for ( ; dst < (unsigned long *)(ops + 1); src++, dst++ )
->> -    {
->> -        /*
->> -         * If you encounter this BUG(), then you've most likely added a new
->> -         * XSM hook but failed to provide the default implementation in
->> -         * dummy_ops.
->> -         *
->> -         * If not, then perhaps a function pointer to an init function, or
->> -         * something which isn't a function pointer at all.
->> -         */
->> -        BUG_ON(!is_kernel_text(*src));
->> +    /*
->> +     * If you encounter the BUG() below, then you've most likely added a
->> +     * new XSM hook but failed to provide the default implementation in
->> +     * dummy_ops.
->> +     *
->> +     * If not, then perhaps a function pointer to an init function, or
->> +     * (less likely) something which isn't a function pointer at all.
->> +     */
->> +#define XSM_HOOK0(rtype, name)                    \
->> +    do {                                          \
->> +        typeof(xsm_ ## name) *dummy = dops->name; \
->> +        BUG_ON(!is_kernel_text(dummy));           \
+>> +    ASSERT((offset < aplic.size) && IS_ALIGNED(offset, sizeof(uint32_t)));
 > 
-> I don't recall if it was mentioned before, was there any consideration that when this is hit, it will report ./include/xsm/hooks.h and not xsm/dummy.c?
+> Nit(style): as I assume we will go to v6 on this one (based on the
+> review findings), I would drop the parentheses around
+> offset < aplic.size, as suggested in previous revisions, here and in
+> aplic_hw_write_reg(). Not a blocker though.
+> 
 
-I don't think this was mentioned, first and foremost because I don't think
-I had any comments on the patch at all. But yes, that's a natural
-consequence from how macros work, and I can't see a neat way of having
-xsm_dummy.c reported instead. In fact, that might be unhelpful, as then ...
+Ack.
 
->> +        if ( !ops->name )                         \
->> +            ops->name = dummy;                    \
->> +    } while ( false );
->> +#define XSM_HOOK1(rtype, name, ...) XSM_HOOK0(rtype, name)
->> +#define XSM_HOOK2(rtype, name, ...) XSM_HOOK0(rtype, name)
->> +#define XSM_HOOK3(rtype, name, ...) XSM_HOOK0(rtype, name)
->> +#define XSM_HOOK4(rtype, name, ...) XSM_HOOK0(rtype, name)
->> +#define XSM_HOOK5(rtype, name, ...) XSM_HOOK0(rtype, name)
->>   -        if ( !*dst )
->> -            *dst = *src;
->> -    }
->> +#include <xsm/hooks.h>
-... it would be uniformly this line appearing in the log, leaving unclear
-which of the hooks triggered the issue. I think context is going to be
-sufficiently clear (in the presented form) from the address being reported
-as inside xsm_fixup_ops().
+>> [ ... 282 lines skipped ... ]
+>> +static void vaplic_hw_target_write(const struct domain *d, unsigned int irqn,
+>> +                                   uint32_t target)
+>> +{
+>> +    const struct vcpu *v = domain_vcpu(d, MASK_EXTR(target,
+>> +                                                    APLIC_TARGET_HART_IDX));
+>> +    unsigned int offset = offsetof(struct aplic_regs, target[irqn - 1]);
+>> +    struct vimsic_state *vimsic_state;
+>> +
+>> +    ASSERT(spin_is_locked(&to_vaplic(d)->regs.sources[irqn].lock));
+>> +
+>> +    if ( !v )
+>> +    {
+>> +        aplic_hw_write_reg(offset, aplic_msi_target_none());
+>> +
+>> +        return;
+>> +    }
+>> +
+>> +    vimsic_state = v->arch.vimsic_state;
+>> +
+>> +    /* IRQs are already off under the caller's lock of the source. */
+>> +    ASSERT(!local_irq_is_enabled());
+> 
+> I'm not sure I understand what this ASSERT() is trying to do: as you
+> said, IRQs are already off under the lock of the source, and you already
+> tested that above.
+> 
 
-Jan
+The ASSERT() above checks only that the lock of the source is held, not
+that IRQs are off: spin_lock() would leave them on, and spin_is_locked()
+doesn't even tell that this CPU is the holder.
+
+     /* IRQs are already off under the caller's lock of the source. */
+     ASSERT(!local_irq_is_enabled());
+     read_lock(&vimsic_state->vsfile_lock);
+
+read_lock() rather than read_lock_irqsave() is fine here only because
+IRQs are off: vsfile_lock is taken with IRQs off elsewhere (e.g.
+imsic_ctxt_switch_{from,to}()), and a lock has to be taken either always
+with IRQs off or always with them on. The comment says why they are off
+here, and the ASSERT() checks it, so that a caller taking the lock of 
+the source without disabling IRQs gets caught.
+
+So this ASSERT() is only needed to catch the case if this statement will 
+be changed. I am okay to drop it generally as this function is static 
+and is called from the place which guarantees IRQs are off.
+
+I will drop ASSERT() and keep only the comment.
+
+Are you okay with that?
+
+>> [ ... 18 lines skipped ... ]
+>> +static void vaplic_target_write(const struct domain *d, unsigned int irqn,
+> 
+> Nit: same remark as on intc_route_irq_to_guest() in patch 3: d isn't
+> logically const here, as src->target is changed. AGENTS.md now spells
+> this rule out: "State reached through the object's pointer members is
+> part of the object: a function that takes a `struct foo *f` and changes
+> only what `f->bar` points to still modifies `f`, so the parameter must
+> not be `const`". It is also the reason you gave on v4 for keeping vaplic
+> non-const.
+> 
+> Same for vaplic_hw_sourcecfg_write(), and for the write helpers added by
+> later patches.
+
+Lets drop const then.
+
+> 
+>> [ ... 72 lines skipped ... ]
+>> +/* Number of setie[] words covering the sources of @d. */
+> 
+> Nit: number of {set,clr}i{p,e} words.
+
+Acked.
+
+> 
+>> [ ... 116 lines skipped ... ]
+>> +static bool vaplic_emulate_store(const struct vcpu *curr, paddr_t addr,
+>> +                                 uint32_t value)
+> 
+> Both vaplic_emulate_store() and vaplic_emulate_load() now return true on
+> every path as every access they handle is either emulated or
+> ignored as the AIA spec requires. Therefore, the "if ( !... ) return IO_ABORT;"
+> in their callers is dead code. Should they become void (and
+> vaplic_emulate_load() return the value read instead of taking "out")?
+
+Based on the code now I agree with you. Lets make it void until the code 
+will require something else.
+
+> 
+>> [ ... 113 lines skipped ... ]
+>> +    /*
+>> +     * What is left is passed through to the h/w, which can affect only the
+>> +     * h/w sources of currd:
+>> +     *  - setip, clrip, setie and clrie are write-1-to-set/clear, and the
+>> +     *    value was masked with currd's h/w sources above, so the bits of
+>> +     *    the other sources are written as 0, which leaves them untouched;
+>> +     *  - {set,clr}i{p,e}num, setipnum_le and sourcecfg[] name one source,
+> 
+> sourcecfg[] doesn't get here: that case returns after
+> vaplic_hw_sourcecfg_write().
+> 
+
+Right, it's a leftover from v4, where the sourcecfg[] case fell through
+to this write. I'll drop sourcecfg[] from the list.
+
+Thanks for the review!
+
+~ Oleksii
+
 
