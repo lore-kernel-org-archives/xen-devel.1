@@ -2,46 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC35606A31F
-	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 14:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2EA7606A686
+	for <xen-devel@archiver.kernel.org>; Wed, 30 Dec 2026 14:46:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wmtpg5zg
-Received: from list by lists.xenproject.org with outflank-mailman.1552670.1724178 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=XffrtvmZ
+Received: from list by lists.xenproject.org with outflank-mailman.1552674.1724186 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiuoK-00054d-67; Wed, 30 Dec 2026 14:37:52 +0000
+	id 1xiuvs-0006qb-SM; Wed, 30 Dec 2026 14:45:40 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1552670.1724178; Wed, 30 Dec 2026 14:37:52 +0000
+Received: by outflank-mailman (output) from mailman id 1552674.1724186; Wed, 30 Dec 2026 14:45:40 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xiuoK-00054W-3L; Wed, 30 Dec 2026 14:37:52 +0000
-Received: by outflank-mailman (input) for mailman id 1552670;
- Wed, 30 Dec 2026 14:37:50 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
- by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <oleksii.kurochko@gmail.com>) id 1xiuoI-00052R-2P
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 14:37:50 +0000
+	id 1xiuvs-0006qU-Pm; Wed, 30 Dec 2026 14:45:40 +0000
+Received: by outflank-mailman (input) for mailman id 1552674;
+ Wed, 30 Dec 2026 14:45:38 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
+ by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2c769db750008dff@swg.vates.tech>)
+ id 1xiuvq-0006qO-Go
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 14:45:38 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xiuoH-00Ch3r-FZ
- for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 15:37:49 +0100
-Received: from [10.42.69.9] (helo=localhost)
- by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b35173a-e002-0a2a0a5209dd-0a2a45098b82-16
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 15:37:49 +0100
-Received: from [209.85.128.42] (helo=mail-wm1-f42.google.com)
- by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <oleksii.kurochko@gmail.com>)
- id 6b35173d-be1a-0a2a45090019-d155802abca7-3
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 15:37:49 +0100
-Received: by mail-wm1-f42.google.com with SMTP id
- 5b1f17b1804b1-4bdbc3dd062so50545605e9.0
- for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 06:37:49 -0800 (PST)
-Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
- [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f6307sm931331685e9.13.2026.12.30.06.37.48
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 30 Dec 2026 06:37:48 -0800 (PST)
+ id 1xiuvo-00CoS7-MM
+ for xen-devel@lists.xenproject.org; Wed, 30 Dec 2026 15:45:36 +0100
+Received: from [10.42.69.11] (helo=localhost)
+ by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2c769db750008dff@swg.vates.tech>)
+ id 6b351902-02d0-0a2a0a5309dd-0a2a450badf8-24
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 15:45:36 +0100
+Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
+ by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2c769db750008dff@swg.vates.tech>)
+ id 6b351910-c87a-0a2a450b0019-b9ff1c128801-3
+ for <xen-devel@lists.xenproject.org>; Wed, 30 Dec 2026 15:45:36 +0100
+Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
+ by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a2c769db750008dff.007 for <xen-devel@lists.xenproject.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Wed, 30 Dec 2026 14:45:33 +0000
+Received: from [192.168.1.37] (lfbn-lyo-1-344-32.w2-7.abo.wanadoo.fr
+ [2.7.177.32]) (Authenticated sender: baptiste.le-duc)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 6CC2692003E;
+ Wed, 30 Dec 2026 14:45:32 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,55 +53,33 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798641469; x=1799246269; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Zpt2C+p9pkBx6RZQSxj8HGyAShOcg8OOASzGYvsr7L4=;
-        b=Wmtpg5zgE0HY1OAAxt920r14J+tK57PSCQky/zez4nV7blR+FWg1zLkI5A9NFJV4z8
-         5Lsx537Mj3/8lbyQoh6jZ/irxcPZ3sRxwDWrUDPYwmLUOyadH2OT0ORlHYugNfk09d8s
-         uksdOGSbiC5Enlqa+H8ot8nF8f9DlkAd1KMCl8T9QvkpvA0ohNjREU6sNdWK+HwuuOxt
-         M1DgSKMsC+phbFFyZR87eqNp3HD9qhMQ260/nHFDPccBJzBQX5NM3LoWMNn0w7C/EStt
-         RCLoJsToxrzZ9AG/UyS9uihUzO+ukh8iT1q2Jja0h2pgh0hBGhcCAHaVoLql9paobsq8
-         VuSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798641469; x=1799246269;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zpt2C+p9pkBx6RZQSxj8HGyAShOcg8OOASzGYvsr7L4=;
-        b=tQag7GvuGXrxaTKWnUXSJF9FuXOdm2NGMFKRwXTQZ6pcv+xbSlwyIFJYL3GNeD5oNJ
-         EGWFnyJrY5HAaXcaS/+9yOKiVMXDDC2KMmQq8ZCssph22uqp7D1NcF6P3nCIW7PU49d9
-         mgDFeU0kAi5HZbg+b9XnOXXMiGpJ+IOjUL4S8OEbCCyJbZJEyzl9btGwsE36FGzOjdqs
-         ONhA9RNQp6XSMei4+krFWpEAOx76VXIFT2NnAhB0e8iRqyvE659k2AEAtSsMJM/+8rf9
-         A3Q0d9SoVFdrZTFK8vRppmufUMEOW2UCrpz67MXy7uDmvfNMFmGU9XZvq1Nfzn/dIrYu
-         aTyQ==
-X-Gm-Message-State: AB4q+uGTPBRP4WPIAFx0qAXNBIQokUt9O5rwhUxL/BmLcALZhpgMXtBY
-	uWNW/DMw9h1f6ezmie86SJpmGG4Xd+vRrACoNYvM5sqwPccXnrY/ku/G
-X-Gm-Gg: AZFdTZfrgSwnI+UMpT4nHcYvLVk3BRQcT2JNvGrm4Nh/LeTfFEu5lbrOYwXMfi5CPIK
-	ZaA80TEWgAQAIMP+b5YIhjkdQ8Pmb2OnuQWxIdSGSfSgBIaBENieOntfAsHPUpmayKplIZ1vUjb
-	8X7DZ/YbOOIRRYrzdoHa+5ZYkXC4OtrIgsjrHZ0jOM5Cdrfgj5VkBC6KRZ1FdeKWp5W5wwYA057
-	we22UGvLTekEKH4UvnpEeb7NM2ASDesQ0HPbhMeLsVBkVcvOT7ioVXaPyrsfO5L+wwIBPpng4NB
-	Zm5h0kNDmdnRFw46XIGtqzUbNLlFwMLPtw1Ablv1UHTsHUqb7OBWuv14oy2kriNMCQzgYpk1oBq
-	YIAGc/TIREJvhFRC1ThBOryZFsU+053YFZWsZ8iaVzeDLtmls5B/7PrCRTArhQHLnG7dkUYdhOo
-	cy2sopffnGtktvmb0gMn/Uf+8WmSseRRw+NUFjvzyKfBHzMIws1+ekuG17sqGK3PlvlVZjPKag3
-	Bg/5wKAHAEr7hcX+e6L4zv2t7Ml56hgy/c4mArFlZWUSGU+ZMKCZtH86vjso+BVDboXUo/CN0aa
-	xO3/58L7LpWMV53gVovK0uoD46Ezz3DXOfiFAc04txEpUTooS27BvYmSJYIsRbgmkKWAK0+co4g
-	mUNqOWUbrKvnw89nv4YH9DYM=
-X-Received: by 2002:a05:600c:4e89:b0:4bd:b7cf:b1cb with SMTP id 5b1f17b1804b1-4bdcf8cc990mr440243595e9.20.1798641468885;
-        Wed, 30 Dec 2026 06:37:48 -0800 (PST)
-Message-ID: <cc6dfccc-6192-4047-b740-e820ac79c5b5@gmail.com>
-Date: Wed, 30 Dec 2026 15:37:47 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
+ q=dns/txt; s=selector1; bh=xPtiphw8RQIYxJTTlS40tnNWCEmoUU4ZYbZ5Kb5TFZg=;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
+ b=XffrtvmZ4QseppvlYd+ltT97Cnv4WlfFekPd86anSNVTz2l8FFFrKFTAk9jg0tkXqmjpM1nCu
+ GIjsoCEpaNbGylKSMjHlYXyUcbzqrjKjjV5WMSKAyQhTMNizNwvkrJ4IugfruuxPEfEPbpUpD2K
+ Dur2p6p76mbji8kYEzzOta7d0pXf/XHmGUxY9LlT0vx3bAK1UyfadrJO5m8WDONP8xq/GpL57/8
+ Icl2xarUGTcpW2AatCwj3Zgnv5Nq2x7it94oCwe88DzrGy19bgHgeHf/KQzE4g0iEGwRh+20GDF
+ UYGWv00aErKpOVd1Ijb/K49b2YCOfYISzlqrusXExkew==
+X-Zone-Loop: 8a2b7f66a4f36174a38b32b2b95cfa86cd6ecdd8d2b2
+x-campaign-type: default
+x-transaction-id: 271ad945-c04d-4b61-a807-30f1e85a2ae1
+x-swg-uid: 01-ad1f1529-11b7-4315-a14a-a0636242f874
+X-Mailer: Sweego
+Message-ID:
+ <1798641933.8631fc262581453bbf619ec5b2062170.1a2c769db750008dff@vates.tech>
+x-swg-bid: 1798641933.8631fc262581453bbf619ec5b2062170.1a2c769db750008dff
+Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
+x-campaign-id: default
+x-client-id: 8631fc262581453bbf619ec5b2062170
+Date: Wed, 30 Dec 2026 15:45:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 04/39] xen/riscv: implement virtual APLIC MMIO
- emulation
-To: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v2 0/2] xen/riscv: fix IMSIC identity counts taken from
+ the DT
+To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
 Cc: xen-devel@lists.xenproject.org,
  Alistair Francis <alistair.francis@wdc.com>,
  Connor Davis <connojdavis@gmail.com>,
@@ -106,117 +87,231 @@ Cc: xen-devel@lists.xenproject.org,
  Anthony PERARD <anthony.perard@vates.tech>,
  Michal Orzel <michal.orzel@amd.com>, Jan Beulich <jan@xenproject.org>,
  Julien Grall <julien@xen.org>, =?UTF-8?Q?Roger_Pau_Monn=C3=A9?=
- <roger.pau@amd.com>, Stefano Stabellini <sstabellini@kernel.org>,
- Romain Caritey <Romain.Caritey@microchip.com>
-References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
- <bac944d6ad9a6d545b6f01f64c8238e5381691e5.1798106449.git.oleksii.kurochko@gmail.com>
- <1798558415.8631fc262581453bbf619ec5b2062170.1a2c26f7851000ce5a@vates.tech>
- <7b5e25e1-02f9-41a2-886d-74e6b67a2170@gmail.com>
- <1798641256.8631fc262581453bbf619ec5b2062170.1a2c75f89210008dff@vates.tech>
+ <roger.pau@amd.com>, Stefano Stabellini <sstabellini@kernel.org>
+References: <cover.1798539673.git.oleksii.kurochko@gmail.com>
+ <1798633127.8631fc262581453bbf619ec5b2062170.1a2c6e37ecb0008dff@vates.tech>
+ <ebe812b8-0288-4829-a646-7143e205226c@gmail.com>
+From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
 Content-Language: en-US
-From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-In-Reply-To: <1798641256.8631fc262581453bbf619ec5b2062170.1a2c75f89210008dff@vates.tech>
+Autocrypt: addr=baptiste.le-duc@vates.tech; keydata=
+ xsBNBGoPSX8BCADSuTikqW3FD4mscQugY1thRaKlIhcJ2G9YCWYXAlp+xosvTlzfIftOZZim
+ 750MLvyKtLPkQzB6TZtFZBiexSraaF/MdDKRTT5DcVa3r7ZnHgqMclWlPa4ioysS4yFcJanL
+ cyNOT7HUFvIdirMMqiViedfYtS0GORPBBPVISD6ClMz3ecHIxqllfq9CHYQn4amKEfHmh6tm
+ Rufo4Gjl6x8cUFZZlRQf+aCmUzdSPA0P5u3sueYH1uEz4w/jbD53MlKqzCvxUeOsfS2swTQA
+ 6mS9jIgOjNadpUTOzKfDHMgFirtG+HFpm45Nwp6KQizxgDVOfTnOfVHm5Gwqm3ETl9y5ABEB
+ AAHNPEJhcHRpc3RlIExlIER1YyAoVmF0ZXMgWXViaWtleSkgPGJhcHRpc3RlLmxlLWR1Y0B2
+ YXRlcy50ZWNoPsLAjgQTAQoAOBYhBGiSJ6HgW88MgT/gfu2Cu2XL9M6QBQJqD0l/AhsDBQsJ
+ CAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEO2Cu2XL9M6QuMcH/ihiy/Nrxp919AmY0ENnc0NK
+ r/2LDvW/hrX4FfbpxAmrGmQ7MU1aQTk0JDbfcsG8OYH6wO5sqnXb1gz50YrEdpfVSbHz5YTZ
+ EhDIxE4g7NrvJZh3Qc0m0CAyjYTNHen7J6olVaCMjrOH7uRHUYZ7Pl3am9mZosfLmez/aWJO
+ a6ihQxBXHI75brlk1teIURkep2kP7P0Flmfl4cA//saREoTF7GXCtjOSQk/xg8PP0Sswqp5G
+ TdJptn3FQn6lAzfz0eFSYqkaoX2c2k1MDa7o+UX9cfGPL8ybMKnYkasLxck6eOWGJWf+YTrm
+ ga/r0kBaftmqNDgt5nI2jNTDwZcT9g3OwE0Eag9JfwEIAM6IWbuBSvz+erv27oGDDpo8M6Fp
+ dGUvft7v+WceHUfxiXpYFx9qgIU6XGy6y+3lJMAvNcltS8DuhioqMlfKRSYGKZlpliY65dNP
+ 557IuM4ctVJ+I9CVclvv9eahARQKgF5auLJAAlvGSmU+ufNvlwTUmLIRcrPviTmB6X5jJYc+
+ fiNeyI0HcsgcN21C0r62tUCypuZ+vgEJXw2bx1V8mVGZKxdGJPh58QF6kRK+xmd4kEComLGV
+ BeM6BcVOtEjDcGNC0tLhXb0p9g1Ys55iA8sd6s4WacyolW2J6rwmcOkjiWexWw1caYgIWAV1
+ 004M3gwUaOz0dGq2i7HQ0AiVfVkAEQEAAcLAdgQYAQoAIBYhBGiSJ6HgW88MgT/gfu2Cu2XL
+ 9M6QBQJqD0l/AhsMAAoJEO2Cu2XL9M6QovYH/RjstyL5o/V5K74ylBtz0j5t3pLX5JKbwApi
+ 656rGgDdqElImyvvZppNMl/mgHNzvxmfFAhJXnSX9f1fqVEQKOGEhLUastnl/ssBiE5x7btM
+ V0GAffxXbXJZbVv4b/DI+gVrOPc2YXlVwruapvTZNtD3hqPrkjrmq5WTtGR2loIVSe62hmh0
+ BGD2Fy79b/hYWyBqhayPBEjwGW75u4/yn+Yqy1PgG3hIcvg7GSuT3akhHZSB2Mbguzcoyf9Q
+ DJl6t33JxPRkkNrEdkPPmRlQCTSiUkVjKqMDF3jlINWsJ5t4jKFsNF91ksdw7aQgiX+tQIpE
+ ugMC1NuNi5dDGip66bw=
+In-Reply-To: <ebe812b8-0288-4829-a646-7143e205226c@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-purgate-ID: tlsNG-bad1c0/1798641469-FC817034-BAD6B1E7/0/0
+X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
+X-Bm-Transport-Timestamp: 1798641932648
+X-purgate-ID: tlsNG-42698a/1798641936-66D0C64D-6F9AFF72/0/0
 X-purgate-type: clean
-X-purgate-size: 3697
-X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-purgate-size: 6758
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+On 12/30/26 3:32 PM, Oleksii Kurochko wrote:>
+ >
+ > On 12/30/26 1:18 PM, Baptiste Le Duc wrote:
+ >> Hi Oleksii,
+ >>
+ >> Thanks for the series!
+ >>
+ >> I'm okay with the fixes, but patch 2 rewrites the check that patch 1 has
+ >> just introduced. I think it would read better the other way around:
+ >
+ > And with such order it is introduced part which is just immediately
+ > removed in the next the patch 2. So more or less the same.
 
-On 12/30/26 3:34 PM, Baptiste Le Duc wrote:
-> On 2026-12-30 11:33 +0100, Oleksii Kurochko wrote:
->> [ ... 6 lines skipped ... ]
->>> Just for my understanding, when you said "the ones a h/w IRQ is routed
->>> to", you are talking about the domain, right? The sentence confuses me,
->>> as it could also be interpreted as the h/w IRQ being routed to the h/w
->>> sources of a domain, which is nonsense.
->>
->> Both, in a way: route_irq_to_guest(d, virq, irq) passes the physical IRQ
->> through to the domain and connects it to source virq of the domain's
->> vAPLIC, with virq == irq. A source of the domain (a vIRQ) and the
->> physical IRQ are thus different things which happen to share a number,
->> and a source may also have no physical IRQ at all (a virtual source,
->> whose line an emulator in Xen drives).
->>
->> I'll reword it to make that explicit:
->>
->>     Only the h/w (passed-through) sources of a domain are emulated: those a
->>     physical IRQ passed through to the domain is connected to (see
->>     vintc->hw_irqs). As a vIRQ has the number of its physical IRQ, the
->>     accesses to their registers are passed through to the registers of the
->>     same sources in the physical APLIC.
->>
->> Is it clear now?
-> Yes it is! IIUC, it would mean that a virtual source could doesn't have
-> physical IRQ number at all (which seem logic though). Is my
-> architectural understanding correct ?
-> 
->               h/w source
-> 
->    HW         device
->                 |
->                 v
->               physical APLIC         (no physical IRQ)
->                 |
->    -------------|---------------------------------------
->                 | pIRQ n             virtual source
->                 |
->    Xen          v                    emulator in Xen
->               route_irq_to_guest()     |
->                 |                      |
->                 v                      v
->               vAPLIC source n        vAPLIC source m
->                 |                      |
->    -------------|----------------------|----------------
->                 | vIRQ n (== pIRQ n)   | vIRQ m
->    Guest        v                      v
->               driver                 driver
-> 
+No it isn't. In the first patch I just moved the part that parse
+num-guest-ids below nr-ids to have nr-ids stuff groups so it is why you 
+thought I introduced something new. However, I agree this move could be 
+dropped and done in patch 2 like that :
 
-Yes.
+ From 9e5f5534e3274c46a46436af875281a4de3a926c Mon Sep 17 00:00:00 2001
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Date: Wed, 30 Dec 2026 11:44:34 +0100
+Subject: [PATCH 1/2] xen/riscv: check that riscv,num-ids is 64 * n - 1
 
->> [ ... 71 lines skipped ... ]
->> The ASSERT() above checks only that the lock of the source is held, not
->> that IRQs are off: spin_lock() would leave them on, and spin_is_locked()
->> doesn't even tell that this CPU is the holder.
->>
->>       /* IRQs are already off under the caller's lock of the source. */
->>       ASSERT(!local_irq_is_enabled());
->>       read_lock(&vimsic_state->vsfile_lock);
->>
->> read_lock() rather than read_lock_irqsave() is fine here only because
->> IRQs are off: vsfile_lock is taken with IRQs off elsewhere (e.g.
->> imsic_ctxt_switch_{from,to}()), and a lock has to be taken either always
->> with IRQs off or always with them on. The comment says why they are off
->> here, and the ASSERT() checks it, so that a caller taking the lock of
->> the source without disabling IRQs gets caught.
->>
->> So this ASSERT() is only needed to catch the case if this statement will
->> be changed. I am okay to drop it generally as this function is static
->> and is called from the place which guarantees IRQs are off.
->>
->> I will drop ASSERT() and keep only the comment.
->>
->> Are you okay with that?
->>
-> Ah I see, I was mixing up the two locks. I'd be okay to keep the
-> ASSERT() as it makes the precondition more clear but maybe name the lock
-> explicitly in it, e.g.:
-> 
-> /* IRQs are already off: callers use spin_lock_irqsave() on the source. */
-> 
+According to the AIA spec, the number of identities an interrupt file
+implements is one less than a multiple of 64, from 63 to 2047. Only the
+range of riscv,num-ids is checked though, so a host IMSIC node with e.g.
+100 there is accepted, although no such interrupt file can exist.
 
-I will update then.
+Introduce imsic_nr_ids_valid(), which checks both the range and the form of
+the number, and use it to reject such a node.
 
-Thanks.
+Fixes: c9bd8b322ecb ("xen/riscv: imsic_init() implementation")
+Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+[Baptiste: leave the riscv,num-guest-ids check to a separate patch]
+Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+---
+  xen/arch/riscv/imsic.c | 13 +++++++++++--
+  1 file changed, 11 insertions(+), 2 deletions(-)
 
-~ Oleksii
+diff --git a/xen/arch/riscv/imsic.c b/xen/arch/riscv/imsic.c
+index 6cac912858..688c54d295 100644
+--- a/xen/arch/riscv/imsic.c
++++ b/xen/arch/riscv/imsic.c
+@@ -204,6 +204,16 @@ static int __init imsic_get_parent_hartid(const 
+struct dt_device_node *node,
+      return res;
+  }
+
++/*
++ * According to the AIA spec, the number of identities an interrupt file
++ * implements is one less than a multiple of 64, from 63 to 2047.
++ */
++static bool __init imsic_nr_ids_valid(unsigned int nr_ids)
++{
++    return (nr_ids >= IMSIC_MIN_ID) && (nr_ids <= IMSIC_MAX_ID) &&
++           !((nr_ids + 1) % 64);
++}
++
+  /*
+   * Parses IMSIC DT node.
+   *
+@@ -337,8 +347,7 @@ static int __init imsic_parse_node(const struct 
+dt_device_node *node,
+      else
+          guest_num_msis = GUEST_IMSIC_MAX_MSIS;
+
+-    if ( (imsic_cfg.nr_ids < IMSIC_MIN_ID) ||
+-         (imsic_cfg.nr_ids > IMSIC_MAX_ID) )
++    if ( !imsic_nr_ids_valid(imsic_cfg.nr_ids) )
+      {
+          printk(XENLOG_ERR "%s: invalid number of interrupt identities\n",
+                 node->name);
+-- 
+2.56.1
+
+
+ From c013cb9a85fb48c7e0db47ea1e64e6a957cb2617 Mon Sep 17 00:00:00 2001
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Date: Wed, 30 Dec 2026 11:46:26 +0100
+Subject: [PATCH 2/2] xen/riscv: fix the number of IMSIC identities 
+reported to
+  guests
+
+A guest is told how many identities its interrupt file implements based on
+riscv,num-guest-ids of the host's IMSIC node, which goes wrong in these
+cases:
+
+- The property is absent. The guest is then told GUEST_IMSIC_MAX_MSIS,
+while according to the DT binding the guest interrupt files implement as
+many identities as riscv,num-ids says, which may be fewer. An identity
+the file doesn't implement is ignored when an MSI is written to it, so
+the guest would never receive the interrupts it uses such an identity
+for.
+
+- The property is invalid, i.e. not one less than a multiple of 64, or out
+of the range from 63 to 2047. It is only limited from above, by
+GUEST_IMSIC_MAX_MSIS, so the guest may get a node which violates the
+binding, and may refuse to use its IMSIC, while Xen reports nothing.
+
+Take the number from riscv,num-ids in the former case. Reject the host's
+node in the latter one, using imsic_nr_ids_valid() as is already done for
+riscv,num-ids.
+
+Keep limiting the number to GUEST_IMSIC_MAX_MSIS, even though any valid
+number could be reported as is: a guest keeps using the number it was given
+at boot, so reporting all the identities the host implements would prevent
+migrating the guest to a host implementing fewer of them. Say so in the
+comment, which only mentioned QEMU.
+
+Fixes: 3559e1258532 ("xen/riscv: generate IMSIC DT node for guest domains")
+Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+[Baptiste: validate riscv,num-guest-ids with imsic_nr_ids_valid(), explain
+why GUEST_IMSIC_MAX_MSIS is needed]
+Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
+---
+  xen/arch/riscv/imsic.c | 27 ++++++++++++++++++++-------
+  1 file changed, 20 insertions(+), 7 deletions(-)
+
+diff --git a/xen/arch/riscv/imsic.c b/xen/arch/riscv/imsic.c
+index 688c54d295..ed6b314d74 100644
+--- a/xen/arch/riscv/imsic.c
++++ b/xen/arch/riscv/imsic.c
+@@ -58,8 +58,9 @@ static unsigned int __ro_after_init guest_num_msis;
+  #define GUEST_IMSIC_COMPATIBLE "riscv,imsics"
+
+  /*
+- * Value is inspired by what QEMU is using for riscv,num-ids property 
+for IMSIC
+- * node.
++ * Upper limit on the number of identities reported to a guest. Hosts may
++ * implement more, but a guest using them couldn't be migrated to a 
+host which
++ * doesn't. The value is the one QEMU uses for riscv,num-ids.
+   */
+  #define GUEST_IMSIC_MAX_MSIS 255U
+
+@@ -342,11 +343,6 @@ static int __init imsic_parse_node(const struct 
+dt_device_node *node,
+          return -ENOENT;
+      }
+
+-    if ( dt_property_read_u32(node, "riscv,num-guest-ids", &tmp) )
+-        guest_num_msis = min(GUEST_IMSIC_MAX_MSIS, tmp);
+-    else
+-        guest_num_msis = GUEST_IMSIC_MAX_MSIS;
+-
+      if ( !imsic_nr_ids_valid(imsic_cfg.nr_ids) )
+      {
+          printk(XENLOG_ERR "%s: invalid number of interrupt identities\n",
+@@ -354,6 +350,23 @@ static int __init imsic_parse_node(const struct 
+dt_device_node *node,
+          return -ENOENT;
+      }
+
++    /*
++     * A guest interrupt file implements as many identities as
++     * riscv,num-guest-ids says, or as many as the S-file does if it is
++     * absent.
++     */
++    if ( !dt_property_read_u32(node, "riscv,num-guest-ids", &tmp) )
++        tmp = imsic_cfg.nr_ids;
++
++    if ( !imsic_nr_ids_valid(tmp) )
++    {
++        printk(XENLOG_ERR "%s: invalid number of guest interrupt 
+identities\n",
++               node->name);
++        return -ENOENT;
++    }
++
++    guest_num_msis = min(GUEST_IMSIC_MAX_MSIS, tmp);
++
+      /* Compute base address */
+      *nr_mmios = 0;
+      rc = dt_device_get_address(node, *nr_mmios, &base_addr, NULL);
+-- 
+2.56.1
+
+What do you think?
 
