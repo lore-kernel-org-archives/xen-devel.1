@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C807606A31F
-	for <xen-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D43B606A68C
+	for <xen-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=CXtTdYHB
-Received: from list by lists.xenproject.org with outflank-mailman.1553027.1724528 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=Ousr+oeh
+Received: from list by lists.xenproject.org with outflank-mailman.1553050.1724618 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xj5Ry-0003EK-5n; Thu, 31 Dec 2026 01:59:30 +0000
+	id 1xj5SF-0006Ij-Ny; Thu, 31 Dec 2026 01:59:47 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1553027.1724528; Thu, 31 Dec 2026 01:59:30 +0000
+Received: by outflank-mailman (output) from mailman id 1553050.1724618; Thu, 31 Dec 2026 01:59:47 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xj5Rx-0003Dp-UO; Thu, 31 Dec 2026 01:59:29 +0000
-Received: by outflank-mailman (input) for mailman id 1553027;
- Thu, 31 Dec 2026 01:59:28 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xj5SF-0006I4-Fi; Thu, 31 Dec 2026 01:59:47 +0000
+Received: by outflank-mailman (input) for mailman id 1553050;
+ Thu, 31 Dec 2026 01:59:45 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jamin_lin@aspeedtech.com>) id 1xj5Rw-0002ii-BG
- for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 01:59:28 +0000
+ (envelope-from <jamin_lin@aspeedtech.com>) id 1xj5SD-0005mS-9t
+ for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 01:59:45 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xj5Rv-008Umi-O3
- for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 02:59:27 +0100
-Received: from [10.42.69.3] (helo=localhost)
+ id 1xj5SC-004XJf-Mm
+ for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 02:59:44 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jamin_lin@aspeedtech.com>)
- id 6b35b6e3-8faa-0a2a0a5109dd-0a2a4503863a-18
- for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 02:59:27 +0100
-Received: from [40.107.75.76]
- (helo=OS8PR02CU002.outbound.protection.outlook.com)
- by tlsNG-33051d.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b35b6ae-02d0-0a2a0a5309dd-0a2a4506ca32-34
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 02:59:44 +0100
+Received: from [52.101.126.94]
+ (helo=TYPPR03CU001.outbound.protection.outlook.com)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jamin_lin@aspeedtech.com>)
- id 6b35b6fd-b64b-0a2a45030019-286b4b4ca65e-3
- for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 02:59:27 +0100
+ id 6b35b70d-3eaf-0a2a45060019-34657e5ed7c6-3
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 02:59:44 +0100
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by TY2PPFD3DE53D05.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 01:59:22 +0000
+ by KUYPR06MB8507.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 01:59:38 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
- 01:59:22 +0000
+ 01:59:37 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,20 +52,20 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=aspeedtech.com header.i="@aspeedtech.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nQHkUOQmE4XC9Z/op6gm+KBjfPcyrVnNzXR8dOEVS/4EmJiezNLS673Aoei/bMu7SInqmoq3SKlXlF9UCUlFQnRx8T+A+3+bqVmh/eYXcy1vDnvRbmdnodHF7U1kF5dWcf4NAedIzJvXMVgndRtSUWqwS1bEl0H3+oPS8y7g/fT2QR7G/Rj84tUeOoarvXgouwuFwzkvCXdZ8oaMH/qK5V4xxX/IWAV8BDRfCBP5M94WpD9HHp3e69Bbm1Qa6TqYpzMeCAYDY+a73gZPaQ8J+MOsei+IZrYhfxe3G9995rjuJkhQOT9myXuKh+opRvMCkBU6ZkuPNO43QNailAszMw==
+ b=yNSscCimUo9TM0JtRSuA6f+PzUf4UfWJ0ONZVG1p7jm025ydZNz+WxgFtbH7+kYFjfZYernyl8QsQxdu4W1+4YE9Yj2Gj4FsaM1TT6B6R3EAhNMvHAnv/l2IULJ49I/28u4+AeGzW3ekCgZH/o9LHsv0gOBC4k8h6pUgX/jjIIl1JQFGjzOrjNSmAPW8B19RjKtnJBu+o4jKbTFL1SXDM0JJwpa58XYac5IR8pZU6Dwi/Rcx8TSAL2Ef94QzRmugj8I+6Ujy/DTq4dWzBnEY/vChGFQjRA6JktK/eOI1PJY2nP5Bsa54lLdTMq7t8Avw0fE8sVZaXTbF6NmULIoKJw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ONm8m8djGrujZkAbEcoDyh2ZRlyga08X+ekV2itlwL4=;
- b=l6eDzFS9CbTPa3rPRmlbTS57BSetxjEq/nTGr4QJhtzpHdmELc9xd16p0DHCyhvsap5e84XHEKb/qZZGaivXZSXpAwcV/L53SFXTgVPUfQOQ4J7Q2sZVat22lxAl/L/yeAN6dPikIkBnmh1B++SUmjosId1uu2nhE8nBaw5ejsyVsTTaCzk2LDHUGK6uQ6uEWPilRDyRqJKm5Tu/9OLVuDthwALoVriakOpUk9RDWSs9BEaovO3IdplwIAxW2HX3lAJ8uLJHVumoE29fK0eEo7cHhMXprYPvYty7LYVDNnlN3Ivi08lDwdtufKq4CDqZNH8+nS3H68m+F+Tti1O2ng==
+ bh=56lKfMhLTm/x+yKKIg5UZjOIo2rf71Me5Ul4vk395Nk=;
+ b=bX2N+qwYLOMu5z4yG8fw1o0p2wh4y28t+ddIPqBgIRfNebw8xAwWGV3te1MwXw3VWOGuxFNyKJPq+r30Tq+azGyOa39pI5IK1jyqIYq9KNmgc6YFNOticyuFLCaEn+9684jMTKzdmrUIuY08HMU9bQs17tDzCAfYLiADh4+dcNnHz/m9t2zAJOPcoar7cHC4+YBsMP/uMn1m/Jpt10tm3r+Z3+EkmQcIGJwFT0uAm6fE6+Cye0XFY4CpgJywVSjddIi9wT9CtmYG7TMWvpDFFDOPzJhBiPw1WsZkVowoPreLlrJR6EOFX8wZWQgO/miXB8yfY509bqwbkyUlv+DaKg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ONm8m8djGrujZkAbEcoDyh2ZRlyga08X+ekV2itlwL4=;
- b=CXtTdYHBpYCVn0OQI2syTfRrAMXBvct1DmIVB0MciPjP/aNXXHDiagexR6nWltUMgP1RXLGfZonoQsLx7Kq/5P12TbqqM12gymIQYrq+IX9Kod7Ahn1yGTodNeuETt993i5I9y0MBbfk0F47hRkn+lbrDsJBUAXIaq07doODu+9X2CufZixkPhMdlbzCwhyh3n8ra0FuijgSCNkKlWbjS1x6rvBxb0nWYq9my6kbE+7WLCggsH5Va5wUkXJxTTdBbgCtIeuarNi/OyGB8iC8RsKC61pE8RL4DXGPYdL0wfVPr5WUP0R4NtMZ0Dbzb7vPoeZVy/YUDsDlc9eQdhEm8A==
+ bh=56lKfMhLTm/x+yKKIg5UZjOIo2rf71Me5Ul4vk395Nk=;
+ b=Ousr+oehRgscJ7mXwTqiimFf5m7/uZnXSEzaJJxNryQKj13UEnDNj0PCaHI5oO8uSE18mc5T0xMVl+SP7g+d6xR7ZpPZd8WjznObfbjNeb3bIsKZe97V335eWxHWN5BERyKUZ3JHIhPlc6mMogi/KF1lwDq33buY4XWp41e7JYfQLLQH6Sl9SJQ56RBzNsEjLWhKBgJIi062ko3wn43mfgQDsqe+2Yrf8hksIGjVF71KJ83MiAtRu924a8aFWHanYqlHAInrZdNe6P0n6k3/lQDeZNcX2pdXphkAOjcUvSpK+SY7yVpYShgUIAOtm9mSa7HoZLLY+NmaIwh7tjWwTw==
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
 	<kraxel@redhat.com>, "marcandre.lureau@redhat.com"
@@ -81,13 +81,13 @@ To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
 	<qemu-devel@nongnu.org>, "open list:ASPEED BMCs" <qemu-arm@nongnu.org>, "open
  list:X86 Xen CPUs" <xen-devel@lists.xenproject.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v10 06/19] hw/usb/hcd-dwc2: Add an auto-hub property and leave
- it off
-Thread-Topic: [PATCH v10 06/19] hw/usb/hcd-dwc2: Add an auto-hub property and
- leave it off
-Thread-Index: AQHdmMqNnWI5dyx5jUqhw4Y6k7NLsg==
-Date: Thu, 31 Dec 2026 01:59:22 +0000
-Message-ID: <20261231015913.1659458-7-jamin_lin@aspeedtech.com>
+Subject: [PATCH v10 17/19] hw/usb/redirect-server: Stream interrupt IN
+ endpoints
+Thread-Topic: [PATCH v10 17/19] hw/usb/redirect-server: Stream interrupt IN
+ endpoints
+Thread-Index: AQHdmMqWvHYu+Z+F2USyxWPeeB6bdQ==
+Date: Thu, 31 Dec 2026 01:59:37 +0000
+Message-ID: <20261231015913.1659458-18-jamin_lin@aspeedtech.com>
 References: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -96,72 +96,72 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|TY2PPFD3DE53D05:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|KUYPR06MB8507:EE_
 x-ms-publictraffictype: Email
-client-request-id: 30b85241-a3d8-4c74-9a37-0f278a264646
-request-id: 8d30f432-1e51-4b3f-e80a-08df66e1b04a
-x-ms-office365-filtering-correlation-id: 8d30f432-1e51-4b3f-e80a-08df66e1b04a
+client-request-id: 769cec96-9a96-45d7-8cb9-8b6ccc3e5aa6
+request-id: 916a4c95-f87f-4d86-fdac-08df66e1b957
+x-ms-office365-filtering-correlation-id: 916a4c95-f87f-4d86-fdac-08df66e1b957
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|7416014|376014|23010399003|366016|1800799024|56012099006|38070700021|921020|18002099003|22082099003|261102123227099003|261009223027099003|261021121427099003|10067099003;
+ BCL:0;ARA:13230040|376014|7416014|261223233116899003|23010399003|366016|1800799024|5023799004|56012099006|38070700021|921020|18002099003|22082099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261022113327099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|10067099003;
 x-microsoft-antispam-message-info:
- Gv8aAaV5Y0UcDXtL+kc/DxKgKryggSODC2fs7rH640UDNbFZHPr+qVmJX+zBmGXbxkKbfAYdj+5F1JyT1NB4mx02w7RjtLPCUx+P4C0uHHQaKMExrOTnqwI83K5RaMQgY/FiCECNUFoyRFac/ECF3I+EjyFX9lBrkkt+A+2b4op8SLhn8N4DoW3+Y+NatwENwxitABGNQ8DxHo1Qgd6LxikoniLs6FCxvMiDvVSOnk/AgVpZUxqcEKeBTE5tR56444a1i5aI64gNE2VlsSjYPpmb4XeqIeT+8S1n9iMZQJdDbdrozl9i/Za7cIiPEx9btYz8uw6YynmuB80kxGNXwGBJMhS0Bu1Wmwf9j/UBbQimxBDaWdQwqyf8fdmxH+RdsLU+dgSNwiB6om63FFhhwtqanxmzjFNt1JNG66IGir5D+AcaoOG5z/LPhlYIN0IT7P9LLOI+mxC6xs9vOka7B/YccSj6Kmrcp39EORF/qz8YUu45cZ9qwtvOFdg2wx2fWdERHWdCO+SnRF5Y5Gb2Af6rJMIeVWvJQfbJ7RzIFbZAILfpEw/+blfVu3xclkOj9QYVcK9SBUJanfxZ5xs6oejkHcdN1m3GfoTS+izkH6X1IZF660/wTPdqjjyWxzLXrrAU8kesKmz8YPbWCiJpmPm8YPNQhlMTdh4gP8hDv0WhZO8HDuuMGgA0Yhh6GwcVraR8P3+Jhsu3lbar2m1IALpSKXnBK3vKdeoBD/hwgecY1wXPGxFfS1vLqH1FVjf1
+ hF9BSRKxQZXwrgSSHZpShvrv66NO3ISOehdcJQAjypCOntjodNiGtxjYsg2VncZH12dshkgugijvkjtL+svWs0AWWFVL3dJZKeNH/OF6FCyAGzs7gEtdgPz/Km0XnWHF/DuFhpe2YJ+gZ3DSVv7Zg5sYBP7B9tzu5R+VHnao9WQUdUPT/QPwlP17TGqgH7lapMG9wCKD3+hKy/uYLSFrl+zPBO9nbMZY/AwSbVqlb26XIsNZ6s0VF2e4wWmbI6AsXUBxzZ3kB2vsIeOYcxJOELwhBVuu1ZLuvFzYHqy6+6Bi+FWiWcfcFRG9fia3Y3fawDCjKKp7ASQmxssvF57fySElh5qQx95e95PMuAG6qjYPdfSyyaJTRjcrDY/tQIFRLMhosJzeRuF2yswUZGgieQPUYKrbJPDLfUl3G5DP6n2zwmE4C8zEgyc59mTIODrN5LBe6xam+93fp1f+ydhND+o2VRVxUncLcBxTczu1p1ovkM7Ogp5BzPpndLqHNdS0NBbAltOaoIP5SrsblxXgO3B7O+hySqrcQQAt7wNsqWxnLeERVc8/yv227XBWGBv99ZHprFVUyV0VZu+HJRZfU4SCQllibMSvzFtuCKJC3RS160Q9e+LoNo6tTzr2vvXYgVOBlVWIgHIVDPg0yPLlGeUsNohA+zcU51tuTCQjIOmIEgtRLzCPLoNZ2TPoRMAk6o9EXAI4ENwa3dEm4PXn7xAYH1yZPhsQPBDvQRHgWUk=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(7416014)(376014)(23010399003)(366016)(1800799024)(56012099006)(38070700021)(921020)(18002099003)(22082099003)(261102123227099003)(261009223027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(261223233116899003)(23010399003)(366016)(1800799024)(5023799004)(56012099006)(38070700021)(921020)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022113327099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?lIf97dDvNFZquC/WLMzWSa/HijMu7Ke2bEnzRGyHHn5r19yNVzXtXu+4//?=
- =?iso-8859-1?Q?Xt+WQ+sNygPaudGxvQoYuWza0Y6SFTxp1E2j/O7VJ9ZbcVBcs5zB0LrxZF?=
- =?iso-8859-1?Q?JqgzfGbKC1HJnDkZwq+v9HJTXSgaah032A84d/vdHj2Vx+iS1JPgp4RtPZ?=
- =?iso-8859-1?Q?Jt4Dxsyv50cgjufMX+nwBf46vimtEdX9WNGAE03xF5F0ZAse1VqbQo/evj?=
- =?iso-8859-1?Q?NV7CxtskJZAGvSDEapxCVWh98+HdhZGov4RNHd6KEmvXTMlZeLVEzMPXCg?=
- =?iso-8859-1?Q?c6Fb4yHglHz1hebZcuj6tCisvOZV0+eldFkhz4p3q3wu+3EwCNpWdfow5m?=
- =?iso-8859-1?Q?88kgwRxqTyWUXmVRCO1nUth/xCd6M2MDaxj50tjL4ZkQ5FhTYF46s3RR9C?=
- =?iso-8859-1?Q?uWVGfNNHtDPe9EyCsz5GX2kO7pXzp20mAYVq/TxTPdCS6BAbkCf3nXB1Ug?=
- =?iso-8859-1?Q?ut5xhW39RNN+XJrUt+LS7nusiVa+1AxvYoG87F3y07IbdRoFi/d31lqbX7?=
- =?iso-8859-1?Q?VKwa/hnqbQxj5eueoP9hfUqIfqZu1yzO07yMx+vclUQGIbwxIZ9XzjhFcn?=
- =?iso-8859-1?Q?YlyORBA+yVnMl4081qbOms6ODESx8iUPdVr4mf10D264opqqilys0XxSca?=
- =?iso-8859-1?Q?ocXN8keV7jEELU6U6KIRVUIuue0F1ZZ3iJOV5vFDaWYpB0aOtkNII/HG03?=
- =?iso-8859-1?Q?CihJST/I+5DqPuTVkmuWS/dDOdgvQ4xvyTIv3+0pdwewH0qLl57Oqe+ylA?=
- =?iso-8859-1?Q?C2KwY3UFV5fU7c18JfqMZTDRoWPNt6TW67d19X2aAJOTj4VhFOox6n3U1B?=
- =?iso-8859-1?Q?/Btz8ogi7pv4W5vifa0CTHSpJSHcWPSPW89rJZqPW8DpqU/QGGcuRBuP9K?=
- =?iso-8859-1?Q?5y09abFH6dMDoohRJ8sQb17YFhM9VIxw/S+UDJtyq5slMmAeEW5meTO3Fq?=
- =?iso-8859-1?Q?sGJZctmHpqHNNAMgGqXxwfNgIRQu33GS9JI0b18WBQrGo18WkXfRFIYYZo?=
- =?iso-8859-1?Q?Dh8O+0Hgdpom2Cd1+YlIQceVh0Kiv182zvLpGImTOP4zVCRZX5pqEbcNny?=
- =?iso-8859-1?Q?nRaj/ThcVs1NKfBYKWNbCx+YkgnuGrRJkEx8LAIuKfftCFVVrP8eM1+Kli?=
- =?iso-8859-1?Q?WbTEjdAkPdpFqOw85o6s/zOr71zg3pUQJJxIv0tC4/L6lMKoO0F6RyxCB0?=
- =?iso-8859-1?Q?ZOYRyS3S+VZ8yEgf1F0yS63+Zg0+O231Gchch3RlScGDQADh8lNRPLeiPL?=
- =?iso-8859-1?Q?E9+GDqvRPygyDe4iOT3aOIkhF9ydwQvGVWdhzSMQ/BM5u4yEc3zo+7xhox?=
- =?iso-8859-1?Q?4LqzUBF4NbNaNNd/Qj01hN3gAjn1x1oCXKh+POWXiO9W4TrVdriKTcsbES?=
- =?iso-8859-1?Q?W8rH2VV6nmF0QOdWTAZDEEhe6B4Oah46RCA3qG0VWmc7G2UrbTCOQm8awZ?=
- =?iso-8859-1?Q?pNd4F7b3Obdqg6cZLfNDEKRh+JyBitiUldu8NsPXiHyuflxekKs3HlgBJq?=
- =?iso-8859-1?Q?TgIWrM6FjTkETzryVreky4573AXUr/e+uAr3ev2ITnmp8796EXtxjXh+W4?=
- =?iso-8859-1?Q?W3azCq/2V1rJ2s8RchpUBZ87RUO9O2SLlbv8FikO+FAthWa6lOTtc8EGMw?=
- =?iso-8859-1?Q?XuhHdquoq8Tvdpf9cs0gprcJpR0pzV9TfSUDRTpQYPJwRbAFYA/qbsT+Gy?=
- =?iso-8859-1?Q?Kp5Gu2sF4Yx84/1PWnLFBZCLRnvsuOsFJAvHKfmnJExHFVFYfMgHZ6nEl0?=
- =?iso-8859-1?Q?2OaccTo4gdtmFHOy4qe8FlfPB4ICvhrv7SRE/BiH9VcAH30FiU3ihMGK51?=
- =?iso-8859-1?Q?nFK0XBF5bQ=3D=3D?=
+ =?iso-8859-1?Q?6FBOFY++DbWRGaK/SnfYztESQHLd5ojJPE2pJc7Be5gYkqpHDm2SPLcfzV?=
+ =?iso-8859-1?Q?KYfdfDs1J37Tn3hRh0pqilanSJHF9cGqkJSDpvobB+ZJnW1DWeFY1flxfE?=
+ =?iso-8859-1?Q?aa4PILq5aifTiq4CycvsUdiiyDaMgf8rPxpQ/GeRv4qhmbpcqY2SPk4jhC?=
+ =?iso-8859-1?Q?7ZgqtCpObKCzpAmixFEDrdAqHWMqjcq/0vzwlum6qzwQSgRQ0F4IqM4+L9?=
+ =?iso-8859-1?Q?RKoAZ9xuQJP96hrwc4ml5PPjUbSu+SK2WHpzmZMsCX/rWAWrR7soWoHXwc?=
+ =?iso-8859-1?Q?rfrWGtcogd5gZSymnFiQf4fVkCG1MP8mnhnB9EELY2Pmoz6XTd5qGObGvd?=
+ =?iso-8859-1?Q?GFuwk4poFJMvSOQo3zbG41FLfqBrYOu08dU1ddhPCNFSB5/dzdonN24xb5?=
+ =?iso-8859-1?Q?QEP778oE0M79DzfOHR0aUF5Uq9IgvqNNmS7E8pKbsNDqQBOA9yVXxSirc9?=
+ =?iso-8859-1?Q?P/1ola1qa670FZZ/L/uhW5Z/tfRJfyRZTYtP+54wbCahOmavyEBDlXEXAS?=
+ =?iso-8859-1?Q?beAWutpoAwgHxsEfST6xY/D4uj5OC+9HwP62k0C4rs9bfEU+qvxedJ1QtE?=
+ =?iso-8859-1?Q?sRza6PpZmh2WKnbA1psFmBtR/OtJyCU2FRLGECctW5gRRp9dKHfFeb6Jfb?=
+ =?iso-8859-1?Q?HMIR1V5uJRXrYhekY/sU/D4smx6xAcdbReWrBdb3MtWXyoTVWJ2tzkfLGL?=
+ =?iso-8859-1?Q?Dwn+XuXfAja5QJ01nI7/BzSV2TErRmbROKSZE+USklK4KvGDpYe8OOY24k?=
+ =?iso-8859-1?Q?ztsvBRpKHD5SaO8Sd+k7SuOvgq8/LARYILv2yPV4duQnEj6gpzXD4kbvXE?=
+ =?iso-8859-1?Q?xvNMxs6gxmJ6KO8k9MDJ7UR8IQskhqs+uHT5iGDA+B2cPfys7/ORPoEOo4?=
+ =?iso-8859-1?Q?kFmXMR2Ti+CD83i5zwLWndtDCTRSzjalLRVPX9gxnD8gbVrgvmtPep+6jf?=
+ =?iso-8859-1?Q?w6G/Sf0V2IGVKijvRR4Gewsbo24JaXclhS86NU0olKpm9ub1JlXqwOiWAg?=
+ =?iso-8859-1?Q?0r0w5EV16bVvG+u1OLc/itLTD3f/dUDUgtrO40GX5MvqpyLlPJnP7Fsk9I?=
+ =?iso-8859-1?Q?DQy7JZPmVoq4gIJzMmmlpGzKvDvjJ83mvycSw+5YI0X/GMtEIANhcG1bLz?=
+ =?iso-8859-1?Q?a6Nl4leJgTDIGXQeCPU8X+FWxcEi3ZmmH2DiZx0w8vaFRvj8WqdoQxplXv?=
+ =?iso-8859-1?Q?AhSjKS1gvQkRn4Wftuhx4Dbd39BW+/Jo4fbtSBIY/4nVRQNUnRb9M1o+t1?=
+ =?iso-8859-1?Q?2qnN5wBTIZJDuR/zQEIrRufrV72J/hjCUB1/gkJshKx0Q8IPgKh/wYblNX?=
+ =?iso-8859-1?Q?Zbb6yhMbLDzBeqZ6oMcSOENznPDOJUgaICNureT309CQwPczpCdEluRS3U?=
+ =?iso-8859-1?Q?OjVj4GznyppLGRNTgnStgihG4wIRzg1zwSZz3a2OfaijDDHyIARrfREM8G?=
+ =?iso-8859-1?Q?NGPX647gxTOCHfF8XWEcmBc0UGWvy7VhUTX+J4bLXvluZ8lLH4KE3uZXWg?=
+ =?iso-8859-1?Q?BKE7yPewIvoOuVPH4M1E75+w3GNgxezaVtgjufQAPSMYGiMnfU3Hulbjkb?=
+ =?iso-8859-1?Q?Ya3y6l3IGRvnxlAq64ohqzz4vUgASZi4IhmldbrQFivB4bPvJWPb6YYJzu?=
+ =?iso-8859-1?Q?cPWgXF3eOWxXHQI94s9L3j5gyPvq3VRDIqVMTilm5fVlAZ3ecnTAySAVnA?=
+ =?iso-8859-1?Q?bIQM0Hia8tB49EdUe1+J5W18JFn+dW+MFLnYxZ/kfSGBiOldeZ9S44Xsi+?=
+ =?iso-8859-1?Q?9Ed9VNIxBSfclUxTjX1aAmXV4avsbrIeJCPMtjTRiKcQUWhkHi1e+4ARSg?=
+ =?iso-8859-1?Q?NJDRXSrn3Q=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
-	drd8MjkJqPf+dbbJ+Jt9bQKEvt54R80wsWKFZxyfvX1/uVhVMTmBYlKJxthRE52sa9b83Kpwlbb3x4nfoLTMuPob7rp4T3j7RGTKkl58ak/6aHLYm1gkWBHlxHjHFPdQBezVXfp4sdwr0YV0Vb+yVhdrYlVmwZGLv4zJMKL9mSkl57enlg8b3TY/Ry3UzmSdHM26/4WFcrDNrV7V8Wv8ojU+7PBcwLUORIo7PCd1PxlYYGFya9VzXXxXbIbxpy5ZyfcqA3iGGo0xcrB6JPcDbMLGQXIf0FBG3w8TrWNjrRITb7JNnjlqj5Rly3McW/7vfFfIfB8TMjFWLBG1tCvDng==
+	cLBNqOV7+o/ujUrmLgu0gUOTSvevYU8Q7uLyooMFy/FNDSUYSPKJKEduscrUm9iv91ozMARjjlVuQD25RJ7gpzIhwNH0NsxfEGqR4xtlxDoM46p9HFW/EIBHm77fbPzDQHyz3+rXP2Rq4858PCo4LtYZwyKcJOtq/njOEt/GkqB58SYMan8MrB7n6o/YL3IHI00oH3gPMUmaJIjIf0B52n0w/ZVZ791ngNvptbxxN97pnMNMOm7vteZpS2VcX73rgxieSnxOWf6jHVEeVHfZ/ssDlW8qYkflFB9NA3Xyc7amCq7BxQqrKJ065BAgsYdJJZH5Q0eL/3BrW5k06NOjMw==
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d30f432-1e51-4b3f-e80a-08df66e1b04a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:22.1215
+X-MS-Exchange-CrossTenant-Network-Message-Id: 916a4c95-f87f-4d86-fdac-08df66e1b957
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:37.2752
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: xdyu1Pi1T1dzzPsKuyNTTgxwzeEtbH9thMsc8uU+ib8dbFMnqzBiTAbF7O1fOOk7BGcXkRSjFbUok9rxiK+NxU9giGPK9RoHH6eitZUJRbI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY2PPFD3DE53D05
-X-purgate-ID: tlsNG-33051d/1798682367-A29AE87D-72EB8F50/0/0
+X-MS-Exchange-CrossTenant-userprincipalname: Ll2uGPU+SdFhhkrtEsO6KuYbmGOQVOj3D6LebtA7jiei1LYVGPfzR5K8Xp6B7wjRGC8GcKzyQ21yLJ5igCCJ7lUgUZh2w0FsqUQ5o6H03YY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR06MB8507
+X-purgate-ID: tlsNG-16d1c6/1798682384-85B48099-EF169EC1/0/0
 X-purgate-type: clean
-X-purgate-size: 2878
+X-purgate-size: 21025
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -170,73 +170,537 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dwc2 has one root port and runs at full speed, so a second device only=0A=
-fits behind the hub.=0A=
+Interrupt IN is not a request and an answer in usbredir. The host asks=0A=
+once with start_interrupt_receiving. After that it expects a packet=0A=
+every time the device has data.=0A=
 =0A=
-Add auto-hub and leave it off. raspi has no versioned machine type, so=0A=
-compat cannot reach it. bcm2835_peripherals turns the property on, and=0A=
-raspi keeps the hub it has today.=0A=
+Park one IN packet on the device for each streaming endpoint. A device=0A=
+that answers USB_RET_ASYNC holds the packet and completes it when it=0A=
+has data. A device that answers USB_RET_NAK gives the packet back at=0A=
+once, so park a new one when the bus reports a wakeup on that endpoint.=0A=
+A slow timer parks one too, for a device that does not report a wakeup.=0A=
+A streamed request does not wait on the endpoint's list the way a host=0A=
+request does, because this timer already asks again.=0A=
 =0A=
-Suggested-by: Gerd Hoffmann <kraxel@redhat.com>=0A=
+Wait for the endpoint's bInterval before parking the next one. Some=0A=
+devices answer every time. Without the wait we would ask as fast as=0A=
+the main loop runs, and the guest would get no time.=0A=
+=0A=
+On an error other than a stall the stream stays up, but back off to the=0A=
+slow timer. At a high speed bInterval of 125us an endpoint that keeps=0A=
+failing would otherwise send thousands of status messages a second.=0A=
+=0A=
+Give every endpoint its own timer and bottom half. We ask each endpoint=0A=
+at its own rate. Drop the timer when the bottom half has already asked,=0A=
+so it does not fire for nothing.=0A=
+=0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
 Reviewed-by: Marc-Andr=E9 Lureau <marcandre.lureau@redhat.com>=0A=
-Reviewed-by: Junjie Cao <junjie.cao@linux.dev>=0A=
-Tested-by: Junjie Cao <junjie.cao@linux.dev>=0A=
 ---=0A=
- hw/usb/hcd-dwc2.h            | 1 +=0A=
- hw/arm/bcm2835_peripherals.c | 1 +=0A=
- hw/usb/hcd-dwc2.c            | 2 ++=0A=
- 3 files changed, 4 insertions(+)=0A=
+ hw/usb/redirect-server.c | 309 ++++++++++++++++++++++++++++++++++++++-=0A=
+ hw/usb/trace-events      |   4 +=0A=
+ 2 files changed, 308 insertions(+), 5 deletions(-)=0A=
 =0A=
-diff --git a/hw/usb/hcd-dwc2.h b/hw/usb/hcd-dwc2.h=0A=
-index 68877661ca..be06f0b0e7 100644=0A=
---- a/hw/usb/hcd-dwc2.h=0A=
-+++ b/hw/usb/hcd-dwc2.h=0A=
-@@ -167,6 +167,7 @@ struct DWC2State {=0A=
-     uint16_t fi;=0A=
-     uint16_t next_chan;=0A=
-     bool working;=0A=
-+    bool auto_hub;=0A=
-     USBPort uport;=0A=
-     DWC2Packet packet[DWC2_NB_CHAN];                   /* one packet per c=
-han */=0A=
-     uint8_t usb_buf[DWC2_NB_CHAN][DWC2_MAX_XFER_SIZE]; /* one buffer per c=
-han */=0A=
-diff --git a/hw/arm/bcm2835_peripherals.c b/hw/arm/bcm2835_peripherals.c=0A=
-index 5ab2bac4b1..3d3953af7b 100644=0A=
---- a/hw/arm/bcm2835_peripherals.c=0A=
-+++ b/hw/arm/bcm2835_peripherals.c=0A=
-@@ -160,6 +160,7 @@ static void raspi_peripherals_base_init(Object *obj)=0A=
+diff --git a/hw/usb/redirect-server.c b/hw/usb/redirect-server.c=0A=
+index dce92eb263..2abbec74c6 100644=0A=
+--- a/hw/usb/redirect-server.c=0A=
++++ b/hw/usb/redirect-server.c=0A=
+@@ -123,6 +123,9 @@ OBJECT_DECLARE_SIMPLE_TYPE(USBRedirServer, USB_REDIR_SE=
+RVER)=0A=
+  */=0A=
+ #define USBREDIR_SERVER_MAX_BULK (1 * MiB)=0A=
  =0A=
-     /* DWC2 */=0A=
-     object_initialize_child(obj, "dwc2", &s->dwc2, TYPE_DWC2_USB);=0A=
-+    qdev_prop_set_bit(DEVICE(&s->dwc2), "auto-hub", true);=0A=
++/* Buffer size for an interrupt IN endpoint before its descriptor is seen.=
+ */=0A=
++#define USBREDIR_SERVER_INTR_STREAM_DEFAULT_LEN 64=0A=
++=0A=
+ /*=0A=
+  * The steps to read the descriptors, in order:=0A=
+  *=0A=
+@@ -153,6 +156,7 @@ typedef enum {=0A=
+     USBREDIR_SERVER_DESCRIPTOR,=0A=
+     USBREDIR_SERVER_BULK,=0A=
+     USBREDIR_SERVER_INTERRUPT,=0A=
++    USBREDIR_SERVER_INTR_STREAM,=0A=
+ } USBRedirServerPktType;=0A=
  =0A=
-     /* CPRMAN clock manager */=0A=
-     object_initialize_child(obj, "cprman", &s->cprman, TYPE_BCM2835_CPRMAN=
-);=0A=
-diff --git a/hw/usb/hcd-dwc2.c b/hw/usb/hcd-dwc2.c=0A=
-index cd3b61158d..14211e6413 100644=0A=
---- a/hw/usb/hcd-dwc2.c=0A=
-+++ b/hw/usb/hcd-dwc2.c=0A=
-@@ -1354,6 +1354,7 @@ static void dwc2_realize(DeviceState *dev, Error **er=
-rp)=0A=
-     address_space_init(&s->dma_as, s->dma_mr, "dwc2");=0A=
+ /* Which message answers the host when a control transfer ends. */=0A=
+@@ -211,6 +215,15 @@ typedef struct USBRedirServerEp {=0A=
+     /* Asks again for a device that does not wake the endpoint. */=0A=
+     QEMUTimer *retry;=0A=
  =0A=
-     usb_bus_new(&s->bus, sizeof(s->bus), &dwc2_bus_ops, dev);=0A=
-+    s->bus.auto_hub =3D s->auto_hub;=0A=
-     usb_register_port(&s->bus, &s->uport, s, 0, &dwc2_port_ops,=0A=
-                       USB_SPEED_MASK_LOW | USB_SPEED_MASK_FULL |=0A=
-                       (s->usb_version =3D=3D 2 ? USB_SPEED_MASK_HIGH : 0))=
++    /*=0A=
++     * Interrupt IN streaming. The timer asks the device again at the=0A=
++     * endpoint's own rate, and more slowly after a NAK or an error.=0A=
++     * The bottom half asks at once when the device says it has data.=0A=
++     */=0A=
++    QEMUTimer *intr_stream_timer;=0A=
++    QEMUBH *intr_stream_bh;=0A=
++    bool intr_streaming;=0A=
++=0A=
+     uint16_t max_packet;=0A=
+     uint8_t interval;=0A=
+     uint8_t iface;=0A=
+@@ -255,7 +268,7 @@ struct USBRedirServer {=0A=
+     bool desc_answered;=0A=
+     QEMUBH *desc_bh;=0A=
+ =0A=
+-    /* Every request the host is still waiting for an answer to. */=0A=
++    /* Every request waiting for the device to answer. */=0A=
+     QTAILQ_HEAD(, USBRedirServerPkt) inflight;=0A=
+     uint64_t next_id;=0A=
+ =0A=
+@@ -1176,6 +1189,97 @@ static void usbredir_server_interrupt_complete(USBRe=
+dirServer *s,=0A=
+                                     rp->data, actual);=0A=
+ }=0A=
+ =0A=
++/*=0A=
++ * How long to wait before asking the device again. bInterval means=0A=
++ * different things at different speeds: a number of frames at low and=0A=
++ * full speed, an exponent at high speed.=0A=
++ */=0A=
++static int64_t usbredir_server_intr_stream_period_ns(USBRedirServer *s,=0A=
++                                                     int ep_nr)=0A=
++{=0A=
++    int idx =3D usbredir_server_ep_index(ep_nr | USB_DIR_IN);=0A=
++    USBDevice *device =3D usbredir_server_device(s);=0A=
++    uint8_t interval =3D s->ep[idx].interval;=0A=
++=0A=
++    if (interval =3D=3D 0) {=0A=
++        interval =3D 1;=0A=
++    }=0A=
++=0A=
++    if (device && device->speed =3D=3D USB_SPEED_HIGH) {=0A=
++        interval =3D MIN(interval, 16);=0A=
++        return (1LL << (interval - 1)) * 125 * SCALE_US;=0A=
++    }=0A=
++=0A=
++    return (int64_t)interval * SCALE_MS;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * The device answered a streamed request. Send the answer to the host, th=
+en=0A=
++ * ask again, because the host still wants more. Do not ask from here: the=
+=0A=
++ * device may answer at once, and this function would call itself over and=
+=0A=
++ * over. Arm the timer instead. It also waits for the endpoint's bInterval=
+.=0A=
++ */=0A=
++static void usbredir_server_intr_stream_complete(USBRedirServer *s,=0A=
++                                                 USBRedirServerPkt *rp)=0A=
++{=0A=
++    struct usb_redir_interrupt_packet_header resp =3D rp->intr_hdr;=0A=
++    struct usb_redir_interrupt_receiving_status_header st;=0A=
++    int idx =3D usbredir_server_ep_index(resp.endpoint);=0A=
++    int ep_nr =3D resp.endpoint & 0x0f;=0A=
++    USBRedirServerEp *ep =3D &s->ep[idx];=0A=
++    USBPacket *p =3D &rp->pkt;=0A=
++    int actual =3D p->actual_length;=0A=
++    bool retry =3D false;=0A=
++    int64_t delay_ns;=0A=
++=0A=
++    trace_usbredir_server_intr_stream_complete(ep_nr, p->status, actual);=
+=0A=
++=0A=
++    switch (p->status) {=0A=
++    case USB_RET_SUCCESS:=0A=
++        resp.status =3D usb_redir_success;=0A=
++        resp.length =3D actual;=0A=
++        usbredirparser_send_interrupt_packet(s->parser, 0, &resp,=0A=
++                                             actual ? rp->data : NULL,=0A=
++                                             actual);=0A=
++        usbredirparser_do_write(s->parser);=0A=
++        break;=0A=
++    case USB_RET_NAK:=0A=
++        /* no data yet; wait, unless the device wakes us first */=0A=
++        retry =3D true;=0A=
++        break;=0A=
++    default:=0A=
++        /*=0A=
++         * The endpoint failed. There is no data, so send a status=0A=
++         * message instead. The host gives it to its guest.=0A=
++         *=0A=
++         * redirect.c ends the stream only on a stall, so do the same=0A=
++         * here. If we end it on any other error, the host still=0A=
++         * thinks the stream runs, and it never asks again.=0A=
++         */=0A=
++        st.endpoint =3D resp.endpoint;=0A=
++        st.status =3D usbredir_server_status(p->status);=0A=
++        usbredirparser_send_interrupt_receiving_status(s->parser, 0, &st);=
+=0A=
++        usbredirparser_do_write(s->parser);=0A=
++        if (p->status =3D=3D USB_RET_STALL) {=0A=
++            ep->intr_streaming =3D false;=0A=
++        } else {=0A=
++            /* the stream stays up, but do not ask at the endpoint's rate =
+*/=0A=
++            retry =3D true;=0A=
++        }=0A=
++        break;=0A=
++    }=0A=
++=0A=
++    if (ep->intr_streaming) {=0A=
++        if (retry) {=0A=
++            delay_ns =3D (int64_t)USBREDIR_SERVER_RETRY_MS * SCALE_MS;=0A=
++        } else {=0A=
++            delay_ns =3D usbredir_server_intr_stream_period_ns(s, ep_nr);=
+=0A=
++        }=0A=
++        timer_mod(ep->intr_stream_timer,=0A=
++                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + delay_ns);=0A=
++    }=0A=
++}=0A=
++=0A=
+ /*=0A=
+  * USB port ops=0A=
+  */=0A=
+@@ -1273,6 +1377,9 @@ static void usbredir_server_packet_complete(USBPort *=
+port, USBPacket *p)=0A=
+     case USBREDIR_SERVER_INTERRUPT:=0A=
+         usbredir_server_interrupt_complete(s, rp);=0A=
+         break;=0A=
++    case USBREDIR_SERVER_INTR_STREAM:=0A=
++        usbredir_server_intr_stream_complete(s, rp);=0A=
++        break;=0A=
+     default:=0A=
+         g_assert_not_reached();=0A=
+     }=0A=
+@@ -1312,9 +1419,11 @@ static USBRedirServerAsk usbredir_server_ask_device(=
+USBRedirServer *s,=0A=
+ =0A=
+     /*=0A=
+      * Keep the request and send it again when the device wakes the=0A=
+-     * endpoint.=0A=
++     * endpoint. A streamed request asks again by itself, with its own=0A=
++     * timer.=0A=
+      */=0A=
+-    if (rp->pkt.status =3D=3D USB_RET_NAK) {=0A=
++    if (rp->pkt.status =3D=3D USB_RET_NAK &&=0A=
++        rp->type !=3D USBREDIR_SERVER_INTR_STREAM) {=0A=
+         trace_usbredir_server_nak_park(rp->redir_id, rp->ep_idx);=0A=
+         QTAILQ_INSERT_HEAD(&ep->waiting, rp, waiting_link);=0A=
+         timer_mod(ep->retry, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +=0A=
+@@ -1360,6 +1469,15 @@ static void usbredir_server_wakeup_ep(USBBus *bus, U=
+SBEndpoint *ep,=0A=
+ {=0A=
+     USBRedirServer *s =3D container_of(bus, USBRedirServer, bus);=0A=
+     uint8_t addr =3D ep->nr | (ep->pid =3D=3D USB_TOKEN_IN ? USB_DIR_IN : =
+0);=0A=
++    int idx =3D usbredir_server_ep_index(addr);=0A=
++=0A=
++    /*=0A=
++     * The device has data. A streaming interrupt IN endpoint may have=0A=
++     * answered NAK. Ask now instead of waiting for the retry timer.=0A=
++     */=0A=
++    if (s->ep[idx].intr_streaming) {=0A=
++        qemu_bh_schedule(s->ep[idx].intr_stream_bh);=0A=
++    }=0A=
+ =0A=
+     /*=0A=
+      * Our descriptor request is not on inflight or waiting, so=0A=
+@@ -1371,7 +1489,8 @@ static void usbredir_server_wakeup_ep(USBBus *bus, US=
+BEndpoint *ep,=0A=
+         qemu_bh_schedule(s->desc_bh);=0A=
+     }=0A=
+ =0A=
+-    usbredir_server_kick_ep(s, usbredir_server_ep_index(addr));=0A=
++    /* The host may also have a request stopped on this endpoint. */=0A=
++    usbredir_server_kick_ep(s, idx);=0A=
+ }=0A=
+ =0A=
+ static USBBusOps usbredir_server_bus_ops =3D {=0A=
+@@ -1391,6 +1510,95 @@ static void usbredir_server_submit(USBRedirServer *s=
+, USBRedirServerPkt *rp)=0A=
+     usbredir_server_ask_device(s, rp);=0A=
+ }=0A=
+ =0A=
++/*=0A=
++ * Interrupt IN streaming=0A=
++ */=0A=
++=0A=
++static bool usbredir_server_intr_stream_inflight(USBRedirServer *s, int ep=
+_nr)=0A=
++{=0A=
++    USBRedirServerPkt *rp;=0A=
++=0A=
++    QTAILQ_FOREACH(rp, &s->inflight, inflight_link) {=0A=
++        if (rp->type =3D=3D USBREDIR_SERVER_INTR_STREAM &&=0A=
++            (rp->intr_hdr.endpoint & 0x0f) =3D=3D ep_nr) {=0A=
++            return true;=0A=
++        }=0A=
++    }=0A=
++    return false;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Ask the device for data on @ep_nr and leave the request waiting. A devi=
+ce=0A=
++ * sends data only when asked. Do nothing if a request on @ep_nr is still=
+=0A=
++ * unanswered.=0A=
++ */=0A=
++static void usbredir_server_intr_stream_park(USBRedirServer *s, int ep_nr)=
+=0A=
++{=0A=
++    USBDevice *device =3D usbredir_server_device(s);=0A=
++    int idx =3D usbredir_server_ep_index(ep_nr | USB_DIR_IN);=0A=
++    USBRedirServerPkt *rp;=0A=
++    USBEndpoint *ep;=0A=
++    int len;=0A=
++=0A=
++    /* No device to ask. */=0A=
++    if (!device || !device->attached) {=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    /* The host did not ask for this endpoint, or a request is unanswered.=
+ */=0A=
++    if (!s->ep[idx].intr_streaming ||=0A=
++        usbredir_server_intr_stream_inflight(s, ep_nr)) {=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    len =3D s->ep[idx].max_packet;=0A=
++    if (len =3D=3D 0) {=0A=
++        len =3D USBREDIR_SERVER_INTR_STREAM_DEFAULT_LEN;=0A=
++    }=0A=
++    ep =3D usb_ep_get(device, USB_TOKEN_IN, ep_nr);=0A=
++    rp =3D usbredir_server_pkt_alloc(len, idx);=0A=
++    rp->type =3D USBREDIR_SERVER_INTR_STREAM;=0A=
++    /* A streamed request comes from us, not from the host. */=0A=
++    rp->redir_id =3D 0;=0A=
++    rp->intr_hdr.endpoint =3D ep_nr | USB_DIR_IN;=0A=
++=0A=
++    usb_packet_setup(&rp->pkt, USB_TOKEN_IN, ep, 0, s->next_id++,=0A=
++                     false, false);=0A=
++    usb_packet_addbuf(&rp->pkt, rp->data, len);=0A=
++=0A=
++    /*=0A=
++     * The timer is there for a device that does not wake the endpoint.=0A=
++     * We are asking now, so drop it. The answer sets it again.=0A=
++     */=0A=
++    timer_del(s->ep[idx].intr_stream_timer);=0A=
++=0A=
++    trace_usbredir_server_intr_stream_park(ep_nr, len);=0A=
++    usbredir_server_submit(s, rp);=0A=
++}=0A=
++=0A=
++/* BH and timer callback: ask again on one streaming endpoint. */=0A=
++static void usbredir_server_intr_stream_kick(void *opaque)=0A=
++{=0A=
++    USBRedirServerEp *ep =3D opaque;=0A=
++    int ep_nr =3D ep->idx - USBREDIR_SERVER_EP_IN_BASE;=0A=
++=0A=
++    usbredir_server_intr_stream_park(ep->s, ep_nr);=0A=
++}=0A=
++=0A=
++static void usbredir_server_intr_stream_cancel(USBRedirServer *s, int ep_n=
+r)=0A=
++{=0A=
++    USBRedirServerPkt *tmp;=0A=
++    USBRedirServerPkt *rp;=0A=
++=0A=
++    QTAILQ_FOREACH_SAFE(rp, &s->inflight, inflight_link, tmp) {=0A=
++        if (rp->type !=3D USBREDIR_SERVER_INTR_STREAM ||=0A=
++            (rp->intr_hdr.endpoint & 0x0f) !=3D ep_nr) {=0A=
++            continue;=0A=
++        }=0A=
++        usbredir_server_pkt_free(s, rp);=0A=
++    }=0A=
++}=0A=
++=0A=
+ /*=0A=
+  * usbredirparser I/O and logging callbacks=0A=
+  */=0A=
+@@ -1816,6 +2024,63 @@ static void usbredir_server_interface_info(void *pri=
+v,=0A=
+     /* The host should not send this to a device. Nothing to do. */=0A=
+ }=0A=
+ =0A=
++/*=0A=
++ * The host asks to stream an interrupt IN endpoint. Send the receiving=0A=
++ * status first. Without that status the host throws the interrupt=0A=
++ * packet away. Then ask the device once.=0A=
++ */=0A=
++static void usbredir_server_start_interrupt_receiving(void *priv,=0A=
++    uint64_t id, struct usb_redir_start_interrupt_receiving_header *hdr)=
+=0A=
++{=0A=
++    struct usb_redir_interrupt_receiving_status_header st =3D {=0A=
++        .endpoint =3D hdr->endpoint,=0A=
++        .status =3D usb_redir_success,=0A=
++    };=0A=
++    int idx =3D usbredir_server_ep_index(hdr->endpoint);=0A=
++    int ep_nr =3D hdr->endpoint & 0x0f;=0A=
++    USBRedirServer *s =3D priv;=0A=
++=0A=
++    st.status =3D usbredir_server_ep_status(s, hdr->endpoint,=0A=
++                                          USB_ENDPOINT_XFER_INT);=0A=
++=0A=
++    /* Only an interrupt IN endpoint can stream. */=0A=
++    if (!(hdr->endpoint & USB_DIR_IN)) {=0A=
++        st.status =3D usb_redir_inval;=0A=
++    }=0A=
++=0A=
++    if (st.status =3D=3D usb_redir_success) {=0A=
++        s->ep[idx].intr_streaming =3D true;=0A=
++    }=0A=
++=0A=
++    trace_usbredir_server_intr_stream_start(hdr->endpoint, st.status);=0A=
++    usbredirparser_send_interrupt_receiving_status(s->parser, id, &st);=0A=
++    usbredirparser_do_write(s->parser);=0A=
++=0A=
++    if (st.status =3D=3D usb_redir_success) {=0A=
++        usbredir_server_intr_stream_park(s, ep_nr);=0A=
++    }=0A=
++}=0A=
++=0A=
++static void usbredir_server_stop_interrupt_receiving(void *priv, uint64_t =
+id,=0A=
++    struct usb_redir_stop_interrupt_receiving_header *hdr)=0A=
++{=0A=
++    int idx =3D usbredir_server_ep_index(hdr->endpoint);=0A=
++    int ep_nr =3D hdr->endpoint & 0x0f;=0A=
++    USBRedirServer *s =3D priv;=0A=
++=0A=
++    trace_usbredir_server_intr_stream_stop(hdr->endpoint);=0A=
++=0A=
++    /* Endpoint 0 is control, and an OUT endpoint never streams. */=0A=
++    if (ep_nr =3D=3D 0 || !(hdr->endpoint & USB_DIR_IN)) {=0A=
++        return;=0A=
++    }=0A=
++=0A=
++    s->ep[idx].intr_streaming =3D false;=0A=
++    qemu_bh_cancel(s->ep[idx].intr_stream_bh);=0A=
++    timer_del(s->ep[idx].intr_stream_timer);=0A=
++    usbredir_server_intr_stream_cancel(s, ep_nr);=0A=
++}=0A=
++=0A=
+ static void usbredir_server_alloc_bulk_streams(void *priv, uint64_t id,=0A=
+     struct usb_redir_alloc_bulk_streams_header *hdr)=0A=
+ {=0A=
+@@ -1841,6 +2106,14 @@ static void usbredir_server_cancel_data_packet(void =
+*priv, uint64_t id)=0A=
+     int idx;=0A=
+ =0A=
+     QTAILQ_FOREACH(rp, &s->inflight, inflight_link) {=0A=
++        /*=0A=
++         * A streamed request comes from us, not from the host.=0A=
++         * The host has no id for it, so a cancel never matches it.=0A=
++         */=0A=
++        if (rp->type =3D=3D USBREDIR_SERVER_INTR_STREAM) {=0A=
++            continue;=0A=
++        }=0A=
++=0A=
+         if (rp->redir_id =3D=3D id) {=0A=
+             idx =3D rp->ep_idx;=0A=
+ =0A=
+@@ -1918,6 +2191,12 @@ static void usbredir_server_stop_transfers(USBRedirS=
+erver *s)=0A=
+         timer_del(s->ep[i].retry);=0A=
+     }=0A=
+ =0A=
++    for (i =3D USBREDIR_SERVER_EP_IN_BASE + 1; i < USBREDIR_SERVER_MAX_EP;=
+ i++) {=0A=
++        s->ep[i].intr_streaming =3D false;=0A=
++        qemu_bh_cancel(s->ep[i].intr_stream_bh);=0A=
++        timer_del(s->ep[i].intr_stream_timer);=0A=
++    }=0A=
++=0A=
+     /*=0A=
+      * The host waits for an answer to each of these. Send cancelled=0A=
+      * before we free them.=0A=
+@@ -1966,6 +2245,10 @@ static void usbredir_server_create_parser(USBRedirSe=
+rver *s)=0A=
+     s->parser->device_disconnect_ack_func =3D=0A=
+         usbredir_server_device_disconnect_ack;=0A=
+     s->parser->interface_info_func =3D usbredir_server_interface_info;=0A=
++    s->parser->start_interrupt_receiving_func =3D=0A=
++        usbredir_server_start_interrupt_receiving;=0A=
++    s->parser->stop_interrupt_receiving_func =3D=0A=
++        usbredir_server_stop_interrupt_receiving;=0A=
+     s->parser->alloc_bulk_streams_func =3D usbredir_server_alloc_bulk_stre=
+ams;=0A=
+     s->parser->cancel_data_packet_func =3D usbredir_server_cancel_data_pac=
+ket;=0A=
+     s->parser->start_bulk_receiving_func =3D=0A=
+@@ -2115,6 +2398,16 @@ static void usbredir_server_realize(DeviceState *dev=
+, Error **errp)=0A=
+         s->ep[i].retry =3D timer_new_ns(QEMU_CLOCK_VIRTUAL,=0A=
+                                       usbredir_server_retry_ep, &s->ep[i])=
 ;=0A=
-@@ -1450,6 +1451,7 @@ const VMStateDescription vmstate_dwc2_state =3D {=0A=
+     }=0A=
++=0A=
++    /* Only an interrupt IN endpoint streams, so endpoint 0 and OUT are ou=
+t. */=0A=
++    for (i =3D USBREDIR_SERVER_EP_IN_BASE + 1; i < USBREDIR_SERVER_MAX_EP;=
+ i++) {=0A=
++        s->ep[i].intr_stream_timer =3D timer_new_ns(QEMU_CLOCK_VIRTUAL,=0A=
++                                             usbredir_server_intr_stream_k=
+ick,=0A=
++                                             &s->ep[i]);=0A=
++        s->ep[i].intr_stream_bh =3D=0A=
++            qemu_bh_new_guarded(usbredir_server_intr_stream_kick, &s->ep[i=
+],=0A=
++                                &dev->mem_reentrancy_guard);=0A=
++    }=0A=
+     s->config_table =3D g_hash_table_new_full(g_direct_hash, g_direct_equa=
+l,=0A=
+                                             NULL, g_free);=0A=
+     usbredir_server_clear_ep_table(s);=0A=
+@@ -2125,7 +2418,6 @@ static void usbredir_server_realize(DeviceState *dev,=
+ Error **errp)=0A=
+     usb_register_port(&s->bus, &s->port, s, 0, &usbredir_server_port_ops,=
+=0A=
+                       USB_SPEED_MASK_LOW | USB_SPEED_MASK_FULL |=0A=
+                       USB_SPEED_MASK_HIGH);=0A=
+-=0A=
+     s->chardev_close_bh =3D qemu_bh_new_guarded(usbredir_server_chardev_cl=
+ose_bh,=0A=
+                                               s, &dev->mem_reentrancy_guar=
+d);=0A=
+     s->announce_bh =3D qemu_bh_new_guarded(usbredir_server_announce_bh, s,=
+=0A=
+@@ -2178,6 +2470,13 @@ static void usbredir_server_unrealize(DeviceState *d=
+ev)=0A=
+         timer_free(s->ep[i].retry);=0A=
+         s->ep[i].retry =3D NULL;=0A=
+     }=0A=
++=0A=
++    for (i =3D USBREDIR_SERVER_EP_IN_BASE + 1; i < USBREDIR_SERVER_MAX_EP;=
+ i++) {=0A=
++        timer_free(s->ep[i].intr_stream_timer);=0A=
++        s->ep[i].intr_stream_timer =3D NULL;=0A=
++        qemu_bh_delete(s->ep[i].intr_stream_bh);=0A=
++        s->ep[i].intr_stream_bh =3D NULL;=0A=
++    }=0A=
+ }=0A=
  =0A=
- static const Property dwc2_usb_properties[] =3D {=0A=
-     DEFINE_PROP_UINT32("usb_version", DWC2State, usb_version, 2),=0A=
-+    DEFINE_PROP_BOOL("auto-hub", DWC2State, auto_hub, false),=0A=
- };=0A=
- =0A=
- static void dwc2_class_init(ObjectClass *klass, const void *data)=0A=
+ static const Property usbredir_server_props[] =3D {=0A=
+diff --git a/hw/usb/trace-events b/hw/usb/trace-events=0A=
+index 162b9c2fcf..5f2661748f 100644=0A=
+--- a/hw/usb/trace-events=0A=
++++ b/hw/usb/trace-events=0A=
+@@ -432,3 +432,7 @@ usbredir_server_bulk_too_big(uint64_t id, uint8_t ep, u=
+int32_t len) "id %" PRIu6=0A=
+ usbredir_server_refused(uint64_t id, uint8_t ep, int status, uint8_t want,=
+ uint8_t got) "id %" PRIu64 " ep 0x%02x status %d, wanted type %u, it is %u=
+"=0A=
+ usbredir_server_interrupt(uint64_t id, uint8_t ep, size_t len) "id %" PRIu=
+64 " ep 0x%02x len %zu"=0A=
+ usbredir_server_interrupt_complete(uint64_t id, uint8_t ep, int status, in=
+t actual) "id %" PRIu64 " ep 0x%02x status %d actual %d"=0A=
++usbredir_server_intr_stream_start(uint8_t ep, int status) "start_interrupt=
+_receiving ep 0x%02x -> status %d"=0A=
++usbredir_server_intr_stream_stop(uint8_t ep) "stop_interrupt_receiving ep =
+0x%02x"=0A=
++usbredir_server_intr_stream_park(unsigned ep_nr, int len) "parked IN packe=
+t ep %u len %d"=0A=
++usbredir_server_intr_stream_complete(unsigned ep_nr, int status, int actua=
+l) "ep %u status %d actual %d"=0A=
 -- =0A=
 2.43.0=0A=
 
