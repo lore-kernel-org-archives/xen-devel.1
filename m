@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 554CD606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F9D606A68B
 	for <xen-devel@archiver.kernel.org>; Thu, 31 Dec 2026 01:59:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=PEZJuEJZ
-Received: from list by lists.xenproject.org with outflank-mailman.1553024.1724498 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=TG2FyAbv
+Received: from list by lists.xenproject.org with outflank-mailman.1553026.1724509 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xj5Rv-0002dH-Mb; Thu, 31 Dec 2026 01:59:27 +0000
+	id 1xj5Rw-0002l7-G0; Thu, 31 Dec 2026 01:59:28 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1553024.1724498; Thu, 31 Dec 2026 01:59:27 +0000
+Received: by outflank-mailman (output) from mailman id 1553026.1724509; Thu, 31 Dec 2026 01:59:28 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xj5Rv-0002d4-JS; Thu, 31 Dec 2026 01:59:27 +0000
-Received: by outflank-mailman (input) for mailman id 1553024;
+	id 1xj5Rw-0002k2-8A; Thu, 31 Dec 2026 01:59:28 +0000
+Received: by outflank-mailman (input) for mailman id 1553026;
  Thu, 31 Dec 2026 01:59:26 +0000
 Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jamin_lin@aspeedtech.com>) id 1xj5Ru-0002GX-1P
+ (envelope-from <jamin_lin@aspeedtech.com>) id 1xj5Ru-0002RB-Ph
  for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 01:59:26 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xj5Rt-004X4U-EV
- for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 02:59:25 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xj5Ru-004X4U-6P
+ for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 02:59:26 +0100
+Received: from [10.42.69.12] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <jamin_lin@aspeedtech.com>)
- id 6b35b6e9-02d0-0a2a0a5309dd-0a2a450a8fe4-12
- for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 02:59:25 +0100
-Received: from [40.107.75.105]
+ id 6b35b665-02d0-0a2a0a5309dd-0a2a450ce7a2-40
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 02:59:26 +0100
+Received: from [40.107.75.104]
  (helo=OS8PR02CU002.outbound.protection.outlook.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-d25034.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <jamin_lin@aspeedtech.com>)
- id 6b35b6f9-f2d2-0a2a450a0019-286b4b69f5e0-3
+ id 6b35b6fa-f479-0a2a450c0019-286b4b68f673-4
  for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 02:59:25 +0100
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com (2603:1096:101:253::10)
- by TY8PR06MB9175.apcprd06.prod.outlook.com with HTTP via P2P;
- Thu, 31 Dec 2026 01:59:18 +0000
+ by SEZPR06MB7003.apcprd06.prod.outlook.com with HTTP via P2P;
+ Thu, 31 Dec 2026 01:59:23 +0000
 Received: from SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6]) by SEZPR06MB7362.apcprd06.prod.outlook.com
  ([fe80::cd2d:35d2:a702:1de6%7]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
- 01:59:18 +0000
+ 01:59:23 +0000
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,20 +52,20 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=aspeedtech.com header.i="@aspeedtech.com" header.h="From:Date:Subject:Message-ID:Content-Type:MIME-Version:x-ms-exchange-senderadcheck"
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Us5XBAzVkIm/v2IKcQissafvxjEWM562rumnxoLvQHEZm3VReQbPBTlqoWZTouvAPgynH2BttCL09TenUeez7Tk8K4auUs5fKeU7fVRbh5S72dMas1UptsUoYxGxsGvFkq3BtiQ3fc1Y6dIL46m8ONDlYUbnVmfQefO87ei0q5TL+A21uL0ztszfZZbENq37b5rlRRCS+6z1Tsn9bsX04qbDBHDDyhpjb8SBqGEn5ZY8vJu81+wJSqMyzJoqEvGHp5zSnj8ZjVqijq1zMCq4g74kF7gfe+chD1B9gE6JeMVUGfwJyIzwxH5O1aItmHeuWTfyNaCj85Nlf7ziXxNL4g==
+ b=fAkmm5778oocpeKaNhBO7YhxekixQgL4fNEVBz+MUzER9x62WjSK9wruoEEmMw13bCGX4KBJSgV6vhPW0fg5ZTydpgzZd8lEnXRkASku12lyO9IC7NeopFSYcKtp4L6vQPmd6UtDKPox1PkktgJm/yR4abOEnOpUU2wxQe71BqavPk8sEcTvU5wI+T1JC4lz+llocEeQ3piP9o5uaUiRuVX3zGNEQlqWhXoak4JP3NDYuxiLX2XjUeeR6nk/bUu31VkEVFb0IK5Oiee4LaLILvKkuCUlY17bQ9l0CHG15RPDZ68ywp8gJRUEVzt2nYo59k3WNIqzKarnV2ieFlIWbg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xVb5mUPutwGNHe7wStuuRt40oaGKF2kLCIjiKFmDF7Y=;
- b=m8twJDYed2py8YZt0ayYebShju2zT22AgYp5LcP0Tl/kP4QV10AYfRsb3GDUFCtfnngBaKOIUMeq7uyyRwMX45aOfYXYvhQkzfid+7ykZrmantt0MpX2ZVtN7nmF4BLNlaoPSu1fkFuTKbwInaHlGUYvKRRFabcIHSCE1xRFPJDw+5PsluZNkcKKOmaTujRDHHC8e2PtJQ8K3EWNU51RdpajXdvIAD+dFnW2ofd+ss2HPCxVXeA2uyal3clXsZzwR+OOLV482oiCAYHSvgsQ86XjQSfRBee7La+/Y7pMXoyoi7zKSVGZPwMNKNncpKZiYmGVH1LKyIMQz0IomNpoGg==
+ bh=0i+dDbnhs/ipwjDDII73SF8lfh+KFUTrj5s7rxXYH0w=;
+ b=oHvfsgqI2smwpJ+rOCN/gOMsZabO+9MCP5WwaP2XPm8+RBag70KERZ+PYaD5367pX2/Kmwh0fKRHg19Q2gXfHxQEvNBue3OKEF6jMLuIip3NOqdbVSYIWK7kBfnTU4zdwboj55sUd8aQqyJTWw/SjUR7myy16ee+F9lJwlUe2Bkh1k5mnULwijrmY3zUW6QEPfsI6uRN5fRAyuVzLKJQcIiAjh87gHBbzuBrfduxUxMNqb7ijIphqiGHmcq7m3v5UUz5dvlrNZmb7yK/udriJ8jA2V0VXMyNO+jvEKTrNbqOSVc0kGr4hp3kgnDE07IGYxiKgs0AD4doa6AbjnoY2A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
  header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xVb5mUPutwGNHe7wStuuRt40oaGKF2kLCIjiKFmDF7Y=;
- b=PEZJuEJZSH+H9vXVuEbdvuPYMQ2C2tBMfp4Zk/QACROuXNk/1T5I892ujoEa2SCp4AjGAfBVLqXT2Cjt6V1QQTzy8j7twApB7a+142f7JifRA0U6TFJ5fD8BY7DfLiKGR9OXlLxyYgV6hOHU61z1rgSpd9lUUa2QxN7HFk6ONMdCljugx3GkbbM4PXKqgovYa8/H+emNESJ9MLli8RFacOUq5di73PglLHlgJhU0/qRFp50olcxHFBGLv8yLLDZDViWvd1N+uuYF3k35cK0iD6rCTEo/MIZH+kPSqMPGch+TCpYGctvzJGFycxbLSYi5PS4c3zPcZRoqBjp5rWhhUg==
+ bh=0i+dDbnhs/ipwjDDII73SF8lfh+KFUTrj5s7rxXYH0w=;
+ b=TG2FyAbv1JOjK5Gxuf7/6PcOsx0i9sl/0h+vZ4ijAGzWkQeFUzkgVFrCvt34je59sVQN8/fu6swZCE4zTPlDsYRjWkcvNAb39XztyD7LWe03T28RQuZW+YQG1NhggUdwNmEVBQvFTs+oezo/YtqDdisqYY4HgF/yECku0WGcA+NerKKH/cISF1NnLpaqNMq9vmbMA1R8aLgrlp/X+WKvPpW1opC5BdJW+/WXXciPbbTyuaSm13pIaSQIsbq+D6+xdXlAkKvkd2jP5X5qaLs1QV7eC4ILLlO7858CkoXw8Kw1EPT2DjqEekSPFruk8UGpLhjEJyWgfFLfzvaXdLxgtQ==
 From: Jamin Lin <jamin_lin@aspeedtech.com>
 To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
 	<kraxel@redhat.com>, "marcandre.lureau@redhat.com"
@@ -81,13 +81,11 @@ To: "junjie.cao@linux.dev" <junjie.cao@linux.dev>, "kraxel@redhat.com"
 	<qemu-devel@nongnu.org>, "open list:ASPEED BMCs" <qemu-arm@nongnu.org>, "open
  list:X86 Xen CPUs" <xen-devel@lists.xenproject.org>
 CC: Jamin Lin <jamin_lin@aspeedtech.com>, Troy Lee <troy_lee@aspeedtech.com>
-Subject: [PATCH v10 03/19] hw/usb/hcd-ehci: Add an auto-hub property and leave
- it off
-Thread-Topic: [PATCH v10 03/19] hw/usb/hcd-ehci: Add an auto-hub property and
- leave it off
-Thread-Index: AQHdmMqLd4KRLx5md0WGSXQMv0ytiA==
-Date: Thu, 31 Dec 2026 01:59:17 +0000
-Message-ID: <20261231015913.1659458-4-jamin_lin@aspeedtech.com>
+Subject: [PATCH v10 07/19] hw/usb/xen-usb: Do not insert an automatic hub
+Thread-Topic: [PATCH v10 07/19] hw/usb/xen-usb: Do not insert an automatic hub
+Thread-Index: AQHdmMqOxf6z3oTgRkGZNl7VEH5Y4Q==
+Date: Thu, 31 Dec 2026 01:59:23 +0000
+Message-ID: <20261231015913.1659458-8-jamin_lin@aspeedtech.com>
 References: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 In-Reply-To: <20261231015913.1659458-1-jamin_lin@aspeedtech.com>
 Accept-Language: zh-TW, en-US
@@ -96,72 +94,72 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|TY8PR06MB9175:EE_
+x-ms-traffictypediagnostic: SEZPR06MB7362:EE_|SEZPR06MB7003:EE_
 x-ms-publictraffictype: Email
-client-request-id: 0fe14ea6-2691-46d4-93e8-3a3662fc3824
-request-id: 12d57e8a-2e2b-4fe2-ff3b-08df66e1add7
-x-ms-office365-filtering-correlation-id: 12d57e8a-2e2b-4fe2-ff3b-08df66e1add7
+client-request-id: 2bf24c73-cbce-4676-9d73-50c8c923eebd
+request-id: 6e9c37e1-13cd-4732-fdc7-08df66e1b114
+x-ms-office365-filtering-correlation-id: 6e9c37e1-13cd-4732-fdc7-08df66e1b114
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|261223233116899003|18002099003|22082099003|921020|38070700021|10067099003|261022113327099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|56012099006;
+ BCL:0;ARA:13230040|376014|7416014|261223233116899003|1800799024|23010399003|366016|56012099006|38070700021|921020|22082099003|18002099003|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|10067099003;
 x-microsoft-antispam-message-info:
- lngPjNpyO28ooEZTX0KNsuXjWoi1/zbi4+x4RaElgXz+DJwoGt1ca3tMKIccQupue1CaOsBrNIxmME+b4f5NVJlGfK7Q4uCgo0jKk4u7ummrvD2m7uzc487T4og4awrZkEf5dHceJW3u7lxVTe/cLOQNFGivqPui8l+bJLyGYOCgzmYTFxm7wq7QVQEX6K1yqv6Zfwx0RScjEbe0M2wjkmTi9hjTgfpTFh3hvTNLgUsY6lUeao+1OXgoJhnmdtgYdXQqwdtnkPKpPwCXrjsaybJPpbizmmbyRWK37544ZJcNRdKyGMKWlOCA6YyP8/xJvh6WXIgqq0cpD2J+pwqFOcN9gdptFQlf9zS8L395NlMHjcHCZucoCeZw582u6PkREnvBWUHt8WIDy0dMJTCKUfXsRUflDQVyjmeGhfN/m7y4uxoBj3iy6Zwd6iQYtMWFYUmT4HUcr9p81RnsmxDRjGurHnYVz+YAfn0aGfmDSnyU2s6nEfD81a7z8bwF/ZzWZqxsiQPAsWqZ4PeIN7QnNTN7M2C7GdLzU4c57PcTkIR7jJHz76hu2zS0fcmcYSQIDN878Y2YqRlspVmhkIb2wxtedNCFzM/t84PAwbo86mY7at5vCCBWTZLs9i2Jdh4wAQAfIfz1bQNoMmoAQHLVyBPQVZoSHj58vhUti3su6inu1KU0pmRqkohMZHHSUDiEjlQhS+XQvfe0L13mB3l8SZ116arot1WOv3g6U7ABf7c=
+ VXrVzdUGbtkO1BeuXwvW9EHTTkp9sZYgspcATV6JmfbEnF8lx0+r8g8JcCT9kk6mdEOEbCfi67P24qGzdzFAgNhTHuVykEw5kjWBeYFr4ubyvdLbZO/H+BOy44Y1tjr8FIeN2wda25Iv2Xssdw2KqhKdz5O1gGylVeYWNKV7tO7E97ATbmjEpyyoiV3saHTAsgEgjyVBSFIl7h5eRI3LpBVF/igA3rW2PxrO7kSz6nHfGim1rIvWTakH1tjT1haR/etqMEdb9bB8fWtXwC0c9CNMPKwDqsmQtA5/kjUY4NefrbdmUkD5JcF+l596j8kQ/tXiefp6uKL//kxhop+T5uDNDB2LrJFPNL8tAeZ2BsmTRcAgArjuX9EYkrYO4cvITH+dq1RQ1seC/fsknbOf5JX1xvDlAtJ7cEKqn6SoYvRf66JKVC6gatjiFGZj8Uxfj0s9QD+7moxl/rO2qxp/ghATe3urix3gsVI0WB06SJJIqmFStTSGFjkkujQK3q2LKBvR1fF1PdlJlM4T5KVw+CnvZRYb6fFCSUMLOLZVnz+NKatbY0nvrrJDVIC+4f7KHJqe7Sc3buUSWmvkKl7FPLxVhUHoAuVWP0FUgd4xSr9fWsJJO8OgliVUL0jWpLoAx3C4OcNI59AjjNOZfJsjAoFY3uia70uAJ6ybNH1jgPh27Mw8PXOpDLU1x6tfyn1IfvLjZZZ8rBTUYggVv7Sg00mZ1U8ptFk6pQnjjjJAtMuW6gMDVaN1QhvmPkD+eoaR
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(261223233116899003)(18002099003)(22082099003)(921020)(38070700021)(10067099003)(261022113327099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(56012099006);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(261223233116899003)(1800799024)(23010399003)(366016)(56012099006)(38070700021)(921020)(22082099003)(18002099003)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?q0fhobRU5vqYoPXPPpsTenqOc71jz4W/anvPtGXGO41UMbVxt6ufYOo3pN?=
- =?iso-8859-1?Q?LrFN/OOGlg+8G2w8jsZ/5IRyK8usZiTyDjwRSkn6x/tGYh6FkA0g38mERb?=
- =?iso-8859-1?Q?L3jBKgWv8EokSSoECFZ6NxGO/5cWTFH0TWSwEoNd+7tOqRyCM3DQQ1Ibce?=
- =?iso-8859-1?Q?QEKNMPJAovBjahTmudJU0bOXib+C1RsB5Eo+cc9CchPLiavBWs4fy4MEOl?=
- =?iso-8859-1?Q?s1JvSgm6pUHNGZCxvtyejGPWiTly/nhMlFkdKtOH+dctx5BXj56TywrSIu?=
- =?iso-8859-1?Q?9e71mrP4SebUNUeewo/y8/E4hKwdqx6aPUPuSN4XlNOi0c4/Fg1wPLq8Mp?=
- =?iso-8859-1?Q?jAfoQ79QVNdV/V7/YIS+EBKbQpAj3danA5C+5zi3B4b/KrPU5w1rPrhCbe?=
- =?iso-8859-1?Q?9HADNYEUG2fsMcFMEmvbAfQ7xV+yQEUCM3NjfJw2F7GoKt040lqDOm8IhN?=
- =?iso-8859-1?Q?qz4rzvtRNV54RTsxyiVII18HaLCbG3MMXxBNChWhQxYNM+FFIkyCyMIlPY?=
- =?iso-8859-1?Q?2f5Hk1XDIFtAXHak8/PRo5tnV4RsJcfKScyPyYJ+HkcmKrbsZaB+n/8zVD?=
- =?iso-8859-1?Q?Fe24CFwZSfoQ3TZ6YKMKsWCLVQoSsZTD1kRuBjx+n5qyV0qTpGpmu1vzVb?=
- =?iso-8859-1?Q?9imzh/SFQjHyFb65KFRL9iReqQUUMBJw+twh6B88k9YyNRL29xk0nWZ8+j?=
- =?iso-8859-1?Q?F2iboa3NmcvfgbN9aYWQRMF/YzOyXldhR6evmhNyeM73FODgxjS8qHU1hT?=
- =?iso-8859-1?Q?NUpQxUYEkSdAsvwbyKjzZmTrAQqOz03pI0/MiS8KyI1WSrYtrzUfrXN9Xx?=
- =?iso-8859-1?Q?FLoQI2e2RZSgEdPaxGYSOOwtNIebuvOubvfotQBmZ2fT0i45sXW65U1ask?=
- =?iso-8859-1?Q?4OkK0sws+mwzogfgYSB2dzyreVQhKcTma/uODuLTpIJPCFqU7e22Y/mQ1r?=
- =?iso-8859-1?Q?R3SS8vvOvGjKDlfCpd29wCkoeyHHtZ3Y3iPRgSz1Gl0e8fdDZpuO3GlmD4?=
- =?iso-8859-1?Q?yYNMm0pvVzJ84J79G+uN8AvgeY4zI3mA3KKsBuvB9Pg55VpW6sICxqlnyA?=
- =?iso-8859-1?Q?SG0CWvgfn1pEtlbf1lPYauKdWJzWTqwqHYD3whJ9bsRvqeZfBXKaSCWId/?=
- =?iso-8859-1?Q?w4zR5mqPQURHRZWGk4WT8MrtMMU0ivw0oDUPvzmIkdMQfIO8lb+OArrapk?=
- =?iso-8859-1?Q?Iq7EzaleF31+nTjGz5sepJNTl+Upl6TNvhdmnG6Np+DrEBgfwxTaHoGftF?=
- =?iso-8859-1?Q?eiAM+0YGSov3yhlpnc3NdUGmxDkXhvSH7CWMLfvVZaRWjCYVzaP98Uy/6Z?=
- =?iso-8859-1?Q?N3f3TqhqvHrfBvdv72NNtlWwltify1QHJVRl0i9ZfriknLellRTiR+fYh5?=
- =?iso-8859-1?Q?P8hYfh4GsM2qDRQaSJSAqo48m9rfQCXTb5lD8ns3o62WOJAS2B7lf33mk/?=
- =?iso-8859-1?Q?CqLfTq7Nb+jSRtyic4tGPOqfQ+3hYbh2bThB4/ZzZtZewGRS4HQ2uzdLom?=
- =?iso-8859-1?Q?0UoCMrb6ckP2QVVO/qTzDwDfuNDvdum79dDQ6H2VHrBt6V2nHvIasQqn/9?=
- =?iso-8859-1?Q?106txjxh+7Xd5DegBg4DXmvPJUzlRweer5QH4uq7LlAiD1HsuC9sLceam8?=
- =?iso-8859-1?Q?0Ndo5dMQtV5CLUCSmb2860mnChG0OXwealR/GVAoEgClQniW0e/gIllvoj?=
- =?iso-8859-1?Q?Ggx12jgMm0gJzt76QzVxSHI9Myzl/iq7OMiE0eguIWX6qPyW8O/QtPTFAV?=
- =?iso-8859-1?Q?+pjb7xZWsshFTcafCmBr3fgZ92UMYXXoZpVgfsY5HO67bscEDcCSK7Gv6D?=
- =?iso-8859-1?Q?RshgpyfH/w=3D=3D?=
+ =?iso-8859-1?Q?0NeYHojW4sHPzc/hJ4n/KQPOeTnczeColckUAZTBN3JRuTCGg7TwlGW2T7?=
+ =?iso-8859-1?Q?Gc/L28z5uBo4Q1UcbOzqmnsojaH70n5qw4BGjQCZ7SaoEabV43gdc03yTc?=
+ =?iso-8859-1?Q?47ws2NaEYna9QJ09M7epWuBiVnPeTP9uXJPBehqvqyWrPiG8U4xszsufgJ?=
+ =?iso-8859-1?Q?9i3006y4OzCaa0g+eHfsJEUn6WCLe4SSchgzO0gPOo532130TT/koo4aaf?=
+ =?iso-8859-1?Q?1KI3Kz+fxutPC7lU1FuETzTTtUlwv/NuBpxhnkNJfIdB1j54jy9gV1QyKf?=
+ =?iso-8859-1?Q?dPPZrRuUb4+D+NxYXg0DRvm0JQ7vw5h8aNGdkE2ATQScnEDgrJolTwfwyw?=
+ =?iso-8859-1?Q?OCGHT1u3nxkVqP5e1c9bCtCmW5DoCiiGGWtZJjHbFlN40i2OcVbQB7U1Pe?=
+ =?iso-8859-1?Q?EhbnzAZE6wWPXNwVxd+M/qcIixEF82Bd/TqIhU0cxkqtfkTl0t3U3X5S+T?=
+ =?iso-8859-1?Q?puk/Op/uY2n01iCGKldpN9dD2dSanDHoyReE2vsh3oCzpbskARUN+MMzxq?=
+ =?iso-8859-1?Q?jyJj02ryMUnZlLKXzIJ+lbmUc9SsPWs+gn/V/NSBxypkWGeP7J2CfPa9bD?=
+ =?iso-8859-1?Q?19NLABR+mxqRynmEqgxWWjyDe6z9duUUfLBFQ3SkFmOQ0G8Usv0jHf+R5j?=
+ =?iso-8859-1?Q?TwPWASpgMW4P0izaGqGpyc5L8BljGK6n6HG48w0FcxudEz/emXxAtkqX7f?=
+ =?iso-8859-1?Q?vIoRQN9M2cTHwt8NkkdD6sfIqWueWXkZQG0m6MpqcQDu6NG9N9zZa0AScs?=
+ =?iso-8859-1?Q?zREc9lRYvcND4zE1nL6P0rDI03W/TA+70yVWOrTUQk7Mm9fvBXgYl1cEGf?=
+ =?iso-8859-1?Q?fzKsYH17yqbw7OzMWgtTD1w6CPGAgaahRyBDD7E4VTpHObkHqYHB6VE+p0?=
+ =?iso-8859-1?Q?FTOifX19Wp89TNmjXtQzc6dC/rLNFgu5Y+XvjmiZjqU+KBhgo4E3rh+1Vt?=
+ =?iso-8859-1?Q?nd4M069ktAZ71NBjjJs4F+2o+j106acz+cntrgZ+oyxrneVgzAcxDcKMsw?=
+ =?iso-8859-1?Q?CsN2MenAajbQyWj0hjE5lHYG9GjXMOKB3EK7MhCLNAfd+HtT4q4Bn2AsHq?=
+ =?iso-8859-1?Q?ib+mUPzXBhzzPvnClxAyKBG/2OttgvnQ98R7ATgjo4W8halQB5C419HmyZ?=
+ =?iso-8859-1?Q?3Cpe4ITP+sbInotJP89if3YMPJrgOKTpVXflwnBynAnbJ/AUkCL4ITENSQ?=
+ =?iso-8859-1?Q?5YdcIoOICdjLWjHx8271ufzoqMZjywB0O5w4dqbRVAFBjWYItw1V/hm5Wa?=
+ =?iso-8859-1?Q?VeCXz1rdjMSwr0u/Tz57Fvx433/mwfLH4bYLgRGB23uA8zTMSd+G+6OXZk?=
+ =?iso-8859-1?Q?bThPY4nR5EmN13iG5D0SilBrY0OYlz8y+OCH3ysqvAWO/uD2FvgR1ZDDSP?=
+ =?iso-8859-1?Q?lDej6buIUJ8Z22zs2PV15a/zAArMyfsYw9EYISV2OyFEC2bgmr7ucqIdeR?=
+ =?iso-8859-1?Q?5gkc83SnBcFwsMVdotuU2yGPQVVuCrZ58qVpmGZ27JciWa4LV3ir/qyXmn?=
+ =?iso-8859-1?Q?VFngvGrWcY12NAJqwZEP3lAuzRxfwx21/TKK5QNc39EpZ2RUnADZ9aePZY?=
+ =?iso-8859-1?Q?HZQnCJSqTDRf7W65Eyb/sJjIHA45ECxMkDrAcBsd1Cb0s+afQagjff7tDp?=
+ =?iso-8859-1?Q?J5twlaE/Q2ma8UIEbwOJ6HHRGuoDIncejqWgg2bFGkoLS+wrsDG8/D1kqm?=
+ =?iso-8859-1?Q?VkofzFHxxxzIUVmciPYN7+7uzSqR9juvx1Kr9w/7bgvK05nSen6oMLKrDZ?=
+ =?iso-8859-1?Q?if2qYRUPnOl/0Q0q1XJS0cfMRM9T2Klmfi34rZRPjLFGlmgOGTWFhn/RTK?=
+ =?iso-8859-1?Q?bWki7tVJkg=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
-	BXFk9oeTfhlfCDjhIdiR6rCp3AXefUgRBOn9F1RA8wsZmvQCc0gSGHwmfST9ytoS6f03UtxEbWEMZ8tWJYNojlkqlap4OwNgoJQPHsB46npHZsMYN/OUVB28Kc80OeIrMixV1RKIYdl5l9fyzOYEId+g/C9lBlk/28mhWEjpSJhwrdBVQW8y5YjRkxNgs0nte5buGejsheDGiIWdN7KQyFd58bOh87rP9RpewPPIUaKTx2bMukiKiKcbrUQTh5AcCsdQUleMe0KJycGyUJWLPOMJDWlRP7QXT+hk3aNBpYbYJV6kfM2m9mZKA+TCqTNwuaT5WxA35v0Xxs+xScFHwA==
+	bBE2gkQ52fphwmFhxv3cg/I9fAv92C1jTyKWkU5K8j/Qri4Y8fMY4lPwM5zXiyJW0Wqo7fGLCB9azI1EyERfg6quR86DY6Z49NuyuHwWLUgasPIz2YTKJvlkbMwSmQQnz1c6bEM3G/clh83aUya51wE4P7CHKuayEontUu30/Ygh4SM3ebuqdKKoFMhqkCjiGVfp0hNJMVxP2SmUgihl729mNGk9hjD4WoZnXmA7lpeVa2d4Cweq7Vo9XdinxMoVCe+L0S6XJ3eGvD12RfEvEmdv0ZYD+URuJRaojR+c2Wk50rfGAv51xkJSJFyFzOW/K6G1r6Vi97y7g8BH+TyPig==
 X-OriginatorOrg: aspeedtech.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SEZPR06MB7362.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 12d57e8a-2e2b-4fe2-ff3b-08df66e1add7
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:17.9951
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e9c37e1-13cd-4732-fdc7-08df66e1b114
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 01:59:23.4499
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ggabTRBjdriPv1wtueH2VPh9arcd+P42Vp/MYlL+cKIGAjUiXAXstTkMHlaEHuOVSEEM32Qd2+JL/V9TnxV9NhmmXpGKu7aR94YF+qN5lQg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY8PR06MB9175
-X-purgate-ID: tlsNG-4011c0/1798682365-589C9CFC-0D85A149/0/0
+X-MS-Exchange-CrossTenant-userprincipalname: WaYpAtHFyomENX3fBCY/ZUJSxuCdLUWcvTfyGl2Mlrpm/N5lnF0YPb+EQUZkpEFtDAL+vU/W93Qc50O/NJ7RinSA5FElH5kfU5tvc3J1I7Q=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB7003
+X-purgate-ID: tlsNG-d25034/1798682366-036D6A5B-BDCC5FEC/0/0
 X-purgate-type: clean
-X-purgate-size: 2523
+X-purgate-size: 1114
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -170,68 +168,32 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add auto-hub and leave it off. hw_compat_11_2 turns it on, so an older=0A=
-machine type keeps the hub it has today and a guest saved by an older=0A=
-QEMU still loads.=0A=
+xen-usb gives every device a port number. usb_claim_port() then uses=0A=
+that port, and never reaches the automatic hub.=0A=
+=0A=
+Set auto_hub to false. Every bus creator then sets the flag itself,=0A=
+and usb_bus_new() can stop setting a default.=0A=
 =0A=
 Suggested-by: Gerd Hoffmann <kraxel@redhat.com>=0A=
 Signed-off-by: Jamin Lin <jamin_lin@aspeedtech.com>=0A=
-Reviewed-by: Marc-Andr=E9 Lureau <marcandre.lureau@redhat.com>=0A=
+Acked-by: Marc-Andr=E9 Lureau <marcandre.lureau@redhat.com>=0A=
 ---=0A=
- hw/usb/hcd-ehci.h | 4 +++-=0A=
- hw/core/machine.c | 2 ++=0A=
- hw/usb/hcd-ehci.c | 1 +=0A=
- 3 files changed, 6 insertions(+), 1 deletion(-)=0A=
+ hw/usb/xen-usb.c | 1 +=0A=
+ 1 file changed, 1 insertion(+)=0A=
 =0A=
-diff --git a/hw/usb/hcd-ehci.h b/hw/usb/hcd-ehci.h=0A=
-index b5ac9c8670..db9db537ff 100644=0A=
---- a/hw/usb/hcd-ehci.h=0A=
-+++ b/hw/usb/hcd-ehci.h=0A=
-@@ -269,6 +269,7 @@ struct EHCIState {=0A=
-     bool migrate_fetch_addr_64bit;=0A=
-     bool caps_64bit_addr;=0A=
-     uint32_t ctrldssegment_default;=0A=
-+    bool auto_hub;=0A=
+diff --git a/hw/usb/xen-usb.c b/hw/usb/xen-usb.c=0A=
+index caf9efbb77..5d1dbe6b1b 100644=0A=
+--- a/hw/usb/xen-usb.c=0A=
++++ b/hw/usb/xen-usb.c=0A=
+@@ -1023,6 +1023,7 @@ static void usbback_alloc(struct XenLegacyDevice *xen=
+dev)=0A=
  =0A=
-     /*=0A=
-      *  EHCI spec version 1.0 Section 2.3=0A=
-@@ -336,7 +337,8 @@ struct EHCIState {=0A=
-     DEFINE_PROP_BOOL("caps-64bit-addr", _state, \=0A=
-                      ehci.caps_64bit_addr, false), \=0A=
-     DEFINE_PROP_UINT32("ctrldssegment-default", _state, \=0A=
--                       ehci.ctrldssegment_default, 0)=0A=
-+                       ehci.ctrldssegment_default, 0), \=0A=
-+    DEFINE_PROP_BOOL("auto-hub", _state, ehci.auto_hub, false)=0A=
- =0A=
- extern const VMStateDescription vmstate_ehci;=0A=
- =0A=
-diff --git a/hw/core/machine.c b/hw/core/machine.c=0A=
-index 20387eac63..f9cf5a2b49 100644=0A=
---- a/hw/core/machine.c=0A=
-+++ b/hw/core/machine.c=0A=
-@@ -43,6 +43,8 @@=0A=
- =0A=
- GlobalProperty hw_compat_11_2[] =3D {=0A=
-     { "base-xhci", "auto-hub", "on" },=0A=
-+    { "sysbus-ehci-usb", "auto-hub", "on" },=0A=
-+    { "pci-ehci-usb", "auto-hub", "on" },=0A=
- };=0A=
- const size_t hw_compat_11_2_len =3D G_N_ELEMENTS(hw_compat_11_2);=0A=
- =0A=
-diff --git a/hw/usb/hcd-ehci.c b/hw/usb/hcd-ehci.c=0A=
-index f371e567f3..29b85869c3 100644=0A=
---- a/hw/usb/hcd-ehci.c=0A=
-+++ b/hw/usb/hcd-ehci.c=0A=
-@@ -2636,6 +2636,7 @@ void usb_ehci_realize(EHCIState *s, DeviceState *dev,=
- Error **errp)=0A=
- =0A=
-     usb_bus_new(&s->bus, sizeof(s->bus), s->companion_enable ?=0A=
-                 &ehci_bus_ops_companion : &ehci_bus_ops_standalone, dev);=
-=0A=
-+    s->bus.auto_hub =3D s->auto_hub;=0A=
-     for (i =3D 0; i < s->portnr; i++) {=0A=
-         usb_register_port(&s->bus, &s->ports[i], s, i, &ehci_port_ops,=0A=
-                           USB_SPEED_MASK_HIGH);=0A=
+     usb_bus_new(&usbif->bus, sizeof(usbif->bus), &xen_usb_bus_ops,=0A=
+                 DEVICE(xendev));=0A=
++    usbif->bus.auto_hub =3D false;=0A=
+     for (i =3D 0; i < USBBACK_MAXPORTS; i++) {=0A=
+         p =3D &(usbif->ports[i].port);=0A=
+         usb_register_port(&usbif->bus, p, usbif, i, &xen_usb_port_ops,=0A=
 -- =0A=
 2.43.0=0A=
 
