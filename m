@@ -2,49 +2,49 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99749606A31F
-	for <xen-devel@archiver.kernel.org>; Thu, 31 Dec 2026 16:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD31606A31F
+	for <xen-devel@archiver.kernel.org>; Thu, 31 Dec 2026 16:11:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=pMtDxziI
-Received: from list by lists.xenproject.org with outflank-mailman.1553717.1724971 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=vates.tech header.i=@vates.tech header.a=rsa-sha256 header.s=selector1 header.b=n3TDLVFG
+Received: from list by lists.xenproject.org with outflank-mailman.1553727.1724979 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjIYx-0006ED-KL; Thu, 31 Dec 2026 15:59:35 +0000
+	id 1xjIjw-0001B4-Fo; Thu, 31 Dec 2026 16:10:56 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1553717.1724971; Thu, 31 Dec 2026 15:59:35 +0000
+Received: by outflank-mailman (output) from mailman id 1553727.1724979; Thu, 31 Dec 2026 16:10:56 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjIYx-0006E6-Gc; Thu, 31 Dec 2026 15:59:35 +0000
-Received: by outflank-mailman (input) for mailman id 1553717;
- Thu, 31 Dec 2026 15:59:33 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xjIjw-0001Ax-D0; Thu, 31 Dec 2026 16:10:56 +0000
+Received: by outflank-mailman (input) for mailman id 1553727;
+ Thu, 31 Dec 2026 16:10:56 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2ccd3e0850005f1c@swg.vates.tech>)
- id 1xjIYv-0006E0-PL
- for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 15:59:33 +0000
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2ccde56440005f1c@swg.vates.tech>)
+ id 1xjIjw-0001Ar-0e
+ for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 16:10:56 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xjIYu-00CE96-NB
- for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 16:59:32 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xjIju-00FIqK-Ua
+ for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 17:10:54 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1) (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2ccd3e0850005f1c@swg.vates.tech>)
- id 6b367be4-02d0-0a2a0a5309dd-0a2a4504c800-0
- for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 16:59:32 +0100
-Received: from [185.255.28.18] (helo=prod-mta-13.swg-srv.net)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2ccde56440005f1c@swg.vates.tech>)
+ id 6b367e73-02d0-0a2a0a5309dd-0a2a4502b638-32
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 17:10:54 +0100
+Received: from [185.255.28.34] (helo=prod-mta-13-01.swg-srv.net)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from
- <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2ccd3e0850005f1c@swg.vates.tech>)
- id 6b367be4-b57f-0a2a45040019-b9ff1c1280b5-3
- for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 16:59:32 +0100
+ <prod-mta-13.8631fc262581453bbf619ec5b2062170.1a2ccde56440005f1c@swg.vates.tech>)
+ id 6b367e8e-4900-0a2a45020019-b9ff1c22852b-3
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 17:10:54 +0100
 Received: from mail2.vates.fr ([37.26.189.201] mail2.vates.fr)
- by prod-mta-13.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
- 1a2ccd3e0850005f1c.008 for <xen-devel@lists.xenproject.org>
+ by prod-mta-13-01.swg-srv.net (ZoneMTA - prod-mta-13) with ESMTPSA id
+ 1a2ccde56440005f1c.001 for <xen-devel@lists.xenproject.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Thu, 31 Dec 2026 15:59:27 +0000
+ Thu, 31 Dec 2026 16:10:52 +0000
 Received: from [192.168.1.72] (areims-651-1-80-194.w90-18.abo.wanadoo.fr
  [90.18.187.194]) (Authenticated sender: baptiste.le-duc)
- by mail2.vates.fr (Postfix) with ESMTPSA id 5F34D92003E;
- Thu, 31 Dec 2026 15:59:26 +0000 (UTC)
+ by mail2.vates.fr (Postfix) with ESMTPSA id 2FBAA92003E
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 16:10:52 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -53,43 +53,35 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=selector1 header.d=vates.tech header.i="@vates.tech" header.h="From:Subject:Date:Message-ID:To:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Feedback-ID"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vates.tech;
- q=dns/txt; s=selector1; bh=fyhnvKSmuxzO5eF03kKgvsd8cOuQ0SYucC59hehiHP4=;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
- b=pMtDxziIrncq2nK5x9aPcd5fLG4dFro+KXpRFQ9UZcFa03fo7WZTl3Mbi7UisOXsS3Sy/NDlU
- xZlYgACDYhzzawPwmiNP4EUFOMtYJ8VDdcguoYr222GZAmY52hAnT9TKchEqi3KMjmg7+hCdMy+
- o7+Wn3J3SB+c/hTbNzcNYFFk5fi1oioB3Z7HYJ/7LH8srgecbClQPnc/KFRC/ASn0DUWNpPfK8L
- ZE/L1IJgEmS7v1STmtLyfikGiKuNIdobQMonALlUUzJLF0/CHYyx8fGGRduW8w/7bu2ObpD9zZU
- 5zcJzPXDuGq8o4Yf1LfWrmpeHB/+P5ltfkPlKpDQKK8A==
-X-Zone-Loop: 1ee54f6b9bdc814675c7cf5f44684f317da4e7e13e3e
+ q=dns/txt; s=selector1; bh=Rzv7Emv4deFVL1Clh1ibVHE4A4+UjNaiIz3IjxBixkA=;
+ h=from:subject:date:message-id:to:mime-version:content-type:content-transfer-encoding:in-reply-to:references:feedback-id;
+ b=n3TDLVFGCklJb0JNo7RT/lPm6j4t34HBJwSgogs2C3+mFTx2KwQVtONLP8MihyyIlsKD1uV5P
+ +wXrB02j7hPYGwx/ohksUP87jipDZ1h1HqxLLXlDA2Av5vWCE4MYJCeP6JcJzYAcP9SHya8MUiF
+ qyYGaDn7kjoxlvBzQX+XGgZevfkGOtgHpl7XIF7bK3NVsjBybQ9UHUyKKeJJ+gkO7piQG+9V7nZ
+ pyY2+AUkCiIvaLbaj6s+ZiDRfpducEa733tEWX23FOMy4mgSeXDrO0zNgbeZh0csAbJ1L3TRS7o
+ fdH5wMxJbfg9F1g3DuxKlu07r498zddHusSYYwf+EC7A==
+X-Zone-Loop: f8356a0d04a3f83eb8390cb2c6c7b9461197a5c92307
 x-campaign-type: default
-x-transaction-id: 04551528-1913-4d87-bde6-2a28a9707dcd
-x-swg-uid: 01-57ffc8b8-7614-4451-aea8-9297b8f28247
+x-transaction-id: 8790ac54-901d-4d47-aa7d-d0d17b2d3e87
+x-swg-uid: 01-324c11de-395e-4258-bac3-bb89f16572ab
 X-Mailer: Sweego
 Message-ID:
- <1798732767.8631fc262581453bbf619ec5b2062170.1a2ccd3e0850005f1c@vates.tech>
-x-swg-bid: 1798732767.8631fc262581453bbf619ec5b2062170.1a2ccd3e0850005f1c
+ <1798733452.8631fc262581453bbf619ec5b2062170.1a2ccde56440005f1c@vates.tech>
+x-swg-bid: 1798733452.8631fc262581453bbf619ec5b2062170.1a2ccde56440005f1c
 Feedback-ID: default:8631fc262581453bbf619ec5b2062170:Sweego
 x-campaign-id: default
 x-client-id: 8631fc262581453bbf619ec5b2062170
-Date: Thu, 31 Dec 2026 16:59:26 +0100
+Date: Thu, 31 Dec 2026 17:10:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v3 1/2] xen/riscv: check that riscv,num-ids is 64 * n - 1
-To: Jan Beulich <jbeulich@aol.com>
-Cc: Alistair Francis <alistair.francis@wdc.com>,
- Connor Davis <connojdavis@gmail.com>,
- Oleksii Kurochko <oleksii.kurochko@gmail.com>,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Anthony PERARD <anthony.perard@vates.tech>,
- Michal Orzel <michal.orzel@amd.com>, Julien Grall <julien@xen.org>,
- =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
-References: <1798723177.8631fc262581453bbf619ec5b2062170.1a2cc418db6000f201@vates.tech>
- <1798723357.8631fc262581453bbf619ec5b2062170.1a2cc444a78000f201@vates.tech>
- <4621108d-546a-4a37-87d2-05dcf4902916@aol.com>
+Subject: Re: [PATCH v5 16/39] xen/riscv: add guest instruction read helper
+To: xen-devel@lists.xenproject.org
+References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
+ <1891821f70292cad88882bab4d4dbe1cef4d06c6.1798106449.git.oleksii.kurochko@gmail.com>
+ <1798731804.8631fc262581453bbf619ec5b2062170.1a2ccc52e560005f1c@vates.tech>
 From: Baptiste Le Duc <baptiste.le-duc@vates.tech>
 Content-Language: en-US
 Autocrypt: addr=baptiste.le-duc@vates.tech; keydata=
@@ -117,54 +109,66 @@ Autocrypt: addr=baptiste.le-duc@vates.tech; keydata=
  BGD2Fy79b/hYWyBqhayPBEjwGW75u4/yn+Yqy1PgG3hIcvg7GSuT3akhHZSB2Mbguzcoyf9Q
  DJl6t33JxPRkkNrEdkPPmRlQCTSiUkVjKqMDF3jlINWsJ5t4jKFsNF91ksdw7aQgiX+tQIpE
  ugMC1NuNi5dDGip66bw=
-In-Reply-To: <4621108d-546a-4a37-87d2-05dcf4902916@aol.com>
+In-Reply-To: <1798731804.8631fc262581453bbf619ec5b2062170.1a2ccc52e560005f1c@vates.tech>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-Bm-Milter-Handled: 4ffbd6c1-ee69-4e1b-aabd-f977039bd3e2
-X-Bm-Transport-Timestamp: 1798732766593
-X-purgate-ID: tlsNG-ebf023/1798732772-583C0B50-8DEFAA36/0/0
+X-Bm-Transport-Timestamp: 1798733452241
+X-purgate-ID: tlsNG-720697/1798733454-F359C6C6-F0598D32/0/0
 X-purgate-type: clean
-X-purgate-size: 1342
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
-	version=4.0.1
+X-purgate-size: 2153
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 12/31/26 4:49 PM, Jan Beulich wrote:
-> On 31.12.2026 14:22, Baptiste Le Duc wrote:
->> From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
->>
->> According to the AIA spec, the number of identities an interrupt file
->> implements is one less than a multiple of 64, from 63 to 2047. Only the
->> range of riscv,num-ids is checked though, so a host IMSIC node with e.g.
->> 100 there is accepted, although no such interrupt file can exist.
->>
->> Introduce imsic_nr_ids_valid(), which checks both the range and the form of
->> the number, and use it to reject such a node.
->>
->> Fixes: c9bd8b322ecb ("xen/riscv: imsic_init() implementation")
->> Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
->> [Baptiste: leave the riscv,num-guest-ids check to a separate patch]
+On 12/31/26 4:45 PM, Baptiste Le Duc wrote:
+>> [ ... 28 lines skipped ... ]
+>> Changes in v5:
+>>   - Report an access fault taken while reading an instruction as an
+>>     instruction access fault, as is already done for a page fault.
+>>   - Leave only the hlvx.hu accesses in asm(), each done by the new
+>>     read_guest_insn_parcel(), and check for a compressed encoding with
+>>     INSN_IS_16BIT() and combine the two parcels in C.
+> Great.
+>> [ ... 137 lines skipped ... ]
+>> diff --git a/xen/arch/riscv/include/asm/guest_access.h b/xen/arch/riscv/include/asm/guest_access.h
+>> index e94aa838a3..ea9c7906e8 100644
+>> --- a/xen/arch/riscv/include/asm/guest_access.h
+>> +++ b/xen/arch/riscv/include/asm/guest_access.h
+>> @@ -5,6 +5,7 @@
+>>   #include <xen/types.h>
+>>   
+>>   struct domain;
+>> +struct trap_info;
+>>   
+>>   unsigned long raw_copy_to_guest(void *to, const void *from, unsigned len);
+>>   unsigned long raw_copy_from_guest(void *to, const void *from, unsigned len);
+>> @@ -25,6 +26,34 @@ unsigned long raw_clear_guest(void *to, unsigned int len);
+>>   unsigned long copy_to_guest_phys(struct domain *d, paddr_t gpa, void *buf,
+>>                                    unsigned long len);
+>>   
+>> +/*
+>> + * Read an instruction from guest memory
+>> + *
+>> + * @guest_addr: Guest address to read
+>> + * @xlen: Effective XLEN of the guest, 32 or 64. The addresses read are taken
+>> + *        modulo 2^XLEN, as by the guest's own fetch.
+>> + * @trap: Output pointer to trap details if something went wrong during read.
+>> + *        It must be zero-initialised by the caller: it is written only when
+>> + *        an access faults, so trap->scause == 0 on return is what tells the
+>> + *        caller that the read succeeded.
 > 
-> Imo this shouldn't be here, but ...
-> 
->> Signed-off-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
->> ---
->>   xen/arch/riscv/imsic.c | 13 +++++++++++--
->>   1 file changed, 11 insertions(+), 2 deletions(-)
-> ... somewhere here in the revlog. Same for the other patch. Can of course
-> easily take out while committing, if the two of you now agree on this
-> shape.
+> That seems a bit odd: as mentionned previously caller forgetting to zero
+> @trap would get a bogus failure, and the second parcel wouldn't be read.
+> I'd prefer to have read_guest_insn() take an unsigned long *insn and
+> return 0 in case of success and 1 otherwise, with @trap only being
+> meaningful on failure.
+Btw we shouldn't we use unsigned int *insn?
 
-Makes sense, I'll put such notes in the revlog from now on. Thanks for
-offering to take it out while committing, that's fine with me for both
-patches.
 
-> Jan
-> 
 
