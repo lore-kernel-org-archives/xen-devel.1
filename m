@@ -2,43 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 008DC606A69A
-	for <xen-devel@archiver.kernel.org>; Thu, 31 Dec 2026 08:49:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45828606A31F
+	for <xen-devel@archiver.kernel.org>; Thu, 31 Dec 2026 11:03:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aol.com header.i=@aol.com header.a=rsa-sha256 header.s=a2048 header.b=munzvTZY
-Received: from list by lists.xenproject.org with outflank-mailman.1553403.1724815 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3/+zjSy
+Received: from list by lists.xenproject.org with outflank-mailman.1553513.1724841 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjBqb-0001j7-7j; Thu, 31 Dec 2026 08:49:21 +0000
+	id 1xjDwU-0003gF-3J; Thu, 31 Dec 2026 11:03:34 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1553403.1724815; Thu, 31 Dec 2026 08:49:21 +0000
+Received: by outflank-mailman (output) from mailman id 1553513.1724841; Thu, 31 Dec 2026 11:03:34 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjBqb-0001j0-4Y; Thu, 31 Dec 2026 08:49:21 +0000
-Received: by outflank-mailman (input) for mailman id 1553403;
- Thu, 31 Dec 2026 08:49:19 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xjDwT-0003g4-Um; Thu, 31 Dec 2026 11:03:33 +0000
+Received: by outflank-mailman (input) for mailman id 1553513;
+ Thu, 31 Dec 2026 11:03:32 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <jbeulich@aol.com>) id 1xjBqZ-0001ir-Ls
- for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 08:49:19 +0000
+ (envelope-from <oleksii.kurochko@gmail.com>) id 1xjDwS-0003fy-9o
+ for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 11:03:32 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xjBqZ-00BV7H-2t
- for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 09:49:19 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xjDwR-00Elh3-My
+ for xen-devel@lists.xenproject.org; Thu, 31 Dec 2026 12:03:31 +0100
+Received: from [10.42.69.2] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b3616a3-e002-0a2a0a5209dd-0a2a450bc2e2-42
- for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 09:49:18 +0100
-Received: from [74.6.132.40] (helo=sonic306-1.consmr.mail.bf2.yahoo.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <jbeulich@aol.com>)
- id 6b36170d-c87a-0a2a450b0019-4a068428a593-3
- for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 09:49:18 +0100
-Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic306.consmr.mail.bf2.yahoo.com with HTTP; Thu, 31 Dec 2026 08:49:17 +0000
-Received: by hermes--production-ir2-7c4859dc89-l8wgb (Yahoo Inc. Hermes SMTP
- Server) with ESMTPA ID d82f679c484f7b4c7faee21904850dc6; 
- Thu, 31 Dec 2026 08:49:15 +0000 (UTC)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b36367d-e002-0a2a0a5209dd-0a2a45028c28-14
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 12:03:31 +0100
+Received: from [209.85.218.42] (helo=mail-ej1-f42.google.com)
+ by tlsNG-720697.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <oleksii.kurochko@gmail.com>)
+ id 6b363683-4900-0a2a45020019-d155da2aa82a-3
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 12:03:31 +0100
+Received: by mail-ej1-f42.google.com with SMTP id
+ a640c23a62f3a-c5588e01920so1223227466b.0
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 03:03:31 -0800 (PST)
+Received: from [192.168.1.6] (user-109-243-65-71.play-internet.pl.
+ [109.243.65.71]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c5a62b8a92bsm362760166b.85.2026.12.31.03.03.29
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 31 Dec 2026 03:03:30 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -47,63 +50,56 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=a2048 header.d=aol.com header.i="@aol.com" header.h="Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048;
- t=1798706957; bh=qcIDmoZ7yYD9KriHETYc8cTaKsAI6DJcbW6/qFlnELw=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=munzvTZYvYjss3ITM7N+EJySodWQuozg+/Wu77tun7NBn+FUwbP0j85b/EcbiVNAvs6FHw4bknO
- wRNeYfxvc/KkENBe1ZKgT/saMJJE16fgNnh2OfhaD7eztQX5LicMm14+qlUwb0Rg4+a241l8kk6a6
- IXLQkcVygyYR7D0G+D3zuMajEpNaTUKHhSMGSqAFmkXJzkItos5fIeky3AobzxWoshVCHXtO77WFg
- TZJARLGj8JIXoHtQVrX4Pm+/PlNDEyjJxOWgJJEF+f3HqhUkm/g8+41P7EmeJL5bdFf18fe6H2ERt
- yX1skF0fNalnUPNsjnqf3KJbb9+x+yWHraig==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1798706957; bh=o2Cmo3/2pWZpFwrNZT8gHUb/5bqjy1wW8NA5KAfviSo=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=kS6pY/aSvRB6vfjsgbbzH03UXGF
- RZCgkyeb3GXG0peJYPGWpCwzJzjp0kfZ8Dg8a3cdEQKzXi1v1h36U9qTQ0Ow5XvV+d0lrA77GN09g
- DGhwtHpJYrxCkhq26EK7pghZgIyodWj5cJroVoHVuVgCrzD6qwNOyptSZSD0GnhZuHGWQff+7DlET
- RgUn8Jthk57SkZL8TELgYoFh97QoM5KVfVsbvxUd/NPENgIW+hlresly8DkTKQWqjKQVbzK5h9y8z
- IdbvMJhRODMtO9rtASUs2QYsQt8P8oGlLi3YyoJoKowAfORYU6h0Cao1q0clbkLvW4KOQU9U0y0ks
- ZLzzjvw==
-X-YMail-OSG: AX3f9TEVM1liB24ToqCrLOvd9nJOPdYtMt_Em_BTLruvjyZs9nnO3TjDpp1T6i1
- oYHePRcwDpfx0Br20f5VyZd2FjYLA.buiiFB7lUy0WAwjei6V.H2rG6xrTa9M7LtXgspF.UIuefk
- yzYf6U.Fh_EvnGwT5f9SlkAOTHDWE4Ft9aGbRlnC.7OV_6yfit0EGDu.eO2Rd.aSrFwJ5KUqkgKS
- SkIKKhm3vElqVAVBHi2NeZLiyAMfolX8KZH1gGPnAZUQCSqP9totD.Px6WmCLi4ds9FNuWYna6Z0
- 8ZuCYqTHpwfPkTuYUYNAbvI.O375CeV3VbKQweI8ut8Z9WlLw7O4Fw5FoUZ.bPnDJ0p39C9Nza10
- 3EUb37240rPaWEc0smMGR00gJgy4goQV00g_SYqHv0ZDzIIeIXPLN_7KJLU5P4UQQefaCLDewQJZ
- 44X2Jsp2pt3S37omRPpFDvkHoQEABvLxTXFF0xKj88SYRfRZ9bgXX2k1q_LuTlAlIBa.zA8yH4Hc
- 2YYY5XQfIZzoOJIMApoq1wrjPbRafBB_akerGapDAPs6zxY1P_aUAEhjzTNfUiV8UgoahlZyvIJF
- vwXua7QcbU9BGTFbZqlsHBAbQW9tuJ8Dw0NpOR59PHtxJazYK1m5TN7IJ_qDSZr86wdnf9s_jYos
- S4XJnCgIveQ9pGOUq31yJafe0VWJ0u.uxw3OFMh0XQZ6nhNM9t4izg7jh_9voYjgFtJ8Z.jOyaos
- RL0t0OokI4NTofGCa3mZitwR5joSyF7NcGsi1piQiW7aPAWqaFLaHxiq9MtRCJ34k3NR95bVb7eH
- tY86p5uzFCs5m8pl0U3uNhEaHovN4FPAw2GeaUhC3zMBd0DfH6BwyJXDzjBqDfquqP8YjeaEVu7A
- Xm1..NWgob8fnxCjNu_R2P871vB0QXfL_Kikn9a2BtwT366GIWCHDM3xt.Zh3NoXwI24MZM6RVI3
- IYkXXtdhjWHOLtCZZFHqoLGJzzFQ7VO.rqp.11mKE.nwb.fbwvWWNim0mQ5SdJk_j8W85hRBCt6B
- zFQA4dcnWm3c_ZmX3xMrjjVaoV0ZbbQOVD_Ulv8WbbFQt7aGx6ChNF_rw7O9LsceuhUIpAo8z1UN
- optMygIIY4EAZ_PIjw6d2BnB0CT6f2T2xpYxPqCbNpXfDMWGKWSg2_OV83TchcLm3YxARTj7N7G0
- jvJJov_PRJkTv2TySpKxFIs2QNXo_K7ECdClhDHwp0.PwX8HFNNb99tn5jNWV9OwrebSLrFZc4KA
- oDO_YFRhu48tTxM2nfbjr4UHJNrTznQpaaY1gUcRDtSgwRC1SxkkNXhPmIrLn_vOrghIaPbIgPqK
- kGC3qJeBd4vlO8aRi42WzJgXuo1_YuVTUvSkEB5byL.47rOZuQOdQbQxAK5gwupnlcA5gupCa6sG
- Tf7_QTtubxzsIwVb_BfEuSkltYNWCJa3QJokIHAI_k3iNCd47U4DMXbSRPHuRLRnZDqosqB3_T3i
- X1mVW5ryy7m0V1DL2tq_bRpBs4RDh5PNl1AwAv8_AmUy9KMK7eFQIV0xgWLtMGlSrsQEhXuJ2fNW
- TZwqfU9CguOgC.YcPITMTt1uh9SNvh162L4XLMSu8h24x4XkjWJD_fY.pRcQ7s7hzEBrc1fmzLHY
- n9yJu9NoroxOuuUj_xImphMAJsocXsiwG1Do5pXKwIL7_kDp80ivPLLX82emjxjWy4DsxJy34Ngs
- 537OrtrnN2c4uXdSBalsWA0WZA9ADpVPq.u8Z_QMkWPaIncX4SyBTRCvhVMqbACQQr3YAKf.aJeo
- jwiRwjRpJ_oKxLHniSV4ECZYaHk3HeyBOSSHsTVu2exniBlg6bK.rARvgeZKqq2KFD9T.wSO_KTM
- Q01EqMATAmZey4cPw7.sacagMmD1k5ZkRkmQSKZq.QSG1B4AMPNl9zYm1PppVLvZj1_AayYYGiaa
- YuclPVGtFolgKZ8_lDObnoTlSDh0vNuDNMDCi4XcOk6Tbup8x8cMW_0uapLP.KkXkxbqzo3VU0B0
- KX0H_Tpsx31VE5YWMHmVXRixYU_HfZ84lCvvXPfhziN4qA6jTV27Lk1nfonQNlhZs0JCYGSyRCwR
- CXVTubChnbV2mni.XVkcEK2ymEstUFaSw7qK6FUFUdO.0w2cxBEGlkglAP4Y.HZiRV3m0QiV7f23
- 5JYPlrHc4ww3CZ4fMR.ukw9M2Ax6Y64cmubnRD6SDaOitTd5CweY0wg3m5WXvVPnIzIw6JvEpU8O
- dXuQYXqJDPXjnVMskmyDLqSnjPY30FCGIHB1P_zWTrI9Zw29DnbKZkvh5eZJUIFg-
-X-Sonic-MF: <jbeulich@aol.com>
-X-Sonic-ID: 8356a442-d11d-4464-a8ae-b1d0e7a28bdd
-Message-ID: <2f3684ce-22d5-465b-83d3-29e38b7abe24@aol.com>
-Date: Thu, 31 Dec 2026 09:49:13 +0100
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798715011; x=1799319811; darn=lists.xenproject.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vwkl3ceuzE7Dc1mDwmx9IYax7RKw/9Qb5LS8x7rYyYY=;
+        b=E3/+zjSyJSGm2wkqoPiSQT+J/newxRKEt5UW3MMDaQXstwQEV7ynbxo7EPfll4asvs
+         FQmUOYVMI5wF1ZtLL4Hmi0zYR7waGvHH1A5vKZ3xpl64Jwlnhtew7432KfvwV9ArIFGm
+         1I2Lgr1aF3NNDzzK7XpaLjMVWlEuCS7ItVNYFfeJRB3oqFDQx+M+iwftcFGVGISHMCtl
+         156Dk9B2Onbccp9NJoh2bY1O2ZFS5g9JEB5bLpLvxuHWckS2ZvNi0yalC4sxzNINkW3V
+         1WlA3Z/jQNz/PUivZIfOH66lIlTjmUWOITdmyD0gzsSE2WkCnhnsdtszu57JnmmRv38e
+         GOIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798715011; x=1799319811;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vwkl3ceuzE7Dc1mDwmx9IYax7RKw/9Qb5LS8x7rYyYY=;
+        b=cWSIcGC8veUa+fK+S2ZtDRMxxJznga9LgFp/mRUoOJhwwzFSlim9Y7bVX6qWpCAbqV
+         14uFKE3u87VTYpPVi8pgZo8IiC0j6sVHDzdlCosG5lApdrfIa6UUP+zowIupTbQTXUSb
+         VKTmHDxpSQAAPMOF3vMyWqfCV/Vvg2OyZW37tTNurLeOJo96ptNp8BxUj3kFjmuS1gGE
+         wWkASF5C9cYsVhjGhRuwg+m13Cm9WpNmznvwKVgSPOdfTA8xAyVeIxAznZE5mQ++FXQW
+         WdYaHxICY+o5J0ta46wUFduLCvojV5+hhqN7+MRmG2UHUqhznwKaxt3g1m8S3tOUz+GK
+         nmyA==
+X-Forwarded-Encrypted: i=1; AL+hErFEXKl1yxt+Um05Ydm4IvQAEuXcbpykXo/U6Lz1SezOAyyQVFkBDBBQRa/WL4xF/T8MB97LtZwTWPs=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uG9uGzL5wS6vuWWkr7U3WslFDUZI+8kD81hRGoOSymHElOYOpV6
+	4J3NQy6dz/Di04TbGxf/VKUguVf6VXoSN+Kl/hVcV0Qn+EHJRE0JKz8Y
+X-Gm-Gg: AZFdTZexAPGxZkBDa1XzZy6ztmiEvcblBICZ6DNcupckstZP7MPI0kks7deMCQzYjNN
+	72Bs7htuoBiQ73dgQA4GtP0UBNg8mP4yAppo52ciJNb+sP9KQr7/3GWHLIR1faenrAC0xwq7QNE
+	IXGIW1kq15xDdn7A6Nq9e1xzgIgVcyDGDgKHhHzbmwLtWRxVb0Sv/AhjpsiKWxVKgdvXYDD1qsO
+	aEMgz6Vzk0ULZ2R2Zy3DiZn4/EpLQHGxP3rqLOyAq27kvRKeWM7JQpkcPhKZV1dtuNINoRqQk4q
+	63hzWF6Ht57j4i3FtRCI6X/eXwsTY+iH2HsD8Rbs1ksijmeqfM4nd8gX7iZ0G87534ABv9Pw9iR
+	EEEn8QurBMsrgp2sBQCV83UAt/Ra0SvofgqQYYd1W+26MQqLNNb7FdftEl6TlZ+383ncFz0RtbS
+	eZi/ANuCgi+0yBMc/jJSmAXKzPt6glnRyC7tvZYdK6gZvOlQ1CiUuP5xXtN9kjxS1nfgm2/ubPg
+	eV9D0G5/jGsdDUbbyHx9QoqnfNNAbbWEiThpjXw3IyyFZny5mVKqBERvidW1hJwawurzgf1gHC/
+	FDuWdqpWm97LScVIYu4N8kZOO1UHG516M5uYHaJufoIctvxYOSTv1Teaxs6gqfi2F4lG+lLXzRy
+	XDRZNvL5ERu38se90JHfJhTMpNMAU54GYb9Dl9q1J0Uao
+X-Received: by 2002:a17:907:b41a:b0:c59:f610:994 with SMTP id a640c23a62f3a-c59f61010aamr1541672866b.0.1798715010848;
+        Thu, 31 Dec 2026 03:03:30 -0800 (PST)
+Message-ID: <7018c6ba-f400-45d6-9393-098bc69c634c@gmail.com>
+Date: Thu, 31 Dec 2026 12:03:29 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 13/39] xen/riscv: implement trap redirection to a guest
-To: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+Subject: Re: [PATCH v5 11/39] xen/riscv: extend exception tables with type and
+ data fields
+To: Jan Beulich <jbeulich@aol.com>
 Cc: Alistair Francis <alistair.francis@wdc.com>,
  Baptiste Le Duc <baptiste.le-duc@vates.tech>,
  Connor Davis <connojdavis@gmail.com>,
@@ -113,58 +109,213 @@ Cc: Alistair Francis <alistair.francis@wdc.com>,
  =?UTF-8?Q?Roger_Pau_Monn=C3=A9?= <roger.pau@amd.com>,
  Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org
 References: <cover.1798106449.git.oleksii.kurochko@gmail.com>
- <7554d953c51acf24b405678f4d38f401cf8c06f5.1798106449.git.oleksii.kurochko@gmail.com>
+ <011ef2953423844965b8d83b36ce95c3370e3bff.1798106449.git.oleksii.kurochko@gmail.com>
+ <caedab70-0169-4084-838b-ea5426ebffb8@aol.com>
 Content-Language: en-US
-From: Jan Beulich <jbeulich@aol.com>
-In-Reply-To: <7554d953c51acf24b405678f4d38f401cf8c06f5.1798106449.git.oleksii.kurochko@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+In-Reply-To: <caedab70-0169-4084-838b-ea5426ebffb8@aol.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.aol
-X-purgate-ID: tlsNG-42698a/1798706958-F597664D-5ABF8914/0/0
+X-purgate-ID: tlsNG-720697/1798715011-325946C6-30A56CF5/0/0
 X-purgate-type: clean
-X-purgate-size: 2028
+X-purgate-size: 6804
 X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 24.12.2026 17:12, Oleksii Kurochko wrote:
-> Two kinds of traps can't or shouldn't be handled by the hypervisor and
-> have to be reflected to the guest's own S-mode trap handler instead:
-> - Traps Xen takes on the guest's behalf, such as those taken by the
->   hlv/hlvx sequences Xen uses to access guest memory.
-> - Access faults handle_guest_page_fault() injects for a guest-page
->   fault that can never become an emulated access.
+
+
+On 12/31/26 9:44 AM, Jan Beulich wrote:
+> On 24.12.2026 17:12, Oleksii Kurochko wrote:
+>> --- /dev/null
+>> +++ b/xen/arch/riscv/include/asm/gpr-num.h
+>> @@ -0,0 +1,50 @@
+>> +/* SPDX-License-Identifier: GPL-2.0-only */
+>> +/*
+>> + * Based on Linux 6.16 arch/riscv/include/asm/gpr-num.h, with the
+>> + * register list turned into GPR_LIST() instead of being open-coded
+>> + * with .irp, so that it can also be used outside of assembly.
+>> + */
+>> +#ifndef RISCV_GPR_NUM_H
+>> +#define RISCV_GPR_NUM_H
+>> +
+>> +/*
+>> + * GPRs by ABI name, together with their register number (x0 .. x31).
+>> + *
+>> + * This is the single source of truth for the mapping; users expand it with
+>> + * their own per-register macro @x, and @sep as the separator to put between
+>> + * the entries. Among them, the layout of struct cpu_user_regs is checked
+>> + * against this list at build time (see regs_gpr_ptr()), so neither list can
+>> + * be changed without the other.
+>> + */
+>> +#define GPR_LIST(x, sep)                                            \
+>> +    x(0,  zero) sep x(1,  ra)  sep x(2,  sp)  sep x(3,  gp)  sep    \
+>> +    x(4,  tp)   sep x(5,  t0)  sep x(6,  t1)  sep x(7,  t2)  sep    \
+>> +    x(8,  s0)   sep x(9,  s1)  sep x(10, a0)  sep x(11, a1)  sep    \
+>> +    x(12, a2)   sep x(13, a3)  sep x(14, a4)  sep x(15, a5)  sep    \
+>> +    x(16, a6)   sep x(17, a7)  sep x(18, s2)  sep x(19, s3)  sep    \
+>> +    x(20, s4)   sep x(21, s5)  sep x(22, s6)  sep x(23, s7)  sep    \
+>> +    x(24, s8)   sep x(25, s9)  sep x(26, s10) sep x(27, s11) sep    \
+>> +    x(28, t3)   sep x(29, t4)  sep x(30, t5)  sep x(31, t6)
+>> +
+>> +/* Number of GPRs described by GPR_LIST(). */
+>> +#define NR_GPRS 32
 > 
-> Implement trap_redirect(), until now a BUG_ON() placeholder, for that
-> purpose. It makes the trap appear to the guest as if it had been taken
-> directly in VS-mode: the trap information is transferred to the guest's
-> virtual supervisor CSRs and the vCPU is resumed at its exception vector in
-> supervisor mode, following the trap entry rules of the RISC-V privileged
-> specification.
+> Is the comment really appropriate for an identifier of this name? NR_GPRS
+> ought to describe the number of GPRs the architecture has. And GPR_LIST()
+> ought to match that, not the other way around. IOW I think you want to
+> alter (or drop) the comment and then add a BUILD_BUG_ON() (which then may
+> have a comment saying that GPR_LIST() has to cover all architectural GPRs).
 > 
-> The implementation is based on kvm_riscv_vcpu_trap_redirect() from Linux,
-> with a few deviations:
->  - The function reads and writes physical VS-mode CSRs, so it is only
->    meaningful for the currently running vCPU. Instead of taking a
->    struct vcpu argument, it always operates on current.
->  - The MODE field of vstvec is masked off explicitly when computing the
->    exception target PC (exceptions always vector to BASE), rather than
->    relying on the hardwired zero bit of sepc to drop it on VM entry.
->  - Assertions document the preconditions: the trap must have been taken
->    from virtualized mode (hstatus.SPV set), and only synchronous
->    exceptions may be redirected - interrupts must be injected via hvip
->    instead, so that the hardware performs VS-mode trap entry itself,
->    respecting vsstatus.SIE and vectored vstvec dispatch.
+
+Agreed. I'll change the comment to describe NR_GPRS as the number of 
+architectural GPRs, and add to regs_gpr_ptr():
+
+   #define GPR_BIT(num, name) BIT(num, ULL)
+
+       /* GPR_LIST() has to cover all architectural GPRs. */
+       BUILD_BUG_ON((GPR_LIST(GPR_BIT, |)) != BIT(NR_GPRS, ULL) - 1);
+
+   #undef GPR_BIT
+
+I thought also about the option:
+
+   #define GPR_ONE(num, name) 1
+
+       /* GPR_LIST() has to cover all architectural GPRs. */
+       BUILD_BUG_ON((GPR_LIST(GPR_ONE, +)) != NR_GPRS);
+
+   #undef GPR_ONE
+
+but setting one bit per entry, rather than counting the entries, also 
+catches a GPR that is missing while another one is listed twice so I 
+will use the first option.
+
+>> +#ifdef __ASSEMBLER__
+>> +
+>> +/*
+>> + * Generate the .L_gpr_num_<name> assembler symbols, used to turn a register
+>> + * name emitted by the compiler into a register number.
+>> + */
+>> +#define GPR_NUM_EQU(num, name)  .equ .L_gpr_num_##name, num
+>> +GPR_LIST(GPR_NUM_EQU, ;)
+>> +#undef GPR_NUM_EQU
+>> +
+>> +#else /* __ASSEMBLER__ */
+>> +
+>> +/* The same symbols, defined from within an asm() statement. */
+>> +#define GPR_NUM_EQU(num, name)  ".equ .L_gpr_num_" #name ", " #num
+>> +#define DEFINE_ASM_GPR_NUMS     "\n" GPR_LIST(GPR_NUM_EQU, "\n")
 > 
-> STVEC_MODE_DIRECT and STVEC_MODE_VECTORED are unused for now and are
-> added only for completeness alongside STVEC_MODE_MASK.
+> Why the leading "\n"?
+
+It's a leftover from v4, where each entry put its "\n" ahead of itself. 
+It isn't needed: the asm text in front of it is expected to end with 
+"\n", as the lines ASM_EXTABLE_RAW() emits do, and in its only user, 
+read_guest_insn_parcel(), it follows "2:\n". I'll drop it.
+
 > 
-> Signed-off-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
-> Reviewed-by: Baptiste Le Duc <baptiste.le-duc@vates.tech>
-Acked-by: Jan Beulich <jan@xenproject.org>
+>> --- a/xen/arch/riscv/include/asm/processor.h
+>> +++ b/xen/arch/riscv/include/asm/processor.h 
+>> @@ -12,7 +12,19 @@
+>>   
+>>   #ifndef __ASSEMBLER__
+>>   
+>> -/* On stack VCPU state */
+>> +/*
+>> + * On stack VCPU state.
+>> + *
+>> + * The x0..x31 fields must remain contiguous and in architectural
+>> + * register-number order: code which resolves a register number to its saved
+>> + * value indexes them as an array anchored at ->zero. Where that block sits
+>> + * within the structure is of no interest, but nothing may be inserted in
+>> + * between its fields. The layout is checked against GPR_LIST() at build
+>> + * time; see regs_gpr_ptr().
+>> + *
+>> + * ->zero additionally has to always read as 0, since it supplies the value
+>> + * of x0 when x0 is used as a source operand.
+>> + */
+> 
+> I think this comment (except for the very first line) wants to move ...
+> 
+>>   struct cpu_user_regs
+>>   {
+> 
+> ... here, i.e. immediately adjacent to what is describes:
+> 
+>>       unsigned long zero;
+> 
+> This and what follows.
+
+I will do in suggested way.
+
+> 
+>> --- a/xen/arch/riscv/include/asm/regs.h
+>> +++ b/xen/arch/riscv/include/asm/regs.h
+>> @@ -4,8 +4,11 @@
+>>   
+>>   #ifndef __ASSEMBLER__
+>>   
+>> +#include <xen/bug.h>
+>> +#include <xen/nospec.h>
+>>   #include <xen/types.h>
+>>   
+>> +#include <asm/gpr-num.h>
+>>   #include <asm/processor.h>
+>>   #include <asm/riscv_encoding.h>
+>>   
+>> @@ -16,6 +19,33 @@ static inline bool guest_mode(const struct cpu_user_regs *r)
+>>       return r->hstatus & HSTATUS_SPV;
+>>   }
+>>   
+>> +/*
+>> + * Resolve an architectural register number to where its value is saved in
+>> + * @regs. Relies on x0..x31 being laid out as an array anchored at ->zero; see
+>> + * the comment above struct cpu_user_regs.
+>> + */
+>> +static inline unsigned long *regs_gpr_ptr(struct cpu_user_regs *regs,
+>> +                                          unsigned int num)
+>> +{
+>> +#define CHECK_GPR_INDEX(num, name)                          \
+>> +    BUILD_BUG_ON(offsetof(struct cpu_user_regs, name) !=    \
+>> +                 offsetof(struct cpu_user_regs, zero) +     \
+>> +                 (num) * sizeof(unsigned long))
+>> +
+>> +    /* Enforce the layout documented in struct cpu_user_regs. */
+>> +    GPR_LIST(CHECK_GPR_INDEX, ;);
+>> +
+>> +#undef CHECK_GPR_INDEX
+>> +
+>> +    ASSERT(num < NR_GPRS);
+> 
+> I think the two distinct "num" here are confusing. Please rename one to
+> disambiguate.
+
+Agreed, I'll rename the function's parameter to reg.
+
+> 
+>> +    /*
+>> +     * Not a speculation concern, but a convenient way to keep the access in
+>> +     * bounds in release builds, where the assertion above is compiled out.
+>> +     */
+>> +    return &(&regs->zero)[array_index_nospec(num, NR_GPRS)];
+> 
+> Personally I think the two &-s read a little odd / confusingly. I'd
+> suggest
+> 
+>      return &regs->zero + array_index_nospec(num, NR_GPRS);
+> 
+> yet I won't insist.
+> 
+
+Lets follow your suggestion, it looks fine to me.
+
+Thanks for review.
+
+~ Oleksii
 
 
