@@ -2,45 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FD1606A696
-	for <xen-devel@archiver.kernel.org>; Sat,  2 Jan 2027 13:02:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689BA606A31F
+	for <xen-devel@archiver.kernel.org>; Sat,  2 Jan 2027 13:03:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p31yM8qY
-Received: from list by lists.xenproject.org with outflank-mailman.1554965.1725255 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f6RhPtIN
+Received: from list by lists.xenproject.org with outflank-mailman.1553956.1725267 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjykl-0003OM-CH; Sat, 02 Jan 2027 13:02:35 +0000
+	id 1xjylN-0003x1-PD; Sat, 02 Jan 2027 13:03:13 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1554965.1725255; Sat, 02 Jan 2027 13:02:35 +0000
+Received: by outflank-mailman (output) from mailman id 1553956.1725267; Sat, 02 Jan 2027 13:03:13 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjykl-0003OF-9G; Sat, 02 Jan 2027 13:02:35 +0000
-Received: by outflank-mailman (input) for mailman id 1554965;
- Sat, 02 Jan 2027 08:24:53 +0000
-Received: from mx.expurgate.net ([194.145.224.20])
+	id 1xjylN-0003wu-Lc; Sat, 02 Jan 2027 13:03:13 +0000
+Received: by outflank-mailman (input) for mailman id 1553956;
+ Fri, 01 Jan 2027 00:15:27 +0000
+Received: from mx.expurgate.net ([195.190.135.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <ginger.jzllee@gmail.com>) id 1xjuQ1-0005j6-4n
- for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 08:24:53 +0000
+ (envelope-from <sariorkunemin@gmail.com>) id 1xjQIp-0008JV-PY
+ for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 00:15:27 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xjuPz-00DiCS-5C
- for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 09:24:51 +0100
-Received: from [10.42.69.6] (helo=localhost)
+ id 1xjQIo-00CwiJ-Jy
+ for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 01:15:26 +0100
+Received: from [10.42.69.10] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <ginger.jzllee@gmail.com>)
- id 6b38b444-8faa-0a2a0a5109dd-0a2a450683f4-28
- for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 09:24:51 +0100
-Received: from [209.85.215.177] (helo=mail-pg1-f177.google.com)
- by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <ginger.jzllee@gmail.com>)
- id 6b38b451-3eaf-0a2a45060019-d155d7b1b943-3
- for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 09:24:50 +0100
-Received: by mail-pg1-f177.google.com with SMTP id
- 41be03b00d2f7-ce1d6df6071so4119083a12.3
- for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 00:24:50 -0800 (PST)
-Received: from cqian-s3.. ([175.159.214.250]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb7aa48546sm37243265a91.0.2027.01.02.00.24.47
+ (envelope-from <sariorkunemin@gmail.com>)
+ id 6b36efd9-02d0-0a2a0a5309dd-0a2a450ad426-22
+ for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 01:15:26 +0100
+Received: from [209.85.128.53] (helo=mail-wm1-f53.google.com)
+ by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <sariorkunemin@gmail.com>)
+ id 6b36f01e-f2d2-0a2a450a0019-d1558035e139-3
+ for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 01:15:26 +0100
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4bf4c2d96e1so2324965e9.3
+ for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 16:15:26 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4f13ea99db3sm56732668f8f.45.2026.12.31.16.15.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 00:24:48 -0800 (PST)
+ Thu, 31 Dec 2026 16:15:25 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -49,59 +50,75 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From"
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798878289; x=1799483089; darn=lists.xenproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=naWZKVhlbxe6tl4ST5mmCUp/7N0mU1CoRN+gr2A4/uE=;
-        b=p31yM8qYa5Z5jwZ9rgEQz2K3v5MHuT9oiVR6xX3gptSD4HGkSQxoS4RCLzSwjuK5ag
-         RMHWki3JlL4lwWLPjDvonetKoE+5WV5jHZKCSyg+PllWSKg+I+IgMmX55iao0jf1laUE
-         W+RbZiNEgwn/HDbx2RoDgCT5pIb/e2HX3ByJVQ27lj8DxWJTKky0PIqOkYthA7zbaS4K
-         j/xqmX809RXo37GUzDajxMSio0qpocZ/gI2X6NbhDhgWJIG8tZUtNoJYyuSmvBK9i9LC
-         +CmPcnZlySJcybBhwulR73lyAwgWTiRnD8sNEgWFaScIg32IxOOg0mVlI5TRMIcpBlDh
-         sjAA==
+        d=gmail.com; s=20260707; t=1798762526; x=1799367326; darn=lists.xenproject.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=IDg5+kWVqSfutGFO06g1IvpHDT4qTI6MG4NauS0st+A=;
+        b=f6RhPtINoxs7OPc5t/cZn5NTZ7HFHw0ZaVRNeJoKWjYdVDdx/fjmLdC2safKm36o5U
+         Szz785Z/3JKyoA8aCnzrD/LLpwye++sNof1sjekEG73RnysDYHR1/SrQQbiduIByAnjU
+         yjHXnaWTW5fLqn243siX2mlNEupe9w2ZDqOTOFHI4rVkBmTiq2cVqfbe0N97TlEZExqj
+         SmEHP4YZjX+I5Gv/FXyMOVChBvNh/l2SDyA3jRjXo+vgrKMkJ9Fx64kkimP1EGPyODkd
+         3MDATVZftSrWb+Btuhtw0KAZs77PNYEk5kTFb1VttkrQye9GReJfsArTVzwTd5umWAqz
+         dw7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798878289; x=1799483089;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=naWZKVhlbxe6tl4ST5mmCUp/7N0mU1CoRN+gr2A4/uE=;
-        b=aTynIn0PxGtjzG6deGTswZBwQFBNJEvXKp6HocBNjcfXnxhHbQ8umgte6TfVbqMGZ+
-         C5FzjBVZoMFdNbUUHa1aAHXdPuabrorFO2kwSCjikdPG+TMvGyPli2MEcwFdzaYZYvL1
-         HQk4uLodv9MsFFKkMqlF+N7CVNrC0OREGU8kMOreJTExZm4q602i5+6XbmRNxPrT83ue
-         g2+FifIUoQgkp9jn0gOMQfthA0nrZy3ZFy5yeWQ42HuQZ3Adt0IOXxFCTCCFHiZWT7tp
-         LOjNjfU8OANQFiifaftwRghGeY3Vsz6IpZ19rsZtMozqNRVH8Vj40UKFTrMdmvJ1WtCO
-         uKTQ==
-X-Forwarded-Encrypted: i=1; AL+hErH2GjRRVdKON21/SqmGcbdvyph/8ro4HxJWLVJKsU7eGjHgCUkatP0Ymdj2OV8MUyMEpfViA4B+zhs=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uHt+qNUmqrx7G0gK2zxxTKKiC+kX3Yz4bkT7i+wWr896gOEhOox
-	ayfma8AAsht7ZA7aRjqozVaXWPcaJNNQ40b7eAu4iCA9UUOKs3P4a8ps
-X-Gm-Gg: AZFdTZf7ApZnJBDRnEuTtp0WXpq3yKV068JfXy2TDF+rjtvMEax06LC/sONN+H1bVra
-	bhKpTR3JtpKvQBzFlkTTc1gdB6JVHSqIHEuQa4GZ90kHPYxnCquvlo7bg1qthyr/8J+0XzJ5/L6
-	GfErmDVZLuo4RWCrpzfLf0lpuGrLjY17lcdis1mm1le3VtKVaLNTpzkbq04P/GBjxahJNNanjSk
-	4be5VmG0QlbYqH4xQx/jz2oJWdlbSJJKFaBGsiBCNAnUD5zj2S/tXzI34kKvmhk9uYHZNdSwYG4
-	VDA1b25GIijkJnmRXr13K6TonLnhwxi58djfYLavZxNdWEIUjrLRdOEKqKlinMkhVPbBpkyAnNk
-	tOMt0aQ5G4sjz9L7/cPheqq7yj2jaomtT94O4uiukOdCDfqSukjD8UA8edCtZPIyAFpHIdX4gg8
-	3wrAQhv4LjOciN6C1Unh+pW2WGM9Tgjbu2ALwCbf6ceGkj/D/bxSCb3eAgaKR9FnnOAahTEGzmd
-	eG2ycxB8nlPif535wnqmO5+27NYa1i0oAjiabf1j36mrUlo+hH886bGaw3+uCkZ9UWCW4Qhv4su
-	cXkr1KAjoBW+W5tJ3NZb7pR7d0BPmdRmPq1vLqW4Yu4LUHrlxVAcDG8=
-X-Received: by 2002:a17:90a:c48:b0:3bd:2f97:9229 with SMTP id 98e67ed59e1d1-3bd2f97931amr1689301a91.57.1798878288905;
-        Sat, 02 Jan 2027 00:24:48 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	xen-devel@lists.xenproject.org
-Subject: [PATCH] xen/pvcalls: Check mapping sockets on removal
-Date: Sat,  2 Jan 2027 16:24:44 +0800
-Message-Id: <20270102082444.1806264-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1798762526; x=1799367326;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=IDg5+kWVqSfutGFO06g1IvpHDT4qTI6MG4NauS0st+A=;
+        b=FDro36VVnkIqPE3YS8ThrTTEOT8r0tSulvujHXtlxo30kjtYM5Gw5Szl83wu5E7NF0
+         oFegO+O8ssTci86ygtLu0woazD5qt2Key8ZwhuCt1s2g9aKo+JuE85Soev4Y5+Q6tS8d
+         mL9VlDrHVq4vxhtxCBbXIC6SKzlufjYk95f1i5Is5i2V2I6KR5rkF42Iw8Jknq8dAITy
+         UqzjpiUOd/YjtzZIo5KCDi6eBOrGiKD6xb0b1vs0t4+d7C/k75u/hdpLpRarq5ZW0ZUC
+         sBwC+wq76maM6lodGqEL0UnA/4wT59ADJo1YMNiUouuOSuo7R0if7IsZU6CfF52OP60v
+         liEw==
+X-Forwarded-Encrypted: i=1; AL+hErEx/VpTb3vD0Yj60UOou106LQ1o169LrwS+iUiBOXa5BpYjMcQUCVFa9l9Xk5oJX5EPm8pjPFMa/Wk=@lists.xenproject.org
+X-Gm-Message-State: AB4q+uGe98JMOYs5tFzPNQCJ8jzjNxlg/ku0vArMvmuFClCAXWd2QYzb
+	gmm298IvZYrDU96K8rP/P8y4vlnKhsSM9Z1gZSiddS2MSwKhUzZiF0nO
+X-Gm-Gg: AZFdTZcrn1mYZQ5p1DzQkNEOlLl1IyRNzJzkzqKH+a7j8HtmfdScpzE7tLSUdjcsN5Y
+	Bkb97bwPfg+TvaP86vIL0XajwklQ/ASIla8A5EYLJxg54qRw/jmnNFCycQBCyj0fKJR86pvjtQG
+	1pwHEgnUWje3xxHYzWIcFFZnqippfeokX/rBWBNSIrTb+BCdvHRVcCorO728HE3u2gHD8eETrGF
+	6/SVoGkjUQjEkCZ7xw39mPtPgOUMEyNc0QmvF40Hgv6PILn6fSL5HV4hp6dLVxc30MmTvEs+DYx
+	WDACO+wcQhPV4eMbcnEqOmbvzhMYu4jx1DeS7DwAJqgSmb8vxDF51qdIUz7M9dPp4TO/HzBJzeq
+	5LNpuhz41YvM7g/wkGBja1ogcjejbEwTpOdt19X6Zpw/uJiyqbYZTznJLadIeHgrhLMwtsFa5cn
+	ORJ0w2yI8WOeT1owMn89uSOP02VNet7xNMjylIbL51BJ7vEnj5B8MtxTG0V0WxPqZmTGlPSBnar
+	TheJsgEjeTS56NJve6q00/UB49W3ikUZY3J+bQrivFGsCt/DonCuDdWEAAPTkoMwObAxgSwoTy2
+	Al5rsz4pk1+sBJhScGTsNRHT7HTJsFdOqS14q7FQYPjS8pvrcv2BJx2E8Q==
+X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr496710525e9.21.1798762525859;
+        Thu, 31 Dec 2026 16:15:25 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:15:19 +0300
+Subject: [PATCH] xen/gntdev: hold priv->lock when dropping the export
+ reference on -ENOMEM
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-16d1c6/1798878291-8C301099-692D1101/0/0
+Message-Id: <20270101-xen-gntdev-dmabuf-lock-v1-1-79192d4b1a96@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqEMAxA0atI1ga0guBcRVy0TerE0SqtiiDe3
+ Tou3+L/EyIH4Qif7ITAu0SZfUKZZ2C/2veMQsmgClWXqirwYI+9X4l3pEmbzeE42x9WVhtnGuU
+ 0EaR4Cezk+I/b7nXczMB2fW5wXTfZfKZtegAAAA==
+X-Change-ID: 20261230-xen-gntdev-dmabuf-lock-3cabfb92fadd
+To: Juergen Gross <jgross@suse.com>, 
+ Stefano Stabellini <sstabellini@kernel.org>, 
+ Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
+Cc: Wentao Liang <vulab@iscas.ac.cn>, xen-devel@lists.xenproject.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762524; l=1553;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=6As5XC/QjBtZKkdMVn2rwlgBiF7ndTITVQK2agfcqHI=;
+ b=Uv8ZMYh0GpYoKjE+QRG++fsDjmn3qT08mpVuCr/BKSQT3JQPA2N48dK5PAXNRZX67vK8D5wcL
+ tOM36zAGmEPAbGvXNya3ir6OXBdz/KZYrTNpudtGhSQo7tSoQ7PGAue
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+X-purgate-ID: tlsNG-4011c0/1798762526-530D9CFC-38B6782B/0/0
 X-purgate-type: clean
-X-purgate-size: 1639
+X-purgate-size: 1555
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -110,43 +127,47 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pvcalls_front_accept() adds the mapping of the new connection to
-socket_mappings before it sets map2->sock. This can lead to the 
-following race against a concurrent remove call:
+dmabuf_exp_release() removes the buffer from priv->exp_list and walks
+priv->exp_wait_list, so it must run with priv->lock held. The error path
+added to dmabuf_exp_wait_obj_new() drops the reference without the lock.
+If the dma-buf was closed after the lookup, this is the last reference,
+and the release then races with other users of both lists.
 
-  CPU0 pvcalls_front_accept()       CPU1 pvcalls_front_remove()
-  list_add_tail(&map2->list, &bedata->socket_mappings)
-  return -EAGAIN
-                                    list_for_each_entry_safe(map, ..)
-                                      map->sock->sk->sk_send_head = NULL
-                                      -> NULL pointer dereference
+Take priv->lock around that kref_put(), as the other two callers do.
 
-This patch adds a check for map->sock in pvcalls_front_remove(),
-which skips the socket if there is none yet.
-
-Found by an experimental static analyzer for concurrency bugs. The
-bug was further examined through source-code inspection.
-
-Fixes: 9774c6cca266 ("xen/pvcalls: implement accept command")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+Fixes: 6f165abe2b40 ("xen/gntdev: Fix gntdev_dmabuf ref leak in dmabuf_exp_wait_released()")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
- drivers/xen/pvcalls-front.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Needs a failed small allocation during a concurrent last close, so the
+practical impact is low. No reproducer was run. Build-tested with
+LLVM=1 W=1 and XEN_GNTDEV_DMABUF=y.
+---
+ drivers/xen/gntdev-dmabuf.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
---- a/drivers/xen/pvcalls-front.c
-+++ b/drivers/xen/pvcalls-front.c
-@@ -1179,7 +1179,9 @@ static void pvcalls_front_remove(struct xenbus_device *dev)
- 		unbind_from_irqhandler(bedata->irq, dev);
+diff --git a/drivers/xen/gntdev-dmabuf.c b/drivers/xen/gntdev-dmabuf.c
+index df1883aca8..f3584a3830 100644
+--- a/drivers/xen/gntdev-dmabuf.c
++++ b/drivers/xen/gntdev-dmabuf.c
+@@ -97,7 +97,9 @@ dmabuf_exp_wait_obj_new(struct gntdev_dmabuf_priv *priv,
  
- 	list_for_each_entry_safe(map, n, &bedata->socket_mappings, list) {
--		map->sock->sk->sk_send_head = NULL;
-+		/* A pending accept has no socket yet */
-+		if (map->sock && map->sock->sk)
-+			map->sock->sk->sk_send_head = NULL;
- 		if (map->active_socket) {
- 			map->active.ring->in_error = -EBADF;
- 			wake_up_interruptible(&map->active.inflight_conn_req);
---
-2.46.0
+ 	obj = kzalloc_obj(*obj);
+ 	if (!obj) {
++		mutex_lock(&priv->lock);
+ 		kref_put(&gntdev_dmabuf->u.exp.refcount, dmabuf_exp_release);
++		mutex_unlock(&priv->lock);
+ 		return ERR_PTR(-ENOMEM);
+ 	}
+ 
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261230-xen-gntdev-dmabuf-lock-3cabfb92fadd
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
+
 
