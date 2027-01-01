@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C685D606A31F
-	for <xen-devel@archiver.kernel.org>; Fri,  1 Jan 2027 17:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FD8606A31F
+	for <xen-devel@archiver.kernel.org>; Fri,  1 Jan 2027 17:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=rbhk20Am;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BmH/ehdv
-Received: from list by lists.xenproject.org with outflank-mailman.1554448.1725121 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=C+dgUkrT;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3k3HfkK/
+Received: from list by lists.xenproject.org with outflank-mailman.1554454.1725139 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjgiP-00004t-T5; Fri, 01 Jan 2027 17:46:57 +0000
+	id 1xjgiY-0000fO-Cc; Fri, 01 Jan 2027 17:47:06 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1554448.1725121; Fri, 01 Jan 2027 17:46:57 +0000
+Received: by outflank-mailman (output) from mailman id 1554454.1725139; Fri, 01 Jan 2027 17:47:06 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjgiP-0008WR-Nw; Fri, 01 Jan 2027 17:46:57 +0000
-Received: by outflank-mailman (input) for mailman id 1554448;
- Fri, 01 Jan 2027 17:46:57 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xjgiY-0000fF-9Y; Fri, 01 Jan 2027 17:47:06 +0000
+Received: by outflank-mailman (input) for mailman id 1554454;
+ Fri, 01 Jan 2027 17:47:04 +0000
+Received: from mx.expurgate.net ([194.145.224.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <val@invisiblethingslab.com>) id 1xjgiP-0008V1-7L
- for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 17:46:57 +0000
+ (envelope-from <val@invisiblethingslab.com>) id 1xjgiW-0000cm-IU
+ for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 17:47:04 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xjgiO-0003uW-KS
- for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 18:46:56 +0100
-Received: from [10.42.69.11] (helo=localhost)
+ id 1xjgiV-00GZ0A-OB
+ for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 18:47:03 +0100
+Received: from [10.42.69.5] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <val@invisiblethingslab.com>)
- id 6b37e64b-8faa-0a2a0a5109dd-0a2a450b881e-32
- for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 18:46:56 +0100
+ id 6b37e690-e002-0a2a0a5209dd-0a2a4505c58e-8
+ for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 18:47:03 +0100
 Received: from [103.168.172.158] (helo=fhigh-a7-smtp.messagingengine.com)
- by tlsNG-42698a.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ by tlsNG-c201ff.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <val@invisiblethingslab.com>)
- id 6b37e68f-c87a-0a2a450b0019-67a8ac9eed79-3
- for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 18:46:56 +0100
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
- by mailfhigh.phl.internal (Postfix) with ESMTP id 81CAF14001E9
- for <xen-devel@lists.xenproject.org>; Fri,  1 Jan 2027 12:46:55 -0500 (EST)
+ id 6b37e696-6ecc-0a2a45050019-67a8ac9ea475-3
+ for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 18:47:03 +0100
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+ by mailfhigh.phl.internal (Postfix) with ESMTP id 9C03914001E3
+ for <xen-devel@lists.xenproject.org>; Fri,  1 Jan 2027 12:47:02 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-02.internal (MEProxy); Fri, 01 Jan 2027 12:46:55 -0500
+ by phl-compute-04.internal (MEProxy); Fri, 01 Jan 2027 12:47:02 -0500
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 1 Jan 2027 12:46:52 -0500 (EST)
+ 1 Jan 2027 12:46:59 -0500 (EST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -55,63 +55,63 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	invisiblethingslab.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:from:from:in-reply-to:in-reply-to
 	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to; s=fm1; t=1798825615; x=1798912015; bh=7sBdL+S2JXmGbpUTDW1tB
-	p15+RNx5EhqITcxN6mSStQ=; b=rbhk20Amzx4NM3VXuuyeP3JXRiuXHh6IoXk7W
-	G6NhMgK2agP8dTv8Hrr2IvKEanjTq9ExWES2rDv1k8DchCj5RqBiPsyJFdO0ivjd
-	s82PaSKIommFsPLMYG/w58roJxijiIiLF8nDyyKdOU8+s+KrMt5IASX7V/Bjm8cs
-	/LwvcjL0j69VUYhGL9rhbVCAds85DrlpNyFYfy+nVDH5IGE2TAKg2BXv89UgrRRA
-	l9WixpRk2C+v+7NESoOEW8Do9rtCZTFyuxkrF5GEPppAdSJiPV4aiPYm429DS6TL
-	ljoUeXgb3uDcI1sSjQtsUJ31smXAiFGHHDW5OyK6brCORzPhw==
+	:to; s=fm1; t=1798825622; x=1798912022; bh=CIzIEnQ2ss10+cCaw0pk8
+	TV1VkahdKsIkOmUHkyzKtk=; b=C+dgUkrTNTR/W2oFeu2aQ56QsGmuz2wIFCYsJ
+	Jer2O9BSZ2+9Lxva1uBAXyJpRAqELRIOZ43QR1DNEEy/RU0Xj35iucYPCS0Auk+o
+	TBwwYdmbm1oT/ZCMcVtqKXnH3mpWynUf4QOfqUsV8KiSCXnVypiP9jq8UEd3DuyD
+	vHtatEC1X2X3G8gt4TJgfij2B+r3uv9jBy4FQo+xU1pl2wh7DVyADnEk/7dBY4+u
+	Mayoirgt4ycjK0anym3JMeJS5L27TUgh+3GM1L2RjpRPoACanIx2yPr/swzCh3kl
+	K17DfCsGW8pR/sy0Q3NSiHybI5i4SlNheqs0/rLb8lin+Zc7Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798825615; x=1798912015; bh=7
-	sBdL+S2JXmGbpUTDW1tBp15+RNx5EhqITcxN6mSStQ=; b=BmH/ehdvgDuQ7xmmk
-	MfBtV8Xul08t/PVEUQ7wT/3/j5VBIXNwp+PS3Oy81mdv+Kp3Y3YeFDhbVDa2NYF4
-	JVtKgM5r/JtiPQ//x+CH9oohP/Ev7s7rCq/gVdcPpuUSpb3I2AXrSPsBQolbeZmQ
-	6OL07juAEAPci2o+RS20BER+JtWeHq/rIcBwUZUhgrATy+DfopEIZ+280PMX31CP
-	2aYv9GGQvMHLCTJfgF/XLwuJNbKv9O7kyaRIGfy00jQ1Q6ToJF2QYDF/cOKcD1/H
-	74de/9l9kTuvL9xawWgzqWxfxPmw2wUpnyLNlRnpFeWvEv9oezDbcrnFCTZ2RIAF
-	sB9zg==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798825622; x=1798912022; bh=C
+	IzIEnQ2ss10+cCaw0pk8TV1VkahdKsIkOmUHkyzKtk=; b=3k3HfkK/022OhxZJM
+	jC7QWoV59Nbwi+oMljBEi7kvywh6poKMyfBMZEi6mvHFt4UWH9qQxP//HrYW3fBI
+	p+bTLv5i+vOlmtsmxNJAH4loENW24/YE0Bp9ku7DDrUAOSZvU5BUJdYKwPQ3SBP7
+	YfbTA95MhpBvPZf7gRePKlBHM+i1/rpZuyqETRXsmJXJEnWZHow1/Xi7u8/IRBAR
+	dzpmWaOnIpD41SzDttp+lOIPhLgrBgyK7Qn5dEwfcmLpMEDtrBv1+PSSeRrZpE8t
+	wrgVgUv0SKbtpK7tv2YWH4oylOrns66doyGXxmq2d0IvyZ08XjMnjuqgqgCRCIXl
+	DniHA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=invisiblethingslab.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798825615; d=invisiblethingslab.com;
+DKIM2-Signature: i=1; m=1; t=1798825622; d=invisiblethingslab.com;
 	mf=PHZhbEBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
 	rt=PHhlbi1kZXZlbEBsaXN0cy54ZW5wcm9qZWN0Lm9yZz4=;
-	s=fm1:rsa-sha256:jaK53KXEc95s7cvoyJDRFttdLiyZYwytYr6oJZExBM876vZ
-	bA0LAgbCITArz+YIryWvDpbmqd9b7rQ1mXWBjtTZQXJ96Dni9oGNmBW7rn93gnNg
-	AXznhwKRfPjakybw7XIdbxA/VCBoUPuTWUnAzagqZLV695bQs+CDHL4YyUAXI+RY
-	91HwolWu6tTSXz4ThheyVS9L5WAMMR8bGZ2TKk9e5Qq6ETTVzhVTZmaEupMh4E5E
-	0XycY7BZY74Nm83yjwvzbcwx/+eLcM1YrQE93f18AzKFn+73zSrvXsdM64Gi7077
-	REw9e0D6KNPkNHV8h1hS37wVZV8eAS/fSomZ5mA==;
+	s=fm1:rsa-sha256:QFGxGFWm10yfieFsm2LJn9neLRY5PzrlzJzMx+Bbu9oZzZt
+	3TqzriqnL9SjND7erjBXOcIIwDhvmihScTqQ54Yci0VCeo1XPKlE3Iyi/J4fGUO+
+	c+ZOOvI3uxdZ6u4+DxV8jVH4VPncn+b3y6Uibp+tA6c7oYyrbzbWqN+mScMFXyIT
+	dWse0kZxg1gCW06nEFSO/qk29v4ufphmWHHd83np65Xh5nDEe9Y3If5dmCBoQ1Ah
+	OUrW6QlUmmdmUbRsRktVieGlqXmmS36wHFZ6brFt7M9k1mueGYXORZZI+9Y7BXMH
+	iuSK/EMvK/pyZNl6mTkg7YhcdvS7/cFrlj3qYUg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:UJ4OgSQeH90EXZmnKqP1nJ6m/WW+Db1CQyXBkKlOVaw=:ll1qmWIQwoJyv86++n9BBqb6cgUXIanPFdVju91ppt8=;
-X-ME-Sender: <xms:j-Y3aydY4wrBMxZnmximDdpwLF1-QrSrrdMh7ASX7XQVxhnWGkFEfg>
-    <xme:j-Y3a5t14XNvdWHLYJxxwEoKr1pIzxfuO7muezM5rTpv_mwQPiipWgxXGMza1Eye1
-    zq8Tsq4F4uYBzhebluMVZWQXgi16Y9IVySPwfafi6_vWmYznA>
-X-ME-Received: <xmr:j-Y3a2JIUlmX2e69tWU64n_PS4ASK90XRRS_vt0MXIpOLOjNm-FIV8nPiUaqBfyT9lv6_ECT89QasrENT1uctVFBWA4JtA>
-X-ME-Proxy-Cause: dmFkZTGD24/jYJ3DGBRGSJTwaMbk+uoSjabn+F/OZxaTFQtIqvu/UOxLC2mKFJwRSR1WB7
-    kJ83bTBsKJ1u1xjtWzehKrQ/DKxZoHxG9ccBXqSWM6B9/BJ+6brylDUO7xIY6ASCQ7PLrw
-    9zib6egeUNf43xMlUo8IQGYHpAZlEJi4XfUWNp9Iqnr3te+H6zZakOWoWOtuYgaE+riNbM
-    SqYW3Wl8dwDEAAVx7dEQwW5Y6/16YVsWBIDThP9aoJ3XpmRXXCUljZduLx2gBcuQrKvxhl
-    l0BrdcQQjZDvpMKR155I/r5/m3hzYp7BBu+sLiXuWOdrjj+Qciiy0o69d1mQTzGZtWuibt
-    jJvANxSYnVybHI6qz4VgJX+5FHf8kIyMy2l+jLHuKPbgnmwvHCcEITboUiWHFC7yAaawc0
-    J1PA2g/btE5wrvmNV5XJjVtKep2X+ias7+RE3oIEIO78tsNfJpNA5yFt9kn4dfpkeK4DsI
-    Keyi/7y7lLN1LypzpVhVpisyl8Ph1Qd/FOS4UNngdMPQOd3bmaJZz76nTGnCQkHLP7WGGY
-    CjN9vCP7dpqQcKR4BDXnxfolmX2vr+FuQqxKbBVPlnZD9kgS9tToMKmEbYnYgYvfqHp+B+
-    mTHA/a5omtYicvIeL+jpYinWLiXvRmuQMqcTqAQGi8a0j7nzJxHy7pJXoLZw
-X-ME-Proxy: <xmx:j-Y3a1Yr4HJa6wGO7jJ1LZ2eY-BF7VYCuXJNYphTXskQciVLHPBjLg>
-    <xmx:j-Y3axn_KQgKxjlJn8ZMWQmMaPLEDzKbeiQgTu1YI1Sk2yuvknA5ug>
-    <xmx:j-Y3a7WbiC08GduYZ32JnidM0o4i0x4lfsxI_peNdvjVgCETJjKwGw>
-    <xmx:j-Y3azIpCT5k_8LfWogH2YKAKwoxU7o5i3c03OB1fYd-fIcRsWi7og>
-    <xmx:j-Y3a4Gc1KicxH6LXmHPgTT3_roNm0lKYTavfkTKT6dnS-u3N3DW2h6k>
+Message-Instance: m=1; h=sha256:g+PXaMgouejBtv1vDZANSx4UnUMlGmyrqiHB66m0aMs=:QspLRb+9xITHY6PtG3nunagJaprsJhNZmWArtWU1+xc=;
+X-ME-Sender: <xms:luY3a3-RRtL9jbFvpV-FrTZMKgyCGca16QhDwHUE7T3Ljh50Y32ShQ>
+    <xme:luY3azRM9s8Qmt-fMH29ZUbw6uq-PXosgLwmvCwV_cdD12gmL8LnYPpw8R6ooKS45
+    OJN05AmFp-bRFXhWwqnLBtW6OYJPlu_Q9jh1m5AmNJ9v0zz5qMX>
+X-ME-Received: <xmr:luY3a5W9wA5yzsGVR-lWQvm7D_PFPzuNTQTobvs7y8ttsbB58Ymo0XtkYo5-8ptvhKf1AWdjp9c-rokUOdr_bQUUKc_ztA>
+X-ME-Proxy-Cause: dmFkZTEMd7ry5D0gKZBVGGfzgkgEcS05UYEDvBt2Trwwg/486EHp8FYWfBDx06MNzjdokM
+    Fv/2o/UDjPrEebQGkJ6mZCGvPiOeOtmcV9OqElcX+qwKsWMoFCETa/kYM8uv0xDsUkJbeL
+    5ilooRVg/sEh5NvhWXuYkne71o996oGdwFSaWGQopumYGnOmiioqDGxUQmKqAD2lTds27F
+    H//OFPYCrBNMhxK9n9bPiuLSHevlMce2sLj+mBvB0q7OENhb6f5H5h6OHtisBAtJW+jY/a
+    nLvBnvagPLeVaHH+90ahiNc0hGA+aJkm9X9Q8mozwraapx+ahsBzxKOAcKgon1ro/bCUNj
+    687RPOSDOAgOiH/5hQCNa5JH+Xobc0QATesr0KC6NgOP9VH7sgGS+n9QjopDrMDv0izLeD
+    nfa2tyqsDKCQiTpUqmaBf3UUV5cb5QwNtJmrAPVOVQct3zw4Y8U4E7FIf+QZPs68YbhzlM
+    BFgM3wdO5rhBbOgfgpcp1SZHTGB2aXIB1to7jkujxrZXe4vf8kQBCaQHpxzLbO1pD1cdn3
+    YbBXoSn4aktJYceUVna6dzy4O1UuJ0nq316TFv1vM/n+uWTVx8rQM18slkYntw5I88yiZX
+    c7H0IBa/aTK7Ub3QZsnThbe01FpzMDDuLCLapNkoAEa5OyeOFYzCNoj3S2Mw
+X-ME-Proxy: <xmx:luY3a18Woa5O8A8Qw3mXpefYNg0tYpUFD0n8fxRQ32SQNXJ4jl8bqQ>
+    <xmx:luY3a51x_1gkgrnjVS9u-Q5-xhu8_OYDj_s8aQVlAt2WBuL-u2Eltg>
+    <xmx:luY3a6eCx86ktwHw4KFbQJG25AmGauMwXBbsyMgx6nZw-2SoU1Bm9A>
+    <xmx:luY3awBLDzuw61ZBhFutSUjx6Xgt23wa9eNhdp3RTKN098wKSrBJVA>
+    <xmx:luY3ayx3yJmP6LXsg5yl2nXnWOXrdJk9obkuQT4GRH7q2SEzfVd54l9i>
 Feedback-ID: i001e48d0:Fastmail
 From: Val Packett <val@invisiblethingslab.com>
 To: 
@@ -125,21 +125,22 @@ Cc: Val Packett <val@invisiblethingslab.com>,
 	Oleksandr Andrushchenko <oleksandr_andrushchenko@epam.com>,
 	Jiqian Chen <Jiqian.Chen@amd.com>,
 	Huang Rui <ray.huang@amd.com>,
+	Jason Andryuk <jason.andryuk@amd.com>,
 	xen-devel@lists.xenproject.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 3/5] xen/privcmd: prevent ioeventfd ioreq race with userspace frontend
-Date: Fri,  1 Jan 2027 14:45:50 -0300
-Message-ID: <20270101174635.42972-4-val@invisiblethingslab.com>
+Subject: [PATCH 5/5] xen/pciback: Support devices without a legacy IRQ
+Date: Fri,  1 Jan 2027 14:45:52 -0300
+Message-ID: <20270101174635.42972-6-val@invisiblethingslab.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20270101174635.42972-1-val@invisiblethingslab.com>
 References: <20270101174635.42972-1-val@invisiblethingslab.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-42698a/1798825616-F4D7864D-0513BE89/0/0
+X-purgate-ID: tlsNG-c201ff/1798825623-393290FD-F71E9D70/0/0
 X-purgate-type: clean
-X-purgate-size: 1607
+X-purgate-size: 1581
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -148,39 +149,50 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ioeventfd_interrupt operates on an ioreq region shared with the userspace
-process responsible for the virtio layer (vhost frontend), handling only
-a specific request (VIRTIO_MMIO_QUEUE_NOTIFY) with a kernel fast path.
+pciback under a PVH dom0 would unconditionally try to query GSI info for
+all devices, but some (e.g. Intel Thunderbolt XHCI) do not have a legacy
+IRQ pin. Skip GSI setup in that case.
 
-The handler code was racy, as the userspace could've taken the request
-for itself (on another core) by the time the kernel reached the locked
-section. If both userspace and kernel start handling the same request,
-the state becomes inconsistent, resulting in double or missed events
-being sent to the guest. Fix by rechecking the ioreq state under the
-spinlock.
+Return -ENOENT to userspace when a device does not have a GSI assigned
+to let it attach the device in that case.
 
-Fixes: f0d7db7b3324 ("xen: privcmd: Add support for ioeventfd")
+Fixes: b166b8ab4189 ("xen/pvh: Setup gsi for passthrough device")
 Cc: stable@vger.kernel.org
 Signed-off-by: Val Packett <val@invisiblethingslab.com>
 ---
- drivers/xen/privcmd.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/xen/privcmd.c b/drivers/xen/privcmd.c
-index ee4ea01692bb..af78d04c980a 100644
---- a/drivers/xen/privcmd.c
-+++ b/drivers/xen/privcmd.c
-@@ -1197,7 +1197,9 @@ static irqreturn_t ioeventfd_interrupt(int irq, void *dev_id)
+Previously:
+https://lore.kernel.org/all/20250226200134.29759-1-jason.andryuk@amd.com/
+
+However, instead of returning -ENOENT from xen_acpi_get_gsi_info it's much
+simpler to just skip the call entirely if there's no pin.
+
+---
+ drivers/xen/xen-pciback/pci_stub.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/xen/xen-pciback/pci_stub.c b/drivers/xen/xen-pciback/pci_stub.c
+index 9eba7a982300..c7eeb607d71e 100644
+--- a/drivers/xen/xen-pciback/pci_stub.c
++++ b/drivers/xen/xen-pciback/pci_stub.c
+@@ -243,7 +243,7 @@ static int pcistub_get_gsi_from_sbdf(unsigned int sbdf)
+ 	gsi = psdev->gsi;
+ 	pcistub_device_put(psdev);
  
- 	spin_lock(&kioreq->lock);
- 	list_for_each_entry(kioeventfd, &kioreq->ioeventfds, list) {
--		if (ioreq->addr == kioeventfd->addr + VIRTIO_MMIO_QUEUE_NOTIFY &&
-+		/* Check state again under lock to avoid racing userspace */
-+		if (ioreq->state == STATE_IOREQ_READY &&
-+		    ioreq->addr == kioeventfd->addr + VIRTIO_MMIO_QUEUE_NOTIFY &&
- 		    ioreq->size == kioeventfd->addr_len &&
- 		    (ioreq->data & QUEUE_NOTIFY_VQ_MASK) == kioeventfd->vq) {
- 			/* Finish reading the request before claiming it. */
+-	return gsi;
++	return gsi == -1 ? -ENOENT : gsi;
+ }
+ #endif
+ 
+@@ -456,7 +456,7 @@ static int pcistub_init_device(struct pcistub_device *psdev)
+ 	}
+ 
+ #ifdef CONFIG_XEN_ACPI
+-	if (xen_initial_domain() && xen_pvh_domain()) {
++	if (xen_initial_domain() && xen_pvh_domain() && dev->pin) {
+ 		err = xen_acpi_get_gsi_info(dev, &gsi, &trigger, &polarity);
+ 		if (err) {
+ 			dev_err(&dev->dev, "Fail to get gsi info!\n");
 -- 
 2.56.1
 
