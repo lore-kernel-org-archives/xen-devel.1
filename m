@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2320606A31F
-	for <xen-devel@archiver.kernel.org>; Fri,  1 Jan 2027 13:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01DE606A31F
+	for <xen-devel@archiver.kernel.org>; Fri,  1 Jan 2027 17:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TajY6d9v
-Received: from list by lists.xenproject.org with outflank-mailman.1554335.1725080 (Exim 4.92)
+	dkim=pass (2048-bit key, unprotected) header.d=invisiblethingslab.com header.i=@invisiblethingslab.com header.a=rsa-sha256 header.s=fm1 header.b=MqtpLDIo;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Er/96vEj
+Received: from list by lists.xenproject.org with outflank-mailman.1554450.1725130 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjccd-0006cn-Fl; Fri, 01 Jan 2027 13:24:43 +0000
+	id 1xjgiU-0000Mj-20; Fri, 01 Jan 2027 17:47:02 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1554335.1725080; Fri, 01 Jan 2027 13:24:43 +0000
+Received: by outflank-mailman (output) from mailman id 1554450.1725130; Fri, 01 Jan 2027 17:47:02 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjccd-0006ce-AY; Fri, 01 Jan 2027 13:24:43 +0000
-Received: by outflank-mailman (input) for mailman id 1554335;
- Fri, 01 Jan 2027 13:24:42 +0000
-Received: from mx.expurgate.net ([194.145.224.10])
+	id 1xjgiT-0000Mc-V1; Fri, 01 Jan 2027 17:47:01 +0000
+Received: by outflank-mailman (input) for mailman id 1554450;
+ Fri, 01 Jan 2027 17:47:01 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <olekstysh@gmail.com>) id 1xjccc-0006cY-8w
- for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 13:24:42 +0000
+ (envelope-from <val@invisiblethingslab.com>) id 1xjgiT-0000Lt-1F
+ for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 17:47:01 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xjccb-004FOO-MG
- for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 14:24:41 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xjgiS-0003uW-EJ
+ for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 18:47:00 +0100
+Received: from [10.42.69.4] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <olekstysh@gmail.com>)
- id 6b37a8f2-2eae-0a2a0a5409dd-0a2a4501b408-32
- for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 14:24:41 +0100
-Received: from [209.85.208.176] (helo=mail-lj1-f176.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <olekstysh@gmail.com>)
- id 6b37a919-5bcc-0a2a45010019-d155d0b0ecc3-3
- for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 14:24:41 +0100
-Received: by mail-lj1-f176.google.com with SMTP id
- 38308e7fff4ca-3bec6810a57so78794051fa.0
- for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 05:24:41 -0800 (PST)
-Received: from [192.168.0.114] ([91.123.155.29])
- by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c5d85690d9sm4331847e87.29.2027.01.01.05.24.39
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 01 Jan 2027 05:24:40 -0800 (PST)
+ (envelope-from <val@invisiblethingslab.com>)
+ id 6b37e690-8faa-0a2a0a5109dd-0a2a4504c1ea-6
+ for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 18:47:00 +0100
+Received: from [103.168.172.150] (helo=fout-a7-smtp.messagingengine.com)
+ by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <val@invisiblethingslab.com>)
+ id 6b37e693-b57f-0a2a45040019-67a8ac9697c7-3
+ for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 18:47:00 +0100
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+ by mailfout.phl.internal (Postfix) with ESMTP id 439C6EC0676
+ for <xen-devel@lists.xenproject.org>; Fri,  1 Jan 2027 12:46:59 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+ by phl-compute-04.internal (MEProxy); Fri, 01 Jan 2027 12:46:59 -0500
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 1 Jan 2027 12:46:55 -0500 (EST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,145 +50,131 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Content-Language:References:Cc:To:Subject:User-Agent:MIME-Version:Date:Message-ID"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798809881; x=1799414681; darn=lists.xenproject.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gJSx4IZ93ohTzF5dyc7Kk25AOIfn9xmsvCAW1oxs0qM=;
-        b=TajY6d9vAP54WPOIj06nPT5U55XPrYV7cZTlQOkW+HEYzr9y1n1AyOmuFMPBBT23HT
-         GVdnV1WOLX2aS722Pcv2z0PDe7b5a68dF40gzasaKCVoH4vr77exy+B6k3Td8N2yc0jB
-         WWhJpcsOVBFT68L/rK3gspdJhbd4GreFOcDKDbgjVi7i1pQszsMkjz8I1WjvCILMC3Y6
-         R3xvc74mVmC6LzI9MPZj5+PPgBsExis1hsXsl9OEIk4Eaaro+XBVQh2mQiQRwflJzlyH
-         ePAJ8uxNxkXAtd7vIidgZC9Cmlx/vEzFCQPruTgAMvG3XE5voVntP9lZP7L5MqZPej3j
-         JvRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798809881; x=1799414681;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gJSx4IZ93ohTzF5dyc7Kk25AOIfn9xmsvCAW1oxs0qM=;
-        b=wTMmzPxsQwc3irLNVMED4QNsVwrKgA+4m/mcwLSKOCRcqV4fkY3NaFPDHn4CTRaMHK
-         gyhdyRMwMcpCx06kOEd74hxr7D8WnQUy7IUlljWbh0W6vHLyi/fJhxHph2xSdr7UvFrT
-         39E1aB7SX7N+O1rWMU7/s+Wn/PMM0KYOrSLW89QlezhvW6p7jvLdJuYsG0RygM3n+b1w
-         ZHd/jqHfYRMdn6D6RYDAkKKLc/3h44IV8HnF+jNzQOgXCxeDMA6UP/Qu/wj4q0/jILI/
-         4yBRFdbiGHkVKEE8zgbOznfSUiZl9hfEZGNsdprWsm5JDvyxKnjD+1wgQMQhryfyzoYw
-         /Agg==
-X-Forwarded-Encrypted: i=1; AL+hErG4B0jAPGhxbqrMujeEfEZe0cQRGgb7kp0/TA6t9eCIhf3Lt2tOv+Da/k6UcYf1GUTTRNKkfFyMRoA=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uFTG8dtoxAKSsp2+cS5ZpEoeGqXJemy1lLMgoF4TCwM35JmLCiH
-	R8+BIPRjfy3wXsH0bttu3MW25T9le4d7Vo7YHIqDiSVBgg95RQbGnqfx
-X-Gm-Gg: AZFdTZeoh8CALnTQN5fPYYBEhjSAL0KGa0nG5/hg0wUJvWxzkb2AjfO5n+9/h/0ou22
-	UUekdjPzK/etD0B6uAEr5Vy1IU7dUafUVrLk9hw/Advzj/6Sx+GTlNeXCK27VLHUAI1/w+uMTxz
-	u+Qai85k6IjuoApKuZXsGhK8wdcO9VCbg8Xo8Z01CgbW8SjodYuucwwl78gYJkvQNnKntFRV0yD
-	rcQY9Mm4ZBDRe+isnBdvXiIsR9EOQSinO5wmXgRoB1fN3pMuTo8ZRiwOET9WnY0Ynjtc9j2UQvD
-	kbyZFjiDTWLa5wfmlygIsttTlRvkxyzbVUeYxtHqJUFqb/CK/cBA+PytThEtYht9YZ6FQHGUn7x
-	EwIb7k+OIeAGf4yz5G3/ZTW7oV3HjBe+rBce/8E5DU04soy/bVWgkUMkv/Ub7QwhH3/KM6qSNQR
-	o1cAWGi0GZXBL94di2uLpbE0H3fMW4eyRP3CQ+V65v+lompfRfFaSQWH0yf6fxuTMEbMeT0WKPi
-	BGB50azdJvlbcjvmV4WhcLvIAD8xxxVOntGGSbzIwQ/frtgxAQHFrK8Fc/lppIL/RRxQTFkj20M
-	UKmHZCHhEXkVcmGwCgFT6wm54bM5o12kGRy4qVK+UI/+Np4ITHE=
-X-Received: by 2002:a05:6512:3c95:b0:5c5:cf8a:b0f3 with SMTP id 2adb3069b0e04-5c5cf8ab3d2mr6097696e87.14.1798809880797;
-        Fri, 01 Jan 2027 05:24:40 -0800 (PST)
-Message-ID: <49019547-1e18-4432-9b43-fef528563175@gmail.com>
-Date: Fri, 1 Jan 2027 15:24:39 +0200
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=fm1 header.d=invisiblethingslab.com header.i="@invisiblethingslab.com" header.h="Cc:Content-Transfer-Encoding:Date:From:In-Reply-To:Message-ID:MIME-Version:References:Subject:To"; dkim=pass header.s=fm1 header.d=messagingengine.com header.i="@messagingengine.com" header.h="Cc:Content-Transfer-Encoding:Date:Feedback-ID:From:In-Reply-To:Message-ID:MIME-Version:References:Subject:To:X-ME-Proxy:X-ME-Sender"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	invisiblethingslab.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to; s=fm1; t=1798825618; x=1798912018; bh=+czwiT7VJ0yRt3SuFz4oO
+	BHVxyyBkwDRH579B0bGIv8=; b=MqtpLDIo985jjPNWilNQgwV8ABqtnbLRUoTSf
+	3cr4a4zgRUG2kGieLHwh7SbGuZoRDPE54iVyxhgk2QuJHV57zfsT0e55O51/lRpj
+	OzPJ3jGGi/lUSG+NYy9icwFGLn8+Gq7Kk8LHY3KhLJGX7xHWSSlHz+xNgoUnNLwK
+	GnWNIZviPPIaogit49Ok5srXLKAMoDdiYDvsA6seXImsWNJBPM0tsLmb8XHvJYA7
+	rx+dbGhQOhY65IOnrrUoQuxhBtqG0OL3489Mo23YdVsxseKxsTD2wYX6r+zQtlua
+	yM3aLcDWkQo4uCdnc08Q8lc4oULxPZYwha1ASXzH2OiyRzw1A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798825618; x=1798912018; bh=+
+	czwiT7VJ0yRt3SuFz4oOBHVxyyBkwDRH579B0bGIv8=; b=Er/96vEj8rMZLumq8
+	qDmsme5wIo7fbBMhhK8o1+LImLP8/MuhHpc7IG6nNUGJi17KeNwHalgU+oeO28Ca
+	7zd+T1Fo47p/UckEVOApQMW+DRk88r3gvbjoVAtoPFb/fWCHmieqI+GHEz+/9taE
+	qRxOkJnte7Ew9UlB0uJGPlyI2EnAxgCbKk+v3Z9dsvoZSKCG929gnLnfv6F6sUfQ
+	8DtuzsLbVSHgjlqUaP2HUJOd5lv4MuoPOo8llt2oZNFEYtJ6nMdP3mkaYCXbQsli
+	4N+sdf5tzj/gILQxZToq4lee+6jnl83ICgUOddf4EM6KD1L60n84EdefnIsY32DR
+	Isxkw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=invisiblethingslab.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798825618; d=invisiblethingslab.com;
+	mf=PHZhbEBpbnZpc2libGV0aGluZ3NsYWIuY29tPg==;
+	rt=PHhlbi1kZXZlbEBsaXN0cy54ZW5wcm9qZWN0Lm9yZz4=;
+	s=fm1:rsa-sha256:S80jUToFgIpxfIS7e1rCuZDT84kVr3ZufqwMw+KWpHqzDXD
+	29eVhwck8Mi54cgjRN8qyGvRVUovTx76OCzYWM2PSydd/6WAg989EiMhc26KLeqM
+	XzKZ4fbTJ5/mlvVE1N5IzukAVS/v9suk/JU+v/Zykpt22wzZvmVWwa7D2TPVhuWG
+	nXW2Gt9ble5eJ+tpipfoIP7YwTPhlS0z+6RJ6qcaKCfBQmoAq6JU88q/7ijofjk2
+	MlR7mxF0eJWQHWkquhPxCsqdRTqw30GpheoBKCbaXKq3JSd11G5Vukp5bd+5+Hzl
+	plxyUiYXF4nYicI29o2/J9CjGpZeEZq2+L5FJig==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jiSy3kavS6cMGWmTFYuX96bJ45HdV9ytbbl9eaaQfGo=:LOHQrC+dig4K2LXTX/vonl/zK5YM0kBOrd2mjsaaeWA=;
+X-ME-Sender: <xms:kuY3a-QNGEEZfoH1BV8HUeTEEYr4K9GHK9cNf9e9FBM9Rm8ZvdnTsg>
+    <xme:kuY3awcOk-dtsbyn9gfDbdGMWGBNaTt4JtaRrxBHFqQHkdqLrzpHGrumBiGestkCH
+    y_b0RnEdwMzJ1jHFR2JMWjiyFu9S9ZN_9C5NxZiWhzCspMhUxNd>
+X-ME-Received: <xmr:kuY3a_slmTKc9ohMUh4raJjGTNbRuyyprow6quWik8qq7qqGR4MayhsJ7yWg9EC9J-8DwCxy2pVcB8lLIADNVTx3-QKC8g>
+X-ME-Proxy-Cause: dmFkZTGD24/jYJ3DGBRGSJTwaMbk+uoSjabn+F/OZxaTFQtIqvu/UOxLC2mKFJwRSR1WB7
+    kJ83bTBsKJ1u1xjtWzehKrQ/DKxZoHxG9ccBXqSWM6B9/BJ+6brylDUO7xIY6ASCQ7PLrw
+    9zib6egeUNf43xMlUo8IQGYHpAZlEJi4XfUWNp9Iqnr3te+H6zZakOWoWOtuYgaE+riNbM
+    SqYW3Wl8dwDEAAVx7dEQwW5Y6/16YVsWBIDThP9aoJ3XpmRXXCUljZduLx2gBcuQrKvxhl
+    l0BrdcQQjZDvpMKR155I/r5/m3hzYp7BBu+sLiXuWOdrjj+Qciiy0o69d1mQTzGZtWuijO
+    TzbkpeQKErnu6mj2ghK0oJOxcdMmD2k9c32oq7hdNF+pm3qC8RTMm6PpGyKjIkoBbgumyY
+    H5F2gDd1pNfsVTEOXqc0bdpb17wLnz+OLxApv1O+rdEm6Dy107E4OIZv57Vd4xLye5Jc1N
+    sIOrJbgpv88UKPFZg75efW96MLhciSPrTE3HeXw4LHFwNeD8UjDMFZXc+fjzfooUihliwo
+    3RoF1aa5F6hpJKUAMG0E4TmgFkEUzYbwE45cDhh2uUC+LCxxkp5HL2FhEsTjRvIByUDPB6
+    kXfjX+Krstn83hX6RXItQmr67czKtoLypKXH8UsM6Ws+LgPLPwbztwHQwMfw
+X-ME-Proxy: <xmx:kuY3a0Khfm5_TaNZJRq4n95LIEWNagLzYhDwmvk1ZgymWUwM_eASBQ>
+    <xmx:kuY3a7ZCG333xCvvIDVW1390YnzDKw4IrpEdIQkdwSMKeFUFSxuszA>
+    <xmx:kuY3a_ky00aCxFOGlEATrrbjLiTDEMqAitgESOrY7S2CwdHRSFgPqw>
+    <xmx:kuY3axXyrvKkT7Rji_ew-2z9uFiE2jidDCBAuTlJFcdBIa_6sB6b9A>
+    <xmx:kuY3a-Fu5WzM9e-bg1MvINf49_RxxoQo9DDc4De11_WPwSR-jv6uTLid>
+Feedback-ID: i001e48d0:Fastmail
+From: Val Packett <val@invisiblethingslab.com>
+To: 
+Cc: Val Packett <val@invisiblethingslab.com>,
+	=?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>,
+	Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Oleksandr Andrushchenko <oleksandr_andrushchenko@epam.com>,
+	Jiqian Chen <Jiqian.Chen@amd.com>,
+	Huang Rui <ray.huang@amd.com>,
+	xen-devel@lists.xenproject.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 4/5] xen/gntdev: do not use GNTMAP_device_map for dmabufs on x86
+Date: Fri,  1 Jan 2027 14:45:51 -0300
+Message-ID: <20270101174635.42972-5-val@invisiblethingslab.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270101174635.42972-1-val@invisiblethingslab.com>
+References: <20270101174635.42972-1-val@invisiblethingslab.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] xen/arm: Run self-tests only at boot
-To: Mykola Kvach <Mykola_Kvach@epam.com>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-Cc: Stefano Stabellini <sstabellini@kernel.org>, Julien Grall
- <julien@xen.org>, Bertrand Marquis <bertrand.marquis@arm.com>,
- "michal.orzel | Guest" <michal.orzel@amd.com>,
- Volodymyr Babchuk <Volodymyr_Babchuk@epam.com>,
- "ayan.kumar.halder | Guest" <ayan.kumar.halder@amd.com>,
- "Daniel P. Smith" <dpsmith@apertussolutions.com>,
- Jan Beulich <jan@xenproject.org>
-References: <20261224192855.133871-1-mykola_kvach@epam.com>
-Content-Language: ru
-From: Oleksandr Tyshchenko <olekstysh@gmail.com>
-In-Reply-To: <20261224192855.133871-1-mykola_kvach@epam.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-d62444/1798809881-BE4D75FD-937F46B1/0/0
+X-purgate-ID: tlsNG-ebf023/1798825620-50CDFB50-8651D9A8/0/0
 X-purgate-type: clean
-X-purgate-size: 2384
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-purgate-size: 1016
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+In a PVH/HVM domain, Xen rejects this flag due to paging_mode_external()
+("No device mapping in HVM domain"). This flag is meaningful for PV, but
+gntdev-dmabuf does not support PV at all and refuses to work there.
+Effectively, gntdev-dmabuf didn't work on x86-64. Remove the flag to fix.
 
+Fixes: a240d6e42e28 ("xen/gntdev: Implement dma-buf export functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Val Packett <val@invisiblethingslab.com>
+---
+ drivers/xen/gntdev-dmabuf.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-24.12.2026 21:29, Mykola Kvach пишет:
-
-Hello Mykola
-
-
-> Xen calls start_secondary() at boot and when CPU hotplug brings a CPU
-> back online. Xen also takes secondary CPUs offline during suspend and
-> calls start_secondary() again to bring them back on resume.
-> 
-> With CONFIG_BOOT_SELFTEST=y, start_secondary() always calls
-> do_init_boottests(). Xen frees the test table in .init.data and the
-> test code in .init.text after boot. Reading the table later can crash
-> Xen even without 'gic-test' on the command line. Xen reads the table
-> before the GIC test can check this option.
-> 
-> Run the self-tests on secondary CPUs only while Xen is booting.
-> The only other caller, start_xen(), is already __init. Mark
-> do_init_boottests() as __init so Xen can free it with the tests.
-> 
-> Fixes: 24bd190cd994 ("xen/arm: gic: Add GIC SGI boot/self tests in Xen")
-> Signed-off-by: Mykola Kvach <mykola_kvach@epam.com>
-> ---
-> Changes in v2:
-> - Mark do_init_boottests() as __init (Jan).
-> 
->   xen/arch/arm/setup.c   | 2 +-
->   xen/arch/arm/smpboot.c | 4 +++-
->   2 files changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/xen/arch/arm/setup.c b/xen/arch/arm/setup.c
-> index 328f51b774f6..42cdd28ae2d2 100644
-> --- a/xen/arch/arm/setup.c
-> +++ b/xen/arch/arm/setup.c
-> @@ -89,7 +89,7 @@ static void __init init_idle_domain(void)
->   extern const initcall_t __initcall_boot_test_start[],
->       __initcall_boot_test_end[];
->   
-> -void do_init_boottests(void)
-> +void __init do_init_boottests(void)
->   {
->       const initcall_t *call;
->   
-> diff --git a/xen/arch/arm/smpboot.c b/xen/arch/arm/smpboot.c
-> index 93e3245ae4c4..7da8efbd0221 100644
-> --- a/xen/arch/arm/smpboot.c
-> +++ b/xen/arch/arm/smpboot.c
-> @@ -477,7 +477,9 @@ void asmlinkage noreturn start_secondary(void)
->   
->       printk(XENLOG_DEBUG "CPU %u booted.\n", smp_processor_id());
->   
-> -    do_init_boottests();
-> +    /* Xen frees the self-tests and their table after boot. */
-> +    if ( system_state < SYS_STATE_active )
-> +        do_init_boottests();
-
-So the CPU hotplug and resume paths no longer touch the freed test 
-table. The fix looks correct to me.
-
-Reviewed-by: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
-
->   
->       startup_cpu_idle_loop();
->   }
-> 
-> base-commit: a98c766891fd47d513570b8bce8fd40cbeb1fa40
+diff --git a/drivers/xen/gntdev-dmabuf.c b/drivers/xen/gntdev-dmabuf.c
+index 312d3a939286..981a0822994b 100644
+--- a/drivers/xen/gntdev-dmabuf.c
++++ b/drivers/xen/gntdev-dmabuf.c
+@@ -475,9 +475,6 @@ static int dmabuf_exp_from_refs(struct gntdev_priv *priv, int flags,
+ 	mutex_unlock(&priv->lock);
+ 
+ 	map->flags |= GNTMAP_host_map;
+-#if defined(CONFIG_X86)
+-	map->flags |= GNTMAP_device_map;
+-#endif
+ 
+ 	ret = gntdev_map_grant_pages(map);
+ 	if (ret < 0)
+-- 
+2.56.1
 
 
