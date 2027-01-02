@@ -2,42 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3ABC606A31F
-	for <xen-devel@archiver.kernel.org>; Sat,  2 Jan 2027 17:18:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A08B606A687
+	for <xen-devel@archiver.kernel.org>; Sat,  2 Jan 2027 17:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bfnm0CNE
-Received: from list by lists.xenproject.org with outflank-mailman.1555185.1725286 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1sEcfY6
+Received: from list by lists.xenproject.org with outflank-mailman.1555192.1725296 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xk2kR-0003sX-PH; Sat, 02 Jan 2027 17:18:31 +0000
+	id 1xk2xz-0006qW-Sx; Sat, 02 Jan 2027 17:32:31 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1555185.1725286; Sat, 02 Jan 2027 17:18:31 +0000
+Received: by outflank-mailman (output) from mailman id 1555192.1725296; Sat, 02 Jan 2027 17:32:31 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xk2kR-0003sO-LY; Sat, 02 Jan 2027 17:18:31 +0000
-Received: by outflank-mailman (input) for mailman id 1555185;
- Sat, 02 Jan 2027 17:18:30 +0000
-Received: from mx.expurgate.net ([195.190.135.20])
+	id 1xk2xz-0006qN-Q1; Sat, 02 Jan 2027 17:32:31 +0000
+Received: by outflank-mailman (input) for mailman id 1555192;
+ Sat, 02 Jan 2027 17:32:30 +0000
+Received: from mx.expurgate.net ([194.145.224.10])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <shawnq1@163.com>) id 1xk2kP-0003rD-NK
- for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 17:18:30 +0000
+ (envelope-from <pr-tracker-bot@kernel.org>) id 1xk2xy-0006qG-2x
+ for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 17:32:30 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xk2kO-002JMb-Af
- for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 18:18:29 +0100
-Received: from [10.42.69.4] (helo=localhost)
+ id 1xk2xx-006vxV-2r
+ for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 18:32:29 +0100
+Received: from [10.42.69.6] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <shawnq1@163.com>)
- id 6b39311b-2eae-0a2a0a5409dd-0a2a4504b61c-26
- for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 18:18:25 +0100
-Received: from [117.135.210.4] (helo=m16.mail.163.com)
- by tlsNG-ebf023.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <shawnq1@163.com>)
- id 6b39315f-b57f-0a2a45040019-7587d204e604-3
- for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 18:18:25 +0100
-Received: from shaos-yushu.wingtecher.com (unknown [])
- by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id
- _____wDHf2BKMTlrU3soSw--.61227S2; 
- Sun, 03 Jan 2027 01:18:03 +0800 (CST)
+ (envelope-from <pr-tracker-bot@kernel.org>)
+ id 6b393451-2eae-0a2a0a5409dd-0a2a4506c1b4-28
+ for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 18:32:28 +0100
+Received: from [172.105.4.254] (helo=tor.source.kernel.org)
+ by tlsNG-16d1c6.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <pr-tracker-bot@kernel.org>)
+ id 6b3934ab-3eaf-0a2a45060019-ac6904febd68-3
+ for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 18:32:28 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 4E32861210;
+ Sat,  2 Jan 2027 17:32:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0704D1F000D2;
+ Sat,  2 Jan 2027 17:32:27 +0000 (UTC)
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+ by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
+ F3DAA391AFC3; Sat,  2 Jan 2027 17:32:26 +0000 (UTC)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -46,81 +50,53 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=s110527 header.d=163.com header.i="@163.com" header.h="From:To:Subject:Date:Message-Id:MIME-Version"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0F
-	3XbfHdKmFnpKKR1UGHzy2q73C1TvBV/9XDwWCJEpg=; b=Bfnm0CNEYDAKsOltC2
-	CHuHDbyQ9o3KeK3IA28CD/AYy9tIhqzSJN3F3pHi5G42qyefo+Z1U0p+fsY78vof
-	heta2IcxwX0NgH6gnFKqHav5g3c0VS/FQNh689xs2xkqFUig+SeIae5675vfUI9K
-	YZt0NyvyYF86HEdMJhCKa/owM=
-From: Shawn Shao <shawnq1@163.com>
-To: jgross@suse.com
-Cc: sstabellini@kernel.org,
-	oleksandr_tyshchenko@epam.com,
-	xen-devel@lists.xenproject.org,
-	linux-scsi@vger.kernel.org
-Subject: [PATCH] xen/scsiback: reject empty indirect scatterlists
-Date: Sat,  2 Jan 2027 17:18:02 +0000
-Message-Id: <20270102171802.991921-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.25.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHf2BKMTlrU3soSw--.61227S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WF43Aw15Cr1xXF4kXw45GFg_yoW8Ww1kpr
-	WfKanIyrn8Wa1xAwnaya4vgFy5Can0yFWYkFy7Z3Wavrs7XFWfGry0ya4SvF1rAw18CF12
-	yr4Dtr17Zr4UGaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIbyZUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwuHlWs5MUsOLAAA3c
-X-purgate-ID: tlsNG-ebf023/1798910305-514D3B50-FA3F3176/0/0
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=k20260515 header.d=kernel.org header.i="@kernel.org" header.h="Subject:From:In-Reply-To:References:Date:To:Cc"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798911147;
+	bh=rks9kaAhR5uof5wo4ldw320gCbEP4gumgihnxGY7V3c=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=k1sEcfY636PJbjw8sw7F+WO34qiah+9IAPEIdYPge5Qm7h25j81nTEEE5QS9pMCKC
+	 5Wjk/sHLNaMLrU/xhy30SnBJjprD1eYQvPy5vFNT/fVvoCyR7dFoIGRQ7krpxkOcM8
+	 vTND/aOV6o3SJ2bLbK7Rm/EjTBBfwTFYSbySlX3O3oVg7CGVX0ZMdSJjnHiNfN4bUV
+	 HKl8hj8DrXfpqhObZ+ag1Zf+0XnOYNhS8osNMU5YSXhPKWZdy4mBnmLGJHz9nYzDLT
+	 ql1IfQ1vdTzxxNgcT8ZlK+Xe3mDdj8YmtXs2PUVCJ70UxXZh9Ur97XQzV5bhBShrWD
+	 TNXBCz5i2kbSQ==
+Subject: Re: [GIT PULL] xen: branch for v7.5-rc1 2nd batch
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20270101065340.361769-1-jgross@suse.com>
+References: <20270101065340.361769-1-jgross@suse.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20270101065340.361769-1-jgross@suse.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip.git for-linus-7.5a-rc1a-tag
+X-PR-Tracked-Commit-Id: 937f44def44a11fe79880dffaf2e2f88011178a1
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: dc3fb804880b89d8480321da07ef2f187faf484c
+Message-Id: <179891114544.819826.17049128201231236843.pr-tracker-bot@kernel.org>
+Date: Sat, 02 Jan 2027 17:32:25 +0000
+To: Juergen Gross <jgross@suse.com>
+Cc: torvalds@linux-foundation.org, linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org, sstabellini@kernel.org
+X-purgate-ID: tlsNG-16d1c6/1798911148-FEB50099-D3DF7452/0/0
 X-purgate-type: clean
-X-purgate-size: 1670
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-purgate-size: 364
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	UNPARSEABLE_RELAY autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-When a guest supplies an indirect scatterlist, xen-scsiback maps each list
-page and totals its descriptors. A page with a zero byte length passes the
-alignment and bounds checks. If every indirect page is empty, the total
-segment count remains zero, but the backend still calls `sg_init_table()`
-with the zero-sized allocation. `kmalloc_objs(..., 0)` returns the non-NULL
-`ZERO_SIZE_PTR`, so the allocation's NULL check does not stop the call. The
-scatterlist marker setup then accesses `sgl[-1]` and faults in the backend
-domain.
+The pull request you sent on Fri,  1 Jan 2027 07:53:40 +0100:
 
-Reject an empty aggregate before allocating or initializing the scatterlist.
-The caller's existing error path releases the mapped grant pages and reports
-the request as failed.
+> git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip.git for-linus-7.5a-rc1a-tag
 
-Fixes: d9d660f6e562 ("xen-scsiback: Add Xen PV SCSI backend driver")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Tested: `W=1` build of `drivers/xen/xen-scsiback.o`, exact zero-count source
-        trace, `git apply --check`, strict checkpatch.
-Reproduction material: https://gist.github.com/shaos26/6b0afb50b3e5c3e39534ea5b12e2686b
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/dc3fb804880b89d8480321da07ef2f187faf484c
 
- drivers/xen/xen-scsiback.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Thank you!
 
-diff --git a/drivers/xen/xen-scsiback.c b/drivers/xen/xen-scsiback.c
-index 4204b555c908..899912ffdea7 100644
---- a/drivers/xen/xen-scsiback.c
-+++ b/drivers/xen/xen-scsiback.c
-@@ -536,6 +536,10 @@ static int scsiback_gnttab_data_map(struct vscsiif_request *ring_req,
- 				return -EINVAL;
- 			nr_segments += n_segs;
- 		}
-+		if (!nr_segments) {
-+			pr_debug("invalid empty sg list\n");
-+			return -EINVAL;
-+		}
- 		if (nr_segments > SG_ALL) {
- 			pr_debug("invalid nr_seg = %d\n", nr_segments);
- 			return -EINVAL;
-
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
 
