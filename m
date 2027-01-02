@@ -2,46 +2,42 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689BA606A31F
-	for <xen-devel@archiver.kernel.org>; Sat,  2 Jan 2027 13:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869DB606A684
+	for <xen-devel@archiver.kernel.org>; Sat,  2 Jan 2027 16:16:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f6RhPtIN
-Received: from list by lists.xenproject.org with outflank-mailman.1553956.1725267 (Exim 4.92)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mgADG8Kr
+Received: from list by lists.xenproject.org with outflank-mailman.1555158.1725276 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjylN-0003x1-PD; Sat, 02 Jan 2027 13:03:13 +0000
+	id 1xk1lq-0003fz-GQ; Sat, 02 Jan 2027 16:15:54 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1553956.1725267; Sat, 02 Jan 2027 13:03:13 +0000
+Received: by outflank-mailman (output) from mailman id 1555158.1725276; Sat, 02 Jan 2027 16:15:54 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjylN-0003wu-Lc; Sat, 02 Jan 2027 13:03:13 +0000
-Received: by outflank-mailman (input) for mailman id 1553956;
- Fri, 01 Jan 2027 00:15:27 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xk1lq-0003fr-DC; Sat, 02 Jan 2027 16:15:54 +0000
+Received: by outflank-mailman (input) for mailman id 1555158;
+ Sat, 02 Jan 2027 16:15:52 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <sariorkunemin@gmail.com>) id 1xjQIp-0008JV-PY
- for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 00:15:27 +0000
+ (envelope-from <shawnq1@163.com>) id 1xk1lo-0003fS-GJ
+ for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 16:15:52 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xjQIo-00CwiJ-Jy
- for xen-devel@lists.xenproject.org; Fri, 01 Jan 2027 01:15:26 +0100
-Received: from [10.42.69.10] (helo=localhost)
+ id 1xk1lm-002pb7-Qa
+ for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 17:15:51 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
- (envelope-from <sariorkunemin@gmail.com>)
- id 6b36efd9-02d0-0a2a0a5309dd-0a2a450ad426-22
- for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 01:15:26 +0100
-Received: from [209.85.128.53] (helo=mail-wm1-f53.google.com)
- by tlsNG-4011c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
- (envelope-from <sariorkunemin@gmail.com>)
- id 6b36f01e-f2d2-0a2a450a0019-d1558035e139-3
- for <xen-devel@lists.xenproject.org>; Fri, 01 Jan 2027 01:15:26 +0100
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bf4c2d96e1so2324965e9.3
- for <xen-devel@lists.xenproject.org>; Thu, 31 Dec 2026 16:15:26 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f13ea99db3sm56732668f8f.45.2026.12.31.16.15.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 16:15:25 -0800 (PST)
+ (envelope-from <shawnq1@163.com>)
+ id 6b392206-e002-0a2a0a5209dd-0a2a4509bfc8-40
+ for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 17:15:47 +0100
+Received: from [220.197.31.4] (helo=m16.mail.163.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ (envelope-from <shawnq1@163.com>)
+ id 6b3922b0-be1a-0a2a45090019-dcc51f049784-3
+ for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 17:15:46 +0100
+Received: from shaos.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id
+ _____wDnbzeWIjlrnFPOUA--.50157S2; 
+ Sun, 03 Jan 2027 00:15:18 +0800 (CST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -50,75 +46,41 @@ List-Subscribe: <https://lists.xenproject.org/mailman/listinfo/xen-devel>,
  <mailto:xen-devel-request@lists.xenproject.org?subject=subscribe>
 Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
-Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762526; x=1799367326; darn=lists.xenproject.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IDg5+kWVqSfutGFO06g1IvpHDT4qTI6MG4NauS0st+A=;
-        b=f6RhPtINoxs7OPc5t/cZn5NTZ7HFHw0ZaVRNeJoKWjYdVDdx/fjmLdC2safKm36o5U
-         Szz785Z/3JKyoA8aCnzrD/LLpwye++sNof1sjekEG73RnysDYHR1/SrQQbiduIByAnjU
-         yjHXnaWTW5fLqn243siX2mlNEupe9w2ZDqOTOFHI4rVkBmTiq2cVqfbe0N97TlEZExqj
-         SmEHP4YZjX+I5Gv/FXyMOVChBvNh/l2SDyA3jRjXo+vgrKMkJ9Fx64kkimP1EGPyODkd
-         3MDATVZftSrWb+Btuhtw0KAZs77PNYEk5kTFb1VttkrQye9GReJfsArTVzwTd5umWAqz
-         dw7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762526; x=1799367326;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=IDg5+kWVqSfutGFO06g1IvpHDT4qTI6MG4NauS0st+A=;
-        b=FDro36VVnkIqPE3YS8ThrTTEOT8r0tSulvujHXtlxo30kjtYM5Gw5Szl83wu5E7NF0
-         oFegO+O8ssTci86ygtLu0woazD5qt2Key8ZwhuCt1s2g9aKo+JuE85Soev4Y5+Q6tS8d
-         mL9VlDrHVq4vxhtxCBbXIC6SKzlufjYk95f1i5Is5i2V2I6KR5rkF42Iw8Jknq8dAITy
-         UqzjpiUOd/YjtzZIo5KCDi6eBOrGiKD6xb0b1vs0t4+d7C/k75u/hdpLpRarq5ZW0ZUC
-         sBwC+wq76maM6lodGqEL0UnA/4wT59ADJo1YMNiUouuOSuo7R0if7IsZU6CfF52OP60v
-         liEw==
-X-Forwarded-Encrypted: i=1; AL+hErEx/VpTb3vD0Yj60UOou106LQ1o169LrwS+iUiBOXa5BpYjMcQUCVFa9l9Xk5oJX5EPm8pjPFMa/Wk=@lists.xenproject.org
-X-Gm-Message-State: AB4q+uGe98JMOYs5tFzPNQCJ8jzjNxlg/ku0vArMvmuFClCAXWd2QYzb
-	gmm298IvZYrDU96K8rP/P8y4vlnKhsSM9Z1gZSiddS2MSwKhUzZiF0nO
-X-Gm-Gg: AZFdTZcrn1mYZQ5p1DzQkNEOlLl1IyRNzJzkzqKH+a7j8HtmfdScpzE7tLSUdjcsN5Y
-	Bkb97bwPfg+TvaP86vIL0XajwklQ/ASIla8A5EYLJxg54qRw/jmnNFCycQBCyj0fKJR86pvjtQG
-	1pwHEgnUWje3xxHYzWIcFFZnqippfeokX/rBWBNSIrTb+BCdvHRVcCorO728HE3u2gHD8eETrGF
-	6/SVoGkjUQjEkCZ7xw39mPtPgOUMEyNc0QmvF40Hgv6PILn6fSL5HV4hp6dLVxc30MmTvEs+DYx
-	WDACO+wcQhPV4eMbcnEqOmbvzhMYu4jx1DeS7DwAJqgSmb8vxDF51qdIUz7M9dPp4TO/HzBJzeq
-	5LNpuhz41YvM7g/wkGBja1ogcjejbEwTpOdt19X6Zpw/uJiyqbYZTznJLadIeHgrhLMwtsFa5cn
-	ORJ0w2yI8WOeT1owMn89uSOP02VNet7xNMjylIbL51BJ7vEnj5B8MtxTG0V0WxPqZmTGlPSBnar
-	TheJsgEjeTS56NJve6q00/UB49W3ikUZY3J+bQrivFGsCt/DonCuDdWEAAPTkoMwObAxgSwoTy2
-	Al5rsz4pk1+sBJhScGTsNRHT7HTJsFdOqS14q7FQYPjS8pvrcv2BJx2E8Q==
-X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr496710525e9.21.1798762525859;
-        Thu, 31 Dec 2026 16:15:25 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:15:19 +0300
-Subject: [PATCH] xen/gntdev: hold priv->lock when dropping the export
- reference on -ENOMEM
+Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=s110527 header.d=163.com header.i="@163.com" header.h="From:To:Subject:Date:Message-Id:MIME-Version:Content-Type"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
+	Content-Type; bh=n92sQhxaM1IXlUQ57Oiyyk0a5PPpUcbiGinjxmj9NYs=;
+	b=mgADG8KrHVATKzXXui/01WbVcc81eEBy9yL0K6lr5IdKPZeof17dh9KDSQ76+Y
+	sEoZ+vN96PcH+HBXbpVNZQjvSMtKjFt3tT/PbTnSLJZE1HdgTRHbvF3peIRV2aI8
+	PLajDjrY2MjCsOXEvm7XHgCt1MaskHlSEifrcalZPqdog=
+From: Shawn Shao <shawnq1@163.com>
+To: willemb@google.com,
+	netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	xen-devel@lists.xenproject.org
+Subject: [PATCH net v5 1/1] net: test IPv6 checksum extension-header limit
+Date: Sat,  2 Jan 2027 16:15:17 +0000
+Message-Id: <20261231052805.6cea473fa82c4e82@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261231052805.3323d1dbc6ad4919@163.com>
+References: <20261231052805.3323d1dbc6ad4919@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+net: test IPv6 checksum extension-header limit
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-xen-gntdev-dmabuf-lock-v1-1-79192d4b1a96@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqEMAxA0atI1ga0guBcRVy0TerE0SqtiiDe3
- Tou3+L/EyIH4Qif7ITAu0SZfUKZZ2C/2veMQsmgClWXqirwYI+9X4l3pEmbzeE42x9WVhtnGuU
- 0EaR4Cezk+I/b7nXczMB2fW5wXTfZfKZtegAAAA==
-X-Change-ID: 20261230-xen-gntdev-dmabuf-lock-3cabfb92fadd
-To: Juergen Gross <jgross@suse.com>, 
- Stefano Stabellini <sstabellini@kernel.org>, 
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
-Cc: Wentao Liang <vulab@iscas.ac.cn>, xen-devel@lists.xenproject.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762524; l=1553;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=6As5XC/QjBtZKkdMVn2rwlgBiF7ndTITVQK2agfcqHI=;
- b=Uv8ZMYh0GpYoKjE+QRG++fsDjmn3qT08mpVuCr/BKSQT3JQPA2N48dK5PAXNRZX67vK8D5wcL
- tOM36zAGmEPAbGvXNya3ir6OXBdz/KZYrTNpudtGhSQo7tSoQ7PGAue
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-X-purgate-ID: tlsNG-4011c0/1798762526-530D9CFC-38B6782B/0/0
+X-CM-TRANSID:_____wDnbzeWIjlrnFPOUA--.50157S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Jr43JF1fCry3Wr18tr48Xrb_yoW7CrWfpF
+	WUCF1qqrs8Gr4Iv34fJr48AF1ftw18GFsxGFWakws5AFnxXFn5tF92yrWUtan5trs5uaya
+	93s8tF1fWw4DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UubytUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RbW5Gs5IpZgzwAA3c
+X-purgate-ID: tlsNG-bad1c0/1798906547-3AAD8034-AB95D2D7/0/0
 X-purgate-type: clean
-X-purgate-size: 1555
+X-purgate-size: 5556
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -127,47 +89,175 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dmabuf_exp_release() removes the buffer from priv->exp_list and walks
-priv->exp_wait_list, so it must run with priv->lock held. The error path
-added to dmabuf_exp_wait_obj_new() drops the reference without the lock.
-If the dma-buf was closed after the lookup, this is the last reference,
-and the release then races with other users of both lists.
+Add checksum-setup tests for an IPv6 extension-header chain at the parser
+limit and one header beyond it. Build the skb data directly in its linear
+area and page fragments, and include a long nonlinear case to exercise the
+bounded walk when the packet spans fragments.
 
-Take priv->lock around that kref_put(), as the other two callers do.
+The exact-limit case checks the resulting transport offset. The one-over
+case checks the protocol error, while the nonlinear case checks that a long
+fragmented chain is rejected without pulling the entire packet.
 
-Fixes: 6f165abe2b40 ("xen/gntdev: Fix gntdev_dmabuf ref leak in dmabuf_exp_wait_released()")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
-Needs a failed small allocation during a concurrent last close, so the
-practical impact is low. No reproducer was run. Build-tested with
-LLVM=1 W=1 and XEN_GNTDEV_DMABUF=y.
----
- drivers/xen/gntdev-dmabuf.c | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v5:
+- Fill skb linear data and page fragments directly, without allocating a
+separate frame buffer.
+- Split exact-limit and one-over-limit checks into separate KUnit cases.
+- Keep the long nonlinear frame case separate from the exact boundary case.
 
-diff --git a/drivers/xen/gntdev-dmabuf.c b/drivers/xen/gntdev-dmabuf.c
-index df1883aca8..f3584a3830 100644
---- a/drivers/xen/gntdev-dmabuf.c
-+++ b/drivers/xen/gntdev-dmabuf.c
-@@ -97,7 +97,9 @@ dmabuf_exp_wait_obj_new(struct gntdev_dmabuf_priv *priv,
+Tested: UML net_core KUnit passed all 33 tests.
+
+ net/core/net_test.c | 128 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 128 insertions(+)
+
+diff --git a/net/core/net_test.c b/net/core/net_test.c
+index 80b41a2b6d7f8..986841edc0aa2 100644
+--- a/net/core/net_test.c
++++ b/net/core/net_test.c
+@@ -4,8 +4,134 @@
  
- 	obj = kzalloc_obj(*obj);
- 	if (!obj) {
-+		mutex_lock(&priv->lock);
- 		kref_put(&gntdev_dmabuf->u.exp.refcount, dmabuf_exp_release);
-+		mutex_unlock(&priv->lock);
- 		return ERR_PTR(-ENOMEM);
- 	}
+ /* GSO */
  
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261230-xen-gntdev-dmabuf-lock-3cabfb92fadd
-
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
++#include <linux/ipv6.h>
++#include <linux/if_ether.h>
++#include <linux/minmax.h>
++#include <linux/mm.h>
+ #include <linux/skbuff.h>
++#include <linux/udp.h>
+ #include <net/gso.h>
++#include <net/ipv6.h>
++
++#define NET_TEST_IPV6_EXT_HDR_LEN 8
++#define NET_TEST_IPV6_MAX_PULL_LEN 256
++
++static struct sk_buff *net_test_ipv6_checksum_skb(unsigned int nr_ext,
++						  bool nonlinear)
++{
++	struct ethhdr *eth;
++	struct ipv6hdr *ip6h;
++	struct sk_buff *skb;
++	struct udphdr *uh;
++	unsigned int net_len, frame_len, frag_nr = 0, i;
++
++	net_len = sizeof(*ip6h) + nr_ext * NET_TEST_IPV6_EXT_HDR_LEN +
++		  sizeof(*uh);
++	frame_len = ETH_HLEN + net_len;
++	skb = alloc_skb(nonlinear ? ETH_HLEN + sizeof(*ip6h) : frame_len,
++			GFP_KERNEL);
++	if (!skb)
++		return NULL;
++
++	eth = skb_put_zero(skb, ETH_HLEN);
++	eth->h_proto = htons(ETH_P_IPV6);
++	ip6h = skb_put_zero(skb, sizeof(*ip6h));
++	ip6h->version = 6;
++	ip6h->payload_len = htons(net_len - sizeof(*ip6h));
++	ip6h->nexthdr = nr_ext ? NEXTHDR_DEST : IPPROTO_UDP;
++
++	if (!nonlinear) {
++		for (i = 0; i < nr_ext; i++) {
++			struct ipv6_opt_hdr *exthdr;
++
++			exthdr = skb_put_zero(skb, NET_TEST_IPV6_EXT_HDR_LEN);
++			exthdr->nexthdr = i + 1 == nr_ext ? IPPROTO_UDP :
++					      NEXTHDR_DEST;
++		}
++
++		uh = skb_put_zero(skb, sizeof(*uh));
++		uh->len = htons(sizeof(*uh));
++	} else {
++		for (i = 0; i < nr_ext; ) {
++			unsigned int count = min_t(unsigned int, 511, nr_ext - i);
++			unsigned int len = count * NET_TEST_IPV6_EXT_HDR_LEN;
++			struct ipv6_opt_hdr *exthdr;
++			struct page *page;
++			u8 *data;
++			unsigned int j;
++
++			page = alloc_page(GFP_KERNEL | __GFP_ZERO);
++			if (!page)
++				goto out_free_skb;
++
++			data = page_address(page);
++			for (j = 0; j < count; j++) {
++				exthdr = (struct ipv6_opt_hdr *)(data +
++						j * NET_TEST_IPV6_EXT_HDR_LEN);
++				exthdr->nexthdr = i + j + 1 == nr_ext ?
++						      IPPROTO_UDP : NEXTHDR_DEST;
++			}
++
++			if (i + count == nr_ext) {
++				uh = (struct udphdr *)(data + len);
++				uh->len = htons(sizeof(*uh));
++				len += sizeof(*uh);
++			}
++
++			skb_add_rx_frag(skb, frag_nr++, page, 0, len, PAGE_SIZE);
++			i += count;
++		}
++	}
++
++	skb_pull(skb, ETH_HLEN);
++	skb_reset_network_header(skb);
++	skb->protocol = htons(ETH_P_IPV6);
++	return skb;
++
++out_free_skb:
++	kfree_skb(skb);
++	return NULL;
++}
++
++static void skb_checksum_setup_ipv6_at_limit_test(struct kunit *test)
++{
++	struct sk_buff *skb;
++	unsigned int nr_ext = IP6_MAX_EXT_HDRS_CNT;
++	unsigned int transport_offset = sizeof(struct ipv6hdr) +
++					       nr_ext * NET_TEST_IPV6_EXT_HDR_LEN;
++	int err;
++
++	skb = net_test_ipv6_checksum_skb(nr_ext, false);
++	KUNIT_ASSERT_NOT_NULL(test, skb);
++	err = skb_checksum_setup(skb, false);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	KUNIT_EXPECT_EQ(test, skb_transport_offset(skb), transport_offset);
++	kfree_skb(skb);
++}
++
++static void skb_checksum_setup_ipv6_over_limit_test(struct kunit *test)
++{
++	struct sk_buff *skb;
++	unsigned int nr_ext = IP6_MAX_EXT_HDRS_CNT + 1;
++	unsigned int frame_len = ETH_HLEN + sizeof(struct ipv6hdr) +
++			  nr_ext * NET_TEST_IPV6_EXT_HDR_LEN +
++			  sizeof(struct udphdr);
++
++	skb = net_test_ipv6_checksum_skb(nr_ext, false);
++	KUNIT_ASSERT_NOT_NULL(test, skb);
++	KUNIT_EXPECT_EQ(test, skb->len, frame_len - ETH_HLEN);
++	KUNIT_EXPECT_EQ(test, skb_checksum_setup(skb, false), -EPROTO);
++	kfree_skb(skb);
++
++	/* Keep a maximal IPv6 frame nonlinear while checking the same limit. */
++	skb = net_test_ipv6_checksum_skb(8184, true);
++	KUNIT_ASSERT_NOT_NULL(test, skb);
++	KUNIT_EXPECT_EQ(test, skb->len, 65534 - ETH_HLEN);
++	KUNIT_EXPECT_TRUE(test, skb_is_nonlinear(skb));
++	KUNIT_EXPECT_EQ(test, skb_checksum_setup(skb, false), -EPROTO);
++	KUNIT_EXPECT_LE(test, skb_headlen(skb), NET_TEST_IPV6_MAX_PULL_LEN);
++	kfree_skb(skb);
++}
+ 
+ static const char hdr[] = "abcdefgh";
+ #define GSO_TEST_SIZE 1000
+@@ -1930,6 +2056,8 @@ static void alloc_skb_with_frags_test_tail(struct kunit *test)
+ 
+ static struct kunit_case net_test_cases[] = {
+ 	KUNIT_CASE(alloc_skb_with_frags_test_tail),
++	KUNIT_CASE(skb_checksum_setup_ipv6_at_limit_test),
++	KUNIT_CASE(skb_checksum_setup_ipv6_over_limit_test),
+ 	KUNIT_CASE_PARAM(gso_test_func, gso_test_gen_params),
+ 	KUNIT_CASE_PARAM(ip_tunnel_flags_test_run,
+ 			 ip_tunnel_flags_test_gen_params),
 
 
