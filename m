@@ -2,46 +2,46 @@ Received: from lists.xenproject.org (lists.xenproject.org [192.237.175.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FD1606A31F
-	for <xen-devel@archiver.kernel.org>; Sat,  2 Jan 2027 11:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC00B606A31F
+	for <xen-devel@archiver.kernel.org>; Sat,  2 Jan 2027 11:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ob/5Sr1
-Received: from list by lists.xenproject.org with outflank-mailman.1555011.1725177 (Exim 4.92)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ldm4IM9h
+Received: from list by lists.xenproject.org with outflank-mailman.1555018.1725215 (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjxhc-0006re-Fp; Sat, 02 Jan 2027 11:55:16 +0000
+	id 1xjxhr-0007tg-K2; Sat, 02 Jan 2027 11:55:31 +0000
 X-Outflank-Mailman: Message body and most headers restored to incoming version
-Received: by outflank-mailman (output) from mailman id 1555011.1725177; Sat, 02 Jan 2027 11:55:16 +0000
+Received: by outflank-mailman (output) from mailman id 1555018.1725215; Sat, 02 Jan 2027 11:55:31 +0000
 Received: from localhost ([127.0.0.1] helo=lists.xenproject.org)
 	by lists.xenproject.org with esmtp (Exim 4.92)
 	(envelope-from <xen-devel-bounces@lists.xenproject.org>)
-	id 1xjxhc-0006rX-Bu; Sat, 02 Jan 2027 11:55:16 +0000
-Received: by outflank-mailman (input) for mailman id 1555011;
- Sat, 02 Jan 2027 11:55:15 +0000
-Received: from mx.expurgate.net ([195.190.135.10])
+	id 1xjxhr-0007tX-Ft; Sat, 02 Jan 2027 11:55:31 +0000
+Received: by outflank-mailman (input) for mailman id 1555018;
+ Sat, 02 Jan 2027 11:55:31 +0000
+Received: from mx.expurgate.net ([195.190.135.20])
  by lists.xenproject.org with esmtp (Exim 4.92)
- (envelope-from <deepakdas.linux@gmail.com>) id 1xjxhb-0006pO-IK
- for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 11:55:15 +0000
+ (envelope-from <deepakdas.linux@gmail.com>) id 1xjxhr-0007qK-2J
+ for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 11:55:31 +0000
 Received: from mx.expurgate.net (helo=localhost) by mx.expurgate.net with esmtp
- id 1xjxha-00GLMa-OC
- for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 12:55:14 +0100
-Received: from [10.42.69.1] (helo=localhost)
+ id 1xjxhq-002P0q-FZ
+ for xen-devel@lists.xenproject.org; Sat, 02 Jan 2027 12:55:30 +0100
+Received: from [10.42.69.9] (helo=localhost)
  by localhost with ESMTP (eXpurgate MTA 0.9.1)
  (envelope-from <deepakdas.linux@gmail.com>)
- id 6b38e532-2eae-0a2a0a5409dd-0a2a4501e2b8-36
- for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 12:55:14 +0100
-Received: from [209.85.210.173] (helo=mail-pf1-f173.google.com)
- by tlsNG-d62444.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
+ id 6b38e5ad-e002-0a2a0a5209dd-0a2a4509846c-2
+ for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 12:55:30 +0100
+Received: from [209.85.215.177] (helo=mail-pg1-f177.google.com)
+ by tlsNG-bad1c0.mxtls.expurgate.net with ESMTPS (eXpurgate 4.57.1)
  (envelope-from <deepakdas.linux@gmail.com>)
- id 6b38e5a1-5bcc-0a2a45010019-d155d2adddc5-3
- for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 12:55:14 +0100
-Received: by mail-pf1-f173.google.com with SMTP id
- d2e1a72fcca58-8f2a3f8942aso2606119b3a.1
- for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 03:55:14 -0800 (PST)
+ id 6b38e5b1-be1a-0a2a45090019-d155d7b1b9bf-3
+ for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 12:55:30 +0100
+Received: by mail-pg1-f177.google.com with SMTP id
+ 41be03b00d2f7-ce1d6df6071so4155557a12.3
+ for <xen-devel@lists.xenproject.org>; Sat, 02 Jan 2027 03:55:29 -0800 (PST)
 Received: from DESKTOP-BPHFR38.localdomain ([49.36.144.165])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bb79f00fd9sm68688109a91.14.2027.01.02.03.55.09
+ 98e67ed59e1d1-3bb79f00fd9sm68688109a91.14.2027.01.02.03.55.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 03:55:12 -0800 (PST)
+ Sat, 02 Jan 2027 03:55:27 -0800 (PST)
 X-BeenThere: xen-devel@lists.xenproject.org
 List-Id: Xen developer discussion <xen-devel.lists.xenproject.org>
 List-Post: <mailto:xen-devel@lists.xenproject.org>
@@ -52,43 +52,43 @@ Precedence: list
 Sender: "Xen-devel" <xen-devel-bounces@lists.xenproject.org>
 Authentication-Results: eu.smtp.expurgate.cloud; dkim=pass header.s=20260707 header.d=gmail.com header.i="@gmail.com" header.h="Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798890913; x=1799495713; darn=lists.xenproject.org;
+        d=gmail.com; s=20260707; t=1798890928; x=1799495728; darn=lists.xenproject.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jTQUSS4QtF0X6XINfqzYUQvkqeTH5UgUJn2ctkCmPWY=;
-        b=0Ob/5Sr11fHX/GSjzwc2ffIiKuChHDDrxFZnJwRj9+5I7vqQj9dsarZT8srF2n5A7m
-         jYqT/os7INNXa1E9h1N9swoW5Q0ZvbM7DSXMGbZ1EN1B2qasa0ILVRHc5fImo52FxhM5
-         rWKoZfv+ddz+XURC0DvfaO8EkcHzLq/tEe6uh2FtDEFuvCXwfS2RnescEiEHBgsergMg
-         T50azQFlXHFHrQRrShiX6z8NPWHW+TvyTm0XalHWZxvxnZ7tN4qNLgBscCilUBofnXOa
-         yh6Ew4vnv6eUpDz/q0Osc/CwoPo+iJZubhRdBC4p0vyOL/8jfvLdkWIBk7vesvOjuayr
-         tdvA==
+        bh=VauPSszn0TI0M7LpLBuYF8rwr5BmLLA7OrVAoIwpoIo=;
+        b=Ldm4IM9hU7oLNSIafIVp9eI28quwtmPN2/WE75YP+kYH7tCdAYI4zuRkd9psZakMmK
+         6NZfPo77spL/JST+BVIgMnIkv8WoSBjPHRxohUbm+0A6GaBUyNbZ+UvzNrOaZ+nAhpO6
+         cL9s1Xnnj5z7ag6c9farH0twP8Oa2VNMnO7+v0oORgN33Wpp0oSYtQmQhozEMfGp8A4H
+         /mHj5WGeTVzQQI7dwaFrv2PQtlTMDmlJ9OwqfGw8z8cGOj8Ct8MB6DARakQJCsnqKiBl
+         llroaodkcZlKdpzPNGn+FviWZ5wsd+9Xga4SKp8NOK8/vTpT+UrJpFWrB77idN4TSJyD
+         +ixg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798890913; x=1799495713;
+        d=1e100.net; s=20260707; t=1798890928; x=1799495728;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jTQUSS4QtF0X6XINfqzYUQvkqeTH5UgUJn2ctkCmPWY=;
-        b=UehIcpOkrv8HmuJoYFq+BzWFWa9Tn06mhTaTGvirPMC/RJHNLqbZM3djAyGgnHLu6l
-         L/xTW0Jt9kc0W6LOzD5xQjEvLuLpUZvXvUYqGOqSKm5Ik8x8BHtF9cRK6LEZ5Qq08Hc/
-         wny8pS8S2PX3S2YANBpyuwjmpEmWfMWT4L4/rkxshsGYMadDKDEIUQYQc0RNUiIgTGk5
-         VKa9WFddMAwhKdQs5oMjuU4GkMZZjnpx1VdUsA0o8K/FJexlDVm2L6rEMzkR4w6LWPzY
-         IXHSIpnIpgWZ1Yqf1wyuXIVCrFyhSy2+9wUWDyNZ34aWvobhpGaEU844yM6eduU/Cndq
-         SyVQ==
-X-Gm-Message-State: AB4q+uEj8mNLHX/hbZLumcrlDTv9/OPa845TK6msT/qMrF5rMFE45bxB
-	sgPgcc5nOrIuMXSzEyCXqHkiHgRsN4mVjpFQsbFwMN9kMi4Frp0wnGo2C3cwjbA0
-X-Gm-Gg: AZFdTZfHglmIBbU8cZnSkh0IFaSjEaF7bZCUozBAPIEtHf4Vl5pI/0yuti9xW6V/GMS
-	NhpENc/ONYZ9Ri1UQr5u8BIpz3d0A6cqdjrtbOgjlTKzP8F5XgxxwNe/PjHXJj8LxDzzRkbbDQ9
-	yhZt0wSuEGmMM7T9w8I+KvyAGa5OleKEBUWs4wWC4Ojy+eo+LhKR8BeCM6JfmnXp0jkuEYl+Seh
-	d0nEnMZI9JZb6EKKIEUD2xS5N4muih21fzy9wxhHm9YO9Pu+QNwDFNy66HYRCMPIFOHdC0O7OKw
-	/pafuqLdKLfMJIa7tou2H6sfItx1xMkVKfwrjn8u7PaNCKuvSsQaLUdglmqsm98a4N8sNJIXBLC
-	XDSJxYaV5tdjErDphSf77UE84dFiO6qeQGo9TSkp5hSHuHK+k6Flb93cKysaEO3rLbDC+KURKVu
-	r2bnXFwn0U85hODQgD1H+22TKlRbXP0BSHGi15o0sOSI8mMrJ/FhoxdnTXJYVa+c0mPA4eKB9t0
-	3jAwXwO/vBiWusz08bjPThWR1dZ1Jp3uf+19toyDwX0YdvbjZe94mHVVxKC1CN8wCtwXPjoOxiX
-	LSEim/S/76+I8e3BDYxr0HmZ9bKekJObH0Cgc/4FcocpIl4Fj08O78pm9gkIQQTGWBk/qAQk+3T
-	63WfH7jfPTROzFieQFP5H8ZpsusS1HfQEjw==
-X-Received: by 2002:a17:90b:54cb:b0:3bc:5add:4db4 with SMTP id 98e67ed59e1d1-3bc5add5698mr16267885a91.29.1798890912535;
-        Sat, 02 Jan 2027 03:55:12 -0800 (PST)
+        bh=VauPSszn0TI0M7LpLBuYF8rwr5BmLLA7OrVAoIwpoIo=;
+        b=grCOdEC+JH+RG955AUMEyLtryQQVqSNMlwoEsvxZkQCeQfM/XVbNPLB7r4H7fwVCHL
+         KwSr6To1Pv00EOr2fDjm+AGJofCQljCp384lKjp8WJHG3qyEcm9wa8s3wXS7iyD0i/WL
+         2VcJjZtUi3Qh0/4JcQUyFyBaMcdBESbmRLsJXRTs/Nx9ya6eV9Vb1u1BvhoJGlu4xrnC
+         dR2kpezBVQ+yLziH/lEhdoVo7RLHg/mMOyIuWOS7EHshSyJtxO7/VS0fkejVJRytNFWD
+         KFP7J6uaqnd/zOVIPkCKxF9UM+Yzyb3ZSM5ozoi3C36sonrTUsTpbFkBlfwWTWuGB91j
+         Mmnw==
+X-Gm-Message-State: AB4q+uFAEBQxwBC5oZTGJPL39hpeQGaQVDLvNuGrkga8eIhcmsimkwo8
+	1U5cB7XMn4PPWnr0+wXxy3xtrsZF58QtjnzZMJe5OCuAxUJcyVJZkY5ssQy4ZPU8
+X-Gm-Gg: AZFdTZckaONfuE2R40uQQWhex4LHkZv9TOcAYqpOKa0Ijd4l/wXf4BorWWbbEoYpav/
+	ZoGdnY4Mi4Ud63QHZefHmU46BiE+5dXebn4VVidYMH3p+UVlOpHWkqruswLhqAM69dWKcb4SWb3
+	M/xx9ZoriMUufNoCJ6CkrGsyXp3Ajfkr5UCo90pO3NsPx3AaezmF4oGHDYN8S9RtJxL/yNa4Qou
+	CFiFXI5r/yBubj0u+VELgWAWNd7ttRpNVYEEfbiX4Bds/TJJ1V0bNd1KJUCk7Pk/+ICJSw+0Qb6
+	9rDLhob4t53YjmOBKPfpLvQzN/m4c9DvjM5sgTH6OLCo36bsSU2BFFmlUO3y4ZdSdGiujf7qcTe
+	Y41uMWPJCXVLduC0Ys7Rk+lS/KBz2ROY7Vt1ah7WEhfjOWUjkv6Sh3gsrkJ4e46WIzp5KwH6f9d
+	pt7t4FTlcmaioZJs47wbfgiwdtm53St2p1lkipBpLsyEg7k/4o2q0b3A5E+tL8bU3LaY2MNt0Jd
+	osvEICqwrbE8DAYAwRT/0DZF2FgRI+5cjBN6XFb1JsU/8gvK5MFdxRH3BL1+wmQSpSrFdUeL1zt
+	p+/4PCELvu8YdkGvV2Tn5cCRQ0yM423Nz89JC9G4uLeNy9/9Cl4xtIEedABlYeCkvzzyo3UNMzM
+	cIogHmuecAzDKNfLYNBXzU4oUIUGhePHyMA==
+X-Received: by 2002:a17:90b:1c09:b0:3b9:744d:1f5a with SMTP id 98e67ed59e1d1-3bbbb8dde74mr25634069a91.50.1798890928373;
+        Sat, 02 Jan 2027 03:55:28 -0800 (PST)
 From: Deepak Das <deepakdas.linux@gmail.com>
 To: xen-devel@lists.xenproject.org
 Cc: Stefano Stabellini <sstabellini@kernel.org>,
@@ -99,19 +99,21 @@ Cc: Stefano Stabellini <sstabellini@kernel.org>,
 	Leonid Komarianskyi <leonid_komarianskyi@epam.com>,
 	Daisuke Nishimura <nishimura@valinux.co.jp>,
 	=?UTF-8?q?Gabriel=20Quint=C3=A1ns=20Souto?= <gabi.qs.mail@gmail.com>,
-	Deepak Das <deepakdas.linux@gmail.com>
-Subject: [PATCH v3 1/6] xen/arm: Save and restore PMU registers for vPMU domains
-Date: Sat,  2 Jan 2027 11:54:27 +0000
-Message-ID: <20270102115433.1018827-2-deepakdas.linux@gmail.com>
+	Deepak Das <deepakdas.linux@gmail.com>,
+	Anthony PERARD <anthony.perard@vates.tech>,
+	Juergen Gross <jgross@suse.com>
+Subject: [PATCH v3 5/6] tools/libxl: Add a PMU node to the guest device tree with vPMU
+Date: Sat,  2 Jan 2027 11:54:31 +0000
+Message-ID: <20270102115433.1018827-6-deepakdas.linux@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270102115433.1018827-1-deepakdas.linux@gmail.com>
 References: <20270102115433.1018827-1-deepakdas.linux@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-purgate-ID: tlsNG-d62444/1798890914-4DD595FD-1D470C01/0/0
+X-purgate-ID: tlsNG-bad1c0/1798890930-FCA16034-62123774/0/0
 X-purgate-type: clean
-X-purgate-size: 8631
+X-purgate-size: 2837
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -120,269 +122,84 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With vPMU enabled the guest accesses the PMU registers directly, but
-they are not part of the vCPU context. A vCPU therefore sees, and can
-modify, the counters of any other vCPU scheduled on the same pCPU.
+The guest cannot discover the PMU, and its overflow interrupt, without
+a device tree node.
 
-Save the PMU state of vPMU vCPUs when switching out and restore it when
-switching in. On save, stop the PMU and clear the enable, interrupt
-enable and overflow bits, so nothing counts or raises an interrupt
-while another vCPU or the idle vCPU runs.
+When vpmu is enabled, create an "arm,armv8-pmuv3" node using
+GUEST_PMU_PPI, and update the xl.cfg documentation to describe the
+current behaviour.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Deepak Das <deepakdas.linux@gmail.com>
 ---
- xen/arch/arm/Makefile                |   1 +
- xen/arch/arm/domain.c                |   7 ++
- xen/arch/arm/include/asm/cpregs.h    |  11 +++
- xen/arch/arm/include/asm/domain.h    |   1 +
- xen/arch/arm/include/asm/processor.h |   2 +
- xen/arch/arm/include/asm/vpmu.h      |  12 +++
- xen/arch/arm/vpmu.c                  | 110 +++++++++++++++++++++++++++
- 7 files changed, 144 insertions(+)
- create mode 100644 xen/arch/arm/include/asm/vpmu.h
- create mode 100644 xen/arch/arm/vpmu.c
+ docs/man/xl.cfg.5.pod.in     | 11 ++++++++---
+ tools/libs/light/libxl_arm.c | 24 ++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+), 3 deletions(-)
 
-diff --git a/xen/arch/arm/Makefile b/xen/arch/arm/Makefile
-index 2e4fcd4350..b5fb7420ff 100644
---- a/xen/arch/arm/Makefile
-+++ b/xen/arch/arm/Makefile
-@@ -69,6 +69,7 @@ endif
- obj-$(CONFIG_VM_EVENT) += vm_event.o
- obj-y += vtimer.o
- obj-$(CONFIG_SBSA_VUART_CONSOLE) += vpl011.o
-+obj-y += vpmu.o
- obj-y += vsmc.o
- obj-y += vpsci.o
- obj-$(CONFIG_HWDOM_VUART) += vuart.o
-diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
-index 589dd48002..cceb5e1e45 100644
---- a/xen/arch/arm/domain.c
-+++ b/xen/arch/arm/domain.c
-@@ -32,6 +32,7 @@
- #include <asm/vfp.h>
- #include <asm/vgic.h>
- #include <asm/vpci.h>
-+#include <asm/vpmu.h>
- #include <asm/vpsci.h>
- #include <asm/vtimer.h>
+diff --git a/docs/man/xl.cfg.5.pod.in b/docs/man/xl.cfg.5.pod.in
+index 158ffb3ec5..acd29210c1 100644
+--- a/docs/man/xl.cfg.5.pod.in
++++ b/docs/man/xl.cfg.5.pod.in
+@@ -702,9 +702,14 @@ Currently ARM only.
+ Specifies whether to enable the access to PMU registers by disabling
+ the PMU traps.
  
-@@ -114,6 +115,7 @@ static void ctxt_switch_from(struct vcpu *p)
-     /* Arch timer */
-     p->arch.cntkctl = READ_SYSREG(CNTKCTL_EL1);
-     virt_timer_save(p);
-+    vpmu_save(p);
+-The PMU registers are not virtualized and the physical registers are directly
+-accessible when this parameter is enabled. There is no interrupt support and
+-Xen will not save/restore the register values on context switches.
++The physical PMU registers are directly accessible when this parameter is
++enabled. Xen saves and restores them on context switches and forwards the
++PMU overflow interrupt to the guest. A PMU node is added to the guest
++device tree.
++
++The guest sees the PMU of the physical CPU it runs on. On systems with
++different types of CPUs, the vCPUs must be restricted (e.g. using a cpupool)
++to CPUs with the same PMU.
  
- #ifdef CONFIG_ARM_32
-     p->arch.joscr = READ_CP32(JOSCR);
-@@ -266,6 +268,7 @@ static void ctxt_switch_to(struct vcpu *n)
-      * timer. The interrupt needs to be injected into the guest. */
-     WRITE_SYSREG(n->arch.cntkctl, CNTKCTL_EL1);
-     virt_timer_restore(n);
-+    vpmu_restore(n);
- 
-     WRITE_SYSREG(n->arch.mdcr_el2, MDCR_EL2);
+ vPMU, by design and purpose, exposes system level performance
+ information to the guest. Only to be used by sufficiently privileged
+diff --git a/tools/libs/light/libxl_arm.c b/tools/libs/light/libxl_arm.c
+index df8a13af5d..e8e9678bba 100644
+--- a/tools/libs/light/libxl_arm.c
++++ b/tools/libs/light/libxl_arm.c
+@@ -836,6 +836,28 @@ static int make_timer_node(libxl__gc *gc, void *fdt,
+     return 0;
  }
-@@ -512,6 +515,9 @@ int arch_vcpu_create(struct vcpu *v)
-     if ( (rc = vcpu_vtimer_init(v)) != 0 )
-         goto fail;
  
-+    if ( (rc = vcpu_vpmu_init(v)) != 0 )
-+        goto fail;
-+
-     /*
-      * The workaround 2 (i.e SSBD mitigation) is enabled by default if
-      * supported.
-@@ -531,6 +537,7 @@ void arch_vcpu_destroy(struct vcpu *v)
-     if ( is_sve_domain(v->domain) )
-         sve_context_free(v);
-     vcpu_timer_destroy(v);
-+    vcpu_vpmu_free(v);
-     vcpu_vgic_free(v);
-     free_xenheap_pages(v->arch.stack, STACK_ORDER);
- }
-diff --git a/xen/arch/arm/include/asm/cpregs.h b/xen/arch/arm/include/asm/cpregs.h
-index 0c534be5bc..c39c7fa5a4 100644
---- a/xen/arch/arm/include/asm/cpregs.h
-+++ b/xen/arch/arm/include/asm/cpregs.h
-@@ -480,7 +480,18 @@
- #define MIDR_EL1                MIDR
- #define MPIDR_EL1               MPIDR
- #define PAR_EL1                 PAR
-+#define PMCCNTR_EL0             PMCCNTR
-+#define PMCNTENCLR_EL0          PMCNTENCLR
-+#define PMCNTENSET_EL0          PMCNTENSET
- #define PMCR_EL0                PMCR
-+#define PMINTENCLR_EL1          PMINTENCLR
-+#define PMINTENSET_EL1          PMINTENSET
-+#define PMOVSCLR_EL0            PMOVSR
-+#define PMOVSSET_EL0            PMOVSSET
-+#define PMSELR_EL0              PMSELR
-+#define PMUSERENR_EL0           PMUSERENR
-+#define PMXEVCNTR_EL0           PMXEVCNTR
-+#define PMXEVTYPER_EL0          PMXEVTYPER
- #define SCTLR_EL1               SCTLR
- #define SCTLR_EL2               HSCTLR
- #define TCR_EL1                 TTBCR
-diff --git a/xen/arch/arm/include/asm/domain.h b/xen/arch/arm/include/asm/domain.h
-index c3d2c4981f..cd99a55117 100644
---- a/xen/arch/arm/include/asm/domain.h
-+++ b/xen/arch/arm/include/asm/domain.h
-@@ -214,6 +214,7 @@ struct arch_vcpu
-     struct vtimer phys_timer;
-     struct vtimer virt_timer;
-     bool   vtimer_initialized;
-+    struct vpmu *vpmu;
- 
-     /*
-      * The full P2M may require some cleaning (e.g when emulation
-diff --git a/xen/arch/arm/include/asm/processor.h b/xen/arch/arm/include/asm/processor.h
-index 0acc73f3ce..e72b96b3ee 100644
---- a/xen/arch/arm/include/asm/processor.h
-+++ b/xen/arch/arm/include/asm/processor.h
-@@ -446,6 +446,8 @@
- #define HDCR_TPM        (_AC(1,U)<<6)           /* Trap Performance Monitors accesses */
- #define HDCR_TPMCR      (_AC(1,U)<<5)           /* Trap PMCR accesses */
- 
-+/* PMCR_EL0/PMCR Enable, bit [0] */
-+#define PMCR_E          (_AC(1,U) << 0)
- /* PMCR_EL0/PMCR Number of event counters field, bits [15:11] */
- #define PMCR_N_MASK     (_AC(0x1f,U) << 11)
- 
-diff --git a/xen/arch/arm/include/asm/vpmu.h b/xen/arch/arm/include/asm/vpmu.h
-new file mode 100644
-index 0000000000..63c2d93342
---- /dev/null
-+++ b/xen/arch/arm/include/asm/vpmu.h
-@@ -0,0 +1,12 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef ASM__ARM__VPMU_H
-+#define ASM__ARM__VPMU_H
-+
-+struct vcpu;
-+
-+int vcpu_vpmu_init(struct vcpu *v);
-+void vcpu_vpmu_free(struct vcpu *v);
-+void vpmu_save(struct vcpu *v);
-+void vpmu_restore(struct vcpu *v);
-+
-+#endif /* ASM__ARM__VPMU_H */
-diff --git a/xen/arch/arm/vpmu.c b/xen/arch/arm/vpmu.c
-new file mode 100644
-index 0000000000..455fe92aa7
---- /dev/null
-+++ b/xen/arch/arm/vpmu.c
-@@ -0,0 +1,110 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#include <xen/errno.h>
-+#include <xen/macros.h>
-+#include <xen/sched.h>
-+#include <xen/xmalloc.h>
-+
-+#include <asm/cpregs.h>
-+#include <asm/cpufeature.h>
-+#include <asm/sysregs.h>
-+#include <asm/vpmu.h>
-+
-+#define PMU_ALL_COUNTERS    0xffffffffU
-+#define PMU_CYCLE_IDX       31
-+
-+struct vpmu {
-+    register_t pmcr;
-+    register_t pmselr;
-+    register_t pmcnten;
-+    register_t pminten;
-+    register_t pmovs;
-+    register_t pmuserenr;
-+    register_t pmccntr;
-+    register_t evtyper[32];
-+    register_t evcntr[31];
-+};
-+
-+int vcpu_vpmu_init(struct vcpu *v)
++static int make_pmu_node(libxl__gc *gc, void *fdt)
 +{
-+    if ( !is_vpmu_domain(v->domain) )
-+        return 0;
++    int res;
++    gic_interrupt intr;
 +
-+    v->arch.vpmu = xzalloc(struct vpmu);
++    res = fdt_begin_node(fdt, "pmu");
++    if (res) return res;
 +
-+    return v->arch.vpmu ? 0 : -ENOMEM;
++    res = fdt_property_compat(gc, fdt, 1, "arm,armv8-pmuv3");
++    if (res) return res;
++
++    set_interrupt(intr, GUEST_PMU_PPI, 0xf, DT_IRQ_TYPE_LEVEL_HIGH);
++
++    res = fdt_property_interrupts(gc, fdt, &intr, 1);
++    if (res) return res;
++
++    res = fdt_end_node(fdt);
++    if (res) return res;
++
++    return 0;
 +}
 +
-+void vcpu_vpmu_free(struct vcpu *v)
-+{
-+    XFREE(v->arch.vpmu);
-+}
-+
-+void vpmu_save(struct vcpu *v)
-+{
-+    struct vpmu *pmu = v->arch.vpmu;
-+    unsigned int i, n;
-+
-+    if ( !pmu )
-+        return;
-+
-+    pmu->pmcr = READ_SYSREG(PMCR_EL0);
-+    WRITE_SYSREG(pmu->pmcr & ~PMCR_E, PMCR_EL0);
-+    isb();
-+    pmu->pmselr = READ_SYSREG(PMSELR_EL0);
-+    pmu->pmcnten = READ_SYSREG(PMCNTENSET_EL0);
-+    pmu->pminten = READ_SYSREG(PMINTENSET_EL1);
-+    pmu->pmovs = READ_SYSREG(PMOVSSET_EL0);
-+    pmu->pmuserenr = READ_SYSREG(PMUSERENR_EL0);
-+    pmu->pmccntr = READ_SYSREG(PMCCNTR_EL0);
-+    n = pmu_num_cntrs;
-+    for ( i = 0; i < n; i++ )
-+    {
-+        WRITE_SYSREG(i, PMSELR_EL0);
-+        isb();
-+        pmu->evtyper[i] = READ_SYSREG(PMXEVTYPER_EL0);
-+        pmu->evcntr[i] = READ_SYSREG(PMXEVCNTR_EL0);
-+    }
-+    WRITE_SYSREG(PMU_CYCLE_IDX, PMSELR_EL0);
-+    isb();
-+    pmu->evtyper[PMU_CYCLE_IDX] = READ_SYSREG(PMXEVTYPER_EL0);
-+    WRITE_SYSREG(PMU_ALL_COUNTERS, PMCNTENCLR_EL0);
-+    WRITE_SYSREG(PMU_ALL_COUNTERS, PMINTENCLR_EL1);
-+    WRITE_SYSREG(PMU_ALL_COUNTERS, PMOVSCLR_EL0);
-+    WRITE_SYSREG(0, PMUSERENR_EL0);
-+    isb();
-+}
-+
-+void vpmu_restore(struct vcpu *v)
-+{
-+    const struct vpmu *pmu = v->arch.vpmu;
-+    unsigned int i, n;
-+
-+    if ( !pmu )
-+        return;
-+
-+    n = pmu_num_cntrs;
-+    for ( i = 0; i < n; i++ )
-+    {
-+        WRITE_SYSREG(i, PMSELR_EL0);
-+        isb();
-+        WRITE_SYSREG(pmu->evtyper[i], PMXEVTYPER_EL0);
-+        WRITE_SYSREG(pmu->evcntr[i], PMXEVCNTR_EL0);
-+    }
-+    WRITE_SYSREG(PMU_CYCLE_IDX, PMSELR_EL0);
-+    isb();
-+    WRITE_SYSREG(pmu->evtyper[PMU_CYCLE_IDX], PMXEVTYPER_EL0);
-+    WRITE_SYSREG(pmu->pmselr, PMSELR_EL0);
-+    WRITE_SYSREG(pmu->pmccntr, PMCCNTR_EL0);
-+    WRITE_SYSREG(pmu->pmuserenr, PMUSERENR_EL0);
-+    WRITE_SYSREG(PMU_ALL_COUNTERS, PMOVSCLR_EL0);
-+    WRITE_SYSREG(PMU_ALL_COUNTERS, PMINTENCLR_EL1);
-+    WRITE_SYSREG(PMU_ALL_COUNTERS, PMCNTENCLR_EL0);
-+    isb();
-+    WRITE_SYSREG(pmu->pmovs, PMOVSSET_EL0);
-+    WRITE_SYSREG(pmu->pminten, PMINTENSET_EL1);
-+    WRITE_SYSREG(pmu->pmcnten, PMCNTENSET_EL0);
-+    isb();
-+    WRITE_SYSREG(pmu->pmcr, PMCR_EL0);
-+    isb();
-+}
+ #define MAX_NR_EXT_REGIONS   256
+ 
+ static int make_hypervisor_node(libxl__gc *gc, void *fdt,
+@@ -1408,6 +1430,8 @@ next_resize:
+         }
+ 
+         FDT( make_timer_node(gc, fdt, ainfo, state->clock_frequency) );
++        if (libxl_defbool_val(info->vpmu))
++            FDT( make_pmu_node(gc, fdt) );
+         FDT( make_hypervisor_node(gc, fdt, vers) );
+ 
+         if (info->arch_arm.vuart == LIBXL_VUART_TYPE_SBSA_UART)
 -- 
 2.43.0
 
